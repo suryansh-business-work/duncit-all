@@ -1,39 +1,58 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { skipToken, useQuery } from '@apollo/client/react';
 import { useNavigate } from 'react-router';
 import { Alert, Box, CircularProgress, Stack } from '@mui/material';
 import SearchOffRoundedIcon from '@mui/icons-material/SearchOffRounded';
 import { DuncitButton } from '@duncit/buttons';
+import { spacing } from '@duncit/auth-tokens';
 import { logs } from '@duncit/logs';
+import { canOrderProduct } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useSearchCategories } from '../search-page/useSearchDiscovery';
 import { usePricing } from '../../hooks/usePricing';
-import SectionHeader from '../../components/SectionHeader';
 import EmptyState from '../../components/EmptyState';
-import PageHeader from '../../components/PageHeader';
-import PodOrderingInfo from '../../components/pod-ordering/PodOrderingInfo';
 import PodShopSlider from './PodShopSlider';
 import ShopProductCard from './ShopProductCard';
-import ShopFilterBar from './ShopFilterBar';
-import FilterChipRow, { withAll } from './ShopFilterBar/FilterChipRow';
+import ShopHeader from './ShopHeader';
+import ShopSearch from './ShopSearch';
+import ShopCategorySlider from './ShopCategorySlider';
+import ShopToolsRow from './ShopToolsRow';
+import ShopSortSheet from './ShopSortSheet';
+import ShopFilterScreen from './ShopFilterScreen';
+import AppliedFilterChips from './AppliedFilterChips';
+import { withAll } from './shopFilterOptions';
 import { useQuickAddToCart } from './useQuickAddToCart';
 import { useDeliveryAddress } from '../../hooks/useDeliveryAddress';
+import { useShopOrdering } from '../../hooks/useShopOrdering';
 import { useShopFilters } from './useShopFilters';
 import { SHOP_PRODUCTS, type ShopProduct } from './queries';
+import { SHOP_STICKY_TOP_SX, SHOP_STICKY_TOOLS_SX } from './shopSx';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
+
+interface Props {
+  /** The Pod Shop | Pod Rent switch, shown while browsing. */
+  tabs?: ReactNode;
+  /** What makes the catalogue that switch's tab panel. */
+  panelProps?: HTMLAttributes<HTMLElement>;
+}
 
 /** Pod Shop — the platform-wide browse catalogue of approved, pod-available
- * products: debounced search with a filter button (Category → Sub, rating,
- * include-out-of-stock and sort), the promo slider, then the super-category
- * pills over the product grid. The app header shows the "Deliver to" address
- * here instead of the city. Tapping a product opens its detail page. */
-export default function ShopPage({ hideHeader = false }: Readonly<{ hideHeader?: boolean }>) {
+ * products: search, the promo hero, the category slider, then sort and filter
+ * over the product grid. Typing a search drops the tabs, hero and slider so the
+ * results start at the top. Native twin: screens/ShopScreen. */
+export default function ShopPage({ tabs, panelProps }: Readonly<Props>) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { format: priceFormat } = usePricing();
   // The "Deliver to" pincode hides brands that do not deliver there; wait for
   // it so the list is not fetched twice on open.
   const delivery = useDeliveryAddress();
-  const { data, loading: productsLoading, error, refetch } = useQuery<{ availablePodProducts: ShopProduct[] }>(
+  const {
+    data,
+    loading: productsLoading,
+    error,
+    refetch,
+  } = useQuery<{ availablePodProducts: ShopProduct[] }>(
     SHOP_PRODUCTS,
     delivery.loading
       ? skipToken
@@ -45,36 +64,34 @@ export default function ShopPage({ hideHeader = false }: Readonly<{ hideHeader?:
   const loading = productsLoading || delivery.loading;
   const { all, matchesCategory } = useSearchCategories();
   const { addingId, lineOf, setQuantity } = useQuickAddToCart();
+  const ordering = useShopOrdering();
   const products = useMemo<ShopProduct[]>(() => data?.availablePodProducts ?? [], [data]);
   const filters = useShopFilters(all, products, matchesCategory);
+  const [sheet, setSheet] = useState<'sort' | 'filter' | null>(null);
+  const closeSheet = () => setSheet(null);
+  const searching = filters.query.trim() !== '';
+  // A super category alone is marked on the slider already; anything narrower gets its chip.
+  // (`activeCount` counts the whole category cascade as one, so it cannot tell them apart.)
+  const chipped = filters.categoryId !== '' || filters.activeCount > (filters.superId ? 1 : 0);
   useEffect(() => {
     if (error) logs.mWeb.error('ShopPage', 'loadProducts', { error });
   }, [error]);
 
-  if (loading && !data)
-    return (
-      <Stack
-        data-testid="shop-loading"
-        sx={{
-          alignItems: 'center',
-          p: 6,
-        }}
-      >
+  let body: ReactNode;
+  if (loading && !data) {
+    body = (
+      <Stack data-testid="shop-loading" sx={{ alignItems: 'center', p: 6 }}>
         <CircularProgress aria-label={t('mweb.a11y.loading')} />
       </Stack>
     );
-  if (error)
-    return (
+  } else if (error) {
+    body = (
       <Alert
         data-testid="shop-error"
         severity="error"
+        sx={{ m: `${spacing.screen}px` }}
         action={
-          <DuncitButton
-            data-testid="shop-error-retry"
-            color="inherit"
-            size="small"
-            onClick={() => refetch()}
-          >
+          <DuncitButton data-testid="shop-error-retry" color="inherit" size="small" onClick={() => refetch()}>
             {t('mweb.shop.retry')}
           </DuncitButton>
         }
@@ -82,62 +99,79 @@ export default function ShopPage({ hideHeader = false }: Readonly<{ hideHeader?:
         {t('mweb.shop.loadError')}
       </Alert>
     );
+  } else if (filters.visible.length === 0) {
+    body = <EmptyState testId="shop-empty" icon={<SearchOffRoundedIcon />} title={t('mweb.shop.emptyState')} />;
+  } else {
+    body = (
+      <Box
+        data-testid="shop-product-grid"
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(3, 1fr)' },
+          columnGap: 1,
+          rowGap: 2.5,
+          px: 1.5,
+          pb: 4,
+          ...RISE_CHILDREN_SX,
+        }}
+      >
+        {filters.visible.map((product) => {
+          const line = lineOf(product.id);
+          return (
+            <ShopProductCard
+              key={product.id}
+              product={product}
+              priceFormat={priceFormat}
+              quantity={line?.quantity ?? 0}
+              max={line?.max_quantity ?? product.pod_available_count}
+              busy={addingId === product.id}
+              comingSoon={!canOrderProduct(ordering, product.id)}
+              onOpen={(id) => navigate(`/product/${id}`)}
+              onQuantity={setQuantity}
+            />
+          );
+        })}
+      </Box>
+    );
+  }
 
   return (
-    <Stack data-testid="shop-page" spacing={2.5} sx={{ py: 0.5 }}>
-      {/* The cart lives in the app header now, on every page — not just here. */}
-      {!hideHeader && <PageHeader
-        testId="shop-page-header"
-        title={t('mweb.shop.title')}
-        titleAfter={<PodOrderingInfo list="shop" />}
-      />}
-      <ShopFilterBar filters={filters} />
-      <PodShopSlider />
-      {filters.superOptions.length > 0 && (
-        <Box data-testid="shop-category-pills" role="group" aria-label={t('mweb.common.category')}>
-          <FilterChipRow
-            options={withAll(filters.superOptions, t('mweb.common.all'))}
-            value={filters.superId}
-            onSelect={filters.selectSuper}
-            idPrefix="shop-super"
+    <Box data-testid="shop-page" sx={{ bgcolor: 'background.paper', minHeight: '100%' }}>
+      <Box sx={SHOP_STICKY_TOP_SX}>
+        <ShopHeader />
+        <ShopSearch query={filters.query} onChange={filters.setQuery} />
+      </Box>
+      {!searching && tabs}
+      <Box {...panelProps}>
+        {!searching && <PodShopSlider />}
+        <Box sx={SHOP_STICKY_TOOLS_SX}>
+          {!searching && filters.superOptions.length > 0 && (
+            <ShopCategorySlider
+              label={t('mweb.common.category')}
+              options={withAll(filters.superOptions, t('mweb.common.all'))}
+              value={filters.superId}
+              onSelect={filters.selectSuper}
+            />
+          )}
+          <ShopToolsRow
+            count={filters.visible.length}
+            searching={searching}
+            sort={filters.sort}
+            filterCount={filters.activeCount}
+            onSort={() => setSheet('sort')}
+            onFilter={() => setSheet('filter')}
           />
+          {(searching || chipped) && <AppliedFilterChips filters={filters} />}
         </Box>
-      )}
-      {filters.visible.length === 0 ? (
-        <EmptyState
-          testId="shop-empty"
-          icon={<SearchOffRoundedIcon />}
-          title={t('mweb.shop.emptyState')}
-        />
-      ) : (
-        <Stack spacing={1.5}>
-          <SectionHeader testId="shop-featured-heading" title={t('mweb.shop.featured')} />
-          <Box
-            data-testid="shop-product-grid"
-            sx={{
-              display: 'grid',
-              gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(3, 1fr)' },
-              gap: 1.5,
-            }}
-          >
-            {filters.visible.map((product) => {
-              const line = lineOf(product.id);
-              return (
-                <ShopProductCard
-                  key={product.id}
-                  product={product}
-                  priceFormat={priceFormat}
-                  quantity={line?.quantity ?? 0}
-                  max={line?.max_quantity ?? product.pod_available_count}
-                  busy={addingId === product.id}
-                  onOpen={(id) => navigate(`/product/${id}`)}
-                  onQuantity={setQuantity}
-                />
-              );
-            })}
-          </Box>
-        </Stack>
-      )}
-    </Stack>
+        {!ordering.open && (
+          <Alert data-testid="shop-soon-banner" severity="info" sx={{ mx: `${spacing.screen}px`, mb: 2 }}>
+            <strong>{t('mweb.shop.comingSoon')}.</strong> {t('mweb.shop.comingSoonNote')}
+          </Alert>
+        )}
+        {body}
+      </Box>
+      <ShopSortSheet open={sheet === 'sort'} sort={filters.sort} onPick={filters.setSort} onClose={closeSheet} />
+      <ShopFilterScreen open={sheet === 'filter'} filters={filters} onClose={closeSheet} />
+    </Box>
   );
 }

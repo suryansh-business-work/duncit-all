@@ -4,10 +4,10 @@ import { useNavigate } from 'react-router';
 import { useUserData } from '@duncit/user-context';
 import { toGenderValue, toPetOwnerValue } from '@duncit/utils';
 import { Alert, CircularProgress, Snackbar, Stack } from '@mui/material';
-import BadgeIcon from '@mui/icons-material/BadgeOutlined';
-import GroupIcon from '@mui/icons-material/GroupOutlined';
+import BadgeIcon from '@mui/icons-material/Badge';
+import GroupIcon from '@mui/icons-material/Group';
 import LogoutIcon from '@mui/icons-material/LogoutRounded';
-import VpnKeyIcon from '@mui/icons-material/VpnKeyOutlined';
+import VpnKeyIcon from '@mui/icons-material/VpnKey';
 import AccountDetailsCard from './account-page/AccountDetailsCard';
 import AccountHealthSummary from './account-page/AccountHealthSummary';
 import AccountProfileHeader from './account-page/AccountProfileHeader';
@@ -25,13 +25,16 @@ import SettingsRow from './account-page/SettingsRow';
 import SettingsSheetRow from './account-page/SettingsSheetRow';
 import CommPreferenceEntryCard from './account-page/comm-preference';
 import PrivacyDataEntryCard from './account-page/PrivacyDataEntryCard';
+import PageHeader from '../components/PageHeader';
 import { MY_ACCOUNT_HEALTH, type HealthScore } from '../components/health/queries';
+import { useGoBack } from '../hooks/useGoBack';
 import { useUserInfo } from '../user-info/useUserInfo';
 import { useTranslation } from '../i18n/useTranslation';
 
 export default function AccountPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const goBack = useGoBack();
   // The profile comes from USER_INFO in the cache; every save below re-reads
   // it through the provider, which is the one moment it is asked for again.
   const { logout: ctxLogout, refetch, error } = useUserData();
@@ -66,7 +69,8 @@ export default function AccountPage() {
   // One order on both apps (rule 27): who you are, your details, how the
   // account is doing, then the settings, with log out last.
   return (
-    <Stack data-testid="account-screen" spacing={2} sx={{ maxWidth: 720, mx: 'auto', pb: 3 }}>
+    <Stack data-testid="account-screen" spacing={3} sx={{ maxWidth: 720, mx: 'auto', pb: 3 }}>
+      <PageHeader testId="account-top-bar" title={t('mweb.account.profileSettings')} onBack={goBack} centred />
       <AccountProfileHeader me={me} onEdit={openEdit} onChanged={() => refetch()} />
       <CompletionMeter profile={me} onFinish={openEdit} />
       <AccountDetailsCard me={me} onEdit={openEdit} />

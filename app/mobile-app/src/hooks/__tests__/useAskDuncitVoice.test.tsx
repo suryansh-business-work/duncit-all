@@ -181,6 +181,22 @@ describe('dictation', () => {
   });
 });
 
+describe('leaving while it records', () => {
+  it('gives the audio session back to playback, and only then', async () => {
+    const idle = renderHook(() => useAskDuncitVoice('member'));
+    idle.unmount();
+    expect(setAudioModeAsync).not.toHaveBeenCalled();
+
+    const hook = await listening();
+    jest.mocked(setAudioModeAsync).mockRejectedValueOnce(new Error('session gone'));
+    await act(async () => hook.unmount());
+    expect(setAudioModeAsync).toHaveBeenLastCalledWith({
+      allowsRecording: false,
+      playsInSilentMode: true,
+    });
+  });
+});
+
 describe('live dictation', () => {
   const speech = jest.mocked(ExpoSpeechRecognitionModule);
   const handlers = new Map<string, (event: never) => void>();
@@ -193,6 +209,45 @@ describe('live dictation', () => {
     speech.stop.mockImplementation(() => handlers.get('end')?.(null as never));
   });
   afterEach(() => speech.isRecognitionAvailable.mockReturnValue(false));
+
+  const liveHook = () => {
+    speech.isRecognitionAvailable.mockReturnValue(true);
+    return renderHook(() => useAskDuncitVoice('member'));
+  };
+
+  it('stops the recognizer when the screen is left, which would otherwise keep listening', async () => {
+    const hook = liveHook();
+    await act(async () => {
+      expect(await hook.result.current.dictation.start()).toBeNull();
+    });
+    hook.unmount();
+    expect(speech.abort).toHaveBeenCalledTimes(1);
+    act(() => handlers.get('end')?.(null as never));
+    expect(speech.start).toHaveBeenCalledTimes(1);
+  });
+
+  it('never starts listening when the screen was left while permission was being asked', async () => {
+    let allow: () => void = () => undefined;
+    speech.requestPermissionsAsync.mockImplementationOnce(
+      () => new Promise((resolve) => (allow = () => resolve({ granted: true } as never))),
+    );
+    const hook = liveHook();
+    const starting = hook.result.current.dictation.start();
+    hook.unmount();
+    allow();
+    await act(async () => expect(await starting).toBeNull());
+    expect(speech.start).not.toHaveBeenCalled();
+    expect(speech.abort).not.toHaveBeenCalled();
+  });
+
+  it('says it cannot listen when asking for permission itself fails', async () => {
+    speech.requestPermissionsAsync.mockRejectedValueOnce(new Error('no service'));
+    const hook = liveHook();
+    await act(async () => {
+      expect(await hook.result.current.dictation.start()).toBe('UNSUPPORTED');
+    });
+    expect(hook.result.current.dictation.phase).toBe('IDLE');
+  });
 
   it('records with expo-audio and offers no live words on a phone without a recognizer', () => {
     const hook = renderHook(() => useAskDuncitVoice('member'));
@@ -258,6 +313,91 @@ describe('reading an answer aloud', () => {
       expect(await hook.result.current.speak('m2', 'Again')).toBe(true);
     });
     expect(hook.result.current.speakingId).toBeNull();
+  });
+
+  /** A voice reply the test releases when it chooses. */
+  const holdReply = () => {
+    // Made before the call: the app reads its token first, so it asks a moment later.
+    let resolve: (value: unknown) => void = () => undefined;
+    let reject: (error: Error) => void = () => undefined;
+    const answer = new Promise((ok, no) => {
+      resolve = ok;
+      reject = no;
+    });
+    fetchMock.mockImplementationOnce(() => answer);
+    return { ok: () => resolve(reply(200, {})), fail: () => reject(new Error('offline')) };
+  };
+
+  it('plays only the answer asked for last, however late the earlier one arrives', async () => {
+    const first = holdReply();
+    fetchMock.mockResolvedValueOnce(reply(200, {}));
+    const hook = renderHook(() => useAskDuncitVoice('member'));
+    let slow: Promise<boolean> = Promise.resolve(false);
+    act(() => {
+      slow = hook.result.current.speak('m1', 'One');
+    });
+    await act(async () => {
+      await hook.result.current.speak('m2', 'Two');
+    });
+    await act(async () => {
+      first.ok();
+      expect(await slow).toBe(true);
+    });
+    expect(createAudioPlayer).toHaveBeenCalledTimes(1);
+    expect(hook.result.current.speakingId).toBe('m2');
+  });
+
+  it.each(['stopped', 'left'])('plays nothing once the read-aloud was %s', async (how) => {
+    const pending = holdReply();
+    const hook = renderHook(() => useAskDuncitVoice('member'));
+    let slow: Promise<boolean> = Promise.resolve(false);
+    act(() => {
+      slow = hook.result.current.speak('m1', 'One');
+    });
+    if (how === 'stopped') act(() => hook.result.current.stopSpeaking());
+    else hook.unmount();
+    await act(async () => {
+      pending.ok();
+      await slow;
+    });
+    expect(FileSystem.writeAsStringAsync).not.toHaveBeenCalled();
+    expect(createAudioPlayer).not.toHaveBeenCalled();
+  });
+
+  it('plays nothing when it was stopped while the audio was being saved', async () => {
+    fetchMock.mockResolvedValueOnce(reply(200, {}));
+    const hook = renderHook(() => useAskDuncitVoice('member'));
+    jest.mocked(FileSystem.writeAsStringAsync).mockImplementationOnce(async () => {
+      hook.result.current.stopSpeaking();
+    });
+    await act(async () => {
+      await hook.result.current.speak('m1', 'One');
+    });
+    expect(createAudioPlayer).not.toHaveBeenCalled();
+    expect(hook.result.current.speakingId).toBeNull();
+  });
+
+  it('says so when an answer cannot be read aloud, but not for one already given up on', async () => {
+    const pending = holdReply();
+    const hook = renderHook(() => useAskDuncitVoice('member'));
+    let slow: Promise<boolean> = Promise.resolve(false);
+    act(() => {
+      slow = hook.result.current.speak('m1', 'One');
+    });
+    act(() => hook.result.current.stopSpeaking());
+    await act(async () => {
+      pending.fail();
+      expect(await slow).toBe(true);
+    });
+    expect(hook.result.current.speakError).toBeNull();
+
+    fetchMock.mockRejectedValueOnce(new Error('offline'));
+    await act(async () => {
+      expect(await hook.result.current.speak('m2', 'Two')).toBe(false);
+    });
+    expect(hook.result.current.speakError).toBe('askDuncit.errors.INTERNAL');
+    act(() => hook.result.current.clearSpeakError());
+    expect(hook.result.current.speakError).toBeNull();
   });
 
   it('gives up quietly when the voice is refused, and lets the player go on unmount', async () => {

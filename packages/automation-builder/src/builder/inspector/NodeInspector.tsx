@@ -80,7 +80,7 @@ export default function NodeInspector({ node, nodes, edges, channel, options, on
   return (
     <Stack spacing={2} sx={{ p: 2 }} data-testid="automation-inspector">
       <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
-        <Box sx={{ color: toneColor(theme, meta.tone), display: 'flex', mt: 0.25 }}>
+        <Box sx={{ color: toneColor(theme, meta.tone), display: 'flex', mt: 0.5 }}>
           <Icon />
         </Box>
         <Box sx={{ flex: 1, minWidth: 0 }}>
@@ -109,7 +109,7 @@ export default function NodeInspector({ node, nodes, edges, channel, options, on
 
       {node.data.issues.length > 0 && (
         <Alert severity="error">
-          <Stack component="ul" spacing={0.25} sx={{ m: 0, pl: 2 }}>
+          <Stack component="ul" spacing={0.5} sx={{ m: 0, pl: 2 }}>
             {node.data.issues.map((issue) => (
               <li key={issue}>{issue}</li>
             ))}

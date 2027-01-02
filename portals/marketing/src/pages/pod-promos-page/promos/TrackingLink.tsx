@@ -32,7 +32,7 @@ export default function TrackingLink({ url }: Readonly<{ url: string }>) {
       <Stack
         direction="row"
         spacing={1}
-        sx={{ alignItems: 'center', border: 1, borderColor: 'divider', borderRadius: 1, bgcolor: 'action.hover', pl: 1.5, pr: 0.5, py: 0.75, minWidth: 0 }}
+        sx={{ alignItems: 'center', border: 1, borderColor: 'divider', borderRadius: 1, bgcolor: 'action.hover', pl: 1.5, pr: 0.5, py: 1, minWidth: 0 }}
       >
         <Typography variant="body2" sx={{ fontFamily: 'monospace', flex: 1, minWidth: 0, overflowWrap: 'anywhere' }} data-testid="promo-tracking-url">
           {url}

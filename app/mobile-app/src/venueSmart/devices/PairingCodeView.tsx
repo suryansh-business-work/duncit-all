@@ -33,7 +33,7 @@ export function PairingCodeView({
       <Text fontSize={15} color="$color" textAlign="center">
         {t('venueSmartCameras.devices.pair.qrHowTo')}
       </Text>
-      <YStack borderRadius={radii.md} overflow="hidden" opacity={expired ? 0.2 : 1}>
+      <YStack borderRadius={radii.xs} overflow="hidden" opacity={expired ? 0.2 : 1}>
         <Image
           testID="venue-smart-pair-qr"
           source={{ uri: qr }}
@@ -55,11 +55,6 @@ export function PairingCodeView({
               vars: { time: venuePairingClock(left) },
             })}
       </Text>
-      {waiting && !expired ? (
-        <Text testID="venue-smart-pair-waiting" role="status" fontSize={14} color="$muted">
-          {t('venueSmartCameras.devices.pair.waiting')}
-        </Text>
-      ) : null}
       <Text fontSize={14} color="$muted" textAlign="center">
         {t('venueSmartCameras.devices.pair.orCode')}
       </Text>
@@ -74,6 +69,11 @@ export function PairingCodeView({
       >
         {spacedVenuePairingCode(code)}
       </Text>
+      {waiting && !expired ? (
+        <Text testID="venue-smart-pair-waiting" role="status" fontSize={14} color="$muted">
+          {t('venueSmartCameras.devices.pair.waiting')}
+        </Text>
+      ) : null}
     </YStack>
   );
 }

@@ -7,6 +7,7 @@ import {
   DEFAULT_TERMS_URL,
 } from "./settings.model";
 import { getRuntimeEnvValue } from "@config/runtimeEnv";
+import { publicGoogleServicesJson } from "./firebaseClientFile";
 import { getUrlConfigs } from "@config/url-configs";
 import { trimTrailingSlash } from "@utils/url";
 import {
@@ -257,6 +258,20 @@ const cleanVenueOfferMaxCounters = (value: unknown) => {
   return bounded - (bounded % 2);
 };
 
+const DEFAULT_VENUE_REQUEST_REMINDER_MINUTES = 60;
+const DEFAULT_VENUE_REQUEST_URGENT_MINUTES = 60;
+
+/** Minutes between booking request reminders: 0 turns them off, else 15 minutes – 1 day. */
+const cleanVenueRequestReminderMinutes = (value: unknown) => {
+  const n = Math.floor(Number(value ?? DEFAULT_VENUE_REQUEST_REMINDER_MINUTES));
+  if (Number.isNaN(n)) return DEFAULT_VENUE_REQUEST_REMINDER_MINUTES;
+  return n <= 0 ? 0 : Math.min(1440, Math.max(15, n));
+};
+
+/** Minutes left at which the countdown turns red, 1 minute – 1 day. */
+const cleanVenueRequestUrgentMinutes = (value: unknown) =>
+  Math.min(1440, Math.max(1, Math.floor(Number(value)) || DEFAULT_VENUE_REQUEST_URGENT_MINUTES));
+
 /** Minimum Advance Days for Pod Creation, held to 1 – 30. An unset value is
  * the default, not the minimum (`Number(null)` is 0). */
 export const DEFAULT_POD_BOOKING_CUTOFF_HOURS = 24;
@@ -377,6 +392,8 @@ const toAppPub = (d: any) => ({
     d?.venue_offer_response_hours_default,
   ),
   venue_offer_max_counters: cleanVenueOfferMaxCounters(d?.venue_offer_max_counters),
+  venue_request_reminder_minutes: cleanVenueRequestReminderMinutes(d?.venue_request_reminder_minutes),
+  venue_request_urgent_minutes: cleanVenueRequestUrgentMinutes(d?.venue_request_urgent_minutes),
   pod_min_advance_days: cleanPodMinAdvanceDays(d?.pod_min_advance_days),
   pod_booking_cutoff_hours: cleanPodBookingCutoffHours(d?.pod_booking_cutoff_hours),
   ...hostEngagementPub(d),
@@ -832,6 +849,8 @@ type AppSettingsUpdateInput = {
   venue_offer_min_guests_default?: number;
   venue_offer_response_hours_default?: number;
   venue_offer_max_counters?: number;
+  venue_request_reminder_minutes?: number;
+  venue_request_urgent_minutes?: number;
   pod_min_advance_days?: number;
   pod_booking_cutoff_hours?: number;
   host_inactivity_days?: number;
@@ -898,6 +917,8 @@ const APP_SETTING_CLEANED_FIELDS: ReadonlyArray<
   ["venue_offer_min_guests_default", cleanVenueOfferMinGuests],
   ["venue_offer_response_hours_default", cleanVenueOfferResponseHours],
   ["venue_offer_max_counters", cleanVenueOfferMaxCounters],
+  ["venue_request_reminder_minutes", cleanVenueRequestReminderMinutes],
+  ["venue_request_urgent_minutes", cleanVenueRequestUrgentMinutes],
   ["pod_min_advance_days", cleanPodMinAdvanceDays],
   ["pod_booking_cutoff_hours", cleanPodBookingCutoffHours],
   ...HOST_ENGAGEMENT_CLEANED_FIELDS,
@@ -971,6 +992,17 @@ export const settingsService = {
   async getVenueOfferCountersPerSide(): Promise<number> {
     const doc = await AppSettingsModel.findOne({ singleton_key: "app" }).select("venue_offer_max_counters").lean();
     return cleanVenueOfferMaxCounters(doc?.venue_offer_max_counters) / 2;
+  },
+
+  /** How often an unanswered booking request is reminded, and when its countdown turns red. */
+  async getVenueRequestPushSettings(): Promise<{ reminder_minutes: number; urgent_minutes: number }> {
+    const doc = await AppSettingsModel.findOne({ singleton_key: "app" })
+      .select("venue_request_reminder_minutes venue_request_urgent_minutes")
+      .lean();
+    return {
+      reminder_minutes: cleanVenueRequestReminderMinutes(doc?.venue_request_reminder_minutes),
+      urgent_minutes: cleanVenueRequestUrgentMinutes(doc?.venue_request_urgent_minutes),
+    };
   },
 
   /** The platform's Minimum Advance Days for Pod Creation (Pod Settings) — what a host with no override of their own gets. */
@@ -1162,6 +1194,7 @@ export const settingsService = {
       appLinksSha256,
       remotionLicenseKey,
       crmDemoServerUrl,
+      googleServicesJson,
       { serverUrl, partnersUrl },
     ] = await Promise.all([
       getRuntimeEnvValue("GOOGLE_CLIENT_ID"),
@@ -1179,6 +1212,7 @@ export const settingsService = {
       getRuntimeEnvValue("GOOGLE_PLAY_APP_LINKS_SHA256"),
       getRuntimeEnvValue("REMOTION_LICENSE_KEY"),
       getRuntimeEnvValue("CRM_DEMO_SERVER_URL"),
+      getRuntimeEnvValue("FIREBASE_ANDROID_GOOGLE_SERVICES_JSON"),
       getUrlConfigs(),
     ]);
     return {
@@ -1204,6 +1238,8 @@ export const settingsService = {
       crm_demo_server_url: trimTrailingSlash(crmDemoServerUrl.trim()),
       // Public by nature: every "open in the Partner app" link the apps draw.
       partners_url: trimTrailingSlash(partnersUrl),
+      // Public by nature: it ships inside every Android APK.
+      firebase_google_services_json: publicGoogleServicesJson(googleServicesJson),
     };
   },
 

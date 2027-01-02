@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react';
 import { Box, Stack, TextField, useMediaQuery, useTheme } from '@mui/material';
 import ContentCopyRounded from '@mui/icons-material/ContentCopyRounded';
 import OpenInNewRounded from '@mui/icons-material/OpenInNewRounded';
 import PictureAsPdfRounded from '@mui/icons-material/PictureAsPdfRounded';
 import QrCode2Rounded from '@mui/icons-material/QrCode2Rounded';
 import TableRestaurantRounded from '@mui/icons-material/TableRestaurantRounded';
+import { radii } from '@duncit/auth-tokens';
 import { useTranslation } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import type { PublicPageLink } from '@duncit/utils';
@@ -22,14 +22,16 @@ export interface PublishedLinkProps {
   onDownloadTableLabel?: () => void;
   /** Phone only: present where the browser can open its share sheet. */
   onShare?: () => void;
-  /** Phone only: more rows under the downloads. */
-  extraRows?: ReactNode;
 }
 
 /** The QR is a print target first; this size keeps it scannable off a phone screen too. */
 const QR_SIZE = 168;
 
-/** The published link, its QR, and what an owner does with them. */
+/**
+ * The published link, its QR, and what an owner does with them. On a phone this
+ * draws the QR, link, Share, Copy and Open only; the downloads are
+ * PublishedLinkRows, in the card underneath.
+ */
 export function PublishedLinkPanel(props: Readonly<PublishedLinkProps>) {
   const {
     link,
@@ -57,7 +59,7 @@ export function PublishedLinkPanel(props: Readonly<PublishedLinkProps>) {
         alignSelf: { xs: 'center', sm: 'flex-start' },
         border: 1,
         borderColor: 'divider',
-        borderRadius: 1,
+        borderRadius: `${radii.xs}px`,
         bgcolor: 'common.white',
         p: 1,
       }}

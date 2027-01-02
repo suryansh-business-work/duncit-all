@@ -14,7 +14,7 @@ interface Props {
 export default function AskSources({ sources, onOpen }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <Stack role="group" aria-label={t('learning.ask.sourcesLabel')} direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap' }}>
+    <Stack role="group" aria-label={t('learning.ask.sourcesLabel')} direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
       {sources.map((source, index) => {
         const time = formatTutorialDuration(source.start_sec);
         const vars = { title: source.title, time };

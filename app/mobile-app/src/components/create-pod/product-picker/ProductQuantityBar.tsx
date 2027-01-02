@@ -119,7 +119,7 @@ export function ProductQuantityBar({
         </Text>
       )}
 
-      <XStack alignItems="center" gap={10}>
+      <XStack alignItems="center" gap={8}>
         <Text fontSize={13} color={ink}>
           {t('podProduct.quantity')}
         </Text>

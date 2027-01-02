@@ -1,5 +1,6 @@
 import { Linking } from 'react-native';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import type { ChallengeEntry } from '@duncit/utils';
 
 import { AppImage } from '@/components/AppImage';
@@ -29,16 +30,16 @@ export function EntryGallery({ entries, names, canRemove, onRemove, busy }: Read
   const { t } = useTranslation();
   if (!entries.length) return <ToolNote>{t('mweb.challenge.tools.noSubmissions')}</ToolNote>;
   return (
-    <YStack gap={14}>
+    <YStack gap={12}>
       {entries.map((entry) => {
         const name = names.get(entry.competitor_id) ?? '';
         return (
-          <YStack key={entry.id} gap={6} testID={`challenge-entry-${entry.id}`}>
+          <YStack key={entry.id} gap={8} testID={`challenge-entry-${entry.id}`}>
             {entry.media_type === 'IMAGE' ? (
               <AppImage
                 accessibilityLabel={t('mweb.challenge.tools.entryBy', { vars: { name } })}
                 source={{ uri: entry.media_url }}
-                style={{ width: '100%', height: 220, borderRadius: 12 }}
+                style={{ width: '100%', height: 220, borderRadius: radii.xs }}
                 resizeMode="cover"
               />
             ) : (

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fallbackT } from '@duncit/shell';
 import {
   absoluteUrl,
@@ -81,6 +81,11 @@ describe('addresses', () => {
   it('makes a full address from a path', () => {
     expect(absoluteUrl('/p/crm', 'https://learning.test')).toBe('https://learning.test/p/crm');
     expect(absoluteUrl('/p/crm')).toBe(`${globalThis.location.origin}/p/crm`);
+  });
+
+  it('leaves the path as it is where there is no page address to take an origin from', () => {
+    vi.stubGlobal('location', undefined);
+    expect(absoluteUrl('/p/crm')).toBe('/p/crm');
   });
 });
 

@@ -86,7 +86,7 @@ export default function ReportCategoryPicker({
             data-testid={`report-reason-${option.key}`}
             value={option.key}
             control={<Radio size="small" />}
-            sx={{ alignItems: 'flex-start', '& .MuiRadio-root': { pt: 0.75 } }}
+            sx={{ alignItems: 'flex-start', '& .MuiRadio-root': { pt: 1 } }}
             label={
               <Stack sx={{ py: 0.5 }}>
                 <Typography variant="body2">{option.label}</Typography>

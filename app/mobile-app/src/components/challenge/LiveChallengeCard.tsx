@@ -38,7 +38,7 @@ export function LiveChallengeCard({ challengeId, onOpen }: Readonly<Props>) {
   const timer = challenge.tools.find((tool) => tool.input_kind === 'CLOCK');
 
   return (
-    <SurfaceCard gap={10} testID={`live-challenge-${challenge.id}`}>
+    <SurfaceCard gap={8} testID={`live-challenge-${challenge.id}`}>
       <XStack alignItems="center" gap={8}>
         <MaterialIcons name="sports-score" size={20} color={colors.primary} />
         <Text flex={1} fontSize={12} fontWeight="800" color="$muted" textTransform="uppercase">

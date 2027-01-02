@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { useMutation } from '@apollo/client/react';
 import { Alert, Dialog, DialogActions, DialogContent, Stack } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
@@ -16,11 +16,15 @@ import type { HostTicketScanResult, PodCompanionInput, ScanTarget } from '../../
 interface Props {
   pod: ScanTarget | null;
   onClose: () => void;
+  /** Shown under the camera: what else this surface knows about the pod at the door. */
+  details?: ReactNode;
+  /** Called after each scan the server accepted, so a count on show can be read again. */
+  onScanned?: () => void;
 }
 
 /** Camera check-in for one pod: scan a ticket QR, mark the attendee present and
  * show who they are. Stays open so a host can work through a queue at the door. */
-export default function TicketScanDialog({ pod, onClose }: Readonly<Props>) {
+export default function TicketScanDialog({ pod, onClose, details, onScanned }: Readonly<Props>) {
   const { labels } = useHostPodActionsConfig();
   const [result, setResult] = useState<HostTicketScanResult | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
@@ -57,6 +61,7 @@ export default function TicketScanDialog({ pod, onClose }: Readonly<Props>) {
       const outcome: HostTicketScanResult | null = res.data?.hostScanPodTicket ?? null;
       setPendingToken(token);
       setResult(outcome);
+      if (outcome?.ok) onScanned?.();
       // Freshly marked (not a re-scan of someone already in) → confirm it
       // unmissably. A one-line text swap read as "nothing happened".
       if (outcome?.ok && !outcome.already_checked_in) setConfirmed(outcome);
@@ -107,6 +112,8 @@ export default function TicketScanDialog({ pod, onClose }: Readonly<Props>) {
               onCompanions={submit}
             />
           )}
+
+          {details}
         </Stack>
       </DialogContent>
       <DialogActions>

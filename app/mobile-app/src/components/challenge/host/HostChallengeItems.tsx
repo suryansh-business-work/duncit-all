@@ -31,11 +31,11 @@ function CompetitorItems({ tool, competitor, items, actions }: Readonly<Competit
     fireAndForget(actions.item(tool.instance_id, competitor.competitor_id, key, !done.has(key)));
   };
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <Text fontSize={14} fontWeight="600" color="$color">
         {competitor.name}
       </Text>
-      <XStack gap={6} flexWrap="wrap" role="group" aria-label={competitor.name}>
+      <XStack gap={8} flexWrap="wrap" role="group" aria-label={competitor.name}>
         {items.map((item) => (
           <MediumToggle
             key={item.key}

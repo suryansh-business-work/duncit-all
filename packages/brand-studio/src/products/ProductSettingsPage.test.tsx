@@ -5,6 +5,7 @@ import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { GraphQLError } from 'graphql';
 import ProductSettingsPage from './ProductSettingsPage';
+import type { ProductSettingsFrameProps } from './listings.types';
 import { MY_PRODUCT_LISTINGS, UPDATE_PRODUCT_SETTINGS } from './queries';
 import { PRODUCT_LISTING_ACCESS } from './productAccess';
 
@@ -40,6 +41,10 @@ const listingRow = (over: Record<string, unknown> = {}) => ({
   low_stock_alert: 4,
   notify_low_stock: true,
   return_window_days: 3,
+  country_of_origin: '',
+  importer_details: '',
+  warranty_terms: '',
+  return_shipping: '',
   unit_cost: 499,
   commission_pct: 10,
   delivery_target: 'HOST',
@@ -152,7 +157,7 @@ describe('ProductSettingsPage', () => {
         {
           request: {
             query: UPDATE_PRODUCT_SETTINGS,
-            variables: { product_doc_id: 'p1', low_stock_alert: 12, notify_low_stock: false, return_window_days: 3 },
+            variables: { product_doc_id: 'p1', low_stock_alert: 12, notify_low_stock: false, return_window_days: 3, country_of_origin: '', importer_details: '', warranty_terms: '', return_shipping: '' },
           },
           result: (variables) => {
             sent = variables as Record<string, unknown>;
@@ -172,7 +177,7 @@ describe('ProductSettingsPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Save settings' }));
 
     expect(await screen.findByText('Settings saved.')).toBeTruthy();
-    expect(sent).toEqual({ product_doc_id: 'p1', low_stock_alert: 12, notify_low_stock: false, return_window_days: 3 });
+    expect(sent).toEqual({ product_doc_id: 'p1', low_stock_alert: 12, notify_low_stock: false, return_window_days: 3, country_of_origin: '', importer_details: '', warranty_terms: '', return_shipping: '' });
   });
 
   it('opens a listing with no return window on zero days', async () => {
@@ -188,7 +193,7 @@ describe('ProductSettingsPage', () => {
         {
           request: {
             query: UPDATE_PRODUCT_SETTINGS,
-            variables: { product_doc_id: 'p1', low_stock_alert: 4, notify_low_stock: true, return_window_days: 10 },
+            variables: { product_doc_id: 'p1', low_stock_alert: 4, notify_low_stock: true, return_window_days: 10, country_of_origin: '', importer_details: '', warranty_terms: '', return_shipping: '' },
           },
           result: (variables) => {
             sent = variables as Record<string, unknown>;
@@ -203,7 +208,43 @@ describe('ProductSettingsPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Save settings' }));
 
     expect(await screen.findByText('Settings saved.')).toBeTruthy();
-    expect(sent).toEqual({ product_doc_id: 'p1', low_stock_alert: 4, notify_low_stock: true, return_window_days: 10 });
+    expect(sent).toEqual({ product_doc_id: 'p1', low_stock_alert: 4, notify_low_stock: true, return_window_days: 10, country_of_origin: '', importer_details: '', warranty_terms: '', return_shipping: '' });
+  });
+
+  it('sends the origin, importer, warranty and return shipping the brand enters', async () => {
+    let sent: Record<string, unknown> | null = null;
+    const variables = {
+      product_doc_id: 'p1',
+      low_stock_alert: 4,
+      notify_low_stock: true,
+      return_window_days: 3,
+      country_of_origin: 'China',
+      importer_details: 'Acme Imports, Pune',
+      warranty_terms: '1 year on the motor',
+      return_shipping: 'The seller pays',
+    };
+    renderPage(
+      [
+        accessMock(['ECOMM_MANAGER']),
+        {
+          request: { query: UPDATE_PRODUCT_SETTINGS, variables },
+          result: (given) => {
+            sent = given as Record<string, unknown>;
+            return { data: { updateMyProductSettings: listingRow({ country_of_origin: 'China' }) } };
+          },
+        },
+      ],
+      listingRow(),
+    );
+
+    fireEvent.change(await screen.findByLabelText('Country of origin'), { target: { value: ' China ' } });
+    fireEvent.change(screen.getByLabelText('Importer name and address'), { target: { value: 'Acme Imports, Pune' } });
+    fireEvent.change(screen.getByLabelText('Warranty or guarantee'), { target: { value: '1 year on the motor' } });
+    fireEvent.change(screen.getByLabelText('Return shipping cost'), { target: { value: 'The seller pays' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save settings' }));
+
+    expect(await screen.findByText('Settings saved.')).toBeTruthy();
+    expect(sent).toEqual(variables);
   });
 
   it('refuses an absurd threshold and never reaches the server', async () => {
@@ -214,7 +255,7 @@ describe('ProductSettingsPage', () => {
         {
           request: {
             query: UPDATE_PRODUCT_SETTINGS,
-            variables: { product_doc_id: 'p1', low_stock_alert: 1000001, notify_low_stock: true, return_window_days: 3 },
+            variables: { product_doc_id: 'p1', low_stock_alert: 1000001, notify_low_stock: true, return_window_days: 3, country_of_origin: '', importer_details: '', warranty_terms: '', return_shipping: '' },
           },
           result: () => {
             called = true;
@@ -254,7 +295,7 @@ describe('ProductSettingsPage', () => {
         {
           request: {
             query: UPDATE_PRODUCT_SETTINGS,
-            variables: { product_doc_id: 'p1', low_stock_alert: 4, notify_low_stock: true, return_window_days: 3 },
+            variables: { product_doc_id: 'p1', low_stock_alert: 4, notify_low_stock: true, return_window_days: 3, country_of_origin: '', importer_details: '', warranty_terms: '', return_shipping: '' },
           },
           result: { errors: [new GraphQLError('Threshold above stock cap')] },
         },
@@ -275,5 +316,57 @@ describe('ProductSettingsPage', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: 'Back' }));
     expect(await screen.findByText('Products home')).toBeTruthy();
+  });
+});
+
+describe('ProductSettingsPage in an app frame', () => {
+  const Frame = ({ title, formId, children }: ProductSettingsFrameProps) => (
+    <div>
+      <h2>{title}</h2>
+      {children}
+      {formId && (
+        <button type="submit" form={formId}>
+          Own save
+        </button>
+      )}
+    </div>
+  );
+  const renderFramed = (mocks: MockedResponse[]) =>
+    render(
+      <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={mocks}>
+        <MemoryRouter initialEntries={[{ pathname: SETTINGS_URL, state: { product: listingRow() } }]}>
+          <Routes>
+            <Route path={SETTINGS_PATH} element={<ProductSettingsPage Frame={Frame} />} />
+          </Routes>
+        </MemoryRouter>
+      </MockedProvider>,
+    );
+
+  it('saves through the frame’s own button, with no Save of its own', async () => {
+    let sent: Record<string, unknown> | null = null;
+    renderFramed([
+      accessMock(['ECOMM_MANAGER']),
+      {
+        request: {
+          query: UPDATE_PRODUCT_SETTINGS,
+          variables: { product_doc_id: 'p1', low_stock_alert: 4, notify_low_stock: true, return_window_days: 3, country_of_origin: '', importer_details: '', warranty_terms: '', return_shipping: '' },
+        },
+        result: (variables) => {
+          sent = variables as Record<string, unknown>;
+          return { data: { updateMyProductSettings: listingRow() } };
+        },
+      },
+    ]);
+    const save = await screen.findByRole('button', { name: 'Own save' });
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toContain('Alpha Tee');
+    expect(screen.queryByRole('button', { name: 'Save settings' })).toBeNull();
+    fireEvent.click(save);
+    await waitFor(() => expect(sent).not.toBeNull());
+  });
+
+  it('gives the frame nothing to save for a partner without the role', async () => {
+    renderFramed([accessMock(['VENUE_MANAGER'])]);
+    expect(await screen.findByText(PRODUCT_ACCESS_MESSAGE)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Own save' })).toBeNull();
   });
 });

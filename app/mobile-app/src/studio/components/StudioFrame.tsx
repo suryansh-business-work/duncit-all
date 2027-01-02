@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { AppBackground } from '@/components/AppBackground';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { NotificationsBell } from '@/components/notifications';
@@ -29,16 +31,22 @@ export function StudioFrame({ testID, title, leading, bell = true, children }: R
     <YStack flex={1} testID={testID}>
       <AppBackground />
       <SafeAreaView edges={['top']} style={{ flex: 1 }}>
-        <XStack alignItems="center" gap={12} paddingHorizontal={16} paddingVertical={8}>
+        <XStack alignItems="center" gap={12} paddingHorizontal={spacing.screen} paddingVertical={8}>
           {leading}
           {title}
           {bell ? <NotificationsBell /> : null}
         </XStack>
         <RefreshScrollView
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ padding: 16, paddingBottom: bottom }}
+          contentContainerStyle={{
+            padding: spacing.lg,
+            paddingHorizontal: spacing.screen,
+            paddingBottom: bottom,
+          }}
         >
-          <YStack gap={32}>{children}</YStack>
+          <RiseItem index={0}>
+            <YStack gap={spacing.sectionGap}>{children}</YStack>
+          </RiseItem>
         </RefreshScrollView>
       </SafeAreaView>
     </YStack>

@@ -1,3 +1,4 @@
+import QRCode from 'qrcode';
 import { ticketService } from './ticket.service';
 import { walletService } from './wallet/wallet.service';
 import type { GraphQLContext } from '@context';
@@ -9,6 +10,10 @@ const ADMIN_RW = ['SUPER_ADMIN', 'CITY_ADMIN', 'ZONAL_ADMIN', 'FINANCE_MANAGER']
 const TICKETS_TABLE_READ = [...ADMIN_RW, ...consoleReaders('POD')];
 
 export const eventTicketResolvers = {
+  // Only whoever may already read the ticket's token gets here, and the picture holds nothing else.
+  EventTicket: {
+    qr_token_image: (ticket: { qr_token: string }) => QRCode.toDataURL(ticket.qr_token, { width: 512, margin: 4 }),
+  },
   Query: {
     myEventTickets: (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       const u = requireAuth(ctx);

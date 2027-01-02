@@ -1,3 +1,4 @@
+import { StyleSheet } from 'react-native';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 
 import {
@@ -260,11 +261,21 @@ describe('BrandListScreen', () => {
     await openMenu('b2');
     fireEvent.press(screen.getByTestId('brand-action-delete'));
     expect(await screen.findByTestId('deletion-impact')).toHaveTextContent(/3/);
+    // The lists start folded; each opens on its own row.
+    expect(screen.queryByTestId('deletion-orders')).toBeNull();
+    fireEvent.press(screen.getByTestId('deletion-orders-fold'));
+    fireEvent.press(screen.getByTestId('deletion-products-fold'));
     expect(screen.getByTestId('deletion-orders')).toHaveTextContent(/ORD-1/);
     expect(screen.getByTestId('deletion-orders')).toHaveTextContent(/Showing the oldest 2 of 3/);
     expect(screen.getByTestId('deletion-product-paused-p2')).toBeTruthy();
     fireEvent.press(screen.getByTestId('deletion-mode-cancel'));
     expect(screen.getByTestId('deletion-mode-cancel')).toHaveProp('aria-checked', true);
+    // Each way is its own outlined card; only the picked one takes the accent edge.
+    const edge = (id: string) =>
+      StyleSheet.flatten(screen.getByTestId(`deletion-mode-${id}`).props.style);
+    expect(edge('cancel').borderTopWidth).toBe(1);
+    expect(edge('wait').borderTopWidth).toBe(1);
+    expect(edge('cancel').borderTopColor).not.toEqual(edge('wait').borderTopColor);
     fireEvent.changeText(screen.getByTestId('field-reason'), '  Closing the label  ');
     // A day past the window is refused by the shared rule, then one inside it is taken.
     fireEvent.press(screen.getByTestId('deletion-request-date-open'));
@@ -334,7 +345,7 @@ describe('BrandListScreen', () => {
     expect(await screen.findByTestId('deletion-preview-error')).toHaveTextContent(/Preview down/);
     fireEvent.press(screen.getByTestId('deletion-preview-retry'));
     expect(await screen.findByTestId('deletion-impact')).toBeTruthy();
-    expect(screen.queryByTestId('deletion-orders')).toBeNull();
+    expect(screen.queryByTestId('deletion-orders-fold')).toBeNull();
     fireEvent.press(screen.getByTestId('deletion-request-submit'));
     expect(await screen.findByTestId('deletion-request-error')).toHaveTextContent(
       'Already requested',
@@ -356,9 +367,8 @@ describe('BrandListScreen', () => {
     renderWithProviders(<BrandListScreen />);
     await openMenu('b2');
     fireEvent.press(screen.getByTestId('brand-action-delete'));
-    expect(await screen.findByTestId('deletion-orders')).not.toHaveTextContent(
-      /Showing the oldest/,
-    );
+    fireEvent.press(await screen.findByTestId('deletion-orders-fold'));
+    expect(screen.getByTestId('deletion-orders')).not.toHaveTextContent(/Showing the oldest/);
     fireEvent.press(screen.getByTestId('deletion-request-submit'));
     expect(await screen.findByTestId('deletion-request-date-error')).toBeTruthy();
     expect(mockRequest).not.toHaveBeenCalledWith(

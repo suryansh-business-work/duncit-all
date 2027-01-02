@@ -17,20 +17,20 @@ export function ActionButton({
   onDisabledPress,
 }: Readonly<{
   testID: string;
-  icon: IconName;
+  /** A text action has none. */
+  icon?: IconName;
   label: string;
   onPress: () => void;
-  variant?: 'contained' | 'outlined' | 'danger';
+  variant?: 'contained' | 'outlined' | 'text';
   disabled?: boolean;
   /** Runs instead of onPress while disabled — a dead control that says why it
    * is dead beats one that swallows the tap in silence. */
   onDisabledPress?: () => void;
 }>) {
-  const { onPrimary, color, danger, primary } = useThemeColors();
+  const { onPrimary, color, primary } = useThemeColors();
   const contained = variant === 'contained';
-  const labelTint = contained ? onPrimary : color;
-  const iconTint = contained ? onPrimary : primary;
-  const tint = variant === 'danger' ? danger : labelTint;
+  const text = variant === 'text';
+  const tint = contained ? onPrimary : color;
 
   return (
     <XStack
@@ -45,18 +45,24 @@ export function ActionButton({
       }}
       alignItems="center"
       justifyContent="center"
-      gap={6}
-      height={42}
-      paddingHorizontal={14}
+      gap={8}
+      height={text ? 44 : 42}
+      paddingHorizontal={text ? 0 : 14}
       borderRadius={999}
-      borderWidth={contained ? 0 : 1}
-      borderColor={variant === 'danger' ? '$danger' : '$borderColor'}
+      borderWidth={variant === 'outlined' ? 1 : 0}
+      borderColor="$borderColor"
       backgroundColor={contained ? '$primary' : 'transparent'}
       opacity={disabled ? 0.5 : 1}
       pressStyle={PRESS_STYLE.control}
     >
-      <MaterialIcons name={icon} size={16} color={variant === 'danger' ? danger : iconTint} />
-      <Text fontSize={13} fontWeight="600" color={tint}>
+      {icon ? (
+        <MaterialIcons name={icon} size={16} color={contained ? onPrimary : primary} />
+      ) : null}
+      <Text
+        fontSize={text ? 14 : 13}
+        fontWeight={text ? '700' : '600'}
+        color={text ? '$accent' : tint}
+      >
         {label}
       </Text>
     </XStack>

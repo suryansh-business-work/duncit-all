@@ -153,6 +153,11 @@ export interface IAppSettings extends Document {
   /** Counter offers one venue booking may carry in all (Pod Settings), split
    * equally: the host and the venue may each counter half of it. Even, 2-20. */
   venue_offer_max_counters: number;
+  /** Minutes between the phone reminders a venue gets while a booking request
+   * waits for its answer (15-1440); 0 sends no reminders. */
+  venue_request_reminder_minutes: number;
+  /** Minutes left at which the request's countdown turns from yellow to red (1-1440). */
+  venue_request_urgent_minutes: number;
   /** Minimum Advance Days for Pod Creation (Pod Settings): how many calendar
    * days ahead of today a host's new pod must start, 1-30. A host's own
    * override in the Hosts console wins over it. */
@@ -238,6 +243,8 @@ const appSettingsSchema = new Schema<IAppSettings>(
     venue_offer_min_guests_default: { type: Number, default: 8, min: 1, max: 1000 },
     venue_offer_response_hours_default: { type: Number, default: 24, min: 1, max: 720 },
     venue_offer_max_counters: { type: Number, default: 6, min: 2, max: 20 },
+    venue_request_reminder_minutes: { type: Number, default: 60, min: 0, max: 1440 },
+    venue_request_urgent_minutes: { type: Number, default: 60, min: 1, max: 1440 },
     pod_min_advance_days: { type: Number, default: 2, min: 1, max: 30 },
     pod_booking_cutoff_hours: { type: Number, default: 24, min: 1, max: 168 },
     bank_verification_daily_attempts: { type: Number, default: 3, min: 1, max: 10 },
@@ -447,6 +454,8 @@ export interface IBranding extends Document {
   studio_login_slides: Map<string, string[]>;
   /** Each studio app's own login image and video, keyed the same way; none = the picture its build ships with. */
   studio_login_backgrounds: Map<string, LoginBackground>;
+  /** Each studio app's own boot splash, keyed the same way; none = its mark on the brand colour. */
+  studio_splashes: Map<string, StudioSplashMedia>;
   /** The pictures behind the member app's intro slides, in slide order. */
   member_intro_slides: string[];
   /** Festive icon windows; the active one swaps the apps' icons by date. */
@@ -552,6 +561,24 @@ const loginBackgroundSchema = new Schema<LoginBackground>(
   { _id: false },
 );
 
+/** One studio app's boot splash: the phone one, and the one for a wide screen. */
+export interface StudioSplashMedia {
+  splash_url: string;
+  splash_type: string;
+  splash_fold_url: string;
+  splash_fold_type: string;
+}
+
+const studioSplashSchema = new Schema<StudioSplashMedia>(
+  {
+    splash_url: { type: String, default: "" },
+    splash_type: { type: String, default: "IMAGE" },
+    splash_fold_url: { type: String, default: "" },
+    splash_fold_type: { type: String, default: "IMAGE" },
+  },
+  { _id: false },
+);
+
 const brandingSchema = new Schema<IBranding>(
   {
     singleton_key: {
@@ -629,6 +656,7 @@ const brandingSchema = new Schema<IBranding>(
     pod_shop_slider: { type: [podShopSliderMediaSchema], default: [] },
     studio_login_slides: { type: Map, of: [String], default: () => new Map() },
     studio_login_backgrounds: { type: Map, of: loginBackgroundSchema, default: () => new Map() },
+    studio_splashes: { type: Map, of: studioSplashSchema, default: () => new Map() },
     member_intro_slides: { type: [String], default: [] },
     occasional_icons: { type: [occasionalIconSchema], default: [] },
   },

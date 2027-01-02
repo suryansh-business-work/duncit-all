@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { rentalGuestRefundLine, rentalMoney, rentalStatusKey } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
@@ -13,6 +14,7 @@ import { useReloadableQuery } from '@/hooks/useReloadableQuery';
 import { useTranslation } from '@/hooks/useTranslation';
 import { graphqlRequest } from '@/services/graphql.client';
 import { formatDateTime } from '@/utils/date-format';
+import { RiseItem } from '@/animations/RiseItem';
 
 const PAGE_SIZE = 20;
 
@@ -76,7 +78,12 @@ export function MyRentedItemsScreen() {
     <StackScreen title={t('venueRentals.guest.historyTitle')} testID="rented-items-screen">
       <RefreshScrollView
         flex={1}
-        contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 32 }}
+        contentContainerStyle={{
+          paddingTop: spacing.sm,
+          paddingHorizontal: spacing.screen,
+          gap: spacing.cardGap,
+          paddingBottom: spacing.xxl,
+        }}
       >
         {failed && !rows ? (
           <YStack gap={8}>
@@ -97,8 +104,10 @@ export function MyRentedItemsScreen() {
             testID="rented-items-empty"
           />
         ) : null}
-        {(rows ?? []).map((row) => (
-          <RentalRow key={row.id} row={row} />
+        {(rows ?? []).map((row, index) => (
+          <RiseItem key={row.id} index={index}>
+            <RentalRow row={row} />
+          </RiseItem>
         ))}
         {rows && rows.length >= limit ? (
           <DuncitButton

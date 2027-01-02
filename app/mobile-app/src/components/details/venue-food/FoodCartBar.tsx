@@ -3,6 +3,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { formatFoodMoney, type FoodCartPrice } from '@duncit/utils';
 
+import { RollingNumber } from '@/animations/RollingNumber';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -50,9 +51,9 @@ export function FoodCartBar({ price, currency, onOpen }: Readonly<Props>) {
         }
         onPress={onOpen}
         alignItems="center"
-        gap={10}
+        gap={8}
         minHeight={HEIGHT}
-        paddingHorizontal={18}
+        paddingHorizontal={16}
         borderRadius={999}
         backgroundColor="$primary"
         shadowColor="$shadowColor"
@@ -68,9 +69,14 @@ export function FoodCartBar({ price, currency, onOpen }: Readonly<Props>) {
               ? t('mweb.cartControl.foodCartOne')
               : t('mweb.cartControl.foodCartMany', { vars: { count } })}
           </Text>
-          <Text testID="food-cart-bar-total" fontSize={12} fontWeight="600" color="$onPrimary">
-            {total}
-          </Text>
+          <RollingNumber
+            testID="food-cart-bar-total"
+            value={total}
+            fontSize={12}
+            lineHeight={16}
+            fontWeight="600"
+            color="$onPrimary"
+          />
         </YStack>
       </XStack>
     </YStack>

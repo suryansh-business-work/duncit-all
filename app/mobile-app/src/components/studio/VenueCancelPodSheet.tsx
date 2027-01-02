@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 import { venueCancelPenaltyHeadline, type VenueCancelPodResult } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
@@ -72,32 +72,31 @@ function CancelPodDialog({ pod, onClose, onCancelled }: Readonly<Props>) {
 
   const dismiss = busy ? undefined : onClose;
   const footer = (
-    <XStack gap={10}>
-      <YStack flex={1}>
-        <DuncitButton
-          testID="venue-cancel-pod-keep"
-          label={t('mweb.venuePods.keepPod')}
-          onPress={onClose}
-          variant="ghost"
-          tone="neutral"
-          fullWidth
-          disabled={busy}
-        />
-      </YStack>
-      <YStack flex={1}>
-        <DuncitButton
-          testID="venue-cancel-pod-confirm"
-          label={busy ? t('mweb.venuePods.cancelling') : t('mweb.venuePods.cancelPod')}
-          onPress={() => {
-            submit().catch(() => undefined);
-          }}
-          tone="danger"
-          fullWidth
-          disabled={busy}
-          loading={busy}
-        />
-      </YStack>
-    </XStack>
+    <YStack gap={8}>
+      <DuncitButton
+        testID="venue-cancel-pod-confirm"
+        label={busy ? t('mweb.venuePods.cancelling') : t('mweb.venuePods.cancelPod')}
+        onPress={() => {
+          submit().catch(() => undefined);
+        }}
+        variant="outline"
+        tone="danger"
+        size="lg"
+        fullWidth
+        disabled={busy}
+        loading={busy}
+      />
+      <DuncitButton
+        testID="venue-cancel-pod-keep"
+        label={t('mweb.venuePods.keepPod')}
+        onPress={onClose}
+        variant="outline"
+        tone="neutral"
+        size="lg"
+        fullWidth
+        disabled={busy}
+      />
+    </YStack>
   );
 
   return (

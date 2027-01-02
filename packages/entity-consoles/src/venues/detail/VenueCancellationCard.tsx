@@ -30,7 +30,7 @@ function PolicyBody({ policy, t }: Readonly<{ policy: Cancellation; t: Translate
     );
   }
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       {tiers.map((tier) => (
         <Typography key={`${tier.hours_before}-${tier.charge_type}`} variant="body2">
           {tierLine(tier, t)}

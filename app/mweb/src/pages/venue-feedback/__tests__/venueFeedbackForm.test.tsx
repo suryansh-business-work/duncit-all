@@ -39,6 +39,20 @@ beforeEach(() => {
 });
 
 describe('VenueFeedbackForm', () => {
+  it('draws every category star a full touch target tall', () => {
+    renderForm();
+    const icon = document.querySelector('[data-testid="venue-feedback-category-SERVICE"] .MuiRating-icon');
+    expect(icon).toHaveStyle({ minHeight: '44px' });
+  });
+
+  it('pins Send, with a failure beside it, to the foot of the page', () => {
+    renderForm({ error: 'Down' });
+    const bar = screen.getByTestId('venue-feedback-send-bar');
+    expect(bar).toContainElement(screen.getByTestId('venue-feedback-submit'));
+    expect(bar).toContainElement(screen.getByTestId('venue-feedback-error'));
+    expect(screen.getByTestId('venue-feedback-form')).toContainElement(bar);
+  });
+
   it('needs the overall stars before it sends, and says so', async () => {
     const props = renderForm();
     fireEvent.click(screen.getByTestId('venue-feedback-submit'));

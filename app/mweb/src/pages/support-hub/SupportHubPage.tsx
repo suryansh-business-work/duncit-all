@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@apollo/client/react';
-import { Alert, Box, Skeleton, Stack } from '@mui/material';
+import { Alert, Skeleton, Stack } from '@mui/material';
 import { SUPPORT_FLAGS, supportFlagReader, visibleSupportSections } from '@duncit/utils';
 import SupportShell from './SupportShell';
-import SupportSectionCard from './SupportSectionCard';
+import MoreWays from './MoreWays';
 import FaqSearch from './FaqSearch';
 import FrequentlyAsked from './FrequentlyAsked';
 import SupportTopics from './SupportTopics';
@@ -13,7 +13,7 @@ import { SUPPORT_SECTIONS } from './sections';
 import { PUBLIC_FAQ_GROUPS, type FaqGroup, type FaqItem } from './faqQueries';
 import { useTranslation } from '../../i18n/useTranslation';
 import TwoToneHeading from '../../components/TwoToneHeading';
-import SectionHeader from '../../components/SectionHeader';
+import { PINNED_BAR_ROOM } from '../../components/PinnedBottomBar';
 import { usePublicFeatureFlags } from '../../hooks/useFeatureFlag';
 
 const TOP_FAQ_COUNT = 6;
@@ -30,10 +30,11 @@ export default function SupportHubPage() {
   const groups: FaqGroup[] = data?.publicFaqGroups ?? [];
   const topFaqs = useMemo(() => groups.flatMap((g) => g.faqs).slice(0, TOP_FAQ_COUNT), [groups]);
   const searching = query.trim().length > 0;
+  const liveOn = isOn(SUPPORT_FLAGS.LIVE_CHAT);
 
   return (
     <SupportShell title={t('mweb.support.support')} backTo="/">
-      <Stack data-testid="support-hub-page" spacing={3}>
+      <Stack data-testid="support-hub-page" spacing={3} sx={{ pb: liveOn ? PINNED_BAR_ROOM : 0 }}>
         <Stack spacing={2}>
           {/* eslint-disable-next-line jsx-a11y/heading-has-content -- false positive: TwoToneHeading renders its lead prop as the heading text */}
           <TwoToneHeading
@@ -60,16 +61,9 @@ export default function SupportHubPage() {
           </>
         )}
 
-        {isOn(SUPPORT_FLAGS.LIVE_CHAT) && <StartConversation />}
+        <MoreWays sections={visibleSupportSections(MORE_WAYS, isOn)} />
 
-        <Stack spacing={1.5}>
-          <SectionHeader testId="support-more-ways-header" title={t('mweb.supportHub.moreWaysToReachUs')} />
-          <Box sx={{ display: 'grid', gap: 1.5, gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
-            {visibleSupportSections(MORE_WAYS, isOn).map((section) => (
-              <SupportSectionCard key={section.key} section={section} />
-            ))}
-          </Box>
-        </Stack>
+        {liveOn && <StartConversation />}
       </Stack>
 
       <FaqAnswerDialog faq={selected} onClose={() => setSelected(null)} />

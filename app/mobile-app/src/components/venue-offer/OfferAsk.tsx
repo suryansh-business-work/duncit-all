@@ -33,7 +33,7 @@ export function OfferAsk({ offerings, note, by }: Readonly<AskProps>) {
             {pointsLabel}
           </Text>
           {points.map((point) => (
-            <XStack key={point} gap={6} alignItems="flex-start">
+            <XStack key={point} gap={8} alignItems="flex-start">
               <MaterialIcons name="check" size={14} color={muted} aria-hidden />
               <Text flex={1} fontSize={13} color="$color">
                 {point}
@@ -66,7 +66,7 @@ export function OfferAnswerBy({ at }: Readonly<{ at: string | null | undefined }
   if (!at) return null;
 
   return (
-    <XStack gap={6} alignItems="center" testID="offer-answer-by">
+    <XStack gap={8} alignItems="center" testID="offer-answer-by">
       <MaterialIcons name="schedule" size={16} color={muted} aria-hidden />
       <Text fontSize={12} fontWeight="700" color="$muted">
         {t('availability.offers.answerBy', { vars: { date: formatDateTime(at) } })}

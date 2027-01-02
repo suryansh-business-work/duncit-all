@@ -6,6 +6,7 @@ import { useTranslation } from '@duncit/app-settings';
 import { ReleaseKindChip } from '../ReleaseStatusChip';
 import { money } from '../../pod-finance-page/queries';
 import type { PaymentReleaseRow } from '../queries';
+import CommissionInvoiceDownload from './CommissionInvoiceDownload';
 
 interface Props {
   releases: readonly PaymentReleaseRow[];
@@ -53,6 +54,9 @@ export default function ReleasePayoutList({ releases, symbol, onReview }: Readon
                 {t('finance.paymentRelease.fundingNoteRecorded', { vars: { note: release.shortfall_funding_note } })}
               </Typography>
             )}
+            {release.commission_invoice_no && (
+              <CommissionInvoiceDownload releaseDocId={release.id} invoiceNo={release.commission_invoice_no} />
+            )}
           </Stack>
           <Stack sx={{ alignItems: { sm: 'flex-end' } }}>
             <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
@@ -61,6 +65,11 @@ export default function ReleasePayoutList({ releases, symbol, onReview }: Readon
             {release.status === 'APPROVED' && release.approved_amount != null && (
               <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                 {t('finance.paymentRelease.approvedAmount')}: {money(symbol, release.approved_amount)}
+              </Typography>
+            )}
+            {release.commission_gst_deducted > 0 && (
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                {t('finance.paymentRelease.commissionGstDeducted')}: {money(symbol, release.commission_gst_deducted)}
               </Typography>
             )}
           </Stack>

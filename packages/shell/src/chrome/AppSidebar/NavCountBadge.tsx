@@ -31,7 +31,7 @@ const pillSx = (theme: Theme) => ({
   justifyContent: 'center',
   minWidth: tokens.size.icon.md,
   height: tokens.size.icon.md,
-  px: 0.625,
+  px: 1,
   borderRadius: `${tokens.radius.lg}px`,
   bgcolor: 'error.main',
   color: 'error.contrastText',

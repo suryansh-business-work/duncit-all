@@ -18,7 +18,7 @@ export function PriceLine({ priced }: Readonly<{ priced: Priced }>) {
   return (
     <Box aria-live="polite">
       <Stack direction="row" useFlexGap sx={{ alignItems: 'baseline', flexWrap: 'wrap', gap: '12px' }}>
-        <Typography sx={{ fontWeight: 600, fontSize: '2.25rem', lineHeight: 1 }}>{money(priced.price)}</Typography>
+        <Typography sx={{ fontWeight: 600, fontSize: { xs: '2.25rem', md: '2.5rem' }, lineHeight: 1 }}>{money(priced.price)}</Typography>
         <Mrp price={priced.price} mrp={priced.mrp} />
       </Stack>
       <PriceDrop pct={priced.discount_pct} lowest={priced.lowest_price_30d} />

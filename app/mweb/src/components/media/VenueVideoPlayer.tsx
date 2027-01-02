@@ -1,8 +1,8 @@
 import { Box, Link, Stack } from '@mui/material';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import { radii } from '@duncit/auth-tokens';
 import type { VenueVideo } from '@duncit/forms/schemas';
 import { useTranslation } from '../../i18n/useTranslation';
-import { RADIUS } from '../../theme';
 
 interface Props {
   video: VenueVideo;
@@ -15,7 +15,7 @@ const FRAME_SX = {
   width: '100%',
   aspectRatio: '16 / 9',
   border: 0,
-  borderRadius: `${RADIUS.base}px`,
+  borderRadius: `${radii.xs}px`,
   overflow: 'hidden',
   bgcolor: 'common.black',
   display: 'block',

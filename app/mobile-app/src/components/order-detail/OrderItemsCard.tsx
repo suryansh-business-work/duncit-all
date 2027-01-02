@@ -1,8 +1,12 @@
+import type { ReactNode } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
-import { formatMoney } from '@duncit/utils';
+import { radii } from '@duncit/auth-tokens';
+import { formatMoney, type ReportableLine } from '@duncit/utils';
 
+import { RollingNumber } from '@/animations/RollingNumber';
 import { AppImage } from '@/components/AppImage';
+import { BrandLineGroups } from '@/components/pod-history/BrandLineGroups';
 import { OrderPaymentMethod } from '@/generated/graphql/graphql';
 import type { OrderDetail } from '@/hooks/useOrderDetail';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -19,16 +23,28 @@ function Row({
       <Text fontSize={13} fontWeight={strong ? '700' : '400'} color={strong ? '$color' : '$muted'}>
         {label}
       </Text>
-      <Text
-        fontSize={13}
-        fontWeight={strong ? '700' : '600'}
-        color="$color"
-        testID={testID}
-        flexShrink={1}
-        textAlign="right"
-      >
-        {value}
-      </Text>
+      {/* Only the total is strong: its digits roll. */}
+      {strong ? (
+        <RollingNumber
+          testID={testID}
+          value={value}
+          fontSize={13}
+          lineHeight={18}
+          fontWeight="700"
+          color="$color"
+        />
+      ) : (
+        <Text
+          fontSize={13}
+          fontWeight="600"
+          color="$color"
+          testID={testID}
+          flexShrink={1}
+          textAlign="right"
+        >
+          {value}
+        </Text>
+      )}
     </XStack>
   );
 }
@@ -38,58 +54,63 @@ function Row({
  * price, then the bill — items, delivery, any discount or coins, the total,
  * and how it was paid. RN twin of mWeb's order-detail-page/OrderItemsCard.
  */
-export function OrderItemsCard({ order }: Readonly<{ order: OrderDetail }>) {
+export function OrderItemsCard({
+  order,
+  lineAction,
+}: Readonly<{ order: OrderDetail; lineAction?: (line: ReportableLine) => ReactNode }>) {
   const { t } = useTranslation();
   const { muted } = useThemeColors();
   const money = (amount: number) => formatMoney(amount, { symbol: order.currency_symbol });
   const cod = order.payment_method === OrderPaymentMethod.Cod;
 
   return (
-    <YStack gap={10} testID="order-items">
+    <YStack gap={8} testID="order-items">
       <Text role="heading" fontSize={14} fontWeight="700" color="$color">
         {t('mweb.orderDetail.items')}
       </Text>
-      {order.line_items.map((line) => (
-        <XStack
-          key={`${line.product_id}-${line.variant_id || 'base'}`}
-          gap={10}
-          alignItems="center"
-        >
-          {line.image_url ? (
-            <AppImage
-              source={{ uri: line.image_url }}
-              style={{ width: 48, height: 48, borderRadius: 8 }}
-            />
-          ) : (
-            <YStack
-              width={48}
-              height={48}
-              borderRadius={8}
-              backgroundColor="$soft"
-              alignItems="center"
-              justifyContent="center"
-            >
-              <MaterialIcons name="shopping-bag" size={20} color={muted} />
-            </YStack>
-          )}
-          <YStack flex={1}>
-            <Text fontSize={13} fontWeight="600" color="$color">
-              {line.name}
-              {line.variant_label ? ` — ${line.variant_label}` : ''}
-            </Text>
-            <Text fontSize={11.5} color="$muted">
-              {t('mweb.orderDetail.qtyPrice', {
-                vars: { qty: String(line.qty), price: money(line.unit_cost) },
-              })}
-            </Text>
+      <BrandLineGroups
+        lines={order.line_items}
+        renderLine={(line) => (
+          <YStack key={`${line.product_id}-${line.variant_id || 'base'}`} gap={4}>
+            <XStack gap={8} alignItems="center">
+              {line.image_url ? (
+                <AppImage
+                  source={{ uri: line.image_url }}
+                  style={{ width: 48, height: 48, borderRadius: radii.xs }}
+                />
+              ) : (
+                <YStack
+                  width={48}
+                  height={48}
+                  borderRadius={radii.xs}
+                  backgroundColor="$soft"
+                  alignItems="center"
+                  justifyContent="center"
+                >
+                  <MaterialIcons name="shopping-bag" size={20} color={muted} />
+                </YStack>
+              )}
+              <YStack flex={1}>
+                <Text fontSize={13} fontWeight="600" color="$color">
+                  {line.name}
+                  {line.variant_label ? ` — ${line.variant_label}` : ''}
+                </Text>
+                <Text fontSize={11.5} color="$muted">
+                  {t('mweb.orderDetail.qtyPrice', {
+                    vars: { qty: String(line.qty), price: money(line.unit_cost) },
+                  })}
+                </Text>
+              </YStack>
+              <Text fontSize={13} fontWeight="700" color="$color">
+                {money(line.gross)}
+              </Text>
+            </XStack>
+            {lineAction ? <YStack alignSelf="flex-end">{lineAction(line)}</YStack> : null}
           </YStack>
-          <Text fontSize={13} fontWeight="700" color="$color">
-            {money(line.gross)}
-          </Text>
-        </XStack>
-      ))}
+        )}
+      />
       <YStack height={1} backgroundColor="$borderColor" />
-      <YStack gap={6} testID="order-price">
+      <YStack gap={8} testID="order-price">
         <Text role="heading" fontSize={14} fontWeight="700" color="$color">
           {t('mweb.orderDetail.priceDetails')}
         </Text>
@@ -120,7 +141,7 @@ export function OrderItemsCard({ order }: Readonly<{ order: OrderDetail }>) {
           />
         ) : null}
         <Row
-          label={t('mweb.orderDetail.totalPaid')}
+          label={t('mweb.podShopOrders.orderTotal')}
           value={money(order.total)}
           strong
           testID="order-total"

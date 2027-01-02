@@ -27,16 +27,18 @@ export function ReferredRow({
         justifyContent="center"
         backgroundColor="$soft"
       >
-        <Text fontSize={16} fontWeight="600" color="$color">
+        <Text fontSize={16} fontWeight="600" color="$accent">
           {name.charAt(0).toUpperCase()}
         </Text>
       </YStack>
-      <Text flex={1} fontSize={14} fontWeight="500" color="$color" numberOfLines={1}>
-        {name}
-      </Text>
-      <Text fontSize={12} color="$muted">
-        {formatRelative(entry.referred_at)} ago
-      </Text>
+      <YStack flex={1} minWidth={0}>
+        <Text fontSize={14} fontWeight="600" color="$color" numberOfLines={1}>
+          {name}
+        </Text>
+        <Text fontSize={12} color="$muted">
+          {formatRelative(entry.referred_at)} ago
+        </Text>
+      </YStack>
     </XStack>
   );
 }

@@ -8,6 +8,7 @@ import type { ShipmentDocument } from '@modules/commerce/shiprocket/shiprocket.s
 import { cancelPodShopOrder, retryOrderRefund } from './productOrder.cancel';
 import type { TableQueryInput } from '@utils/table-query';
 import { brandProductOrderService, type ShipToInput } from './productOrder.brand';
+import { loadBrandName } from './productOrder.loaders';
 
 const OPS_RW = ['SUPER_ADMIN', 'CITY_ADMIN', 'PRODUCTS_MANAGER', 'FINANCE_MANAGER'];
 // Cancelling sends money back — the Products team and Finance only.
@@ -16,6 +17,9 @@ const CANCEL_RW = ['SUPER_ADMIN', 'PRODUCTS_MANAGER', 'FINANCE_MANAGER'];
 const USER_ORDERS_READ = ['SUPER_ADMIN', 'CITY_ADMIN', 'ZONAL_ADMIN', 'FINANCE_MANAGER', 'PRODUCTS_MANAGER'];
 
 export const productOrderResolvers = {
+  OrderLineItem: {
+    brand_name: (line: { brand_id?: IdLike }, _a: unknown, ctx: GraphQLContext) => loadBrandName(ctx, line.brand_id),
+  },
   ProductOrder: {
     pod: (parent: { pod_id?: IdLike }, _a: unknown, ctx: GraphQLContext) => loadPodSummary(ctx, parent.pod_id),
   },

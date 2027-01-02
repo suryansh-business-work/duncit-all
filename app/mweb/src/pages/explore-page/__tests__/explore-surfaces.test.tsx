@@ -33,6 +33,7 @@ import ExploreActionRail, { railLayout, type ExploreAction } from '../ExploreAct
 import ExploreFilterSheet from '../ExploreFilterSheet';
 import ExplorePodOverlay from '../ExplorePodOverlay';
 import type { ExploreFilters } from '../exploreFilters';
+import { isAnimated } from '../../../components/motion/__tests__/isAnimated';
 
 const testTheme = createTheme();
 
@@ -143,6 +144,12 @@ describe('ExploreActionRail', () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
+  it('brings its actions in one after another', () => {
+    const { getByTestId } = wrap(<ExploreActionRail actions={[action('like'), action('share')]} />);
+
+    expect(isAnimated(getByTestId('explore-action-rail').firstElementChild as Element)).toBe(true);
+  });
+
   it('renders a reel with no actions at all', () => {
     expect(wrap(<ExploreActionRail actions={[]} />).container).toBeDefined();
   });
@@ -173,6 +180,16 @@ describe('ExplorePodOverlay', () => {
     expect(container.textContent).toContain('Sunday Badminton');
     expect(container.textContent).toContain('Sunset Club');
     expect(container.textContent).toContain('₹250');
+  });
+
+  it('brings its words in on entry and still takes taps on them', () => {
+    const { getByTestId } = overlay();
+    const title = getByTestId('explore-pod-title');
+
+    // The overlay itself lets a tap fall through to the reel; its words do not.
+    expect(getComputedStyle(title.parentElement as Element).pointerEvents).toBe('none');
+    expect(getComputedStyle(title).pointerEvents).toBe('auto');
+    expect(isAnimated(title)).toBe(true);
   });
 
   it('says Free rather than a zero price', () => {

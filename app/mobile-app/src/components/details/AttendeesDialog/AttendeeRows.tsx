@@ -22,7 +22,7 @@ export function AttendeeRow({
       onPress={onPress}
       alignItems="center"
       gap={12}
-      padding={10}
+      padding={8}
       borderRadius={12}
       pressStyle={{ opacity: 0.8, backgroundColor: '$soft' }}
     >
@@ -57,8 +57,8 @@ export function AttendeeRow({
         <YStack
           borderRadius={999}
           backgroundColor="$accent"
-          paddingHorizontal={10}
-          paddingVertical={3}
+          paddingHorizontal={8}
+          paddingVertical={4}
         >
           <Text fontSize={11} fontWeight="600" color="$onPrimary">
             {t('mweb.podDetails.host')}
@@ -83,7 +83,7 @@ export function SpotFillRowItem({
       onPress={onPress}
       alignItems="center"
       gap={12}
-      padding={10}
+      padding={8}
       borderRadius={12}
       pressStyle={{ opacity: 0.8, backgroundColor: '$soft' }}
     >

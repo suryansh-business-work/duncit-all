@@ -13,6 +13,7 @@ import {
 } from '@duncit/earn';
 import { useFeatureFlag } from '../../hooks/useFeatureFlag';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** "Earn with Duncit" — the shared journey cards (@duncit/earn) with mWeb's
  * page chrome and navigation: surveys and every
@@ -41,7 +42,7 @@ export default function EarnPage() {
     <Stack
       data-testid="earn-page"
       spacing={1.5}
-      sx={{ maxWidth: 720, mx: 'auto', width: '100%', px: 2, py: 1, pb: { xs: 10, sm: 8 } }}
+      sx={{ maxWidth: 720, mx: 'auto', width: '100%', pb: { xs: 10, sm: 8 }, ...RISE_CHILDREN_SX }}
     >
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
         <DuncitRoundButton

@@ -1,6 +1,8 @@
 import { fireEvent, screen } from '@testing-library/react-native';
+import { ScrollView } from 'react-native';
 
 import { FeedbackForm } from '@/components/support/FeedbackForm';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { renderWithProviders } from '@/utils/test-utils';
 
 describe('FeedbackForm', () => {
@@ -24,6 +26,20 @@ describe('FeedbackForm', () => {
     fireEvent.press(screen.getByTestId('feedback-submit'));
     expect(screen.getByTestId('feedback-error')).toBeOnTheScreen();
     expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('pins Submit under the scroll, which keeps room for the measured bar', () => {
+    renderWithProviders(<FeedbackForm errorMessage="server unavailable" onSubmit={jest.fn()} />);
+    const bar = screen.getByTestId('feedback-send-bar');
+    expect(bar).toContainElement(screen.getByTestId('feedback-submit'));
+    expect(bar).toContainElement(screen.getByTestId('feedback-error'));
+    expect(screen.getByTestId('feedback-form')).not.toContainElement(
+      screen.getByTestId('feedback-submit'),
+    );
+    fireEvent(bar, 'layout', { nativeEvent: { layout: { height: 120 } } });
+    expect(
+      screen.UNSAFE_getAllByType(ScrollView)[0]?.props.contentContainerStyle.paddingBottom,
+    ).toBe(PAGE_CONTENT.paddingBottom + 120);
   });
 
   it('lets the user pick a different category', () => {

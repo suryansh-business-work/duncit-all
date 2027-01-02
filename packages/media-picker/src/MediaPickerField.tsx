@@ -3,6 +3,7 @@ import { Box, InputAdornment, Stack, TextField, Tooltip, Typography } from '@mui
 import ImageIcon from '@mui/icons-material/Image';
 import PhotoCameraIcon from '@mui/icons-material/PhotoCamera';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import MediaPickerDialog from './MediaPickerDialog';
 
@@ -136,7 +137,7 @@ export default function MediaPickerField({
               width: 64,
               height: 64,
               objectFit: 'cover',
-              borderRadius: 1,
+              borderRadius: `${radii.xs}px`,
               bgcolor: 'action.hover',
             }}
           />

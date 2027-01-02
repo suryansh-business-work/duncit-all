@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { ProductDialogs } from '@/components/brand-products/ProductDialogs';
 import { ProductRow } from '@/components/brand-products/ProductRow';
@@ -10,14 +10,14 @@ import { useProductActions } from '@/components/brand-products/useProductActions
 import { DeskBody } from '@/components/brand-studio/DeskBody';
 import { DeskNotice } from '@/components/brand-studio/DeskNotice';
 import { DeskPager } from '@/components/brand-studio/DeskPager';
+import { DeskPrimaryAction } from '@/components/brand-studio/DeskPrimaryAction';
 import { DeskSearch } from '@/components/brand-studio/DeskSearch';
-import { DuncitButton } from '@/components/DuncitButton';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useBrandProducts } from '@/hooks/useBrandProducts';
+import { useMeasuredHeight } from '@/hooks/useMeasuredHeight';
 import { useRefetchOnFocus } from '@/hooks/useRefetchOnFocus';
-import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 import { fireAndForget } from '@/utils/fire-and-forget';
@@ -34,7 +34,7 @@ const SAVED_NOTICE = {
  */
 export function BrandProductsScreen() {
   const { t } = useTranslation();
-  const { onPrimary } = useThemeColors();
+  const barRoom = useMeasuredHeight();
   const { brandId, notice } = useRoute<RouteProp<RootStackParamList, 'BrandProducts'>>().params;
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const desk = useBrandProducts(brandId);
@@ -60,26 +60,22 @@ export function BrandProductsScreen() {
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48 + barRoom.height,
+        }}
       >
         <YStack gap={16}>
-          <Text fontSize={13} color="$muted">
-            {t('partners.listProductsPage.productsIntro')}
-          </Text>
-          <XStack>
-            <DuncitButton
-              label={t('partners.listProductsPage.addProduct')}
-              icon={<MaterialIcons name="add" size={18} color={onPrimary} />}
-              testID="brand-products-add"
-              onPress={() => navigation.navigate('BrandProductEditor', { brandId })}
-            />
-          </XStack>
           <DeskSearch
             value={desk.search}
             onChange={desk.setSearch}
             label={t('partners.listProductsPage.searchListings')}
             testID="brand-products-search"
           />
+          <Text fontSize={13} color="$muted">
+            {t('partners.listProductsPage.productsIntro')}
+          </Text>
           <DeskNotice notice={desk.notice} testID="brand-products-notice" />
           <DeskBody
             isLoading={desk.isLoading}
@@ -90,13 +86,9 @@ export function BrandProductsScreen() {
             onRetry={desk.reload}
             testID="brand-products"
           >
-            <SurfaceCard padding={0} paddingVertical={4} overflow="hidden">
-              {desk.rows.map((product, index) => (
-                <YStack
-                  key={product.id}
-                  borderTopWidth={index === 0 ? 0 : 1}
-                  borderColor="$borderColor"
-                >
+            <YStack gap={spacing.cardGap} testID="brand-products-list">
+              {desk.rows.map((product) => (
+                <SurfaceCard key={product.id} padding={0} overflow="hidden">
                   <ProductRow
                     product={product}
                     request={desk.deletionFor(product)}
@@ -109,9 +101,9 @@ export function BrandProductsScreen() {
                       fireAndForget(desk.saveQuantity(product, quantity))
                     }
                   />
-                </YStack>
+                </SurfaceCard>
               ))}
-            </SurfaceCard>
+            </YStack>
             <DeskPager
               page={desk.page}
               pages={desk.pages}
@@ -121,6 +113,12 @@ export function BrandProductsScreen() {
           </DeskBody>
         </YStack>
       </RefreshScrollView>
+      <DeskPrimaryAction
+        label={t('partners.listProductsPage.addProduct')}
+        testID="brand-products-add"
+        onLayout={barRoom.onLayout}
+        onPress={() => navigation.navigate('BrandProductEditor', { brandId })}
+      />
       <ProductDialogs desk={desk} actions={actions} />
     </StackScreen>
   );

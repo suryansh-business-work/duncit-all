@@ -47,7 +47,7 @@ export function EvidenceOptions({ control, onSwitch }: Readonly<Props>) {
                 onSwitch();
               }}
               alignItems="center"
-              gap={10}
+              gap={8}
               padding={12}
               borderRadius={14}
               borderWidth={1}

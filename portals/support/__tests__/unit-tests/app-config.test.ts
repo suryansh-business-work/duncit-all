@@ -29,6 +29,7 @@ describe('Duncit Support app config', () => {
       '/callbacks',
       '/tickets',
       '/live-chat',
+      'E-commerce',
       'FAQs',
       'Learnings',
       '/mail-automation',
@@ -36,6 +37,12 @@ describe('Duncit Support app config', () => {
       '/slack-alerts',
     ]);
     expect(appConfig.nav.find((n) => n.to === '/')?.label).toBe('Dashboard');
+  });
+
+  it('nests the E-commerce overview and item issues under one non-linking group', () => {
+    const ecommerce = appConfig.nav.find((n) => n.label === 'E-commerce');
+    expect(ecommerce?.to).toBeUndefined();
+    expect(ecommerce?.children?.map((child) => child.to)).toEqual(['/ecommerce', '/ecommerce/issues']);
   });
 
   it('nests all three FAQ screens under one non-linking group', () => {

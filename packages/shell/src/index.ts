@@ -334,3 +334,11 @@ export {
   type ChatVoice,
   type ChatVoiceBox,
 } from './chat-voice';
+
+export {
+  DarkPatternAuditForm,
+  type DarkPatternAudit,
+  type DarkPatternAuditFormProps,
+  type DarkPatternAuditInput,
+  type DarkPatternAuditKeys,
+} from './dark-pattern-audit';

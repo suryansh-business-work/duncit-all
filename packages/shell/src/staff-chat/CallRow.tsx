@@ -78,7 +78,7 @@ export default function CallRow({ call, meId, formats, onPlay }: Readonly<Props>
         sx={{
           alignItems: "center",
           px: 1.5,
-          py: 0.75,
+          py: 1,
           borderRadius: 4,
           bgcolor: 'action.hover',
           maxWidth: '90%'

@@ -40,7 +40,7 @@ export default function VoiceTab({ project }: Readonly<Props>) {
       ) : (
         <List dense disablePadding aria-label={t('ai.reels.voice.generatedTitle')} data-testid="reel-voice-list">
           {generated.map((asset) => (
-            <ListItem key={asset.id} sx={{ display: 'block', py: 0.75 }} data-testid={`reel-voice-${asset.id}`}>
+            <ListItem key={asset.id} sx={{ display: 'block', py: 1 }} data-testid={`reel-voice-${asset.id}`}>
               <ListItemText
                 primary={asset.name}
                 secondary={asset.duration_ms > 0 ? formatReelDuration(asset.duration_ms) : undefined}

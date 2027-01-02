@@ -5,6 +5,7 @@ import { Alert, Stack } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import type { GrievanceSupportTicketOption } from '@duncit/utils';
 import RhfTextField from '../components/RhfTextField';
+import PinnedBottomBar from '../../components/PinnedBottomBar';
 import SupportTicketField from './SupportTicketField';
 import { useTranslation } from '../../i18n/useTranslation';
 import { buildGrievanceSchema, grievanceDefaults, type GrievanceValues } from './grievance.types';
@@ -115,16 +116,21 @@ export default function GrievanceForm({
           minRows={4}
         />
         <SupportTicketField control={control} options={tickets} loading={ticketsLoading} />
-        {submitError && <Alert data-testid="grievance-form-error" severity="error">{submitError}</Alert>}
-        <DuncitButton
-          data-testid="grievance-form-submit"
-          type="submit"
-          variant="contained"
-          size="large"
-          disabled={loading}
-        >
-          {loading ? t('grievance.submitting') : t('grievance.submit')}
-        </DuncitButton>
+        {/* Pinned to the foot of the page, and still inside the form it submits. */}
+        <PinnedBottomBar testId="grievance-send-bar">
+          <Stack spacing={1} sx={{ flex: 1, minWidth: 0 }}>
+            {submitError && <Alert data-testid="grievance-form-error" severity="error">{submitError}</Alert>}
+            <DuncitButton
+              data-testid="grievance-form-submit"
+              type="submit"
+              variant="contained"
+              size="large"
+              disabled={loading}
+            >
+              {loading ? t('grievance.submitting') : t('grievance.submit')}
+            </DuncitButton>
+          </Stack>
+        </PinnedBottomBar>
       </Stack>
     </form>
   );

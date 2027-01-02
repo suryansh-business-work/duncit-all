@@ -214,6 +214,10 @@ describe('Distribution', () => {
     mount('distribution');
     const form = within(screen.getByTestId('distribution-form-android'));
     expect(form.queryByText('You have unsaved changes')).not.toBeInTheDocument();
+    // Enrollment and the restriction hold a release back; managed testing is only a record.
+    expect(form.getByRole('combobox', { name: 'Android Enterprise enrollment' })).toHaveAccessibleDescription('A release stays blocked until this step is marked confirmed.');
+    expect(form.getByRole('combobox', { name: 'Managed Google Play restriction' })).toHaveAccessibleDescription('A release stays blocked until this step is marked confirmed.');
+    expect(form.getByRole('combobox', { name: 'Managed testing' })).toHaveAccessibleDescription('Kept as a record of progress. It does not block a release.');
     fireEvent.click(form.getByRole('button', { name: 'Add organization' }));
     const ids = form.getAllByLabelText(/^Organization ID/);
     fireEvent.change(ids[1], { target: { value: 'C0123wxyz' } });

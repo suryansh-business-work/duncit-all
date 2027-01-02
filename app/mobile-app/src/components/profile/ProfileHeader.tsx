@@ -2,6 +2,7 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { ProfileAvatar } from '@/components/profile/ProfileAvatar';
@@ -31,9 +32,11 @@ export function ProfileHeader({ me, postsCount, onEdit, onChanged }: Readonly<Pr
   const openFollow = (tab: 'followers' | 'following') =>
     navigation.navigate('Follow', { userId: me.user_id, tab });
   const initial = (me.first_name?.[0] ?? me.full_name?.[0] ?? 'U').toUpperCase();
+  // Every member is a USER; only what they are besides that is worth a line.
+  const roles = me.roles.filter((role) => role !== 'USER');
 
   return (
-    <YStack paddingHorizontal={24} paddingTop={8}>
+    <YStack paddingHorizontal={spacing.screen} paddingTop={8}>
       <XStack alignItems="center" gap={24}>
         <ProfileAvatar photo={me.profile_photo} initial={initial} size={88} onChanged={onChanged} />
         <XStack flex={1}>
@@ -64,6 +67,7 @@ export function ProfileHeader({ me, postsCount, onEdit, onChanged }: Readonly<Pr
           testID="profile-header-name"
           role="heading"
           fontSize={18}
+          lineHeight={24}
           fontWeight="700"
           color="$color"
           numberOfLines={1}
@@ -82,9 +86,9 @@ export function ProfileHeader({ me, postsCount, onEdit, onChanged }: Readonly<Pr
           </XStack>
         ) : null}
       </XStack>
-      {me.roles.length > 0 ? (
-        <Text testID="profile-roles" fontSize={12.5} color="$muted">
-          {me.roles.map((role) => labelFor(role)).join(' · ')}
+      {roles.length > 0 ? (
+        <Text testID="profile-roles" fontSize={12.5} lineHeight={18} color="$muted">
+          {roles.map((role) => labelFor(role)).join(' · ')}
         </Text>
       ) : null}
       {me.bio ? (

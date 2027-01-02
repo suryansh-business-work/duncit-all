@@ -45,6 +45,8 @@ export const productOrderTypeDefs = /* GraphQL */ `
     gross: Float!
     ownership: ProductOwnership!
     brand_id: ID
+    "The selling partner brand's name. Empty for a Duncit product, and for a brand no longer on record."
+    brand_name: String
     weight_kg: Float!
     length_cm: Float!
     breadth_cm: Float!

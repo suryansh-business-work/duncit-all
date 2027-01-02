@@ -22,6 +22,7 @@ export { default as HostScoreBar } from './hosts/HostScoreBar';
 export { clubHostColumns } from './hosts/hostColumns';
 export { hostLastPodLabel, hostMonthProgress } from './hosts/hostDisplay';
 export { default as ClubHostDetailView, type ClubHostDetailViewProps } from './detail/ClubHostDetailView';
+export type { ClubHostAppearance } from './detail/HostSection';
 export { default as HostContactCard } from './detail/HostContactCard';
 export { default as HostScoreCard } from './detail/HostScoreCard';
 export {

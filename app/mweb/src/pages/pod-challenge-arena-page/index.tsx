@@ -15,6 +15,7 @@ import { usePodChallengeLive } from '../../components/pod-challenge/usePodChalle
 import ArenaLive from './ArenaLive';
 import { useCheckpointScan } from './useCheckpointScan';
 import { useFullscreen } from './useFullscreen';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 const FINISHED_PANELS = ['SUBMIT'] as const;
 
@@ -55,7 +56,7 @@ export default function PodChallengeArenaPage() {
 
   return (
     <Box ref={arenaRef} sx={{ p: tv ? { xs: 2, md: 6 } : 2, pb: 4, bgcolor: 'background.default', minHeight: fullscreen.active ? '100vh' : undefined }}>
-      <Stack spacing={2.5}>
+      <Stack spacing={2.5} sx={RISE_CHILDREN_SX}>
         <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           <Box sx={{ flex: 1, minWidth: 0 }}>
             <PageBackHeader title={challenge.name} backLabel={t('mweb.challenge.back')} />

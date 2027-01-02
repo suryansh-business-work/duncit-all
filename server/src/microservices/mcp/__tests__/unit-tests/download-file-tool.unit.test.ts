@@ -50,11 +50,11 @@ describe('the tool', () => {
   });
 });
 
-describe('the 16 queries', () => {
+describe('the 18 queries', () => {
   const names = Object.keys(DOWNLOAD_OPERATIONS);
 
   it('are every query that answers a whole file, each kept out as a tool of its own and served by this one', () => {
-    expect(names).toHaveLength(16);
+    expect(names).toHaveLength(18);
     for (const name of names) {
       const reason = deniedReason(name);
       expect(reason).toBe('served by uploads_download_file as a private link that saves the file for 10 minutes');
@@ -135,6 +135,20 @@ describe('running one', () => {
     expect(storeDownload).toHaveBeenCalledWith({ fileName: 'statement-2026-04.csv', mime: 'text/csv', base64: 'YSxi' });
   });
 
+  it('saves a commission invoice under the name the server gave it', async () => {
+    respond('commissionInvoiceFile', { filename: 'commission-invoice-DUN-2627-000007.pdf', mime: 'application/pdf', content_base64: 'JVBERg==' });
+    await run({ operation: 'commissionInvoiceFile', arguments: { release_doc_id: 'r1' } });
+    expect(sent()[1]).toEqual({ release_doc_id: 'r1' });
+    expect(storeDownload).toHaveBeenCalledWith({ fileName: 'commission-invoice-DUN-2627-000007.pdf', mime: 'application/pdf', base64: 'JVBERg==' });
+  });
+
+  it('saves a payout statement under the name the server gave it', async () => {
+    respond('myPayoutStatementFile', { filename: 'payout-rel_1.pdf', mime: 'application/pdf', content_base64: 'JVBERg==' });
+    await run({ operation: 'myPayoutStatementFile', arguments: { transaction_id: 't1' } });
+    expect(sent()[1]).toEqual({ transaction_id: 't1' });
+    expect(storeDownload).toHaveBeenCalledWith({ fileName: 'payout-rel_1.pdf', mime: 'application/pdf', base64: 'JVBERg==' });
+  });
+
   it('hands over a received WhatsApp file with its type, and says so when the message has none', async () => {
     respond('waMessageMedia', { mime_type: 'image/jpeg', base64: '/9j/' });
     await run({ operation: 'waMessageMedia', arguments: { id: 'm1' } });
@@ -157,7 +171,7 @@ describe('running one', () => {
 
 describe('refusing before anything runs', () => {
   it.each([
-    ['an operation that is not one of the 16', { operation: 'usersTable' }, /operation/],
+    ['an operation that is not one of the 17', { operation: 'usersTable' }, /operation/],
     ['the gift card label, a mutation', { operation: 'giftCardOrderLabelFile', arguments: { id: 'g1' } }, /operation/],
     ['a missing id', { operation: 'contractPdfBase64', arguments: {} }, /contractPdfBase64: .*id/],
     ['an argument the operation does not take', { operation: 'contractPdfBase64', arguments: { id: 'c1', other: 'x' } }, /contractPdfBase64/],

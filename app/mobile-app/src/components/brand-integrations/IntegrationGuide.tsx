@@ -29,7 +29,7 @@ interface Props {
  */
 export function IntegrationGuide({ provider, defaultExpanded }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { muted, primary, onPrimary } = useThemeColors();
+  const { primary } = useThemeColors();
   const [open, setOpen] = useState(defaultExpanded);
   const [copied, setCopied] = useState<{ ok: boolean; text: string } | null>(null);
   const guide = integrationGuide(t, provider);
@@ -47,14 +47,7 @@ export function IntegrationGuide({ provider, defaultExpanded }: Readonly<Props>)
   };
 
   return (
-    <YStack
-      gap={10}
-      borderWidth={1}
-      borderColor="$borderColor"
-      borderRadius="$4"
-      padding={12}
-      testID={id}
-    >
+    <YStack gap={8} testID={id}>
       <XStack
         role="button"
         aria-expanded={open}
@@ -63,16 +56,23 @@ export function IntegrationGuide({ provider, defaultExpanded }: Readonly<Props>)
         onPress={() => setOpen((value) => !value)}
         pressStyle={PRESS_STYLE.row}
         alignItems="center"
-        justifyContent="space-between"
+        gap={12}
+        minHeight={44}
         testID={`${id}-toggle`}
       >
-        <Text fontSize={14} fontWeight="600" color="$color">
-          {t('partners.brandWizard.integration.guideTitle')}
-        </Text>
-        <MaterialIcons name={open ? 'expand-less' : 'expand-more'} size={20} color={muted} />
+        <MaterialIcons name="help-outline" size={22} color={primary} />
+        <YStack flex={1}>
+          <Text fontSize={14} fontWeight="600" color="$color">
+            {t('partners.brandWizard.integration.guideTitle')}
+          </Text>
+          <Text fontSize={12} color="$muted">
+            {t('partners.integrations.guideSubtitle')}
+          </Text>
+        </YStack>
+        <MaterialIcons name={open ? 'expand-less' : 'expand-more'} size={20} color={primary} />
       </XStack>
       {open ? (
-        <YStack gap={10} testID={`${id}-body`}>
+        <YStack gap={8} testID={`${id}-body`}>
           {guide.steps.map((step, index) => (
             <Text key={step} fontSize={13} color="$color">
               {index + 1}. {step}
@@ -107,26 +107,20 @@ export function IntegrationGuide({ provider, defaultExpanded }: Readonly<Props>)
               ) : null}
             </YStack>
           ) : null}
-          <XStack gap={8} flexWrap="wrap">
+          <YStack gap={4} alignItems="center">
             {guide.links.map((link) => (
               <DuncitButton
                 key={link.key}
                 label={link.label}
                 accessibilityLabel={`${link.label} (${newTab})`}
-                variant={link.key === 'openApi' ? 'solid' : 'outline'}
+                variant="ghost"
                 size="sm"
-                icon={
-                  <MaterialIcons
-                    name="open-in-new"
-                    size={16}
-                    color={link.key === 'openApi' ? onPrimary : primary}
-                  />
-                }
+                icon={<MaterialIcons name="open-in-new" size={16} color={primary} />}
                 testID={`${id}-${link.key}`}
                 onPress={() => fireAndForget(Linking.openURL(link.href))}
               />
             ))}
-          </XStack>
+          </YStack>
         </YStack>
       ) : null}
     </YStack>

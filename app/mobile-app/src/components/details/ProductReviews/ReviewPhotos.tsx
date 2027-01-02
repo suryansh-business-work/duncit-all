@@ -8,6 +8,7 @@ import type { useMediaUpload } from '@/hooks/useMediaUpload';
 import type { MobileUploadSettings } from '@/hooks/useUploadSettings';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { useTranslation } from '@/hooks/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 type ReviewUpload = ReturnType<typeof useMediaUpload>;
@@ -30,13 +31,13 @@ export function ReviewPhotos({
   return (
     <>
       {images.length > 0 ? (
-        <XStack gap={6}>
+        <XStack gap={8}>
           {images.map((u) => (
             <AppImage
               key={u}
               source={{ uri: u }}
               accessibilityLabel={t('mweb.podDetails.review')}
-              style={{ width: 56, height: 56, borderRadius: 8 }}
+              style={{ width: 56, height: 56, borderRadius: radii.xs }}
             />
           ))}
         </XStack>
@@ -48,7 +49,7 @@ export function ReviewPhotos({
         tabIndex={0}
         onPress={uploadBusy ? undefined : () => fireAndForget(upload.pick())}
         alignItems="center"
-        gap={6}
+        gap={8}
         opacity={uploadBusy ? 0.6 : 1}
       >
         <MaterialIcons name="add-photo-alternate" size={18} color={accent} />

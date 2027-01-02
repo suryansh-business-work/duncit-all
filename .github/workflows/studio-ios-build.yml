@@ -192,9 +192,15 @@ jobs:
       fail-fast: false
       matrix:
         studio: ${{ fromJSON(needs.signing.outputs.studios) }}
+    # On STAGING a newer push replaces the build of an older one: its artifact is
+    # already out of date, it holds a runner the newest commit is waiting for, and
+    # the plan job diffs against the last GREEN run, so the change is still built.
+    # main and hand-started builds are never cancelled; a hand-started one has a
+    # group of its own so a push cannot reach it. A build cancelled this way leaves
+    # its Tech portal row at RUNNING (nothing is left to report it).
     concurrency:
-      group: studio-ios-build-${{ github.ref }}-${{ matrix.studio }}
-      cancel-in-progress: false
+      group: studio-ios-build-${{ github.ref }}-${{ matrix.studio }}${{ github.event_name == 'workflow_dispatch' && '-dispatch' || '' }}
+      cancel-in-progress: ${{ github.event_name == 'push' && github.ref_name == 'staging' }}
     env:
       STUDIO_APP: ${{ matrix.studio }}
       # A staging push reports to staging when that server's CI token exists;
@@ -337,6 +343,9 @@ jobs:
           PROFILES_DIR="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
           mkdir -p "$PROFILES_DIR"
           cp "$IOS_PROFILE_PATH" "$PROFILES_DIR/$IOS_PROFILE_UUID.mobileprovision"
+          if [ -n "$IOS_WIDGET_PROFILE_UUID" ]; then
+            cp "$IOS_WIDGET_PROFILE_PATH" "$PROFILES_DIR/$IOS_WIDGET_PROFILE_UUID.mobileprovision"
+          fi
 
       - name: 'Stage: install dependencies'
         uses: ./.github/actions/build-stage
@@ -417,6 +426,21 @@ jobs:
           ' "ios/$SCHEME.xcodeproj"
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $IOS_BUILD_NUMBER" "ios/$SCHEME/Info.plist"
 
+      - name: Add the countdown widget (iPhone Live Activity)
+        # Only with a profile for the widget's own App ID (fetch-ios-signing).
+        # Without one the app ships with no Live Activity and iPhones get the
+        # ordinary notification that names the deadline.
+        run: |
+          if [ -z "$IOS_WIDGET_PROFILE_UUID" ]; then
+            echo "::warning::No widget profile: this build has no iPhone Live Activity"
+            exit 0
+          fi
+          WORKSPACE=$(ls -d ios/*.xcworkspace | head -1)
+          if ! ruby ../mobile-app/scripts/add-live-activity-target.rb "ios/$(basename "$WORKSPACE" .xcworkspace).xcodeproj"; then
+            echo "::warning::The countdown widget could not be added: this build has no iPhone Live Activity"
+            echo "IOS_WIDGET_PROFILE_UUID=" >> "$GITHUB_ENV"
+          fi
+
       - name: 'Stage: archive'
         uses: ./.github/actions/build-stage
         with:
@@ -454,6 +478,10 @@ jobs:
 
       - name: Export the App Store IPA
         run: |
+          WIDGET_PROFILE=""
+          if [ -n "$IOS_WIDGET_PROFILE_UUID" ]; then
+            WIDGET_PROFILE="<key>$IOS_WIDGET_BUNDLE_ID</key><string>$IOS_WIDGET_PROFILE_UUID</string>"
+          fi
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -467,6 +495,7 @@ jobs:
             <key>provisioningProfiles</key>
             <dict>
               <key>$IOS_BUNDLE_ID</key><string>$IOS_PROFILE_UUID</string>
+              $WIDGET_PROFILE
             </dict>
             <key>manageAppVersionAndBuildNumber</key><false/>
           </dict>
@@ -532,7 +561,7 @@ jobs:
         run: |
           if [ -n "$IOS_KEYCHAIN" ]; then security delete-keychain "$IOS_KEYCHAIN"; fi
           rm -rf "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles" "$HOME/.appstoreconnect" \
-            "$RUNNER_TEMP/duncit-signing.p12" "$RUNNER_TEMP/duncit.mobileprovision"
+            "$RUNNER_TEMP/duncit-signing.p12" "$RUNNER_TEMP/duncit.mobileprovision" "$RUNNER_TEMP/duncit-widget.mobileprovision"
 
       - name: Record the failure
         # Only when no IPA was produced — a reporting hiccup on a good build

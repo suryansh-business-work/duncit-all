@@ -2,6 +2,7 @@ import type { RouteProp } from '@react-navigation/native';
 import { useRoute } from '@react-navigation/native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { CHALLENGE_STATUS_KEYS, isChallengeFinished, parseJsonObject } from '@duncit/utils';
 
 import { LoadingIndicator } from '@/components/LoadingIndicator';
@@ -44,7 +45,7 @@ function LiveBody({
 
   return (
     <YStack gap={16}>
-      <XStack gap={10} alignItems="center" flexWrap="wrap">
+      <XStack gap={8} alignItems="center" flexWrap="wrap">
         <Text
           fontSize={13}
           fontWeight="700"
@@ -65,7 +66,7 @@ function LiveBody({
         .map((tool) => (
           <ChallengeClock key={tool.instance_id} tool={tool} receivedAt={receivedAt} large />
         ))}
-      <YStack gap={6}>
+      <YStack gap={8}>
         <Text fontSize={17} fontWeight="800" color="$color" role="heading">
           {t('mweb.challenge.leaderboard')}
         </Text>
@@ -156,7 +157,13 @@ export function ChallengeArenaScreen() {
       title={challenge?.name ?? t('mweb.challenge.arenaTitle')}
       testID="challenge-arena-screen"
     >
-      <RefreshScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+      <RefreshScrollView
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 40,
+        }}
+      >
         {scan ? (
           <YStack marginBottom={16}>
             <NoticeCard tone={scan.tone} title={scan.message} testID="challenge-checkpoint-scan" />

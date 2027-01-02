@@ -1,6 +1,7 @@
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import type { GigJob, GigViewer } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
@@ -59,7 +60,10 @@ export function GigJobDetailScreen() {
       );
     }
     body = (
-      <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16 }}>
+      <RefreshScrollView
+        flex={1}
+        contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen }}
+      >
         {state}
       </RefreshScrollView>
     );

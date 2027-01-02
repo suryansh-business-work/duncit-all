@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { BackButton, BackHeader } from '../src/BackHeader';
+import { FROM_SM, FROM_XS, mediaStyle } from './helpers/mediaStyle';
 
 const withRouter = (ui: React.ReactElement) => <MemoryRouter>{ui}</MemoryRouter>;
 
@@ -84,5 +85,16 @@ describe('BackHeader', () => {
   it('spreads an array titleSx into the title styles', () => {
     render(withRouter(<BackHeader title="Detail" titleSx={[{ letterSpacing: '2px' }]} />));
     expect(screen.getByText('Detail')).toHaveStyle({ letterSpacing: '2px' });
+  });
+
+  it('gives the actions a line of their own on a phone, and one row from sm up', () => {
+    render(withRouter(<BackHeader title="Detail" actions={<button type="button">Edit</button>} />));
+    const header = screen.getByTestId('back-header');
+    const actions = screen.getByRole('button', { name: 'Edit' }).parentElement as HTMLElement;
+
+    expect(mediaStyle(header, FROM_XS, 'flex-wrap')).toBe('wrap');
+    expect(mediaStyle(header, FROM_SM, 'flex-wrap')).toBe('nowrap');
+    expect(mediaStyle(actions, FROM_XS, 'width')).toBe('100%');
+    expect(mediaStyle(actions, FROM_SM, 'width')).toBe('auto');
   });
 });

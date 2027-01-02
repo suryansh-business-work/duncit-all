@@ -25,7 +25,7 @@ export function ItemsPanel({ challenge, tool }: Readonly<Pick<PanelProps, 'chall
       {challenge.competitors.map((c) => {
         const done = doneItemKeys(tool, c.competitor_id).length;
         return (
-          <YStack key={c.competitor_id} gap={6}>
+          <YStack key={c.competitor_id} gap={8}>
             <Text fontSize={14} color="$color">
               {t('mweb.challenge.tools.itemsProgress', {
                 vars: { name: c.name, done, total: items.length },
@@ -40,7 +40,7 @@ export function ItemsPanel({ challenge, tool }: Readonly<Pick<PanelProps, 'chall
           {items.map((item) => {
             const done = myDone.has(item.key);
             return (
-              <XStack key={item.key} role="listitem" alignItems="center" gap={10}>
+              <XStack key={item.key} role="listitem" alignItems="center" gap={8}>
                 <MaterialIcons
                   name={done ? 'check-circle' : 'radio-button-unchecked'}
                   size={20}

@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { Controller, useForm, useWatch, type Control } from 'react-hook-form';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { weekdayLabels } from '@duncit/slots';
 import {
   makeOpeningHoursSchema,
@@ -14,6 +15,7 @@ import {
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { SelectChip } from '@/components/venue-availability/SelectChip';
 import { TimePickerField } from '@/components/venue-availability/TimePickerField';
+import { PinnedActions } from '@/components/PinnedActions';
 import { SetupSaveBar } from '@/components/venue-setup/SetupSaveBar';
 import { useSetupSave } from '@/components/venue-setup/useSetupSave';
 import { FieldError } from '@/forms/venue-pricing/ControlledTimeField';
@@ -36,7 +38,7 @@ function TimeField({
       control={control}
       name={name}
       render={({ field, fieldState }) => (
-        <YStack flex={1} gap={4}>
+        <YStack gap={4}>
           <TimePickerField
             testID={`opening-hours-${name}`}
             label={label}
@@ -100,15 +102,15 @@ export function OpeningHoursCard({ venueId, settings, onSaved }: Readonly<Props>
 
   return (
     <SurfaceCard gap={16} testID="opening-hours">
-      <XStack gap={12}>
+      <YStack gap={spacing.fieldField} testID="opening-hours-times">
         <TimeField control={control} name="open" label={t('partners.venueSetup.opensAt')} />
         <TimeField control={control} name="close" label={t('partners.venueSetup.closesAt')} />
-      </XStack>
+      </YStack>
       <Controller
         control={control}
         name="weekly_off_days"
         render={({ field }) => (
-          <YStack gap={6}>
+          <YStack gap={8}>
             <Text fontSize={14} fontWeight="600" color="$color">
               {t('partners.venueSetup.weeklyOff')}
             </Text>
@@ -116,7 +118,7 @@ export function OpeningHoursCard({ venueId, settings, onSaved }: Readonly<Props>
               {t('partners.venueSetup.weeklyOffHint')}
             </Text>
             <XStack
-              gap={6}
+              gap={8}
               flexWrap="wrap"
               role="group"
               aria-label={t('partners.venueSetup.weeklyOff')}
@@ -154,14 +156,16 @@ export function OpeningHoursCard({ venueId, settings, onSaved }: Readonly<Props>
           {summary}
         </Text>
       ) : null}
-      <SetupSaveBar
-        testID="opening-hours"
-        saving={status.saving}
-        saved={status.saved && !formState.isDirty}
-        error={status.error}
-        dirty={formState.isDirty}
-        onSave={() => fireAndForget(submit())}
-      />
+      <PinnedActions>
+        <SetupSaveBar
+          testID="opening-hours"
+          saving={status.saving}
+          saved={status.saved && !formState.isDirty}
+          error={status.error}
+          dirty={formState.isDirty}
+          onSave={() => fireAndForget(submit())}
+        />
+      </PinnedActions>
     </SurfaceCard>
   );
 }

@@ -67,7 +67,7 @@ export default function EventPill({ event, onClick, showTime }: Readonly<Props>)
           color: fg,
           borderRadius: 0.75,
           px: 0.5,
-          py: 0.125,
+          py: 0,
           fontSize: 11,
           lineHeight: 1.4,
           whiteSpace: 'nowrap',

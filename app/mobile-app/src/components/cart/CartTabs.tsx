@@ -1,3 +1,6 @@
+import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
+
 import { PillTabs, type PillTab } from '@/components/PillTabs';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -9,7 +12,7 @@ const TABS: readonly PillTab<CartTab>[] = [
 ];
 
 /**
- * Cart | Wishlist — the pill strip over the cart screen. Twin of mWeb's
+ * Cart | Wishlist — the underlined strip over the cart screen. Twin of mWeb's
  * DuncitTabs strip on CartPage (rule 27); native has no URL to hold the
  * selection, so the screen keeps it in state.
  */
@@ -19,12 +22,15 @@ export function CartTabs({
 }: Readonly<{ value: CartTab; onChange: (tab: CartTab) => void }>) {
   const { t } = useTranslation();
   return (
-    <PillTabs
-      tabs={TABS}
-      value={value}
-      onChange={onChange}
-      ariaLabel={t('mweb.cart.tabsLabel')}
-      testIDPrefix="cart-tab"
-    />
+    <YStack paddingHorizontal={spacing.screen} paddingTop={spacing.md}>
+      <PillTabs
+        underline
+        tabs={TABS}
+        value={value}
+        onChange={onChange}
+        ariaLabel={t('mweb.cart.tabsLabel')}
+        testIDPrefix="cart-tab"
+      />
+    </YStack>
   );
 }

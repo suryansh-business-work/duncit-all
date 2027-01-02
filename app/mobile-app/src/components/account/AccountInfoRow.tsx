@@ -19,7 +19,7 @@ export function AccountInfoRow({
   onPress?: () => void;
 }>) {
   const { t } = useTranslation();
-  const { success } = useThemeColors();
+  const { muted } = useThemeColors();
   return (
     <SettingsRow
       testID={`account-info-row-${label}`}
@@ -27,12 +27,13 @@ export function AccountInfoRow({
       title={label}
       subtitle={value}
       onPress={onPress}
+      noChevron={verified}
       right={
         verified ? (
           <MaterialIcons
             name="verified"
             size={18}
-            color={success}
+            color={muted}
             aria-label={t('mweb.account.verified')}
           />
         ) : null

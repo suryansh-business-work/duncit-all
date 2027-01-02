@@ -13,6 +13,7 @@
  * An applied entry matches nothing on the next boot, so entries never need pruning.
  */
 export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
+  'ecommPortal.sections.headerLinksHint': ['Up to {max}. Empty: the menu aisles show automatically.'],
   // Revoke cancellation became Reopen pod: refunded bookings are removed and everyone is told.
   "admin.pods.revokeCancellation": ["Revoke cancellation"],
   "admin.pods.revokeCancellationTitle": ["Revoke this cancellation?"],
@@ -50,6 +51,8 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "marketing.status.noStatusesYet": ["No statuses yet"],
   "marketing.status.statusCreated": ["Status created"],
   "marketing.status.statusUpdated": ["Status updated"],
+  // Photo banners gained the live price in a line of their own.
+  "ecommPortal.homePage.promoItemHint": ["Link a tile to a product and leave the rest blank: its photo, name and price fill in and stay up to date."],
   // Gift cards became one design (no category themes), with quantity and printed delivery.
   "mweb.giftCards.sidebarBuyCaption": ["For a category or the Pod Shop"],
   "mweb.giftCards.howStep1": ["Pick a theme — any category, or the Pod Shop — choose an amount, and pay."],
@@ -983,4 +986,23 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "mweb.meta.podOrdering.title": ["How pods are ordered"],
   "mweb.podOrdering.intro": ["This is what decides what you see first. In each list, the main reason comes first."],
   "mweb.podOrdering.ads": ["Ads"],
+  // The header search is a slim pill, so its hint is short.
+  "ecommStore.search.placeholder": ["Search food, toys, brands…"],
+  // The offer emails now say what happens to an unanswered request.
+  "email.venueOffer.help": [
+    "Unanswered offers expire at the time above. Per-guest money is settled on the people who come, never fewer than the minimum.",
+  ],
+  // A returns rule set for the whole brand now replaces a product's own window.
+  "partners.productSettings.returnWindowHint": [
+    "Buyers can ask to return this product within this many days of delivery, and the return pickup is booked through ShipRocket. 0 means the product cannot be returned.",
+  ],
+  // The commission rate is now stated on commission invoices to sellers.
+  "finance.gstSetup.types.PLATFORM_COMMISSION.hint": [
+    "Your CA should decide how commission GST is billed before it is applied.",
+    "Stated on commission invoices to sellers, as GST inside the commission taken. Have your CA confirm it.",
+  ],
+  "finance.gstSetup.types.PLATFORM_COMMISSION.info": [
+    "Platform and intermediary services are generally 18% (Notification 11/2017-Central Tax (Rate)). Ticket GST is already taken on the full price, so adding it again could tax the same money twice.",
+    "Platform and intermediary services are generally 18% (Notification 11/2017-Central Tax (Rate)). With this on and a SAC entered, each approved seller payout gets a tax invoice for the commission. No payout changes.",
+  ],
 };

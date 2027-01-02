@@ -288,6 +288,68 @@ export const ACCESS_FINANCE_HR_DOCS: FieldDocs = {
   },
 
   // ---------------------------------------------------------------- finance settings and releases
+  'MUTATION:updateGstSetup': {
+    summary:
+      "Super Admin or Finance Manager (not a City Admin): change Duncit's tax identity and the GST rate of each kind of payment. Only what is sent changes, and it applies to new bills only. A CA should confirm every rate; ask the user before changing any.",
+    args: {
+      input: 'Only the fields sent change. Never fill a number the user has not given.',
+      'input.legal_name': "Duncit's registered legal name, at most 200 characters.",
+      'input.gstin': "Duncit's 15-character GSTIN, or empty. Cannot be emptied while GST registration is on.",
+      'input.tan': "Duncit's 10-character TAN (4 letters, 5 digits, 1 letter), or empty.",
+      'input.address': 'Registered address, at most 500 characters. The same address invoices print.',
+      'input.types': 'Payment types to change: each one sent replaces that type.',
+      'input.types[].type': 'POD_BOOKING, VENUE_RENT, RESTAURANT_ORDER, SHOP_PRODUCT, PLATFORM_COMMISSION (the rate on commission invoices to sellers; input.commission_gst_on_top says whether the GST is inside the commission) or DELIVERY_FEE.',
+      'input.types[].enabled': 'true: bill this payment at the rate below. false: bill it as before this setup.',
+      'input.types[].rate': pct('GST percent, 0 to 50. RESTAURANT_ORDER takes a whole number up to 28.', 50),
+      'input.event_rates': 'The event categories with their own rate. The list sent replaces the stored one.',
+      'input.event_rates[].category_id': 'The event category id from the categories list.',
+      'input.event_rates[].label': "The category's name, at most 80 characters.",
+      'input.event_rates[].code': 'SAC: 6 digits starting 99, or empty.',
+      'input.event_rates[].rate': pct('GST percent for this category, 0 to 50.', 50),
+      'input.shop_rates': 'Shop goods rates by HSN. The list sent replaces the stored one.',
+      'input.shop_rates[].category_id': 'Ignored for shop rows.',
+      'input.shop_rates[].label': "The category's name, at most 80 characters.",
+      'input.shop_rates[].code': 'HSN code, 4 to 8 digits; a product takes the longest row its HSN starts with.',
+      'input.shop_rates[].rate': pct('GST percent for these goods, 0 to 50.', 50),
+      'input.valid_slabs': 'The GST slabs a rate is checked against, 1 to 20 percents. The list sent replaces the stored one.',
+      'input.shop_needs_tax_ids':
+        'true: the pod shop is view only (no orders) until Duncit is GST-registered with a GSTIN and holds a TAN. false: the shop sells as normal.',
+      'input.commission_sac':
+        'SAC printed on Duncit’s commission invoices to sellers: 6 digits starting 99, or empty. No invoice is issued while it is empty. Use only a code the user or their CA gave.',
+      'input.commission_gst_on_top':
+        'false (default): the GST is inside the commission. true: it is charged on top and also taken from the seller’s payout, so sellers receive less. Applies to payouts approved from now on, only while PLATFORM_COMMISSION is on and Duncit is GST-registered with a SAC saved. Change it only when the user asks.',
+      'input.specified_premises':
+        'When the restaurant of a venue that declares itself a hotel is billed at its own rate. Both numbers are sent together.',
+      'input.specified_premises.tariff_threshold': 'Rupees per room per day; a hotel above it is specified premises.',
+      'input.specified_premises.restaurant_rate': pct('Food GST percent at specified premises, a whole number up to 28.', 28),
+    },
+  },
+  'MUTATION:updateTaxDeductionSettings': {
+    summary:
+      "Super Admin or Finance Manager (not a City Admin): change TDS on e-commerce participants and GST TCS, which are held back from partner payouts. Only what is sent changes, and it applies to payouts approved afterwards. Both are off until a CA has confirmed the rules: never switch one on, or change a rate, without the user's own figures and confirmation.",
+    args: {
+      input: 'Only the fields sent change. Never fill a number or a confirmation the user has not given.',
+      'input.tds_enabled': 'true: deduct TDS from payouts. Needs ca_confirmation and Duncit’s TAN on file.',
+      'input.tds_rate_pct': pct('TDS percent of the sale, 0 to 5.', 5),
+      'input.tds_no_pan_rate_pct': pct('TDS percent for a payee with no PAN on file, 0 to 20.', 20),
+      'input.tds_threshold': {
+        text: 'Rupees a financial year: an individual or HUF with a PAN has no TDS while their sales stay at or under it.',
+        minimum: 0,
+        maximum: 1_000_000_000,
+      },
+      'input.tds_catch_up': 'true: the payout that crosses the threshold also carries TDS on the year’s earlier sales.',
+      'input.tds_payout_kinds': 'Which payouts carry TDS. The list sent replaces the stored one.',
+      'input.tcs_enabled': 'true: collect TCS from payees with a GSTIN. Needs ca_confirmation and Duncit’s GSTIN on file.',
+      'input.tcs_rate_pct': pct('TCS percent of the net taxable supply, 0 to 2.', 2),
+      'input.tcs_payout_kinds': 'Which payouts carry TCS. The list sent replaces the stored one.',
+      'input.host_base': 'HOST_SHARE: a host is taxed on their own share. TICKET_SALES: on all the ticket money before GST.',
+      'input.ca_confirmation': 'Who confirmed these rules and when, 10 to 300 characters. Required while either tax is on.',
+    },
+  },
+  'MUTATION:updateFoodTaxDefaults': {
+    summary:
+      'Finance roles: set the default tax mode and GST percent on venue food orders; venues that override it keep their own. While the RESTAURANT_ORDER type is switched on in updateGstSetup, its rate is charged instead of the percent saved here.',
+  },
   'MUTATION:updateGstRegistration': {
     summary:
       'Super Admin or Finance Manager (not a City Admin): switch GST registration on or off. Off: no GST is charged on any new bill and invoices are plain invoices. On: needs a valid 15-character GSTIN and charges the configured GST percent. Affects new bookings only; ask the user before changing it.',
@@ -295,21 +357,27 @@ export const ACCESS_FINANCE_HR_DOCS: FieldDocs = {
       input: 'The switch and, to turn it on, the GSTIN.',
       'input.registered': 'true once Duncit has a GSTIN; false while it is not GST-registered.',
       'input.gstin': 'The 15-character GSTIN. Required to turn registration on; left out, the stored one is kept.',
-      'input.gst_pct': pct('GST percent on tickets, 0 to 50, charged while registered. Left out, the stored rate is kept.', 50),
+      'input.gst_pct': pct(
+        'GST percent on tickets, 0 to 50, charged while registered. Left out, the stored rate is kept. A kind of payment switched on in updateGstSetup is charged at its own rate instead.',
+        50
+      ),
     },
   },
   'MUTATION:updateFinanceSettings': {
     summary:
       'Super Admin or Finance Manager (not a City Admin): change the platform-wide finance settings: fees, GST, default commissions, payout cycle, refund days, invoice identity and templates. Only the fields sent change. They apply from the next checkout, settlement or payout; settled pods keep theirs.',
     args: {
-      input: 'Only the fields sent change; null is ignored.',
+      input: 'Only the fields sent change; null is ignored, except on default_own_venue_commission_pct.',
       'input.platform_fee_pct': pct("Duncit's platform fee percent on every ticket, 0 to 50.", 50),
       'input.gst_pct': pct(
-        'GST percent on tickets, 0 to 50. Government tax, never Duncit revenue. Charged only while GST registration is on (updateGstRegistration).',
+        'GST percent on tickets, 0 to 50. Government tax, never Duncit revenue. Charged only while GST registration is on (updateGstRegistration). A kind of payment switched on in updateGstSetup is charged at its own rate instead.',
         50
       ),
       'input.default_host_share_pct': pct('Legacy, unused by settlement. 0 to 100.'),
       'input.default_host_commission_pct': pct("Duncit's commission percent on a host who has none of their own, 0 to 100."),
+      'input.default_own_venue_commission_pct': pct(
+        "Duncit's commission percent on a pod at the host's own venue, 0 to 100. null stops offering own-venue pods."
+      ),
       'input.default_venue_share_pct': pct('Legacy, unused by settlement. 0 to 100.'),
       'input.default_venue_commission_pct': pct("Duncit's commission percent on a venue that has none of its own, 0 to 100."),
       'input.venue_gst_inclusive': "Default for venue offers: the offered price already holds the venue's GST. A venue's or host's own switch wins.",
@@ -327,7 +395,7 @@ export const ACCESS_FINANCE_HR_DOCS: FieldDocs = {
         maximum: REFUND_PROCESSING_DAYS_RANGE.max,
       },
       'input.currency_symbol': 'Currency symbol shown on screens and invoices.',
-      'input.invoice_prefix': 'Prefix of new invoice numbers.',
+      'input.invoice_prefix': 'Prefix of new invoice numbers: a new one is at most 4 letters, numbers, hyphens or slashes (16-character limit on an invoice number).',
       'input.dummy_mode': 'true lets members check out through the test gateway WITHOUT paying. Change it only when the user explicitly asks.',
       'input.business_name': 'Legal business name on invoices.',
       'input.business_address': 'Business address on invoices.',
@@ -362,7 +430,7 @@ export const ACCESS_FINANCE_HR_DOCS: FieldDocs = {
   },
   'MUTATION:reviewPaymentReleaseRequest': {
     summary:
-      "Finance (Super Admin, City Admin in their city, Finance Manager): approve or reject one pending payout release. Approving credits the beneficiary's Duncit wallet at once (venue owner, host, club admin or seller), marks the pod complete, and emails and WhatsApps them their statement; it cannot be undone. Show the request and get a yes first.",
+      "Finance (Super Admin, City Admin in their city, Finance Manager): approve or reject one pending payout release. Approving credits the beneficiary's Duncit wallet at once (venue owner, host, club admin or seller), marks the pod complete, and emails and WhatsApps them their statement; it cannot be undone. A seller release cannot be approved (CONFLICT, it stays PENDING) while a return window on the pod's goods is open, a return is open or the goods are not yet delivered; cancelled and refunded goods are never paid, so approve it partly. Show the request and get a yes first.",
     args: {
       request_id: 'The release: its id from finance_payment_release_requests_table. It must be PENDING.',
       input: 'The decision.',
@@ -379,6 +447,9 @@ export const ACCESS_FINANCE_HR_DOCS: FieldDocs = {
     args: {
       user_id: "The host's user_id from users_users_table.",
       host_commission_pct: pct('Commission percent, 0 to 100. 0 = use the Finance default.'),
+      own_venue_commission_pct: pct(
+        "Commission percent on this host's own-venue pods, 0 to 100. null = the Finance default; left out = unchanged."
+      ),
     },
   },
 

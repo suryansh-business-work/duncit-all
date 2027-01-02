@@ -26,7 +26,7 @@ export const ColumnHeader = memo(function ColumnHeader({ column, shown, filtered
       : t('testsManual.board.countOfLimit', { vars: { count: size, limit } });
 
   return (
-    <Stack spacing={0.75} sx={{ p: 1.5, pb: 1 }}>
+    <Stack spacing={1} sx={{ p: 1.5, pb: 1 }}>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
         <Typography id={headingId} component="h2" variant="subtitle2" sx={{ fontWeight: 700 }} noWrap>
           {column.name}

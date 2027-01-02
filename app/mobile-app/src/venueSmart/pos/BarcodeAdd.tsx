@@ -70,7 +70,7 @@ function BarcodeField({ dishes, onPick }: Readonly<Props>) {
     );
 
   return (
-    <YStack gap={10} testID="pos-barcode">
+    <YStack gap={8} testID="pos-barcode">
       {scanning ? (
         <QrScanner
           testID="pos-barcode-camera"
@@ -101,11 +101,12 @@ function BarcodeField({ dishes, onPick }: Readonly<Props>) {
             submitBehavior="submit"
             onSubmitEditing={submit}
           />
-          <XStack gap={10}>
+          <XStack gap={8}>
             <YStack flex={1}>
               <DuncitButton
                 testID="pos-barcode-scan"
                 label={t('venueSmartPos.scan.camera')}
+                variant="soft"
                 fullWidth
                 onPress={() => setScanning(true)}
               />

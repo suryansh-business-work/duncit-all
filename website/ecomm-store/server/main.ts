@@ -3,9 +3,11 @@ import { extname } from 'node:path';
 import { buildSiteMetaTags, injectSiteMeta } from '@duncit/brand/site-meta';
 import { productDomains } from '@duncit/utils';
 
+import { analyticsTags, withAnalyticsTags } from './analytics';
 import { PORT } from './config';
 import { escapeXml, robotsTxt, sitemapXml } from './crawl';
 import { startProductDomainsRefresh, withProductDomains } from './domains';
+import { llmsTxt } from './llms';
 import { distFile, indexHtml, sendBody, sendServiceWorker, sendStatic } from './files';
 import { manifestJson } from './manifest';
 import { isServerRenderedPath } from '../src/app/route-paths';
@@ -59,7 +61,7 @@ function withRootText(html: string, head: PageHead): string {
 async function renderPage(path: string, url: string): Promise<CachedPage> {
   // One snapshot per page: the server render and the browser's hydration draw the same links.
   const domains = productDomains();
-  const html = withProductDomains(indexHtml(), domains);
+  const html = withAnalyticsTags(withProductDomains(indexHtml(), domains), await analyticsTags());
   try {
     const head = await headFor(path);
     if (!head) return { html, status: 200, rendered: false };
@@ -83,10 +85,18 @@ function pathOf(req: IncomingMessage): string {
   }
 }
 
+/** /llms.txt, or "try later" while the API cannot describe the store. */
+async function sendLlms(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  const text = await llmsTxt();
+  if (text === null) return sendBody(req, res, '', 'text/plain; charset=utf-8', 'no-store', { 'Retry-After': '60' }, 503);
+  return sendBody(req, res, text, 'text/plain; charset=utf-8', 'public, max-age=3600');
+}
+
 async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> {
   const path = pathOf(req);
   if (path === '/healthz') return sendBody(req, res, 'ok', 'text/plain; charset=utf-8', 'no-store');
   if (path === '/robots.txt') return sendBody(req, res, robotsTxt(), 'text/plain; charset=utf-8', 'public, max-age=3600');
+  if (path === '/llms.txt') return sendLlms(req, res);
   if (path === '/sitemap.xml') return sendBody(req, res, await sitemapXml(), 'application/xml; charset=utf-8', 'public, max-age=3600');
   if (path === '/manifest.webmanifest') return sendBody(req, res, await manifestJson(), 'application/manifest+json', 'public, max-age=600');
   const worker = path === '/sw.js' ? distFile(path) : null;

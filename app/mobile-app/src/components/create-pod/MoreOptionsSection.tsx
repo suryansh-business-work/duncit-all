@@ -45,7 +45,7 @@ export function MoreOptionsSection({
         alignItems="center"
         gap={12}
         paddingHorizontal={16}
-        paddingVertical={10}
+        paddingVertical={8}
         borderRadius={12}
         borderWidth={1}
         borderColor="$cardBorder"

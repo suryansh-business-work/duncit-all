@@ -1,7 +1,9 @@
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { MarketingConsentRow, PushOffNotice } from '@/components/comm-preference';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { DetailSkeleton } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -14,7 +16,7 @@ export function MarketingPreferenceScreen() {
   const { consents, isLoading, saveFailed, busy, answer } = useMarketingConsents();
 
   const body = consents ? (
-    <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}>
+    <RefreshScrollView flex={1} contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.lg }}>
       <Text fontSize={14} color="$muted">
         {t('privacy.marketing.subtitle')}
       </Text>
@@ -42,7 +44,13 @@ export function MarketingPreferenceScreen() {
       </Text>
     </RefreshScrollView>
   ) : (
-    <YStack flex={1} alignItems="center" justifyContent="center" padding={24}>
+    <YStack
+      flex={1}
+      alignItems="center"
+      justifyContent="center"
+      padding={24}
+      paddingHorizontal={spacing.screen}
+    >
       <Text testID="marketing-preference-error" role="alert" color="$muted">
         {t('privacy.marketing.loadFailed')}
       </Text>

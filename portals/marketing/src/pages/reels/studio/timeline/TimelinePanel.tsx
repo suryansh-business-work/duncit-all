@@ -26,7 +26,7 @@ interface Props {
 function TrackRow({ label, children }: Readonly<{ label: string; children: ReactNode }>) {
   return (
     <Stack direction="row" sx={{ borderBottom: '1px solid', borderColor: 'divider' }}>
-      <Box sx={{ position: 'sticky', left: 0, zIndex: 2, width: LABEL_WIDTH, flexShrink: 0, px: 1.5, py: 0.75, bgcolor: 'background.paper', borderRight: '1px solid', borderColor: 'divider' }}>
+      <Box sx={{ position: 'sticky', left: 0, zIndex: 2, width: LABEL_WIDTH, flexShrink: 0, px: 1.5, py: 1, bgcolor: 'background.paper', borderRight: '1px solid', borderColor: 'divider' }}>
         <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.secondary' }}>
           {label}
         </Typography>

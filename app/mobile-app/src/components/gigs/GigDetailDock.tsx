@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import type { LayoutChangeEvent } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, XStack, YStack } from 'tamagui';
@@ -19,6 +20,8 @@ interface Props {
   onReveal: (() => void) | null;
   revealing: boolean;
   revealFailed: boolean;
+  /** The room the bar takes over the gig's facts. */
+  onLayout?: (event: LayoutChangeEvent) => void;
 }
 
 /**
@@ -34,6 +37,7 @@ export function GigDetailDock({
   onReveal,
   revealing,
   revealFailed,
+  onLayout,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
@@ -87,7 +91,7 @@ export function GigDetailDock({
   if (!note && !main && !view) return null;
 
   return (
-    <GigDock>
+    <GigDock onLayout={onLayout}>
       {note ? (
         <Text
           role="status"

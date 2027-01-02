@@ -6,6 +6,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '../../../i18n/useTranslation';
 import type { CreatePodClub } from './create-pod.types';
 import ClubDetailsDialog from './ClubDetailsDialog';
+import { radii } from '@duncit/auth-tokens';
 
 interface Props {
   club: CreatePodClub | null;
@@ -41,7 +42,7 @@ export default function ClubPreview({ club }: Readonly<Props>) {
         variant="rounded"
         src={cover}
         alt=""
-        sx={{ width: 56, height: 56, borderRadius: '12px', bgcolor: 'background.paper', color: 'secondary.main' }}
+        sx={{ width: 56, height: 56, borderRadius: `${radii.xs}px`, bgcolor: 'background.paper', color: 'secondary.main' }}
       >
         <GroupsIcon />
       </Avatar>

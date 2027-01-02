@@ -1,7 +1,9 @@
-import { Box, Stack, Typography } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { round2 } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import { formatMoney, type buildBreakup } from './checkoutMath';
+import SheetRow from './SheetRow';
 import Row from './SummaryRow';
 
 type Breakup = NonNullable<ReturnType<typeof buildBreakup>>;
@@ -15,18 +17,18 @@ export default function IncludedInTicket({ breakup }: Readonly<{ breakup: Breaku
   const { t } = useTranslation();
   if (!(breakup.fee > 0)) return null;
   const fmt = (value: number) => formatMoney(breakup.currency, value);
+  const podPrice = t('mweb.checkout.includedPodPrice');
+  const platformFee = t('mweb.checkout.includedPlatformFee', { vars: { pct: breakup.feePct } });
   return (
-    <Box data-testid="order-summary-included" sx={{ p: 1.5, borderRadius: '16px', bgcolor: 'action.hover' }}>
-      <Stack spacing={0.5}>
-        <Typography variant="body2" sx={{ fontWeight: 700 }}>
-          {t('mweb.checkout.includedTitle', { vars: { amount: fmt(breakup.total) } })}
-        </Typography>
-        <Row testId="included-pod-price" label={t('mweb.checkout.includedPodPrice')} value={fmt(round2(breakup.subtotal - breakup.fee))} />
-        <Row
-          testId="included-platform-fee"
-          label={t('mweb.checkout.includedPlatformFee', { vars: { pct: breakup.feePct } })}
-          value={fmt(breakup.fee)}
-        />
+    <SheetRow
+      id="included"
+      icon={<InfoOutlinedIcon />}
+      title={t('mweb.checkout.includedTitle', { vars: { amount: fmt(breakup.total) } })}
+      subtitle={[podPrice, platformFee].join(', ')}
+    >
+      <Stack spacing={0.5} data-testid="order-summary-included">
+        <Row testId="included-pod-price" label={podPrice} value={fmt(round2(breakup.subtotal - breakup.fee))} />
+        <Row testId="included-platform-fee" label={platformFee} value={fmt(breakup.fee)} />
         {breakup.gstPct > 0 && (
           <Row testId="included-gst" label={t('mweb.checkout.gst', { vars: { pct: breakup.gstPct } })} value={fmt(breakup.gst)} />
         )}
@@ -34,6 +36,6 @@ export default function IncludedInTicket({ breakup }: Readonly<{ breakup: Breaku
           {t('mweb.checkout.includedNote')}
         </Typography>
       </Stack>
-    </Box>
+    </SheetRow>
   );
 }

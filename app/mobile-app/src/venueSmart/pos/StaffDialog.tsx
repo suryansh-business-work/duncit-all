@@ -73,7 +73,7 @@ export function StaffDialog({ venueId, person, onClose, onSaved, onSetPin }: Rea
         busy={write.busy !== null}
         error={write.error}
       >
-        <YStack gap={14}>
+        <YStack gap={12}>
           <FormTextField
             control={control}
             name="name"
@@ -123,6 +123,7 @@ export function StaffDialog({ venueId, person, onClose, onSaved, onSetPin }: Rea
           confirmLabel={t('venueSmartPos.staff.remove')}
           cancelLabel={t('venueSmartPos.common.cancel')}
           destructive
+          outline
           onCancel={() => setRemoving(null)}
           onConfirm={() => {
             setRemoving(null);

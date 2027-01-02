@@ -49,13 +49,18 @@ function wrapperWith(mocks: any[]) {
 }
 
 describe('useSearchDiscovery', () => {
-  it('is inactive and returns empty arrays when there is nothing to search', () => {
+  it('is inactive with nothing to search, and browses what is on instead', async () => {
+    const browse = {
+      request: { query: SEARCH_DISCOVERY, variables: { input: { browse: true } } },
+      result: { data: DISCOVERY_RESULT },
+    };
     const { result } = renderHook(() => useSearchDiscovery('', ''), {
-      wrapper: wrapperWith([]),
+      wrapper: wrapperWith([browse]),
     });
     expect(result.current.active).toBe(false);
     expect(result.current.happening).toEqual([]);
-    expect(result.current.moreClubs).toEqual([]);
+    await waitFor(() => expect(result.current.happening).toHaveLength(1));
+    expect(result.current.moreClubs).toHaveLength(2);
     expect(typeof result.current.refetch).toBe('function');
   });
 

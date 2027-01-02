@@ -25,7 +25,7 @@ export function ModalButton({ testID, label, primary, disabled, onPress }: Reado
       aria-disabled={disabled}
       onPress={disabled ? undefined : onPress}
       height={42}
-      paddingHorizontal={18}
+      paddingHorizontal={16}
       alignItems="center"
       justifyContent="center"
       borderRadius={999}

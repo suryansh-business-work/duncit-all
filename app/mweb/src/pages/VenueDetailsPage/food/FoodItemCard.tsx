@@ -1,11 +1,12 @@
 import { Link as RouterLink } from 'react-router';
 import { Box, Chip, Link, Stack, Typography } from '@mui/material';
 import RestaurantIcon from '@mui/icons-material/RestaurantRounded';
+import { radii } from '@duncit/auth-tokens';
 import { CartControlNoticeChip, CartQuantityControl, useCartControlNotice } from '@duncit/ui';
 import { FOOD_ORDER_LIMITS, type VenueFoodItem } from '@duncit/utils';
 import { useCartControlLabels } from '../../../components/cart/useCartControlLabels';
 import { useTranslation } from '../../../i18n/useTranslation';
-import { RADIUS, SURFACE_SX } from '../../../theme';
+import { SURFACE_SX } from '../../../theme';
 import DietMark from './DietMark';
 import FoodItemPrice from './FoodItemPrice';
 import FoodItemVideos from './FoodItemVideos';
@@ -26,7 +27,7 @@ const THUMB_SX = {
   width: 96,
   height: 96,
   flex: '0 0 auto',
-  borderRadius: `${RADIUS.base}px`,
+  borderRadius: `${radii.xs}px`,
   overflow: 'hidden',
   bgcolor: 'action.hover',
 } as const;
@@ -91,7 +92,7 @@ export default function FoodItemCard({ item, currency, canOrder, quantity, onQua
     >
       <CartControlNoticeChip notice={notice} labels={labels} testId={`food-item-${item.id}-notice`} />
       <Stack spacing={0.5} sx={{ flex: 1, minWidth: 0 }}>
-        <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', ...dim }}>
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'center', ...dim }}>
           <DietMark diet={item.diet} />
           <SpiceMark level={item.spice_level} />
         </Stack>

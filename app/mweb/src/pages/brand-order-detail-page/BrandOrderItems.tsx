@@ -10,10 +10,10 @@ export default function BrandOrderItems({ order }: Readonly<{ order: BrandOrderD
   const money = (amount: number) => formatMoney(amount, { symbol: order.currency_symbol });
   const to = order.shipping_address;
   return (
-    <Stack spacing={1.25}>
-      <Typography variant="subtitle2" component="h2" sx={{ fontWeight: 700 }}>{t('mweb.brandOrders.items')}</Typography>
+    <Stack spacing={1}>
+      <Typography variant="h6" component="h2" sx={{ fontWeight: 700 }}>{t('mweb.brandOrders.items')}</Typography>
       {order.line_items.map((line) => (
-        <Stack key={`${line.product_id}-${line.variant_id || 'base'}`} direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>
+        <Stack key={`${line.product_id}-${line.variant_id || 'base'}`} direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           <Avatar variant="rounded" src={line.image_url || undefined} alt="" sx={{ width: 36, height: 36 }}>
             <ShoppingBagRoundedIcon fontSize="small" />
           </Avatar>

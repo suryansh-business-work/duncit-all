@@ -35,7 +35,7 @@ function VenueSpaceRow({ space, price, onPrice, labels, formatMoney }: Readonly<
   const total = autoPodSpaceEarnings(amount, space.capacity);
   return (
     <Card variant="outlined" data-testid="auto-pod-venue-space-row">
-      <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 1.25 }}>
+      <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
         <Stack
           direction="row"
           spacing={1}

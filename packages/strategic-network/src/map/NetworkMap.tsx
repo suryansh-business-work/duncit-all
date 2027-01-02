@@ -42,7 +42,7 @@ function Legend({ types, centreLabel }: Readonly<{ types: readonly NearbyType[];
   return (
     <Stack direction="row" component="ul" sx={{ flexWrap: 'wrap', columnGap: 2, rowGap: 0.5, listStyle: 'none', m: 0, p: 0 }} data-testid="strategic-map-legend">
       {entries.map(({ key, color, label }) => (
-        <Stack key={key} component="li" direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+        <Stack key={key} component="li" direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           <Dot color={color} />
           <Typography variant="caption">{label}</Typography>
         </Stack>

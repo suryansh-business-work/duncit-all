@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { AddContactButton } from '@/components/contact-change/AddContactButton';
 import { PrimaryButton } from '@/components/PrimaryButton';
@@ -38,7 +39,6 @@ export function MembershipNotifyCard({
       <SurfaceCard
         testID="membership-notify-done"
         marginHorizontal={16}
-        flexDirection="row"
         gap={12}
         alignItems="center"
       >
@@ -52,11 +52,11 @@ export function MembershipNotifyCard({
         >
           <MaterialIcons name="mark-email-read" size={20} color={success} />
         </YStack>
-        <YStack flex={1} gap={2}>
-          <Text fontSize={14} fontWeight="600" color="$color">
+        <YStack gap={spacing.xs} alignItems="center">
+          <Text role="heading" fontSize={17} fontWeight="600" color="$color" textAlign="center">
             {t('mweb.membership.notifyDone')}
           </Text>
-          <Text fontSize={14} color="$muted">
+          <Text fontSize={14} color="$muted" textAlign="center">
             {t('mweb.membership.notifyDoneBody')}
           </Text>
         </YStack>
@@ -76,12 +76,12 @@ export function MembershipNotifyCard({
       </XStack>
 
       {hasEmail ? (
-        <YStack gap={6}>
+        <YStack gap={8}>
           <Text fontSize={12} fontWeight="600" color="$muted">
             {t('mweb.membership.notifyEmailLabel')}
           </Text>
           <YStack
-            paddingHorizontal={14}
+            paddingHorizontal={12}
             height={48}
             justifyContent="center"
             borderRadius={14}

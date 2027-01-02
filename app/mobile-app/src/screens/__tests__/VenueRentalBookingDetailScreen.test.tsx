@@ -175,6 +175,10 @@ describe('VenueRentalBookingDetailScreen', () => {
     expect(within(timeline).getByText('Refund queued on Razorpay')).toBeOnTheScreen();
     // An event with no person behind it is credited to Duncit.
     expect(timeline).toHaveTextContent(/Duncit · /);
+    // Every step is marked by its own dot on the timeline.
+    expect(screen.getAllByTestId(/^rental-detail-event-dot-/)).toHaveLength(
+      rentalDetailFixture().events.length,
+    );
   });
 
   it('says when there is no proof or activity yet', () => {

@@ -129,6 +129,11 @@ describe('VenueCalendarScreen — the month', () => {
     expect(screen.getByTestId('pricing-calendar-hint')).toHaveTextContent(
       /^Tap a date to block it/,
     );
+    // The line about tapping a date is read before the month, not under it.
+    const page = JSON.stringify(screen.toJSON());
+    expect(page.indexOf('pricing-calendar-hint')).toBeLessThan(
+      page.indexOf('pricing-calendar-period'),
+    );
     expect(screen.queryByTestId('pricing-calendar-model')).toBeNull();
     expect(mockedCalendar).toHaveBeenCalledWith('v1', '2031-02-01', '2031-02-28');
     expect(mockedPricing).toHaveBeenCalledWith('v1');

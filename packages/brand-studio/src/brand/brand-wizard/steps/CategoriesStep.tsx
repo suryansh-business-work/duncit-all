@@ -2,12 +2,13 @@ import { useState } from 'react';
 import { Chip, Stack, TextField, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
+import CategoryRows from './CategoryRows';
 import type { BrandStepProps } from './step.types';
 
 const MAX_CATEGORIES = 30;
 
 /** Step 5 — the categories the brand sells in; they decide which pods show its products. */
-export default function CategoriesStep({ watch, setValue, locked }: Readonly<BrandStepProps>) {
+export default function CategoriesStep({ watch, setValue, locked, appLayout }: Readonly<BrandStepProps & { appLayout?: boolean }>) {
   const { t } = useTranslation();
   const [draft, setDraft] = useState('');
   const categories = watch('product_categories');
@@ -48,7 +49,7 @@ export default function CategoriesStep({ watch, setValue, locked }: Readonly<Bra
           }}
           slotProps={{ htmlInput: { 'data-testid': 'brand-wizard-category-input' } }}
         />
-        <DuncitButton onClick={add} disabled={locked || !draft.trim()} variant="outlined" data-testid="brand-wizard-category-add">
+        <DuncitButton onClick={add} disabled={locked || !draft.trim()} variant={appLayout ? 'text' : 'outlined'} sx={appLayout ? { bgcolor: 'action.selected' } : undefined} data-testid="brand-wizard-category-add">
           {t('partners.brandWizard.categories.add')}
         </DuncitButton>
       </Stack>
@@ -56,13 +57,15 @@ export default function CategoriesStep({ watch, setValue, locked }: Readonly<Bra
         <Typography variant="caption" sx={{ color: 'text.secondary' }}>
           {t('partners.brandWizard.categories.empty')}
         </Typography>
-      ) : (
+      ) : null}
+      {categories.length > 0 && appLayout ? <CategoryRows categories={categories} locked={locked} onRemove={remove} /> : null}
+      {categories.length > 0 && !appLayout ? (
         <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }} data-testid="brand-wizard-category-list">
           {categories.map((category) => (
             <Chip key={category} label={category} onDelete={locked ? undefined : () => remove(category)} />
           ))}
         </Stack>
-      )}
+      ) : null}
     </Stack>
   );
 }

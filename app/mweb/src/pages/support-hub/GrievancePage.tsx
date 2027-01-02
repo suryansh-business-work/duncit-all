@@ -7,7 +7,7 @@ import { companyDetails, grievanceOfficerDetails } from '@duncit/i18n';
 import { fireAndForget, logs } from '@duncit/logs';
 import {
   GRIEVANCE_OFFICER_SDL,
-  LEGAL_INFO_SDL,
+  LEGAL_INFO_AUDIT_SDL,
   MY_GRIEVANCES_SDL,
   SUBMIT_GRIEVANCE_SDL,
   grievanceDraftFromUser,
@@ -18,6 +18,8 @@ import {
   type TrackedGrievance,
 } from '@duncit/utils';
 import SupportShell from './SupportShell';
+import { PINNED_BAR_ROOM } from '../../components/PinnedBottomBar';
+import AuditCertificateCard from './AuditCertificateCard';
 import MyGrievancesCard from './MyGrievancesCard';
 import PublishedDetailsCard from './PublishedDetailsCard';
 import { MY_UNIFIED_SUPPORT_TICKETS } from './queries';
@@ -28,7 +30,7 @@ import GrievanceForm, { GrievanceEscalationNotice, type GrievanceValues } from '
 
 const SUBMIT_GRIEVANCE = gql(SUBMIT_GRIEVANCE_SDL);
 const GRIEVANCE_OFFICER = gql(GRIEVANCE_OFFICER_SDL);
-const LEGAL_INFO = gql(LEGAL_INFO_SDL);
+const LEGAL_INFO = gql(LEGAL_INFO_AUDIT_SDL);
 const MY_GRIEVANCES = gql(MY_GRIEVANCES_SDL);
 
 /** Only the two fields the dropdown needs — the rest of the unified row is the
@@ -78,7 +80,7 @@ export default function GrievancePage() {
 
   return (
     <SupportShell title={t('grievance.title')} backTo="/support">
-      <Stack spacing={2}>
+      <Stack spacing={2} sx={{ pb: sent ? 0 : PINNED_BAR_ROOM }}>
         {sent ? (
           <>
             <Alert data-testid="grievance-sent" severity="success">
@@ -124,6 +126,7 @@ export default function GrievancePage() {
           empty={t('grievance.company.empty')}
           details={companyDetails(t, legalData?.legalInfo)}
         />
+        <AuditCertificateCard company={legalData?.legalInfo} />
         <Typography data-testid="grievance-helpline" variant="caption" sx={{ color: 'text.secondary' }}>
           {t('grievance.helpline')}
         </Typography>

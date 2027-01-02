@@ -1,4 +1,5 @@
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -19,8 +20,8 @@ export function PairReviewStep({
   const role = DEVICE_ROLE_COPY[preview.role];
   const busy = pairing.busy !== null;
   return (
-    <SurfaceCard testID="pair-review-step" gap={16}>
-      <YStack gap={4}>
+    <YStack testID="pair-review-step" gap={spacing.lg}>
+      <YStack gap={spacing.xs}>
         <Text role="heading" fontSize={22} fontWeight="700" color="$color">
           {t('venueSmart.device.pair.reviewTitle')}
         </Text>
@@ -28,28 +29,27 @@ export function PairReviewStep({
           {t('venueSmart.device.pair.reviewLead')}
         </Text>
       </YStack>
-      <YStack>
+      <SurfaceCard testID="pair-review-facts">
         <FactRow
           testID="pair-review-venue"
-          icon="storefront"
           label={t('venueSmart.device.pair.venue')}
           value={preview.venue_name}
           detail={preview.location}
         />
         <FactRow
           testID="pair-review-job"
-          icon={role.icon}
+          divided
           label={t('venueSmart.device.pair.job')}
           value={t(role.labelKey)}
           detail={t(role.hintKey)}
         />
         <FactRow
           testID="pair-review-name"
-          icon="badge"
+          divided
           label={t('venueSmart.device.pair.name')}
           value={preview.device_name}
         />
-      </YStack>
+      </SurfaceCard>
       <PairingNoteLine note={pairing.note} />
       <DuncitButton
         testID="pair-review-join"
@@ -75,11 +75,10 @@ export function PairReviewStep({
         testID="pair-review-change"
         label={t('venueSmart.device.pair.changeCode')}
         variant="ghost"
-        tone="neutral"
         fullWidth
         disabled={busy}
         onPress={pairing.changeCode}
       />
-    </SurfaceCard>
+    </YStack>
   );
 }

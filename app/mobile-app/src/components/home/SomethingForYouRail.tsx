@@ -1,6 +1,7 @@
 import { Pressable } from 'react-native';
 import * as Linking from 'expo-linking';
 import { Text, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import {
   clampSomethingForYouTitle,
   resolveSomethingForYouTarget,
@@ -22,7 +23,7 @@ import { fireAndForget } from '@/utils/fire-and-forget';
  * one product — the radius is px on both sides, never a theme multiplier. */
 const CARD_WIDTH = 152;
 const CARD_HEIGHT = 200;
-const CARD_RADIUS = 24;
+const CARD_RADIUS = radii.xs;
 
 /**
  * Carry out what a promo card was set to do — Home's `onOpen`. A ROUTE goes
@@ -70,6 +71,7 @@ export function SomethingForYouRail({ onOpen }: Readonly<Props>) {
         gap={AIRY_SPACE.title}
         paddingHorizontal={AIRY_SPACE.gutter}
         arrows={false}
+        depth
       >
         {items.map((item) => (
           <SomethingForYouTile key={item.id} item={item} onOpen={onOpen} />

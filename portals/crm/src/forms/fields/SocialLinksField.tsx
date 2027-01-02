@@ -59,7 +59,7 @@ export default function SocialLinksField({ name = 'social_links' }: Readonly<Pro
           <DuncitIconButton
             aria-label={t('crm.forms.removeSocialLink', { vars: { index: index + 1 } })}
             onClick={() => remove(index)}
-            sx={{ mt: { sm: 0.25 }, alignSelf: { xs: 'flex-end', sm: 'flex-start' } }}
+            sx={{ mt: { sm: 0.5 }, alignSelf: { xs: 'flex-end', sm: 'flex-start' } }}
           >
             <DeleteIcon fontSize="small" />
           </DuncitIconButton>

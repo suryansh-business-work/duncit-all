@@ -4,8 +4,10 @@ import {
   isFreeVenueOfferModel,
   isHostOfferModel,
   isMeetingPlatform,
+  isOwnVenuePod,
   offerBelowFloor,
   offerRateOf,
+  ownVenueIssues,
   type VenueOfferFloor,
 } from '@duncit/utils';
 import type { Translate } from '../../../i18n/fallback';
@@ -31,23 +33,27 @@ const NO_OFFER_RULES: OfferRules = { floor: () => null, shortfall: () => null };
 export const MIN_POD_DURATION_MINUTES = 30;
 const MIN_POD_DURATION_MS = MIN_POD_DURATION_MINUTES * 60_000;
 
+/** A virtual pod's window marks a joining member present, and a pod at the
+ * host's own venue has no booking to take one from: both need an end. */
+function requiredEndMessage(values: Readonly<{ pod_mode: string; venue_source?: string }>, t: Translate) {
+  if (values.pod_mode === 'VIRTUAL') return t('mweb.createPod.validation.endRequiredVirtual');
+  return isOwnVenuePod(values) ? t('mweb.createPod.ownVenue.validation.end') : null;
+}
+
 /** The pod's start and end: a start is required, in the future and past the
- * host's Minimum Advance Days; a virtual pod needs an end; an end comes at least
+ * host's Minimum Advance Days; a virtual or own-venue pod needs an end; an end comes at least
  * MIN_POD_DURATION_MINUTES after the start. A venue booking's own "pick a time"
  * message (refineVenueOrMeeting) runs first and wins on the start field. */
 export function refinePodWindow(
-  values: Readonly<{ pod_mode: string; pod_date_time: Date | null; pod_end_date_time: Date | null }>,
+  values: Readonly<{ pod_mode: string; venue_source?: string; pod_date_time: Date | null; pod_end_date_time: Date | null }>,
   ctx: z.RefinementCtx,
   t: Translate,
   minAdvance: { days: number; startMs: number } | null,
 ) {
   const start = values.pod_date_time;
   const end = values.pod_end_date_time;
-  // A virtual pod's window is what marks a joining member present, so it
-  // needs an end — the server refuses one without. Native twin.
-  if (values.pod_mode === 'VIRTUAL' && !end) {
-    ctx.addIssue({ code: 'custom', path: ['pod_end_date_time'], message: t('mweb.createPod.validation.endRequiredVirtual') });
-  }
+  const endMessage = end ? null : requiredEndMessage(values, t);
+  if (endMessage) ctx.addIssue({ code: 'custom', path: ['pod_end_date_time'], message: endMessage });
   if (!start) {
     ctx.addIssue({ code: 'custom', path: ['pod_date_time'], message: t('mweb.createPod.validation.startRequired') });
     return;
@@ -127,7 +133,11 @@ export function refineVenueOrMeeting(
   t: Translate,
   offer: OfferRules = NO_OFFER_RULES
 ) {
-  if (values.pod_mode === 'PHYSICAL') {
+  if (isOwnVenuePod(values)) {
+    for (const issue of ownVenueIssues(values)) {
+      ctx.addIssue({ code: 'custom', path: [issue.field], message: t(issue.key) });
+    }
+  } else if (values.pod_mode === 'PHYSICAL') {
     if (!values.venue_id) {
       ctx.addIssue({ code: 'custom', path: ['venue_id'], message: t('mweb.createPod.validation.venueRequired') });
     } else if (!values.venue_space_label) {

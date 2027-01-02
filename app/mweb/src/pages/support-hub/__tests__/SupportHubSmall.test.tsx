@@ -7,7 +7,7 @@ import FaqFeedback from '../FaqFeedback';
 import StillNeedHelpDialog from '../StillNeedHelpDialog';
 import StartConversation from '../StartConversation';
 import LiveTicketsPage from '../LiveTicketsPage';
-import SupportSectionCard from '../SupportSectionCard';
+import MoreWays from '../MoreWays';
 import SupportShell from '../SupportShell';
 import CallbackPage from '../CallbackPage';
 import SosPage from '../SosPage';
@@ -114,22 +114,10 @@ describe('StillNeedHelpDialog', () => {
 });
 
 describe('StartConversation', () => {
-  it('opens the live chat on press and on Enter or Space, but not other keys', () => {
+  it('is a pinned button that opens the live chat', () => {
     inRouter(<StartConversation />);
-    const card = screen.getByTestId('support-start-chat');
-    fireEvent.keyDown(card, { key: 'a' });
-    expect(screen.queryByTestId('where')).not.toBeInTheDocument();
-    fireEvent.keyDown(card, { key: 'Enter' });
-    expect(screen.getByTestId('where')).toHaveTextContent('/live-chat');
-  });
-
-  it('opens the live chat on click and Space', () => {
-    const { unmount } = inRouter(<StartConversation />);
-    fireEvent.click(screen.getByTestId('support-start-chat'));
-    expect(screen.getByTestId('where')).toHaveTextContent('/live-chat');
-    unmount();
-    inRouter(<StartConversation />);
-    fireEvent.keyDown(screen.getByTestId('support-start-chat'), { key: ' ' });
+    expect(screen.getByTestId('support-start-bar')).toContainElement(screen.getByTestId('support-start-chat'));
+    fireEvent.click(screen.getByRole('button', { name: fallbackT('mweb.common.startAConversationWithSupport') }));
     expect(screen.getByTestId('where')).toHaveTextContent('/live-chat');
   });
 });
@@ -152,19 +140,21 @@ describe('LiveTicketsPage', () => {
   });
 });
 
-describe('SupportSectionCard', () => {
-  it('links to the section path with its localized title when it has a key', () => {
-    const section = SUPPORT_SECTIONS.find((s) => s.key === 'callback')!;
-    inRouter(<SupportSectionCard section={section} />);
-    const tile = screen.getByTestId('support-more-callback');
-    expect(tile).toHaveAttribute('href', '/support/callback');
-    expect(tile).toHaveTextContent(fallbackT('mweb.common.callbackRequest'));
+describe('MoreWays', () => {
+  it('lists each section as a link with its title and the line under it', () => {
+    const sections = SUPPORT_SECTIONS.filter((s) => s.key === 'callback' || s.key === 'feedback');
+    inRouter(<MoreWays sections={sections} />);
+    const row = screen.getByTestId('support-more-callback');
+    expect(row).toHaveAttribute('href', '/support/callback');
+    expect(row).toHaveTextContent(fallbackT('mweb.common.callbackRequest'));
+    expect(row).toHaveTextContent(fallbackT('mweb.supportHub.callUsOrGetACallback'));
+    expect(screen.getByTestId('support-more-feedback')).toHaveTextContent(fallbackT('mweb.common.reportAProblem'));
   });
 
   it('falls back to the literal label for a section with no key', () => {
     const section = SUPPORT_SECTIONS.find((s) => s.key === 'sos')!;
     expect(section.labelKey).toBeUndefined();
-    inRouter(<SupportSectionCard section={section} />);
+    inRouter(<MoreWays sections={[section]} />);
     expect(screen.getByTestId('support-more-sos')).toHaveTextContent('SOS');
   });
 });

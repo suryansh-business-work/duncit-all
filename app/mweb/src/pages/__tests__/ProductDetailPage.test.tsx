@@ -6,6 +6,7 @@ import { MemoryRouter, Route, Routes } from 'react-router';
 import ProductDetailPage, { PODS_FOR_PRODUCT } from '../ProductDetailPage';
 import { PUBLIC_PRODUCT, PRODUCT_REVIEWS, PUBLIC_BRAND } from '../pod-details-page/queries';
 import { CartProvider } from '../../components/cart/CartContext';
+import { POD_SHOP_ORDERING } from '../../hooks/useShopOrdering';
 
 const navigateMock = vi.fn();
 vi.mock('react-router', async () => {
@@ -34,6 +35,26 @@ const fullProduct = {
   mrp: 1799,
   expiry_date: '2027-01-31T00:00:00.000Z',
   return_window_days: 7,
+  pod_shop_terms: {
+    returnable: true,
+    return_window_days: 7,
+    ships: true,
+    delivery_fee: 40,
+    free_delivery_above: 500,
+    country_of_origin: 'India',
+    importer_details: '',
+    warranty_terms: '',
+    return_shipping: '',
+    seller: {
+      business_name: 'Acme Goods LLP',
+      address: '1 Mill Road, Pune',
+      gstin: '27ABCDE1234F1Z5',
+      phone: '',
+      email: 'care@acme.example',
+      website: '',
+    },
+    grievance_officer: null,
+  },
   variants: [
     {
       id: 'var-1',
@@ -41,7 +62,7 @@ const fullProduct = {
       color: 'Blue',
       size_label: 'M',
       unit_cost: 1499,
-      mrp: null,
+      mrp: 1799,
       inventory_count: 10,
       images: ['https://img/var1.jpg'],
     },
@@ -143,8 +164,15 @@ describe('ProductDetailPage', () => {
     // Variant chips
     expect(screen.getByText('Blue / M')).toBeInTheDocument();
     expect(screen.getByText('Red / L')).toBeInTheDocument();
-    // Brand chip
-    expect(screen.getByText('by FitCo')).toBeInTheDocument();
+    // Brand over the name, MRP beside the price, and the three rows told before paying.
+    expect(screen.getByTestId('product-detail-brand-name')).toHaveTextContent('FitCo');
+    expect(screen.getByTestId('product-detail-mrp')).toHaveTextContent('MRP ₹1,799');
+    expect(screen.getByTestId('product-fact-delivery')).toHaveTextContent('Delivery');
+    expect(screen.getByTestId('product-fact-return')).toHaveTextContent('7 day return');
+    expect(screen.getByTestId('product-fact-seller')).toHaveTextContent('Sold by FitCo');
+    // Who sells it and where it is from, as on record.
+    expect(screen.getByTestId('product-seller-seller')).toHaveTextContent('Acme Goods LLP');
+    expect(screen.getByTestId('product-seller-countryOfOrigin')).toHaveTextContent('India');
     // Description
     expect(screen.getByText('A premium non-slip yoga mat.')).toBeInTheDocument();
     // Spec rows
@@ -173,10 +201,18 @@ describe('ProductDetailPage', () => {
     expect(await screen.findByLabelText('Moment preview')).toBeInTheDocument();
   });
 
-  it('opens the brand dialog when the brand chip is clicked', async () => {
+  it('opens the brand dialog from the seller row', async () => {
     renderPage(fullProduct, [reviewsMock, brandMock]);
     await screen.findByText('Yoga Mat');
-    fireEvent.click(screen.getByText('by FitCo'));
+    fireEvent.click(screen.getByTestId('product-fact-about-brand'));
+    expect(await screen.findByText('Sports gear brand')).toBeInTheDocument();
+  });
+
+  it('opens the brand dialog from the "by" pill', async () => {
+    renderPage(fullProduct, [reviewsMock, brandMock]);
+    await screen.findByText('Yoga Mat');
+    expect(screen.getByTestId('product-detail-brand')).toHaveTextContent('by FitCo');
+    fireEvent.click(screen.getByTestId('product-detail-brand'));
     expect(await screen.findByText('Sports gear brand')).toBeInTheDocument();
   });
 
@@ -203,9 +239,13 @@ describe('ProductDetailPage', () => {
     expect(screen.getByText(/no description provided/i)).toBeInTheDocument();
     // base images (2) are rendered rather than a variant image
     expect(screen.getAllByRole('img', { name: 'Yoga Mat' })).toHaveLength(2);
-    // brand chip present but non-clickable (brand_id null) => clicking opens no dialog
-    fireEvent.click(screen.getByText('by FitCo'));
-    await waitFor(() => expect(screen.queryByText('Sports gear brand')).not.toBeInTheDocument());
+    // The seller is named with no brand page to open (brand_id null).
+    expect(screen.getByTestId('product-fact-seller')).toHaveTextContent('Sold by FitCo');
+    expect(screen.queryByTestId('product-fact-about-brand')).not.toBeInTheDocument();
+    // The pill still names the brand, with nothing to open.
+    const pill = screen.getByTestId('product-detail-brand');
+    expect(pill).toHaveTextContent('by FitCo');
+    expect(pill).not.toHaveAttribute('role', 'button');
   });
 
   it('uses short_description when description is empty', async () => {
@@ -248,7 +288,12 @@ describe('ProductDetailPage', () => {
       ],
     );
     await screen.findByText('Yoga Mat');
-    fireEvent.click(await screen.findByRole('button', { name: 'Add Yoga Mat' }));
+    const add = await screen.findByTestId('product-add-to-cart');
+    expect(add).toHaveTextContent('Add to cart · ₹1,499');
+    fireEvent.click(screen.getByTestId('product-qty-more'));
+    fireEvent.click(screen.getByTestId('product-qty-less'));
+    expect(screen.getByTestId('product-qty')).toHaveTextContent('1');
+    fireEvent.click(add);
 
     // Persists to the cart via the cheapest pod (podB, ₹1499).
     await waitFor(() => {
@@ -261,11 +306,39 @@ describe('ProductDetailPage', () => {
         quantity: 1,
       });
     });
-    // The "+" opens into the quantity pill once the product is in the cart, and the bar says so.
-    expect(await screen.findByRole('button', { name: 'Add one more Yoga Mat' })).toBeInTheDocument();
-    expect(screen.getByTestId('product-detail-qty')).toHaveTextContent('1');
-    expect(screen.getByRole('button', { name: 'Remove Yoga Mat' })).toBeInTheDocument();
-    expect(screen.getByTestId('product-detail-notice')).toHaveTextContent('Item added');
+    // The badge on the cart button follows, and the bar is ready for one more.
+    expect(screen.getByTestId('product-detail-cart')).toHaveAccessibleName('Open cart, 1 items');
+    expect(screen.getByTestId('product-qty')).toHaveTextContent('1');
+  });
+
+  it('sends a buyer holding all the stock to the cart', async () => {
+    localStorage.setItem(
+      'mweb_cart_lines',
+      JSON.stringify([{ pod_id: 'podB', pod_title: 'B', club_slug: 'cb', product_id: PRODUCT_ID, variant_id: '', variant_label: '', product_name: 'Yoga Mat', image_url: '', unit_cost: 1499, quantity: 1, max_quantity: 1 }]),
+    );
+    renderPage({ ...fullProduct, variants: [] }, [reviewsMock], [
+      { pod_id: 'podB', pod_title: 'B', club_slug: 'cb', product_name: 'Yoga Mat', unit_cost: 1499, available_count: 1, free_delivery_above: null, image_url: '' },
+    ]);
+    const cta = await screen.findByTestId('product-add-to-cart');
+    await waitFor(() => expect(cta).toHaveTextContent('Go to cart'));
+    fireEvent.click(cta);
+    expect(navigateMock).toHaveBeenCalledWith('/cart');
+    fireEvent.click(screen.getByTestId('product-detail-cart'));
+    expect(navigateMock).toHaveBeenLastCalledWith('/cart');
+  });
+
+  it('is view only while ordering is not open', async () => {
+    const closed = {
+      request: { query: POD_SHOP_ORDERING },
+      result: { data: { podShopOrdering: { __typename: 'PodShopOrdering', open: false, closed_product_ids: [] } } },
+    };
+    renderPage({ ...fullProduct, variants: [] }, [reviewsMock, closed], [
+      { pod_id: 'podB', pod_title: 'B', club_slug: 'cb', product_name: 'Yoga Mat', unit_cost: 1499, available_count: 4, free_delivery_above: null, image_url: '' },
+    ]);
+    const cta = await screen.findByTestId('product-add-to-cart');
+    await waitFor(() => expect(cta).toHaveTextContent('Coming soon'));
+    expect(cta).toBeDisabled();
+    expect(screen.getByTestId('product-detail-coming-soon')).toHaveTextContent('Ordering opens soon.');
   });
 
   it('says the pod lookup failed (not "no pod") and retries it into a buyable product', async () => {
@@ -290,7 +363,48 @@ describe('ProductDetailPage', () => {
     expect(screen.queryByTestId('product-detail-no-pod')).toBeNull();
 
     fireEvent.click(screen.getByTestId('product-detail-pods-error-retry'));
-    expect(await screen.findByRole('button', { name: 'Add Yoga Mat' })).toBeEnabled();
+    expect(await screen.findByTestId('product-add-to-cart')).toBeEnabled();
     expect(screen.queryByTestId('product-detail-pods-error')).toBeNull();
+  });
+
+  it('shares the product page from the round button on the photo', async () => {
+    const share = vi.fn(async () => undefined);
+    Object.defineProperty(navigator, 'share', { configurable: true, value: share });
+    renderPage(fullProduct, [reviewsMock]);
+    await screen.findByText('Yoga Mat');
+    fireEvent.click(screen.getByTestId('product-detail-share'));
+    await waitFor(() =>
+      expect(share).toHaveBeenCalledWith({
+        title: 'Yoga Mat',
+        text: 'Yoga Mat',
+        url: `${window.location.origin}/product/${PRODUCT_ID}`,
+      }),
+    );
+    Reflect.deleteProperty(navigator, 'share');
+  });
+
+  it('draws no gallery for a product with no photo at all', async () => {
+    renderPage({ ...fullProduct, variants: [], images: [], image_url: '' }, [reviewsMock]);
+    await screen.findByText('Yoga Mat');
+    expect(screen.queryByTestId('product-gallery')).not.toBeInTheDocument();
+  });
+
+  it('adds the picked variant as its own cart line', async () => {
+    renderPage(fullProduct, [reviewsMock], [
+      { pod_id: 'podB', pod_title: 'B', club_slug: 'cb', product_name: 'Yoga Mat', unit_cost: 1499, available_count: 4, free_delivery_above: null, image_url: '' },
+    ]);
+    fireEvent.click(await screen.findByTestId('product-add-to-cart'));
+    await waitFor(() => {
+      const stored = JSON.parse(localStorage.getItem('mweb_cart_lines') ?? '[]');
+      expect(stored).toEqual([expect.objectContaining({ pod_id: 'podB', variant_id: 'var-1', quantity: 1 })]);
+    });
+  });
+
+  it('strikes no MRP beside a variant that has none of its own', async () => {
+    renderPage(fullProduct, [reviewsMock]);
+    await screen.findByText('Yoga Mat');
+    fireEvent.click(screen.getByTestId('variant-var-2'));
+    expect(screen.getByTestId('product-detail-price')).toHaveTextContent('₹1,999');
+    expect(screen.queryByTestId('product-detail-mrp')).not.toBeInTheDocument();
   });
 });

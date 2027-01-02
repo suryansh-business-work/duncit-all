@@ -28,7 +28,7 @@ export function TutorialSubtitle({ id, line }: Readonly<Props>) {
       pointerEvents="none"
     >
       {line ? (
-        <YStack paddingHorizontal={10} paddingVertical={3}>
+        <YStack paddingHorizontal={8} paddingVertical={4}>
           <TutorialGlass radius={8} />
           <Text fontSize={15} lineHeight={21} fontWeight="600" color="$color" textAlign="center">
             {line}

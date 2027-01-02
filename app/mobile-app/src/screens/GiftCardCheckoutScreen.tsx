@@ -1,19 +1,16 @@
 import { useState, type ReactNode } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Spinner, Text, YStack } from 'tamagui';
+import { Spinner, YStack } from 'tamagui';
 
 import { ProcessingOverlay, RazorpayWebView } from '@/components/checkout';
-import { GiftCardPurchaseSuccess, GiftCardVisual } from '@/components/gift-cards';
-import { GiftCardTotalCard } from '@/components/gift-cards/GiftCardTotalCard';
-import {
-  GiftCardDeliveryAddress,
-  useGiftCardDeliveryForm,
-} from '@/components/gift-cards/GiftCardDeliveryAddress';
-import { GiftCardScopeType } from '@/generated/graphql/graphql';
+import { GiftCardPurchaseSuccess } from '@/components/gift-cards';
+import { GiftCardCheckoutSummary } from '@/components/gift-cards/GiftCardCheckoutSummary';
+import { useGiftCardDeliveryForm } from '@/components/gift-cards/GiftCardDeliveryAddress';
 import { giftCardPurchaseTotals } from '@duncit/forms/schemas';
 import { PaymentFailureDialog, usePaymentFailure } from '@/components/payment-failure';
 import { StackScreen } from '@/components/StackScreen';
+import { ScreenFooterProvider } from '@/components/ScreenFooter';
 import { useLoadingRegion } from '@/components/Skeleton';
 import { CheckoutForm, type CheckoutFormValues } from '@/forms/checkout';
 import {
@@ -27,7 +24,6 @@ import type { RootStackParamList } from '@/navigation/types';
 import { formatMoney } from '@/utils/checkout-math';
 import { toErrorMessage } from '@/utils/errors';
 import { createFieldErrorRegistry, FormPageScroll, showFirstErrorSoon } from '@/components/Field';
-import { RefreshScrollView } from '@/components/PullToRefresh';
 
 /** Gift card checkout — the total (every card at face value, plus the delivery
  * fee once on a printed order), the delivery address for printed cards, and the
@@ -71,9 +67,6 @@ export function GiftCardCheckoutScreen() {
   const [errorLines] = useState(createFieldErrorRegistry);
   const razorpayEnabled = !!finance?.razorpay_enabled;
   const dummyMode = !razorpayEnabled && (finance?.dummy_mode ?? true);
-  const forWhom = printed
-    ? t('mweb.giftCards.checkoutPrinted')
-    : selection.recipient_email || t('mweb.giftCards.checkoutSelf');
   const paymentFailure = usePaymentFailure(() => ({
     description: t('mweb.giftCards.checkoutTitle'),
     amount: totals.total,
@@ -130,16 +123,14 @@ export function GiftCardCheckoutScreen() {
   let body: ReactNode;
   if (payment) {
     body = (
-      <RefreshScrollView contentContainerStyle={{ padding: 16 }}>
-        <GiftCardPurchaseSuccess
-          payment={payment}
-          recipientEmail={selection.recipient_email}
-          onDownloadInvoice={() => downloadInvoice(payment.id, payment.invoice_no ?? 'invoice')}
-          onHome={() => navigation.navigate('Home')}
-          onMyCards={() => navigation.navigate('GiftCards')}
-          printed={printed}
-        />
-      </RefreshScrollView>
+      <GiftCardPurchaseSuccess
+        payment={payment}
+        recipientEmail={selection.recipient_email}
+        onDownloadInvoice={() => downloadInvoice(payment.id, payment.invoice_no ?? 'invoice')}
+        onHome={() => navigation.navigate('Home')}
+        onMyCards={() => navigation.navigate('GiftCards')}
+        printed={printed}
+      />
     );
   } else if (isLoading && !finance) {
     body = (
@@ -149,39 +140,29 @@ export function GiftCardCheckoutScreen() {
     );
   } else {
     body = (
-      <FormPageScroll registry={errorLines}>
-        <GiftCardVisual
-          theme={{
-            scope_type: GiftCardScopeType.Shop,
-            scope_name: '',
-            design_name: selection.design_name,
-          }}
-          imageUrl=""
-          artworkFrontUrl={selection.front_url}
-          artworkBackUrl={selection.back_url}
-          amountLabel={formatMoney(currency, selection.amount)}
-          minHeight={180}
-        />
-        <Text testID="gift-card-checkout-recipient" fontSize={13} color="$muted">
-          {t('mweb.giftCards.checkoutFor', { vars: { who: forWhom } })}
-        </Text>
-        <GiftCardTotalCard totals={totals} currency={currency} />
-        <Text fontSize={12} color="$muted">
-          {printed ? t('mweb.giftCards.checkoutNotePrinted') : t('mweb.giftCards.checkoutNote')}
-        </Text>
-        {printed ? <GiftCardDeliveryAddress control={deliveryForm.control} /> : null}
-        <CheckoutForm
-          initialValues={initialValues}
-          mainAddress={me?.address ?? null}
-          contact={buildCheckoutContact(me)}
-          contactLoading={isLoading && !me}
-          loading={submitting}
-          errorMessage={error}
-          dummyMode={dummyMode}
-          payLabel={t('mweb.giftCards.payCta', { vars: { amount: totalLabel } })}
-          onSubmit={submit}
-        />
-      </FormPageScroll>
+      <ScreenFooterProvider>
+        <FormPageScroll registry={errorLines}>
+          <GiftCardCheckoutSummary
+            selection={selection}
+            totals={totals}
+            currency={currency}
+            deliveryControl={deliveryForm.control}
+          />
+          <CheckoutForm
+            initialValues={initialValues}
+            mainAddress={me?.address ?? null}
+            contact={buildCheckoutContact(me)}
+            contactLoading={isLoading && !me}
+            loading={submitting}
+            errorMessage={error}
+            dummyMode={dummyMode}
+            receiptNote={false}
+            payLabel={t('mweb.giftCards.payCta', { vars: { amount: totalLabel } })}
+            sheets
+            onSubmit={submit}
+          />
+        </FormPageScroll>
+      </ScreenFooterProvider>
     );
   }
 

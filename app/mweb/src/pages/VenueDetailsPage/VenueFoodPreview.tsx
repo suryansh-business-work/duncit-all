@@ -1,4 +1,5 @@
 import { Box, ButtonBase, Stack, Typography } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import SectionHeader from '../../components/SectionHeader';
 import { usePricing } from '../../hooks/usePricing';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -30,10 +31,10 @@ export default function VenueFoodPreview({ venue, onOpen }: Readonly<{ venue: Pu
             key={dish.id}
             data-testid={`venue-food-preview-${dish.id}`}
             onClick={onOpen}
-            sx={{ width: 150, flexShrink: 0, display: 'block', textAlign: 'left', borderRadius: 2 }}
+            sx={{ width: 150, flexShrink: 0, display: 'block', textAlign: 'left', borderRadius: `${radii.xs}px` }}
           >
             {dish.images[0] && (
-              <Box component="img" src={dish.images[0]} alt="" loading="lazy" sx={{ width: 150, height: 102, objectFit: 'cover', borderRadius: '18px', display: 'block', mb: 1 }} />
+              <Box component="img" src={dish.images[0]} alt="" loading="lazy" sx={{ width: 150, height: 102, objectFit: 'cover', borderRadius: `${radii.xs}px`, display: 'block', mb: 1 }} />
             )}
             <Typography variant="body2" sx={{ fontWeight: 700 }} noWrap>
               {dish.name}

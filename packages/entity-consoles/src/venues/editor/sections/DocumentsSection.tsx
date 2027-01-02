@@ -1,8 +1,8 @@
 import { Grid, Stack } from '@mui/material';
+import { useWatch, type Control } from 'react-hook-form';
 import DescriptionIcon from '@mui/icons-material/Description';
-import { RhfTextField } from '@duncit/forms';
+import { RhfTextField, VenueTaxFields } from '@duncit/forms';
 import { useTranslation } from '@duncit/shell';
-import type { Control } from 'react-hook-form';
 import SectionCard from '../../detail/SectionCard';
 import DocumentsField from '../fields/DocumentsField';
 import type { VenueRegistrationConfig } from '../queries';
@@ -20,6 +20,7 @@ export default function DocumentsSection({
   onPick: (folder?: string) => Promise<string | null>;
 }>) {
   const { t } = useTranslation();
+  const gstin = useWatch({ control, name: 'gstin' });
 
   return (
     <SectionCard
@@ -48,6 +49,7 @@ export default function DocumentsSection({
             />
           </Grid>
         </Grid>
+        <VenueTaxFields control={control} t={t} hasGstin={Boolean(gstin?.trim())} rates={config.tax_rates} />
         <DocumentsField
           control={control}
           docTypes={config.doc_types}

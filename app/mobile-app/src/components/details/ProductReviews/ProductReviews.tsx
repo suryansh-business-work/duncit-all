@@ -90,7 +90,7 @@ export function ProductReviews({ productId }: Readonly<{ productId: string }>) {
         Ratings & reviews
       </Text>
       {summary && summary.total > 0 ? (
-        <XStack gap={6} alignItems="center">
+        <XStack gap={8} alignItems="center">
           <Stars value={Math.round(summary.average_rating)} size={14} />
           <Text fontSize={13} color="$muted">
             {summary.average_rating} · {summary.total} review{summary.total === 1 ? '' : 's'}

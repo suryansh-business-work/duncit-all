@@ -6,11 +6,14 @@ import FreeVenueNote from '../FreeVenueNote';
 import VenuePicker from '../VenuePicker';
 import VenueContactCard from '../VenueContactCard';
 import MoreOptionsSection from '../MoreOptionsSection';
+import OnScreen from '../ScreenGate';
 import VenueSpaceCard from './VenueSpaceCard';
 import VenueOfferPicker from './VenueOfferPicker';
 import RequestSlotPicker from './RequestSlotPicker';
 import { venueSpaces, type VenueSpace } from './venueSpaces';
 import VirtualMeetingFields from '../VirtualMeetingFields';
+import OwnVenueStep from '../own-venue/OwnVenueStep';
+import VenueSourceChoice from '../own-venue/VenueSourceChoice';
 import MinAdvanceNote from '../MinAdvanceNote';
 import { usePodMinAdvance } from '../usePodMinAdvance';
 import { useTranslation } from '../../../../i18n/useTranslation';
@@ -91,47 +94,53 @@ export default function VenueSlotStep({ form, venues, clubVenueIds, venueNotice,
   if (mode !== 'PHYSICAL') {
     return <VirtualMeetingFields form={form} />;
   }
+  if (watch('venue_source') === 'OWN') return <OwnVenueStep form={form} />;
 
   return (
     <Stack data-testid="create-pod-venue-slot-step" spacing={2}>
-      <VenuePicker venues={clubVenues} selectedId={venueId} onSelect={selectVenue} required />
-      {clubVenues.length === 0 && <Alert data-testid="create-pod-no-venues" severity="info">{t('mweb.createPod.noVenues')}</Alert>}
-      {errors.venue_id && <FormHelperText data-testid="venue_id-error" error>{errors.venue_id.message}</FormHelperText>}
-      {selectedVenue && <VenueSpaceCard form={form} venue={selectedVenue} spaces={spaces} onPick={pickSpace} />}
-      {selectedVenue && selectedSpace && <MinAdvanceNote minAdvance={minAdvance} />}
-      {selectedVenue && selectedSpace && !fromRequest && (
-        <VenueOfferPicker form={form} venueId={selectedVenue.id} spaceLabel={selectedSpace.label} spots={spots} minGuests={offerMinGuests} />
-      )}
-      {selectedVenue && selectedSpace && fromRequest && <RequestSlotPicker form={form} space={selectedSpace} />}
-      <FreeVenueNote notice={venueNotice} />
-      {selectedVenue && (
-        <MoreOptionsSection
-          testId="create-pod-venue-contact-fold"
-          title={t('mweb.createPod.venueContact')}
-          hint={`${t('mweb.createPod.callVenue')} · ${t('mweb.createPod.getDirections')}`}
-        >
-          <VenueContactCard venue={selectedVenue} />
-          <VenueMapPreview
-            title={selectedVenue.venue_name}
-            parts={[
-              selectedVenue.venue_name,
-              selectedVenue.address_line1,
-              selectedVenue.locality,
-              selectedVenue.city,
-              selectedVenue.state,
-              selectedVenue.postal_code,
-              selectedVenue.country,
-            ]}
-            lat={selectedVenue.lat}
-            lng={selectedVenue.lng}
-          />
-        </MoreOptionsSection>
-      )}
-      {duration && (
-        <Typography data-testid="create-pod-window-duration" variant="body2" sx={{ color: 'text.secondary', fontWeight: 600 }}>
-          {t('mweb.createPod.podWindow', { vars: { duration } })}
-        </Typography>
-      )}
+      <OnScreen name="venue">
+        {!venueLocked && !fromRequest && <VenueSourceChoice form={form} />}
+        <VenuePicker venues={clubVenues} selectedId={venueId} onSelect={selectVenue} required />
+        {clubVenues.length === 0 && <Alert data-testid="create-pod-no-venues" severity="info">{t('mweb.createPod.noVenues')}</Alert>}
+        {errors.venue_id && <FormHelperText data-testid="venue_id-error" error>{errors.venue_id.message}</FormHelperText>}
+        {selectedVenue && <VenueSpaceCard form={form} venue={selectedVenue} spaces={spaces} onPick={pickSpace} />}
+        {selectedVenue && (
+          <MoreOptionsSection
+            testId="create-pod-venue-contact-fold"
+            title={t('mweb.createPod.venueContact')}
+            hint={`${t('mweb.createPod.callVenue')} · ${t('mweb.createPod.getDirections')}`}
+          >
+            <VenueContactCard venue={selectedVenue} />
+            <VenueMapPreview
+              title={selectedVenue.venue_name}
+              parts={[
+                selectedVenue.venue_name,
+                selectedVenue.address_line1,
+                selectedVenue.locality,
+                selectedVenue.city,
+                selectedVenue.state,
+                selectedVenue.postal_code,
+                selectedVenue.country,
+              ]}
+              lat={selectedVenue.lat}
+              lng={selectedVenue.lng}
+            />
+          </MoreOptionsSection>
+        )}
+      </OnScreen>
+      <OnScreen name="time">
+        {selectedVenue && selectedSpace && <MinAdvanceNote minAdvance={minAdvance} />}
+        {selectedVenue && selectedSpace && !fromRequest && (
+          <VenueOfferPicker form={form} venueId={selectedVenue.id} spaceLabel={selectedSpace.label} spots={spots} minGuests={offerMinGuests} />
+        )}
+        {selectedVenue && selectedSpace && fromRequest && <RequestSlotPicker form={form} space={selectedSpace} />}
+        <FreeVenueNote notice={venueNotice} />
+        {duration && (
+          <Typography data-testid="create-pod-window-duration" variant="body2" sx={{ color: 'text.secondary', fontWeight: 600 }}>
+            {t('mweb.createPod.podWindow', { vars: { duration } })}
+          </Typography>
+        )}
+      </OnScreen>
     </Stack>
   );
 }

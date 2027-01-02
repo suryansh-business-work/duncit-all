@@ -61,6 +61,7 @@ import {
   venueFoodConfig,
   type VenueFoodInput,
 } from './venue.food';
+import { applyVenueTaxProfile, toVenueTaxProfilePub, venueGstinInput, type IVenueTaxProfile, type VenueTaxProfileInput } from './venue.tax';
 import {
   VENUE_RENTAL_INPUT_KEYS,
   buildVenueRentalPatch,
@@ -370,6 +371,7 @@ const toPub = (v: IVenue) => ({
     uploaded_at: d.uploaded_at?.toISOString?.() ?? '',
   })),
   gstin: v.gstin ?? '',
+  tax_profile: toVenueTaxProfilePub(v),
   pan: v.pan ?? '',
   bank_account: toBankAccountPub(v.bank_account),
   owner_name: v.owner_name ?? '',
@@ -419,6 +421,7 @@ const redactForPublic = (v: ReturnType<typeof toPub>) => ({
   capacity_items: v.capacity_items.map(redactCapacityItemForPublic),
   documents: [],
   gstin: '',
+  tax_profile: null,
   pan: '',
   bank_account: {
     ...v.bank_account,
@@ -625,6 +628,7 @@ export interface VenueSetupInput extends VenueFoodInput {
   facilities?: unknown[] | null;
   security?: unknown[] | null;
   gstin?: string | null;
+  tax_profile?: VenueTaxProfileInput | null;
 }
 
 /** The venue's spaces as sent: checked, its tables put on the floor plan, and the total kept in step. */
@@ -829,7 +833,7 @@ function buildClubMatchQuery(criteria: {
 
 /** Applies the whitelisted owner-editable fields of an APPROVED venue in place.
  * Documents are append-only: existing entries are never replaced or removed. */
-function applyApprovedVenueInput(v: any, input: any, isAdmin: boolean) {
+function applyApprovedVenueInput(v: any, input: any, isAdmin: boolean, actorId: string) {
   if (input.description !== undefined) v.description = String(input.description ?? '').slice(0, 2000);
   if (input.cover_image_url !== undefined) v.cover_image_url = String(input.cover_image_url ?? '');
   if (input.gallery !== undefined) {
@@ -847,6 +851,7 @@ function applyApprovedVenueInput(v: any, input: any, isAdmin: boolean) {
   if (input.owner_dob !== undefined) v.owner_dob = input.owner_dob ? new Date(input.owner_dob) : null;
   if (input.owner_address !== undefined) v.owner_address = String(input.owner_address ?? '');
   applyGstin(v, input.gstin, isAdmin);
+  applyVenueTaxProfile(v, input.tax_profile, actorId);
 }
 
 /**
@@ -1049,7 +1054,8 @@ export const venueService = {
         url: String(d.url).trim(),
         uploaded_at: new Date(),
       }));
-    if (input.gstin !== undefined) v.gstin = input.gstin;
+    if (input.gstin !== undefined) v.gstin = venueGstinInput(input.gstin);
+    applyVenueTaxProfile(v, input.tax_profile, userId);
     if (input.pan !== undefined) v.pan = input.pan;
     if (v.step_completed < 2) v.step_completed = 2;
     await v.save();
@@ -1113,6 +1119,7 @@ export const venueService = {
       if (list) v.set(field, list);
     }
     applyGstin(v, input.gstin, false);
+    applyVenueTaxProfile(v, input.tax_profile, userId);
     Object.assign(v, await buildVenueFoodPatch(input, v));
     await applySetupTypeAndCapacity(v, input);
     await v.save();
@@ -1131,7 +1138,7 @@ export const venueService = {
     if (v.status !== 'APPROVED') {
       fail('BAD_REQUEST', 'Only approved venues can be edited here');
     }
-    applyApprovedVenueInput(v, input, isAdmin);
+    applyApprovedVenueInput(v, input, isAdmin, userId);
     Object.assign(
       v,
       await buildVenueFoodPatch(input, v),
@@ -1228,6 +1235,7 @@ export const venueService = {
     step2: any;
     step3: any;
     submit?: boolean;
+    actorId?: string | null;
   }) {
     // Always insert a brand-new venue. An admin may register multiple
     // venues for the same owner (one user can run several cafes), so we
@@ -1250,13 +1258,20 @@ export const venueService = {
         url: String(d.url).trim(),
         uploaded_at: new Date(),
       }));
+    // Checked before the venue is written, so a refused declaration leaves no half-made venue.
+    const tax: { gstin: string; tax_profile: IVenueTaxProfile | null } = {
+      gstin: venueGstinInput(opts.step2.gstin),
+      tax_profile: null,
+    };
+    applyVenueTaxProfile(tax, opts.step2.tax_profile, opts.actorId ?? null);
     const v = await VenueModel.create({
       owner_user_id: ownerUserId,
       ...normalized,
       ...food,
       ...rentals,
       documents,
-      gstin: opts.step2.gstin ?? '',
+      gstin: tax.gstin,
+      tax_profile: tax.tax_profile,
       pan: opts.step2.pan ?? '',
       bank_account: validatedBankAccountInput(opts.step3.bank_account),
       owner_name: opts.step3.owner_name,
@@ -1275,7 +1290,7 @@ export const venueService = {
     }
     return toPub(v);
   },
-  async adminUpdate(id: string, opts: { step1: any; step2: any; step3: any; status?: string }) {
+  async adminUpdate(id: string, opts: { step1: any; step2: any; step3: any; status?: string; actorId?: string | null }) {
     const v = await VenueModel.findById(id);
     if (!v) throw new GraphQLError('Venue not found', { extensions: { code: 'NOT_FOUND' } });
     Object.assign(v, await step1Patch(v, opts.step1));
@@ -1283,6 +1298,7 @@ export const venueService = {
       .filter((d: any) => d?.type && d?.url)
       .map((d: any) => ({ type: String(d.type).trim(), url: String(d.url).trim(), uploaded_at: new Date() }));
     if (opts.step2.gstin !== undefined) applyAdminGstin(v, opts.step2.gstin);
+    applyVenueTaxProfile(v, opts.step2.tax_profile, opts.actorId ?? null);
     if (opts.step2.pan !== undefined) v.pan = opts.step2.pan;
     if (opts.step3.bank_account !== undefined) v.bank_account = validatedBankAccountInput(opts.step3.bank_account, v.bank_account) as any;
     v.owner_name = opts.step3.owner_name;

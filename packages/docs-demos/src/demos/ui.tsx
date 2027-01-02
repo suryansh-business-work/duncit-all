@@ -19,6 +19,7 @@ import { defineDemo, defineDemos } from '../types';
 // Each rendered demo's component and mock shape live beside this file.
 import { SeeMoreFoldDemo, StatCardsDemo, type FoldMock, type TilesMock } from './ui/StatCardsDemo';
 import { payoutRowDemo } from './ui/PayoutRowDemo';
+import { walletLedgerDemo } from './ui/WalletLedgerDemo';
 import { RowsAndChipsDemo, type RowsMock } from './ui/RowsAndChipsDemo';
 import { SpotsDemo, type SpotsMock } from './ui/SpotsDemo';
 import { cartControlDemo } from './ui/CartControlDemo';
@@ -28,6 +29,7 @@ import { MuiIconPickerDemo, type MuiIconPickerMock } from './ui/MuiIconPickerDem
 import { CHRISTMAS_MOCK, OccasionDemo, type OccasionMock } from './ui/OccasionDemo';
 import { guideKitDemo } from './ui/GuideKitDemo';
 import { brandSocialDemo } from './ui/BrandSocialDemo';
+import { floatingBarDemo } from './ui/FloatingBarDemo';
 import { actionsMenuDemo } from './ui/ActionsMenuDemo';
 import { DictationDemo, type DictationMock } from './ui/DictationDemo';
 
@@ -90,6 +92,8 @@ export default defineDemos('ui', [
   }),
 
   payoutRowDemo,
+
+  walletLedgerDemo,
 
   defineDemo<RowsMock>({
     id: 'rows-and-chips',
@@ -256,4 +260,5 @@ export default defineDemos('ui', [
   }),
   guideKitDemo,
   brandSocialDemo,
+  floatingBarDemo,
 ]);

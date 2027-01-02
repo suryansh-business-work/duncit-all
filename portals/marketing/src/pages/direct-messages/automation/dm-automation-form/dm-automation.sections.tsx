@@ -71,7 +71,7 @@ export function ScheduleSection(props: Readonly<SectionProps>) {
     <SectionCard title={t('marketing.dmAutomation.scheduleSection')} subtitle={t('marketing.dmAutomation.scheduleSectionBody')}>
       <Grid container spacing={2}>
         <Grid size={12}>
-          <RhfSelect control={props.control} name="ai_reply_schedule" label={t('marketing.dmAutomation.schedule')} options={options} disabled={props.disabled} />
+          <RhfSelect control={props.control} name="ai_reply_schedule" label={t('marketing.dmAutomation.schedule')} hint={t('marketing.dmAutomation.scheduleHint')} options={options} disabled={props.disabled} />
         </Grid>
         {schedule !== 'ALWAYS' && (
           <>
@@ -91,7 +91,7 @@ export function VoiceSection({ control, disabled }: Readonly<SectionProps>) {
   return (
     <SectionCard title={t('marketing.dmAutomation.voiceSection')} subtitle={t('marketing.dmAutomation.voiceSectionBody')}>
       <Stack spacing={2}>
-        <RhfSelect control={control} name="ai_reply_tone" label={t('marketing.dmAutomation.tone')} options={tones} disabled={disabled} />
+        <RhfSelect control={control} name="ai_reply_tone" label={t('marketing.dmAutomation.tone')} hint={t('marketing.dmAutomation.toneHint')} options={tones} disabled={disabled} />
         <ReplyOptionFields
           control={control}
           names={{ basis: 'ai_reply_basis', prompt: 'ai_reply_prompt', language: 'ai_reply_language' }}

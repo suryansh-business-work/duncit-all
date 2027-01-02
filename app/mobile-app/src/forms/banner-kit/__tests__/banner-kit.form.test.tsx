@@ -100,6 +100,14 @@ describe('banner-kit types', () => {
 });
 
 describe('BannerKitForm', () => {
+  it('keeps room under the form for the floating save bar', () => {
+    renderForm('HOST');
+    fireEvent(screen.getByTestId('banner-kit-footer'), 'layout', {
+      nativeEvent: { layout: { height: 84 } },
+    });
+    expect(screen.getByTestId('banner-kit-bar-room')).toHaveStyle({ height: 84 });
+  });
+
   it('saves the edited kit, trimmed by the shared schema, and says it was saved', async () => {
     const onSave = renderForm('VENUE');
     openWords();

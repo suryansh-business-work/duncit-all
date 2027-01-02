@@ -68,7 +68,7 @@ export default function FunnelCard({ funnel }: Readonly<Props>) {
           </Stack>
         </Stack>
 
-        <Stack spacing={1.25}>
+        <Stack spacing={1.5}>
           {rows.map((row) => (
             <Box key={row.step} data-testid="funnel-step">
               <Stack direction="row" spacing={2} sx={{

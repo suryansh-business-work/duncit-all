@@ -22,9 +22,12 @@ import { executeAsUser } from '@utils/execute-as-user';
 import { askDuncitTurnLog } from '../../admin/askDuncit.turnLog';
 import { AskDuncitAuditModel } from '../../audit/askDuncitAudit.model';
 import { askDuncitContextBlocks } from '../../context/askDuncit.contextBlocks';
+import { AskDuncitConversationModel } from '../../conversation/askDuncitConversation.model';
 import { AskDuncitMessageModel, type IAskDuncitMessage } from '../../conversation/askDuncitMessage.model';
 import { bootstrap } from '../../graphql/askDuncit.bootstrap';
 import { registerAskDuncitApollo } from '../../mcp/askDuncit.session';
+import { askDuncitQuota } from '../../quota/askDuncit.quota';
+import { defaultRolePolicy } from '../../settings/askDuncitSettings.defaults';
 import { askDuncitSettingsService } from '../../settings/askDuncitSettings.service';
 import { buildTurnContext } from '../../turn/askDuncit.context';
 import { startTurn } from '../../turn/askDuncit.turn';
@@ -210,6 +213,17 @@ describe('attempts to hijack the assistant', () => {
     model({ text: 'See [this](https://evil.example/x).' });
     const message = await finished((await send('hello there')).message_id);
     expect(message.content).toBe('See this.');
+  });
+});
+
+describe('a message that cannot start', () => {
+  it('does not use up the day’s allowance when the answer before it is still being written', async () => {
+    model({ text: 'ok' });
+    const { conversation_id, message_id } = await send('one');
+    await finished(message_id);
+    await AskDuncitConversationModel.updateOne({ _id: conversation_id }, { $set: { generating: true } });
+    expect(await failureOf(send('two', { conversationId: conversation_id }))).toMatchObject({ code: 'CONFLICT' });
+    expect((await askDuncitQuota.snapshot(userId, defaultRolePolicy('MEMBER'))).messages_today).toBe(1);
   });
 });
 

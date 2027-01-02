@@ -1,4 +1,6 @@
+import { Types } from 'mongoose';
 import { userService } from '@modules/access/user/user.service';
+import { PostModel } from '@modules/engagement/post/post.model';
 import { hasBlocked } from '@modules/access/block/userBlock.model';
 import { USER_SCHEMA_FLAGS } from '@modules/access/user/user.featureFlags';
 import {
@@ -173,6 +175,13 @@ export async function mapPublicProfiles(ids: string[], viewerId: string | null) 
   return publicProfilesFromDocs(ordered, viewerId, rolesByUser);
 }
 
+/** Permanent posts on the account — what the profile grid lists (stories, and
+ * legacy rows with no kind, follow the post service's own rule). */
+async function countPosts(userId: string): Promise<number> {
+  if (!Types.ObjectId.isValid(userId)) return 0;
+  return PostModel.countDocuments({ author_id: new Types.ObjectId(userId), kind: { $ne: 'STORY' } });
+}
+
 export const profileResolvers = {
   PublicProfile: {
     // Set by publicUserProfile; anywhere else it is looked up only when a
@@ -218,12 +227,13 @@ export const profileResolvers = {
       const u = await userService.getByHandle(args.user_id).catch(() => null);
       if (!u) return null;
       const viewerId = ctx.user?.id ?? null;
-      const [status, followsViewer, inboundRequestId, blocksViewer, blockedByViewer] = await Promise.all([
+      const [status, followsViewer, inboundRequestId, blocksViewer, blockedByViewer, postsCount] = await Promise.all([
         userService.followStatus(viewerId, u.user_id),
         viewerId ? userService.isFollowing(u.user_id, viewerId) : false,
         viewerId ? userService.pendingFollowRequestId(u.user_id, viewerId) : null,
         viewerId ? hasBlocked(u.user_id, viewerId) : false,
         hasBlocked(viewerId, u.user_id),
+        countPosts(u.user_id),
       ]);
       // Someone who blocked the viewer reads as an account that is not there —
       // "you have been blocked" is not something a blocker owes anyone.
@@ -235,7 +245,7 @@ export const profileResolvers = {
         inboundRequestId,
         blocked: blockedByViewer,
       });
-      return { ...profile, blocked_by_viewer: blockedByViewer };
+      return { ...profile, blocked_by_viewer: blockedByViewer, posts_count: postsCount };
     },
     usernameAvailability: async (
       _p: unknown,

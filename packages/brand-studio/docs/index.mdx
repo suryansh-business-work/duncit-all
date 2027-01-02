@@ -12,6 +12,16 @@ exports:
   - 'BrandStudioHost'
   - 'BrandWizardRoute'
   - 'BrandSettingsPage'
+  - 'usePickupActions'
+  - 'DeleteWarehouseDialog'
+  - 'useWarehouseEditor'
+  - 'WarehouseForm'
+  - 'WarehouseCardProps'
+  - 'PickupNotice'
+  - 'BrandWarehouse'
+  - 'WarehouseSyncResult'
+  - 'MY_BRAND_WAREHOUSES'
+  - 'SYNC_MY_WAREHOUSES'
   - 'BrandDeleteButton'
   - 'BrandPauseDialog'
   - 'DeletionStateChip'
@@ -66,8 +76,31 @@ import { ListProductsPage } from '@duncit/brand-studio';
 import { ProductListingsTable } from '@duncit/brand-studio/listings-table';
 ```
 
+The page draws its own hero header and Add Product button. An app with another layout passes
+`Frame` (`ProductListFrameProps`: `canManageProducts`, `onAdd`, `children`), which replaces both:
+mWeb heads the page with its Studio header and pins Add Product under the list.
+
+`ProductSettingsPage` takes `Frame` too (`ProductSettingsFrameProps`: `title`, `formId`, `saving`,
+`children`). The frame draws the header and a Save button that submits the form by `formId`.
+`ProductDetailPage` takes `Frame` (`ProductDetailFrameProps`: `onEdit`, `children`), and
+`ProductListingEditorPage` takes `ActionsFrame`, which draws the wizard's Back and Next where the
+app wants them, still inside the form.
+
 `useListingManager` holds the row actions (pause, delete, withdraw, quantity), so both drawings do
 the same thing. `ListingStatus` shows a switched-off listing as Paused, never as Approved.
+
+## Pickup addresses on a page of your own
+
+`BrandSettingsPage` is the whole settings screen. An app that draws its own list (mWeb's Pickup
+Addresses, `/products/warehouses`) takes the parts: `MY_BRAND_WAREHOUSES` and `SYNC_MY_WAREHOUSES`,
+`useWarehouseEditor` with `WarehouseForm` to add or edit, and `usePickupActions` with
+`DeleteWarehouseDialog` to make primary, switch on or off and delete.
+
+```tsx
+const actions = usePickupActions(brandId, refetch);
+const editor = useWarehouseEditor(brandId, refetch);
+// editor.open('new') or editor.open(warehouse), then <WarehouseForm onSave={editor.save} ... />
+```
 
 ## Where the rules live
 
@@ -78,6 +111,11 @@ the same thing. `ListingStatus` shows a switched-off listing as Paused, never as
 | The listing form's rules and commission range | `@duncit/forms/schemas` → `product-listing`, `COMMISSION_RANGE` |
 | The ad request form | `@duncit/forms/schemas` → `ad-request` |
 | Analytics tiles, change log cards | `@duncit/utils` → `brand-console` |
+| The GST rates in the product's GST picker | `publicFinanceSettings.product_gst_rates` (Finance's slabs and shop rates), with `gstRateOptions` |
+| The GST line under the commission slider | `commissionGstTerms` (Finance's choice), worded by `@duncit/utils` → `commissionGstNote` |
+
+The wizard's business step also takes the brand's optional TAN. It is sent only by a client that
+reads it, so a save from an app that does not ask for the field keeps the stored value.
 
 Only an `ECOMM_MANAGER` may change listings. The pages hide what a partner cannot do and the server
 refuses it again.
@@ -86,3 +124,22 @@ refuses it again.
 
 `npx vitest run --coverage` in the package. `@duncit/brand-studio/test-fixtures`, `/test-products`
 and `/test-link` are its Apollo fixtures, shared with the two apps' own route tests.
+
+## The wizard's `Frame`
+
+`BrandWizardRoute` draws its own stepper page. An app with another layout passes `Frame` (`BrandWizardFrameProps`: title, status, percent, activeStep, states, problems, locked, onJump, body, actions, dangerZone). The wizard keeps the data, saves, rules and media picker. mWeb uses it for a progress card with a step sheet.
+
+## The app look
+
+When a surface passes an app frame (the member app's mobile web), the wizard's
+steps and the product details use the app's layout: a pinned footer, category and
+document cards, and Analytics and Ratings & reviews as two rows that open in a
+dialog. Without a frame (the partners portal) nothing changes.
+
+## Phone layout of the ad sheet, product wizard and brand wizard
+
+Only an app that passes its own frame gets it: `foldAdOptional` on `useListingManager`, `ActionsFrame` on `ProductListingEditorPage` (variant chips, folded options and parcel) and `Frame` on `BrandWizardRoute`. The Partner portal passes none and is unchanged.
+
+## Short fields and photos
+
+The pickup address form keeps City with State, and Pincode with Country, side by side at every width, as the native form does. The photo that leads the phone preview of a listing uses the 4px photo radius (`radii.xs`).

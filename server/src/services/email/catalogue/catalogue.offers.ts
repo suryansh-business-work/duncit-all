@@ -129,7 +129,7 @@ export const VENUE_OFFER_EMAIL_FALLBACK: Record<string, string> = {
   'email.venueOffer.request': 'Request',
   'email.venueOffer.noRequest': 'No special request',
   'email.venueOffer.cta': 'Answer in the chat',
-  'email.venueOffer.help': 'Unanswered offers expire at the time above. Per-guest money is settled on the people who come, never fewer than the minimum.',
+  'email.venueOffer.help': 'If it is not accepted, declined or countered by the time above, the request is cancelled automatically. Per-guest money is settled on the people who come, never fewer than the minimum.',
   'email.venueOffer.model.PER_GUEST': 'per guest',
   'email.venueOffer.model.PER_HOUR': 'per hour',
   'email.venueOffer.model.FLAT': 'flat',

@@ -40,7 +40,7 @@ function DayBars({ days, title }: Readonly<{ days: PromptAnalytics['by_day']; ti
       <Typography variant="subtitle2" component="h3" sx={{ mb: 1 }}>
         {title}
       </Typography>
-      <Stack direction="row" spacing={0.25} sx={{ alignItems: 'flex-end', height: (theme) => theme.spacing(12) }}>
+      <Stack direction="row" spacing={0.5} sx={{ alignItems: 'flex-end', height: (theme) => theme.spacing(12) }}>
         {days.map((day) => {
           const label = copy.analytics.dayBar(formatDate(day.day), day.count);
           return (

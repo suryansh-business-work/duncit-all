@@ -505,6 +505,9 @@ import { PackagingFields } from '@duncit/forms';
 <PackagingFields control={control} setValue={setValue} t={t} productFields={false} required />
 ```
 
+`markPreset` is the member apps' layout: the presets are chips in a radio group, and the one whose
+measurements the form holds is filled (`matchingPreset` from `@duncit/utils`). Portals leave it off.
+
 The values stay the form's own — the consumer's Zod schema validates them. Copy comes from
 `PACKAGING_BUNDLE` (`packaging.*`), which each consuming portal layers into its `i18nFallback`.
 
@@ -553,6 +556,7 @@ function StatementForm({ onClose }: Readonly<{ onClose: () => void }>) {
 | `onClose` | `() => void` | — | Ignored while the file is being fetched. |
 | `fontWeight` | `number` | `700` | The weight of the title and the Download button. The partner console passes `900`. |
 | `spinner` | `boolean` | off | Show a spinner on Download while fetching, instead of only disabling it. |
+| `downloadIcon` | `ReactNode` | none | The surface's icon before the Download label. The package ships no icon set. |
 
 | `WalletStatementFields` prop | Type | Default | Meaning |
 | --- | --- | --- | --- |
@@ -560,7 +564,7 @@ function StatementForm({ onClose }: Readonly<{ onClose: () => void }>) {
 | `t` | `Translate` | — | The surface's translator. |
 | `dateFormat` | `WalletStatementDateFormat` | — | The clock plus `formatDay`, which prints a preset's days in the admin's format. |
 | `DateField` | `ComponentType<WalletStatementDateFieldProps>` | — | The surface's own date picker. It takes and emits `yyyy-MM-dd`. |
-| `datesInline` | `boolean` | off | Put the two custom days side by side from `sm` up. Stacked when off. |
+| `datesInline` | `boolean` | off | Stack the two custom days below `sm`, one row from there up. When off they share a row wherever both fit (140px each) and wrap where not. |
 
 The dialog owns its busy state: from the moment a valid form is submitted until the query
 settles, the fields lock, Close is disabled and Escape does nothing. A query that resolves
@@ -797,6 +801,7 @@ directly.
 | `makeProfileLinksSchema` | profile links / social accounts | ≤ `PROFILE_LINKS_MAX` (5) rows of label (≤ 40) + URL; a fully blank row passes, a half-filled one does not. Save through `cleanProfileLinks`, which drops the blank rows |
 | `makeContactValueSchema` | email/phone/WhatsApp change | built PER CHANNEL — see below |
 | `makeContactOtpSchema` | the code proving it | six digits, nothing else |
+| `makeOrderItemIssueSchema` | a problem with a bought item | issue type picked, description 10–2000, 1–5 photos — mWeb's order page dialog and the native sheet |
 | `makeAddressSchema` | one saved address | recipient name, number and postal code from @duncit/regex |
 | `makeShipToSchema` | a brand correcting an order's courier ship-to | the address contract without `label`; name required, Indian mobile (last ten digits) and a six-digit PIN — see below |
 | `makeWithdrawSchema` | wallet withdrawal | balance ceiling, role-wise floor, one ₹1-verified account picked |
@@ -1038,6 +1043,36 @@ It also refuses more units than `max`, an empty reason, and comments over `RETUR
 (2000, the server's limit). Defaults and the mutation input come from `returnFormDefaults` /
 `toReturnInput` in `@duncit/utils`.
 
+### Finance › GST & tax — `gst-setup`
+
+- `makeGstBusinessSchema(t)` — Duncit's legal name, GSTIN, TAN and address. Every one may be empty; a
+  GSTIN or TAN that is typed must match `GSTIN` / `TAN` and is upper-cased.
+- `makeGstRatesSchema(t)` — one switch and rate per payment type (0 to `GST_SETUP_RATE_MAX`; the
+  restaurant rate is a whole number up to `GST_SETUP_RESTAURANT_MAX`) and the slab list, typed as
+  `0, 5, 18`. An empty rate box is refused, never read as 0. It also takes the commission SAC and
+  `commission_gst_on_top` (GST on Duncit's commission charged on top of it instead of inside it).
+- `makeGstCategoriesSchema(t)` — event-category rows (optional `SAC_CODE`) and shop rows (`HSN_CODE`),
+  each category or HSN once. The server checks every rule again.
+- `makeSpecifiedPremisesSchema(t)` — the room-rate threshold (above 0) and the food GST at specified
+  premises (a whole number up to `GST_SETUP_RESTAURANT_MAX`).
+
+### A venue's GST declaration — `venue-tax`
+
+The scheme (regular or composition), business type and, for a hotel, the highest room rate of last
+financial year or the opt-in. Venue registration and the Venues console editor share it; the server
+(`venue.tax.ts`) checks every rule again. The GSTIN stays the form's own field: without one the venue
+is unregistered and no GST is collected.
+
+- `venueTaxShape` + `makeVenueTaxRefinement(t)` — a hotel states its room rate unless it opted in.
+- `toVenueTaxValues(profile)` / `toVenueTaxInput(values, hasGstin)` — the input is `{}` until a business
+  type is picked, so a save keeps what the server holds.
+- `venueTaxNotes(values, hasGstin, rates)` — the hints and warnings, as translation keys.
+- `VenueTaxFields` (package root, MUI) draws them:
+
+```tsx
+<VenueTaxFields control={control} t={t} hasGstin={!!gstin.trim()} rates={config.tax_rates} />
+```
+
 ### A brand partner's Brand Studio — `brand`, `brand-integration`, `brand-integration-guide`, `return-decision`, `catalog-deletion`
 
 Moved out of the Partner app (`ecomm-brand-page`) so the native Brand Studio validates exactly the
@@ -1047,6 +1082,8 @@ same way. These are Partner Brand rules; the ecomm.duncit.com store keeps its ow
   formed (`PUBLIC_URL_PATTERN` links, `EMAIL`, a ten-digit mobile, `GSTIN`, `PAN`, `YEAR_4`, a
   ten-character street line, `PINCODE`, `IFSC`, `BRAND_UPI_ID`). `toBrandFormValues(brand, email)` /
   `toBrandSaveInput(values)` go to and from the server; `brandSchema` is the lenient draft shape.
+  `tan` is optional and checked against `TAN` (either case); `toBrandFormValues` carries it only when
+  the server sent it, so a client that does not query the field never blanks a stored TAN.
 - `makeIntegrationSchema(t, provider, hasSecret, hasSandboxSecret?)` and `makeConnectionSchema(...)` —
   ShipRocket and Razorpay credentials. A secret already on file may stay blank and is then left out of
   `toShiprocketInput` / `toRazorpayInput` / `toConnectionInput`, so the server keeps it. ShipRocket in
@@ -1087,13 +1124,17 @@ The Partner app's Add Product wizard and the native Brand Studio's product edito
   typed for a combination that still exists. `emptyVariant`, `emptyListingValues`,
   `EMPTY_LISTING_CATEGORY`, `GST_RATE_OPTIONS` and `DEFAULT_GST_RATE` are the starting values, and
   `PRODUCT_LISTING_STEP_FIELDS` lists the fields each wizard step's Next checks.
+- `gstRateOptions(financeRates, current)` is what the GST picker offers: Finance's rates
+  (`publicFinanceSettings.product_gst_rates`), or `GST_RATE_OPTIONS` until they are read, plus the
+  listing's own rate so a saved one (12 or 28, say) stays valid. The schema accepts 0 to 50.
 - `buildProductModerationInput(values)` and `productViolationTarget(field)` handle the content check
   and send each finding to its step (Product = 1, Variants = 2).
 - `makeProductListingSchema(t)` is `productListingSchema` plus `listingRules(t)`. A ShipRocket listing
   needs its parcel (inside `PACKAGING_LIMITS`) and an `HSN_CODE` (4–8 digits). A variant's own parcel
   is optional but must stay in bounds, and MRP may not sit below the price.
 - `makeProductSettingsSchema(t)` covers one product's low-stock alert and its return window, which runs
-  from 0 to `RETURN_WINDOW_MAX_DAYS` (30). `isLowStock(product)` is true when available stock is at or
+  from 0 to `RETURN_WINDOW_MAX_DAYS` (30). It also takes the product's `country_of_origin` (80
+  characters) and `importer_details` (500), both optional and blank by default. `isLowStock(product)` is true when available stock is at or
   below the alert, and only if the product turned alerts on.
 
 ```ts
@@ -1939,3 +1980,6 @@ One copy for `@duncit/brand-studio` and the native apps:
   menu, `pickupUnusableReason` why a pickup address cannot be picked, `COMMISSION_RANGE` the allowed commission.
 - `makeAdRequestSchema(window, t)` and `toSubmitAdRequestInput` are the ad request; `@duncit/ad-request-form`
   re-exports them for the web.
+
+`makeShopOrderingSchema` validates the Finance "Hold the pod shop until GSTIN and TAN are on file" switch on the GST & tax page.
+

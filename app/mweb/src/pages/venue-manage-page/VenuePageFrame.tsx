@@ -58,7 +58,7 @@ export default function VenuePageFrame({
   }
 
   return (
-    <Stack data-testid="venue-page-frame" spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }}>
+    <Stack data-testid="venue-page-frame" spacing={3} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }}>
       <StudioPageHeader icon={icon} title={title} info={info} />
       <VenueSwitcher venues={venues} venueId={venue?.id ?? null} onChange={onSelect} />
       {body}

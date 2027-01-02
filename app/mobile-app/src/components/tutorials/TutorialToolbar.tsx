@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ScrollView } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import type { TutorialFilters } from '@duncit/utils';
 
@@ -10,6 +11,7 @@ import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { TutorialTopic } from '@/hooks/useTutorialFeed';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   filters: TutorialFilters;
@@ -26,6 +28,7 @@ function TopicChip({
 }: Readonly<{ label: string; selected: boolean; testID: string; onPress: () => void }>) {
   return (
     <XStack
+      hitSlop={hitSlopFor(36)}
       testID={testID}
       role="button"
       aria-pressed={selected}
@@ -33,7 +36,7 @@ function TopicChip({
       onPress={onPress}
       pressStyle={PRESS_STYLE.control}
       height={36}
-      paddingHorizontal={14}
+      paddingHorizontal={12}
       borderRadius={999}
       alignItems="center"
       borderWidth={1}
@@ -70,7 +73,7 @@ function TutorialSearch({
   }, [search]);
 
   return (
-    <XStack marginHorizontal={16} alignItems="center" gap={8}>
+    <XStack marginHorizontal={spacing.screen} alignItems="center" gap={8}>
       <SearchPill
         testID="tutorials-search"
         ariaLabel={t('mweb.tutorials.searchLabel')}
@@ -86,6 +89,7 @@ function TutorialSearch({
           tabIndex={0}
           aria-label={t('mweb.tutorials.clearSearch')}
           onPress={() => setText('')}
+          pressStyle={PRESS_STYLE.ghost}
           width={44}
           height={44}
           alignItems="center"
@@ -113,7 +117,7 @@ export function TutorialToolbar({ filters, topics, searchOpen, onChange }: Reado
           horizontal
           showsHorizontalScrollIndicator={false}
           style={{ flexGrow: 0 }}
-          contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }}
+          contentContainerStyle={{ gap: 8, paddingHorizontal: spacing.screen }}
         >
           <XStack gap={8} role="group" aria-label={t('mweb.tutorials.topicsLabel')}>
             <TopicChip

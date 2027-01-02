@@ -9,14 +9,16 @@ import { VenueModel } from '@modules/venues/venue/venue.model';
 import { UserModel } from '@modules/access/user/user.model';
 import { sendEmail } from '@services/email/email.service';
 import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
-import { getFinanceSettings, partyTemplateOf } from './finance.model';
+import { getFinanceSettings } from './finance.model';
+import { payoutStatementPdf, releasePayout } from './payoutStatement';
+import { withholdTax } from './taxDeduction.service';
+import { isSellerPayoutHeld } from './sellerPayoutHold.error';
 import {
   venueUsageOf,
   computePodSettlement,
   SETTLEMENT_ENGINE_VERSION,
   type PodSettlement,
 } from './settlement.service';
-import { generatePayoutPdf } from '@services/payout/payout.pdf';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { releaseOffersQuietly, settleOffersOfPod } from '@modules/engagement/commissionOffer/commissionOffer.usage';
 import { appDate, appTime } from '@utils/app-time';
@@ -110,6 +112,11 @@ export function toPub(doc: IPaymentRelease) {
         }
       : null,
     shortfall_funding_note: doc.shortfall_funding_note ?? '',
+    tax: doc.tax
+      ? { tds_amount: doc.tax.tds_amount, tcs_amount: doc.tax.tcs_amount, total_amount: doc.tax.total_amount }
+      : null,
+    commission_invoice_no: doc.commission_invoice?.invoice_no ?? null,
+    commission_gst_deducted: doc.commission_invoice?.gst_on_top_amount ?? 0,
     created_at: doc.created_at.toISOString(),
     updated_at: doc.updated_at.toISOString(),
   };
@@ -189,7 +196,7 @@ async function ecommReleaseRows(
     status: { $in: ['PENDING', 'APPROVED'] },
   });
   if (already) return [];
-  // Dynamic, like sendProductInvoices below: productInvoice.service pulls in
+  // Dynamic, like sendSellerProductInvoice below: productInvoice.service pulls in
   // the inventory + order models, which this module must not load eagerly.
   const { computeSellerPayoutsForPod, sellerTotals } = await import('./productInvoice.service');
   const bySeller = await computeSellerPayoutsForPod(pod, await getFinanceSettings());
@@ -200,7 +207,7 @@ async function ecommReleaseRows(
 
   const rows: ReleaseRow[] = [];
   for (const [sellerId, bucket] of bySeller) {
-    const { net_total } = sellerTotals(bucket);
+    const { gross_total, commission_total, net_total } = sellerTotals(bucket);
     if (net_total <= 0) continue;
     const seller: any = sellerById.get(sellerId);
     if (!seller) {
@@ -226,6 +233,8 @@ async function ecommReleaseRows(
       beneficiary_name: name,
       beneficiary_email: email,
       amount_requested: net_total,
+      sale_gross_amount: gross_total,
+      sale_commission_amount: commission_total,
       bill_url: '',
       evidence_media: [],
       notes,
@@ -394,27 +403,13 @@ function payoutLabel(kind: PaymentReleaseKind): string {
   return 'Your Payout';
 }
 
-/**
- * The money a release actually moves — ONE definition, because the same number
- * is quoted to the beneficiary by {@link notifyApproval} and credited to their
- * wallet by {@link creditBeneficiary}.
- *
- * They used to compute it separately: the statement fell through
- * `breakdown.payout_amount` and the wallet did not. A release with no
- * `approved_amount` whose breakdown disagreed with the request therefore mailed
- * a statement — and a PDF — for a number that was never credited.
- */
-export function releasePayout(doc: Pick<IPaymentRelease, 'approved_amount' | 'amount_requested'>): number {
-  return doc.approved_amount ?? doc.amount_requested;
-}
-
 /** The WhatsApp scenario each kind of payout announces. */
 const WA_PAYOUT_EVENT: Record<PaymentReleaseKind, string> = {
   HOST_PAYMENT: 'HOST_PAYMENT_SENT',
   VENUE_BILLING: 'VENUE_PAYMENT_SENT',
   CLUB_ADMIN: 'CLUB_ADMIN_PAYMENT_SENT',
   // Never actually sent from here — the seller's ECOMM_PAYMENT_SENT WhatsApp
-  // rides their product invoice instead (see notifyApproval). Mapped because
+  // rides their product invoice instead (see sendSellerProductInvoice). Mapped because
   // the Record is exhaustive over the kind union.
   ECOMM_PAYMENT: 'ECOMM_PAYMENT_SENT',
   // Venue money either way: the venue's own payout scenario announces it.
@@ -495,9 +490,9 @@ const mailPayee = async (mail: Parameters<typeof sendEmail>[0]) => {
 async function notifyApproval(doc: IPaymentRelease) {
   if (doc.status !== 'APPROVED') return;
   // A seller is told about this money ONCE, by their product invoice —
-  // sendProductInvoicesForPod already emails the PDF and fires
-  // ECOMM_PAYMENT_SENT for the same net amount this release credits. Sending a
-  // payout statement here too would bill one sale twice in the seller's inbox.
+  // sendSellerProductInvoice already emails the PDF and fires
+  // ECOMM_PAYMENT_SENT for what this release credits. Sending a payout
+  // statement here too would bill one sale twice in the seller's inbox.
   if (doc.kind === 'ECOMM_PAYMENT') return;
   try {
     const fs = await getFinanceSettings();
@@ -505,47 +500,12 @@ async function notifyApproval(doc: IPaymentRelease) {
     const money = (n: number) => `${cur}${(Number(n) || 0).toFixed(2)}`;
     const isHost = doc.kind === 'HOST_PAYMENT';
     const isClubAdmin = doc.kind === 'CLUB_ADMIN';
-    // Through the shared accessor: `label` is this PDF's title, and a row the
-    // old partial-save bug stripped would have printed an undefined one.
-    const tmpl = partyTemplateOf(fs, isHost ? 'host' : 'venue');
     const b = doc.breakdown;
     const payout = releasePayout(doc);
     const attachments = [];
     // The payout PDF renders HOST/VENUE statements; the club-admin cut ships as
     // a plain statement email (no PDF template for it).
-    if (b && !isClubAdmin) {
-      const pdf = await generatePayoutPdf({
-        statement_type: isHost ? 'HOST' : 'VENUE',
-        title: tmpl.label,
-        release_id: doc.release_id,
-        statement_date: doc.reviewed_at ?? new Date(),
-        pod_title: doc.pod_title,
-        beneficiary_name: doc.beneficiary_name,
-        beneficiary_email: doc.beneficiary_email,
-        business_name: fs.business_name,
-        business_address: fs.business_address,
-        business_gstin: fs.business_gstin,
-        currency_symbol: cur,
-        collected_total: b.collected_total,
-        venue_bill: b.venue_bill,
-        gst_pct: b.gst_pct,
-        gst_amount: b.gst_amount,
-        duncit_pct: b.duncit_pct,
-        duncit_amount: b.duncit_amount,
-        payout_pct: b.payout_pct,
-        payout_amount: payout,
-        invoice_logo_url: fs.invoice_logo_url,
-        invoice_support_email: fs.invoice_support_email,
-        invoice_support_phone: fs.invoice_support_phone,
-        invoice_footer_note: tmpl.footer || fs.invoice_footer_note,
-        invoice_terms: tmpl.terms,
-      });
-      attachments.push({
-        filename: `payout-${doc.release_id.replace(/[^A-Za-z0-9_-]+/g, '-')}.pdf`,
-        content: pdf,
-        contentType: 'application/pdf',
-      });
-    }
+    if (b && !isClubAdmin) attachments.push(await payoutStatementPdf(doc, b, fs));
     await mailPayee({
       to: doc.beneficiary_email,
       subject: `Payout approved · ${doc.pod_title}`,
@@ -683,61 +643,65 @@ function parseReviewInput(doc: IPaymentRelease, input: any) {
   return { status, approvalType, amount, reason };
 }
 
-// Host approval = pod completed: email each product seller their invoice.
-async function sendProductInvoices(doc: IPaymentRelease) {
+/**
+ * The seller's money on a pod settled by hand. completePod normally raises
+ * these requests already (and the guard inside makes this a no-op), but a pod
+ * settled through the legacy manual-release flow reaches an approved host
+ * payment without ever passing through it — and used to leave every seller
+ * unpaid. A held one stays PENDING, and its seller hears nothing until it is paid.
+ */
+async function paySellersWithHost(doc: IPaymentRelease) {
   try {
     const pod = await PodModel.findById(doc.pod_id).select('pod_title product_requests');
-    if (pod && (pod as any).product_requests?.length) {
-      const fs = await getFinanceSettings();
-      const { sendProductInvoicesForPod } = await import('./productInvoice.service');
-      await sendProductInvoicesForPod(pod, fs);
-      // The seller's money, not just their invoice. completePod normally makes
-      // these already (and the guard inside makes this a no-op), but a pod
-      // settled through the legacy manual-release flow reaches an approved host
-      // payment without ever passing through it — and used to leave every
-      // seller invoiced and unpaid.
-      const actorId = doc.reviewed_by ? String(doc.reviewed_by) : String(doc.requested_by ?? '');
-      if (actorId) {
-        const rows = await ecommReleaseRows(pod, actorId, doc.notes);
-        for (const release of (await PaymentReleaseModel.insertMany(rows)) as IPaymentRelease[]) {
-          await autoApprove(release, actorId);
-        }
-      }
+    const actorId = doc.reviewed_by ? String(doc.reviewed_by) : String(doc.requested_by ?? '');
+    if (!pod || !(pod as any).product_requests?.length || !actorId) return;
+    // Requests still waiting from before sellers were invoiced on their own approval.
+    await PaymentReleaseModel.updateMany(
+      { pod_id: doc.pod_id, kind: 'ECOMM_PAYMENT', status: 'PENDING', sale_gross_amount: null },
+      { $set: { invoice_due: true } }
+    );
+    const rows = await ecommReleaseRows(pod, actorId, doc.notes);
+    for (const release of (await PaymentReleaseModel.insertMany(rows)) as IPaymentRelease[]) {
+      await autoApprove(release, actorId);
     }
   } catch (e) {
-    logs.server.warn('paymentRelease', 'sendProductInvoices', { error: e, msg: 'product invoices failed' });
+    logs.server.warn('paymentRelease', 'paySellersWithHost', { error: e, msg: 'seller payouts failed' });
   }
 }
 
 /**
- * The seller invoices of a FREE pod.
- *
- * On a paid pod they ride the host payment's approval (sendProductInvoices). A
- * free pod completes with no host payment, so the first approved ECOMM_PAYMENT
- * on it carries them instead — otherwise its sellers would be paid with no
- * invoice. A legacy free pod that still has a host release keeps the old path,
- * and a second approved seller release finds the first and sends nothing.
- * Best-effort, like the paid path.
+ * A host's approval used to invoice every seller of the pod. A request raised
+ * then (no sale recorded on it), on a pod whose host was paid then, has had its
+ * invoice: approving it now must not send a second one.
  */
-async function sendFreePodProductInvoices(doc: IPaymentRelease) {
+async function invoicedWithHost(doc: IPaymentRelease): Promise<boolean> {
+  if (typeof doc.sale_gross_amount === 'number' || doc.invoice_due) return false;
+  return !!(await PaymentReleaseModel.exists({ pod_id: doc.pod_id, kind: 'HOST_PAYMENT', status: 'APPROVED' }));
+}
+
+/**
+ * A seller's product invoice and "payment sent" message, raised by their own
+ * approved release — the moment their wallet is credited. A held payout
+ * therefore says nothing until it is released, and a release is approved only
+ * once. Best-effort: the money is saved before anybody is told.
+ */
+async function sendSellerProductInvoice(doc: IPaymentRelease) {
   try {
+    if (await invoicedWithHost(doc)) return;
     const pod = await PodModel.findById(doc.pod_id)
-      .select('pod_type pod_title product_requests')
-      .setOptions({ includeDeleted: true });
-    if (!pod || !isFreePod(pod) || !(pod as any).product_requests?.length) return;
-    const carried = await PaymentReleaseModel.exists({
-      pod_id: doc.pod_id,
-      _id: { $ne: doc._id },
-      $or: [
-        { kind: 'HOST_PAYMENT', status: { $in: ['PENDING', 'APPROVED'] } },
-        { kind: 'ECOMM_PAYMENT', status: 'APPROVED' },
-      ],
+      .select('pod_title product_requests')
+      .setOptions({ includeDeleted: true })
+      .orFail();
+    const partial = doc.approval_type === 'PARTIAL';
+    const { sendSellerPayoutInvoice } = await import('./productInvoice.service');
+    await sendSellerPayoutInvoice(pod, await getFinanceSettings(), {
+      sellerId: String(doc.host_user_id),
+      paid: releasePayout(doc),
+      approvalType: partial ? 'PARTIAL' : 'FULL',
+      reason: partial ? String(doc.approval_reason) : '',
     });
-    if (carried) return;
-    const { sendProductInvoicesForPod } = await import('./productInvoice.service');
-    await sendProductInvoicesForPod(pod, await getFinanceSettings());
-  } catch (e) {
-    logs.server.warn('paymentRelease', 'sendFreePodProductInvoices', { error: e, msg: 'product invoices failed' });
+  } catch (error) {
+    logs.server.warn('paymentRelease', 'sendSellerProductInvoice', { error, release_id: doc.release_id });
   }
 }
 
@@ -815,17 +779,46 @@ async function walletOwnerOf(doc: IPaymentRelease): Promise<string | null> {
   return null;
 }
 
-/** The wallet leg of an approved release. Idempotent per release_id in the wallet service. */
-async function creditBeneficiary(doc: IPaymentRelease, session: ClientSession | undefined) {
+/**
+ * The wallet leg of an approved release: any TDS / TCS that is switched on is
+ * recorded first, and the wallet gets what is left. Idempotent per release_id
+ * in the wallet service. Answers the release as it now stands.
+ */
+async function creditBeneficiary(doc: IPaymentRelease, session: ClientSession | undefined): Promise<IPaymentRelease> {
   const userId = await walletOwnerOf(doc);
-  if (!userId) return;
+  if (!userId) return doc;
+  const paid = await withholdTax(doc, userId, session);
   const { walletService } = await import('@modules/finance/wallet/wallet.service');
-  await walletService.creditPodPayout(userId, releasePayout(doc), {
-    pod_id: doc.pod_id,
-    release_id: doc.release_id,
-    reason: `${CREDIT_REASON[doc.kind]} ${doc.pod_title}`,
+  await walletService.creditPodPayout(userId, releasePayout(paid), {
+    pod_id: paid.pod_id,
+    release_id: paid.release_id,
+    reason: `${CREDIT_REASON[paid.kind]} ${paid.pod_title}`,
     session,
   });
+  return paid;
+}
+
+/**
+ * A product seller's money waits for the buyers' return windows (see
+ * sellerPayoutHold). Checked before anything is written, so a held release stays
+ * PENDING on a database with or without transactions.
+ */
+async function assertPayoutNotHeld(id: unknown, approvedAmount: number, session: ClientSession | undefined) {
+  const pending = await PaymentReleaseModel.findOne({ _id: id, status: 'PENDING', kind: 'ECOMM_PAYMENT' }, null, {
+    session,
+  });
+  if (!pending) return;
+  // Dynamic for the same reason as the product invoices: it loads the order and inventory models.
+  const { assertSellerPayoutDue } = await import('./sellerPayoutHold');
+  const keptCommission = await assertSellerPayoutDue(pending, approvedAmount, session);
+  // Goods went back after the request was raised: the commission invoice is for the sales that stayed.
+  if (keptCommission !== undefined) {
+    const recorded = { $set: { sale_commission_amount: keptCommission } };
+    await PaymentReleaseModel.updateOne({ _id: id, status: 'PENDING' }, recorded, { session });
+    pending.sale_commission_amount = keptCommission;
+  }
+  const { assertCommissionGstCovered } = await import('./commissionInvoice.service');
+  await assertCommissionGstCovered(pending, approvedAmount);
 }
 
 /**
@@ -836,22 +829,27 @@ async function creditBeneficiary(doc: IPaymentRelease, session: ClientSession | 
  */
 async function decideRelease(id: unknown, decision: AnyKeys<IPaymentRelease>): Promise<IPaymentRelease | null> {
   const { doc, completedPod } = await withTransaction(async (session) => {
+    if (decision.status === 'APPROVED') await assertPayoutNotHeld(id, Number(decision.approved_amount), session);
     const decided = await PaymentReleaseModel.findOneAndUpdate(
       { _id: id, status: 'PENDING' },
       { $set: { ...decision, reviewed_at: new Date() } },
       { new: true, runValidators: true, session }
     );
     if (decided?.status !== 'APPROVED') return { doc: decided, completedPod: false };
-    await creditBeneficiary(decided, session);
+    // A seller's commission invoice is numbered in the approval's own transaction, once, and
+    // before the wallet: GST charged on top of the commission comes off the credit.
+    // Dynamic like the hold above: it loads the order, inventory and brand models.
+    const { issueCommissionInvoice } = await import('./commissionInvoice.service');
+    const paid = await creditBeneficiary(await issueCommissionInvoice(decided, session), session);
     // Rental money is raised by the rentals sweep, not by a completion, so
     // approving it must never stamp the pod complete.
     const completes = decided.kind !== 'VENUE_RENTAL';
-    return { doc: decided, completedPod: completes && (await stampCompleted(decided.pod_id, session)) };
+    return { doc: paid, completedPod: completes && (await stampCompleted(decided.pod_id, session)) };
   });
   if (!doc) return null;
   if (completedPod) await onCompletedByApproval(doc);
-  if (doc.status === 'APPROVED' && doc.kind === 'HOST_PAYMENT') await sendProductInvoices(doc);
-  if (doc.status === 'APPROVED' && doc.kind === 'ECOMM_PAYMENT') await sendFreePodProductInvoices(doc);
+  if (doc.status === 'APPROVED' && doc.kind === 'HOST_PAYMENT') await paySellersWithHost(doc);
+  if (doc.status === 'APPROVED' && doc.kind === 'ECOMM_PAYMENT') await sendSellerProductInvoice(doc);
   await notifyApproval(doc);
   await notifyRejection(doc);
   return doc;
@@ -872,10 +870,16 @@ const fullApproval = (doc: IPaymentRelease, reviewerId: string) => ({
  * Finance portal history reads exactly like a manual approval.
  */
 async function autoApprove(doc: IPaymentRelease, actorId: string) {
-  await decideRelease(doc._id, {
-    ...fullApproval(doc, actorId),
-    approval_reason: 'Auto-approved on pod completion',
-  });
+  try {
+    await decideRelease(doc._id, {
+      ...fullApproval(doc, actorId),
+      approval_reason: 'Auto-approved on pod completion',
+    });
+  } catch (error) {
+    // A held seller payout waits for Finance; the other sellers are still paid.
+    if (!isSellerPayoutHeld(error)) throw error;
+    logs.server.info('paymentRelease', 'autoApprove', { release_id: doc.release_id, msg: error.message });
+  }
 }
 
 /**
@@ -1402,6 +1406,7 @@ export const paymentReleaseService = {
     const shortfall = Math.max(0, ...pending.map((row) => Number(row.breakdown?.funding_shortfall) || 0));
     const note = shortfallFundingNote(shortfall, fundingNote);
     const failed: string[] = [];
+    const held: string[] = [];
     for (const row of pending) {
       try {
         // Null when somebody else reviewed it meanwhile — then there is nothing to pay here.
@@ -1411,6 +1416,10 @@ export const paymentReleaseService = {
           shortfall_funding_note: note,
         });
       } catch (error) {
+        if (isSellerPayoutHeld(error)) {
+          held.push(`${row.release_id}: ${error.message}`);
+          continue;
+        }
         logs.server.error('paymentRelease', 'approveGroup', {
           error,
           release_id: row.release_id,
@@ -1425,6 +1434,7 @@ export const paymentReleaseService = {
         { extensions: { code: 'INTERNAL_SERVER_ERROR' } }
       );
     }
+    if (held.length > 0) throw conflict(held.join(' '));
   },
 
   /** A host's own completion payouts (their "Host Share" history). */

@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
-import { Chip, Dialog, DialogTitle, FormControlLabel, List, ListItem, Stack, Switch, Tooltip, Typography } from '@mui/material';
+import { Chip, Dialog, DialogTitle, FormControlLabel, FormHelperText, List, ListItem, Stack, Switch, Tooltip, Typography } from '@mui/material';
 import { useTranslation } from '@duncit/app-settings';
 import { SectionCard } from '@duncit/ui';
 import { TOGGLE_CLICKSTREAM_FEATURE, type ClickstreamConfig, type ClickstreamSwitch } from './queries';
 import { ToggleForm, toToggleInput, type ToggleValues } from './toggle-form';
 import { useConfigChange } from './useConfigChange';
 import EmergencyCard from './EmergencyCard';
-import { switchName } from './switch-names';
+import { switchAbout, switchName } from './switch-names';
 
 /** The switch groups, in the order they read, with their words. Written out for the localization gate. */
 export const GROUPS: ReadonlyArray<{ key: string; label: string }> = [
@@ -49,23 +49,26 @@ export default function SwitchesTab({ config, canManage }: Readonly<Props>) {
             <List dense aria-label={t(group.label)}>
               {group.switches.map((one) => (
                 <ListItem key={one.key} divider disableGutters sx={{ flexWrap: 'wrap', gap: 1 }}>
-                  <FormControlLabel
-                    sx={{ flex: 1, minWidth: 220 }}
-                    control={
-                      <Switch
-                        checked={one.enabled}
-                        disabled={!canManage || config.killed}
-                        onChange={(event) => setPending({ key: one.key, enabled: event.target.checked })}
-                        data-testid={`clickstream-switch-${one.key}`}
-                      />
-                    }
-                    label={
-                      <Stack component="span">
-                        <Typography component="span" variant="body2">{switchName(t, one.key)}</Typography>
-                        <Typography component="span" variant="caption" color="text.secondary">{one.key}</Typography>
-                      </Stack>
-                    }
-                  />
+                  <Stack sx={{ flex: 1, minWidth: 220 }}>
+                    <FormControlLabel
+                      control={
+                        <Switch
+                          checked={one.enabled}
+                          disabled={!canManage || config.killed}
+                          onChange={(event) => setPending({ key: one.key, enabled: event.target.checked })}
+                          slotProps={{ input: { 'aria-describedby': `clickstream-switch-${one.key}-about` } }}
+                          data-testid={`clickstream-switch-${one.key}`}
+                        />
+                      }
+                      label={
+                        <Stack component="span">
+                          <Typography component="span" variant="body2">{switchName(t, one.key)}</Typography>
+                          <Typography component="span" variant="caption" color="text.secondary">{one.key}</Typography>
+                        </Stack>
+                      }
+                    />
+                    <FormHelperText id={`clickstream-switch-${one.key}-about`} sx={{ mx: 0 }}>{switchAbout(t, one.key)}</FormHelperText>
+                  </Stack>
                   {one.sensitive && <Chip size="small" color="warning" variant="outlined" label={t('analytics.clickstream.switches.sensitive')} />}
                   {one.collection && <Chip size="small" variant="outlined" label={t('analytics.clickstream.switches.collection')} />}
                   <Tooltip title={t('analytics.clickstream.switches.sourceHint')}>

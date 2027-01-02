@@ -27,7 +27,7 @@ export default function CalendarAgenda({ days, byDay, onOpen, emptyText }: Reado
   return (
     <Stack spacing={2} data-testid="social-calendar-agenda">
       {busy.map(({ day, items }) => (
-        <Stack key={day} spacing={0.75}>
+        <Stack key={day} spacing={1}>
           <Typography variant="subtitle2" component="h3">
             {dayTitle(day)}
           </Typography>

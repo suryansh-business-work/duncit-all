@@ -66,7 +66,7 @@ export default function VenueRentalItems({ venueId, surface, mode, uploadSurface
     );
   }
   return (
-    <Card variant="outlined" sx={{ borderRadius: 2 }}>
+    <Card variant="outlined">
       <CardContent>
         {/* A tax decision: only the Venues console makes it. */}
         {mode === 'admin' && <RentalDepositGstSwitch venueId={venue.id} chargeGst={venue.rental_deposit_gst} />}

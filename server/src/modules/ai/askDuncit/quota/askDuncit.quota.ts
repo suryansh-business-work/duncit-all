@@ -54,8 +54,13 @@ export const askDuncitQuota = {
       policy
     );
     // A refused message does not use up the day's allowance.
-    if (refusal) await AskDuncitUsageModel.updateOne({ user_id: userId, day: todayKey() }, { $inc: { messages: -1 } });
+    if (refusal) await askDuncitQuota.refund(userId);
     return refusal;
+  },
+
+  /** An admitted message that never started gives its place in the day back. */
+  async refund(userId: string): Promise<void> {
+    await AskDuncitUsageModel.updateOne({ user_id: userId, day: todayKey(), messages: { $gt: 0 } }, { $inc: { messages: -1 } });
   },
 
   async addTokens(userId: string, tokens: number): Promise<void> {

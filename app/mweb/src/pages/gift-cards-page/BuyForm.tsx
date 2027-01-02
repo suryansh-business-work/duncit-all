@@ -84,6 +84,7 @@ export default function BuyForm({ store, design }: Readonly<BuyFormProps>) {
         artworkBackUrl={design.back_image_url}
         amount={totals.amount}
         currencySymbol={store.currency_symbol}
+        validityMonths={store.settings.validity_months}
       />
       <AmountPicker
         settings={store.settings}

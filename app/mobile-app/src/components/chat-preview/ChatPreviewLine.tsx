@@ -12,7 +12,7 @@ export function ChatPreviewLine({ message }: Readonly<{ message: PreviewLine }>)
   const { t } = useTranslation();
   const text = message.type === 'IMAGE' ? t('mweb.chat.lastPhoto') : message.text;
   return (
-    <XStack gap={10} alignItems="flex-end" testID={`chat-preview-line-${message.id}`}>
+    <XStack gap={8} alignItems="flex-end" testID={`chat-preview-line-${message.id}`}>
       <YStack
         width={AVATAR}
         height={AVATAR}
@@ -44,7 +44,7 @@ export function ChatPreviewLine({ message }: Readonly<{ message: PreviewLine }>)
           borderWidth={1}
           borderRadius={16}
           paddingHorizontal={12}
-          paddingVertical={6}
+          paddingVertical={8}
         >
           <Text fontSize={14} color="$color" numberOfLines={2}>
             {text}

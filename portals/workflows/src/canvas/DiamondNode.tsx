@@ -26,7 +26,7 @@ export default function DiamondNode({ data, selected }: Readonly<{ data: StepDat
       <Box sx={{ width: SIDE, height: SIDE, my: 2, transform: 'rotate(45deg)', borderRadius: 1.5, bgcolor: color, border: '3px solid', borderColor: borderColor(theme, data, selected), boxShadow: selected ? 6 : 2, display: 'grid', placeItems: 'center' }}>
         <Icon aria-hidden sx={{ transform: 'rotate(-45deg)', color: textOn(color, tokens.neutral[900]) }} />
       </Box>
-      <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', px: 1, py: 0.5, borderRadius: 1, border: '1px solid', borderColor: 'divider', bgcolor: 'background.paper', maxWidth: '100%' }}>
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', px: 1, py: 0.5, borderRadius: 1, border: '1px solid', borderColor: 'divider', bgcolor: 'background.paper', maxWidth: '100%' }}>
         <Typography variant="caption" sx={{ fontWeight: 700, wordBreak: 'break-word' }}>
           {data.title || t(look.labelKey)}
         </Typography>

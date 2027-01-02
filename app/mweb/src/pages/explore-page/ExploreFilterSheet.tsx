@@ -28,7 +28,7 @@ const LABEL_SX = { color: 'text.secondary', fontWeight: 600 } as const;
 function ChipRow<T extends string>({ items, value, onChange, groupTestId }: Readonly<{ items: Array<[T, string]>; value: T; onChange: (value: T) => void; groupTestId: string }>) {
   const { t } = useTranslation();
   return (
-    <Stack data-testid={groupTestId} direction="row" spacing={0.75} useFlexGap sx={{
+    <Stack data-testid={groupTestId} direction="row" spacing={1} useFlexGap sx={{
       flexWrap: "wrap"
     }}>
       {items.map(([itemValue, labelKey]) => {
@@ -89,23 +89,23 @@ export default function ExploreFilterSheet({ open, filters, setFilters, categori
       }
     >
       <Stack spacing={2}>
-        <Stack spacing={0.8}>
+        <Stack spacing={1}>
           <Typography
             variant="overline"
             sx={LABEL_SX}>{t('mweb.explore.quickPresets')}</Typography>
           <ChipRow groupTestId="explore-filter-preset" items={PRESETS} value={filters.preset} onChange={(preset) => setFilters({ ...filters, preset })} />
         </Stack>
-        <Stack spacing={0.8}>
+        <Stack spacing={1}>
           <Typography
             variant="overline"
             sx={LABEL_SX}>{t('mweb.explore.sortBy')}</Typography>
           <ChipRow groupTestId="explore-filter-sort" items={SORTS} value={filters.sort} onChange={(sort) => setFilters({ ...filters, sort })} />
         </Stack>
-        <Stack spacing={0.8}>
+        <Stack spacing={1}>
           <Typography
             variant="overline"
             sx={LABEL_SX}>{t('mweb.explore.vibe')}</Typography>
-          <Stack data-testid="explore-filter-vibe" direction="row" spacing={0.75} useFlexGap sx={{
+          <Stack data-testid="explore-filter-vibe" direction="row" spacing={1} useFlexGap sx={{
             flexWrap: "wrap"
           }}>
             <Chip data-testid="explore-filter-vibe-all" label={t('mweb.home.vibeAll')} clickable color={filters.categoryId ? 'default' : 'primary'} variant="filled" onClick={() => setFilters({ ...filters, categoryId: '' })} sx={CHIP_SX} />
@@ -125,13 +125,13 @@ export default function ExploreFilterSheet({ open, filters, setFilters, categori
             )}
           </Stack>
         </Stack>
-        <Stack spacing={0.8}>
+        <Stack spacing={1}>
           <Typography
             variant="overline"
             sx={LABEL_SX}>{t('mweb.explore.price')}</Typography>
           <ChipRow groupTestId="explore-filter-price" items={PRICES} value={filters.price} onChange={(price) => setFilters({ ...filters, price })} />
         </Stack>
-        <Stack spacing={0.8}>
+        <Stack spacing={1}>
           <Typography
             variant="overline"
             sx={LABEL_SX}>{t('mweb.explore.when')}</Typography>

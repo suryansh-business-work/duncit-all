@@ -3,6 +3,7 @@ import { Text, XStack } from 'tamagui';
 import { PRESS_STYLE, withAlpha } from '@duncit/buttons-native';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { hitSlopFor } from '@/utils/hit-slop';
 import type { VenueApprovalChip } from '@/utils/venue-approval';
 
 /** Tint of a warning note — the same 14% mWeb's standard warning Alert draws. */
@@ -15,7 +16,7 @@ export function TypePill({ label, free }: Readonly<{ label: string; free: boolea
   return (
     <XStack
       height={24}
-      paddingHorizontal={10}
+      paddingHorizontal={8}
       alignItems="center"
       borderRadius={999}
       backgroundColor="$soft"
@@ -37,7 +38,7 @@ export function ApprovalPill({
     <XStack
       alignSelf="flex-start"
       height={24}
-      paddingHorizontal={10}
+      paddingHorizontal={8}
       alignItems="center"
       borderRadius={999}
       backgroundColor={tone}
@@ -94,6 +95,7 @@ export function OverflowButton({
   const { color: ink } = useThemeColors();
   return (
     <XStack
+      hitSlop={hitSlopFor(40)}
       testID={testID}
       tabIndex={0}
       role="button"

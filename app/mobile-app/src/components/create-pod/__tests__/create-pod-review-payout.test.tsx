@@ -1,7 +1,7 @@
 /**
  * Details' "Your payout" (ReviewPayout): the Sure payout and Max payout cards
  * Money showed, again before publishing — only once the server has accepted
- * the terms.
+ * the terms — with the go-ahead rule and the capacity.
  */
 import { screen, within } from '@testing-library/react-native';
 
@@ -34,6 +34,23 @@ describe('ReviewPayout', () => {
     expect(
       within(screen.getByTestId('create-pod-review-payout-max')).getByText('₹2,136'),
     ).toBeOnTheScreen();
+  });
+
+  it('says the pod goes ahead at the minimum paid guests, and what the capacity is', () => {
+    const result = settled({ ok: true, message: null, payout });
+    renderWithProviders(<ReviewPayout payout={result} minPaidGuests={8} />);
+    expect(screen.getByTestId('create-pod-review-payout-confirms')).toHaveTextContent(
+      'Pod goes ahead at 8 paid guests. Your seat does not count.',
+    );
+    expect(screen.getByTestId('create-pod-review-payout-capacity')).toHaveTextContent(
+      'Capacity: 19 paid guests + you',
+    );
+  });
+
+  it('names no go-ahead rule without a minimum paid guests', () => {
+    renderWithProviders(<ReviewPayout payout={settled({ ok: true, message: null, payout })} />);
+    expect(screen.queryByTestId('create-pod-review-payout-confirms')).toBeNull();
+    expect(screen.getByTestId('create-pod-review-payout-capacity')).toBeOnTheScreen();
   });
 
   it('shows nothing while no payout is asked — another pod, or the host’s own venue', () => {

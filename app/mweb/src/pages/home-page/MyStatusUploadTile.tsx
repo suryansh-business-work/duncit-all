@@ -49,7 +49,7 @@ export default function MyStatusUploadTile({ me, onView }: Readonly<Props>) {
       }}>
       <HomeStatusTile
         testId="status-mine"
-        label={uploading ? 'Uploading…' : 'My status'}
+        label={uploading ? 'Posting…' : 'Your story'}
         imageUrl={latestIsVideo ? null : statusUrl ?? me?.profile_photo}
         videoUrl={latestIsVideo ? statusUrl : null}
         initials={initials(me?.full_name || me?.first_name)}

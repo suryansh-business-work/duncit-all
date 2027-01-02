@@ -35,7 +35,7 @@ function PayoutCard({ label, amount, caption, sure, testID }: Readonly<CardProps
     <YStack
       flex={1}
       gap={2}
-      padding={10}
+      padding={8}
       borderRadius={12}
       backgroundColor={sure ? tint : '$surface'}
       testID={testID}
@@ -92,7 +92,7 @@ export function OfferPayoutView({
       borderColor="$borderColor"
       backgroundColor="$soft"
     >
-      <XStack gap={6} alignItems="center">
+      <XStack gap={8} alignItems="center">
         <MaterialIcons name="lock-outline" size={16} color={muted} aria-hidden />
         <Text role="heading" fontSize={15} fontWeight="800" color="$color">
           {t('availability.agreement.payoutTitle')}

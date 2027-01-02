@@ -34,7 +34,7 @@ export default function FollowRow({ person, isSelf, onToggle, onOpen }: Readonly
       spacing={1.5}
       sx={{
         alignItems: "center",
-        py: 1.25
+        py: 1
       }}>
       {/* Avatar and name are ONE keyboard-reachable control that opens the
           profile (2.1.1) — the native twin's follow-open row. */}

@@ -103,8 +103,8 @@ export default function ProductOrderDetailPage() {
         Back to orders
       </DuncitButton>
 
-      <Stack direction="row" spacing={1.5} sx={{
-        alignItems: "center"
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{
+        alignItems: { xs: 'flex-start', sm: 'center' }
       }}>
         <Typography component="h1" variant="h5" sx={{
           fontWeight: 800

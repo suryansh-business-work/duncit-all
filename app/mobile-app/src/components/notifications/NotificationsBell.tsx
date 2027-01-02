@@ -68,7 +68,7 @@ export function NotificationsBell() {
             minWidth={16}
             height={16}
             borderRadius={8}
-            paddingHorizontal={3}
+            paddingHorizontal={4}
             backgroundColor="$accent"
             alignItems="center"
             justifyContent="center"

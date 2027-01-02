@@ -1,5 +1,6 @@
 import { Text, XStack, YStack } from 'tamagui';
 
+import { radii, spacing } from '@duncit/auth-tokens';
 import { AppImage } from '@/components/AppImage';
 import { DuncitButton } from '@/components/DuncitButton';
 import { FieldLabel } from '@/components/Field';
@@ -43,15 +44,15 @@ export function VenueImages({
   const upload = coverUpload.pending ? coverUpload : galleryUpload;
 
   return (
-    <YStack gap={20}>
-      <YStack gap={8}>
+    <YStack gap={spacing.fieldField}>
+      <YStack gap={spacing.labelField}>
         <FieldLabel
           label={t('partners.registerVenuePage.coverImage')}
           required
           testID="venue-cover"
         />
         {cover ? (
-          <YStack borderRadius={16} overflow="hidden" backgroundColor="$soft">
+          <YStack borderRadius={radii.xs} overflow="hidden" backgroundColor="$soft">
             <AppImage
               testID="venue-cover-image"
               source={{ uri: cover }}
@@ -75,16 +76,16 @@ export function VenueImages({
         />
         <FieldError message={coverUpload.error ?? coverError} testID="venue-cover-error" />
       </YStack>
-      <YStack gap={8}>
+      <YStack gap={spacing.labelField}>
         <FieldLabel label={t('partners.registerVenuePage.otherImages')} testID="venue-gallery" />
-        <XStack gap={10} flexWrap="wrap">
+        <XStack gap={8} flexWrap="wrap">
           {gallery.map((url, index) => (
             <YStack key={url} gap={4} alignItems="center">
               <AppImage
                 testID={`venue-gallery-${index}`}
                 source={{ uri: url }}
                 accessibilityLabel={t('partners.registerVenuePage.venueGallery')}
-                style={{ width: THUMB, height: THUMB, borderRadius: 12 }}
+                style={{ width: THUMB, height: THUMB, borderRadius: radii.xs }}
               />
               <DuncitButton
                 testID={`venue-gallery-${index}-remove`}

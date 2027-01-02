@@ -131,7 +131,7 @@ export function DeletionNoticeDialog() {
       dismissOnBackdrop={false}
       footer={footer}
     >
-      <YStack gap={10}>
+      <YStack gap={8}>
         <Text fontSize={14} fontWeight="600" color="$danger">
           {t('mweb.account.deletion.deletesOn', {
             vars: { date: formatDate(pending.scheduled_delete_at) },

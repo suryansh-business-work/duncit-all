@@ -1,6 +1,7 @@
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { Stars } from '@/components/details/ProductReviews/Stars';
 import { DuncitButton } from '@/components/DuncitButton';
@@ -14,6 +15,7 @@ import { useVenueFeedbackHistory, type VenueFeedbackHistoryRow } from '@/hooks/u
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 import { formatDate } from '@/utils/date-format';
+import { RiseItem } from '@/animations/RiseItem';
 
 const STAR_SIZE = 18;
 
@@ -56,12 +58,13 @@ export function VenueFeedbackHistoryScreen() {
   if (data?.length) {
     body = (
       <YStack gap={12}>
-        {data.map((row) => (
-          <HistoryRow
-            key={row.id}
-            row={row}
-            onOpen={() => navigation.navigate('VenueDetails', { venueId: row.venue_id })}
-          />
+        {data.map((row, index) => (
+          <RiseItem key={row.id} index={index}>
+            <HistoryRow
+              row={row}
+              onOpen={() => navigation.navigate('VenueDetails', { venueId: row.venue_id })}
+            />
+          </RiseItem>
         ))}
       </YStack>
     );
@@ -81,7 +84,14 @@ export function VenueFeedbackHistoryScreen() {
 
   return (
     <StackScreen title={t('venueFeedback.history.title')} testID="venue-feedback-history-screen">
-      <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16, paddingBottom: 32 }}>
+      <RefreshScrollView
+        flex={1}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 32,
+        }}
+      >
         {body}
       </RefreshScrollView>
     </StackScreen>

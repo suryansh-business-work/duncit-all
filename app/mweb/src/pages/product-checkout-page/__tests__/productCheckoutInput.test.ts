@@ -90,6 +90,8 @@ describe('productCheckoutInput helpers', () => {
     expect(input.delivery_pincode).toBe('123456');
     expect(input.coupon_code).toBe('SAVE10');
     expect(input.expected_total).toBe(230);
+    // The shop takes no Duncit Coins: none are asked for.
+    expect('redeem_coins' in input).toBe(false);
     expect(typeof input.checkout_url).toBe('string');
     // Never leaks a simulate_failure into the shared input payload.
     expect('simulate_failure' in input).toBe(false);

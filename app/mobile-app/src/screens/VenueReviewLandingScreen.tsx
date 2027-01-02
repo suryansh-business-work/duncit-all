@@ -3,6 +3,7 @@ import { useNavigation, useRoute, type RouteProp } from '@react-navigation/nativ
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { ScrollView, Spinner, Text, YStack } from 'tamagui';
 
+import { radii, spacing } from '@duncit/auth-tokens';
 import { AppImage } from '@/components/AppImage';
 import { DuncitButton } from '@/components/DuncitButton';
 import { EmptyState } from '@/components/EmptyState';
@@ -37,7 +38,7 @@ function ReviewChoices({ landing, onGoogle, onFeedback, signedIn }: Readonly<Cho
         <AppImage
           testID="venue-review-cover"
           source={{ uri: landing.cover_image_url }}
-          style={{ width: '100%', height: COVER_HEIGHT, borderRadius: 24 }}
+          style={{ width: '100%', height: COVER_HEIGHT, borderRadius: radii.xs }}
           resizeMode="cover"
           accessibilityLabel={landing.venue_name}
         />
@@ -137,7 +138,14 @@ export function VenueReviewLandingScreen() {
   return (
     <StackScreen title={landing?.venue_name ?? ''} testID="venue-review-screen">
       {/* No pull-to-refresh: every read of this page counts as a scan. */}
-      <ScrollView flex={1} contentContainerStyle={{ padding: 16, paddingBottom: 32 }}>
+      <ScrollView
+        flex={1}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 32,
+        }}
+      >
         {body}
       </ScrollView>
     </StackScreen>

@@ -25,16 +25,13 @@ export function PodDetailsFooter({
 }: Readonly<Props>) {
   return (
     <>
-      {/* 8 more than the card's own 16: the page's gutter. */}
-      <YStack paddingHorizontal={8}>
-        <ChatPreviewCard
-          kind="POD"
-          id={pod.id}
-          reloadKey={membershipStatus}
-          isExpired={isExpired}
-          onOpen={() => navigation.navigate('ChatRoom', { podId: pod.id, title: pod.pod_title })}
-        />
-      </YStack>
+      <ChatPreviewCard
+        kind="POD"
+        id={pod.id}
+        reloadKey={membershipStatus}
+        isExpired={isExpired}
+        onOpen={() => navigation.navigate('ChatRoom', { podId: pod.id, title: pod.pod_title })}
+      />
       <YStack>
         <YStack paddingHorizontal={AIRY_SPACE.gutter}>
           <AdSlot position="POD_DETAILS" variant="banner" />

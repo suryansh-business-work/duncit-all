@@ -9,6 +9,8 @@ import { ClubModel } from '@modules/clubs/club/club.model';
 import { ProductOrderModel } from '@modules/commerce/productOrder/productOrder.model';
 import { effectiveRoleKeys } from '@modules/access/user/effective-roles';
 import { EcommBrandModel, ownedBrandIds } from '@modules/venues/ecommBrand/ecommBrand.model';
+import { brandPolicyOf } from '@modules/commerce/podShopPolicy/podShopPolicy.lookup';
+import { freeDeliveryFrom } from '@modules/commerce/podShopPolicy/podShopPolicy.rules';
 import { BrandPickupLocationModel } from '@modules/venues/brandPickupLocation/brandPickupLocation.model';
 import { BRAND_PINCODE } from '@modules/venues/ecommBrand/brandDeliveryPincode.model';
 import { brandDeliveryPincodeService } from '@modules/venues/ecommBrand/brandDeliveryPincode.service';
@@ -86,6 +88,10 @@ const TRACKED_FIELDS = [
   'delivery_available',
   'delivery_charge',
   'free_delivery_above',
+  'country_of_origin',
+  'importer_details',
+  'warranty_terms',
+  'return_shipping',
   'listing_review_status',
   'listing_review_notes',
   'listing_submitted_by_id',
@@ -186,6 +192,10 @@ export const inventoryProductToPub = (product: IInventoryProduct) => {
     low_stock_alert: product.low_stock_alert ?? 5,
     notify_low_stock: !!product.notify_low_stock,
     return_window_days: product.return_window_days ?? 0,
+    country_of_origin: product.country_of_origin ?? '',
+    importer_details: product.importer_details ?? '',
+    warranty_terms: product.warranty_terms ?? '',
+    return_shipping: product.return_shipping ?? '',
     inventory_count: inventory,
     reserved_count: reserved,
     damaged_count: product.damaged_count ?? 0,
@@ -335,6 +345,16 @@ function cleanText(value: unknown, max = 4000) {
   const raw = value as string | number | boolean | null | undefined;
   return String(raw ?? '').trim().slice(0, max);
 }
+
+/** What a buyer is told about a product, as its seller states it, with each field's length. */
+const BUYER_FACT_LIMITS = [
+  ['country_of_origin', 80],
+  ['importer_details', 500],
+  ['warranty_terms', 200],
+  ['return_shipping', 200],
+] as const;
+
+type BuyerFactsInput = Partial<Record<(typeof BUYER_FACT_LIMITS)[number][0], string | null>>;
 
 function listingImages(input: any) {
   const rawImages = Array.isArray(input.images) ? input.images : [];
@@ -1490,7 +1510,8 @@ export const inventoryService = {
     lowStockAlert: number,
     notifyLowStock: boolean,
     user: AuthUser | null,
-    returnWindowDays?: number | null
+    returnWindowDays?: number | null,
+    facts?: BuyerFactsInput
   ) {
     await requireEcommManager(user);
     if (!Number.isInteger(lowStockAlert) || lowStockAlert < 0) {
@@ -1510,6 +1531,13 @@ export const inventoryService = {
       // Applies to orders placed from now on — each order keeps the window it was bought under.
       doc.return_window_days = returnWindowDays;
       fields.push('return_window_days');
+    }
+    // Left out by an older app: what is on record stays.
+    for (const [key, max] of BUYER_FACT_LIMITS) {
+      const value = facts?.[key];
+      if (value == null) continue;
+      doc[key] = cleanText(value, max);
+      fields.push(key);
     }
     doc.last_updated_by_id = info.id;
     await doc.save();
@@ -1769,7 +1797,9 @@ export const inventoryService = {
         .lean();
       if (brand && brand.live !== true) return [];
     }
-    const freeDeliveryAbove = (product as any)?.free_delivery_above ?? null;
+    // The brand's own free-delivery minimum, when it has set one, is what checkout reads.
+    const policyFields = product as { free_delivery_above?: number | null; brand_id?: unknown };
+    const freeDeliveryAbove = freeDeliveryFrom(policyFields.free_delivery_above, await brandPolicyOf(policyFields.brand_id));
 
     const pods = await PodModel.find({
       'product_requests.product_id': productId,

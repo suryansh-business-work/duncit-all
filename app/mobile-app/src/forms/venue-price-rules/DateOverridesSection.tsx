@@ -1,7 +1,8 @@
 import { useFieldArray, type Control } from 'react-hook-form';
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { SectionHeader } from '@/components/SectionHeader';
 import { useTranslation } from '@/hooks/useTranslation';
 import { DateOverrideRow } from './DateOverrideRow';
 import { blankOverride, type DateOverridesValues } from './date-overrides.types';
@@ -15,6 +16,7 @@ export function DateOverridesSection({
 
   return (
     <YStack gap={12} testID="price-overrides">
+      <SectionHeader title={t('venuePricing.rules.typeOverride')} />
       <Text fontSize={12} color="$muted">
         {t('venuePricing.rules.subtitle')}
       </Text>
@@ -26,16 +28,14 @@ export function DateOverridesSection({
           onRemove={() => remove(index)}
         />
       ))}
-      <XStack>
-        <DuncitButton
-          testID="price-overrides-add"
-          label={t('availability.pricingModule.addOverrideRule')}
-          onPress={() => append(blankOverride())}
-          variant="outline"
-          tone="neutral"
-          size="sm"
-        />
-      </XStack>
+      <DuncitButton
+        testID="price-overrides-add"
+        label={t('availability.pricingModule.addOverrideRule')}
+        onPress={() => append(blankOverride())}
+        variant="outline"
+        tone="neutral"
+        fullWidth
+      />
     </YStack>
   );
 }

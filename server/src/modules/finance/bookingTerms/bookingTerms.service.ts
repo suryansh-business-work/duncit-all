@@ -4,6 +4,7 @@ import { legalInfoService } from '@modules/content/legalInfo/legalInfo.service';
 import { getFinanceSettings, refundProcessingDaysOf } from '@modules/finance/finance/finance.model';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { resolvePodPlace } from '@modules/pods/pod/pod.place';
+import { VenueModel } from '@modules/venues/venue/venue.model';
 import { isPodHidden } from '@utils/hidden';
 import { EcommBrandModel } from '@modules/venues/ecommBrand/ecommBrand.model';
 import { InventoryProductModel } from '@modules/venues/inventory/inventory.model';
@@ -29,6 +30,17 @@ export interface BookingTerms {
   min_paid_guests: number;
   min_guests_checked_at: string | null;
   suppliers: BookingSupplier[];
+}
+
+export interface FoodSellerTerms {
+  venue_name: string;
+  venue_address: string;
+  venue_gstin: string;
+  venue_fssai: string;
+  booked_through: string;
+  booked_through_address: string;
+  support_email: string;
+  support_phone: string;
 }
 
 const POD_FIELDS =
@@ -81,21 +93,56 @@ async function podSide(podId?: string | null) {
   };
 }
 
-export const bookingTermsService = {
-  /** What the guest is shown before paying, and what their payment then keeps a copy of. */
-  async get(podId: string | null | undefined, productIds: readonly unknown[]): Promise<BookingTerms> {
-    const [pod, suppliers, company, finance] = await Promise.all([
-      podSide(podId),
-      suppliersOf(productIds),
-      legalInfoService.get(),
-      getFinanceSettings(),
-    ]);
-    return {
-      ...pod,
+const NO_SELLER = { venue_name: '', venue_address: '', venue_gstin: '', venue_fssai: '' };
+
+/** A venue that sells food to the public, with the details its own invoice prints. */
+async function foodVenueSide(venueId: string) {
+  if (!Types.ObjectId.isValid(venueId)) return NO_SELLER;
+  const venue = await VenueModel.findOne({ _id: venueId, status: 'APPROVED', is_active: { $ne: false }, offers_food: true })
+    .select('venue_name gstin food_licences address_line1 address_line2 locality city state postal_code')
+    .lean();
+  if (!venue) return NO_SELLER;
+  const { address_line1, address_line2, locality, city, state, postal_code } = venue;
+  return {
+    venue_name: venue.venue_name ?? '',
+    venue_address: joined([address_line1, address_line2, locality, city, state, postal_code]),
+    // A seller shows its GST number before the sale; the invoice prints the same one.
+    venue_gstin: venue.gstin ?? '',
+    venue_fssai: venue.food_licences?.fssai_number ?? '',
+  };
+}
+
+/** The company the sale is made through, as the Legal portal publishes it. */
+async function companySide() {
+  const [company, finance] = await Promise.all([legalInfoService.get(), getFinanceSettings()]);
+  return {
+    finance,
+    facts: {
       booked_through: company.legal_name || finance.business_name,
       booked_through_address: company.registered_address,
       support_email: company.support_email,
       support_phone: company.support_phone,
+    },
+  };
+}
+
+export const bookingTermsService = {
+  /** Who sells a food order: the venue, through the company. */
+  async foodSeller(venueId: string): Promise<FoodSellerTerms> {
+    const [venue, company] = await Promise.all([foodVenueSide(venueId), companySide()]);
+    return { ...venue, ...company.facts };
+  },
+
+  /** What the guest is shown before paying, and what their payment then keeps a copy of. */
+  async get(podId: string | null | undefined, productIds: readonly unknown[]): Promise<BookingTerms> {
+    const [pod, suppliers, { facts, finance }] = await Promise.all([
+      podSide(podId),
+      suppliersOf(productIds),
+      companySide(),
+    ]);
+    return {
+      ...pod,
+      ...facts,
       refund_days: refundProcessingDaysOf(finance),
       backout_deduction_pct: finance.default_backout_deduction_pct ?? 0,
       suppliers,

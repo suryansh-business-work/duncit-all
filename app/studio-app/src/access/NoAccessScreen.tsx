@@ -2,6 +2,8 @@ import { useCallback, useRef } from 'react';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
+import { Reveal } from '@/animations/Reveal';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { IconDisc } from '@/studio/components/IconDisc';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -74,30 +76,35 @@ export function NoAccessScreen() {
         </>
       ) : null}
       {meeting ? (
-        <SurfaceCard testID="studio-gate-meeting" gap={16}>
-          <XStack alignItems="center" gap={16}>
-            <IconDisc name="event" />
-            <YStack flex={1} gap={2}>
-              <Text fontSize={15} fontWeight="700" color="$color">
-                {formatDate(meeting.scheduled_at ?? meeting.requested_at)}
-              </Text>
-              <Text fontSize={13} color="$muted">
-                {formatTime(meeting.scheduled_at ?? meeting.requested_at)}
-              </Text>
-            </YStack>
-          </XStack>
-          <EarnMeetingActions
-            kind={meeting.kind}
-            rescheduleCount={meeting.reschedule_count}
-            currentSlot={meeting.scheduled_at ?? meeting.requested_at}
-            onChanged={reload}
-          />
-        </SurfaceCard>
+        <Reveal enter={0}>
+          <SurfaceCard testID="studio-gate-meeting" gap={spacing.lg}>
+            <XStack alignItems="center" gap={spacing.lg}>
+              <IconDisc name="event" />
+              <YStack flex={1} gap={spacing.xs}>
+                <Text fontSize={15} fontWeight="700" color="$color">
+                  {formatDate(meeting.scheduled_at ?? meeting.requested_at)}
+                </Text>
+                <Text fontSize={13} color="$muted">
+                  {formatTime(meeting.scheduled_at ?? meeting.requested_at)}
+                </Text>
+              </YStack>
+            </XStack>
+            <EarnMeetingActions
+              kind={meeting.kind}
+              rescheduleCount={meeting.reschedule_count}
+              currentSlot={meeting.scheduled_at ?? meeting.requested_at}
+              onChanged={reload}
+              stacked
+            />
+          </SurfaceCard>
+        </Reveal>
       ) : null}
       {stage === 'review' ? (
-        <SurfaceCard testID="studio-gate-review" alignItems="center" paddingVertical={24}>
-          <IconDisc name="hourglass-empty" size={72} />
-        </SurfaceCard>
+        <Reveal enter={0}>
+          <SurfaceCard testID="studio-gate-review" alignItems="center" paddingVertical={spacing.xl}>
+            <IconDisc name="hourglass-empty" size={72} />
+          </SurfaceCard>
+        </Reveal>
       ) : null}
       {stage === 'meeting' || stage === 'review' ? (
         <DuncitButton
@@ -117,8 +124,9 @@ export function NoAccessScreen() {
         <Text
           testID="studio-gate-account"
           role="link"
-          fontSize={12}
-          color="$muted"
+          fontSize={14}
+          fontWeight="700"
+          color="$primary"
           textAlign="center"
           paddingVertical={12}
           pressStyle={PRESS_STYLE.inline}

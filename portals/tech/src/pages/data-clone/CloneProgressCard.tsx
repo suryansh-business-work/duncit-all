@@ -20,7 +20,7 @@ const STATUS_KEY: Record<CloneJobStatus, string> = {
 
 function Stat({ label, value }: Readonly<{ label: string; value: string }>) {
   return (
-    <Stack spacing={0.25}>
+    <Stack spacing={0.5}>
       <Typography variant="caption" sx={{
         color: "text.secondary"
       }}>

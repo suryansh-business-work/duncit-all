@@ -43,7 +43,7 @@ export default function CanvasControls({ fullScreen, onToggleFullScreen }: Reado
         variant="outlined"
         sx={{ p: 0.5, borderRadius: 2, bgcolor: 'background.paper', boxShadow: 2 }}
       >
-        <Stack direction="row" spacing={0.25}>
+        <Stack direction="row" spacing={0.5}>
           <Tooltip title={t('partners.regional.zoomIn')}>
             <span>
               <DuncitIconButton

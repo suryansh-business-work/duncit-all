@@ -7,7 +7,7 @@ import { StatusPill } from './StatusPill';
 /** A support ticket summary row — subject, status badge and category/count. */
 export function TicketRow({ ticket }: Readonly<{ ticket: Ticket }>) {
   return (
-    <SurfaceCard testID={`ticket-${ticket.id}`} gap={6}>
+    <SurfaceCard testID={`ticket-${ticket.id}`} gap={8}>
       <XStack alignItems="center" gap={8}>
         <Text flex={1} fontSize={15} fontWeight="600" color="$color" numberOfLines={1}>
           {ticket.subject}

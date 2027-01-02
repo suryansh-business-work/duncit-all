@@ -11,6 +11,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { podCardText } from '@/utils/pod-card-text';
 import { podImageUrl } from '@/utils/pod-format';
+import { radii } from '@duncit/auth-tokens';
 import { imageSourceUrl, isVideoUrl, podCoverHeight } from '@duncit/utils';
 
 /** A card's widest render in device pixels — mWeb's twin asks for the same. */
@@ -26,8 +27,10 @@ export const POD_CARD_HEIGHT = podCoverHeight(POD_CARD_RAIL_WIDTH) + INFO_HEIGHT
 
 /** Only the home feed selects attendance (it feeds Previous Pods), and saved,
  * profile and search pods reach the card without it. Those queries skip the
- * locality, end time and location too: the card works without them. */
-type PodCardOptional = 'attendance' | 'locality' | 'pod_end_date_time' | 'location_id';
+ * locality, end time, location and interest mark too: the card works without
+ * them. */
+type PodCardOptional =
+  'attendance' | 'locality' | 'pod_end_date_time' | 'location_id' | 'matches_interests';
 export type PodCardPod = Omit<HomePod, PodCardOptional> & Partial<Pick<HomePod, PodCardOptional>>;
 
 interface PodCardProps {
@@ -71,6 +74,7 @@ export function PodCard({
         width={width}
         height={podCoverHeight(width) + INFO_HEIGHT}
         padding={0}
+        borderRadius={radii.xs}
         borderWidth={0}
         overflow="hidden"
       >

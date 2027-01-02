@@ -1,5 +1,6 @@
 import { Box, Chip, Stack, Typography } from '@mui/material';
 import HandshakeIcon from '@mui/icons-material/HandshakeOutlined';
+import { radii } from '@duncit/auth-tokens';
 import { rentalGuestRefundLine, rentalMoney, rentalStatusKey, rentalUnitKey, type RentalBookingRow } from '@duncit/utils';
 import { SURFACE_SX } from '../../theme';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -13,7 +14,7 @@ export default function RentalBookingCard({ row }: Readonly<{ row: RentalBooking
   const outcome = rentalGuestRefundLine(row);
   return (
     <Stack direction="row" spacing={1.5} sx={{ ...SURFACE_SX, p: 1.5 }} data-testid={`rented-item-${row.id}`}>
-      <Box sx={{ width: 56, height: 56, borderRadius: '12px', overflow: 'hidden', flex: '0 0 auto', bgcolor: 'action.hover', display: 'grid', placeItems: 'center', color: 'secondary.main' }}>
+      <Box sx={{ width: 56, height: 56, borderRadius: `${radii.xs}px`, overflow: 'hidden', flex: '0 0 auto', bgcolor: 'action.hover', display: 'grid', placeItems: 'center', color: 'secondary.main' }}>
         {row.image_url ? (
           <Box component="img" src={row.image_url} alt={row.name} sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         ) : (

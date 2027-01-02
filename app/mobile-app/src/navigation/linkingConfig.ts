@@ -192,6 +192,7 @@ export const linkingConfig: NonNullable<LinkingOptions<RootStackParamList>['conf
     TicketDetails: 'tickets/:ticketId',
     PodIdeas: 'pod-ideas',
     Referral: 'referral',
+    Coupons: 'coupons',
     DuncitCoin: 'duncit-coin',
     DuncitCoinTransaction: 'duncit-coin/:txnId',
     HappeningNearby: { path: 'happening-nearby', parse: { initialIndex: Number } },

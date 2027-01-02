@@ -85,4 +85,9 @@ describe('VenueExploreCard', () => {
     );
     expect(screen.getByText('Mumbai')).toBeInTheDocument();
   });
+
+  it('ends the location with the state, as the native card does', () => {
+    render(<VenueExploreCard venue={baseVenue({ state: 'MH' })} onOpen={vi.fn()} />);
+    expect(screen.getByText('Andheri · Mumbai · MH')).toBeInTheDocument();
+  });
 });

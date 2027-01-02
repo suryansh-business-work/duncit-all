@@ -1,16 +1,20 @@
 import { useCallback, useState } from 'react';
-import { Text, XStack, YStack } from 'tamagui';
+import { MaterialIcons } from '@expo/vector-icons';
+import { Text, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { PinnedActions } from '@/components/PinnedActions';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import type { VsPosRegisterFragment } from '@/generated/graphql/graphql';
 import { fireAndForget } from '@/utils/fire-and-forget';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { IconDisc } from '@/studio/components/IconDisc';
 
-import { SectionTitle } from './PosBits';
 import { PosStates } from './PosStates';
 import { VsPosRegistersDocument } from './queries';
 import { RegisterDialog } from './RegisterDialog';
+import { SettingsRow } from './SettingsRow';
 import { usePosLoad } from './usePosLoad';
 import { usePosRequest } from './usePosRequest';
 
@@ -27,6 +31,7 @@ function registerState(t: (key: string) => string, register: VsPosRegisterFragme
 /** The venue's tills: tap one to change it, or add one. */
 export function RegisterSection({ venueId }: Readonly<{ venueId: string }>) {
   const { t } = useTranslation();
+  const { onPrimary } = useThemeColors();
   const request = usePosRequest();
   const [editing, setEditing] = useState<Editing>(undefined);
   const fetcher = useCallback(
@@ -39,52 +44,44 @@ export function RegisterSection({ venueId }: Readonly<{ venueId: string }>) {
     fireAndForget(registers.reload());
   };
   return (
-    <YStack gap={10}>
-      <SectionTitle>{t('venueSmartPos.register.heading')}</SectionTitle>
+    <YStack gap={8}>
       <PosStates load={registers} testID="pos-settings-registers">
         {(list) => (
-          <YStack gap={10}>
+          <YStack gap={8}>
             {list.length === 0 ? (
               <Text testID="pos-settings-no-register" fontSize={15} color="$muted">
                 {t('venueSmartPos.register.none')}
               </Text>
-            ) : null}
-            {list.map((register) => (
-              <SurfaceCard
-                key={register.id}
-                testID={`pos-settings-register-${register.id}`}
-                role="button"
-                aria-label={t('venueSmartPos.register.editLabel', {
-                  vars: { name: register.name },
-                })}
-                tabIndex={0}
-                onPress={() => setEditing(register)}
-                opacity={register.active ? 1 : 0.6}
-              >
-                <XStack justifyContent="space-between" alignItems="center" gap={10}>
-                  <YStack flex={1}>
-                    <Text fontSize={16} fontWeight="700" color="$color">
-                      {register.name}
-                    </Text>
-                    {register.location ? (
-                      <Text fontSize={13} color="$muted">
-                        {register.location}
-                      </Text>
-                    ) : null}
-                  </YStack>
-                  <Text fontSize={13} fontWeight="600" color="$muted">
-                    {registerState(t, register)}
-                  </Text>
-                </XStack>
+            ) : (
+              <SurfaceCard padding={0} overflow="hidden">
+                {list.map((register, index) => (
+                  <SettingsRow
+                    key={register.id}
+                    testID={`pos-settings-register-${register.id}`}
+                    label={t('venueSmartPos.register.editLabel', {
+                      vars: { name: register.name },
+                    })}
+                    onPress={() => setEditing(register)}
+                    leading={<IconDisc name="point-of-sale" />}
+                    title={register.name}
+                    subtitle={register.location}
+                    badge={registerState(t, register)}
+                    dimmed={!register.active}
+                    first={index === 0}
+                  />
+                ))}
               </SurfaceCard>
-            ))}
-            <DuncitButton
-              testID="pos-settings-add-register"
-              label={t('venueSmartPos.register.add')}
-              variant="outline"
-              fullWidth
-              onPress={() => setEditing(null)}
-            />
+            )}
+            <PinnedActions>
+              <DuncitButton
+                testID="pos-settings-add-register"
+                label={t('venueSmartPos.register.add')}
+                icon={<MaterialIcons name="add" size={20} color={onPrimary} />}
+                size="lg"
+                fullWidth
+                onPress={() => setEditing(null)}
+              />
+            </PinnedActions>
           </YStack>
         )}
       </PosStates>

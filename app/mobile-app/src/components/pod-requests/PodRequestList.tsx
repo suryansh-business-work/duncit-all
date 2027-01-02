@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { RowGroup } from '@/components/host-manage/RowGroup';
 import type { PodRequestRow as Row } from '@/hooks/usePodRequests';
 import { PodRequestRow } from './PodRequestRow';
 
@@ -11,7 +13,7 @@ interface Props {
   renderActions?: (request: Row) => ReactNode;
 }
 
-/** A studio's list of requests, or the one line that says it is empty. */
+/** One card per request, or the one line that says the list is empty. mWeb twin: PodRequestList. */
 export function PodRequestList({ requests, emptyText, testID, renderActions }: Readonly<Props>) {
   if (requests.length === 0) {
     return (
@@ -21,9 +23,11 @@ export function PodRequestList({ requests, emptyText, testID, renderActions }: R
     );
   }
   return (
-    <YStack gap={10} testID={testID}>
-      {requests.map((request) => (
-        <PodRequestRow key={request.id} request={request} actions={renderActions?.(request)} />
+    <YStack testID={testID} gap={spacing.cardGap}>
+      {requests.map((request, index) => (
+        <RowGroup key={request.id} place={index}>
+          <PodRequestRow request={request} actions={renderActions?.(request)} />
+        </RowGroup>
       ))}
     </YStack>
   );

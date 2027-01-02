@@ -39,7 +39,7 @@ export const toggleButton = (c: ThemeCtx): Components<Theme>['MuiToggleButton'] 
       fontSize: c.t.font.size.body2,
       fontWeight: c.t.font.weight.medium,
       textTransform: 'none',
-      padding: theme.spacing(0.5, 1.25),
+      padding: theme.spacing(0.5, 1.5),
       '&:hover': { backgroundColor: c.hover, color: c.ink },
       '&.Mui-selected': {
         backgroundColor: c.selected,

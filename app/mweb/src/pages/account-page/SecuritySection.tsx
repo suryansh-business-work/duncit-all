@@ -3,6 +3,7 @@ import { useQuery } from '@apollo/client/react';
 import { Alert, Card, CardContent, Divider, Snackbar, Stack, Typography } from '@mui/material';
 import LockResetIcon from '@mui/icons-material/LockReset';
 import { DuncitButton } from '@duncit/buttons';
+import { useHeldValue } from '@duncit/ui';
 import IconDisc from './IconDisc';
 import ChangePasswordDialog from './ChangePasswordDialog';
 import DeletionRequestPanel from './DeletionRequestPanel';
@@ -26,6 +27,7 @@ export default function SecuritySection() {
   const { t } = useTranslation();
   const [changeOpen, setChangeOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const shownToast = useHeldValue(toast);
   const { data, loading, refetch } = useQuery<{ myConnectedAccounts: ConnectedAccounts }>(
     MY_CONNECTED_ACCOUNTS
   );
@@ -107,7 +109,7 @@ export default function SecuritySection() {
         anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
       >
         <Alert data-testid="security-toast" severity="success" variant="filled" onClose={() => setToast(null)}>
-          {toast}
+          {shownToast}
         </Alert>
       </Snackbar>
     </Card>

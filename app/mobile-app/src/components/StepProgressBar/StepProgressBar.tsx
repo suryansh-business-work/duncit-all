@@ -19,7 +19,7 @@ export function StepProgressBar({ steps, current, label }: Readonly<Props>) {
   return (
     <XStack
       testID="step-progress-bar"
-      gap={6}
+      gap={8}
       // The web-standard spellings: React Native maps each to its native
       // accessibility prop, and Tamagui's web build forwards them to the DOM —
       // the `accessibility*` props reached neither a web screen reader.

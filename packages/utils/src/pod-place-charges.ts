@@ -54,6 +54,15 @@ export function podPriceText({ price, isFree, mandatoryCharges, money, t }: PodP
     : t('mweb.podDetails.pricePlusAtVenue', { vars: { price, amount } });
 }
 
+/**
+ * A price line as the booking bar stacks it: the ticket, then the venue part on
+ * its own line, so a narrow phone never breaks the figure mid-phrase. The two
+ * joined are the line unchanged.
+ */
+export function priceLineParts(line: string, price: string): [string, string] {
+  return line.startsWith(price) ? [price, line.slice(price.length)] : [line, ''];
+}
+
 /** What the listed charges add up to; a missing or non-numeric amount counts as 0. */
 export function placeChargesTotal(charges: readonly PodPlaceCharge[] | null | undefined): number {
   return (charges ?? []).reduce((sum, charge) => sum + (Number(charge.amount) || 0), 0);

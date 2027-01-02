@@ -14,7 +14,7 @@ export default function SignInSection({ control }: Readonly<{ control: Control<A
   return (
     <>
       <Cell>
-        <RhfSelect control={control} name="auth_types" label={t('simulatorAdmin.applications.authTypes')} options={optionsOf(AUTH_TYPE_KEY, t)} multiple />
+        <RhfSelect control={control} name="auth_types" label={t('simulatorAdmin.applications.authTypes')} hint={t('simulatorAdmin.applications.authTypesHint')} options={optionsOf(AUTH_TYPE_KEY, t)} multiple />
       </Cell>
       <Cell>
         <RhfTextField control={control} name="login_path" label={t('simulatorAdmin.applications.loginPath')} hint={t('simulatorAdmin.applications.loginPathHint')} />

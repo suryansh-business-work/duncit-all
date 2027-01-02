@@ -7,6 +7,7 @@ jest.mock('@modules/commerce/productOrder/productOrder.refund', () => ({
   }),
   retryRefund: jest.fn().mockResolvedValue(undefined),
 }));
+jest.mock('../../podShopReturn.brandNotify', () => ({ notifyBrandOfReturnRequest: jest.fn().mockResolvedValue(undefined) }));
 jest.mock('../../podShopReturn.pickup', () => ({ bookPodShopReturnPickup: jest.fn().mockResolvedValue(undefined) }));
 
 import { Types } from 'mongoose';
@@ -17,6 +18,8 @@ import { ProductOrderModel } from '@modules/commerce/productOrder/productOrder.m
 import { InventoryProductModel } from '@modules/venues/inventory/inventory.model';
 import { EcommBrandModel } from '@modules/venues/ecommBrand/ecommBrand.model';
 import { bookPodShopReturnPickup } from '../../podShopReturn.pickup';
+import { notifyBrandOfReturnRequest } from '../../podShopReturn.brandNotify';
+import { podShopReturnResolvers } from '../../podShopReturn.resolver';
 import { PodShopReturnModel } from '../../podShopReturn.model';
 import { podShopReturnService as svc, type ReturnActor } from '../../podShopReturn.service';
 
@@ -27,6 +30,7 @@ import { podShopReturnService as svc, type ReturnActor } from '../../podShopRetu
  */
 
 const mockNotify = notifyReturnUpdate as jest.Mock;
+const mockBrandNotify = notifyBrandOfReturnRequest as jest.Mock;
 const mockClaim = claimRefund as jest.Mock;
 const mockSend = sendRefund as jest.Mock;
 const mockRetry = retryRefund as jest.Mock;
@@ -158,6 +162,34 @@ describe('request', () => {
     expect(out[0].return_no).toMatch(/^RET-[0-9A-F]{6}$/);
     expect(mockNotify).toHaveBeenCalledTimes(2);
     expect(mockNotify.mock.calls[0][1]).toMatchObject({ status: 'REQUESTED', status_label: expect.stringContaining('requested') });
+    // Every new return is put to the brand's notice, which skips the ones with no brand.
+    expect(mockBrandNotify.mock.calls.map(([ret]) => ret.return_no).sort((a, b) => a.localeCompare(b))).toEqual(
+      out.map((r) => r.return_no).sort((a, b) => a.localeCompare(b))
+    );
+  });
+
+  it('records the brand’s commission rule on the return it was raised under, and nothing for an unset one', async () => {
+    const brand = await EcommBrandModel.create({
+      owner_user_id: nextId(),
+      brand_name: 'Commission rule',
+      pod_shop_policy: { commission_returned_on_refund: false },
+    });
+    const { order, buyerId } = await seedOrder({}, [
+      { product_id: nextId(), name: 'Leash', qty: 1, unit_cost: 100, gross: 100, brand_id: brand._id, return_window_days: 7 },
+      { product_id: nextId(), name: 'Bowl', qty: 1, unit_cost: 200, gross: 200, brand_id: null, return_window_days: 7 },
+    ]);
+    const out = await svc.request(buyerId, {
+      order_id: String(order._id),
+      items: [
+        { ...lineOf(order, 0), qty: 1 },
+        { ...lineOf(order, 1), qty: 1 },
+      ],
+      reason: 'Damaged',
+    });
+    expect(out.find((r) => r.brand_ids.length === 1)?.commission_returned_on_refund).toBe(false);
+    expect(out.find((r) => r.brand_ids.length === 0)?.commission_returned_on_refund).toBeNull();
+    // Nothing about the money itself changes with the rule.
+    expect(out.find((r) => r.brand_ids.length === 1)?.gross).toBe(100);
   });
 
   it('stops a second request from taking units already on a live return', async () => {
@@ -168,6 +200,17 @@ describe('request', () => {
       'already being returned'
     );
     expect((await PodShopReturnModel.findOne({ order_id: order._id }))?.comments).toBe('too big');
+  });
+});
+
+describe('the commission rule on a return', () => {
+  it('is read by staff only', () => {
+    const read = podShopReturnResolvers.PodShopReturn.commission_returned_on_refund;
+    const parent = { commission_returned_on_refund: true };
+    const as = (roles: string[]) => ({ user: { id: nextId().toHexString(), roles } }) as never;
+    expect(read(parent, {}, as(['PRODUCTS_MANAGER']))).toBe(true);
+    expect(read(parent, {}, as(['USER']))).toBeNull();
+    expect(read(parent, {}, { user: null } as never)).toBeNull();
   });
 });
 
@@ -199,6 +242,23 @@ describe('mine and cancelMine', () => {
     expect(pub.status).toBe('CANCELLED');
     expect(pub.events.at(-1)).toMatchObject({ status: 'CANCELLED', by: 'Buyer' });
     await expect(svc.cancelMine(String(ret.buyer_id), String(ret._id))).rejects.toThrow('already being processed');
+    // Told once, for the withdrawal that happened.
+    expect(mockNotify).toHaveBeenCalledTimes(1);
+    expect(mockNotify.mock.calls[0][1]).toMatchObject({ status: 'CANCELLED', status_label: 'cancelled' });
+  });
+
+  it('never lets a withdrawal overwrite an approval that booked the courier', async () => {
+    const ret = await seedReturn();
+
+    const results = await Promise.allSettled([
+      svc.approve(staff, String(ret._id), 'Fine'),
+      svc.cancelMine(String(ret.buyer_id), String(ret._id)),
+    ]);
+
+    expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(1);
+    const saved = await PodShopReturnModel.findById(ret._id);
+    expect(mockPickup).toHaveBeenCalledTimes(saved?.status === 'APPROVED' ? 1 : 0);
+    expect(saved?.events).toHaveLength(1);
   });
 });
 
@@ -347,6 +407,21 @@ describe('decide', () => {
 });
 
 describe('pickup and receipt', () => {
+  it('tells the buyer when a retried pickup is booked, and not while it still fails', async () => {
+    const ret = await seedReturn({ status: 'APPROVED' });
+    await svc.retryPickup(staff, String(ret._id));
+    expect(mockNotify).not.toHaveBeenCalled();
+
+    mockPickup.mockImplementationOnce(async (target: { status: string }) => {
+      target.status = 'PICKUP_SCHEDULED';
+    });
+    const pub = await svc.retryPickup(staff, String(ret._id));
+
+    expect(pub.status).toBe('PICKUP_SCHEDULED');
+    expect(mockNotify).toHaveBeenCalledTimes(1);
+    expect(mockNotify.mock.calls[0][1]).toMatchObject({ status: 'PICKUP_SCHEDULED' });
+  });
+
   it('retries the pickup only for an approved return', async () => {
     const ret = await seedReturn();
     await expect(svc.retryPickup(staff, String(ret._id))).rejects.toThrow('Only an approved return still waiting');

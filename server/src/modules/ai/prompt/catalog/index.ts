@@ -34,6 +34,7 @@ import { SEARCH_PROMPTS } from './search.prompts';
 import { EMAIL_WARMUP_PROMPTS } from './emailWarmup.prompts';
 import { VENUE_REPUTATION_PROMPTS } from './venueReputation.prompts';
 import { LEARNING_ASK_PROMPTS } from './learningAsk.prompts';
+import { HOST_VENUE_PROMPTS } from './hostVenue.prompts';
 
 /**
  * Every CODE prompt the product runs on — the "Code Inside Prompt" half of the
@@ -78,6 +79,7 @@ export const CODE_PROMPTS: readonly InAppPromptDef[] = [
   ...NOTETAKER_PROMPTS,
   ...WORKFLOW_PROMPTS,
   ...ASK_DUNCIT_PROMPTS,
+  ...HOST_VENUE_PROMPTS,
   ...FINANCE_PROMPTS,
   ...INTEL_PROMPTS,
   ...TABLE_AI_SEARCH_PROMPTS,

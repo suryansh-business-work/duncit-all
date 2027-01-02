@@ -3,6 +3,7 @@ import { Controller, useFieldArray, useForm } from 'react-hook-form';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { PinnedActions } from '@/components/PinnedActions';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { SectionHeader } from '@/components/SectionHeader';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -108,25 +109,27 @@ export function VenueSettingsForm({
           disabled={rescheduleOnly}
         />
       </XStack>
-      {error ? (
-        <Text testID="venue-settings-error" role="alert" fontSize={13} color="$danger">
-          {error}
-        </Text>
-      ) : null}
-      {saved ? (
-        <Text testID="venue-settings-saved" role="status" fontSize={13} color="$success">
-          {t('venueSettings.saved')}
-        </Text>
-      ) : null}
-      <PrimaryButton
-        testID="venue-settings-save"
-        label={saving ? t('venueSettings.saving') : t('venueSettings.save')}
-        onPress={() => {
-          submit().catch(() => undefined);
-        }}
-        disabled={saving}
-        loading={saving}
-      />
+      <PinnedActions>
+        {error ? (
+          <Text testID="venue-settings-error" role="alert" fontSize={13} color="$danger">
+            {error}
+          </Text>
+        ) : null}
+        {saved ? (
+          <Text testID="venue-settings-saved" role="status" fontSize={13} color="$success">
+            {t('venueSettings.saved')}
+          </Text>
+        ) : null}
+        <PrimaryButton
+          testID="venue-settings-save"
+          label={saving ? t('venueSettings.saving') : t('venueSettings.save')}
+          onPress={() => {
+            submit().catch(() => undefined);
+          }}
+          disabled={saving}
+          loading={saving}
+        />
+      </PinnedActions>
     </SurfaceCard>
   );
 }

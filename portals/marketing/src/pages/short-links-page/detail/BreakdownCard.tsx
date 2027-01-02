@@ -32,7 +32,7 @@ export default function BreakdownCard({ title, rows, emptyText }: Readonly<Props
           </Typography>
         )}
 
-        <Stack spacing={1.25}>
+        <Stack spacing={1.5}>
           {rows.map((row) => (
             <Box key={row.label}>
               <Stack direction="row" spacing={1} sx={{

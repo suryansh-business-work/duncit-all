@@ -12,6 +12,7 @@ import {
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { TutorialCaptions } from '@/hooks/useTutorialCaptions';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 type IconName = ComponentProps<typeof MaterialIcons>['name'];
 
@@ -28,6 +29,7 @@ function ControlChip({ testID, label, icon, pressed, onPress, children }: Readon
   const { color } = useThemeColors();
   return (
     <XStack
+      hitSlop={hitSlopFor(32)}
       testID={testID}
       role="button"
       tabIndex={0}
@@ -78,7 +80,7 @@ export function TutorialPlayerControls({
   const language = t(TUTORIAL_CAPTION_LABEL_KEYS[captions.choice]);
   const spoken = t(TUTORIAL_LANGUAGE_LABEL_KEYS[audio.language]);
   return (
-    <XStack gap={6} justifyContent="flex-end" alignItems="center" flexWrap="wrap">
+    <XStack gap={8} justifyContent="flex-end" alignItems="center" flexWrap="wrap">
       {audio.available.length > 1 ? (
         <ControlChip
           testID={`tutorial-audio-${id}`}

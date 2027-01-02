@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { BannerKitCard } from '@/components/banner-kit/BannerKitCard';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -21,7 +22,11 @@ export function HostStudioFrame({
         <RefreshScrollView
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+          contentContainerStyle={{
+            padding: 16,
+            paddingHorizontal: spacing.screen,
+            paddingBottom: 48,
+          }}
         >
           <YStack gap={16}>
             <Text fontSize={13} color="$muted">

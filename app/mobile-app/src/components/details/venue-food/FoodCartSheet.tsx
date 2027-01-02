@@ -10,6 +10,7 @@ import type { FoodOrdering } from '@/hooks/useFoodOrdering';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
 
+import { FoodBeforePay } from './FoodBeforePay';
 import { FoodCheckoutForm } from './food-checkout/FoodCheckoutForm';
 import { useFoodCheckoutForm } from './food-checkout/useFoodCheckoutForm';
 import { FoodCartLines } from './FoodCartLines';
@@ -114,6 +115,7 @@ export function FoodCartSheet({ ordering, venueName, currency, discountPct }: Re
           />
         ) : null}
         <YStack height={1} backgroundColor="$borderColor" />
+        <FoodBeforePay venueId={ordering.venueId} gstCharged={price.gstPct > 0} />
         <FoodCheckoutForm control={form.control} venueName={venueName} disabled={submitting} />
         {error ? (
           <FoodNotice

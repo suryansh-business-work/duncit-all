@@ -21,7 +21,7 @@ export function ClubPodsHeader({ clubId, clubName }: Readonly<Props>) {
         justifyContent: "space-between",
         alignItems: { xs: 'flex-start', sm: 'center' }
       }}>
-      <Stack spacing={0.25}>
+      <Stack spacing={0.5}>
         <Typography
           variant="overline"
           sx={{

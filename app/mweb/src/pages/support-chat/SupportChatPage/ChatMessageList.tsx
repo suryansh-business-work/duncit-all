@@ -2,6 +2,7 @@ import { Box, CircularProgress, Stack, Typography } from '@mui/material';
 import ChatHistoryTop from '../../../components/chat-history/ChatHistoryTop';
 import { useScrollUpHistory } from '../../../components/chat-history/useScrollUpHistory';
 import ChatBubble from '../ChatBubble';
+import { RISE_IN_SX } from '../../../components/motion/riseChildren';
 import { dayLabel, showDaySeparator } from '../chatHelpers';
 import type { SupportChatMessage } from '../queries';
 import { useTranslation } from '../../../i18n/useTranslation';
@@ -59,7 +60,7 @@ export default function ChatMessageList({
     );
   } else {
     body = (
-      <Stack spacing={1.25}>
+      <Stack spacing={1}>
         <ChatHistoryTop
           canLoadOlder={canLoadOlder}
           loadingOlder={history.loadingOlder}
@@ -74,7 +75,7 @@ export default function ChatMessageList({
                   alignItems: "center",
                   my: 0.5
                 }}>
-                <Typography data-testid={`day-${m.id}`} variant="caption" sx={{ bgcolor: 'action.hover', color: 'text.secondary', px: 1.25, py: 0.25, borderRadius: 99, fontWeight: 600 }}>
+                <Typography data-testid={`day-${m.id}`} variant="caption" sx={{ bgcolor: 'action.hover', color: 'text.secondary', px: 1, py: 0.25, borderRadius: 99, fontWeight: 600 }}>
                   {dayLabel(m.created_at, timeZone)}
                 </Typography>
               </Stack>
@@ -114,7 +115,7 @@ export default function ChatMessageList({
         onScroll();
         history.onScrollNearTop();
       }}
-      sx={{ flex: 1, overflowY: 'auto', overscrollBehavior: 'contain', px: 0.5 }}
+      sx={{ flex: 1, overflowY: 'auto', overscrollBehavior: 'contain', px: 0.5, ...RISE_IN_SX }}
     >
       {body}
     </Box>

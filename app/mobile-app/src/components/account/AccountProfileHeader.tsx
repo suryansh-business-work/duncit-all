@@ -6,6 +6,7 @@ import { ProfileAvatar } from '@/components/profile/ProfileAvatar';
 import type { AccountMe } from '@/hooks/useAccount';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { hitSlopFor } from '@/utils/hit-slop';
 import { shareProfile } from '@/utils/share';
 
 export interface AccountProfileHeaderProps {
@@ -28,16 +29,15 @@ export function AccountProfileHeader({
   const name = me.full_name || `${me.first_name} ${me.last_name}`.trim();
 
   return (
-    <XStack testID="account-profile-header" alignItems="center" gap={12} paddingHorizontal={4}>
+    <XStack testID="account-profile-header" alignItems="center" gap={8} paddingHorizontal={8}>
       <ProfileAvatar photo={me.profile_photo} initial={initial} size={56} onChanged={onChanged} />
       <YStack flex={1}>
         <Text
           testID="account-profile-name"
           role="heading"
-          fontSize={18}
+          fontSize={17}
           fontWeight="700"
           color="$color"
-          numberOfLines={1}
         >
           {name}
         </Text>
@@ -48,6 +48,7 @@ export function AccountProfileHeader({
         ) : null}
       </YStack>
       <XStack
+        hitSlop={hitSlopFor(40)}
         testID="account-share"
         role="button"
         aria-label={t('mweb.common.shareProfile')}
@@ -64,13 +65,14 @@ export function AccountProfileHeader({
         <MaterialIcons name="share" size={18} color={color} />
       </XStack>
       <XStack
+        hitSlop={hitSlopFor(40)}
         testID="account-edit"
         role="button"
         aria-label={t('mweb.account.editProfile')}
         tabIndex={0}
         onPress={onEdit}
         height={40}
-        paddingHorizontal={18}
+        paddingHorizontal={16}
         borderRadius={20}
         alignItems="center"
         backgroundColor="$surface"

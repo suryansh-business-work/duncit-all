@@ -3,11 +3,9 @@ import { Types } from 'mongoose';
 import { venueService, type VenueSetupInput } from './venue.service';
 import { venuePodsService } from './venuePods.service';
 import { userService } from '@modules/access/user/user.service';
-import {
-  effectiveFoodTax,
-  getFoodTaxDefaults,
-  type FoodTaxOverride,
-} from '@modules/finance/finance/foodTaxDefaults';
+import { getVenueTaxRates, venueFoodTax, type FoodTaxOverride } from '@modules/finance/finance/foodTaxDefaults';
+import { getFinanceSettings } from '@modules/finance/finance/finance.model';
+import type { IVenueTaxProfile } from './venue.tax';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { NOT_TEST_EVENT } from '@modules/pods/pod/pod.events';
 import { podService } from '@modules/pods/pod/pod.service';
@@ -48,21 +46,25 @@ function uid(ctx: GraphQLContext) {
 }
 
 /**
- * Finance's food GST default, read once per request however many venues the
- * request resolves — keyed on the request's own context object.
+ * Finance's settings, read once per request however many venues the request
+ * resolves — keyed on the request's own context object.
  */
-const foodTaxDefaultsByRequest = new WeakMap<object, ReturnType<typeof getFoodTaxDefaults>>();
-type FoodTaxParent = FoodTaxOverride & { venue_gstin?: string | null };
+const financeByRequest = new WeakMap<object, ReturnType<typeof getFinanceSettings>>();
+type FoodTaxParent = FoodTaxOverride & { venue_gstin?: string | null; venue_tax_profile?: Partial<IVenueTaxProfile> };
 const foodTaxFor = async (parent: FoodTaxParent, ctx: GraphQLContext) => {
-  let defaults = foodTaxDefaultsByRequest.get(ctx);
-  if (!defaults) {
-    defaults = getFoodTaxDefaults();
-    foodTaxDefaultsByRequest.set(ctx, defaults);
+  let finance = financeByRequest.get(ctx);
+  if (!finance) {
+    finance = getFinanceSettings();
+    financeByRequest.set(ctx, finance);
   }
-  return effectiveFoodTax(parent, await defaults, parent.venue_gstin);
+  const venue = { food_ordering: parent, gstin: parent.venue_gstin, tax_profile: parent.venue_tax_profile };
+  return venueFoodTax(venue, await finance);
 };
 
 export const venueResolvers = {
+  VenueRegistrationConfig: {
+    tax_rates: () => getVenueTaxRates(),
+  },
   // What the venue's orders are priced with: its own GST while it overrides,
   // otherwise Finance's default, and 0 without its GSTIN — resolved here so no
   // client ever decides it.
@@ -211,6 +213,7 @@ export const venueResolvers = {
         step2: args.step2,
         step3: args.step3,
         submit: args.submit,
+        actorId: ctx.user?.id ?? null,
       });
     },
     adminUpdateVenue: async (
@@ -231,6 +234,7 @@ export const venueResolvers = {
         step2: args.step2,
         step3: args.step3,
         status: args.status,
+        actorId: ctx.user?.id ?? null,
       });
     },
     setVenueActive: async (

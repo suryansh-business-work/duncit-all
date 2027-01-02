@@ -28,7 +28,7 @@ interface Props {
 /** One choice with its plain-language consequence underneath. */
 function ModeLabel({ title, body }: Readonly<{ title: string; body: string }>) {
   return (
-    <Stack spacing={0.25} sx={{ py: 0.75 }}>
+    <Stack spacing={0.25} sx={{ py: 1 }}>
       <Typography variant="body2" sx={{ fontWeight: 700 }}>
         {title}
       </Typography>
@@ -51,7 +51,7 @@ export default function DeletionRequestForm({ earliest, latest, defaultValues, b
   const windowHint = deletionDateHint(t, { earliest, latest }, formatDate);
 
   return (
-    <Stack spacing={2.25} component="form" onSubmit={handleSubmit(onSubmit)} noValidate data-testid="deletion-request-form">
+    <Stack spacing={2} component="form" onSubmit={handleSubmit(onSubmit)} noValidate data-testid="deletion-request-form">
       {apiError && <Alert severity="error">{apiError}</Alert>}
       <Controller
         control={control}

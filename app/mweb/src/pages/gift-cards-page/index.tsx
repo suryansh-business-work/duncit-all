@@ -28,8 +28,8 @@ export default function GiftCardsPage() {
   return (
     <Stack
       data-testid="gift-cards-screen"
-      spacing={2.5}
-      sx={{ maxWidth: 760, mx: 'auto', width: '100%', py: 0.5 }}
+      spacing={3}
+      sx={{ maxWidth: 760, mx: 'auto', width: '100%' }}
     >
       <PageHeader testId="gift-cards-header" title={t('mweb.giftCards.title')} />
       <DuncitTabs {...tabs} idPrefix="gift-cards" variant="fullWidth" sx={SEGMENTED_TABS_SX} />

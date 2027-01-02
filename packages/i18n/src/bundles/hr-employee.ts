@@ -298,6 +298,10 @@ export const HR_EMPLOYEE_BUNDLE: NestedCatalogue = {
     },
 
     settings: {
+      digitsAbout: 'The number in an employee code is padded to this many digits.',
+      currencyAbout: 'The 3-letter code used for a new hire’s pay.',
+      noticeAbout: 'The notice period filled in for a new hire.',
+      probationAbout: 'The probation length filled in for a new hire.',
       title: 'HR settings',
       subtitle: 'Employee codes, defaults, departments, locations and the salary template.',
       codesTitle: 'Employee codes',

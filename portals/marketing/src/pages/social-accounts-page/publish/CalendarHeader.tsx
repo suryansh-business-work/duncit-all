@@ -39,13 +39,13 @@ export default function CalendarHeader({ unit, title, onUnit, onStep, onToday }:
   const { t } = useTranslation();
   return (
     <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap', justifyContent: 'space-between' }}>
-      <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+      <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
         <Tooltip title={t(PREVIOUS[unit])}>
           <DuncitIconButton onClick={() => onStep(-1)}>
             <ChevronLeftIcon />
           </DuncitIconButton>
         </Tooltip>
-        <Typography variant="h6" component="h2" sx={{ minWidth: 170, textAlign: 'center' }} aria-live="polite">
+        <Typography variant="h6" component="h2" sx={{ minWidth: { sm: 170 }, textAlign: 'center' }} aria-live="polite">
           {title}
         </Typography>
         <Tooltip title={t(NEXT[unit])}>

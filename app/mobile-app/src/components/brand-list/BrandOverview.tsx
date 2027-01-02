@@ -1,13 +1,17 @@
-import { Text, XStack, YStack } from 'tamagui';
+import { MaterialIcons } from '@expo/vector-icons';
+import { Text, YStack } from 'tamagui';
 import { brandIntegrationReady, brandShippingReady } from '@duncit/utils';
+import { radii, spacing } from '@duncit/auth-tokens';
 
 import { ToneChip } from '@/components/brand-orders/ToneChip';
 import { Fact } from '@/components/brand-returns/ReturnDetailSections';
 import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
+import { ProviderRow } from './ProviderRow';
 import { BrandShippingMode, EcommBrandStatus } from '@/generated/graphql/graphql';
 import type { BrandDetails } from '@/hooks/useBrandDetails';
 import { useDateFormat } from '@/hooks/useDateFormat';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 
 const DASH = '—';
@@ -32,6 +36,8 @@ export function BrandOverview({
 }: Readonly<{ brand: BrandDetails; onConnect: () => void }>) {
   const { t } = useTranslation();
   const { formatDate } = useDateFormat();
+  const { onPrimary } = useThemeColors();
+  const percent = brand.completion?.percent ?? 0;
   const shippingOk = brandShippingReady(
     brand.shipping_mode,
     brand.integrations?.shiprocket?.connected === true,
@@ -57,7 +63,7 @@ export function BrandOverview({
 
   return (
     <YStack gap={16}>
-      <SurfaceCard gap={10} testID="brand-go-live">
+      <SurfaceCard gap={8} testID="brand-go-live">
         <Text role="heading" fontSize={16} fontWeight="700" color="$color">
           {t('partners.brandDetails.goLiveTitle')}
         </Text>
@@ -68,28 +74,27 @@ export function BrandOverview({
         >
           {t(goLiveKey(brand, ready))}
         </Text>
-        <XStack alignItems="center" justifyContent="space-between" gap={8}>
-          <Fact
-            label={t('partners.brandDetails.shipping')}
-            value={t(
-              brand.shipping_mode === BrandShippingMode.DuncitCourier
-                ? 'partners.brandDetails.shippingDuncit'
-                : 'partners.brandDetails.shippingOwn',
-            )}
-          />
-          {chip(shippingOk, 'brand-go-live-shipping')}
-        </XStack>
-        <XStack alignItems="center" justifyContent="space-between" gap={8}>
-          <Fact
-            label={t('partners.brandWizard.integration.razorpayTitle')}
-            value={brand.integrations?.razorpay?.identifier || DASH}
-          />
-          {chip(razorpayOk, 'brand-go-live-razorpay')}
-        </XStack>
+        <ProviderRow
+          icon="local-shipping"
+          title={t('partners.brandDetails.shipping')}
+          subtitle={t(
+            brand.shipping_mode === BrandShippingMode.DuncitCourier
+              ? 'partners.brandDetails.shippingDuncit'
+              : 'partners.brandDetails.shippingOwn',
+          )}
+          chip={chip(shippingOk, 'brand-go-live-shipping')}
+        />
+        <ProviderRow
+          icon="payments"
+          title={t('partners.brandWizard.integration.razorpayTitle')}
+          subtitle={brand.integrations?.razorpay?.identifier || DASH}
+          chip={chip(razorpayOk, 'brand-go-live-razorpay')}
+        />
         {ready ? null : (
           <DuncitButton
             label={t('partners.ecommBrandPage.connectIntegrations')}
-            size="sm"
+            icon={<MaterialIcons name="link" size={18} color={onPrimary} />}
+            fullWidth
             testID="brand-details-connect"
             onPress={onConnect}
           />
@@ -99,20 +104,53 @@ export function BrandOverview({
         <Text role="heading" fontSize={16} fontWeight="700" color="$color">
           {t('partners.brandDetails.completion')}
         </Text>
-        <Text fontSize={13} color="$muted">
-          {brand.completion?.percent ?? 0}%
+        <Text fontSize={30} lineHeight={38} fontWeight="700" color="$color">
+          {percent}%
         </Text>
-        <Fact label={t('partners.brandDetails.brandId')} value={brand.brand_no || DASH} />
-        <Fact label={t('partners.brandDetails.submittedAt')} value={day(brand.submitted_at)} />
-        <Fact label={t('partners.brandDetails.approvedAt')} value={day(brand.approved_at)} />
-        <Fact label={t('partners.brandDetails.liveSince')} value={day(brand.live_since)} />
+        <YStack
+          height={8}
+          borderRadius={radii.pill}
+          backgroundColor="$soft"
+          overflow="hidden"
+          role="progressbar"
+          aria-label={t('partners.brandDetails.completion')}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={percent}
+        >
+          <YStack
+            height={8}
+            borderRadius={radii.pill}
+            backgroundColor="$primary"
+            width={`${percent}%`}
+          />
+        </YStack>
+      </SurfaceCard>
+      <SurfaceCard gap={spacing.md} testID="brand-facts">
+        <Fact split label={t('partners.brandDetails.brandId')} value={brand.brand_no || DASH} />
         <Fact
+          split
+          label={t('partners.brandDetails.submittedAt')}
+          value={day(brand.submitted_at)}
+        />
+        <Fact split label={t('partners.brandDetails.approvedAt')} value={day(brand.approved_at)} />
+        <Fact split label={t('partners.brandDetails.liveSince')} value={day(brand.live_since)} />
+        <Fact
+          split
           label={t('partners.brandDetails.categories')}
           value={(brand.product_categories ?? []).join(', ') || DASH}
         />
-        <Fact label={t('partners.brandDetails.contact')} value={brand.contact_email || DASH} />
+        <Fact
+          split
+          label={t('partners.brandDetails.contact')}
+          value={brand.contact_email || DASH}
+        />
         {brand.reviewer_notes ? (
-          <Fact label={t('partners.brandDetails.reviewerNotes')} value={brand.reviewer_notes} />
+          <Fact
+            split
+            label={t('partners.brandDetails.reviewerNotes')}
+            value={brand.reviewer_notes}
+          />
         ) : null}
       </SurfaceCard>
     </YStack>

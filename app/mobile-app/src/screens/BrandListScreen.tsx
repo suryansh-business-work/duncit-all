@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { BrandActionsSheet } from '@/components/brand-list/BrandActionsSheet';
 import { BrandConfirmDialog } from '@/components/brand-list/BrandConfirmDialog';
 import { BrandRow } from '@/components/brand-list/BrandRow';
@@ -18,15 +19,15 @@ import {
 import { DeskBody } from '@/components/brand-studio/DeskBody';
 import { DeskNotice } from '@/components/brand-studio/DeskNotice';
 import { DeskPager } from '@/components/brand-studio/DeskPager';
+import { DeskPrimaryAction } from '@/components/brand-studio/DeskPrimaryAction';
 import { DeskSearch } from '@/components/brand-studio/DeskSearch';
-import { DuncitButton } from '@/components/DuncitButton';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { EcommBrandStatus } from '@/generated/graphql/graphql';
 import type { BrandDeletionTarget } from '@/hooks/useCatalogDeletionRequest';
 import { useBrandList, type BrandListRow } from '@/hooks/useBrandList';
-import { useThemeColors } from '@/hooks/useThemeColors';
+import { useMeasuredHeight } from '@/hooks/useMeasuredHeight';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 
@@ -39,7 +40,7 @@ import type { RootStackParamList } from '@/navigation/types';
  */
 export function BrandListScreen() {
   const { t } = useTranslation();
-  const { onPrimary } = useThemeColors();
+  const barRoom = useMeasuredHeight();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const desk = useBrandList();
   const [menuFor, setMenuFor] = useState<BrandListRow | null>(null);
@@ -60,53 +61,46 @@ export function BrandListScreen() {
     <StackScreen title={t('partners.ecommBrandPage.yourBrands')} testID="brand-list-screen">
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48 + barRoom.height,
+        }}
       >
         <YStack gap={16}>
-          <XStack alignItems="center" gap={12}>
-            <Text flex={1} fontSize={13} color="$muted">
-              {t('partners.ecommBrandPage.heroIntro')}
-            </Text>
-            <DuncitButton
-              label={t('partners.ecommBrandPage.newBrand')}
-              size="sm"
-              icon={<MaterialIcons name="add" size={16} color={onPrimary} />}
-              testID="brands-new-brand"
-              onPress={() => navigation.navigate('BrandWizard')}
-            />
-          </XStack>
           <DeskSearch
             value={desk.search}
             onChange={desk.setSearch}
             label={t('partners.ecommBrandPage.searchPlaceholder')}
             testID="brand-list-search"
           />
+          <Text fontSize={13} color="$muted">
+            {t('partners.ecommBrandPage.heroIntro')}
+          </Text>
           <DeskNotice notice={desk.notice} testID="brand-list-notice" />
           <DeskBody
             isLoading={desk.isLoading}
             error={desk.error}
             isEmpty={desk.rows.length === 0}
             emptyTitle={t('partners.ecommBrandPage.noBrandsYetCreateYourFirst')}
-            emptyIcon="storefront"
+            emptyIcon="sell"
             onRetry={desk.reload}
             testID="brand-list"
           >
-            <SurfaceCard testID="brand-list-rows" padding={0} paddingVertical={4} overflow="hidden">
+            <YStack gap={spacing.cardGap} testID="brand-list-rows">
               {desk.rows.map((brand, index) => (
-                <YStack
-                  key={brand.id}
-                  borderTopWidth={index === 0 ? 0 : 1}
-                  borderColor="$borderColor"
-                >
-                  <BrandRow
-                    brand={brand}
-                    request={desk.deletionFor(brand.id)}
-                    onOpen={() => navigation.navigate('BrandDetails', { id: brand.id })}
-                    onMenu={() => setMenuFor(brand)}
-                  />
-                </YStack>
+                <RiseItem key={brand.id} index={index}>
+                  <SurfaceCard padding={0} overflow="hidden">
+                    <BrandRow
+                      brand={brand}
+                      request={desk.deletionFor(brand.id)}
+                      onOpen={() => navigation.navigate('BrandDetails', { id: brand.id })}
+                      onMenu={() => setMenuFor(brand)}
+                    />
+                  </SurfaceCard>
+                </RiseItem>
               ))}
-            </SurfaceCard>
+            </YStack>
             <DeskPager
               page={desk.page}
               pages={desk.pages}
@@ -116,6 +110,12 @@ export function BrandListScreen() {
           </DeskBody>
         </YStack>
       </RefreshScrollView>
+      <DeskPrimaryAction
+        label={t('partners.ecommBrandPage.newBrand')}
+        testID="brands-new-brand"
+        onPress={() => navigation.navigate('BrandWizard')}
+        onLayout={barRoom.onLayout}
+      />
       {menuFor ? (
         <BrandActionsSheet
           title={desk.nameOf(menuFor)}

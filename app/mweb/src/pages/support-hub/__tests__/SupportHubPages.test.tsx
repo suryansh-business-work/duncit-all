@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 
 import FaqSearch from '../FaqSearch';
@@ -9,6 +9,7 @@ import CreateTicketDialog from '../CreateTicketDialog';
 import GrievancePage from '../GrievancePage';
 import FaqsPage from '../../FaqsPage';
 import { fallbackT } from '../../../i18n/fallback';
+import { formatDateTime } from '../../../utils/dateFormat';
 
 const h = vi.hoisted(() => ({
   useQuery: vi.fn(),
@@ -252,7 +253,7 @@ describe('AllTicketsPage', () => {
     });
     inRouter(<AllTicketsPage />);
     expect(screen.getByTestId('all-ticket-TKT-1')).toHaveTextContent('Support Ticket');
-    expect(screen.getByTestId('all-ticket-TKT-1')).toHaveTextContent('2 days ago');
+    expect(screen.getByTestId('all-ticket-TKT-1')).toHaveTextContent(`TKT-1 · ${formatDateTime(ticket({}).created_at)}`);
     expect(screen.getByTestId('all-ticket-TKT-1')).toHaveTextContent('OPEN');
     expect(screen.getByTestId('all-ticket-SOS-1')).toHaveTextContent('SOS');
     expect(screen.getByTestId('all-ticket-CB-1')).toHaveTextContent('Callback Request');
@@ -378,6 +379,22 @@ describe('GrievancePage', () => {
     expect(screen.getByTestId('grievance-helpline')).toHaveTextContent('1915');
   });
 
+  it('publishes the dark-pattern certificate only while the audit is current', () => {
+    h.useMutation.mockReturnValue([vi.fn(), { loading: false }]);
+    const audit = { audited_on: '2026-12-31', certified_by: 'Asha Rao', current: true };
+    company = { legalInfo: { legal_name: 'Duncit Co', dark_pattern_audit: audit } };
+    queries(undefined, undefined);
+    inRouter(<GrievancePage />);
+    const certificate = screen.getByTestId('grievance-audit');
+    expect(certificate).toHaveTextContent('Dark-pattern self-audit certificate');
+    expect(certificate).toHaveTextContent('Duncit Co was audited for dark patterns on');
+    expect(certificate).toHaveTextContent('Certified by Asha Rao');
+    cleanup();
+    company = { legalInfo: { legal_name: 'Duncit Co', dark_pattern_audit: { ...audit, current: false } } };
+    inRouter(<GrievancePage />);
+    expect(screen.queryByTestId('grievance-audit')).toBeNull();
+  });
+
   it('prefills from the signed-in account and tolerates missing ticket data', () => {
     h.useMutation.mockReturnValue([vi.fn(), { loading: false }]);
     h.me.current = { full_name: 'Asha Rao', email: 'a@b.co', phone: '9999999999', address: '' };
@@ -441,6 +458,16 @@ describe('FaqsPage', () => {
     expect(screen.getByTestId('faqs-loading')).toBeInTheDocument();
     expect(screen.queryByTestId('faqs-filter-all')).not.toBeInTheDocument();
     expect(screen.queryByTestId('faqs-no-match')).not.toBeInTheDocument();
+  });
+
+  it('leads with the search, then How to book, then the labelled topic chips', () => {
+    page({ data: { publicFaqGroups: groups }, loading: false, error: undefined });
+    const search = screen.getByTestId('faqs-search');
+    const book = screen.getByTestId('how-to-book-link');
+    const topics = screen.getByTestId('faqs-topics-header');
+    expect(search.compareDocumentPosition(book)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(book.compareDocumentPosition(topics)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(topics).toHaveTextContent(fallbackT('mweb.supportHub.topics'));
   });
 
   it('shows a load error and the no-match note', () => {

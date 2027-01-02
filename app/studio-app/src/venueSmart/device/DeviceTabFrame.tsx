@@ -2,7 +2,9 @@ import type { ReactNode } from 'react';
 import { ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { AppBackground } from '@/components/AppBackground';
 import { useBottomNavSpace } from '@/hooks/useBottomNavSpace';
 
@@ -23,14 +25,20 @@ export function DeviceTabFrame({
       <SafeAreaView edges={['top']} style={{ flex: 1 }}>
         <ScrollView
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ padding: 16, paddingBottom: bottom }}
+          contentContainerStyle={{
+            padding: spacing.lg,
+            paddingHorizontal: spacing.screen,
+            paddingBottom: bottom,
+          }}
         >
-          <YStack gap={16}>
-            <Text role="heading" fontSize={24} fontWeight="700" color="$color">
-              {title}
-            </Text>
-            {children}
-          </YStack>
+          <RiseItem index={0}>
+            <YStack gap={spacing.lg}>
+              <Text role="heading" fontSize={24} fontWeight="700" color="$color">
+                {title}
+              </Text>
+              {children}
+            </YStack>
+          </RiseItem>
         </ScrollView>
       </SafeAreaView>
     </YStack>

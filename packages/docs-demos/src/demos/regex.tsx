@@ -13,6 +13,7 @@ import {
   isReferralCode,
   isSitePath,
   isSocialHandle,
+  isTan,
   isUnderscoreHandle,
   isUpiId,
   isUrlSlug,
@@ -52,6 +53,7 @@ interface BankMock {
   account_number: string;
   upi_id: string;
   gstin: string;
+  tan: string;
 }
 
 interface PaymentReferenceMock {
@@ -114,12 +116,14 @@ export default defineDemos('regex', [
       account_number: '50100234567890',
       upi_id: 'meera@okhdfcbank',
       gstin: '29AABCU9603R1ZM',
+      tan: 'PNEA12345B',
     },
     compute: (mock) => ({
       'isIfsc(ifsc)': isIfsc(mock.ifsc),
       'isBankAccountNumber(account_number)': isBankAccountNumber(mock.account_number),
       'isUpiId(upi_id)': isUpiId(mock.upi_id),
       'isGstin(gstin)': isGstin(mock.gstin),
+      'isTan(tan)': isTan(mock.tan),
     }),
   }),
 

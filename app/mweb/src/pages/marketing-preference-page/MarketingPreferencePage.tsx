@@ -2,6 +2,7 @@ import { Alert, Card, CardContent, CircularProgress, Divider, Stack, Typography 
 import { useTranslation } from '@duncit/app-settings';
 import MarketingConsentRow from './MarketingConsentRow';
 import { useMarketingConsents } from './useMarketingConsents';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** Offers and news — a yes or no to marketing on each channel, apart from booking updates. RN twin: MarketingPreferenceScreen. */
 export default function MarketingPreferencePage() {
@@ -20,7 +21,7 @@ export default function MarketingPreferencePage() {
   }
 
   return (
-    <Stack data-testid="marketing-preference-page" spacing={2} sx={{ maxWidth: 640, mx: 'auto', pb: 4 }}>
+    <Stack data-testid="marketing-preference-page" spacing={2} sx={{ maxWidth: 640, mx: 'auto', pb: 4, ...RISE_CHILDREN_SX }}>
       <Stack spacing={0.5}>
         <Typography component="h1" variant="h6">
           {t('privacy.marketing.title')}

@@ -32,6 +32,7 @@
     "@duncit/media-picker": "workspace:*",
     "@duncit/regex": "workspace:*",
     "@duncit/table": "workspace:*",
+    "@duncit/ui": "workspace:*",
     "@hookform/resolvers": ">=3",
     "@mui/icons-material": ">=5",
     "@mui/material": ">=5",
@@ -58,6 +59,9 @@
     "@duncit/table": {
       "optional": true
     },
+    "@duncit/ui": {
+      "optional": true
+    },
     "@hookform/resolvers": {
       "optional": true
     },
@@ -80,6 +84,7 @@
     "@duncit/media-picker": "workspace:*",
     "@duncit/regex": "workspace:*",
     "@duncit/table": "workspace:*",
+    "@duncit/ui": "workspace:*",
     "@hookform/resolvers": "^7.0.10",
     "@mui/icons-material": "^9.6.0",
     "@mui/material": "^9.6.0",

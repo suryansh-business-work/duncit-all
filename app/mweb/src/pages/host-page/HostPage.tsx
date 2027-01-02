@@ -15,6 +15,7 @@ import HostPageHeader from './HostPageHeader';
 import { HostPageError, HostPageNotFound, HostPageSkeleton } from './HostPageStates';
 import HostPodsSection from './HostPodsSection';
 import { HOST_PAGE_PROFILE, hostDisplayName, type HostPageProfile } from './queries';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * The public host page — `/hosts/:handle`, the page behind a host's tracked
@@ -65,7 +66,7 @@ export default function HostPage() {
   );
 
   return (
-    <Stack spacing={3} sx={{ pb: 4 }} data-testid="host-page-screen">
+    <Stack spacing={3} sx={{ pb: 4, ...RISE_CHILDREN_SX }} data-testid="host-page-screen">
       <PageHeader testId="host-page-header" title={name} onBack={() => navigate(-1)} right={copyButton} />
       {ownPage && <OwnPublicPageNotice kind="HOST" />}
       <HostPageHeader host={host} name={name} />

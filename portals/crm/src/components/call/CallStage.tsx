@@ -69,7 +69,7 @@ export default function CallStage({ fromNumber, toNumber, statusLabel, tone, act
           width: '100%'
         }}>
         <Leg label={t('crm.components.callFrom')} value={crmCallNumber(fromNumber)} />
-        <Stack spacing={0.25} sx={{
+        <Stack spacing={0.5} sx={{
           alignItems: "center"
         }}>
           <EastIcon fontSize="small" color="disabled" />

@@ -7,6 +7,7 @@
 import { Types } from 'mongoose';
 import { venueOfferService } from '../../venueOffer.service';
 import { venueSlotService } from '../../../venueSlot/venueSlot.service';
+import { VenueSlotModel } from '../../../venueSlot/venueSlot.model';
 import { PodModel } from '@modules/pods/pod/pod.model';
 import { VenueModel } from '../../../venue/venue.model';
 import type { FreeJustification, VenueOfferRequest } from '../../venueOffer.types';
@@ -115,5 +116,38 @@ describe('an offer on a free pod', () => {
     // A priced offer carries no free justification, even if one was handed in.
     expect(offer?.free_justification ?? null).toBeNull();
     await expect(venueOfferService.counter(w.ownerId, slotId, { model: 'FLAT', rate: 4500 }, '', 1)).rejects.toMatchObject(NO_COUNTER);
+  });
+});
+
+describe("a free pod's offer in the venue's booking requests", () => {
+  it('is listed and counted for the owner, with the time left before it cancels itself', async () => {
+    const w = await seedWorld();
+    // The list reads "free" from the pod itself, which the seeded world makes paid.
+    await PodModel.updateOne({ _id: w.podId }, { $set: { pod_type: 'FREE' } });
+    const slotId = await place(w, { model: 'FLAT', rate: 500 }, { freePod: true });
+
+    const [row] = await venueSlotService.listRequests(w.ownerId, w.venueId);
+    expect(row).toMatchObject({ slot_id: slotId, pod_is_free: true, offer: { status: 'SENT' } });
+    await expect(venueSlotService.countAwaitingRequests(w.ownerId, w.venueId)).resolves.toBe(1);
+    // The venue's twelve response hours, give or take the run itself.
+    expect(row.auto_cancel_in_seconds).toBeGreaterThan(12 * 3600 - 60);
+    expect(row.auto_cancel_in_seconds).toBeLessThanOrEqual(12 * 3600);
+
+    await VenueSlotModel.updateOne({ _id: slotId }, { $set: { 'offer.expires_at': new Date(Date.now() - 1000) } });
+    const [overdue] = await venueSlotService.listRequests(w.ownerId, w.venueId);
+    expect(overdue.auto_cancel_in_seconds).toBe(0);
+
+    // A request from before offers has until its window starts.
+    await VenueSlotModel.updateOne({ _id: slotId }, { $set: { offer: null } });
+    const [legacy] = await venueSlotService.listRequests(w.ownerId, w.venueId);
+    expect(legacy.auto_cancel_in_seconds).toBeGreaterThan(12 * 3600);
+  });
+
+  it("is confirmed at once, and so never listed, when the host owns the venue", async () => {
+    const w = await seedWorld();
+    const slot = await venueOfferService.place(w.podId, w.venueId, request({ model: 'FLAT', rate: 500 }), true, { freePod: true });
+
+    expect(slot.status).toBe('BOOKED');
+    await expect(venueSlotService.listRequests(w.ownerId, w.venueId)).resolves.toEqual([]);
   });
 });

@@ -73,6 +73,8 @@ module.exports = ({ config }) => {
   const texts = purposeTexts(studio);
   const asset = (file) => `${studio.assets}/${file}`;
   const lan = localNetworkOf(config, texts);
+  // The Firebase file a CI Android build fetched (scripts/firebase-build-env.js); never in the repo.
+  const googleServicesFile = process.env.GOOGLE_SERVICES_JSON;
   return {
     ...config,
     name: studio.name,
@@ -86,6 +88,7 @@ module.exports = ({ config }) => {
     },
     android: {
       ...config.android,
+      ...(googleServicesFile && { googleServicesFile }),
       package: studio.storeId,
       permissions: lan.permissions,
       adaptiveIcon: {

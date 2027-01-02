@@ -7,10 +7,11 @@ interface Props<T extends FieldValues> {
   name: Path<T>;
   label: string;
   testId: string;
+  hint?: string;
 }
 
 /** A moment in the future (an end, a start), picked in the admin's date-time format. */
-export default function UntilField<T extends FieldValues>({ control, name, label, testId }: Readonly<Props<T>>) {
+export default function UntilField<T extends FieldValues>({ control, name, label, testId, hint }: Readonly<Props<T>>) {
   const { dateTimeInputFormat } = useDateFormat({ timeZoneAware: true });
   return (
     <Controller
@@ -24,7 +25,7 @@ export default function UntilField<T extends FieldValues>({ control, name, label
           format={dateTimeInputFormat}
           disablePast
           slotProps={{
-            textField: { size: 'small', error: Boolean(fieldState.error), helperText: fieldState.error?.message, id: testId },
+            textField: { size: 'small', error: Boolean(fieldState.error), helperText: fieldState.error?.message ?? hint, id: testId },
           }}
         />
       )}

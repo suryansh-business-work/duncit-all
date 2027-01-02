@@ -249,7 +249,7 @@ const typedAt = (hours: number) =>
   format(new Date(Date.now() + hours * 3_600_000), 'dd MM yyyy hh:mm a');
 
 // What: the sole host category is auto-selected, so the mode is all that is
-// left. Next opens Where & when, which starts on the club.
+// left. Next opens the club screen.
 async function toWhere(mode: 'PHYSICAL' | 'VIRTUAL' = 'PHYSICAL') {
   await screen.findByTestId('create-pod-mode-PHYSICAL');
   if (mode === 'VIRTUAL') press('create-pod-mode-VIRTUAL');
@@ -257,10 +257,17 @@ async function toWhere(mode: 'PHYSICAL' | 'VIRTUAL' = 'PHYSICAL') {
   await screen.findByTestId('create-pod-where-step');
 }
 
-// Where & when's club, which opens its venues (physical) or the meeting (virtual).
+/** Next, then waits for something only the following screen draws. */
+async function nextTo(testID: string) {
+  press('create-pod-submit');
+  await screen.findByTestId(testID);
+}
+
+// The club, then the next screen: its venues (physical) or the meeting (virtual).
 async function pickClub(mode: 'PHYSICAL' | 'VIRTUAL' = 'PHYSICAL') {
   await toWhere(mode);
   press('create-pod-club-c1');
+  await nextTo(mode === 'PHYSICAL' ? 'create-pod-venue-v1' : 'field-meeting_url');
 }
 
 // Fills Details with valid values.
@@ -284,14 +291,14 @@ async function fillBasics() {
   await screen.findByTestId('create-pod-offers-chip-Guided trail');
 }
 
-// Where & when for a physical pod: venue → space (capacity) → a start and an
-// end the venue is open for.
+// A physical pod's venue and space (capacity), then on the time screen a start
+// and an end the venue is open for.
 async function pickWindow() {
   await screen.findByTestId('create-pod-venue-v1');
   press('create-pod-venue-v1');
   // The space (capacity) selector gates the booking calendar — pick the whole venue.
   press('create-pod-space-Whole venue');
-  await screen.findByTestId(slotTile);
+  await nextTo(slotTile);
   press(slotTile);
   await screen.findByTestId(endChip);
   press(endChip);
@@ -307,31 +314,31 @@ async function offerFlat() {
   await screen.findByTestId('create-pod-venue-quote');
 }
 
-// Drives the flow to Money for either mode, leaving the ticket as it starts.
+// Drives the flow to the ticket screen for either mode, leaving it as it starts.
 async function fillToMoney(mode: 'PHYSICAL' | 'VIRTUAL') {
   await pickClub(mode);
   if (mode === 'PHYSICAL') {
     await pickWindow();
+    press('create-pod-submit');
+    await offerFlat();
   } else {
-    await screen.findByTestId('field-meeting_url');
     // The platform is picked from the shared list, and a virtual pod has no
     // slot to close it, so it carries its own end.
     press('meeting_platform-GOOGLE_MEET');
     fireEvent.changeText(screen.getByTestId('field-meeting_url'), 'https://meet.duncit.com/x');
+    await nextTo('field-pod_date_time_text');
     fireEvent.changeText(screen.getByTestId('field-pod_date_time_text'), typedAt(24));
     fireEvent.changeText(screen.getByTestId('field-pod_end_date_time_text'), typedAt(26));
   }
-  press('create-pod-submit');
-  if (mode === 'PHYSICAL') await offerFlat();
   // Both cards are offered for either mode; a new pod starts on Paid.
-  await screen.findByTestId('create-pod-paid');
+  await nextTo('create-pod-paid');
 }
 
-// Money → Details: the content, then the Organizer Terms gate, so the final
-// publish validates.
+// Ticket → the pod page → Review, whose Organizer Terms gate the final publish.
 async function fillDetails() {
   press('create-pod-submit');
   await fillBasics();
+  await nextTo('create-pod-terms');
   press('create-pod-terms');
 }
 
@@ -359,72 +366,96 @@ const stepTitle = () => screen.getByTestId('create-pod-step-title');
 const stepSubtitle = () => screen.getByTestId('create-pod-step-subtitle');
 
 describe('CreatePodStepper', () => {
-  it('walks a physical pod end to end: slot booking sets the window, then publishes', async () => {
+  it('walks a physical pod end to end, one job per screen, then publishes', async () => {
     const { onPublish } = setup();
+    const title = (text: string) => expect(stepTitle()).toHaveTextContent(text);
+    const nextSays = (label: RegExp) =>
+      expect(screen.getByTestId('create-pod-submit')).toHaveTextContent(label);
     expectStep(1);
-    expect(stepTitle()).toHaveTextContent('What');
-    expect(screen.getByTestId('create-pod-submit')).toHaveTextContent(/Next: Where & when/);
+    title('What kind of pod?');
+    nextSays(/Next: Club/);
 
     // What: the sole host category is auto-selected, and a pod starts physical.
     expect(screen.getByTestId('create-pod-category-sc-sports|')).toHaveProp('aria-checked', true);
     expect(screen.getByTestId('create-pod-mode-PHYSICAL')).toHaveProp('aria-checked', true);
     press('create-pod-submit');
 
-    // Where & when: the category scopes the club list together with the pod
-    // city: c1 & c2 (l1 + Sports) stay; c3 (other city), c4 (other category)
-    // and c5 (no category) all drop out.
+    // Club: the category scopes the list together with the pod city: c1 & c2
+    // (l1 + Sports) stay; c3 (other city), c4 (other category) and c5 (no
+    // category) all drop out.
     await screen.findByTestId('create-pod-where-step');
     expectStep(2);
-    expect(stepTitle()).toHaveTextContent('Where & when');
+    title('Choose a club');
     expect(screen.getByTestId('create-pod-club-c1-place')).toHaveTextContent(/Pune/);
     expect(screen.getByTestId('create-pod-club-c2')).toBeOnTheScreen();
     expect(screen.queryByTestId('create-pod-club-c3')).toBeNull();
     expect(screen.queryByTestId('create-pod-club-c4')).toBeNull();
     expect(screen.queryByTestId('create-pod-club-c5')).toBeNull();
-    // The venues wait for the club, which decides which venues it holds.
+    // The venues are a screen of their own, after the club that decides them.
     expect(screen.queryByTestId('create-pod-venue-v1')).toBeNull();
     press('create-pod-club-c1');
     expect(screen.getByTestId('club-preview')).toBeOnTheScreen();
+    nextSays(/Next: Venue/);
+    await nextTo('create-pod-venue-v1');
 
-    // Only the club's matched venues in the pod city are offered; the space
-    // (capacity) selector gates the slots, and picking a slot books it.
-    await screen.findByTestId('create-pod-venue-v1');
+    // Venue: only the club's matched venues in the pod city, and the space.
+    title('Choose a venue');
     expect(screen.queryByTestId('create-pod-venue-v9')).toBeNull();
-    await pickWindow();
-    // The window offered to the venue, the contact card and the duration; how
-    // the host pays the venue is Money's.
-    expect(screen.getByTestId('create-pod-offer-intro')).toBeOnTheScreen();
-    expect(screen.queryByTestId('create-pod-offer-terms')).toBeNull();
-    // A paid pod pays the venue through Duncit — no settle-it-yourself note.
-    expect(screen.queryByTestId('create-pod-free-venue-note')).toBeNull();
+    expect(screen.queryByTestId(slotTile)).toBeNull();
+    press('create-pod-venue-v1');
+    press('create-pod-space-Whole venue');
     // The contact waits folded behind its own row.
     expect(screen.queryByTestId('create-pod-venue-contact')).toBeNull();
     press('create-pod-venue-contact-fold-toggle');
     expect(screen.getByTestId('create-pod-venue-contact')).toBeOnTheScreen();
+    nextSays(/Next: Time/);
+    await nextTo(slotTile);
+
+    // Time: the window offered to the venue and its duration.
+    title('When and how many?');
+    press(slotTile);
+    await screen.findByTestId(endChip);
+    press(endChip);
+    expect(screen.getByTestId('create-pod-offer-intro')).toBeOnTheScreen();
+    expect(screen.queryByTestId('create-pod-offer-terms')).toBeNull();
+    // A paid pod pays the venue through Duncit — no settle-it-yourself note.
+    expect(screen.queryByTestId('create-pod-free-venue-note')).toBeNull();
     expect(screen.getByTestId('pod-duration')).toBeOnTheScreen();
     // The guests are picked with the offer, so the pod's own spots card stays away.
     expect(screen.queryByTestId('create-pod-spots-card')).toBeNull();
-    // Back returns to What, then forward again keeps the booking.
+
+    // Back walks one screen at a time, and forward again keeps the booking.
+    press('create-pod-back');
+    await screen.findByTestId('create-pod-venue-v1');
+    press('create-pod-back');
+    await screen.findByTestId('create-pod-club-c1');
     press('create-pod-back');
     await screen.findByTestId('create-pod-what-step');
     expectStep(1);
-    press('create-pod-submit');
-    await screen.findByTestId('create-pod-venue-v1');
-    expect(await screen.findByTestId(slotTile)).toHaveProp('aria-pressed', true);
-    expect(screen.getByTestId('create-pod-submit')).toHaveTextContent(/Next: Money/);
+    await nextTo('create-pod-club-c1');
+    await nextTo('create-pod-venue-v1');
+    await nextTo(slotTile);
+    expect(screen.getByTestId(slotTile)).toHaveProp('aria-pressed', true);
+    nextSays(/Next: Offer/);
     press('create-pod-submit');
 
-    // Money: the offer for the venue and the server's quote for it (the venue
-    // answers it once the pod is sent), then the ticket and its price panel.
+    // Offer: how the host pays the venue and the server's quote for it (the
+    // venue answers it once the pod is sent). The ticket has its own screen.
     await offerFlat();
     expectStep(3);
-    expect(stepTitle()).toHaveTextContent('Money');
-    expect(stepSubtitle()).toHaveTextContent('What you offer the venue, and what members pay.');
+    title('Your offer to the venue');
+    expect(stepSubtitle()).toHaveTextContent('Say how you will pay and what you need.');
     expect(screen.getByTestId('create-pod-venue-quote')).toHaveTextContent(/496/);
-    // Both cards are offered to a physical pod and Paid is preselected, with
-    // its full calculation.
+    expect(screen.queryByTestId('create-pod-paid')).toBeNull();
+    await nextTo('create-pod-paid');
+
+    // Ticket: both cards are offered to a physical pod and Paid is preselected;
+    // its full calculation waits folded.
+    title('Ticket price');
     expect(screen.getByTestId('create-pod-free')).toHaveProp('aria-checked', false);
     expect(screen.getByTestId('create-pod-paid')).toHaveProp('aria-checked', true);
+    expect(screen.queryByTestId('create-pod-price-panel')).toBeNull();
+    press('create-pod-earnings-fold-toggle');
     expect(screen.getByTestId('create-pod-price-panel')).toBeOnTheScreen();
     expect(screen.queryByTestId('create-pod-free-note')).toBeNull();
     // The catalogue's product carries no category, so the club's category has
@@ -434,7 +465,7 @@ describe('CreatePodStepper', () => {
     expect(screen.getByTestId('product-add')).toHaveProp('aria-disabled', true);
     // Pressing the already-selected Paid card is a no-op — it stays PAID.
     press('create-pod-paid');
-    // The price ships blank, and Money holds a paid pod until the host types one.
+    // The price ships blank, and Next holds a paid pod until the host types one.
     expect(screen.getByTestId('field-pod_amount_text')).toHaveProp('value', '');
     press('create-pod-submit');
     expect(await screen.findByTestId('pod_amount_text-error')).toHaveTextContent(
@@ -442,16 +473,24 @@ describe('CreatePodStepper', () => {
     );
     expectStep(3);
     fireEvent.changeText(screen.getByTestId('field-pod_amount_text'), '500');
+    nextSays(/Next: Pod page/);
     press('create-pod-submit');
 
-    // Details: what is already settled, then what the pod is about.
+    // Pod page: what the pod is about, and nothing else.
     await fillBasics();
     expectStep(4);
-    expect(stepTitle()).toHaveTextContent('Details');
-    expect(screen.getByTestId('create-pod-summary')).toHaveTextContent(/Hall/);
-    expect(screen.getByTestId('create-pod-submit')).toHaveTextContent(/Create Pod/);
+    title('Name your pod');
+    expect(screen.queryByTestId('create-pod-summary')).toBeNull();
+    nextSays(/Next: Review/);
+    await nextTo('create-pod-terms');
 
-    // Accept the Organizer Terms gate, then publish.
+    // Review: what is already settled, then the Organizer Terms gate.
+    title('Check and create');
+    expect(screen.getByTestId('create-pod-summary')).toHaveTextContent(/Hall/);
+    const rows = screen.getByTestId('create-pod-review-rows');
+    expect(rows).toHaveTextContent(/Runners/);
+    expect(rows).toHaveTextContent(/Sunday community hike/);
+    nextSays(/Create Pod/);
     press('create-pod-terms');
     press('create-pod-submit');
     await waitFor(() => expect(onPublish).toHaveBeenCalled());
@@ -478,12 +517,18 @@ describe('CreatePodStepper', () => {
     expect(new Date(input.pod_date_time).toISOString()).toBe(slot.start_at);
     // The earnings preview is fed the venue payout and Duncit's fee on top, and
     // the offer's model and 2-hour window for the venue's minimum business.
-    expect(mockPotentialEarnings).toHaveBeenLastCalledWith(500, expect.any(Number), 'v1', {
-      venue_amount: 472,
-      venue_commission_on_top: 24,
-      venue_offer_model: 'FLAT',
-      venue_hours: 2,
-    });
+    expect(mockPotentialEarnings).toHaveBeenLastCalledWith(
+      500,
+      expect.any(Number),
+      'v1',
+      {
+        venue_amount: 472,
+        venue_commission_on_top: 24,
+        venue_offer_model: 'FLAT',
+        venue_hours: 2,
+      },
+      false,
+    );
   });
 
   it('publishes a virtual pod (no venue, no slot, no offer, no place charges)', async () => {
@@ -492,7 +537,7 @@ describe('CreatePodStepper', () => {
     // A virtual pod sends no venue offer: Money is only its ticket.
     expectStep(3);
     expect(screen.queryByTestId('create-pod-offer-step')).toBeNull();
-    expect(stepSubtitle()).toHaveTextContent('What members pay to join.');
+    expect(stepSubtitle()).toHaveTextContent('Free or paid.');
     // Its extras hold no place charges — there is no place to charge for.
     press('create-pod-money-more-toggle');
     expect(screen.getByTestId('pricing-step-payment-terms-card')).toBeOnTheScreen();
@@ -539,6 +584,15 @@ describe('CreatePodStepper', () => {
     expect(await screen.findByTestId('create-pod-venue-quote-free')).toHaveTextContent(
       /the venue is paid nothing for this booking/,
     );
+    // The offer screen holds until the host says why the venue is free and accepts the policy.
+    press('create-pod-submit');
+    expect(await screen.findByTestId('create-pod-venue-free-reason-error')).toHaveTextContent(
+      'Pick why this is free',
+    );
+    expectStep(3);
+    expect(screen.getByTestId('create-pod-offer-step')).toBeOnTheScreen();
+    justifyFree('create-pod-venue');
+    await nextTo('create-pod-free');
     // A free venue makes the pod free: Paid goes, Free is picked, and no price is asked.
     expect(await screen.findByTestId('create-pod-free-venue-ticket')).toHaveTextContent(
       'Your venue booking is free, so this pod is free too. Free is the only ticket.',
@@ -548,14 +602,6 @@ describe('CreatePodStepper', () => {
     expect(screen.queryByTestId('field-pod_amount_text')).toBeNull();
     // The reason is asked once, beside the free venue — not again under the ticket.
     expect(screen.queryByTestId('create-pod-pod-free-arrangement')).toBeNull();
-    // Money holds until the host says why the venue is free and accepts the policy.
-    press('create-pod-submit');
-    expect(await screen.findByTestId('create-pod-venue-free-reason-error')).toHaveTextContent(
-      'Pick why this is free',
-    );
-    expectStep(3);
-    expect(screen.queryByTestId('field-pod_title')).toBeNull();
-    justifyFree('create-pod-venue');
     await fillDetails();
     press('create-pod-submit');
     await waitFor(() => expect(onPublish).toHaveBeenCalled());
@@ -573,18 +619,23 @@ describe('CreatePodStepper', () => {
     expect(input.free_justification).toMatchObject({ reason: 'PROMOTIONAL', accepted: true });
   });
 
-  it('holds a virtual pod on Where & when until it has a platform and an end', async () => {
+  it('holds a virtual pod until it has a platform, then until it has an end', async () => {
     setup();
     await pickClub('VIRTUAL');
-    await screen.findByTestId('field-meeting_url');
-    // A virtual pod's Where & when is its meeting, and it sizes itself here.
-    expect(stepTitle()).toHaveTextContent('Meeting Time & Medium');
-    expect(screen.getByTestId('create-pod-spots-card')).toBeOnTheScreen();
+    // A virtual pod's venue screen is its meeting.
+    expect(stepTitle()).toHaveTextContent('Add the meeting');
     fireEvent.changeText(screen.getByTestId('field-meeting_url'), 'https://meet.duncit.com/x');
-    fireEvent.changeText(screen.getByTestId('field-pod_date_time_text'), typedAt(24));
     press('create-pod-submit');
     await waitFor(() => expect(screen.getByTestId('meeting_platform-error')).toBeOnTheScreen());
-    expect(screen.getByTestId('pod_end_date_time_text-error')).toBeOnTheScreen();
+    press('meeting_platform-GOOGLE_MEET');
+    await nextTo('field-pod_date_time_text');
+    // …and it sizes itself beside its time.
+    expect(screen.getByTestId('create-pod-spots-card')).toBeOnTheScreen();
+    fireEvent.changeText(screen.getByTestId('field-pod_date_time_text'), typedAt(24));
+    press('create-pod-submit');
+    await waitFor(() =>
+      expect(screen.getByTestId('pod_end_date_time_text-error')).toBeOnTheScreen(),
+    );
     expectStep(2);
     expect(screen.queryByTestId('create-pod-paid')).toBeNull();
   });
@@ -630,10 +681,14 @@ describe('CreatePodStepper', () => {
 
     // Back to What and flip to Physical — a physical pod may be free, so the
     // pick survives the switch (the club pick is cleared with the mode). Back
-    // from Money is the virtual pod's meeting, on Where & when.
+    // from the ticket is the virtual pod's time, then its meeting, then the club.
+    press('create-pod-back');
+    await screen.findByTestId('field-pod_date_time_text');
+    expectStep(2);
     press('create-pod-back');
     await screen.findByTestId('field-meeting_url');
-    expectStep(2);
+    press('create-pod-back');
+    await screen.findByTestId('create-pod-club-c1');
     press('create-pod-back');
     await screen.findByTestId('create-pod-mode-PHYSICAL');
     press('create-pod-mode-PHYSICAL');
@@ -641,16 +696,18 @@ describe('CreatePodStepper', () => {
     await screen.findByTestId('create-pod-club-c1');
     expect(screen.getByTestId('create-pod-club-c1')).toHaveProp('aria-checked', false);
     press('create-pod-club-c1');
+    await nextTo('create-pod-venue-v1');
 
-    // Where & when: a window at a partner's venue (owner-1, not the viewer). The
-    // venue is priced by the quote on Money, so there is nothing to settle yet.
+    // A window at a partner's venue (owner-1, not the viewer). The venue is
+    // priced by the quote on the offer screen, so there is nothing to settle yet.
     await pickWindow();
     expect(screen.queryByTestId('create-pod-free-venue-note')).toBeNull();
     press('create-pod-submit');
 
-    // Money: the offer, quoted at ₹496, then the ticket — still free: no
-    // amount, no panel, and the note repeats the venue part.
+    // The offer, quoted at ₹496, then the ticket — still free: no amount, no
+    // panel, and the note repeats the venue part.
     await offerFlat();
+    await nextTo('create-pod-free');
     expect(screen.getByTestId('create-pod-free')).toHaveProp('aria-checked', true);
     expect(screen.queryByTestId('field-pod_amount_text')).toBeNull();
     expect(screen.queryByTestId('create-pod-price-panel')).toBeNull();
@@ -663,6 +720,7 @@ describe('CreatePodStepper', () => {
     // Free → Paid: a blank amount the host must fill and the full calculation.
     press('create-pod-paid');
     expect(screen.getByTestId('field-pod_amount_text')).toHaveProp('value', '');
+    press('create-pod-earnings-fold-toggle');
     expect(screen.getByTestId('create-pod-price-panel')).toBeOnTheScreen();
     expect(screen.queryByTestId('create-pod-free-note')).toBeNull();
     fireEvent.changeText(screen.getByTestId('field-pod_amount_text'), '500');
@@ -701,6 +759,8 @@ describe('CreatePodStepper', () => {
       initialStep: 2,
       initialValues: {
         ...initialValues,
+        // A Pod Request's pod sends no offer, so Money opens on its ticket.
+        partner_request_id: 'req1',
         club_id: 'c1',
         // Filled payment terms open Money's extras on arrival, where products are.
         payment_terms: 'No refunds',
@@ -845,7 +905,7 @@ describe('CreatePodStepper', () => {
     expect(await screen.findByTestId('create-pod-club-mc1')).toBeOnTheScreen();
     expect(screen.queryByTestId('create-pod-club-mc2')).toBeNull();
     press('create-pod-club-mc1');
-    await screen.findByTestId('create-pod-venue-v1');
+    await nextTo('create-pod-venue-v1');
   });
 
   it('opens the club picker per locality and lets Edit location move the pod', async () => {
@@ -1030,16 +1090,23 @@ describe('CreatePodStepper', () => {
     expect(screen.getByTestId('create-pod-club-c2')).toHaveProp('aria-checked', true);
   });
 
-  it('blocks Next while the current step is invalid', async () => {
-    setup();
+  it('blocks Next while the current screen is invalid', async () => {
+    // Two venues for the club, so neither is chosen for the host.
+    setup({
+      venues: [
+        ...venues,
+        { id: 'v2', owner_user_id: 'owner-2', venue_name: 'Loft', location_id: 'l1' },
+      ],
+      clubs: [{ ...clubs[0], matched_venues: [{ id: 'v1' }, { id: 'v2' }] }, clubs[1]],
+    });
     await toWhere();
-    // Where & when: club missing — and the venues wait for one.
+    // The club is missing — and the venues wait for one.
     press('create-pod-submit');
     await waitFor(() => expect(screen.getByTestId('create-pod-club-error')).toBeOnTheScreen());
     expect(screen.queryByTestId('create-pod-venue-v1')).toBeNull();
     press('create-pod-club-c1');
     // …then a physical pod's venue is missing.
-    await screen.findByTestId('create-pod-venue-v1');
+    await nextTo('create-pod-venue-v2');
     press('create-pod-submit');
     await waitFor(() => expect(screen.getByTestId('create-pod-venue-error')).toBeOnTheScreen());
     expectStep(2);
@@ -1047,14 +1114,13 @@ describe('CreatePodStepper', () => {
     expect(screen.queryByTestId('create-pod-money-step')).toBeNull();
   });
 
-  it('requires a booked window before leaving Where & when', async () => {
+  it('requires a booked window before leaving the time screen', async () => {
     setup();
     await pickClub();
-    await screen.findByTestId('create-pod-venue-v1');
     press('create-pod-venue-v1');
     // Pick a space so the booking calendar (and its error) render, but book nothing.
     press('create-pod-space-Whole venue');
-    await screen.findByTestId(slotTile);
+    await nextTo(slotTile);
     press('create-pod-submit');
     await waitFor(() =>
       expect(screen.getByTestId('slot-calendar-error')).toHaveTextContent(
@@ -1219,11 +1285,11 @@ describe('CreatePodStepper', () => {
     expect(screen.getByTestId('field-pod_title')).toHaveProp('value', 'Resumed');
   });
 
-  it('resumes a physical draft on Money with its venue offer above the ticket', () => {
+  it('resumes a physical draft on its venue offer, the first Money screen', () => {
     setup({ initialStep: 2, initialValues: { ...initialValues, pod_mode: 'PHYSICAL' } });
     expectStep(3);
     expect(screen.getByTestId('create-pod-offer-step')).toBeOnTheScreen();
-    expect(screen.getByTestId('create-pod-paid')).toBeOnTheScreen();
+    expect(screen.queryByTestId('create-pod-paid')).toBeNull();
   });
 
   // A pod that sends its venue no offer still walks Money — it shows only the ticket.
@@ -1236,7 +1302,7 @@ describe('CreatePodStepper', () => {
     expectStep(3);
     expect(screen.queryByTestId('create-pod-offer-step')).toBeNull();
     expect(screen.getByTestId('create-pod-paid')).toBeOnTheScreen();
-    expect(stepSubtitle()).toHaveTextContent('What members pay to join.');
+    expect(stepSubtitle()).toHaveTextContent('Free or paid.');
   });
 
   it('clamps a draft step past the end to Details', () => {
@@ -1246,7 +1312,7 @@ describe('CreatePodStepper', () => {
     expect(screen.getByTestId('create-pod-details-step')).toBeOnTheScreen();
   });
 
-  it('sums up the settled pod on Details, and its Edit returns to Where & when', async () => {
+  it('sums up the settled pod on Review, and its Edit returns to the time screen', async () => {
     setup({
       initialStep: 3,
       initialValues: {
@@ -1258,17 +1324,21 @@ describe('CreatePodStepper', () => {
         pod_amount_text: '500',
       },
     });
+    await fillBasics();
+    await nextTo('create-pod-summary');
     const summary = screen.getByTestId('create-pod-summary');
     expect(summary).toHaveTextContent(/Hall/);
     expect(summary).toHaveTextContent(/12 guests/);
     press('create-pod-summary-edit');
     expect(await screen.findByTestId('create-pod-where-step')).toBeOnTheScreen();
+    expect(stepTitle()).toHaveTextContent('When and how many?');
     expectStep(2);
   });
 
-  it('shows no summary on Details before the pod has a start', () => {
+  it('shows no summary on Review before the pod has a start', async () => {
     setup({ initialStep: 3 });
-    expect(screen.getByTestId('create-pod-details-step')).toBeOnTheScreen();
+    await fillBasics();
+    await nextTo('create-pod-terms');
     expect(screen.queryByTestId('create-pod-summary')).toBeNull();
   });
 
@@ -1280,6 +1350,7 @@ describe('CreatePodStepper', () => {
         ...initialValues,
         // Filled payment terms open Money's extras on arrival, so what they hold shows.
         payment_terms: 'No refunds',
+        partner_request_id: 'req1',
         products_enabled: true,
         product_requests: [{ product_id: 'p1', quantity: 2 }],
       },
@@ -1305,6 +1376,7 @@ describe('CreatePodStepper', () => {
         ...initialValues,
         products_enabled: false,
         product_requests: [{ product_id: 'p1', quantity: 2 }],
+        partner_request_id: 'req1',
       },
     });
     expect(screen.getByTestId('create-pod-paid')).toBeOnTheScreen();
@@ -1357,9 +1429,9 @@ describe('CreatePodStepper — a venue minimum', () => {
     );
     const { onPublish } = setup({ venues: [minimumVenue] });
     await pickClub();
-    await screen.findByTestId('create-pod-venue-v1');
     press('create-pod-venue-v1');
     press('create-pod-space-Whole venue');
+    await nextTo(slotTile);
     expect(await screen.findByTestId('create-pod-venue-minimum')).toHaveTextContent(
       'This venue takes bookings for at least 8 guests.',
     );
@@ -1392,21 +1464,28 @@ describe('CreatePodStepper — a venue minimum', () => {
     expect(quoteCalls()).toHaveLength(priced);
     expect(JSON.stringify(quoteCalls().at(-1)?.[1])).not.toMatch(/offerings|note/);
 
-    // The ticket sits under the offer on Money.
+    // The ticket has the screen after the offer.
+    await nextTo('create-pod-paid');
     fireEvent.changeText(screen.getByTestId('field-pod_amount_text'), '500');
-    expect(mockPotentialEarnings).toHaveBeenLastCalledWith(500, 20, 'v1', {
-      venue_amount: 6000,
-      venue_commission_on_top: 300,
-      venue_offer_model: 'PER_GUEST',
-      venue_hours: 2,
-      min_spots: 8,
-      venue_amount_at_min: 2400,
-      venue_commission_on_top_at_min: 120,
-    });
+    expect(mockPotentialEarnings).toHaveBeenLastCalledWith(
+      500,
+      20,
+      'v1',
+      {
+        venue_amount: 6000,
+        venue_commission_on_top: 300,
+        venue_offer_model: 'PER_GUEST',
+        venue_hours: 2,
+        min_spots: 8,
+        venue_amount_at_min: 2400,
+        venue_commission_on_top_at_min: 120,
+      },
+      false,
+    );
     // No payout priced here, so nothing fills the minimum: Money holds until the host names one.
     press('create-pod-submit');
     expect(await screen.findByText('Enter a whole number from 1 to 19')).toBeOnTheScreen();
-    expect(screen.getByTestId('create-pod-offer-step')).toBeOnTheScreen();
+    expect(screen.getByTestId('create-pod-money-step')).toBeOnTheScreen();
     fireEvent.changeText(screen.getByTestId('field-min_paid_guests_text'), '8');
     await fillDetails();
     press('create-pod-submit');
@@ -1452,7 +1531,7 @@ describe('CreatePodStepper — a venue minimum', () => {
     setup({ venues: [flooredVenue] });
     await pickClub();
     await pickWindow();
-    // The minimum business is Money's, not Where & when's.
+    // The minimum business is the offer screen's, not the time screen's.
     expect(screen.queryByTestId('create-pod-venue-min-business')).toBeNull();
     press('create-pod-submit');
     await screen.findByTestId('create-pod-offer-step');
@@ -1460,8 +1539,6 @@ describe('CreatePodStepper — a venue minimum', () => {
     press('create-pod-offer-model-PER_GUEST');
     fireEvent.changeText(screen.getByTestId('field-venue_offer_rate'), '150');
     fireEvent.changeText(screen.getByTestId('field-venue_offer_offerings'), 'A projector');
-    // Priced, so only the offer can hold Money.
-    fireEvent.changeText(screen.getByTestId('field-pod_amount_text'), '500');
     await act(async () => {
       press('create-pod-submit');
     });
@@ -1472,10 +1549,11 @@ describe('CreatePodStepper — a venue minimum', () => {
       ),
     ).toBeOnTheScreen();
     expect(screen.queryByTestId('field-pod_title')).toBeNull();
-    // Raised to the minimum, the offer leaves Money.
+    // Raised to the minimum, the offer leaves its screen.
     fireEvent.changeText(screen.getByTestId('field-venue_offer_rate'), '200');
-    press('create-pod-submit');
-    await screen.findByTestId('field-pod_title');
+    await nextTo('create-pod-paid');
+    fireEvent.changeText(screen.getByTestId('field-pod_amount_text'), '500');
+    await nextTo('field-pod_title');
     expectStep(4);
   });
 });
@@ -1527,6 +1605,8 @@ describe('CreatePodStepper — blocked steps', () => {
   it('opens the step that holds the error when the schema refuses Create Pod', async () => {
     const { onModerate, onPublish } = setup({ hostCategories: twoSupers, initialStep: 3 });
     expectStep(4);
+    await fillBasics();
+    await nextTo('create-pod-terms');
     press('create-pod-submit');
     await screen.findByTestId('create-pod-category');
     expectStep(1);
@@ -1541,6 +1621,8 @@ describe('CreatePodStepper — blocked steps', () => {
     // A paid draft with no ticket price yet: Create Pod waits for one.
     setup({ initialStep: 3 });
     expectStep(4);
+    await fillBasics();
+    await nextTo('create-pod-terms');
     expect(await screen.findByTestId('create-pod-publish-blocked')).toHaveTextContent(
       /Your ticket price doesn't cover the costs yet./,
     );
@@ -1552,7 +1634,7 @@ describe('CreatePodStepper — blocked steps', () => {
 });
 
 describe('CreatePodStepper — Club Admin', () => {
-  it('lets a Club Admin assign hosts and save a draft on Details', () => {
+  it('lets a Club Admin assign hosts and save a draft on Review', async () => {
     const clubAdmin = {
       club: clubs[0],
       initialHosts: [{ user_id: 'h1', full_name: 'Asha Rao' }],
@@ -1563,7 +1645,8 @@ describe('CreatePodStepper — Club Admin', () => {
       draftLabel: 'Save as draft',
     };
     setup({ initialStep: 3, clubAdmin });
-    expect(screen.getByTestId('create-pod-hosts')).toBeOnTheScreen();
+    await fillBasics();
+    await nextTo('create-pod-hosts');
     expect(screen.getByTestId('create-pod-host-chip-h1')).toBeOnTheScreen();
     expect(screen.getByTestId('create-pod-save-draft')).toBeOnTheScreen();
     expect(screen.getByTestId('create-pod-submit')).toHaveTextContent('Schedule pod');
@@ -1582,18 +1665,50 @@ describe('CreatePodStepper — Club Admin', () => {
     lockNotes: true,
   });
 
+  const locked = (kind: string) =>
+    expect(screen.getAllByTestId(`create-pod-host-locked-${kind}`).length).toBeGreaterThan(0);
+
   it.each([
-    [0, ['schedule']],
-    [1, ['locked', 'schedule', 'spotsUpOnly']],
-    [2, ['locked']],
-    [3, ['details', 'locked']],
+    [0, 'schedule'],
+    [2, 'locked'],
+    [3, 'details'],
   ] as const)(
-    'marks what the host cannot change on step %i of an existing pod',
-    (initialStep, kinds) => {
+    'marks what the host cannot change on the first screen of step %i',
+    (initialStep, kind) => {
       setup({ initialStep, clubAdmin: editing() });
-      for (const kind of kinds) {
-        expect(screen.getAllByTestId(`create-pod-host-locked-${kind}`).length).toBeGreaterThan(0);
-      }
+      locked(kind);
     },
   );
+
+  it('marks the place and time as the schedule, and the spots as up only', async () => {
+    setup({
+      initialStep: 1,
+      initialValues: {
+        ...initialValues,
+        club_id: 'c1',
+        venue_id: 'v1',
+        venue_space_label: 'Whole venue',
+      },
+      clubAdmin: editing(),
+    });
+    locked('locked');
+    await nextTo('create-pod-venue-v1');
+    locked('schedule');
+    await nextTo('create-pod-host-locked-spotsUpOnly');
+    locked('schedule');
+  });
+
+  it('marks the ticket, and the host assignment on Review, as locked', async () => {
+    setup({
+      initialStep: 2,
+      initialValues: { ...initialValues, partner_request_id: 'req1', pod_amount_text: '500' },
+      clubAdmin: editing(),
+    });
+    locked('locked');
+    await nextTo('field-pod_title');
+    locked('details');
+    await fillBasics();
+    await nextTo('create-pod-hosts');
+    locked('locked');
+  });
 });

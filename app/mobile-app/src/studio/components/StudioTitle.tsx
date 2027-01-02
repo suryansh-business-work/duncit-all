@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
@@ -10,7 +11,7 @@ export function StudioTitle({ studio }: Readonly<{ studio: StudioVariant }>) {
   const { t } = useStudioCopy();
   const { accent } = useThemeColors();
   return (
-    <XStack testID="studio-title" flex={1} alignItems="center" gap={10}>
+    <XStack testID="studio-title" flex={1} alignItems="center" gap={spacing.sm}>
       <YStack
         width={32}
         height={32}

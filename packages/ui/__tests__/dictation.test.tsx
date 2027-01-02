@@ -9,7 +9,7 @@ import { act, fireEvent, render, renderHook, screen } from '@testing-library/rea
 import { DICTATION_BARS, DICTATION_TICK_MS } from '@duncit/utils';
 import { DictationBar } from '../src/dictation/DictationBar';
 import { useDictation } from '../src/dictation/useDictation';
-import { closed, FakeRecorder, getUserMedia, meter, stubBrowser, track } from './helpers/dictationFakes';
+import { closed, FakeRecorder, getUserMedia, meter, stream, stubBrowser, track } from './helpers/dictationFakes';
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -113,6 +113,21 @@ describe('useDictation', () => {
     unmount();
     expect(track.stop).toHaveBeenCalledTimes(1);
     expect(closed).not.toHaveBeenCalled();
+  });
+});
+
+describe('useDictation left while the browser asks for the microphone', () => {
+  it('lets the microphone go and records nothing', async () => {
+    let allow: () => void = () => undefined;
+    getUserMedia.mockImplementationOnce(() => new Promise((resolve) => (allow = () => resolve(stream))));
+    const { result, unmount } = hook();
+    const before = FakeRecorder.last;
+    const starting = result.current.start();
+    unmount();
+    allow();
+    await act(async () => expect(await starting).toBeNull());
+    expect(track.stop).toHaveBeenCalledTimes(1);
+    expect(FakeRecorder.last).toBe(before);
   });
 });
 

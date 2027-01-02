@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import type { RouteProp } from '@react-navigation/native';
 import { useRoute } from '@react-navigation/native';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { mwebPodMediaLabels } from '@duncit/utils';
 
 import { LoadingIndicator } from '@/components/LoadingIndicator';
@@ -131,7 +132,13 @@ export function PodMediaScreen() {
 
   return (
     <StackScreen title={labels.pageTitle} testID="pod-media-screen">
-      <RefreshScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+      <RefreshScrollView
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 40,
+        }}
+      >
         {body()}
       </RefreshScrollView>
     </StackScreen>

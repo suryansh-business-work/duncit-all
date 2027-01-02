@@ -64,7 +64,7 @@ export function HostCategoryField({
   };
 
   return (
-    <YStack gap={10} testID="create-pod-category">
+    <YStack gap={8} testID="create-pod-category">
       <YStack gap={2}>
         <FieldLabel label={t('mweb.createPod.categoryLabel')} required />
         <Text fontSize={12} color="$muted">

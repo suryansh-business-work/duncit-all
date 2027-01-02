@@ -103,7 +103,7 @@ export default function CallWaveform({ stream, label }: Readonly<Props>) {
         sx={{
           color: "text.secondary",
           display: 'block',
-          mb: 0.25
+          mb: 0.5
         }}>
         {label}
       </Typography>

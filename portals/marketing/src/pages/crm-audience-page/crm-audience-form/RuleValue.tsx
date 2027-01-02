@@ -48,7 +48,7 @@ function Choices({ field, values, error, onValues }: Readonly<Props>) {
 function Numbers({ values, error, onValues }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <Stack direction="row" spacing={1}>
+    <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
       <TextField size="small" type="number" label={t('marketing.crmAudience.from')} value={values[0] ?? ''} error={Boolean(error)} helperText={error} onChange={(e) => onValues(at(values, 0, e.target.value))} />
       <TextField size="small" type="number" label={t('marketing.crmAudience.to')} value={values[1] ?? ''} error={Boolean(error)} onChange={(e) => onValues(at(values, 1, e.target.value))} />
     </Stack>

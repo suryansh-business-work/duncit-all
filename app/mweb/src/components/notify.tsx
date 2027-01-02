@@ -1,9 +1,12 @@
-import { useEffect, useState } from 'react';
 import { Alert, Snackbar } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
+import { useNoticeEvent } from '@duncit/dialogs';
+import { VENUE_TOAST_LIST_VAR, VENUE_TOAST_ROOM } from './venue-request-toast/toastRoom';
 
 type Severity = 'info' | 'success' | 'warning' | 'error';
 const EVENT = 'duncit:notify';
+/** The menu's published offset already counts the card; without a menu the card's room is added here. */
+const SNACKBAR_BOTTOM = `calc(var(--duncit-bottom-nav-overlay-offset, calc(88px + ${VENUE_TOAST_ROOM})) + var(${VENUE_TOAST_LIST_VAR}, 0px))`;
 
 /** One thing the reader can do about the notification, e.g. "Go to cart". */
 export interface NotifyAction {
@@ -36,33 +39,25 @@ export const notifyError = (msg: string) => notify(msg, 'error');
 export const notifySuccess = (msg: string) => notify(msg, 'success');
 
 export function NotifyHost() {
-  const [item, setItem] = useState<Payload | null>(null);
-  useEffect(() => {
-    const handler = (e: Event) => {
-      const detail = (e as CustomEvent<Payload>).detail;
-      if (!detail?.message) return;
-      setItem(detail);
-    };
-    globalThis.addEventListener(EVENT, handler);
-    return () => globalThis.removeEventListener(EVENT, handler);
-  }, []);
+  const { item, open, close } = useNoticeEvent<Payload>(EVENT);
   const action = item?.action;
   return (
     <Snackbar
       data-testid="notify-host"
-      open={!!item}
+      open={open}
       autoHideDuration={item?.duration ?? 4000}
       onClose={(_, reason) => {
         if (reason === 'clickaway') return;
-        setItem(null);
+        close();
       }}
       anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-      sx={{ bottom: 'var(--duncit-bottom-nav-overlay-offset, 88px) !important' }}
+      // Above the bottom menu and the venue's waiting-requests card, its open list included.
+      sx={{ bottom: `${SNACKBAR_BOTTOM} !important` }}
     >
       <Alert
         data-testid="notify-host-alert"
         severity={item?.severity ?? 'info'}
-        onClose={() => setItem(null)}
+        onClose={close}
         variant="filled"
         sx={{ width: '100%' }}
         // MUI draws `action` in place of the close icon; the snackbar still
@@ -74,7 +69,7 @@ export function NotifyHost() {
               color="inherit"
               size="small"
               onClick={() => {
-                setItem(null);
+                close();
                 action.onClick();
               }}
             >

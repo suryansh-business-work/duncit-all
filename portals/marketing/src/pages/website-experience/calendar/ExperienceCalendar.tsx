@@ -34,7 +34,7 @@ function MonthTable({ weeks, month, today, byDay, path }: Readonly<GridProps>) {
     <Box role="table" aria-label={monthTitle(month)} sx={{ border: 1, borderColor: 'divider', borderRadius: 1, overflow: 'hidden' }}>
       <Box role="row" sx={{ ...WEEK, bgcolor: 'action.hover' }}>
         {weekdayNames(weeks.slice(0, 1).flat()).map((name) => (
-          <Typography key={name} component="div" role="columnheader" variant="caption" sx={{ p: 0.75, textAlign: 'center', fontWeight: 600 }}>
+          <Typography key={name} component="div" role="columnheader" variant="caption" sx={{ p: 1, textAlign: 'center', fontWeight: 600 }}>
             {name}
           </Typography>
         ))}

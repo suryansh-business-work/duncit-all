@@ -10,6 +10,7 @@ import { WEB_FLOOR_STATS, WEB_FOOTFALL } from '../insights/insights.documents';
 import { DEFAULT_INSIGHT_PERIOD, floorVars, footfallVars } from '../insights/insightWindow';
 import { useInsightWindow } from '../insights/useInsightWindow';
 import { HomeCard } from './HomeCard';
+import { liveFiguresSx } from './homePhone';
 
 /** How often the home asks again while it is open. */
 export const HOME_REFRESH_MS = 60_000;
@@ -33,7 +34,7 @@ export default function LiveNow({ venueId, isOn }: Readonly<{ venueId: string; i
   const tables = floor.data?.venueFloorStats;
   return (
     <HomeCard title={t('venueSmartCameras.insights.live.title')} testId="venue-smart-live-card">
-      <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1.25 }}>
+      <Stack direction="row" sx={[{ flexWrap: 'wrap', gap: 1 }, liveFiguresSx]}>
         {footfallOn ? (
           <LoadState loading={!people} error={people ? null : footfall.error} failedKey={FAILED} onRetry={reread(footfall.refetch, 'homeFootfall')} testId="venue-smart-live-footfall">
             {people ? (

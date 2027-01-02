@@ -62,7 +62,7 @@ function StudioRow({ mode, active, waiting, onClick }: Readonly<RowProps>) {
       {waiting > 0 && (
         <Box
           data-testid={`sidebar-studio-${mode}-count`}
-          sx={{ minWidth: 20, height: 20, px: 0.75, borderRadius: 2.5, display: 'grid', placeItems: 'center', fontSize: 11, fontWeight: 700, bgcolor: 'error.main', color: 'error.contrastText' }}
+          sx={{ minWidth: 20, height: 20, px: 1, borderRadius: 2.5, display: 'grid', placeItems: 'center', fontSize: 11, fontWeight: 700, bgcolor: 'error.main', color: 'error.contrastText' }}
         >
           {waiting > 9 ? '9+' : waiting}
         </Box>
@@ -90,7 +90,7 @@ export default function StudioList({ studios, mode, counts, onOpen }: Readonly<P
   return (
     <Box data-testid="sidebar-studios">
       <Divider />
-      <Typography component="h2" sx={{ px: 2.5, pt: 1.75, pb: 1, fontSize: 13, fontWeight: 700, color: 'text.secondary' }}>
+      <Typography component="h2" sx={{ px: 2.5, pt: 1.5, pb: 1, fontSize: 13, fontWeight: 700, color: 'text.secondary' }}>
         {t('mweb.studioMode.heading')}
       </Typography>
       {studios.map((studio, index) => (

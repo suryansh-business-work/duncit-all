@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router';
 import { useQuery } from '@apollo/client/react';
 import { Alert, Box, Card, CardActionArea, CircularProgress, Stack, Typography } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { formatMoney } from '@duncit/utils';
 import { useDateFormat } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -20,7 +21,7 @@ function OrderRow({ order }: Readonly<{ order: GiftCardOrderRow }>) {
       <CardActionArea onClick={() => navigate(`/gift-cards/orders/${encodeURIComponent(order.order_no)}`)} sx={{ p: 2 }}>
         <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
           {order.design_front_url && (
-            <Box component="img" src={order.design_front_url} alt="" sx={{ width: 64, aspectRatio: '1.6 / 1', objectFit: 'cover', borderRadius: 1 }} />
+            <Box component="img" src={order.design_front_url} alt="" sx={{ width: 64, aspectRatio: '1.6 / 1', objectFit: 'cover', borderRadius: `${radii.xs}px` }} />
           )}
           <Stack spacing={0.25} sx={{ flex: 1, minWidth: 0 }}>
             <Typography sx={{ fontWeight: 700 }} noWrap>
@@ -35,7 +36,7 @@ function OrderRow({ order }: Readonly<{ order: GiftCardOrderRow }>) {
               {formatDateTime(order.created_at)}
             </Typography>
           </Stack>
-          <Stack spacing={0.75} sx={{ alignItems: 'flex-end' }}>
+          <Stack spacing={1} sx={{ alignItems: 'flex-end' }}>
             <Typography sx={{ fontWeight: 700 }}>{formatMoney(order.total, { symbol: order.currency_symbol })}</Typography>
             <OrderStatusChip order={order} />
           </Stack>

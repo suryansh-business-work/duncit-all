@@ -17,6 +17,7 @@ import { askGroundSx } from './askSurface';
 import { AlertsBar, EmptyState, SuggestionBubbles } from './Suggestions';
 import { useAskDuncit } from './useAskDuncit';
 import { useVoice } from './useVoice';
+import { AIRY } from '../../components/ui-standard/layout';
 
 /**
  * Ask Duncit — the role-based assistant (menu › Ask Duncit). What it may see
@@ -38,7 +39,8 @@ export default function AskDuncitPage() {
   const send = useCallback(
     (text: string, attachments: AskDuncitAttachmentView[] = []) => {
       setPinKey((n) => n + 1);
-      ai.send(text, attachments).catch(() => undefined);
+      // Never rejects: false says the message was not taken, so the composer keeps it.
+      return ai.send(text, attachments);
     },
     [ai]
   );
@@ -79,7 +81,7 @@ export default function AskDuncitPage() {
     // Full height and edge to edge, like a chat room: the page region's gutter is
     // given back here, and every part keeps the same 16px of its own.
     // The shell's top gutter is given back too, so the ground reaches the top.
-    <Stack data-testid="ask-duncit-page" sx={[{ height: (theme) => `calc(100% + ${theme.spacing(2)})`, minHeight: 0, mx: -2, mt: -2, pt: 1 }, askGroundSx]}>
+    <Stack data-testid="ask-duncit-page" sx={[{ height: (theme) => `calc(100% + ${theme.spacing(2)})`, minHeight: 0, mx: -AIRY.gutter, mt: -2, pt: 1 }, askGroundSx]}>
       <AskDuncitHeader
         roleKey={bootstrap?.role_key ?? null}
         showHistory={Boolean(features?.chat_history)}
@@ -91,7 +93,7 @@ export default function AskDuncitPage() {
       {available ? (
         <>
           <AlertsBar alerts={bootstrap?.alerts ?? []} onAsk={send} />
-          {ai.loadError && <Alert severity="error" sx={{ mx: 2, mt: 1.5 }}>{t('askDuncit.errors.INTERNAL')}</Alert>}
+          {ai.loadError && <Alert severity="error" sx={{ mx: AIRY.gutter, mt: 1.5 }}>{t('askDuncit.errors.INTERNAL')}</Alert>}
           <MessageList
             messages={thread.messages}
             hasMore={thread.hasMore}

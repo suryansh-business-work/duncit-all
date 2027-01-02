@@ -1,22 +1,17 @@
 import { useState } from 'react';
-import { Controller, useForm } from 'react-hook-form';
-import { Text } from 'tamagui';
+import { useForm } from 'react-hook-form';
+import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { ownOptionLimitsOf } from '@duncit/forms/schemas';
 
 import { StudioSearchField } from '@/components/studio-options/StudioSearchField';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import type { LoadedSetup } from '@/components/venue-setup/VenueSetupBody';
+import { PinnedActions } from '@/components/PinnedActions';
 import { SetupSaveBar } from '@/components/venue-setup/SetupSaveBar';
 import { useSetupSave } from '@/components/venue-setup/useSetupSave';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
-import { AmenityGroup, type AmenityGroupDef } from './AmenityGroup';
-
-interface AmenityValues {
-  amenities: string[];
-  facilities: string[];
-  security: string[];
-}
+import { AmenityGroup, type AmenityGroupDef, type AmenityValues } from './AmenityGroup';
 
 /**
  * Amenities & Security: the three chip lists from `venueRegistrationConfig`
@@ -66,7 +61,7 @@ export function AmenitiesCard({ venue, config, save }: Readonly<LoadedSetup>) {
   };
 
   return (
-    <SurfaceCard gap={20} testID="venue-amenities">
+    <YStack gap={spacing.sectionGap} testID="venue-amenities">
       <StudioSearchField
         value={search}
         onChange={setSearch}
@@ -78,32 +73,27 @@ export function AmenitiesCard({ venue, config, save }: Readonly<LoadedSetup>) {
         }}
       />
       {groups.map((group) => (
-        <Controller
+        <AmenityGroup
           key={group.name}
           control={form.control}
-          name={group.name}
-          render={({ field }) => (
-            <AmenityGroup
-              group={group}
-              value={field.value}
-              onChange={field.onChange}
-              search={search}
-              limits={limits}
-            />
-          )}
+          group={group}
+          search={search}
+          limits={limits}
         />
       ))}
       <Text fontSize={12} color="$muted">
         {t('partners.venueSetup.amenitiesFootnote')}
       </Text>
-      <SetupSaveBar
-        testID="venue-amenities"
-        saving={status.saving}
-        saved={status.saved}
-        error={status.error}
-        dirty={form.formState.isDirty}
-        onSave={() => fireAndForget(submit())}
-      />
-    </SurfaceCard>
+      <PinnedActions>
+        <SetupSaveBar
+          testID="venue-amenities"
+          saving={status.saving}
+          saved={status.saved}
+          error={status.error}
+          dirty={form.formState.isDirty}
+          onSave={() => fireAndForget(submit())}
+        />
+      </PinnedActions>
+    </YStack>
   );
 }

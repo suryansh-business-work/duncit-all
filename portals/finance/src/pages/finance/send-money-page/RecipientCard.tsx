@@ -45,7 +45,7 @@ export default function RecipientCard({ recipient, accountId, onAccountChange, c
   const accounts = recipient.verified_accounts;
   return (
     <Box sx={{ border: 1, borderColor: 'divider', borderRadius: 1, p: 2 }}>
-      <Stack spacing={0.25} sx={{ mb: 2 }}>
+      <Stack spacing={0.5} sx={{ mb: 2 }}>
         <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
           {recipient.name}
         </Typography>

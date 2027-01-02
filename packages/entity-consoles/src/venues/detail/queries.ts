@@ -1,5 +1,5 @@
 import { gql } from '@apollo/client';
-import type { VenueSpaceSource } from '@duncit/forms/schemas';
+import type { VenueSpaceSource, VenueTaxProfileRecord } from '@duncit/forms/schemas';
 import type { VenueFoodLicences, VenueFoodTaxMode, VenueSetupProgressView } from '@duncit/utils';
 
 /** The whole venue record, read-only. The admin console never writes a venue —
@@ -111,6 +111,12 @@ export const VENUE_DETAIL = gql`
       owner_dob
       owner_address
       gstin
+      tax_profile {
+        registration
+        category
+        room_tariff
+        specified_premises_opted_in
+      }
       pan
       bank_account {
         payout_method
@@ -349,6 +355,7 @@ export interface AdminVenueDetail {
   owner_dob?: string | null;
   owner_address: string;
   gstin: string;
+  tax_profile?: VenueTaxProfileRecord | null;
   pan: string;
   bank_account: {
     payout_method?: string | null;

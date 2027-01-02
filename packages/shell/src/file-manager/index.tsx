@@ -11,6 +11,7 @@ import {
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { DuncitIconButton } from '@duncit/buttons';
+import { useHeldValue } from '@duncit/ui';
 import FileDetailsView from './FileDetailsView';
 import FileGrid from './FileGrid';
 import FileManagerToolbar from './FileManagerToolbar';
@@ -49,6 +50,7 @@ export function FileManagerDialog({ open, onClose, roles }: Readonly<Props>) {
   const manager = useFileManager(open);
   const [active, setActive] = useState<MediaItem | null>(null);
   const [toast, setToast] = useState<{ text: string; kind: 'success' | 'error' } | null>(null);
+  const shownToast = useHeldValue(toast);
 
   const canWrite = (roles ?? []).some((role) => WRITE_ROLES.has(role));
 
@@ -183,8 +185,8 @@ export function FileManagerDialog({ open, onClose, roles }: Readonly<Props>) {
         onClose={dismissToast}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
       >
-        <Alert severity={toast?.kind ?? 'success'} onClose={dismissToast}>
-          {toast?.text}
+        <Alert severity={shownToast?.kind ?? 'success'} onClose={dismissToast}>
+          {shownToast?.text}
         </Alert>
       </Snackbar>
     </Dialog>

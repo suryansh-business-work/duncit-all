@@ -37,7 +37,7 @@ export default function NearbySummary({ map, linkHome, children }: Readonly<Prop
   return (
     <Card variant="outlined" data-testid="nearby-summary">
       <CardContent>
-        <Stack spacing={1.25}>
+        <Stack spacing={1.5}>
           <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, alignItems: 'center' }}>
             <Typography variant="h6" component="h2">
               {anchor.name}

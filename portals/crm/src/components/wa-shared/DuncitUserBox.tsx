@@ -35,7 +35,7 @@ export default function DuncitUserBox({ user }: Readonly<Props>) {
             {waInitials(name)}
           </Avatar>
           <Stack spacing={0.5} sx={{ minWidth: 0 }}>
-            <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+            <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
               <VerifiedUserIcon color="success" fontSize="small" />
               <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
                 {t('crmWaGen.duncit.uses', { vars: { name } })}

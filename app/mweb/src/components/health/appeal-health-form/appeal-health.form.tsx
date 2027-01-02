@@ -57,7 +57,7 @@ export default function AppealHealthForm({ formId, onSubmit }: Readonly<Props>) 
         control={control}
         name="reason"
         render={({ field, fieldState }) => (
-          <Stack spacing={0.75}>
+          <Stack spacing={1}>
             <Typography id="appeal-health-reason-label" variant="subtitle2" sx={{ color: 'text.secondary' }}>
               {t('healthAppeal.reasonLabel')}
             </Typography>

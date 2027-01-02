@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router';
 import { useMutation, useQuery } from '@apollo/client/react';
 import {
@@ -6,6 +6,7 @@ import {
   addOptimisticQuestion,
   applyActionEvent,
   pageContextFromPath,
+  rateAskDuncitAnswer,
   rejectTurn,
   tempMessageId,
   errorKey,
@@ -48,13 +49,26 @@ export function useAskDuncit() {
     variables: { role: mode, page },
     fetchPolicy: 'cache-and-network',
   });
-  const { thread, setThread, loading, loadError, loadOlder } = useAskDuncitThread(conversationId);
+  const { thread, setThread, loading, loadError, loadOlder, refreshAction } = useAskDuncitThread(conversationId);
   const [sendMutation, sendState] = useMutation<{ sendAskDuncitMessage: SendResult }>(SEND_ASK_DUNCIT);
   const [stopMutation] = useMutation(STOP_ASK_DUNCIT);
   const [decideMutation] = useMutation<{ decideAskDuncitAction: Action }>(DECIDE_ASK_DUNCIT_ACTION);
   const [rollbackMutation] = useMutation<{ rollbackAskDuncitAction: Action }>(ROLLBACK_ASK_DUNCIT_ACTION);
   const [rateMutation] = useMutation(RATE_ASK_DUNCIT);
-  const [handoverMutation, handoverState] = useMutation<{ handOverAskDuncitConversation: { ticket_no: string } }>(HANDOVER_ASK_DUNCIT);
+  const [handoverMutation, handoverState] = useMutation<{ handOverAskDuncitConversation: { ticket_id: string; ticket_no: string } }>(HANDOVER_ASK_DUNCIT);
+  // Moves on when the page shows another conversation or closes, so a reply
+  // that arrives afterwards does not pull the person back.
+  const shown = useRef(0);
+  useEffect(
+    () => () => {
+      shown.current += 1;
+    },
+    [conversationId]
+  );
+  // Proposals being decided or undone: a second click waits for the first.
+  const deciding = useRef(new Set<string>());
+  // One message at a time: a second tap before the first is answered would open a second chat.
+  const asking = useRef(false);
 
   const report = useCallback(
     (where: string, error: unknown) => {
@@ -66,7 +80,10 @@ export function useAskDuncit() {
 
   const send = useCallback(
     async (text: string, attachments: AskDuncitAttachmentView[] = []) => {
+      if (asking.current) return false;
+      asking.current = true;
       const temp = tempMessageId();
+      const askedFrom = shown.current;
       setThread((prev) => addOptimisticQuestion(prev, temp, text, attachments));
       try {
         const { data } = await sendMutation({
@@ -85,10 +102,14 @@ export function useAskDuncit() {
         const result = data?.sendAskDuncitMessage;
         if (!result) throw new TypeError('EMPTY');
         setThread((prev) => acceptTurn(prev, temp, result));
-        if (!thread.conversationId) navigate(`/ask-duncit/${result.conversation_id}${location.search}`, { replace: true });
+        if (!thread.conversationId && shown.current === askedFrom) navigate(`/ask-duncit/${result.conversation_id}${location.search}`, { replace: true });
+        return true;
       } catch (error) {
         setThread((prev) => rejectTurn(prev, temp));
         report('send', error);
+        return false;
+      } finally {
+        asking.current = false;
       }
     },
     [setThread, sendMutation, thread.conversationId, mode, locale, page, navigate, location.search, report]
@@ -100,37 +121,47 @@ export function useAskDuncit() {
 
   const decide = useCallback(
     async (actionId: string, approve: boolean) => {
+      if (deciding.current.has(actionId)) return;
+      deciding.current.add(actionId);
       try {
         const { data } = await decideMutation({ variables: { id: actionId, approve } });
         if (data?.decideAskDuncitAction) setThread((prev) => applyActionEvent(prev, data.decideAskDuncitAction));
       } catch (error) {
-        report('decide', error);
+        // Read the card again first: the change may have gone through, or been decided elsewhere.
+        const status = await refreshAction(actionId);
+        if (status && status !== 'PENDING') logs.mWeb.warn('ask-duncit', 'decide', { error, status });
+        else report('decide', error);
+      } finally {
+        deciding.current.delete(actionId);
       }
     },
-    [decideMutation, setThread, report]
+    [decideMutation, setThread, refreshAction, report]
   );
 
   const rollback = useCallback(
     async (actionId: string) => {
+      if (deciding.current.has(actionId)) return;
+      deciding.current.add(actionId);
       try {
         const { data } = await rollbackMutation({ variables: { id: actionId } });
         if (data?.rollbackAskDuncitAction) setThread((prev) => applyActionEvent(prev, data.rollbackAskDuncitAction));
       } catch (error) {
-        report('rollback', error);
+        const status = await refreshAction(actionId);
+        if (status === 'ROLLED_BACK') logs.mWeb.warn('ask-duncit', 'rollback', { error, status });
+        else report('rollback', error);
+      } finally {
+        deciding.current.delete(actionId);
       }
     },
-    [rollbackMutation, setThread, report]
+    [rollbackMutation, setThread, refreshAction, report]
   );
 
   const rate = useCallback(
-    async (messageId: string, rating: 'UP' | 'DOWN') => {
-      setThread((prev) => ({ ...prev, messages: prev.messages.map((m) => (m.id === messageId ? { ...m, feedback_rating: rating } : m)) }));
-      try {
-        await rateMutation({ variables: { messageId, rating } });
-      } catch (error) {
-        report('rate', error);
-      }
-    },
+    (messageId: string, rating: 'UP' | 'DOWN') =>
+      rateAskDuncitAnswer(messageId, rating, () => rateMutation({ variables: { messageId, rating } }), {
+        setThread,
+        onError: (error) => report('rate', error),
+      }),
     [rateMutation, setThread, report]
   );
 
@@ -139,7 +170,11 @@ export function useAskDuncit() {
       if (!thread.conversationId) return false;
       try {
         const { data } = await handoverMutation({ variables: { conversationId: thread.conversationId, team, summary, role: mode } });
-        notifySuccess(t('askDuncit.handover.done', { vars: { ticket: data?.handOverAskDuncitConversation.ticket_no ?? '' } }));
+        const raised = data?.handOverAskDuncitConversation;
+        const ticket = raised?.ticket_no || raised?.ticket_id;
+        // Another request is still raising it: there is no ticket to name yet.
+        if (!ticket) throw new TypeError('EMPTY');
+        notifySuccess(t('askDuncit.handover.done', { vars: { ticket } }));
         return true;
       } catch (error) {
         report('handover', error);

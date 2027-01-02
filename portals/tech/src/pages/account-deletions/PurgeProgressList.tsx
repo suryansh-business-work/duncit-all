@@ -29,14 +29,14 @@ function StepRow({ step }: Readonly<{ step: PurgeStep }>) {
     : 'tech.accountDeletions.stepRemoved';
 
   return (
-    <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center', py: 0.4 }}>
+    <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', py: 0.5 }}>
       <Box sx={{ display: 'flex', width: ICON_SIZE, justifyContent: 'center' }}>
         <StepIcon status={step.status} />
       </Box>
       <Typography variant="body2" noWrap sx={{ fontWeight: 600, flex: 1, minWidth: 0 }}>
         {step.collection}
         {step.field && (
-          <Typography component="span" variant="caption" sx={{ color: 'text.secondary', ml: 0.75 }}>
+          <Typography component="span" variant="caption" sx={{ color: 'text.secondary', ml: 1 }}>
             {step.field}
           </Typography>
         )}

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { spacing } from '@duncit/auth-tokens';
 import { MEDIA_SCRIM } from '@duncit/utils';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
@@ -141,7 +142,7 @@ export function ExplorePodOverlay({
       right={0}
       bottom={0}
       zIndex={1}
-      paddingLeft={16}
+      paddingLeft={spacing.screen}
       paddingRight={80}
       paddingBottom={bottom}
       gap={8}

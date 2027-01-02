@@ -41,6 +41,7 @@ export const CLUB_ADMIN_POD_ROW_FIELDS = gql`
     club_id
     venue_id
     venue_slot_id
+    host_venue { name }
     location_id
     pod_mode
     meeting_platform

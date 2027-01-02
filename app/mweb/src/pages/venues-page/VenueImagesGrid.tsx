@@ -1,4 +1,5 @@
 import { Box, ButtonBase, Stack } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { venueVideosOf } from '@duncit/forms/schemas';
 import SectionHeader from '../../components/SectionHeader';
 import VenueVideoPlayer from '../../components/media/VenueVideoPlayer';
@@ -31,7 +32,7 @@ export default function VenueImagesGrid({ images, venueName, onOpen, videos }: R
   if (images.length < 2 && playable.length === 0) return null;
 
   return (
-    <Stack spacing={1.25} data-testid="venue-images-grid">
+    <Stack spacing={1} data-testid="venue-images-grid">
       {images.length > 1 && (
         <>
           <SectionHeader
@@ -47,7 +48,7 @@ export default function VenueImagesGrid({ images, venueName, onOpen, videos }: R
                 onClick={() => onOpen(tileIndex + 1)}
                 focusRipple
                 aria-label={t('mweb.podDetails.viewImage')}
-                sx={{ width: '100%', height: '100%', borderRadius: 2, overflow: 'hidden', ...tileArea(tileIndex, tiles.length) }}
+                sx={{ width: '100%', height: '100%', borderRadius: `${radii.xs}px`, overflow: 'hidden', ...tileArea(tileIndex, tiles.length) }}
                 data-testid="venue-gallery-image"
               >
                 <Box component="img" src={url} alt={venueName} loading="lazy" sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />

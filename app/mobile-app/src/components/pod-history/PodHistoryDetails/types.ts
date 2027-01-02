@@ -27,6 +27,10 @@ export interface PodHistoryDetailsProps {
   onInvoice: () => void;
   onTicket: () => void;
   onSupport: () => void;
+  /** Opens the pod's feedback form, where a visit is rated. */
+  onRate: () => void;
+  /** Opens the pod's photos. */
+  onPhotos: () => void;
   onBackoutTerms: () => void;
   onGeneralTerms: () => void;
 }

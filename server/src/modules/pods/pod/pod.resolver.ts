@@ -9,7 +9,7 @@ import type { TableQueryInput } from '@utils/table-query';
 import { coHostService } from './coHost.service';
 import { podMediaService } from './podMedia.service';
 import { loadClub } from '@modules/clubs/club/club.loaders';
-import { loadPodAttendance } from './pod.attendance.loader';
+import { attendanceSummary, loadPodAttendance } from './pod.attendance.loader';
 import type { GraphQLContext } from '@context';
 import type { VenueAgreement } from '@modules/venues/venueOffer/venueOffer.types';
 import { requireRole, requireAuth } from '@middleware/rbac';
@@ -17,7 +17,10 @@ import { loadUserActors } from '@modules/access/user/user.loaders';
 import { userService } from '@modules/access/user/user.service';
 import { resolvePodPlace } from './pod.place';
 import { InventoryProductModel } from '@modules/venues/inventory/inventory.model';
+import { brandPolicyOf } from '@modules/commerce/podShopPolicy/podShopPolicy.lookup';
+import { freeDeliveryFrom } from '@modules/commerce/podShopPolicy/podShopPolicy.rules';
 import { PodMemberModel } from '@modules/pods/podMember/podMember.model';
+import { podMatchesViewer, rankPodsForViewer, type InterestPod } from './pod.interests';
 import { primePodRelations } from './pod.loaders';
 import { findNearbyPods, type NearbyPodsInput } from './pod.nearby';
 import { throwIfClientGone } from '@utils/clientPresence';
@@ -91,6 +94,7 @@ export const podResolvers = {
     is_hidden: (parent: HiddenPodParent): boolean => !!parent.is_hidden,
     hidden_by_club: (parent: HiddenPodParent): boolean => !!parent.hidden_by_club,
     is_test: (parent: { is_test?: boolean | null }): boolean => !!parent.is_test,
+    matches_interests: (parent: InterestPod, _a: unknown, ctx: GraphQLContext) => podMatchesViewer(ctx, parent),
     mandatory_charges_total: (parent: { place_charges?: StoredCharge[] | null }): number => mandatoryChargesTotal(parent.place_charges),
     // The multi-ticket discount was removed. App versions already in the stores
     // still select these non-null fields, so they always answer "off".
@@ -165,15 +169,8 @@ export const podResolvers = {
      */
     attendance: async (parent: any, _a: unknown, ctx: GraphQLContext) => {
       const id = parent?.id ?? parent?._id;
-      if (!id) return { attended_seats: 0, booked_seats: 0, recorded: false };
-      const roster = await loadPodAttendance(ctx, String(id));
-      return {
-        attended_seats: roster.attended_seats,
-        booked_seats: roster.booked_seats,
-        // "Nobody scanned" is not "nobody came" — a virtual pod, or a host who
-        // never opened the scanner, must not read as total absence.
-        recorded: roster.attended_seats > 0,
-      };
+      if (!id) return attendanceSummary();
+      return attendanceSummary(await loadPodAttendance(ctx, String(id)));
     },
     club: async (parent: any, _a: unknown, ctx: GraphQLContext) => {
       if (!parent.club_id) return null;
@@ -243,10 +240,11 @@ export const podResolvers = {
       if (!Types.ObjectId.isValid(id)) return null;
       const cache = getProductThresholdCache(ctx);
       if (!cache.has(id)) {
-        cache.set(id, InventoryProductModel.findById(id).select('free_delivery_above').lean().exec());
+        cache.set(id, InventoryProductModel.findById(id).select('free_delivery_above brand_id').lean().exec());
       }
       const product = await cache.get(id);
-      return product?.free_delivery_above ?? null;
+      if (!product) return null;
+      return freeDeliveryFrom(product.free_delivery_above, await brandPolicyOf(product.brand_id));
     },
   },
   PodComment: {
@@ -308,7 +306,8 @@ export const podResolvers = {
       // to outlive its caller. Stop here rather than resolving a field per row
       // for a socket that has already closed.
       throwIfClientGone(ctx);
-      return rows;
+      // A member's picks lead the discovery feed (pod.interests.ts).
+      return rankPodsForViewer(ctx, args.filter, rows);
     },
     userJoinedPods: async (_p: unknown, args: { user_id: string }, ctx: GraphQLContext) => {
       // The same gate posts and stories answer through: a private account's

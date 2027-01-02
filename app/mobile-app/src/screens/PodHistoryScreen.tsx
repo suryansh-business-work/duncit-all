@@ -3,15 +3,18 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Input, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
+import { inPodHistoryTab, podHistoryTabCounts, type PodHistoryTab } from '@duncit/utils';
 
 import {
-  PodHistoryCard,
   PodHistoryFilterSheet,
+  PodHistoryRow,
+  PodHistorySections,
   PodHistorySortSheet,
+  PodHistoryTabs,
   PodHistoryToolbar,
 } from '@/components/pod-history';
 import { StackScreen } from '@/components/StackScreen';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import { usePodHistory, usePodHistoryCategories } from '@/hooks/usePodHistory';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -36,7 +39,7 @@ function EmptyLine({ text, testID }: Readonly<{ text: string; testID: string }>)
       alignItems="center"
       gap={12}
       paddingVertical={48}
-      paddingHorizontal={24}
+      paddingHorizontal={spacing.screen}
     >
       <YStack
         width={72}
@@ -67,6 +70,7 @@ export function PodHistoryScreen() {
   const [filters, setFilters] = useState<PodHistoryFilters>(DEFAULT_POD_HISTORY_FILTERS);
   const [filterOpen, setFilterOpen] = useState(false);
   const [sortOpen, setSortOpen] = useState(false);
+  const [tab, setTab] = useState<PodHistoryTab>('ALL');
   /*
     Re-read whenever this screen comes back to the front.
 
@@ -86,10 +90,13 @@ export function PodHistoryScreen() {
     }, [refetch]),
   );
 
-  const visible = useMemo(
+  const matching = useMemo(
     () => applyPodHistory(uniqueItems, filters, categories),
     [uniqueItems, filters, categories],
   );
+  const visible = matching.filter((item) => inPodHistoryTab(item, tab));
+  const openBooking = (membershipId: string) =>
+    navigation.navigate('PodHistoryDetails', { membershipId });
   const hasHistory = uniqueItems.length > 0;
   const resetFilters = () => setFilters(DEFAULT_POD_HISTORY_FILTERS);
 
@@ -106,21 +113,28 @@ export function PodHistoryScreen() {
     body = <TipsLoader testID="pod-history-loading" />;
   } else if (error) {
     body = (
-      <Text role="alert" testID="pod-history-error" padding={24} color="$danger">
+      <Text
+        role="alert"
+        testID="pod-history-error"
+        padding={24}
+        paddingHorizontal={spacing.screen}
+        color="$danger"
+      >
         {toErrorMessage(error)}
       </Text>
     );
   } else if (hasHistory) {
     body = (
-      <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16, gap: 16 }}>
+      <RefreshScrollView
+        flex={1}
+        contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen, gap: 16 }}
+      >
         <XStack
           alignItems="center"
           gap={8}
           paddingHorizontal={16}
-          height={48}
+          height={52}
           borderRadius={999}
-          borderWidth={1}
-          borderColor="$cardBorder"
           backgroundColor="$surface"
         >
           <MaterialIcons name="search" size={20} color={muted} />
@@ -138,25 +152,21 @@ export function PodHistoryScreen() {
             returnKeyType="search"
           />
         </XStack>
+        <PodHistoryTabs tab={tab} counts={podHistoryTabCounts(matching)} onChange={setTab} />
         {visible.length === 0 ? (
           <EmptyLine testID="pod-history-no-match" text={t('mweb.podHistory.noPodsFound')} />
-        ) : (
-          <SurfaceCard padding={0} overflow="hidden">
-            {visible.map((item, index) => (
-              <YStack key={item.id}>
-                {index > 0 ? (
-                  <YStack height={1} marginHorizontal={16} backgroundColor="$borderColor" />
-                ) : null}
-                <PodHistoryCard
-                  item={item}
-                  onPress={() =>
-                    navigation.navigate('PodHistoryDetails', { membershipId: item.id })
-                  }
-                />
-              </YStack>
+        ) : null}
+        {/* The default order is drawn in sections; any other sort is one list in that order. */}
+        {visible.length > 0 && filters.sort === DEFAULT_POD_HISTORY_FILTERS.sort ? (
+          <PodHistorySections items={visible} onOpen={openBooking} />
+        ) : null}
+        {visible.length > 0 && filters.sort !== DEFAULT_POD_HISTORY_FILTERS.sort ? (
+          <YStack testID="pod-history-list" gap={spacing.cardGap}>
+            {visible.map((item) => (
+              <PodHistoryRow key={item.id} item={item} onPress={() => openBooking(item.id)} />
             ))}
-          </SurfaceCard>
-        )}
+          </YStack>
+        ) : null}
       </RefreshScrollView>
     );
   } else {

@@ -1,9 +1,12 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack } from 'tamagui';
 
+import { RollingNumber } from '@/animations/RollingNumber';
+import { PinnedActions } from '@/components/PinnedActions';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { spacing } from '@duncit/auth-tokens';
 
 interface ActionButtonProps {
   testID: string;
@@ -12,10 +15,9 @@ interface ActionButtonProps {
   onPress: () => void;
   label: string;
   iconName: keyof typeof MaterialIcons.glyphMap;
-  variant: 'filled' | 'outlined';
 }
 
-/** Stretched pill button with a busy spinner — used for ticket/invoice downloads. */
+/** Stretched soft pill with a busy spinner — used for ticket/invoice downloads. */
 export function ActionButton({
   testID,
   ariaLabel,
@@ -23,11 +25,9 @@ export function ActionButton({
   onPress,
   label,
   iconName,
-  variant,
 }: Readonly<ActionButtonProps>) {
-  const { onPrimary, primary } = useThemeColors();
+  const { color: ink } = useThemeColors();
   const { t } = useTranslation();
-  const filled = variant === 'filled';
   return (
     <XStack
       testID={testID}
@@ -40,20 +40,19 @@ export function ActionButton({
       justifyContent="center"
       gap={8}
       alignSelf="stretch"
-      height={52}
+      minHeight={52}
+      paddingVertical={spacing.xs}
       borderRadius={999}
-      borderWidth={filled ? 0 : 1}
-      borderColor="$primary"
-      backgroundColor={filled ? '$primary' : undefined}
+      backgroundColor="$primarySoft"
       opacity={busy ? 0.6 : 1}
       pressStyle={PRESS_STYLE.control}
     >
       {busy ? (
-        <Spinner size="small" color={filled ? onPrimary : '$primary'} />
+        <Spinner size="small" color="$color" />
       ) : (
-        <MaterialIcons name={iconName} size={18} color={filled ? onPrimary : primary} />
+        <MaterialIcons name={iconName} size={18} color={ink} />
       )}
-      <Text fontSize={15} fontWeight="600" color={filled ? onPrimary : '$accent'}>
+      <Text flexShrink={1} textAlign="center" fontSize={15} fontWeight="600" color="$color">
         {busy ? t('mweb.checkout.preparing') : label}
       </Text>
     </XStack>
@@ -68,12 +67,81 @@ export function Row({
 }: Readonly<{ label: string; value: string; bold?: boolean }>) {
   return (
     <XStack justifyContent="space-between" alignItems="center" gap={12}>
-      <Text fontSize={13} fontWeight={bold ? '700' : '500'} color={bold ? '$color' : '$muted'}>
+      <Text
+        flexShrink={1}
+        fontSize={bold ? 18 : 13}
+        fontWeight={bold ? '700' : '500'}
+        color={bold ? '$color' : '$muted'}
+      >
         {label}
       </Text>
-      <Text fontSize={bold ? 16 : 13} fontWeight={bold ? '700' : '600'} color="$color">
-        {value}
-      </Text>
+      {/* An amount stays on one line and its digits roll; an id or a date may wrap in its
+          own column. */}
+      {bold ? (
+        <RollingNumber
+          value={value}
+          fontSize={18}
+          lineHeight={26}
+          fontWeight="700"
+          color="$color"
+        />
+      ) : (
+        <Text flexShrink={1} textAlign="right" fontSize={13} fontWeight="600" color="$color">
+          {value}
+        </Text>
+      )}
     </XStack>
+  );
+}
+
+/** Where to go after a booking, pinned under the confirmation: Home, and the
+ * booking (or order) just made. */
+export function SuccessNav({
+  onHome,
+  onProfile,
+  profileLabel,
+}: Readonly<{ onHome: () => void; onProfile: () => void; profileLabel: string }>) {
+  const { t } = useTranslation();
+  return (
+    <PinnedActions testID="success-nav">
+      <XStack gap={8} alignSelf="stretch">
+        <XStack
+          testID="success-home"
+          role="button"
+          tabIndex={0}
+          aria-label={t('mweb.checkout.goHome')}
+          onPress={onHome}
+          height={48}
+          paddingHorizontal={spacing.xl}
+          alignItems="center"
+          justifyContent="center"
+          borderRadius={999}
+          backgroundColor="$primarySoft"
+          pressStyle={PRESS_STYLE.control}
+        >
+          <Text fontSize={14} fontWeight="600" color="$color">
+            {t('mweb.checkout.home')}
+          </Text>
+        </XStack>
+        <XStack
+          testID="success-profile"
+          role="button"
+          tabIndex={0}
+          aria-label={t('mweb.checkout.viewBookings')}
+          onPress={onProfile}
+          flex={1}
+          height={48}
+          alignItems="center"
+          justifyContent="center"
+          borderRadius={999}
+          backgroundColor="$primary"
+          pressStyle={PRESS_STYLE.control}
+        >
+          <Text fontSize={14} fontWeight="600" color="$onPrimary">
+            {profileLabel}
+          </Text>
+        </XStack>
+      </XStack>
+    </PinnedActions>
   );
 }

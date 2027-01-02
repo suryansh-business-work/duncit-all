@@ -19,6 +19,7 @@ import {
 type DeductionKeys =
   | 'platform_fee_pct'
   | 'default_host_commission_pct'
+  | 'default_own_venue_commission_pct'
   | 'default_venue_commission_pct'
   | 'default_product_commission_pct'
   | 'default_club_admin_pct'
@@ -37,6 +38,7 @@ export const makeDeductionSettings = (over: Partial<DeductionSettings> = {}): De
   __typename: 'FinanceSettings',
   platform_fee_pct: 5,
   default_host_commission_pct: 10,
+  default_own_venue_commission_pct: null,
   default_venue_commission_pct: 10,
   default_product_commission_pct: 12,
   default_club_admin_pct: 3,

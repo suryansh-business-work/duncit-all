@@ -108,7 +108,7 @@ export function ReelUploadField({ value, onChange }: Readonly<Props>) {
         aria-expanded={open}
         onPress={() => setOpen(!open)}
         paddingHorizontal={16}
-        paddingVertical={14}
+        paddingVertical={12}
         gap={12}
         alignItems="center"
         pressStyle={PRESS_STYLE.row}
@@ -130,7 +130,7 @@ export function ReelUploadField({ value, onChange }: Readonly<Props>) {
           <XStack
             height={26}
             alignItems="center"
-            paddingHorizontal={10}
+            paddingHorizontal={8}
             borderRadius={999}
             backgroundColor="$primary"
           >
@@ -143,7 +143,7 @@ export function ReelUploadField({ value, onChange }: Readonly<Props>) {
         )}
       </XStack>
       {open ? (
-        <YStack paddingHorizontal={16} paddingBottom={16} gap={10}>
+        <YStack paddingHorizontal={16} paddingBottom={16} gap={8}>
           <XStack>
             <AiMonitoringChip testID="reel-ai-monitoring" />
           </XStack>

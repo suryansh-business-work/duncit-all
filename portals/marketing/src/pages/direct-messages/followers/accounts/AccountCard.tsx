@@ -62,7 +62,7 @@ export default function AccountCard({ account, canManage, onRead, onImport }: Re
             </Stack>
           </Stack>
           <Typography variant="body1">{follows}</Typography>
-          <Stack component="ul" spacing={0.25} sx={{ listStyle: 'none', p: 0, m: 0 }}>
+          <Stack component="ul" spacing={0.5} sx={{ listStyle: 'none', p: 0, m: 0 }}>
             {counts.map((line) => (
               <Typography key={line} component="li" variant="body2" color="text.secondary">
                 {line}

@@ -1,6 +1,9 @@
 import { ScrollView } from 'react-native';
+import { spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { StackScreen } from '@/components/StackScreen';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { useTranslation } from '@/hooks/useTranslation';
 import { DataExportCard } from './DataExportCard';
 import { TrackingChoicesCard } from './TrackingChoicesCard';
@@ -13,9 +16,13 @@ export function PrivacyScreen() {
   const { t } = useTranslation();
   return (
     <StackScreen title={t('privacy.page.title')} testID="privacy-page">
-      <ScrollView contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}>
-        <TrackingChoicesCard />
-        <DataExportCard />
+      <ScrollView contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.lg }}>
+        <RiseItem index={0}>
+          <TrackingChoicesCard />
+        </RiseItem>
+        <RiseItem index={1}>
+          <DataExportCard />
+        </RiseItem>
       </ScrollView>
     </StackScreen>
   );

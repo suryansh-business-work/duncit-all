@@ -4,7 +4,16 @@
  * (its tear line and its date). Section titles use the shared SectionHeader
  * (components/SectionHeader).
  */
-export { AIRY_SPACE, UI_MOTION, UI_RADIUS, UI_SIZE, UI_SPACE } from './tokens';
+export {
+  AIRY_SPACE,
+  PAGE_CONTENT,
+  SIDE_PAD,
+  STATE_PAD,
+  UI_MOTION,
+  UI_RADIUS,
+  UI_SIZE,
+  UI_SPACE,
+} from './tokens';
 export { DateBlock } from './DateBlock';
 export { PhotoTile } from './PhotoTile';
 export { SquareTile } from './SquareTile';

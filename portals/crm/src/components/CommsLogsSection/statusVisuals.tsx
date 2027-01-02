@@ -72,7 +72,7 @@ export function TranscriptWave() {
   return (
     <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, color: 'primary.main' }}>
       <GraphicEqIcon fontSize="small" />
-      <Box sx={{ display: 'inline-flex', gap: 0.25, alignItems: 'flex-end', height: 14 }}>
+      <Box sx={{ display: 'inline-flex', gap: 0.5, alignItems: 'flex-end', height: 14 }}>
         {[0, 1, 2, 3].map((i) => (
           <Box
             key={i}

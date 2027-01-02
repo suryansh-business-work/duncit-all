@@ -4,6 +4,7 @@ import { productTermRows } from '@duncit/utils';
 
 import { ProductQuantityBar } from '@/components/details/ProductQuantityBar';
 import { ProductReviews } from '@/components/details/ProductReviews';
+import { ProductSellerInfo } from '@/components/product-page/ProductSellerInfo';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { useTranslation } from '@/hooks/useTranslation';
 import { formatDate } from '@/utils/date-format';
@@ -74,7 +75,7 @@ export function ProductBody({
       <RefreshScrollView paddingHorizontal={16}>
         <YStack gap={16} paddingBottom={24}>
           {images.length > 0 ? <ProductGallery images={images} onZoom={onZoom} /> : null}
-          <YStack gap={6}>
+          <YStack gap={8}>
             <Text
               role="heading"
               testID="product-detail-name"
@@ -107,6 +108,7 @@ export function ProductBody({
             description={description || t('mweb.productDetailPage.noDescription')}
             specs={specs}
           />
+          <ProductSellerInfo terms={product.pod_shop_terms} withDelivery />
           {notice}
           <ProductReviews productId={product.id} />
         </YStack>
@@ -117,7 +119,7 @@ export function ProductBody({
           gap={16}
           marginHorizontal={16}
           marginBottom={8}
-          padding={10}
+          padding={8}
           paddingLeft={16}
           borderRadius={24}
           borderWidth={1}

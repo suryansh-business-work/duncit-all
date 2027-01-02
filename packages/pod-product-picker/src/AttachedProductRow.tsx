@@ -3,6 +3,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import ImageNotSupportedIcon from '@mui/icons-material/ImageNotSupported';
 import RemoveIcon from '@mui/icons-material/Remove';
 import { Box, Paper, Stack, Typography } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitIconButton } from '@duncit/buttons';
 import {
   clampPodProductQty,
@@ -48,7 +49,7 @@ export default function AttachedProductRow({
             width: 56,
             height: 56,
             flexShrink: 0,
-            borderRadius: 1.5,
+            borderRadius: `${radii.xs}px`,
             bgcolor: 'action.hover',
             display: 'flex',
             alignItems: 'center',

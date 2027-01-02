@@ -1,6 +1,7 @@
 import { Linking } from 'react-native';
 import { fireEvent, screen } from '@testing-library/react-native';
 
+import { radii } from '@duncit/auth-tokens';
 import { VenueImagesGrid } from '@/components/details/VenueImagesGrid';
 import { VenueInfoCard } from '@/components/details/venue/VenueInfoCard';
 import { VenueOffers } from '@/components/details/venue/VenueOffers';
@@ -168,6 +169,8 @@ describe('VenueImagesGrid', () => {
     renderWithProviders(<VenueImagesGrid images={photos(6)} onOpen={onOpen} />);
     const tiles = screen.getAllByTestId('venue-gallery-image');
     expect(tiles).toHaveLength(3);
+    // A photo's corners are 4px, no more.
+    tiles.forEach((tile) => expect(tile).toHaveStyle({ borderTopLeftRadius: radii.xs }));
     tiles.forEach((tile) => fireEvent.press(tile));
     expect(onOpen.mock.calls).toEqual([[1], [2], [3]]);
     fireEvent.press(screen.getByTestId('venue-gallery-see-all'));

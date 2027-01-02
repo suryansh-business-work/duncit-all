@@ -10,9 +10,10 @@ const shown = vi.hoisted(() => ({ status: undefined as string | undefined }));
 
 /** The shared registration has its own suite; it prints what this page hands it. */
 vi.mock('@duncit/venue-registration', () => ({
-  VenueRegistration: ({ venueId, header, onSubmitted }: VenueRegistrationProps) => (
+  VenueRegistration: ({ venueId, header, onSubmitted, intro }: VenueRegistrationProps) => (
     <section>
       {header({ title: 'Cafe Mocha', status: shown.status })}
+      <p data-testid="intro">{intro}</p>
       <output data-testid="opened">{venueId ?? 'new'}</output>
       <button type="button" onClick={() => onSubmitted('v9')}>
         submitted
@@ -47,7 +48,7 @@ describe('RegisterVenuePage', () => {
     open('/register-venue/new');
     expect(screen.getByTestId('opened')).toHaveTextContent('new');
     expect(screen.getByRole('heading', { name: 'Cafe Mocha' })).toBeInTheDocument();
-    expect(screen.getByText('Complete each section, then submit your space for review.')).toBeInTheDocument();
+    expect(screen.getByTestId('intro')).toHaveTextContent('Complete each section, then submit your space for review.');
     expect(screen.queryByTestId('register-venue-status')).not.toBeInTheDocument();
   });
 

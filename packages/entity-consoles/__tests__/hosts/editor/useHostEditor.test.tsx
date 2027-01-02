@@ -147,6 +147,22 @@ describe('useHostEditor / saving an existing host', () => {
     });
   });
 
+  it.each([
+    ['18', 18],
+    ['0', 0],
+  ])('sends only the own-venue commission "%s" when only it moved', async (typed, sent) => {
+    const { result } = await loadedEdit(governanceMocks());
+
+    await act(async () => {
+      await result.current.editor.submit({ ...hostToValues(hostPayload()), own_venue_commission_pct: typed });
+    });
+
+    expect(calls.log.find((entry) => entry.op === 'deductions')?.variables).toEqual({
+      user_id: hostRecord.user_id,
+      own_venue_commission_pct: sent,
+    });
+  });
+
   it('writes the record, the commission, the live switch and the request limit', async () => {
     const { result } = await loadedEdit(governanceMocks());
 

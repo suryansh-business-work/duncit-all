@@ -7,7 +7,9 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { Field } from '@/components/Field';
 import { CouponsSheet } from '@/components/checkout/CouponsSheet';
+import { couponsAvailableLabel } from '@/components/checkout/couponsLabel';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   code: string;
@@ -39,10 +41,7 @@ export function CouponField({
   const { t } = useTranslation();
   const [sheetOpen, setSheetOpen] = useState(false);
   const couponCodeLabel = t('mweb.checkout.couponCode');
-  const availableLabel =
-    available.length === 1
-      ? t('mweb.checkout.couponsAvailableOne')
-      : t('mweb.checkout.couponsAvailableMany', { count: available.length });
+  const availableLabel = couponsAvailableLabel(t, available.length);
   // Same hex-alpha-suffix tint pattern as ClubTotalMembersSection — a 12% alpha
   // channel on the resolved success token (mirrors mWeb's alpha(success, 0.12)).
   const successTint = `${success}1f`;
@@ -65,6 +64,7 @@ export function CouponField({
           </Text>
         </XStack>
         <XStack
+          hitSlop={hitSlopFor(20)}
           testID="coupon-remove"
           role="button"
           tabIndex={0}
@@ -81,7 +81,7 @@ export function CouponField({
   }
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <Field label={couponCodeLabel}>
         <XStack gap={8} alignItems="center">
           <Input
@@ -103,7 +103,7 @@ export function CouponField({
             onPress={() => onApply()}
             alignItems="center"
             justifyContent="center"
-            paddingHorizontal={18}
+            paddingHorizontal={16}
             height={44}
             borderRadius={999}
             borderWidth={1}
@@ -121,8 +121,9 @@ export function CouponField({
           </XStack>
         </XStack>
       </Field>
-      {available.length > 0 ? (
+      {availableLabel ? (
         <XStack
+          hitSlop={hitSlopFor(20)}
           testID="coupon-view-available"
           role="button"
           tabIndex={0}

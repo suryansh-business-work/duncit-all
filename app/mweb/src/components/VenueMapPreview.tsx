@@ -3,6 +3,7 @@ import { Box, Stack } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { mapEmbedUrl, mapSearchUrl } from '../utils/mapEmbed';
 import { useTranslation } from '../i18n/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 
 interface Props {
   title?: string;
@@ -34,7 +35,7 @@ export default function VenueMapPreview({ title, parts, lat, lng }: Readonly<Pro
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
         allowFullScreen
-        sx={{ width: '100%', height: { xs: 240, sm: 280 }, border: 0, borderRadius: '18px', display: 'block', bgcolor: 'action.hover' }}
+        sx={{ width: '100%', height: { xs: 240, sm: 280 }, border: 0, borderRadius: `${radii.xs}px`, display: 'block', bgcolor: 'action.hover' }}
       />
       <DuncitButton
         data-testid="venue-map-preview-open-link"

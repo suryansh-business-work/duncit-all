@@ -176,6 +176,7 @@ export const venuePayload = (venue: AdminVenueDetail) => {
     venue_category: { ...venue.venue_category, __typename: 'VenueCategory' },
     venue_categories: venue.venue_categories.map((entry) => ({ ...entry, __typename: 'VenueCategory' })),
     bank_account: { ...venue.bank_account, __typename: 'VenueBankAccount' },
+    tax_profile: venue.tax_profile ? { ...venue.tax_profile, __typename: 'VenueTaxProfile' } : null,
     // A record built before booking offers reads Duncit's defaults (8 guests, 24 hours).
     offer_min_guests: venue.offer_min_guests ?? 8,
     offer_response_hours: venue.offer_response_hours ?? 24,

@@ -150,6 +150,16 @@ describe('ClubsPage', () => {
     expect(screen.getByText('Club 1')).toBeInTheDocument();
   });
 
+  it('lists the category chips by name, whatever order the server sends them in', async () => {
+    const reversed = { request: catMock.request, result: { data: { categories: [...categoriesData].reverse() } } };
+    setup([allClubsMock(noVars, [club('1')]), reversed, adMock()], <ClubsPage />);
+
+    const tennis = await screen.findByRole('button', { name: 'Tennis' });
+    const badminton = screen.getByRole('button', { name: 'Badminton' });
+
+    expect(badminton.compareDocumentPosition(tennis) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('filters clubs by the search input and shows the empty state', async () => {
     setup(
       [allClubsMock(noVars, [club('1'), club('2')]), catMock, adMock()],
@@ -235,5 +245,28 @@ describe('ClubsPage', () => {
     expect(await screen.findByText('Club 1')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Badminton' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Tennis' })).toBeInTheDocument();
+  });
+});
+
+describe('ClubsPage with sign-up interests', () => {
+  it("lists the clubs on the viewer's picks first, each half by name", async () => {
+    setup(
+      [
+        allClubsMock(noVars, [
+          club('1', { club_name: 'Alpha', matches_interests: false }),
+          club('2', { club_name: 'Zulu', matches_interests: true }),
+          club('3', { club_name: 'Mike', matches_interests: true }),
+        ]),
+        catMock,
+        adMock(),
+      ],
+      <ClubsPage />,
+    );
+    const mike = await screen.findByText('Mike');
+    const zulu = screen.getByText('Zulu');
+    const alpha = screen.getByText('Alpha');
+
+    expect(mike.compareDocumentPosition(zulu) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(zulu.compareDocumentPosition(alpha) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });

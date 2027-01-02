@@ -36,6 +36,14 @@ describe('SupportForm — rendering', () => {
     expect(screen.getByRole('button', { name: /send to support/i })).toBeInTheDocument();
   });
 
+  it('pins Send, with a failure beside it, inside the form it submits', () => {
+    renderForm({ errorMessage: 'Down' });
+    const bar = screen.getByTestId('ticket-send-bar');
+    expect(bar).toContainElement(screen.getByRole('button', { name: /send to support/i }));
+    expect(bar).toContainElement(screen.getByTestId('ticket-error'));
+    expect(screen.getByTestId('ticket-form')).toContainElement(bar);
+  });
+
   it('shows no email box to an account that has no address', () => {
     renderForm({});
     expect(screen.queryByLabelText(/^Email/i)).not.toBeInTheDocument();

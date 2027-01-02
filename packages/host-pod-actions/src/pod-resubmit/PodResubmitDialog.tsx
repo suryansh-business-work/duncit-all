@@ -1,6 +1,5 @@
-import { POD_COVER_CROP_KEY } from '@duncit/utils';
-import { useEffect, useMemo } from 'react';
-import { Controller, useForm, type Resolver } from 'react-hook-form';
+import { useEffect, useMemo, useState } from 'react';
+import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery } from '@apollo/client/react';
 import {
@@ -10,12 +9,12 @@ import {
   DialogContent,
   DialogTitle,
   Stack,
-  TextField,
 } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
+import { hasHiddenQuickError, quickStartValues, type QuickResubmit } from '@duncit/utils';
 import { useAskTranslation } from './ask-translation';
-import ResubmitOfferSection from './ResubmitOfferSection';
-import { VenueField } from './VenueSlotFields';
+import ResubmitFields from './ResubmitFields';
+import { bottomSheetSx } from './bottom-sheet';
 import {
   buildHostResubmitInput,
   buildPodResubmitModerationInput,
@@ -40,44 +39,60 @@ interface Props {
    * the points and the note — so a new offer is an edit of the last one.
    */
   offerPrefill?: VenueOfferPrefill;
+  /** Fast mode: a bottom sheet asking only for the venue, time and price. */
+  quick?: QuickResubmit;
 }
 
 /** Full edit + resubmission dialog for a venue-rejected pod: pick a different
  * venue or time, the spots from the venue's minimum, how the venue is paid and
  * what the host needs from it, update the details and send the offer again —
  * the same pod is reused, no new pod is created. */
-export default function PodResubmitDialog({ pod, onClose, onSaved, offerPrefill }: Readonly<Props>) {
-  const { labels, renderMediaField } = useHostPodActionsConfig();
+export default function PodResubmitDialog({ pod, onClose, onSaved, offerPrefill, quick }: Readonly<Props>) {
+  const { labels } = useHostPodActionsConfig();
   const { t } = useAskTranslation();
   // The terms as a value, so a parent that rebuilds the object each render
   // does not reset what the host has typed since.
   const prefillKey = offerPrefill ? JSON.stringify(offerPrefill) : '';
   const prefill = useMemo<VenueOfferPrefill | null>(() => (prefillKey ? JSON.parse(prefillKey) : null), [prefillKey]);
+  const fast = !!quick;
+  const startValues = useMemo(() => {
+    const values = podResubmitInitialValues(pod, prefill);
+    return fast ? quickStartValues(values) : values;
+  }, [pod, prefill, fast]);
+  const [more, setMore] = useState(false);
   const form = useForm<PodResubmitValues, unknown, PodResubmitValues>({
     resolver: zodResolver(buildPodResubmitSchema(labels, t)) as unknown as Resolver<PodResubmitValues, unknown, PodResubmitValues>,
-    defaultValues: podResubmitInitialValues(pod, prefill),
+    defaultValues: startValues,
   });
-  const { register, control, handleSubmit, reset, setValue, setError, formState: { errors } } = form;
+  const { handleSubmit, reset, setError } = form;
   const venuesQ = useQuery<{ publicVenues: ResubmitVenueOption[] }>(RESUBMIT_VENUES, { skip: !pod });
   const [resubmit, resubmitState] = useMutation<{ hostResubmitPod: { id: string } }>(HOST_RESUBMIT_POD);
   const check = useContentCheck(setError);
   const busy = resubmitState.loading || check.checking;
 
   useEffect(() => {
-    reset(podResubmitInitialValues(pod, prefill));
+    reset(startValues);
+    setMore(false);
     check.clear();
     // `check.clear` is a fresh closure each render; re-seeding is keyed on the pod and its prefill.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pod, prefill, reset]);
+  }, [startValues, reset]);
 
-  const submit = handleSubmit(async (values) => {
-    // The resubmitted copy is screened like any other edit — a rejected pod is
-    // exactly where a host is most tempted to rewrite the details.
-    const sent = await check.run(buildPodResubmitModerationInput(values), () =>
-      resubmit({ variables: { pod_doc_id: pod?.id, input: buildHostResubmitInput(values) } }),
-    );
-    if (sent) onSaved();
-  });
+  const submit = handleSubmit(
+    async (values) => {
+      // The resubmitted copy is screened like any other edit — a rejected pod is
+      // exactly where a host is most tempted to rewrite the details.
+      const sent = await check.run(buildPodResubmitModerationInput(values), async () => {
+        const input = buildHostResubmitInput(values);
+        await quick?.beforeSend?.(input);
+        await resubmit({ variables: { pod_doc_id: pod?.id, input } });
+      });
+      if (sent) onSaved();
+    },
+    // A fault in a folded field would otherwise stop the send with nothing to see.
+    (errors) => setMore((open) => open || hasHiddenQuickError(errors)),
+  );
+  const venues = (venuesQ.data?.publicVenues ?? []).filter((venue) => venue.id !== quick?.excludeVenueId);
 
   return (
     <Dialog
@@ -85,9 +100,10 @@ export default function PodResubmitDialog({ pod, onClose, onSaved, offerPrefill 
       onClose={onClose}
       fullWidth
       maxWidth="sm"
+      sx={fast ? bottomSheetSx : undefined}
       data-testid="pod-resubmit-dialog"
     >
-      <DialogTitle sx={{ fontWeight: 700 }}>{labels.resubmitTitle}</DialogTitle>
+      <DialogTitle sx={{ fontWeight: 700 }}>{quick?.title ?? labels.resubmitTitle}</DialogTitle>
       <DialogContent dividers>
         <Stack
           component="form"
@@ -97,60 +113,14 @@ export default function PodResubmitDialog({ pod, onClose, onSaved, offerPrefill 
           sx={{ pt: 0.5 }}
         >
           <Alert severity="info" data-testid="pod-resubmit-hint">
-            {labels.resubmitHint}
+            {quick?.hint ?? labels.resubmitHint}
           </Alert>
-          <TextField
-            label={labels.fieldTitle}
-            required
-            fullWidth
-            data-testid="pod-resubmit-title"
-            {...register('pod_title')}
-            error={!!errors.pod_title}
-            helperText={errors.pod_title?.message}
-          />
-          <TextField
-            label={labels.fieldDescription}
-            required
-            fullWidth
-            multiline
-            minRows={4}
-            data-testid="pod-resubmit-description"
-            {...register('pod_description')}
-            error={!!errors.pod_description}
-            helperText={errors.pod_description?.message}
-          />
-          <Controller
-            control={control}
-            name="venue_id"
-            render={({ field, fieldState }) => (
-              <VenueField
-                venues={venuesQ.data?.publicVenues ?? []}
-                value={field.value}
-                error={fieldState.error?.message}
-                onChange={(next) => {
-                  field.onChange(next);
-                  // The window and the space belonged to the venue the host moved away from.
-                  setValue('offer_start', '');
-                  setValue('offer_end', '');
-                  setValue('space_label', '');
-                }}
-              />
-            )}
-          />
-          <ResubmitOfferSection form={form} />
-          <Controller
-            control={control}
-            name="media_text"
-            render={({ field, fieldState }) =>
-              renderMediaField({
-                value: field.value,
-                onChange: field.onChange,
-                error: fieldState.error?.message,
-                label: labels.fieldMedia,
-                cropKey: POD_COVER_CROP_KEY,
-              })
-            }
-          />
+          <ResubmitFields form={form} venues={venues} folded={fast && !more} keepWindow={quick?.keepWindow} />
+          {fast && !more && (
+            <DuncitButton onClick={() => setMore(true)} data-testid="pod-resubmit-more" sx={{ alignSelf: 'flex-start' }}>
+              {quick.moreLabel}
+            </DuncitButton>
+          )}
           <ContentCheckAlert violations={check.blocked} title={labels.contentCheck} />
           {check.failure && (
             <Alert severity="error" data-testid="pod-resubmit-check-failure">
@@ -171,7 +141,7 @@ export default function PodResubmitDialog({ pod, onClose, onSaved, offerPrefill 
           data-testid="pod-resubmit-save"
           sx={{ borderRadius: 999, fontWeight: 700 }}
         >
-          {busy ? labels.resubmitting : labels.resubmitCta}
+          {busy ? labels.resubmitting : (quick?.cta ?? labels.resubmitCta)}
         </DuncitButton>
       </DialogActions>
     </Dialog>

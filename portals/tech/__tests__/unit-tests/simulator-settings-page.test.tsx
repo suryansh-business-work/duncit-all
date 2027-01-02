@@ -202,6 +202,13 @@ describe('applications', () => {
     await rowOf();
     fireEvent.click(screen.getByRole('button', { name: 'Add application' }));
     const dialog = await screen.findByRole('dialog', { name: 'Add an application' });
+    expect(within(dialog).getByLabelText(/^Name/)).toHaveAccessibleDescription('How this application is listed in the simulator.');
+    expect(within(dialog).getByRole('switch', { name: 'Recording allowed' })).toHaveAccessibleDescription('When off, sessions in this application cannot be recorded.');
+    expect(within(dialog).getByRole('switch', { name: 'AI may operate it' })).toHaveAccessibleDescription('When off, only manual sessions can be started here.');
+    expect(within(dialog).getByText('Whether this is an app, a portal or a website.')).toBeInTheDocument();
+    expect(within(dialog).getByText('A production session has to be confirmed first and is read-only unless changes are allowed.')).toBeInTheDocument();
+    expect(within(dialog).getByText('How people sign in here. Only saved accounts of these kinds can be used.')).toBeInTheDocument();
+    expect(within(dialog).getByText('For your team. It changes nothing in a session.')).toBeInTheDocument();
     type(within(dialog).getByLabelText(/^Name/), 'Partners');
     type(within(dialog).getByLabelText(/^Key/), 'partners');
     type(within(dialog).getByLabelText(/^Address/), 'https://staging.partners.duncit.com');

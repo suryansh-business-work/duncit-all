@@ -37,9 +37,9 @@ function TriggerFields({ index, def }: Readonly<Pick<Props, 'index' | 'def'>>) {
   if (triggers.length < 2 && triggers[0] !== 'EXIT_INTENT') return null;
   return (
     <Box sx={ROW}>
-      <RhfSelect control={control} name={`components.${index}.trigger`} size="small" label={t('marketing.websiteExperience.rule.trigger')} options={optionsOf(triggers, TRIGGER_LABEL, t)} disabled={triggers.length < 2} />
-      {trigger === 'DELAY' && <NumberField name={`components.${index}.delay_seconds`} label={t('marketing.websiteExperience.rule.delay')} range={LIMITS.delay} />}
-      {trigger === 'SCROLL' && <NumberField name={`components.${index}.scroll_percent`} label={t('marketing.websiteExperience.rule.scroll')} range={LIMITS.scroll} />}
+      <RhfSelect control={control} name={`components.${index}.trigger`} size="small" label={t('marketing.websiteExperience.rule.trigger')} hint={t('marketing.websiteExperience.rule.triggerHint')} options={optionsOf(triggers, TRIGGER_LABEL, t)} disabled={triggers.length < 2} />
+      {trigger === 'DELAY' && <NumberField name={`components.${index}.delay_seconds`} label={t('marketing.websiteExperience.rule.delay')} hint={t('marketing.websiteExperience.rule.delayHint')} range={LIMITS.delay} />}
+      {trigger === 'SCROLL' && <NumberField name={`components.${index}.scroll_percent`} label={t('marketing.websiteExperience.rule.scroll')} hint={t('marketing.websiteExperience.rule.scrollHint')} range={LIMITS.scroll} />}
     </Box>
   );
 }
@@ -51,8 +51,8 @@ function FrequencyFields({ index }: Readonly<Pick<Props, 'index'>>) {
   const frequency = useWatch({ control, name: `components.${index}.frequency` });
   return (
     <Box sx={ROW}>
-      <RhfSelect control={control} name={`components.${index}.frequency`} size="small" label={t('marketing.websiteExperience.rule.frequency')} options={optionsOf(FREQUENCIES, FREQUENCY_LABEL, t)} />
-      {frequency === 'ONCE_PER_PERIOD' && <NumberField name={`components.${index}.frequency_hours`} label={t('marketing.websiteExperience.rule.hours')} range={LIMITS.hours} />}
+      <RhfSelect control={control} name={`components.${index}.frequency`} size="small" label={t('marketing.websiteExperience.rule.frequency')} hint={t('marketing.websiteExperience.rule.frequencyHint')} options={optionsOf(FREQUENCIES, FREQUENCY_LABEL, t)} />
+      {frequency === 'ONCE_PER_PERIOD' && <NumberField name={`components.${index}.frequency_hours`} label={t('marketing.websiteExperience.rule.hours')} hint={t('marketing.websiteExperience.rule.hoursHint')} range={LIMITS.hours} />}
       <NumberField name={`components.${index}.max_views`} label={t('marketing.websiteExperience.rule.maxViews')} hint={t('marketing.websiteExperience.rule.maxViewsHint')} range={LIMITS.views} />
     </Box>
   );
@@ -72,9 +72,9 @@ function CloseFields({ index, def }: Readonly<Pick<Props, 'index' | 'def'>>) {
           {t('marketing.websiteExperience.rule.dialogCloses')}
         </Typography>
       ) : (
-        <RhfSwitch control={control} name={`components.${index}.dismissible`} label={t('marketing.websiteExperience.rule.dismissible')} />
+        <RhfSwitch control={control} name={`components.${index}.dismissible`} label={t('marketing.websiteExperience.rule.dismissible')} hint={t('marketing.websiteExperience.rule.dismissibleHint')} />
       )}
-      {(dialog || dismissible) && <NumberField name={`components.${index}.dismiss_hours`} label={t('marketing.websiteExperience.rule.dismissHours')} range={LIMITS.hours} />}
+      {(dialog || dismissible) && <NumberField name={`components.${index}.dismiss_hours`} label={t('marketing.websiteExperience.rule.dismissHours')} hint={t('marketing.websiteExperience.rule.dismissHoursHint')} range={LIMITS.hours} />}
     </Box>
   );
 }

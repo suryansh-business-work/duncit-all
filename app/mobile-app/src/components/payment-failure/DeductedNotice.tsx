@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Text, YStack } from 'tamagui';
 import { logs } from '@duncit/logs';
 
+import { NoticeCard } from '@/components/attendance/NoticeCard';
 import { MobileRefundDaysDocument } from '@/graphql/checkout';
 import { useTranslation } from '@/hooks/useTranslation';
 import { graphqlRequest } from '@/services/graphql.client';
@@ -28,12 +28,14 @@ export function DeductedNotice() {
   }, []);
 
   return (
-    <YStack padding={12} borderRadius={16} backgroundColor="$soft" testID="payment-deducted-notice">
-      <Text fontSize={13} color="$color">
-        {days
+    <NoticeCard
+      testID="payment-deducted-notice"
+      tone="note"
+      title={
+        days
           ? t('mweb.payment.deductedNoticeDays', { count: days })
-          : t('mweb.payment.deductedNotice')}
-      </Text>
-    </YStack>
+          : t('mweb.payment.deductedNotice')
+      }
+    />
   );
 }

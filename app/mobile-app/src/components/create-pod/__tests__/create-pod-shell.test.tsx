@@ -11,7 +11,7 @@ import { UI_MOTION } from '@/components/ui-standard';
 import { renderWithProviders } from '@/utils/test-utils';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import { firstStepWithError } from '@/components/create-pod/CreatePodStepper/useStepGate';
+import { firstScreenWithError } from '@/components/create-pod/CreatePodStepper/useStepGate';
 import { FreeAcceptCheckbox } from '@/components/create-pod/free-arrangement/FreeAcceptCheckbox';
 import { PodProductsField } from '@/components/create-pod/product-picker/PodProductsField';
 import { PodModeField } from '@/components/create-pod/steps/PodModeField';
@@ -347,11 +347,15 @@ describe('StepperLayout with an error registry', () => {
   });
 });
 
-describe('firstStepWithError', () => {
-  it('names the earliest step holding an error, else the fallback', () => {
-    expect(firstStepWithError({ pod_title: { type: 'x' }, club_id: { type: 'x' } }, 3)).toBe(1);
-    expect(firstStepWithError({ host_category_key: { type: 'x' } }, 3)).toBe(0);
-    expect(firstStepWithError({}, 2)).toBe(2);
+describe('firstScreenWithError', () => {
+  it('names the earliest screen holding an error, else the fallback', () => {
+    const error = { type: 'x' };
+    expect(firstScreenWithError({ pod_title: error, club_id: error }, 'review')).toBe('place');
+    expect(firstScreenWithError({ host_category_key: error }, 'review')).toBe('category');
+    expect(firstScreenWithError({}, 'offer')).toBe('offer');
+    // The free reason is asked beside a free venue offer, else under the ticket.
+    expect(firstScreenWithError({ free_reason: error }, 'review', true)).toBe('offer');
+    expect(firstScreenWithError({ free_reason: error }, 'review')).toBe('ticket');
   });
 });
 

@@ -34,7 +34,7 @@ export function AttendeeAvatar({ uri, name, size }: Readonly<Props>) {
       justifyContent="center"
       backgroundColor="$soft"
     >
-      <Text fontSize={size / 2.6} fontWeight="600" color="$muted">
+      <Text fontSize={size / 2.6} fontWeight="600" color="$primary">
         {(name.slice(0, 1) || '?').toUpperCase()}
       </Text>
     </YStack>

@@ -224,7 +224,8 @@ top; the host page additionally shows a **Category** filter.
   sub-categories **this host is approved in** (read through
   `MY_HOST_CATEGORIES_FOR_AUTO_POD`) with an "All my categories" option
   (`''`). A host approved in nothing sees the select disabled with
-  `labels.noHostCategories`.
+  `labels.noHostCategories`. `variant="pill"` (mWeb) draws the same choices as
+  a pill that opens a menu, beside the queue's city pill.
 
 ```tsx
 import { AutoPodCategoryFilter } from '@duncit/auto-pods';
@@ -234,6 +235,7 @@ import { AutoPodCategoryFilter } from '@duncit/auto-pods';
   onChange={setSubCategoryId}
   labels={labels}
   size="small"
+  variant="pill"
 />;
 ```
 
@@ -291,6 +293,9 @@ Every details sheet wears the offer's mode — `labels.modePhysical` /
 physical one on three. The template carries no price: until a host has set the
 ticket price and spots (`autoPodPriced(row)` in `@duncit/utils`) the sheet says
 `labels.pricedByHost` where the two figures would be, rather than "₹0".
+
+Both claim dialogs take `stacked` (mWeb): the claim button on top across the width with
+Cancel under it, as the native claim sheets draw them. The consoles keep the side-by-side row.
 
 `HostClaimDialog` **requires** `locationId` — the city selected at the top of
 the host's page (`''` when none) — and takes an optional `locationLabel` for

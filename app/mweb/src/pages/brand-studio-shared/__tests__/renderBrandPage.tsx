@@ -19,7 +19,7 @@ function Where() {
 /** A brand page in mWeb's own words, answered operation by operation; `where` shows the address. */
 export function renderBrandPage(
   page: ReactElement,
-  { path, route, answers }: { path: string; route: string; answers: Readonly<Record<string, ScriptedAnswer>> },
+  { path, route, answers }: { path: string; route: string | { pathname: string; state?: unknown }; answers: Readonly<Record<string, ScriptedAnswer>> },
 ) {
   const sent: SentOperation[] = [];
   render(

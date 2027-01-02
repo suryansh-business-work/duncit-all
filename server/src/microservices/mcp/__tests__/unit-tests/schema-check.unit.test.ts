@@ -124,6 +124,24 @@ describe('checkArguments — required fields', () => {
   });
 });
 
+describe('checkArguments — a required text that may be empty', () => {
+  const schema: ToolInputSchema = {
+    type: 'object',
+    required: ['image_url'],
+    properties: { image_url: { type: 'string', minLength: 0 } },
+  };
+
+  it('accepts an empty or spaces-only value where the schema says minLength 0, since that clears it', () => {
+    expect(checkArguments(schema, { image_url: '' }, true)).toEqual([]);
+    expect(checkArguments(schema, { image_url: '  ' }, true)).toEqual([]);
+  });
+
+  it('still wants the field itself', () => {
+    expect(paths(checkArguments(schema, {}, true))).toEqual(['missing:image_url']);
+    expect(paths(checkArguments(schema, { image_url: null }, true))).toEqual(['missing:image_url']);
+  });
+});
+
 describe('checkArguments — types, enums, lengths and ranges', () => {
   it.each([
     ['text given a number', { name: 7 }, 'type:input.name', 'input.name must be text.'],

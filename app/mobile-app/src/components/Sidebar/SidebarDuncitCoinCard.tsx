@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { Skeleton } from '@/components/Skeleton';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -26,7 +27,7 @@ export function SidebarDuncitCoinCard({
   const pending = isLoading && !balance;
 
   return (
-    <YStack paddingHorizontal={16} paddingBottom={12}>
+    <YStack paddingHorizontal={spacing.screen} paddingBottom={12}>
       <SurfaceCard
         testID="sidebar-duncit-coin"
         role="button"

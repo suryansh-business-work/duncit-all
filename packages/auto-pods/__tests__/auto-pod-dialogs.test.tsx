@@ -663,3 +663,20 @@ describe('an enrolment pressed before the row arrived', () => {
     expect(onClaimed).not.toHaveBeenCalled();
   });
 });
+
+describe('claim dialog answers', () => {
+  const buttons = () => screen.getAllByRole('button').map((button) => button.getAttribute('data-testid'));
+
+  it.each([
+    ['club', <ClubClaimDialog key="club" row={null} subCategoryId={null} labels={labels} open stacked onClose={vi.fn()} onClaimed={vi.fn()} formatWhen={String} />],
+    ['host', <HostClaimDialog key="host" row={null} labels={labels} open stacked locationId="" onClose={vi.fn()} onAssigned={vi.fn()} formatWhen={String} formatMoney={String} />],
+  ])('stack the %s claim over Cancel in the member look', (role, dialog) => {
+    render(
+      <MockedProvider>
+        {dialog}
+      </MockedProvider>,
+    );
+    const ids = buttons().filter((id) => id?.startsWith(`auto-pod-${role}-claim-`));
+    expect(ids).toEqual([`auto-pod-${role}-claim-confirm`, `auto-pod-${role}-claim-dismiss`]);
+  });
+});

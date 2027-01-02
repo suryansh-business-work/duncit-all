@@ -29,7 +29,7 @@ export default function VenueDocsSection({ docs, setDocs, s2, setS2, errors }: R
   }
   return (
     <Stack spacing={2}>
-      <Stack spacing={1.75}>
+      <Stack spacing={2}>
         {err('step2.documents') && <FormHelperText error>{err('step2.documents')}</FormHelperText>}
         {docs.map((d, i) => {
           const rowKey = rowKeys.current.keys[i];
@@ -39,7 +39,7 @@ export default function VenueDocsSection({ docs, setDocs, s2, setS2, errors }: R
             sx={{
               display: 'grid',
               gridTemplateColumns: { xs: '1fr', sm: '180px minmax(0, 1fr) auto' },
-              columnGap: 1.25,
+              columnGap: 1.5,
               rowGap: 1,
               alignItems: 'flex-start',
             }}

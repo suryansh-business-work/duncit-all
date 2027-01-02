@@ -28,7 +28,7 @@ function UrlBox({ url }: Readonly<{ url: string }>) {
   return (
     <Box
       component="code"
-      sx={{ display: 'block', px: 1, py: 0.75, bgcolor: 'action.hover', borderRadius: 1, overflowWrap: 'anywhere', fontSize: (theme) => theme.typography.caption.fontSize }}
+      sx={{ display: 'block', px: 1, py: 1, bgcolor: 'action.hover', borderRadius: 1, overflowWrap: 'anywhere', fontSize: (theme) => theme.typography.caption.fontSize }}
     >
       {url}
     </Box>

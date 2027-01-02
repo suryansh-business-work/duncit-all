@@ -120,6 +120,14 @@ describe('DocumentsSection — GSTIN rule', () => {
 });
 
 describe('DocumentsSection — optional tax ids', () => {
+  it('asks for the documents first, then the tax ids', () => {
+    mount({ mode: 'register' });
+
+    const add = screen.getByTestId('register-venue-add-document');
+    const gstin = screen.getByTestId('register-venue-has_gstin');
+    expect(add.compareDocumentPosition(gstin) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('hides each number until its switch is turned on', async () => {
     mount({ mode: 'register' });
     expect(screen.queryByLabelText(GSTIN_LABEL)).toBeNull();

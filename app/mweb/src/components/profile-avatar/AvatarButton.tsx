@@ -39,6 +39,7 @@ export default function AvatarButton({
   const label = hasStory
     ? t('mweb.profileAvatar.viewYourStory')
     : t('mweb.profileAvatar.profilePhoto');
+  const badge = Math.round(size * 0.32);
 
   return (
     <Box sx={{ position: 'relative', width: size + 8, height: size + 8 }}>
@@ -80,14 +81,23 @@ export default function AvatarButton({
           onClick={(e) => onEdit(e.currentTarget)}
           sx={{
             position: 'absolute',
-            right: -2,
-            bottom: -2,
+            // The box is 8px wider than the photo, for the story ring.
+            right: 8,
+            bottom: 8,
+            width: badge,
+            height: badge,
+            minWidth: badge,
+            minHeight: `${badge}px !important`,
+            p: 0,
+            color: 'primary.main',
             bgcolor: 'background.paper',
-            boxShadow: 'var(--duncit-card-shadow)',
+            boxShadow: 3,
             '&:hover': { bgcolor: 'background.paper' },
+            // The disc is small; the touch area stays 44px.
+            '&::after': { content: '""', position: 'absolute', inset: (44 - badge) / -2 },
           }}
         >
-          {saving ? <CircularProgress size={16} /> : <PhotoCameraIcon fontSize="small" />}
+          {saving ? <CircularProgress size={badge / 2} /> : <PhotoCameraIcon sx={{ fontSize: badge / 2 }} />}
         </DuncitIconButton>
       </Tooltip>
     </Box>

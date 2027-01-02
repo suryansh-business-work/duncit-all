@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { StackScreen } from '@/components/StackScreen';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -31,7 +32,11 @@ function PodRequestsScreen({ side, testID, venueId, header }: Readonly<Props>) {
     <StackScreen title={t('mweb.studioNav.podRequests')} testID={testID}>
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48,
+        }}
       >
         <YStack gap={16}>
           {header}

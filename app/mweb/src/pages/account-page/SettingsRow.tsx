@@ -14,6 +14,8 @@ export interface SettingsRowProps {
   to?: string;
   /** What sits at the row's end: a switch, a chip, a value. */
   right?: ReactNode;
+  /** `right` already says how the row ends, so no chevron follows it. */
+  noChevron?: boolean;
   tone?: 'accent' | 'danger';
 }
 
@@ -25,7 +27,7 @@ const ROW_SX = {
   width: '100%',
   minHeight: 64,
   px: 2,
-  py: 1.25,
+  py: 1,
   textAlign: 'left',
 } as const;
 
@@ -40,9 +42,10 @@ export default function SettingsRow({
   to,
   right,
   tone = 'accent',
+  noChevron = false,
 }: Readonly<SettingsRowProps>) {
   const danger = tone === 'danger';
-  const chevron = (onClick || to) && !danger;
+  const chevron = (onClick || to) && !danger && !noChevron;
   const body = (
     <>
       <Box aria-hidden sx={{ display: 'flex', color: danger ? 'error.main' : 'primary.main' }}>

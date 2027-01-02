@@ -80,7 +80,7 @@ export function ChallengeBallots({ challenge, tool, onChanged }: Readonly<Props>
     );
   }
   return (
-    <SurfaceCard gap={10} testID={`challenge-ballot-${tool.instance_id}`}>
+    <SurfaceCard gap={8} testID={`challenge-ballot-${tool.instance_id}`}>
       <XStack alignItems="center" gap={8}>
         <MaterialIcons name="how-to-vote" size={20} color={colors.primary} />
         <Text fontSize={16} fontWeight="700" color="$color" role="heading">
@@ -106,11 +106,11 @@ export function ChallengeBallots({ challenge, tool, onChanged }: Readonly<Props>
           );
         }
         return (
-          <YStack key={c.competitor_id} gap={6}>
+          <YStack key={c.competitor_id} gap={8}>
             <Text fontSize={14} fontWeight="600" color="$color">
               {c.name}
             </Text>
-            <XStack gap={6} flexWrap="wrap" role="radiogroup" aria-label={c.name}>
+            <XStack gap={8} flexWrap="wrap" role="radiogroup" aria-label={c.name}>
               {Array.from({ length: scaleMax }, (_, i) => i + 1).map((value) => (
                 <MediumToggle
                   key={value}

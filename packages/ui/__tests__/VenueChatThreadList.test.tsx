@@ -42,6 +42,23 @@ describe('VenueChatThreadList', () => {
     expect(onOpen).toHaveBeenCalledWith('p1');
   });
 
+  it('names a row by the host when asked, with the pod leading the line under it', () => {
+    render(
+      <VenueChatThreadList
+        rows={[row(), row({ pod_id: 'p2', pod_title: 'Open Mic', host_name: '' })]}
+        onOpen={vi.fn()}
+        labels={labels}
+        formatWhen={formatWhen}
+        titleBy="host"
+      />
+    );
+    expect(screen.getByText('Asha')).toBeInTheDocument();
+    expect(screen.getByText('Board Game Night · See you at 7')).toBeInTheDocument();
+    // A host not on record leaves the pod to name the row, once.
+    expect(screen.getByText('Open Mic')).toBeInTheDocument();
+    expect(screen.getByText('See you at 7')).toBeInTheDocument();
+  });
+
   it('marks unread threads with their count, and reads a photo as the caller’s word', () => {
     render(
       <VenueChatThreadList

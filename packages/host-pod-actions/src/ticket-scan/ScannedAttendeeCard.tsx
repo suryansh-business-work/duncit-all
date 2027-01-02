@@ -34,7 +34,7 @@ function DetailRow({ icon, value, href }: Readonly<RowProps>) {
     <Stack direction="row" spacing={1} sx={{
       alignItems: "flex-start"
     }}>
-      <Box sx={{ color: 'text.secondary', display: 'flex', pt: 0.25 }}>{icon}</Box>
+      <Box sx={{ color: 'text.secondary', display: 'flex', pt: 0.5 }}>{icon}</Box>
       {href ? (
         <Box component="a" href={href} sx={{ color: 'accent.main', textDecoration: 'none' }}>
           {text}
@@ -99,7 +99,7 @@ export default function ScannedAttendeeCard({
           </Typography>
           <Stack
             direction="row"
-            spacing={0.75}
+            spacing={1}
             useFlexGap
             sx={{
               flexWrap: "wrap",
@@ -118,7 +118,7 @@ export default function ScannedAttendeeCard({
         data-testid="scan-party-size"
         sx={{
           alignItems: "center",
-          p: 1.25,
+          p: 1.5,
           borderRadius: '16px',
           border: '2px solid',
           borderColor: 'primary.main',

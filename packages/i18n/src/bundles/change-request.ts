@@ -84,6 +84,7 @@ export const CHANGE_REQUEST_BUNDLE: NestedCatalogue = {
     attendees: 'Attendees',
     pointsDeducted: 'Health points',
     offeredTo: 'Offered to',
+    nobodyYet: 'Nobody yet',
     slot: 'Slot',
     reason: 'Reason',
     noReason: 'No reason given',

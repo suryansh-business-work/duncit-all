@@ -98,6 +98,8 @@ describe('ReelSettingsSection', () => {
     expect(spec).toMatchObject({ aspect: 'SQUARE', width: 1080, height: 1080, voiceover: { volume: 1 } });
     pick(container, 'watermark_asset_id', 'logo');
     expect(await screen.findByTestId('reel-settings-watermark-width')).toBeInTheDocument();
+    expect(screen.getByTestId('reel-settings-watermark-width')).toHaveAccessibleDescription('How wide the watermark is drawn on the video.');
+    expect(screen.getByTestId('reel-settings-voiceover-volume')).toHaveAccessibleDescription('From 0, which is silent, to 100.');
     expect(spec.brand.watermark_asset_id).toBe('logo');
     // Only pictures are offered: the clip is not a watermark.
     expect(container.querySelector('input[name="watermark_asset_id"]')).toHaveValue('logo');

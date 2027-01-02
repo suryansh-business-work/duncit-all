@@ -51,7 +51,7 @@ export default function ApplicationDetailsDialog({ application, onClose, onUpdat
         </Stack>
       </DialogTitle>
       <DialogContent dividers>
-        <Stack spacing={1.25}>
+        <Stack spacing={1.5}>
           <Row label={t('shell.common.name')} value={application.name} />
           <Row label={t('shell.common.email')} value={<Link href={`mailto:${application.email}`}>{application.email}</Link>} />
           <Row

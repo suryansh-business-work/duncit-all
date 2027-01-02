@@ -11,7 +11,7 @@ import BrandFontLoader from './components/BrandFontLoader';
 import { useComingSoonPage } from './components/city-launch/useComingSoonPage';
 import OpenInAppBanner from './components/OpenInAppBanner';
 import { ConsentHost } from './components/consent';
-import SplashScreen from './components/SplashScreen';
+import BootSplash from './components/splash/BootSplash';
 import OfflineBanner from './components/OfflineBanner';
 import ErrorBoundary from './components/ErrorBoundary';
 import { ConfirmProvider } from '@duncit/dialogs';
@@ -22,10 +22,18 @@ import AppPopupDialog from './components/app-popup';
 import AiLimitHost from './components/AiLimitHost';
 import DeletionNoticeDialog from './components/DeletionNoticeDialog';
 import ChatNewAlerts from './components/chat-state/ChatNewAlerts';
+import VenueRequestToast from './components/venue-request-toast';
+import { VENUE_TOAST_ROOM } from './components/venue-request-toast/toastRoom';
 import AppRoutes from './app/AppRoutes';
 import RouteFallback from './app/RouteFallback';
 import { AppLocationProvider } from './app/AppLocationContext';
-import { APP_SHELL_MAX_WIDTH, MAIN_CONTENT_ID, bottomNavReserve, isFullHeightRoute, isHostCreatePodRoute, ownsScreen, pageKey } from './app/appLayout';
+import { AIRY } from './components/ui-standard/layout';
+import {
+  APP_SHELL_MAX_WIDTH, MAIN_CONTENT_ID, bottomNavReserve, isFullHeightRoute, isHostCreatePodRoute,
+  isPodShopRoute,
+  ownsScreen, pageKey,
+  pageTopPadding,
+} from './app/appLayout';
 import { useActivePing } from './app/useActivePing';
 import { useClickstreamTracking } from './app/useClickstreamTracking';
 import { useHapticFeedback } from './app/useHapticFeedback';
@@ -53,24 +61,13 @@ export default function App() {
   // resolves to the same route, so normalise before comparing.
   const isMenu = location.pathname === '/menu' || location.pathname === '/menu/';
   const bare = ownsScreen(location.pathname);
+  // The menu and the Pod Shop screens draw to the edges: no page gutter.
+  const edgeToEdge = isMenu || isPodShopRoute(location.pathname);
   const showAppHeader = isAuthed && !bare;
   const comingSoon = useComingSoonPage(locationId);
   const showBottomNav = isAuthed && !isSignupSurvey && !bare && !comingSoon && !isHostCreatePodRoute(location.pathname);
   const navPadBottom = bottomNavReserve(showBottomNav, location.pathname);
-  const contentPadBottom = fullBleed ? 0 : `calc(${navPadBottom} + ${APP_BANNER_CONTENT_OFFSET})`;
-
-  const [splashOpen, setSplashOpen] = useState(
-    () => globalThis.window !== undefined && !sessionStorage.getItem('duncit_splash_shown')
-  );
-
-  useEffect(() => {
-    if (!splashOpen) return;
-    const timer = globalThis.setTimeout(() => {
-      sessionStorage.setItem('duncit_splash_shown', '1');
-      setSplashOpen(false);
-    }, 2200);
-    return () => globalThis.clearTimeout(timer);
-  }, [splashOpen]);
+  const contentPadBottom = fullBleed ? 0 : `calc(${navPadBottom} + ${APP_BANNER_CONTENT_OFFSET} + ${VENUE_TOAST_ROOM})`;
 
   const mainRef = useRef<HTMLElement>(null);
   useRouteFocus(mainRef);
@@ -104,7 +101,7 @@ export default function App() {
       } : undefined}
     >
       <SkipLink />
-      {splashOpen && <SplashScreen />}
+      <BootSplash />
       <OfflineBanner />
       {showAppHeader && (
         <AppHeader
@@ -129,8 +126,8 @@ export default function App() {
           // The menu keeps the gutters at 0 (edge-to-edge, like the drawer it
           // replaced and like its native twin) but still scrolls, so it cannot
           // ride the `fullBleed` flag — that also hides the overflow.
-          // 16px page gutter at every width — the native tab screens' own.
-          px: fullBleed || isMenu ? 0 : 2,
+                    // The one page gutter (`spacing.screen`) at every width; pages add none of their own.
+                    px: fullBleed || edgeToEdge ? 0 : AIRY.gutter,
           ...(isAuthed && {
             flex: 1,
             minHeight: 0,
@@ -139,8 +136,10 @@ export default function App() {
             overflowY: fullBleed ? 'hidden' : 'auto',
             scrollPaddingBottom: showBottomNav ? navPadBottom : undefined,
           }),
-          py: fullBleed || isMenu ? 0 : 2,
-          pb: fullBleed || isMenu || isFullHeightRoute(location.pathname) ? 0 : 2,
+                    pt: fullBleed || edgeToEdge
+                        ? 0 : pageTopPadding(location.pathname),
+          pb: fullBleed ||
+                      edgeToEdge || isFullHeightRoute(location.pathname) ? 0 : 2,
         }}
       >
         <RouteScroll />
@@ -187,7 +186,8 @@ export default function App() {
       {isAuthed && <AppPopupDialog />}
       {isAuthed && <DeletionNoticeDialog />}
       {isAuthed && <ChatNewAlerts />}
-      {isAuthed && <AiLimitHost />}
+      {isAuthed && <VenueRequestToast />}
+                {isAuthed && <AiLimitHost />}
       <OpenInAppBanner />
       <ConsentHost isAuthed={isAuthed} />
       <BrandFontLoader />

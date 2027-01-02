@@ -69,7 +69,7 @@ export function ChallengeJudgeSheet({ challenge, tool, onChanged }: Readonly<Pro
   });
 
   return (
-    <SurfaceCard gap={10} testID={`challenge-judge-${tool.instance_id}`}>
+    <SurfaceCard gap={8} testID={`challenge-judge-${tool.instance_id}`}>
       <XStack alignItems="center" gap={8}>
         <MaterialIcons name="gavel" size={20} color={colors.primary} />
         <Text fontSize={16} fontWeight="700" color="$color" role="heading">
@@ -82,7 +82,7 @@ export function ChallengeJudgeSheet({ challenge, tool, onChanged }: Readonly<Pro
         name="candidate_id"
         render={({ field }) => (
           <XStack
-            gap={6}
+            gap={8}
             flexWrap="wrap"
             role="radiogroup"
             aria-label={t('mweb.challenge.judgeCompetitor')}

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Box, Stack, Typography } from '@mui/material';
 import HelpOutlineRoundedIcon from '@mui/icons-material/HelpOutlineRounded';
+import { radii } from '@duncit/auth-tokens';
 import { howToBook, type BookingQuestion } from '@duncit/utils';
 import heroPhoto from '../../assets/home/host.jpg';
 import PageHeader from '../../components/PageHeader';
@@ -18,14 +19,15 @@ export default function HowToBookPage() {
   const guide = howToBook(t);
 
   return (
-    <Stack data-testid="how-to-book-page" spacing={2.5} sx={{ maxWidth: 720, mx: 'auto', px: 2, pb: 4 }}>
+    <Stack data-testid="how-to-book-page" spacing={2.5} sx={{ maxWidth: 720, mx: 'auto', pb: 4 }}>
       <PageHeader testId="how-to-book-header" title={t('mweb.howToBook.title')} onBack={() => navigate(-1)} />
       {/* Decoration: the steps under it say everything. */}
       <Box
         component="img"
         src={heroPhoto}
         alt=""
-        sx={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'cover', objectPosition: 'center 55%', borderRadius: '24px' }}
+        sx={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'cover', objectPosition: 'center 55%', borderRadius: `${radii.xs}px`,
+        }}
       />
       <BookingSteps steps={guide.steps} />
       <SectionHeader testId="how-to-book-questions" title={t('mweb.howToBook.questions')} />

@@ -1,13 +1,12 @@
-import { Fragment, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import type { PodAuditLog } from '@duncit/utils';
 
-import { Field } from '@/components/Field';
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
 import { LoadMoreButton } from '@/components/club-admin/LoadMoreButton';
-import { RowDivider } from '@/components/club-admin/NavRow';
 import { toPodAuditLog } from '@/components/club-admin/audit-log';
 import { AuditLogRow } from '@/components/club-admin/monitoring/AuditLogRow';
 import { AuditLogSheet } from '@/components/club-admin/monitoring/AuditLogSheet';
@@ -17,6 +16,7 @@ import { useDateFormat } from '@/hooks/useDateFormat';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useTranslation } from '@/hooks/useTranslation';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { RiseItem } from '@/animations/RiseItem';
 
 /**
  * Pod Monitoring (AI) — the twin of mWeb's /clubs/monitoring (rule 27): every
@@ -38,18 +38,16 @@ export function ClubPodMonitoringScreen() {
   return (
     <StackScreen header title={t('mweb.meta.clubMonitoring.title')} testID="club-monitoring-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-        <YStack gap={20} padding={16} paddingBottom={48}>
-          <Field label={searchLabel} testID="club-monitoring-search">
-            <XStack>
-              <SearchPill
-                testID="field-club-monitoring-search"
-                ariaLabel={searchLabel}
-                placeholder=""
-                value={query}
-                onChangeText={setQuery}
-              />
-            </XStack>
-          </Field>
+        <YStack gap={20} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
+          <XStack>
+            <SearchPill
+              testID="field-club-monitoring-search"
+              ariaLabel={searchLabel}
+              placeholder={searchLabel}
+              value={query}
+              onChangeText={setQuery}
+            />
+          </XStack>
           {logs.isLoading ? (
             <Spinner
               role="progressbar"
@@ -67,19 +65,20 @@ export function ClubPodMonitoringScreen() {
             </Text>
           ) : null}
           {rows.length > 0 ? (
-            <SurfaceCard padding={0} overflow="hidden">
+            <YStack gap={12}>
               {rows.map((log, index) => (
-                <Fragment key={log.id}>
-                  {index > 0 ? <RowDivider /> : null}
-                  <AuditLogRow
-                    log={log}
-                    when={formatDateTime(log.created_at)}
-                    testID={`club-monitoring-row-${log.id}`}
-                    onPress={() => setOpen(log)}
-                  />
-                </Fragment>
+                <RiseItem key={log.id} index={index}>
+                  <SurfaceCard padding={0} overflow="hidden">
+                    <AuditLogRow
+                      log={log}
+                      when={formatDateTime(log.created_at)}
+                      testID={`club-monitoring-row-${log.id}`}
+                      onPress={() => setOpen(log)}
+                    />
+                  </SurfaceCard>
+                </RiseItem>
               ))}
-            </SurfaceCard>
+            </YStack>
           ) : null}
           {logs.hasMore ? (
             <LoadMoreButton

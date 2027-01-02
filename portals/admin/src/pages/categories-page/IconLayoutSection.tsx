@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  FormHelperText,
   Stack,
   TextField,
   ToggleButton,
@@ -61,6 +62,7 @@ export default function IconLayoutSection({ form, onFormChange, errors = {} }: R
 
   return (
     <Stack spacing={2}>
+      <FormHelperText>{t('admin.categories.iconSurfaceHint')}</FormHelperText>
       <ToggleButtonGroup
         value={surface}
         exclusive

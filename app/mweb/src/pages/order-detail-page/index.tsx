@@ -21,18 +21,20 @@ import {
   type PodShopReturn,
 } from '../orders-history-page/podShopReturns.queries';
 import OrderActionsCard from './OrderActionsCard';
+import OrderCheckoutSection from './OrderCheckoutSection';
 import OrderDetailTimeline from './OrderDetailTimeline';
-import OrderItemsCard from './OrderItemsCard';
+import OrderItemsSection from './OrderItemsSection';
 import OrderShipmentCard from './OrderShipmentCard';
 import { MY_PRODUCT_ORDER, type OrderDetail } from './queries';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 const SECTION_SX = { ...SURFACE_SX, p: 2 };
 const NO_RETURNS: readonly PodShopReturn[] = [];
 
 /**
  * My Product Orders → one order (/orders/:orderId): where it is and every scan
- * that got it there, how it reaches the buyer, what was bought and paid, its
- * cancellation / refund and returns, the invoices and a way to ask for help.
+ * that got it there, how it reaches the buyer, what was bought and paid, the
+ * checkout it was part of, its cancellation / refund and returns, the invoices and a way to ask for help.
  * Native twin: OrderDetailScreen.
  */
 export default function OrderDetailPage() {
@@ -96,7 +98,7 @@ export default function OrderDetailPage() {
           </Typography>
           <OrderStatusNotes order={order} />
         </Stack>
-        <Stack spacing={1.25} sx={SECTION_SX}>
+        <Stack spacing={1} sx={SECTION_SX}>
           <Typography variant="subtitle2" component="h2" sx={{ fontWeight: 700 }}>{t('mweb.orderDetail.tracking')}</Typography>
           <OrderDetailTimeline steps={buildDetailedOrderTimeline(order, t)} testId="order-timeline" />
         </Stack>
@@ -104,7 +106,10 @@ export default function OrderDetailPage() {
           <OrderShipmentCard order={order} />
         </Stack>
         <Stack sx={SECTION_SX}>
-          <OrderItemsCard order={order} />
+          <OrderItemsSection order={order} />
+        </Stack>
+        <Stack sx={SECTION_SX}>
+          <OrderCheckoutSection order={order} returns={returns.data?.myPodShopReturns ?? NO_RETURNS} />
         </Stack>
         {returns.error && (
           <Alert severity="warning" data-testid="order-returns-error">{t('mweb.podShopReturns.loadFailed')}</Alert>
@@ -138,7 +143,7 @@ export default function OrderDetailPage() {
   }
 
   return (
-    <Stack spacing={2} sx={{ py: 0.5 }} data-testid="order-detail-page">
+    <Stack spacing={2} sx={{ py: 0.5, ...RISE_CHILDREN_SX }} data-testid="order-detail-page">
       <PageHeader testId="order-detail-header" title={t('mweb.orderDetail.title')} onBack={toOrders} />
       {body}
       <PodShopReturnDialog order={returnOrder} onClose={() => setReturnOrder(null)} onRequested={reload} />

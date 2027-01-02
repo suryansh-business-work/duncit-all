@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import type { IntegrationProvider } from '@duncit/forms/schemas';
 
 import { ConnectionSheet } from '@/components/brand-integrations/ConnectionSheet';
@@ -33,7 +34,11 @@ export function BrandIntegrationsScreen() {
     <StackScreen title={t('partners.integrations.title')} testID="brand-integrations-screen">
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48,
+        }}
       >
         <YStack gap={20}>
           <Text fontSize={13} color="$muted">

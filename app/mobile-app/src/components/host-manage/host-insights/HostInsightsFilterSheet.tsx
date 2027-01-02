@@ -11,6 +11,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { DEFAULT_HOST_CHART_RANGE, hostRangeOptions, type HostChartRange } from '@duncit/utils';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   open: boolean;
@@ -79,6 +80,7 @@ export function HostInsightsFilterSheet({
                   Filter pods by month
                 </Text>
                 <XStack
+                  hitSlop={hitSlopFor(40)}
                   pressStyle={PRESS_STYLE.ghost}
                   testID="insights-filter-close"
                   tabIndex={0}
@@ -114,7 +116,7 @@ export function HostInsightsFilterSheet({
                   onPress={() => setDraft(DEFAULT_HOST_CHART_RANGE)}
                   flex={1}
                   height={52}
-                  gap={6}
+                  gap={8}
                   alignItems="center"
                   justifyContent="center"
                   borderRadius={999}

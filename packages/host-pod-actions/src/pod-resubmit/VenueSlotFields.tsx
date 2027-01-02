@@ -1,9 +1,9 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useQuery } from '@apollo/client/react';
 import { MenuItem, Stack, TextField, Typography } from '@mui/material';
 import { useDateFormat } from '@duncit/app-settings';
 import { SlotCalendar } from '@duncit/slots/mui';
-import { bookingCalendarRange, offerCalendarPicks, type OfferCalendar } from '@duncit/utils';
+import { bookingCalendarRange, offerCalendarPicks, windowToKeep, type OfferCalendar } from '@duncit/utils';
 import { useHostPodActionsConfig } from '../HostPodActionsProvider';
 import { RESUBMIT_OFFER_CALENDAR } from '../queries';
 import type { ResubmitVenueOption } from '../types';
@@ -50,6 +50,8 @@ interface OfferWindowFieldProps {
   error?: string;
   /** A start is always picked with its first end (a start is only offered with room for one). */
   onWindow: (start: string, end: string) => void;
+  /** A window to pick by itself when this venue is free for it (the fast re-request). */
+  preferred?: { start: string; end: string };
 }
 
 /**
@@ -58,7 +60,7 @@ interface OfferWindowFieldProps {
  * closing — on the same calendar the create-pod flow, the app and the portals
  * use, so resubmitting feels like creating.
  */
-export function OfferWindowField({ venueId, spaceLabel = '', start, end, error, onWindow }: Readonly<OfferWindowFieldProps>) {
+export function OfferWindowField({ venueId, spaceLabel = '', start, end, error, onWindow, preferred }: Readonly<OfferWindowFieldProps>) {
   const fmt = useDateFormat();
   const { labels, slotLabels } = useHostPodActionsConfig();
   const range = useMemo(() => bookingCalendarRange(fmt.dayKey(fmt.clock.nowMs())), [fmt]);
@@ -71,6 +73,10 @@ export function OfferWindowField({ venueId, spaceLabel = '', start, end, error, 
     () => offerCalendarPicks(data?.venueOfferCalendar, fmt.timeZone, fmt.clock.nowMs()),
     [data, fmt]
   );
+  useEffect(() => {
+    const keep = windowToKeep(picks, preferred, start);
+    if (keep) onWindow(keep.start, keep.end);
+  }, [picks, preferred, start, onWindow]);
 
   if (!venueId) {
     return (

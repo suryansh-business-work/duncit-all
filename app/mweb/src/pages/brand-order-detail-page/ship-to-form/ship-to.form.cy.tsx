@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import ShipToForm, { shipToFormSchema } from './ship-to.form';
 import type { ShipToFormValues } from './ship-to.types';
@@ -37,6 +37,15 @@ describe('ShipToForm', () => {
     render(<ShipToForm open initial={initial} saving={false} onCancel={onCancel} onSubmit={onSubmit} />);
     return { onSubmit, onCancel };
   };
+
+  it('pairs City with Pincode and puts State below them', () => {
+    renderForm(valid);
+    const pair = within(screen.getByTestId('address-city-pincode'));
+    expect(pair.getByRole('textbox', { name: /City/ })).toHaveValue('Bengaluru');
+    expect(pair.getByRole('textbox', { name: /Pincode/ })).toHaveValue('560038');
+    expect(pair.queryByRole('textbox', { name: /State/ })).toBeNull();
+    expect(screen.getByRole('textbox', { name: /State/ })).toHaveValue('Karnataka');
+  });
 
   it('opens on the order’s address and saves it as corrected', async () => {
     const { onSubmit } = renderForm({ ...valid, pincode: '56003' });

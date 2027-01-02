@@ -1,4 +1,6 @@
 import { Box } from '@mui/material';
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import { DuncitButton } from '@duncit/buttons';
 import { tokens } from '@duncit/theme';
 import { useTranslation } from '../i18n/useTranslation';
 import { TaskbarClock } from './TaskbarClock';
@@ -23,8 +25,11 @@ export const ABOVE_TASKBAR_HEIGHT = `calc(100% - ${tokens.size.taskbarHeight}px)
  * the page above it is genuinely shorter instead of scrolling underneath it —
  * a fixed bar over a scrolling page hides the last row of every table, and no
  * amount of bottom padding gets that right on all seventeen consoles.
+ *
+ * `onOpenAgent` is passed on a phone, where the Agent's edge tab would sit on
+ * top of the page: its way in is then a button on this row, which covers nothing.
  */
-export function Taskbar() {
+export function Taskbar({ onOpenAgent }: Readonly<{ onOpenAgent?: () => void }>) {
   const { t } = useTranslation();
 
   return (
@@ -48,6 +53,17 @@ export function Taskbar() {
     >
       <TaskbarWindows />
       <Box sx={{ flex: 1 }} />
+      {onOpenAgent && (
+        <DuncitButton
+          size="small"
+          startIcon={<AutoAwesomeIcon fontSize="small" />}
+          onClick={onOpenAgent}
+          aria-label={t('shell.agent.open')}
+          data-testid="shell-agent-taskbar"
+        >
+          {t('shell.agent.title')}
+        </DuncitButton>
+      )}
       <TaskbarClock />
     </Box>
   );

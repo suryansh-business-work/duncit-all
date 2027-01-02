@@ -1,4 +1,4 @@
-import { Text, XStack } from 'tamagui';
+import { Text, XStack, YStack } from 'tamagui';
 
 import type { AccountHealth } from '@/hooks/useAccount';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -27,12 +27,9 @@ export function AccountHealthCard({
       onPress={onPress}
       right={
         band ? (
-          <XStack
-            paddingHorizontal={12}
-            paddingVertical={4}
-            borderRadius={999}
-            backgroundColor="$soft"
-          >
+          <XStack paddingHorizontal={12} paddingVertical={4} borderRadius={999} overflow="hidden">
+            {/* The band's own colour, faint behind its word. */}
+            <YStack position="absolute" inset={0} backgroundColor={band.color} opacity={0.12} />
             <Text testID="account-health-band" fontSize={12} fontWeight="700" color={band.color}>
               {t(band.key)}
             </Text>

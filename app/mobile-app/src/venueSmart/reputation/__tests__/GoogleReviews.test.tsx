@@ -73,7 +73,7 @@ describe('Google reviews', () => {
     render();
     const answered = await screen.findByTestId(ANSWERED_ID);
     expect(within(answered).getByText('Asha')).toBeTruthy();
-    expect(within(answered).getByText('5 stars')).toBeTruthy();
+    expect(within(answered).getByLabelText('5 stars')).toBeTruthy();
     expect(within(answered).getByText('Lovely coffee')).toBeTruthy();
     expect(within(answered).getByText('Thank you, Asha!')).toBeTruthy();
     expect(within(answered).getByLabelText('Edit reply: Asha')).toBeTruthy();

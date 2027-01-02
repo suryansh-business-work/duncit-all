@@ -18,10 +18,10 @@ function Score({ insights }: Readonly<{ insights: Insights }>) {
     { label: t('workflows.insights.partDecisions'), rate: parts.decision_accuracy },
   ];
   return (
-    <Stack spacing={1.25}>
+    <Stack spacing={1}>
       <StatCard label={t('workflows.insights.score')} value={score === null ? t('workflows.common.notMeasured') : Math.round(score)} hint={score === null ? t('workflows.insights.noScore') : t('workflows.insights.scoreHint')} percent={score ?? undefined} progressColor="primary" />
       {rows.map((row) => (
-        <Stack key={row.label} spacing={0.25}>
+        <Stack key={row.label} spacing={0.5}>
           <Stack direction="row" sx={{ justifyContent: 'space-between' }}>
             <Typography variant="body2">{row.label}</Typography>
             <Typography variant="body2" sx={{ fontWeight: 600 }}>

@@ -291,6 +291,10 @@ export const UPLOADS_BUNDLE: NestedCatalogue = {
       saveSizes: 'Save sizes & formats',
       imageQualityValue: 'Image quality: {quality}',
       videoCrfValue: 'Video CRF: {crf} (lower = higher quality, larger file)',
+      aiReviewHint: 'Off: images uploaded on this surface are not checked.',
+      compressImagesHint: 'Off: images keep their quality and are not limited to a largest size.',
+      imageQualityHint: 'Higher keeps more detail and makes bigger files.',
+      compressVideosHint: 'Off: videos are stored as uploaded, unless one has to be converted to play.',
       dimensionMin: 'Minimum 320px.',
       dimensionHint: 'Longest edge cap. Default 1920.',
       heightMin: 'Minimum 240px.',
@@ -298,6 +302,7 @@ export const UPLOADS_BUNDLE: NestedCatalogue = {
       saveCompression: 'Save compression',
       cropIntro:
         'Presets offered by the crop step of every upload dialog. Resolutions were researched from the actual render sites across the apps — see each preset’s note.',
+      cropRowHint: 'Switch a preset off to stop offering it. Width and height are the largest size in pixels a cropped image is saved at.',
       presetEnabled: '{preset} enabled',
       presetDimsInvalid: 'Enabled presets need a width and height greater than 0.',
       saveCrop: 'Save crop presets',

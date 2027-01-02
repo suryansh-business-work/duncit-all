@@ -59,11 +59,12 @@ describe('BrandListPage', () => {
     expect(await screen.findByTestId('brand-list-empty')).toBeInTheDocument();
   });
 
-  it('closes the row menu without doing anything', async () => {
+  it('opens the row menu as a sheet headed by the brand, and closes it without doing anything', async () => {
     renderList();
     fireEvent.click(await screen.findByTestId('brand-menu-b1'));
-    fireEvent.keyDown(await screen.findByRole('menu'), { key: 'Escape' });
-    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+    expect(await screen.findByRole('dialog', { name: 'Aurora Pets' })).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('brand-actions-menu-close'));
+    await waitFor(() => expect(screen.queryByTestId('brand-action-view')).toBeNull());
     expect(where()).toBe('/products/brands');
   });
 

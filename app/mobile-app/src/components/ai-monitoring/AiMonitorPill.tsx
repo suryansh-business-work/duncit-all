@@ -42,9 +42,9 @@ export function AiMonitorPill({ label, onPress, ariaLabel, testID }: Readonly<Pr
       borderRadius={999}
       overflow="hidden"
       alignItems="center"
-      gap={5}
-      paddingHorizontal={10}
-      paddingVertical={6}
+      gap={4}
+      paddingHorizontal={8}
+      paddingVertical={8}
     >
       <Animated.View
         style={[{ position: 'absolute', top: 0, bottom: 0, left: 0, width: '200%' }, sweepStyle]}

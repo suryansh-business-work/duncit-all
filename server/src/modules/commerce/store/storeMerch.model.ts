@@ -98,7 +98,8 @@ export type StoreHomeSectionKind =
   | 'BLOG'
   | 'REVIEWS'
   | 'COMBOS'
-  | 'BREEDS';
+  | 'BREEDS'
+  | 'PACK_VALUE';
 
 /** The storefront pages whose blocks the operator arranges in Sections. */
 export type StoreSectionPage = 'HOME' | 'DEALS' | 'ABOUT';
@@ -130,6 +131,7 @@ export const STORE_HOME_SECTION_KINDS: StoreHomeSectionKind[] = [
   'REVIEWS',
   'COMBOS',
   'BREEDS',
+  'PACK_VALUE',
 ];
 
 /** Where a PRODUCT_SLIDER takes its products from. */

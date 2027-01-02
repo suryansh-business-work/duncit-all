@@ -1,4 +1,4 @@
-import { Linking } from 'react-native';
+import { Linking, ScrollView } from 'react-native';
 import { act, fireEvent, screen } from '@testing-library/react-native';
 import { logs } from '@duncit/logs';
 import type { GigContact, GigJob } from '@duncit/utils';
@@ -28,10 +28,16 @@ jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ navigate: jest.fn() }),
 }));
 jest.mock('@/components/PullToRefresh', () => ({
-  RefreshScrollView: ({ children }: { children: unknown }) => {
+  RefreshScrollView: ({
+    children,
+    contentContainerStyle,
+  }: {
+    children: unknown;
+    contentContainerStyle?: unknown;
+  }) => {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { View } = require('react-native');
-    return <View>{children}</View>;
+    const { ScrollView: Scroll } = require('react-native');
+    return <Scroll contentContainerStyle={contentContainerStyle}>{children}</Scroll>;
   },
 }));
 jest.mock('../GigReportAction', () => ({ GigReportAction: () => null }));
@@ -212,6 +218,21 @@ describe('GigJobView', () => {
     expect(screen.queryByTestId('gig-contact')).toBeNull();
     expect(screen.queryByTestId('interests-stub')).toBeNull();
     expect(request).not.toHaveBeenCalled();
+  });
+
+  it('pads the scroll by the height of the floating contact dock', () => {
+    mount(jobOf());
+    // The page's own scroll is the one that reserves room at its foot.
+    const room = () =>
+      screen
+        .UNSAFE_getAllByType(ScrollView)
+        .map((view) => view.props.contentContainerStyle?.paddingBottom)
+        .find((padding) => padding !== undefined);
+    expect(room()).toBe(16);
+    fireEvent(screen.getByTestId('gig-dock'), 'layout', {
+      nativeEvent: { layout: { height: 120 } },
+    });
+    expect(room()).toBe(136);
   });
 
   it('reads the contact on the tap and shows the contact card', async () => {

@@ -22,7 +22,7 @@ import { useTranslation } from '@duncit/app-settings';
 
 function Legend({ color, label }: Readonly<{ color: string; label: string }>) {
   return (
-    <Stack direction="row" spacing={0.75} sx={{
+    <Stack direction="row" spacing={1} sx={{
       alignItems: "center"
     }}>
       <Box sx={{ width: 14, height: 14, borderRadius: 0.5, bgcolor: color }} />

@@ -34,7 +34,7 @@ export function FoodItemPrice({
   const money = (amount: number) => formatFoodMoney(amount, currency);
 
   return (
-    <XStack alignItems="baseline" gap={6} flexWrap="wrap" opacity={opacity}>
+    <XStack alignItems="baseline" gap={8} flexWrap="wrap" opacity={opacity}>
       <Text fontSize={14} fontWeight="700" color="$color" testID={`food-item-price-${item.id}`}>
         {money(shown.price)}
       </Text>

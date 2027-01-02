@@ -19,6 +19,7 @@ import {
 } from '@/components/ask-duncit/AskSuggestions';
 import { AskUnready } from '@/components/ask-duncit/AskUnready';
 import { KeyboardScreen } from '@/components/KeyboardScreen';
+import { SIDE_PAD, STATE_PAD } from '@/components/ui-standard';
 import { useAskDuncit } from '@/hooks/useAskDuncit';
 import { useAskDuncitVoice } from '@/hooks/useAskDuncitVoice';
 import { useAiSwitchedOff } from '@/hooks/useAiSwitchedOff';
@@ -52,10 +53,15 @@ export function AskDuncitScreen() {
   const voiceOff = useAiSwitchedOff();
   const me = useMe().data?.me;
   const { bootstrap, thread } = ai;
+  const errorText = ai.errorText ?? voice.speakError;
+  const clearError = () => {
+    ai.clearError();
+    voice.clearSpeakError();
+  };
 
+  // Never rejects: false says the message was not taken, so the composer keeps it.
   const send = useCallback(
-    (text: string, attachments: AskDuncitAttachmentView[] = []) =>
-      fireAndForget(ai.send(text, attachments)),
+    (text: string, attachments: AskDuncitAttachmentView[] = []) => ai.send(text, attachments),
     [ai],
   );
   const speak = useCallback(
@@ -97,7 +103,7 @@ export function AskDuncitScreen() {
             <>
               <AskAlertsBar alerts={bootstrap.alerts} onAsk={send} />
               {ai.loadError && (
-                <Text color="$danger" paddingHorizontal={16} paddingTop={12} role="alert">
+                <Text color="$danger" {...SIDE_PAD} paddingTop={12} role="alert">
                   {t('askDuncit.errors.INTERNAL')}
                 </Text>
               )}
@@ -126,16 +132,16 @@ export function AskDuncitScreen() {
                 onRate={(id, rating) => fireAndForget(ai.rate(id, rating))}
                 onSpeak={speak}
               />
-              {ai.errorText ? (
+              {errorText ? (
                 <Text
                   color="$danger"
                   fontSize={13}
-                  paddingHorizontal={16}
+                  {...SIDE_PAD}
                   paddingBottom={8}
                   role="alert"
-                  onPress={ai.clearError}
+                  onPress={clearError}
                 >
-                  {t(ai.errorText)}
+                  {t(errorText)}
                 </Text>
               ) : null}
               {started && !streaming && (
@@ -159,7 +165,7 @@ export function AskDuncitScreen() {
               />
             </>
           ) : (
-            <Text testID="ask-duncit-unavailable" padding={24} color="$muted" textAlign="center">
+            <Text testID="ask-duncit-unavailable" {...STATE_PAD} color="$muted" textAlign="center">
               {t(unavailableKey(bootstrap.unavailable_reason))}
             </Text>
           )}

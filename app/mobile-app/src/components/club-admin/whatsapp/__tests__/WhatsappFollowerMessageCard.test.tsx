@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 
 import { WhatsappFollowerMessageCard } from '@/components/club-admin/whatsapp/WhatsappFollowerMessageCard';
 import { MessageClubWhatsappFollowersDocument } from '@/graphql/club-whatsapp';
@@ -28,6 +28,15 @@ const send = () => fireEvent.press(screen.getByTestId('club-wa-follower-message-
 beforeEach(() => mockRequest.mockReset());
 
 describe('WhatsappFollowerMessageCard', () => {
+  it('keeps the send on the screen’s pinned bar', () => {
+    mount();
+    expect(
+      within(screen.getByTestId('club-wa-follower-bar')).getByTestId(
+        'club-wa-follower-message-send',
+      ),
+    ).toBeOnTheScreen();
+  });
+
   it('says when the club last wrote to its followers', () => {
     mount('2031-01-01T10:00:00.000Z');
     expect(screen.getByText('directory.clubs.whatsapp.message.hint')).toBeOnTheScreen();

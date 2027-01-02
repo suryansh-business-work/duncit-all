@@ -27,7 +27,7 @@ interface NumberStepProps {
 export function AadhaarNumberStep({ control, busy, onSubmit, footer }: Readonly<NumberStepProps>) {
   const { t } = useTranslation();
   return (
-    <Stack component="form" noValidate spacing={1.25} sx={{ mt: 1.5 }} onSubmit={onSubmit} data-testid="verification-aadhaar-otp-number-step">
+    <Stack component="form" noValidate spacing={1.5} sx={{ mt: 1.5 }} onSubmit={onSubmit} data-testid="verification-aadhaar-otp-number-step">
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         {t('verification.aadhaarOtpNote')}
       </Typography>
@@ -62,7 +62,7 @@ export function AadhaarOtpStep(props: Readonly<OtpStepViewProps>) {
   const { testIdPrefix, sentKey, backKey } = otpStepCopy(props);
   const { t } = useTranslation();
   return (
-    <Stack component="form" noValidate spacing={1.25} sx={{ mt: 1.5 }} onSubmit={onSubmit} data-testid={`${testIdPrefix}-otp-step`}>
+    <Stack component="form" noValidate spacing={1.5} sx={{ mt: 1.5 }} onSubmit={onSubmit} data-testid={`${testIdPrefix}-otp-step`}>
       <Typography variant="body2" role="status" data-testid={`${testIdPrefix}-otp-sent`}>
         {t(sentKey)} {sentTo}
       </Typography>

@@ -16,6 +16,7 @@ import BrandWizardStepper from './BrandWizardStepper';
 import BrandStepBody from './BrandStepBody';
 import BrandStepActions from './BrandStepActions';
 import BrandDangerZone from './BrandDangerZone';
+import type { BrandWizardFrameComponent } from './frame.types';
 
 const BRANDS_PATH = '/ecomm-brand';
 const LAST_STEP = BRAND_WIZARD_STEPS.length - 1;
@@ -26,10 +27,12 @@ const REVIEW_STEPS = new Set(BRAND_WIZARD_STEPS.filter((step) => step.gatesRevie
 interface Props {
   /** null for `/ecomm-brand/new` — the first save mints the id and moves to the edit route. */
   brandId: string | null;
+  /** The app's own drawing; without it the page draws its stepper. */
+  Frame?: BrandWizardFrameComponent;
 }
 
 /** The brand onboarding wizard: ten steps on one page, a draft saved at any of them, Integration last. */
-export default function BrandWizardPage({ brandId }: Readonly<Props>) {
+export default function BrandWizardPage({ brandId, Frame }: Readonly<Props>) {
   const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const account = useQuery<any>(MY_ACCOUNT, { fetchPolicy: 'cache-first' });
@@ -100,13 +103,76 @@ export default function BrandWizardPage({ brandId }: Readonly<Props>) {
     );
   }
 
+  const stepBody = (key: BrandWizardStepKey) => (
+    <BrandStepBody
+      stepKey={key}
+      form={wizard.form}
+      brand={brand}
+      brandId={brandId}
+      states={wizard.states}
+      locked={locked}
+      onPickImage={pickImage}
+      onJump={(target) => setActiveStep(stepIndex(target))}
+      ensureBrandId={actions.ensureBrandId}
+      onChanged={reload}
+      appLayout={Boolean(Frame)}
+    />
+  );
+  const stepActions = (key: BrandWizardStepKey, index: number) => ({
+    index,
+    total: BRAND_WIZARD_STEPS.length,
+    stepKey: key,
+    locked,
+    busy: actions.busy,
+    canSubmit,
+    onBack: () => setActiveStep((step) => Math.max(step - 1, 0)),
+    onSaveDraft: actions.saveDraft,
+    onNext: () => goNext(key),
+    onSubmit: submit,
+    onFinish: actions.finish,
+  });
+  const alertProps = { brand, percent: wizard.percent, busy: actions.busy, onWithdraw: actions.withdraw };
+  const dangerZone = brand && <BrandDangerZone brand={brand} onChanged={reload} />;
+  const picker = (
+    <MediaPickerDialog
+      open={pickerOpen}
+      onClose={() => settlePicker(null)}
+      onPicked={(url) => settlePicker(url)}
+      folder="/brands/media"
+      title={t('partners.ecommBrandPage.uploadBrandMedia')}
+      accept="image/*,application/pdf"
+    />
+  );
+
+  if (Frame) {
+    const { key } = BRAND_WIZARD_STEPS[activeStep]!;
+    return (
+      <>
+        <Frame
+          title={title}
+          status={<BrandWizardAlerts {...alertProps} hideProgress />}
+          percent={wizard.percent}
+          activeStep={activeStep}
+          states={wizard.states}
+          problems={problems}
+          locked={locked}
+          onJump={setActiveStep}
+          body={stepBody(key)}
+          actions={stepActions(key, activeStep)}
+          dangerZone={dangerZone}
+        />
+        {picker}
+      </>
+    );
+  }
+
   return (
-    <Stack spacing={2.25} sx={{ width: '100%' }} data-testid="brand-wizard-page">
+    <Stack spacing={2} sx={{ width: '100%' }} data-testid="brand-wizard-page">
       <BackHeader backTo={BRANDS_PATH} backAriaLabel={t('partners.brandWizard.backToBrands')} title={title} eyebrow={t('partners.common.partnerTools')} />
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
         {t('partners.brandWizard.intro')}
       </Typography>
-      <BrandWizardAlerts brand={brand} percent={wizard.percent} busy={actions.busy} onWithdraw={actions.withdraw} />
+      <BrandWizardAlerts {...alertProps} />
       <Card variant="outlined" sx={{ borderRadius: 2 }}>
         <CardContent>
           <BrandWizardStepper
@@ -116,46 +182,16 @@ export default function BrandWizardPage({ brandId }: Readonly<Props>) {
             locked={locked}
             onJump={setActiveStep}
             renderBody={(key, index) => (
-              <Stack spacing={2.25}>
-                <BrandStepBody
-                  stepKey={key}
-                  form={wizard.form}
-                  brand={brand}
-                  brandId={brandId}
-                  states={wizard.states}
-                  locked={locked}
-                  onPickImage={pickImage}
-                  onJump={(target) => setActiveStep(stepIndex(target))}
-                  ensureBrandId={actions.ensureBrandId}
-                  onChanged={reload}
-                />
-                <BrandStepActions
-                  index={index}
-                  total={BRAND_WIZARD_STEPS.length}
-                  stepKey={key}
-                  locked={locked}
-                  busy={actions.busy}
-                  canSubmit={canSubmit}
-                  onBack={() => setActiveStep((step) => Math.max(step - 1, 0))}
-                  onSaveDraft={actions.saveDraft}
-                  onNext={() => goNext(key)}
-                  onSubmit={submit}
-                  onFinish={actions.finish}
-                />
+              <Stack spacing={2}>
+                {stepBody(key)}
+                <BrandStepActions {...stepActions(key, index)} />
               </Stack>
             )}
           />
         </CardContent>
       </Card>
-      {brand && <BrandDangerZone brand={brand} onChanged={reload} />}
-      <MediaPickerDialog
-        open={pickerOpen}
-        onClose={() => settlePicker(null)}
-        onPicked={(url) => settlePicker(url)}
-        folder="/brands/media"
-        title={t('partners.ecommBrandPage.uploadBrandMedia')}
-        accept="image/*,application/pdf"
-      />
+      {dangerZone}
+      {picker}
     </Stack>
   );
 }

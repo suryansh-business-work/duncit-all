@@ -30,14 +30,14 @@ export default function ExploreJoinBar({ expired, ongoing = false, subtitle, goA
     <Stack
       data-testid="explore-join-bar"
       direction="row"
-      spacing={1.25}
+      spacing={1}
       sx={(theme) => ({
         alignItems: 'center',
         position: 'absolute',
         left: 12,
         right: 12,
         bottom: 'var(--duncit-bottom-nav-overlay-offset, 88px)',
-        p: 0.75,
+        p: 1,
         pr: expired ? 2 : 0.75,
         borderRadius: 999,
         bgcolor: alpha(theme.palette.common.black, 0.42),

@@ -49,13 +49,13 @@ function GeneralFields({ control }: Readonly<{ control: Control<GeneralValues> }
     <Stack spacing={1}>
       <RhfSwitch control={control} name="store_enabled" label={t('ecommPortal.settings.storeOpen')} hint={t('ecommPortal.settings.storeOpenHint')} />
       <Box sx={TWO_COLUMNS}>
-        <RhfTextField control={control} name="store_name" label={t('ecommPortal.settings.storeName')} required />
-        <RhfTextField control={control} name="tagline" label={t('ecommPortal.settings.tagline')} />
-        <RhfImageField control={control} name="logo_url" label={t('ecommPortal.settings.logo')} />
-        <RhfImageField control={control} name="favicon_url" label={t('ecommPortal.settings.favicon')} />
-        <RhfTextField control={control} name="support_email" label={t('ecommPortal.settings.supportEmail')} type="email" />
-        <RhfTextField control={control} name="support_phone" label={t('ecommPortal.settings.supportPhone')} type="tel" />
-        <RhfTextField control={control} name="whatsapp_number" label={t('ecommPortal.settings.whatsapp')} type="tel" />
+        <RhfTextField control={control} name="store_name" hint={t('ecommPortal.settings.storeNameAbout')} label={t('ecommPortal.settings.storeName')} required />
+        <RhfTextField control={control} name="tagline" hint={t('ecommPortal.settings.taglineAbout')} label={t('ecommPortal.settings.tagline')} />
+        <RhfImageField control={control} name="logo_url" hint={t('ecommPortal.settings.logoAbout')} label={t('ecommPortal.settings.logo')} />
+        <RhfImageField control={control} name="favicon_url" hint={t('ecommPortal.settings.faviconAbout')} label={t('ecommPortal.settings.favicon')} />
+        <RhfTextField control={control} name="support_email" hint={t('ecommPortal.settings.supportEmailAbout')} label={t('ecommPortal.settings.supportEmail')} type="email" />
+        <RhfTextField control={control} name="support_phone" hint={t('ecommPortal.settings.supportPhoneAbout')} label={t('ecommPortal.settings.supportPhone')} type="tel" />
+        <RhfTextField control={control} name="whatsapp_number" hint={t('ecommPortal.settings.whatsappAbout')} label={t('ecommPortal.settings.whatsapp')} type="tel" />
       </Box>
       <Divider />
       <Typography component="h3" variant="subtitle2">

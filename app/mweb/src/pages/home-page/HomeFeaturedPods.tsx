@@ -32,7 +32,7 @@ export default function HomeFeaturedPods({
   if (pods.length === 0) return null;
 
   return (
-    <HomeRail testId="home-featured-pods-rail">
+    <HomeRail testId="home-featured-pods-rail" depth>
       {pods.map((pod) => (
         <PodCard
           key={pod.id}

@@ -1,13 +1,17 @@
+import { MaterialIcons } from '@expo/vector-icons';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Spinner, Text, YStack } from 'tamagui';
+import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing, radii } from '@duncit/auth-tokens';
 import type { RegisterVenueMode } from '@duncit/forms/schemas';
 
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
 import { PublishPageCard } from '@/components/public-page';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { ScreenFooterProvider } from '@/components/ScreenFooter';
 import { StackScreen } from '@/components/StackScreen';
 import { VenueRegistrationForm } from '@/components/venue-registration/VenueRegistrationForm';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useVenueRegistration, type RegistrationVenue } from '@/hooks/useVenueRegistration';
 import type { RootStackParamList } from '@/navigation/types';
@@ -22,9 +26,17 @@ function modeOf(status: string | undefined): RegisterVenueMode {
   return status === 'APPROVED' ? 'edit-approved' : 'register';
 }
 
+/** The mark beside the status sentence, as the web's alert draws one. */
+const STATUS_ICONS: Record<string, 'info' | 'check-circle' | 'error-outline'> = {
+  SUBMITTED: 'info',
+  APPROVED: 'check-circle',
+  REJECTED: 'error-outline',
+};
+
 /** Where the application stands, in a sentence; nothing while it is a draft. */
 function StatusNote({ venue }: Readonly<{ venue: RegistrationVenue }>) {
   const { t } = useTranslation();
+  const { primary, danger } = useThemeColors();
   const notes = venue.reviewer_notes || t('partners.registerVenuePage.seeNotes');
   const text: Record<string, string> = {
     SUBMITTED: t('partners.page.applicationUnderReviewViewOnly'),
@@ -32,17 +44,24 @@ function StatusNote({ venue }: Readonly<{ venue: RegistrationVenue }>) {
     REJECTED: t('partners.registerVenuePage.rejectedHint', { vars: { notes } }),
   };
   if (!text[venue.status]) return null;
+  const rejected = venue.status === 'REJECTED';
   return (
-    <YStack padding={14} borderRadius={14} backgroundColor="$soft">
+    <XStack padding={spacing.card} gap={8} borderRadius={radii.md} backgroundColor="$soft">
+      <MaterialIcons
+        name={STATUS_ICONS[venue.status]}
+        size={20}
+        color={rejected ? danger : primary}
+      />
       <Text
         role="status"
         testID="venue-form-status"
+        flex={1}
         fontSize={13}
-        color={venue.status === 'REJECTED' ? '$danger' : '$color'}
+        color={rejected ? '$danger' : '$color'}
       >
         {text[venue.status]}
       </Text>
-    </YStack>
+    </XStack>
   );
 }
 
@@ -63,46 +82,50 @@ export function VenueFormScreen() {
 
   return (
     <StackScreen title={title} testID="venue-form-screen">
-      <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-        <YStack gap={16} padding={16} paddingBottom={48}>
-          <Text fontSize={13} color="$muted">
-            {t('partners.registerVenuePage.completeEachSection')}
-          </Text>
-          {error ? (
-            <LoadErrorNotice
-              testID="venue-form-load-error"
-              message={error}
-              onRetry={() => fireAndForget(refetch())}
-            />
-          ) : null}
-          {!record && !error ? (
-            <Spinner
-              role="progressbar"
-              aria-label={t('mweb.a11y.loading')}
-              testID="venue-form-loading"
-              color="$primary"
-            />
-          ) : null}
-          {record?.notFound ? (
-            <Text role="alert" testID="venue-form-not-found" fontSize={14} color="$danger">
-              {t('partners.page.thisVenueRegistrationWasNotFound')}
-            </Text>
-          ) : null}
-          {venue ? <StatusNote venue={venue} /> : null}
-          {venue?.status === 'APPROVED' ? (
-            <PublishPageCard kind="VENUE" refId={venue.id} title={venue.venue_name ?? ''} />
-          ) : null}
-          {record && !record.notFound ? (
-            // A venue that moves on (submitted, then approved) opens in its new mode.
-            <VenueRegistrationForm
-              key={`${venue?.id ?? NEW_VENUE}-${venue?.status ?? ''}`}
-              record={record}
-              mode={modeOf(venue?.status)}
-              onSubmitted={(id) => navigation.replace('VenueForm', { venueId: id })}
-            />
-          ) : null}
-        </YStack>
-      </RefreshScrollView>
+      <ScreenFooterProvider>
+        <RefreshScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+          <YStack
+            gap={spacing.lg}
+            paddingTop={spacing.sm}
+            paddingHorizontal={spacing.screen}
+            paddingBottom={48}
+          >
+            {error ? (
+              <LoadErrorNotice
+                testID="venue-form-load-error"
+                message={error}
+                onRetry={() => fireAndForget(refetch())}
+              />
+            ) : null}
+            {!record && !error ? (
+              <Spinner
+                role="progressbar"
+                aria-label={t('mweb.a11y.loading')}
+                testID="venue-form-loading"
+                color="$primary"
+              />
+            ) : null}
+            {record?.notFound ? (
+              <Text role="alert" testID="venue-form-not-found" fontSize={14} color="$danger">
+                {t('partners.page.thisVenueRegistrationWasNotFound')}
+              </Text>
+            ) : null}
+            {venue ? <StatusNote venue={venue} /> : null}
+            {venue?.status === 'APPROVED' ? (
+              <PublishPageCard kind="VENUE" refId={venue.id} title={venue.venue_name ?? ''} />
+            ) : null}
+            {record && !record.notFound ? (
+              // A venue that moves on (submitted, then approved) opens in its new mode.
+              <VenueRegistrationForm
+                key={`${venue?.id ?? NEW_VENUE}-${venue?.status ?? ''}`}
+                record={record}
+                mode={modeOf(venue?.status)}
+                onSubmitted={(id) => navigation.replace('VenueForm', { venueId: id })}
+              />
+            ) : null}
+          </YStack>
+        </RefreshScrollView>
+      </ScreenFooterProvider>
     </StackScreen>
   );
 }

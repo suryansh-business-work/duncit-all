@@ -4,11 +4,12 @@ import CallMadeRoundedIcon from '@mui/icons-material/CallMadeRounded';
 import CallReceivedRoundedIcon from '@mui/icons-material/CallReceivedRounded';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import { coinAmountText, coinLedgerLabelKey } from '@duncit/utils';
-import SectionHeader from '../../components/SectionHeader';
+import GroupLabel from '../../components/GroupLabel';
 import { coinGold } from '../../theme/coinGold';
 import { useDateFormat } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { CoinTransaction } from './queries';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** The row's icon: a 40px soft disc with the in/out arrow. */
 export const COIN_DISC_SX = {
@@ -84,15 +85,15 @@ export default function CoinHistoryList({ transactions }: Readonly<Props>) {
   const gold = coinGold(theme.palette.mode);
 
   return (
-    <Stack data-testid="coin-history-list" spacing={1.25}>
-      <SectionHeader testId="coin-history-list-header" title={t('mweb.coin.historyTitle')} />
+    <Stack data-testid="coin-history-list" spacing={1}>
+      <GroupLabel testId="coin-history-list-header" title={t('mweb.coin.historyTitle')} />
       <Card sx={{ px: 2, py: 0.5 }}>
         {transactions.length === 0 ? (
           <Typography data-testid="coin-history-empty" variant="body2" sx={{ color: 'text.secondary', py: 1.5 }}>
             {t('mweb.coin.historyEmpty')}
           </Typography>
         ) : (
-          <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0 }}>
+          <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, ...RISE_CHILDREN_SX }}>
             {transactions.map((txn) => (
               <CoinRow key={txn.id} txn={txn} gold={gold} />
             ))}

@@ -6,7 +6,7 @@ import AddContactPrompt from '../../components/AddContactPrompt';
 export default function MailPreferenceNoEmail({ onAdded }: Readonly<{ onAdded: () => void }>) {
   const { t } = useTranslation();
   return (
-    <Box data-testid="mail-preference-page-no-email" sx={{ maxWidth: 640, mx: 'auto', p: 2 }}>
+    <Box data-testid="mail-preference-page-no-email" sx={{ maxWidth: 640, mx: 'auto' }}>
       <AddContactPrompt
         channel="EMAIL"
         testId="mail-preference-add-email"

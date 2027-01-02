@@ -1,8 +1,10 @@
 import { useState, type ReactNode } from 'react';
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { EmptyState } from '@/components/EmptyState';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { ScreenFooterProvider } from '@/components/ScreenFooter';
 import { StackScreen } from '@/components/StackScreen';
 import { useMyVenues } from '@/hooks/useMyVenues';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -67,15 +69,21 @@ export function VenueSmartPage({ title, testID, on, children }: Readonly<Props>)
   return (
     <StackScreen title={title} testID={testID}>
       <VenueSmartGate on={on}>
-        <RefreshScrollView
-          flex={1}
-          contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 32 }}
-          showsVerticalScrollIndicator={false}
-        >
-          <YStack gap={16}>
-            <VenueScope testID={testID}>{children}</VenueScope>
-          </YStack>
-        </RefreshScrollView>
+        <ScreenFooterProvider>
+          <RefreshScrollView
+            flex={1}
+            contentContainerStyle={{
+              paddingHorizontal: spacing.screen,
+              paddingTop: 8,
+              paddingBottom: 32,
+            }}
+            showsVerticalScrollIndicator={false}
+          >
+            <YStack gap={16}>
+              <VenueScope testID={testID}>{children}</VenueScope>
+            </YStack>
+          </RefreshScrollView>
+        </ScreenFooterProvider>
       </VenueSmartGate>
     </StackScreen>
   );

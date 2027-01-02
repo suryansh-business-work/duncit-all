@@ -3,6 +3,7 @@ import { ChatRoomAvatar } from '@/components/chat/ChatRoomAvatar';
 import { ChatUnreadBadge } from '@/components/chat/ChatUnreadBadge';
 
 import { MaterialIcons } from '@expo/vector-icons';
+import { podChatLine } from '@duncit/utils';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -23,8 +24,8 @@ const statusMeta = (t: Translate): Record<PodStatus, StatusMeta> => ({
   ENDED: { label: t('mweb.common.previous'), bg: '$soft', fg: '$color' },
 });
 
-/** A chat-room row in the Chats thread list — cover, title, member count and the
- * linked pod's status (Upcoming / Live / Previous). */
+/** A chat-room row in the Chats thread list — cover, title, last line, member count
+ * and the linked pod's status (Upcoming / Live / Previous). */
 export function ChatRoomCard({ room, onPress }: Readonly<{ room: ChatRoom; onPress: () => void }>) {
   const { t } = useTranslation();
   const { muted } = useThemeColors();
@@ -32,13 +33,14 @@ export function ChatRoomCard({ room, onPress }: Readonly<{ room: ChatRoom; onPre
   // buyer is one person in it. Do not seat-adjust it the way occupancy was.
   const members = room.pod_attendees.length;
   const status = statusMeta(t)[podStatus(room.pod_date_time, room.pod_end_date_time)];
+  const line = podChatLine(room, t);
 
   return (
     <SurfaceCard
       testID={`chat-room-${room.id}`}
       role="button"
       tabIndex={0}
-      aria-label={`${room.pod_title}, ${status.label}`}
+      aria-label={`${room.pod_title}, ${line}, ${status.label}`}
       onPress={onPress}
       flexDirection="row"
       alignItems="center"
@@ -50,6 +52,9 @@ export function ChatRoomCard({ room, onPress }: Readonly<{ room: ChatRoom; onPre
       <YStack flex={1} gap={4}>
         <Text fontSize={15} fontWeight="600" color="$color" numberOfLines={1}>
           {room.pod_title}
+        </Text>
+        <Text testID={`chat-room-last-${room.id}`} fontSize={13} color="$muted" numberOfLines={1}>
+          {line}
         </Text>
         <XStack alignItems="center" gap={8}>
           <Text fontSize={13} color="$muted" numberOfLines={1}>

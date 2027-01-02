@@ -31,7 +31,7 @@ function Foot({ data, color }: Readonly<{ data: StepData; color: string }>) {
   const times = live ? live.times : (stats?.executions ?? 0);
   const ran = times > 0;
   return (
-    <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', mt: 0.75 }}>
+    <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', mt: 1 }}>
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         {ran ? formatDuration(ms, t) : t('workflows.builder.notRunYet')}
       </Typography>
@@ -68,7 +68,7 @@ function CardNode({ data, selected }: Readonly<{ data: StepData; selected: boole
       data-testid={`workflow-node-${data.kind}`}
       sx={{
         width: CARD_WIDTH,
-        p: 1.75,
+        p: 2,
         borderRadius: 2,
         border: '2px solid',
         borderColor: borderColor(theme, data, selected),
@@ -81,21 +81,21 @@ function CardNode({ data, selected }: Readonly<{ data: StepData; selected: boole
       }}
     >
       {data.kind === 'start' || data.kind === 'note' ? null : <InHandle />}
-      <Stack direction="row" spacing={1.25} sx={{ alignItems: 'flex-start', color: 'text.primary' }}>
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start', color: 'text.primary' }}>
         <IconTile icon={look.icon} color={color} />
         <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Chip size="small" label={t(GROUP_KEYS[look.group])} variant="outlined" sx={{ height: 20, borderColor: color, mb: 0.25 }} />
+          <Chip size="small" label={t(GROUP_KEYS[look.group])} variant="outlined" sx={{ height: 20, borderColor: color, mb: 0.5 }} />
           <Typography variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.3, wordBreak: 'break-word' }}>
             {data.title || t(look.labelKey)}
           </Typography>
         </Box>
         {data.live ? <LiveBadge live={data.live} /> : <Issues data={data} />}
       </Stack>
-      <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.75 }}>
+      <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 1 }}>
         {data.title ? t(look.labelKey) : t(look.hintKey)}
       </Typography>
       {lines.map((line, index) => (
-        <Stack key={`${index}-${line}`} direction="row" spacing={0.75} sx={{ alignItems: 'center', mt: 0.25, color: 'text.primary' }}>
+        <Stack key={`${index}-${line}`} direction="row" spacing={1} sx={{ alignItems: 'center', mt: 0.5, color: 'text.primary' }}>
           <FiberManualRecordIcon sx={{ fontSize: 8, color }} aria-hidden />
           <Typography variant="caption" noWrap title={line}>
             {line}

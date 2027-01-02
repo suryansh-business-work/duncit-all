@@ -53,7 +53,7 @@ export default function TemplateEditor({ control }: Readonly<{ control: HrSettin
               type="number"
               slotProps={{ htmlInput: { min: 0, step: 'any', 'data-testid': `hr-template-value-${index}` } }}
             />
-            <RhfSwitch control={control} name={`salary_template.${index}.target_linked`} label={t('hrEmployee.field.targetLinked')} />
+            <RhfSwitch control={control} name={`salary_template.${index}.target_linked`} label={t('hrEmployee.field.targetLinked')} hint={t('hrEmployee.hint.targetLinked')} />
             <Tooltip title={t('hrEmployee.settings.removeTemplateLine', { vars: { index: index + 1 } })}>
               <IconButton
                 onClick={() => remove(index)}

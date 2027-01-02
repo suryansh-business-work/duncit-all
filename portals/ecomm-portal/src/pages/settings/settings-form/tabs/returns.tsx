@@ -76,7 +76,7 @@ function ReturnsFields({ control }: Readonly<{ control: Control<ReturnsValues> }
   const { t } = useTranslation();
   return (
     <Stack spacing={1}>
-      <RhfSwitch control={control} name="returns_enabled" label={t('ecommPortal.settings.returnsEnabled')} />
+      <RhfSwitch control={control} name="returns_enabled" hint={t('ecommPortal.settings.returnsEnabledAbout')} label={t('ecommPortal.settings.returnsEnabled')} />
       <RhfNumberField
         control={control}
         name="return_window_days"

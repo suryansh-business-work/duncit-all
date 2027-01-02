@@ -53,7 +53,7 @@ export default function HashtagChipsField({ form }: Readonly<Props>) {
         return (
           <Box data-testid="hashtag-chips-field">
             {tags.length > 0 && (
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75, mb: 1 }}>
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 1 }}>
                 {tags.map((tag) => (
                   <Chip
                     key={tag}

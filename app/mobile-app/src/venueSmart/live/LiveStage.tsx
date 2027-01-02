@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import {
   canWatchVenueCameraAgain,
   isVenueLiveWaiting,
@@ -28,10 +29,10 @@ function LiveBadge({ text, wifi }: Readonly<{ text: string; wifi: boolean }>) {
       position="absolute"
       top={10}
       left={10}
-      gap={6}
+      gap={8}
       alignItems="center"
-      paddingHorizontal={10}
-      paddingVertical={5}
+      paddingHorizontal={8}
+      paddingVertical={4}
       borderRadius={999}
       backgroundColor="$surface"
     >
@@ -64,7 +65,7 @@ export function LiveStage({ cameraId, name }: Readonly<{ cameraId: string; name:
         style={{
           width: '100%',
           aspectRatio: aspect,
-          borderRadius: 16,
+          borderRadius: radii.xs,
           overflow: 'hidden',
           backgroundColor: soft,
         }}
@@ -73,7 +74,7 @@ export function LiveStage({ cameraId, name }: Readonly<{ cameraId: string; name:
         {path ? (
           <LiveBadge text={line} wifi={path === 'LAN'} />
         ) : (
-          <YStack flex={1} alignItems="center" justifyContent="center" gap={10} padding={24}>
+          <YStack flex={1} alignItems="center" justifyContent="center" gap={8} padding={24}>
             {isVenueLiveWaiting(view.status) ? (
               <ActivityIndicator color={accent} />
             ) : (

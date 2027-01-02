@@ -1,15 +1,15 @@
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
-import { DuncitButton } from '@/components/DuncitButton';
+import { DeskPrimaryAction } from '@/components/brand-studio/DeskPrimaryAction';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
-import { SurfaceCard } from '@/components/SurfaceCard';
+import { RowGroup } from '@/components/host-manage/RowGroup';
 import { VenueListRow } from '@/components/studio-options/VenueListRow';
+import { useMeasuredHeight } from '@/hooks/useMeasuredHeight';
 import { useMyVenues } from '@/hooks/useMyVenues';
-import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 
@@ -20,7 +20,7 @@ import type { RootStackParamList } from '@/navigation/types';
  */
 export function VenueListScreen() {
   const { t } = useTranslation();
-  const { onPrimary } = useThemeColors();
+  const barRoom = useMeasuredHeight();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { venues, venueId, selectVenue, isLoading, error } = useMyVenues();
 
@@ -33,15 +33,13 @@ export function VenueListScreen() {
     <StackScreen title={t('mweb.studioOptions.yourVenues')} testID="venue-list-screen">
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48 + barRoom.height,
+        }}
       >
-        <YStack gap={16}>
-          <DuncitButton
-            testID="venue-list-add"
-            label={t('mweb.studioOptions.addVenue')}
-            icon={<MaterialIcons name="add" size={18} color={onPrimary} />}
-            onPress={() => navigation.navigate('VenueForm', { venueId: 'new' })}
-          />
+        <YStack gap={spacing.sectionGap}>
           {isLoading && venues.length === 0 ? (
             <Spinner
               testID="venue-list-loading"
@@ -61,25 +59,26 @@ export function VenueListScreen() {
             </Text>
           ) : null}
           {venues.length > 0 ? (
-            <SurfaceCard testID="venue-list" padding={0} paddingVertical={4} overflow="hidden">
-              {venues.map((venue, index) => (
-                <YStack
+            <RowGroup testID="venue-list" rise>
+              {venues.map((venue) => (
+                <VenueListRow
                   key={venue.id}
-                  borderTopWidth={index === 0 ? 0 : 1}
-                  borderColor="$borderColor"
-                >
-                  <VenueListRow
-                    venue={venue}
-                    selected={venue.id === venueId}
-                    onOpen={() => open(venue.id)}
-                    onEdit={() => navigation.navigate('VenueForm', { venueId: venue.id })}
-                  />
-                </YStack>
+                  venue={venue}
+                  selected={venue.id === venueId}
+                  onOpen={() => open(venue.id)}
+                  onEdit={() => navigation.navigate('VenueForm', { venueId: venue.id })}
+                />
               ))}
-            </SurfaceCard>
+            </RowGroup>
           ) : null}
         </YStack>
       </RefreshScrollView>
+      <DeskPrimaryAction
+        label={t('mweb.studioOptions.addVenue')}
+        testID="venue-list-add"
+        onPress={() => navigation.navigate('VenueForm', { venueId: 'new' })}
+        onLayout={barRoom.onLayout}
+      />
     </StackScreen>
   );
 }

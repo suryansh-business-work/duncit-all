@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@duncit/app-settings": "workspace:*",
+    "@duncit/auth-tokens": "workspace:*",
     "@duncit/buttons": "workspace:*",
     "@duncit/logs": "workspace:*",
     "@duncit/ui": "workspace:*",
@@ -27,16 +28,24 @@
     "@apollo/client": "4.3.8",
     "@mui/icons-material": "^9.6.0",
     "@mui/material": "^9.6.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^4.1.11",
     "graphql": "^16.14.2",
+    "jsdom": "^30.1.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11"
   },
   "scripts": {
     "deps:check": "node ../../scripts/deps.mjs check",
     "deps:update": "node ../../scripts/deps.mjs update",
-    "e2e": "node ../../scripts/e2e-no-surface.mjs @duncit/public-page"
+    "e2e": "node ../../scripts/e2e-no-surface.mjs @duncit/public-page",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
   }
 }

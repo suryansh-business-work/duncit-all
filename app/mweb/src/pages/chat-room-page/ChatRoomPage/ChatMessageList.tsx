@@ -1,11 +1,13 @@
 import { Fragment, useMemo, useState, type ComponentProps, type ReactNode, type RefObject } from 'react';
 import { Badge, Box, Chip, Fab, Typography } from '@mui/material';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import { spacing } from '@duncit/auth-tokens';
 import { chatGroupEdges, isNewerChatLine, type ChatGroupEdges } from '@duncit/utils';
 import ChatHistoryTop from '../../../components/chat-history/ChatHistoryTop';
 import { useScrollUpHistory } from '../../../components/chat-history/useScrollUpHistory';
 import MomentLightbox from '../../../components/moments/MomentLightbox';
 import ChatRoomNotice from '../ChatRoomNotice';
+import { RISE_IN_SX } from '../../../components/motion/riseChildren';
 import MessageBubble from '../MessageBubble';
 import { RISE_SX } from '../chatMotion';
 import { useChatFollow } from '../useChatFollow';
@@ -101,7 +103,7 @@ export default function ChatMessageList({
     );
 
   return (
-    <Box sx={{ flex: 1, minHeight: 0, position: 'relative', display: 'flex', flexDirection: 'column' }}>
+    <Box sx={{ flex: 1, minHeight: 0, position: 'relative', display: 'flex', flexDirection: 'column', ...RISE_IN_SX }}>
       <Box
         ref={scrollRef}
         data-testid="chat-room-messages"
@@ -111,7 +113,7 @@ export default function ChatMessageList({
           follow.onScroll();
           history.onScrollNearTop();
         }}
-        sx={{ flex: 1, overflowY: 'auto', overscrollBehavior: 'contain', px: { xs: 1.25, sm: 2 }, py: 1.25 }}
+        sx={{ flex: 1, overflowY: 'auto', overscrollBehavior: 'contain', px: { xs: 1.25, sm: 2 }, py: 1 }}
       >
         <ChatHistoryTop
           canLoadOlder={canLoadOlder}
@@ -138,7 +140,7 @@ export default function ChatMessageList({
                   <Typography
                     variant="caption"
                     data-testid={`chat-day-${m.id}`}
-                    sx={{ bgcolor: 'action.hover', color: 'text.secondary', px: 1.25, py: 0.25, borderRadius: 999, fontWeight: 600 }}
+                    sx={{ bgcolor: 'action.hover', color: 'text.secondary', px: 1, py: 0.25, borderRadius: 999, fontWeight: 600 }}
                   >
                     {dayText(m.createdAt)}
                   </Typography>
@@ -177,7 +179,7 @@ export default function ChatMessageList({
               : t('mweb.common.jumpToLatest')
           }
           onClick={follow.jumpToLatest}
-          sx={{ position: 'absolute', right: 16, bottom: 12 }}
+          sx={{ position: 'absolute', right: spacing.screen, bottom: 12 }}
         >
           <Badge badgeContent={follow.unread} color="secondary" max={99}>
             <KeyboardArrowDownIcon />

@@ -4,6 +4,7 @@ import {
   AccordionDetails,
   AccordionSummary,
   FormControlLabel,
+  FormHelperText,
   Slider,
   Stack,
   Switch,
@@ -67,9 +68,10 @@ export default function CompressionAccordion({ settings, saving, onSave }: Reado
       <AccordionDetails>
         <Stack spacing={2.5}>
           <FormControlLabel
-            control={<Switch checked={imageOn} onChange={(e) => setImageOn(e.target.checked)} />}
+            control={<Switch checked={imageOn} onChange={(e) => setImageOn(e.target.checked)} slotProps={{ input: { 'aria-describedby': 'compress-images-hint' } }} />}
             label={t('admin.uploads.compressImages')}
           />
+          <FormHelperText id="compress-images-hint">{t('uploads.settings.compressImagesHint')}</FormHelperText>
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3} sx={{
             alignItems: { sm: 'center' }
           }}>
@@ -88,6 +90,7 @@ export default function CompressionAccordion({ settings, saving, onSave }: Reado
                 onChange={(_e, value) => setQuality(sliderValue(value))}
                 aria-label={t('admin.uploads.imageQuality')}
               />
+              <FormHelperText>{t('uploads.settings.imageQualityHint')}</FormHelperText>
             </Stack>
             <TextField
               label={t('admin.uploads.maxImageDimension')}
@@ -100,9 +103,10 @@ export default function CompressionAccordion({ settings, saving, onSave }: Reado
             />
           </Stack>
           <FormControlLabel
-            control={<Switch checked={videoOn} onChange={(e) => setVideoOn(e.target.checked)} />}
+            control={<Switch checked={videoOn} onChange={(e) => setVideoOn(e.target.checked)} slotProps={{ input: { 'aria-describedby': 'compress-videos-hint' } }} />}
             label={t('admin.uploads.compressVideos')}
           />
+          <FormHelperText id="compress-videos-hint">{t('uploads.settings.compressVideosHint')}</FormHelperText>
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3} sx={{
             alignItems: { sm: 'center' }
           }}>

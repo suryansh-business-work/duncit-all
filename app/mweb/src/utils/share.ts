@@ -39,6 +39,10 @@ async function share(url: string, title: string, text: string) {
 export const sharePost = async (postId: string, title: string) =>
   share(await shareUrl('POST', postId, buildPostUrl(postId)), title, title);
 
+/** Share a Pod Shop product (the product page). */
+export const shareProduct = (productId: string, name: string) =>
+  share(`${globalThis.window.location.origin}/product/${productId}`, name, name);
+
 /**
  * Share a public profile.
  *

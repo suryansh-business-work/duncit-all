@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Input, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { SUPPORT_FLAGS } from '@duncit/utils';
 
-import { Reveal } from '@/animations/Reveal';
 import { Accordion } from '@/components/details/Accordion';
 import { SectionHeader } from '@/components/SectionHeader';
 import { DetailSkeleton } from '@/components/Skeleton';
@@ -16,6 +16,7 @@ import { useFaqs, type FaqGroup } from '@/hooks/useLibrary';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { RiseItem } from '@/animations/RiseItem';
 
 /** Keeps only the groups (and their questions) whose question or answer text
  * matches the query — mirrors mWeb's FAQ search. */
@@ -64,7 +65,13 @@ function FaqsContent() {
   if (total === 0) {
     return (
       <StackScreen title="FAQs" testID="faqs-screen">
-        <YStack flex={1} alignItems="center" justifyContent="center" padding={24}>
+        <YStack
+          flex={1}
+          alignItems="center"
+          justifyContent="center"
+          padding={24}
+          paddingHorizontal={spacing.screen}
+        >
           <Text testID="faqs-empty" color="$muted">
             No FAQs yet.
           </Text>
@@ -78,7 +85,8 @@ function FaqsContent() {
       <XStack
         alignItems="center"
         gap={8}
-        margin={16}
+        marginHorizontal={spacing.screen}
+        marginTop={16}
         marginBottom={4}
         paddingHorizontal={16}
         height={50}
@@ -102,28 +110,38 @@ function FaqsContent() {
         />
       </XStack>
       {filteredGroups.length === 0 ? (
-        <YStack flex={1} alignItems="center" justifyContent="center" padding={24}>
+        <YStack
+          flex={1}
+          alignItems="center"
+          justifyContent="center"
+          padding={24}
+          paddingHorizontal={spacing.screen}
+        >
           <Text testID="faqs-no-match" color="$muted">
             No FAQs match your search.
           </Text>
         </YStack>
       ) : (
         <RefreshScrollView
-          contentContainerStyle={{ padding: 16, paddingTop: 12, paddingBottom: 24 }}
+          contentContainerStyle={{
+            padding: 16,
+            paddingHorizontal: spacing.screen,
+            paddingTop: 12,
+            paddingBottom: 24,
+          }}
         >
           <YStack marginBottom={16}>
             <HowToBookLink />
           </YStack>
-          {filteredGroups.map((group, groupIndex) => (
-            <Reveal key={group.super_category?.id ?? 'general'} index={groupIndex}>
-              <YStack gap={12} marginBottom={16}>
-                <SectionHeader
-                  testID={groupHeaderTestId(group)}
-                  title={group.super_category?.name ?? 'General'}
-                />
-                {group.faqs.map((faq) => (
+          {filteredGroups.map((group) => (
+            <YStack key={group.super_category?.id ?? 'general'} gap={12} marginBottom={16}>
+              <SectionHeader
+                testID={groupHeaderTestId(group)}
+                title={group.super_category?.name ?? 'General'}
+              />
+              {group.faqs.map((faq, index) => (
+                <RiseItem key={faq.id} index={index}>
                   <Accordion
-                    key={faq.id}
                     title={faq.question}
                     icon="help-outline"
                     open={openId === faq.id}
@@ -140,9 +158,9 @@ function FaqsContent() {
                       onNotHelpful={() => setStillNeedHelp(true)}
                     />
                   </Accordion>
-                ))}
-              </YStack>
-            </Reveal>
+                </RiseItem>
+              ))}
+            </YStack>
           ))}
         </RefreshScrollView>
       )}

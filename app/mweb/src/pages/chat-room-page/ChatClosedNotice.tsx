@@ -12,7 +12,7 @@ export default function ChatClosedNotice() {
         alignItems: "center",
         justifyContent: "center",
         px: { xs: 1.25, sm: 2 },
-        py: 1.75
+        py: 2
       }}>
       <LockOutlinedIcon fontSize="small" color="disabled" />
       <Typography

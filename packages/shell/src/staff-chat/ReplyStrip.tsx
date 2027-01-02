@@ -26,7 +26,7 @@ export default function ReplyStrip({ replyTo, nameOf, onCancel }: Readonly<Props
       sx={{
         alignItems: "center",
         px: 1.5,
-        py: 0.75,
+        py: 1,
         borderTop: 1,
         borderColor: 'divider',
         bgcolor: 'action.hover'

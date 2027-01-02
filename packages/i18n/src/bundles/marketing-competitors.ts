@@ -434,6 +434,7 @@ export const MARKETING_COMPETITORS_BUNDLE: NestedCatalogue = {
         businessActiveHint: 'Off: it is not read, compared or searched for.',
         ownAccounts: 'Our accounts',
         ownWeights: 'Use its own weights',
+        ownWeightsHint: 'When on, this business is scored with its own weights. Turning it off saves straight away.',
         followsDefaults: 'Follows the score weights of Settings.',
         deleteBusiness: 'Delete business',
         deleteBusinessTitle: 'Delete {name}?',

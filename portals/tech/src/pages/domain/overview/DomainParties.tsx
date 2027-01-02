@@ -16,7 +16,7 @@ const MONO = { fontFamily: 'monospace', wordBreak: 'break-all' } as const;
 function ContactCard({ contact, roleLabel }: Readonly<{ contact: DnsDomainContact; roleLabel: string }>) {
   const { t } = useTranslation();
   return (
-    <Stack spacing={0.75} data-testid={`domain-contact-${contact.role.toLowerCase()}`}>
+    <Stack spacing={1} data-testid={`domain-contact-${contact.role.toLowerCase()}`}>
       <Typography variant="overline" sx={{ color: 'text.secondary', fontWeight: 700 }}>
         {roleLabel}
       </Typography>

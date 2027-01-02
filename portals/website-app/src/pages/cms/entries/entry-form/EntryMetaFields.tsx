@@ -12,7 +12,7 @@ export default function EntryMetaFields({ control }: Readonly<{ control: Control
   const { t } = useTranslation();
   return (
     <Stack spacing={2}>
-      <RhfSwitch control={control} name="is_published" label={t('websiteApp.cms.entryForm.published')} />
+      <RhfSwitch control={control} name="is_published" label={t('websiteApp.cms.entryForm.published')} hint={t('websiteApp.cms.entryForm.publishedHint')} />
       <Controller
         control={control}
         name="published_at"
@@ -35,14 +35,14 @@ export default function EntryMetaFields({ control }: Readonly<{ control: Control
             folder="/website/cms"
             label={t('websiteApp.cms.entryForm.cover')}
             error={Boolean(fieldState.error)}
-                helperText={fieldState.error?.message}
+                helperText={fieldState.error?.message ?? t('websiteApp.cms.entryForm.coverHint')}
           />
         )}
       />
-      <RhfTextField control={control} name="category" label={t('websiteApp.cms.entryForm.category')} />
+      <RhfTextField control={control} name="category" label={t('websiteApp.cms.entryForm.category')} hint={t('websiteApp.cms.entryForm.categoryHint')} />
       <RhfTextField control={control} name="tags" label={t('websiteApp.cms.entryForm.tags')} hint={t('websiteApp.cms.entryForm.tagsHint')} />
-      <RhfTextField control={control} name="author_name" label={t('websiteApp.cms.entryForm.author')} />
-      <RhfTextField control={control} name="sort_order" type="number" label={t('websiteApp.cms.pageForm.sortOrder')} />
+      <RhfTextField control={control} name="author_name" label={t('websiteApp.cms.entryForm.author')} hint={t('websiteApp.cms.entryForm.authorHint')} />
+      <RhfTextField control={control} name="sort_order" type="number" label={t('websiteApp.cms.pageForm.sortOrder')} hint={t('websiteApp.cms.entryForm.sortOrderHint')} />
     </Stack>
   );
 }

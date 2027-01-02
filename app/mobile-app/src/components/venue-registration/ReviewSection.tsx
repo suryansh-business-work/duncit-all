@@ -1,4 +1,4 @@
-import { Text, YStack } from 'tamagui';
+import { Text, XStack, YStack } from 'tamagui';
 import {
   venueCategoryPaths,
   venueReviewLines,
@@ -10,14 +10,14 @@ import { useTranslation } from '@/hooks/useTranslation';
 /** One answer; a dash where nothing is given yet, so a gap is seen before submitting. */
 function Line({ label, value }: Readonly<{ label: string; value: string }>) {
   return (
-    <YStack gap={2}>
-      <Text fontSize={12} fontWeight="600" color="$muted">
+    <XStack justifyContent="space-between" alignItems="flex-start" gap={16}>
+      <Text fontSize={13} color="$muted">
         {label}
       </Text>
-      <Text fontSize={14} color="$color">
+      <Text fontSize={13} fontWeight="600" color="$color" flexShrink={1} textAlign="right">
         {value || '—'}
       </Text>
-    </YStack>
+    </XStack>
   );
 }
 
@@ -55,6 +55,10 @@ export function ReviewSection({ values }: Readonly<{ values: RegisterVenueValues
       rows: [
         [t('partners.registerVenuePage.documents'), lines.documents],
         ['GSTIN', values.has_gstin ? values.gstin : ''],
+        [
+          t('shell.venueTax.category'),
+          values.tax_category ? t(`shell.venueTax.categories.${values.tax_category}`) : '',
+        ],
         ['PAN', values.has_pan ? values.pan : ''],
       ],
     },
@@ -81,7 +85,7 @@ export function ReviewSection({ values }: Readonly<{ values: RegisterVenueValues
         {t('partners.registerVenuePage.reviewTitle')}
       </Text>
       {groups.map(({ id, rows }) => (
-        <YStack key={id} gap={10} paddingTop={14} borderTopWidth={1} borderColor="$borderColor">
+        <YStack key={id} gap={8} paddingTop={12} borderTopWidth={1} borderColor="$borderColor">
           {rows.map(([label, value]) => (
             <Line key={label} label={label} value={value} />
           ))}

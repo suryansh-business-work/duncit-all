@@ -1,4 +1,5 @@
 import { ButtonBase, Typography } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { AIRY } from '../../components/ui-standard';
 import { usePodCardText } from '../../hooks/usePodCardText';
 import PodThumb from './PodThumb';
@@ -21,11 +22,11 @@ export default function PreviousPodCard({ pod, onOpen }: Readonly<{ pod: CardPod
         flex: '0 0 auto',
         display: 'block',
         textAlign: 'left',
-        borderRadius: AIRY.radius,
+        borderRadius: `${radii.xs}px`,
         scrollSnapAlign: 'start',
       }}
     >
-      <PodThumb pod={pod} width={PREVIOUS_CARD_WIDTH} radius={16} />
+      <PodThumb pod={pod} width={PREVIOUS_CARD_WIDTH} />
       <Typography noWrap sx={{ mt: 1, fontSize: 15, fontWeight: 600, lineHeight: '24px' }}>
         {pod.pod_title}
       </Typography>

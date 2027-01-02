@@ -46,7 +46,7 @@ export function HostChallengeCard({ challengeId, onOpenArena }: Readonly<Props>)
     toolsFedBy(challenge.tools, 'SUBMIT').length > 0;
 
   return (
-    <SurfaceCard gap={14} testID={`host-challenge-${challenge.id}`}>
+    <SurfaceCard gap={12} testID={`host-challenge-${challenge.id}`}>
       <XStack alignItems="center" gap={8}>
         <Text flex={1} fontSize={18} fontWeight="800" color="$color" role="heading">
           {challenge.name}

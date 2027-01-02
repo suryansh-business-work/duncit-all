@@ -4,13 +4,14 @@ import AttachFileIcon from '@mui/icons-material/AttachFile';
 import StopRoundedIcon from '@mui/icons-material/StopRounded';
 import SendRoundedIcon from '@mui/icons-material/SendRounded';
 import { DuncitIconButton } from '@duncit/buttons';
-import { aiSwitchedOffNotice, DICTATION_KEYS, raiseAiLimit, startAskDuncitDictation, type AskDuncitAttachmentView, type DictationControls } from '@duncit/utils';
+import { aiSwitchedOffNotice, DICTATION_KEYS, raiseAiLimit, restoreUnsentAskDuncit, startAskDuncitDictation, type AskDuncitAttachmentView, type DictationControls } from '@duncit/utils';
 import { useImagekitUpload } from '../../utils/imagekit';
 import { useAttachmentGate } from '../../utils/uploadLimits';
 import { useTranslation } from '../../i18n/useTranslation';
 import { SEND_BUTTON_SX } from '../support-chat/calmStyles';
 import ComposerDictation from './ComposerDictation';
 import ComposerMic from './ComposerMic';
+import { AIRY } from '../../components/ui-standard/layout';
 
 interface Props {
   streaming: boolean;
@@ -22,7 +23,7 @@ interface Props {
   voiceOff?: boolean;
   /** The microphone: while it listens the bar shows a live wave instead of the box. */
   dictation: DictationControls;
-  onSend: (text: string, attachments: AskDuncitAttachmentView[]) => void;
+  onSend: (text: string, attachments: AskDuncitAttachmentView[]) => void | Promise<boolean>;
   onStop: () => void;
 }
 
@@ -65,9 +66,15 @@ export default function Composer(props: Readonly<Props>) {
   const hasContent = Boolean(text.trim()) || files.length > 0;
   const showSend = !streaming && (hasContent || sending || !voiceEnabled);
 
+  /** A message the server never took goes back in the box; anything typed or attached since wins. */
+  const restore = (typed: string, held: AskDuncitAttachmentView[]) => () => {
+    setText((now) => now || typed);
+    setFiles((now) => (now.length ? now : held));
+  };
+
   const send = () => {
     if (!hasContent || busy || tooLong || streaming) return;
-    props.onSend(text.trim(), files);
+    restoreUnsentAskDuncit(props.onSend(text.trim(), files), restore(text, files));
     setText('');
     setFiles([]);
   };
@@ -77,7 +84,7 @@ export default function Composer(props: Readonly<Props>) {
       setText(spoken);
       return;
     }
-    props.onSend(spoken, files);
+    restoreUnsentAskDuncit(props.onSend(spoken, files), restore(spoken, files));
     setFiles([]);
   };
 
@@ -114,11 +121,11 @@ export default function Composer(props: Readonly<Props>) {
   };
 
   return (
-    <Stack sx={{ px: 2, pt: 1, pb: 1, gap: 1 }} data-testid="ask-duncit-composer">
+    <Stack sx={{ px: AIRY.gutter, pt: 1, pb: 1, gap: 1 }} data-testid="ask-duncit-composer">
       {reading && <Typography role="status" variant="caption" color="text.secondary" data-testid="ask-duncit-reading">{t(DICTATION_KEYS.reading)}</Typography>}
       {error && <Chip role="alert" size="small" color="error" label={error} onDelete={() => setError(null)} sx={{ alignSelf: 'flex-start', maxWidth: '100%' }} />}
       {files.length > 0 && (
-        <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 0.75 }}>
+        <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
           {files.map((file) => (
             <Chip key={file.url} size="small" icon={<AttachFileIcon />} label={file.name} sx={{ maxWidth: '100%' }} onDelete={() => setFiles((prev) => prev.filter((f) => f.url !== file.url))} />
           ))}
@@ -158,7 +165,7 @@ export default function Composer(props: Readonly<Props>) {
             onKeyDown={onKey}
             placeholder={t('askDuncit.composer.placeholder')}
             error={tooLong}
-            sx={{ flex: 1, minWidth: 0, minHeight: 44, px: 1, py: 1.25, '& textarea': text ? undefined : ONE_LINE_SX }}
+            sx={{ flex: 1, minWidth: 0, minHeight: 44, px: 1, py: 1, '& textarea': text ? undefined : ONE_LINE_SX }}
             slotProps={{
               input: {
                 'aria-label': t('askDuncit.composer.label'),

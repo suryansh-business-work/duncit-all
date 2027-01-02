@@ -6,7 +6,7 @@ import type { CategoryPath } from './pod-ideas-steps';
  * Earn with Duncit (`/earn`, `@duncit/earn`) and the onboarding gate it opens
  * (`/survey/:kind`, pages/survey-gate). Every card is `earn-box-<role>` with
  * its parts derived from that id (packages/earn/docs); the gate's category
- * pickers are `category-step-<level>` with options in a popper as
+ * levels are pill groups `category-step-<level>`, each option a pill
  * `category-step-<level>-option-<id>`. What a step should show is read from the
  * same queries the gate asks, so the assertions follow staging's data.
  */
@@ -93,9 +93,8 @@ export function enterGate(kind: GateKind): void {
   });
 }
 
-/** Open one picker and choose an option by id. */
+/** Press one level's option by id. */
 export function pickLevel(level: 'super' | 'category' | 'sub', id: string): void {
-  cy.byTestId(`category-step-${level}`).click();
   cy.byTestId(`category-step-${level}-option-${id}`).click();
 }
 

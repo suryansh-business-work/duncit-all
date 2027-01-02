@@ -1,3 +1,4 @@
+import { PageRise } from '@/animations/PageRise';
 import { PageSwipe } from '@/components/PageSwipe';
 import { Sidebar } from '@/components/Sidebar';
 import { useGoBack } from '@/hooks/useGoBack';
@@ -12,7 +13,9 @@ export function MenuScreen() {
   const goBack = useGoBack();
   return (
     <PageSwipe onSwipe={goBack}>
-      <Sidebar onClose={goBack} />
+      <PageRise>
+        <Sidebar onClose={goBack} />
+      </PageRise>
     </PageSwipe>
   );
 }

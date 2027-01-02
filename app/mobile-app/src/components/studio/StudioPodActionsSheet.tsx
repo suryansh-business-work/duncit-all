@@ -56,7 +56,7 @@ export function StudioPodActionsSheet({
       closeLabel={t('mweb.common.close')}
       variant="sheet"
     >
-      <YStack gap={10}>
+      <YStack gap={8}>
         {onChat ? (
           <ActionRow
             testID="studio-pod-action-venue-chat"

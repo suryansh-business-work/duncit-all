@@ -23,7 +23,7 @@ export function VenueFeedbackVisits({ visits, value, onPick }: Readonly<Props>) 
       <Text fontSize={14} fontWeight="600" color="$color">
         {label}
       </Text>
-      <YStack gap={6} role="radiogroup" aria-label={label}>
+      <YStack gap={8} role="radiogroup" aria-label={label}>
         {visits.map((visit) => {
           const checked = visit.experience_id === value;
           const when = formatDateTime(visit.at);
@@ -38,7 +38,7 @@ export function VenueFeedbackVisits({ visits, value, onPick }: Readonly<Props>) 
               onPress={() => onPick(visit.experience_id)}
               pressStyle={PRESS_STYLE.row}
               alignItems="center"
-              gap={10}
+              gap={8}
               minHeight={44}
               paddingHorizontal={12}
               borderRadius={16}

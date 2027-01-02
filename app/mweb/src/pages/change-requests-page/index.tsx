@@ -6,7 +6,9 @@ import {
 } from '@duncit/pod-change-requests';
 import PageBackHeader from '../pod-pending-page/PageBackHeader';
 import { notifySuccess } from '../../components/notify';
+import { useOpenRequestPod } from '../../components/studio-pods/useOpenRequestPod';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * Change Requests, for a partner on their phone.
@@ -25,14 +27,15 @@ export default function ChangeRequestsPage({ role }: Readonly<{ role?: PodChange
   const { t } = useTranslation();
   // The board's own translator carries the `changeRequest.*` fallback bundle.
   const { t: tBoard } = useChangeRequestTranslation();
+  const openPod = useOpenRequestPod();
 
   return (
-    <Stack spacing={2.5} sx={{ py: 2 }} data-testid="change-requests-screen">
+    <Stack spacing={2.5} sx={{ pb: 2, ...RISE_CHILDREN_SX }} data-testid="change-requests-screen">
       <PageBackHeader
         title={tBoard('changeRequest.sectionTitle')}
         backLabel={t('mweb.common.goBack')}
       />
-      <ChangeRequestBoard role={role} hideHeader onChanged={notifySuccess} />
+      <ChangeRequestBoard role={role} hideHeader appearance="member" onChanged={notifySuccess} onOpenPod={openPod} />
     </Stack>
   );
 }

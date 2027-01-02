@@ -4,6 +4,8 @@ import { YStack } from 'tamagui';
 import { PRESS_STYLE, TOUCH_TARGET } from '@duncit/buttons-native';
 
 const ARROW_SIZE = 32;
+/** Above the overlay copy, which sits at the foot of the hero. */
+const ARROW_TOP = 74;
 
 /** Left/right pager arrow; hidden at whichever end has no more slides.
  * Hoisted to module scope (S6478). */
@@ -32,10 +34,10 @@ export function SliderArrow({
       hitSlop={hitSlop}
       onPress={onPress}
       position="absolute"
-      top={0}
-      bottom={0}
+      top={ARROW_TOP}
       {...(direction === 'left' ? { left: 8 } : { right: 8 })}
       width={ARROW_SIZE}
+      height={ARROW_SIZE}
       alignItems="center"
       justifyContent="center"
       pressStyle={PRESS_STYLE.ghost}

@@ -5,6 +5,7 @@ import { useConfigStore } from '@/stores/config.store';
 import { locationMapEmbedUrl, locationMapQuery, mapEmbedHtml } from '@/utils/location-tree';
 
 import { SectionLabel } from './SectionLabel';
+import { radii } from '@duncit/auth-tokens';
 
 interface Props {
   city?: string | null;
@@ -26,7 +27,7 @@ export function LocationMap({ city, zoneName, pincode, country }: Readonly<Props
       <SectionLabel>MAP</SectionLabel>
       <YStack
         height={200}
-        borderRadius={18}
+        borderRadius={radii.xs}
         overflow="hidden"
         borderWidth={1}
         borderColor="$cardBorder"

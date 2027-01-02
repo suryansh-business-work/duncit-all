@@ -54,7 +54,7 @@ export function FoodOrderDetailsSheet({ order, onClose }: Readonly<Props>) {
     >
       {order ? (
         <YStack gap={12}>
-          <XStack gap={6} flexWrap="wrap">
+          <XStack gap={8} flexWrap="wrap">
             <FoodChip
               label={foodOrderStatusLabel(t, order.status)}
               color={FOOD_ORDER_STATUS_COLORS[order.status]}

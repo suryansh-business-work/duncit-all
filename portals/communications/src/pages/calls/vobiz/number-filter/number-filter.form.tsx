@@ -63,10 +63,10 @@ export default function NumberFilterForm({ initial, onSubmit }: Readonly<Props>)
     >
       <NumberField control={control} name="from" label={t('tech.calls.fromNumberFilter')} />
       <NumberField control={control} name="to" label={t('tech.calls.toNumberFilter')} />
-      <DuncitButton type="submit" variant="contained" startIcon={<FilterListIcon />} sx={{ mt: { sm: 0.25 } }}>
+      <DuncitButton type="submit" variant="contained" startIcon={<FilterListIcon />} sx={{ mt: { sm: 0.5 } }}>
         {t('tech.calls.applyNumbers')}
       </DuncitButton>
-      <DuncitButton variant="text" onClick={clear} sx={{ mt: { sm: 0.25 } }}>
+      <DuncitButton variant="text" onClick={clear} sx={{ mt: { sm: 0.5 } }}>
         {t('tech.calls.clearNumbers')}
       </DuncitButton>
     </Stack>

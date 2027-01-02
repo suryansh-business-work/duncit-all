@@ -1,9 +1,14 @@
-import type {
-  ClubAdminKpiCardKey,
-  ClubAdminKpiGroupKey,
-  ClubAdminRange,
-  ClubAdminTrendKey,
+import {
+  formatCount,
+  formatRating,
+  type ClubAdminCategoryRow,
+  type ClubAdminClubRow,
+  type ClubAdminKpiCardKey,
+  type ClubAdminKpiGroupKey,
+  type ClubAdminRange,
+  type ClubAdminTrendKey,
 } from './club-admin-dashboard';
+import { formatMoney } from './format-money';
 
 /**
  * Every word the Club Admin surfaces render, assembled from the calling
@@ -89,6 +94,33 @@ export function clubAdminKpiLabels(t: ClubAdminTranslate): Record<ClubAdminKpiCa
       hint: t('clubAdmin.dashboard.hint.totalSpots'),
     },
   };
+}
+
+/** A per-club breakdown row's figures, on one line: "Total pods 31 · Rating 4.7 · …". */
+export function clubAdminBreakdownFacts(
+  club: ClubAdminClubRow,
+  currencySymbol: string,
+  t: ClubAdminTranslate,
+): string {
+  return [
+    `${t('clubAdmin.dashboard.column.totalPods')} ${formatCount(club.total_pods)}`,
+    `${t('clubAdmin.clubs.upcoming')} ${formatCount(club.upcoming_pods)}`,
+    `${t('clubAdmin.podStatus.completed')} ${formatCount(club.completed_pods)}`,
+    `${t('clubAdmin.clubs.followers')} ${formatCount(club.followers)}`,
+    `${t('clubAdmin.dashboard.column.rating')} ${formatRating(club.rating)}`,
+    `${t('clubAdmin.dashboard.column.revenue')} ${formatMoney(club.revenue, { symbol: currencySymbol })}`,
+  ].join(' · ');
+}
+
+/** A category row's line: its super category, then the clubs and pods in it. */
+export function clubAdminCategoryFacts(row: ClubAdminCategoryRow, t: ClubAdminTranslate): string {
+  return [
+    row.super_category,
+    `${t('clubAdmin.dashboard.clubs')} ${formatCount(row.clubs)}`,
+    `${t('clubAdmin.dashboard.pods')} ${formatCount(row.pods)}`,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 }
 
 /** The heading over each card group, by `ClubAdminKpiGroup.key`. */

@@ -56,7 +56,7 @@ export default function GiftCardRedeemSuccess({ coinsAdded, coinBalance }: Reado
         variant="body2"
         sx={{
           color: "text.secondary",
-          mt: 0.75
+          mt: 1
         }}>
         {body}
       </Typography>

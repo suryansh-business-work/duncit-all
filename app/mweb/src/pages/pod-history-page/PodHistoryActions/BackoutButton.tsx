@@ -25,7 +25,7 @@ export default function BackoutButton({
       onClick={onBackout}
       disabled={disabled || maxed}
       color="error"
-      variant="outlined"
+      variant="text"
       startIcon={<RestartAltIcon />}
     >
       {label}

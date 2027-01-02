@@ -22,6 +22,7 @@ import PodResubmitDialog from '../src/pod-resubmit/PodResubmitDialog';
 import { OfferWindowField, VenueField } from '../src/pod-resubmit/VenueSlotFields';
 import { RESUBMIT_VENUE_TERMS } from '../src/pod-resubmit/useResubmitVenueTerms';
 import type { VenueOfferPrefill } from '../src';
+import type { QuickResubmit } from '@duncit/utils';
 import { HostPodActionsProvider } from '../src/HostPodActionsProvider';
 import {
   HOST_RESUBMIT_POD,
@@ -189,8 +190,9 @@ describe('PodResubmitDialog', () => {
     mocks: readonly MockedResponse[],
     target: HostPodTarget | null = pod(),
     offerPrefill?: VenueOfferPrefill,
+    quick?: QuickResubmit,
   ) => {
-    const props = { pod: target, onClose: vi.fn(), onSaved: vi.fn(), offerPrefill };
+    const props = { pod: target, onClose: vi.fn(), onSaved: vi.fn(), offerPrefill, quick };
     return { props, ...wrap(<PodResubmitDialog {...props} />, mocks) };
   };
   /** Records what the resubmission was sent. */
@@ -643,6 +645,113 @@ describe('PodResubmitDialog', () => {
 
     expect(props.onClose).toHaveBeenCalledTimes(1);
     expect(props.onSaved).not.toHaveBeenCalled();
+  });
+
+  describe('fast mode', () => {
+    const last: VenueOfferPrefill = {
+      model: 'FLAT',
+      rate: 4500,
+      offerings: ['Two courts'],
+      note: '',
+      start_at: START,
+      end_at: END,
+      space_label: '',
+      pets: false,
+    };
+    const quickOf = (over: Partial<QuickResubmit> = {}): QuickResubmit => ({
+      title: 'Pick another venue',
+      hint: 'Your last terms are filled in',
+      cta: 'Send request',
+      moreLabel: 'More options',
+      excludeVenueId: 'v-1',
+      keepWindow: { start: START, end: END },
+      ...over,
+    });
+
+    it('asks only for another venue, keeps the last window and runs the step before sending', async () => {
+      const sent: Record<string, any>[] = [];
+      const beforeSend = vi.fn(async () => {
+        // Nothing has gone to the server yet.
+        expect(sent).toHaveLength(0);
+      });
+      const { props } = dialog(
+        [venuesMock, calendarMock('v-2'), cleanCheck, recording(sent)],
+        pod({ venue_id: 'v-1' }),
+        last,
+        quickOf({ beforeSend }),
+      );
+      await settle();
+
+      expect(screen.getByText('Pick another venue')).toBeInTheDocument();
+      expect(screen.getByTestId('pod-resubmit-hint')).toHaveTextContent('Your last terms are filled in');
+      expect(screen.queryByTestId('pod-resubmit-title')).not.toBeInTheDocument();
+      // The venue that said no is not offered again.
+      fireEvent.mouseDown(screen.getByLabelText(new RegExp(labels.venue)));
+      await settle();
+      expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual(['Koramangala Court']);
+      fireEvent.click(screen.getByRole('option', { name: 'Koramangala Court' }));
+      await settle();
+      await settle();
+
+      // Pets and the points already given stay folded away.
+      expect(screen.queryByTestId('pod-resubmit-pets')).not.toBeInTheDocument();
+      expect(screen.queryByRole('textbox', { name: /What you need from the venue/ })).not.toBeInTheDocument();
+      await submit();
+
+      expect(beforeSend).toHaveBeenCalledWith(
+        expect.objectContaining({ venue_id: 'v-2', venue_offer: expect.objectContaining({ start_at: START, end_at: END }) }),
+      );
+      expect(sent.at(-1)?.input.venue_id).toBe('v-2');
+      expect(screen.queryByTestId('pod-resubmit-check-failure')).not.toBeInTheDocument();
+      expect(props.onSaved).toHaveBeenCalledTimes(1);
+    });
+
+    it('sends nothing when the step before it fails', async () => {
+      const sent: Record<string, any>[] = [];
+      const beforeSend = vi.fn().mockRejectedValue(new Error('The counter has already closed'));
+      const { props } = dialog(
+        [venuesMock, calendarMock('v-2'), cleanCheck, recording(sent)],
+        pod({ venue_id: 'v-1' }),
+        last,
+        quickOf({ beforeSend }),
+      );
+      await settle();
+      await pickVenue('Koramangala Court');
+      await submit();
+
+      expect(screen.getByTestId('pod-resubmit-check-failure')).toHaveTextContent('The counter has already closed');
+      expect(sent).toHaveLength(0);
+      expect(props.onSaved).not.toHaveBeenCalled();
+    });
+
+    it('asks for what the venue should provide when the last request named nothing, and opens the rest on demand', async () => {
+      dialog([venuesMock, calendarMock('v-2')], pod({ venue_id: 'v-1' }), undefined, quickOf({ keepWindow: undefined }));
+      await settle();
+      await pickVenue('Koramangala Court');
+
+      expect(offeringsBox()).toBeInTheDocument();
+      fireEvent.click(screen.getByTestId('pod-resubmit-more'));
+      await settle();
+
+      expect(screen.getByTestId('pod-resubmit-title')).toBeInTheDocument();
+      expect(screen.getByTestId('pod-resubmit-pets')).toBeInTheDocument();
+      expect(screen.queryByTestId('pod-resubmit-more')).not.toBeInTheDocument();
+    });
+
+    it('stays short for a missing venue, and opens up for a fault in a folded field', async () => {
+      const view = dialog([venuesMock], pod(), last, quickOf());
+      await settle();
+      await submit();
+      expect(screen.getByTestId('pod-resubmit-more')).toBeInTheDocument();
+      view.unmount();
+
+      dialog([venuesMock], pod({ pod_title: '' }), last, quickOf());
+      await settle();
+      await submit();
+
+      expect(screen.getByTestId('pod-resubmit-title')).toBeInTheDocument();
+      expect(screen.queryByTestId('pod-resubmit-more')).not.toBeInTheDocument();
+    });
   });
 });
 

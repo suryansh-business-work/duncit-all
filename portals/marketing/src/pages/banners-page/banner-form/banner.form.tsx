@@ -14,7 +14,7 @@ export { bannerSchema, bannerValuesOf, blankBannerValues, toBannerInput, toBanne
 
 function Section({ title, hint }: Readonly<{ title: string; hint: string }>) {
   return (
-    <Stack spacing={0.25}>
+    <Stack spacing={0.5}>
       <Typography variant="h6" component="h2">
         {title}
       </Typography>

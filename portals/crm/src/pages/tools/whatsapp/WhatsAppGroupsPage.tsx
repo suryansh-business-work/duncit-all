@@ -12,7 +12,7 @@ export default function WhatsAppGroupsPage() {
   const { t } = useTranslation();
   return (
     <Box sx={{ p: { xs: 2, md: 3 } }}>
-      <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center', mb: 2 }}>
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
         <GroupsIcon color="success" />
         <Typography component="h1" variant="h5" sx={{ fontWeight: 800 }}>
           {t('shell.nav.whatsappGroups')}

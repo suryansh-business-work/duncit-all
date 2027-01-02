@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
-import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { IconDisc } from '@/studio/components/IconDisc';
 
 import { NewBillDialog } from '../NewBillDialog';
 import { ErrorLine } from '../PosBits';
@@ -19,19 +18,18 @@ interface CounterProps {
 /** The till while this phone is offline: cash sales only, rung up from the menu kept on the phone. */
 export function OfflineCounter({ venueId, registerId }: Readonly<CounterProps>) {
   const { t } = useTranslation();
-  const { warning } = useThemeColors();
   const [starting, setStarting] = useState(false);
   return (
-    <SurfaceCard testID="pos-offline" gap={14}>
-      <XStack alignItems="center" gap={8}>
-        <MaterialIcons name="cloud-off" size={20} color={warning} />
-        <Text flex={1} fontSize={16} fontWeight="700" color="$color" role="heading">
+    <SurfaceCard testID="pos-offline" gap={12}>
+      <YStack alignItems="center" gap={8}>
+        <IconDisc name="cloud-off" size={56} />
+        <Text fontSize={16} fontWeight="700" color="$color" textAlign="center" role="heading">
           {t('venueSmartPos.offline.title')}
         </Text>
-      </XStack>
-      <Text fontSize={14} color="$muted">
-        {t('venueSmartPos.offline.hint')}
-      </Text>
+        <Text fontSize={14} color="$muted" textAlign="center">
+          {t('venueSmartPos.offline.hint')}
+        </Text>
+      </YStack>
       <DuncitButton
         testID="pos-offline-new-sale"
         label={t('venueSmartPos.offline.newSale')}
@@ -90,8 +88,7 @@ export function OfflineNote({ sync }: Readonly<{ sync: OfflineSync }>) {
           <DuncitButton
             testID="pos-offline-dismiss"
             label={t('venueSmartPos.offline.dismiss')}
-            variant="outline"
-            tone="neutral"
+            variant="soft"
             fullWidth
             onPress={sync.dismiss}
           />

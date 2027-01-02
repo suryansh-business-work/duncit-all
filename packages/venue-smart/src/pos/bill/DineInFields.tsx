@@ -1,6 +1,7 @@
 import { IconButton, MenuItem, Stack, TextField, Typography } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
+import { layout } from '@duncit/auth-tokens';
 import { VENUE_POS_GUESTS_MAX } from '@duncit/utils';
 import { useVenueSmartCopy } from '../shared/copy';
 import LoadState from '../shared/LoadState';
@@ -12,23 +13,28 @@ interface FieldsProps {
   onBill: (bill: NewBill) => void;
 }
 
-/** How many are sitting down, from one. */
+/** A round, soft 44px step button. */
+const STEP_SX = { width: layout.touchTargetIos, height: layout.touchTargetIos, bgcolor: 'action.hover' };
+
+/** How many are sitting down, from one: − and + at the edges, the count between. */
 function GuestsStepper({ bill, onBill }: Readonly<FieldsProps>) {
   const { t } = useVenueSmartCopy();
   const { guests } = bill;
   const name = t('venueSmartPos.newBill.guest');
   return (
-    <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }} data-testid="pos-new-guests">
+    <Stack spacing={1} data-testid="pos-new-guests">
       <Typography variant="body2">{t('venueSmartPos.newBill.guests')}</Typography>
-      <IconButton size="small" disabled={guests <= 1} onClick={() => onBill({ ...bill, guests: guests - 1 })} aria-label={t('venueSmartPos.qty.less', { vars: { name } })}>
-        <RemoveIcon fontSize="small" />
-      </IconButton>
-      <Typography component="output" aria-live="polite" data-testid="pos-new-guests-count">
-        {guests}
-      </Typography>
-      <IconButton size="small" disabled={guests >= VENUE_POS_GUESTS_MAX} onClick={() => onBill({ ...bill, guests: guests + 1 })} aria-label={t('venueSmartPos.qty.more', { vars: { name } })}>
-        <AddIcon fontSize="small" />
-      </IconButton>
+      <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }} data-testid="pos-new-guests-row">
+        <IconButton disabled={guests <= 1} onClick={() => onBill({ ...bill, guests: guests - 1 })} aria-label={t('venueSmartPos.qty.less', { vars: { name } })} sx={STEP_SX}>
+          <RemoveIcon fontSize="small" />
+        </IconButton>
+        <Typography variant="h5" component="output" aria-live="polite" data-testid="pos-new-guests-count">
+          {guests}
+        </Typography>
+        <IconButton disabled={guests >= VENUE_POS_GUESTS_MAX} onClick={() => onBill({ ...bill, guests: guests + 1 })} aria-label={t('venueSmartPos.qty.more', { vars: { name } })} sx={STEP_SX}>
+          <AddIcon fontSize="small" />
+        </IconButton>
+      </Stack>
     </Stack>
   );
 }

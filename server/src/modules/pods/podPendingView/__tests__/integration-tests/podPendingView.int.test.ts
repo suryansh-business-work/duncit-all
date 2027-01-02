@@ -200,6 +200,37 @@ describe('hostPodPendingView — the host sees the full waiting-screen data', ()
     expect(res.currency_symbol).toBeTruthy();
   });
 
+  it('says how the venue request ended, and nothing while it is simply waiting', async () => {
+    const host = await seedHost();
+    const venue = await seedVenue();
+    const ctx = makeContext({ id: String(host._id) });
+    const waiting = await seedPod({ pod_hosts_id: [host._id], venue_id: venue._id });
+    await expect(view(undefined, { pod_doc_id: String(waiting._id) }, ctx)).resolves.toMatchObject({ request_update: null });
+
+    const rejected = await seedPod({
+      pod_hosts_id: [host._id],
+      venue_id: venue._id,
+      venue_approval_status: 'DECLINED',
+      venue_decline_reason: 'Closed that day',
+      venue_request_outcome: {
+        kind: 'REJECTED',
+        at: new Date(Date.now() - 30 * 86_400_000),
+        start_at: new Date(Date.now() + 86_400_000),
+        end_at: new Date(Date.now() + 90_000_000),
+      },
+    });
+    const res = await view(undefined, { pod_doc_id: String(rejected._id) }, ctx);
+
+    // Old news still speaks on the pod's own page.
+    expect(res.request_update).toMatchObject({
+      kind: 'REJECTED',
+      pod_id: String(rejected._id),
+      venue_name: 'Riverside Hall',
+      reason: 'Closed that day',
+      terms: null,
+    });
+  });
+
   it('works at any approval status — an APPROVED pod reports APPROVED', async () => {
     const host = await seedHost();
     const pod = await seedPod({

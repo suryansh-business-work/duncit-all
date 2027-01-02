@@ -2,9 +2,10 @@ import type { ComponentProps } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
-import { semantic } from '@duncit/auth-tokens';
+import { semantic, spacing } from '@duncit/auth-tokens';
 import { Text, XStack, YStack } from 'tamagui';
 
+import { RollingNumber } from '@/animations/RollingNumber';
 import { StackScreen } from '@/components/StackScreen';
 import { DetailSkeleton } from '@/components/Skeleton';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -69,7 +70,14 @@ export function HostDashboardScreen() {
 
   return (
     <StackScreen header title={t('mweb.hostDashboard.dashboard')} testID="host-dashboard-screen">
-      <RefreshScrollView contentContainerStyle={{ padding: 16, gap: 20, paddingBottom: 40 }}>
+      <RefreshScrollView
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          gap: 20,
+          paddingBottom: 40,
+        }}
+      >
         <YStack gap={12}>
           <SurfaceCard flexDirection="row" alignItems="center" gap={12} testID="host-earnings">
             <IconDisc icon="payments" />
@@ -77,10 +85,13 @@ export function HostDashboardScreen() {
               <Text fontSize={12} fontWeight="600" color="$muted">
                 AVAILABLE BALANCE
               </Text>
-              <Text fontSize={28} fontWeight="700" color="$color" numberOfLines={1}>
-                {currency}
-                {(wallet?.balance ?? 0).toFixed(2)}
-              </Text>
+              <RollingNumber
+                value={`${currency}${(wallet?.balance ?? 0).toFixed(2)}`}
+                fontSize={28}
+                lineHeight={36}
+                fontWeight="700"
+                color="$color"
+              />
             </YStack>
           </SurfaceCard>
 

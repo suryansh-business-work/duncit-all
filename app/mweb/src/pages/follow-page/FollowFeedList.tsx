@@ -1,13 +1,15 @@
 import { useMemo } from 'react';
+import { radii } from '@duncit/auth-tokens';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { Alert, Skeleton, Stack, Typography } from '@mui/material';
-import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorderRounded';
+import { Alert, Box, Skeleton, Stack } from '@mui/material';
+import GroupIcon from '@mui/icons-material/GroupRounded';
 import { TOGGLE_LIKE } from '../profile-page/queries';
-import IconDisc from '../account-page/IconDisc';
+import EmptyState from '../../components/EmptyState';
 import FeedPostCard from './FeedPostCard';
 import { FOLLOWING_FEED } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { FeedClub, FeedPost, FollowingFeedSource } from './queries';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface FollowFeedListProps {
   source: FollowingFeedSource;
@@ -62,8 +64,8 @@ export default function FollowFeedList({
   if (loading && !data) {
     return (
       <Stack data-testid="following-feed-loading" role="progressbar" aria-busy aria-label={t('mweb.a11y.loading')} spacing={2}>
-        <Skeleton variant="rounded" height={320} sx={{ borderRadius: '24px' }} />
-        <Skeleton variant="rounded" height={320} sx={{ borderRadius: '24px' }} />
+        <Skeleton variant="rounded" height={320} sx={{ borderRadius: `${radii.xs}px` }} />
+        <Skeleton variant="rounded" height={320} sx={{ borderRadius: `${radii.xs}px` }} />
       </Stack>
     );
   }
@@ -74,19 +76,14 @@ export default function FollowFeedList({
 
   if (posts.length === 0) {
     return (
-      <Stack data-testid="following-feed-empty" role="status" spacing={1.5} sx={{ alignItems: 'center', textAlign: 'center', py: 5 }}>
-        <IconDisc size={64}>
-          <FavoriteBorderIcon />
-        </IconDisc>
-        <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 500 }}>
-          {emptyText}
-        </Typography>
-      </Stack>
+      <Box role="status">
+        <EmptyState testId="following-feed-empty" icon={<GroupIcon />} title={emptyText} />
+      </Box>
     );
   }
 
   return (
-    <Stack data-testid="following-feed" spacing={2}>
+    <Stack data-testid="following-feed" spacing={2} sx={RISE_CHILDREN_SX}>
       {posts.map((post) => {
         const club = post.club_id ? (clubsById?.get(post.club_id) ?? null) : null;
         return (

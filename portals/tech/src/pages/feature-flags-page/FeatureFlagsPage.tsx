@@ -37,7 +37,7 @@ export default function FeatureFlagsPage() {
 
   return (
     <Stack spacing={3}>
-      <Stack direction="row" spacing={2} sx={{ alignItems: 'flex-start', justifyContent: 'space-between' }}>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ alignItems: 'flex-start', justifyContent: 'space-between' }}>
         <Box>
           <Typography variant="h5" component="h1">{t('shell.nav.featureFlags')}</Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>

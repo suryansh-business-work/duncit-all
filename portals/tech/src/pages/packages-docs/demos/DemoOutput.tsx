@@ -1,6 +1,6 @@
 import { Box, Typography } from '@mui/material';
 
-const CELL_SX = { border: 1, borderColor: 'divider', px: 1.25, py: 0.75, verticalAlign: 'top' };
+const CELL_SX = { border: 1, borderColor: 'divider', px: 1.5, py: 1, verticalAlign: 'top' };
 
 /**
  * Strings print as themselves; anything else prints as the JSON it is.

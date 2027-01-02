@@ -8,7 +8,7 @@ type Row = { id: string; label: string; value: string; bold?: boolean };
 
 function Rows({ rows, testId }: Readonly<{ rows: Row[]; testId: string }>) {
   return (
-    <Stack spacing={0.75} divider={<Divider flexItem />} data-testid={testId}>
+    <Stack spacing={1} divider={<Divider flexItem />} data-testid={testId}>
       {rows.map((row) => (
         <InfoRow key={row.id} variant="split" label={row.label} value={row.value} bold={row.bold} testId={`${testId}-${row.id}`} />
       ))}

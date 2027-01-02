@@ -106,7 +106,7 @@ export default function ResponsiveDialog({
           <Box
             sx={{
               px: 2,
-              py: 1.25,
+              py: 1,
               borderTop: 1,
               borderColor: 'divider',
               display: 'flex',

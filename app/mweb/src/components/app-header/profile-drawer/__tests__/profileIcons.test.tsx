@@ -10,6 +10,7 @@ const ALL_KEYS: ProfileIconKey[] = [
   'verification',
   'support',
   'referral',
+  'coupons',
   'loyalty',
   'account',
   'earn',

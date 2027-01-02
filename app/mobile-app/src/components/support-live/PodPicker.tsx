@@ -45,7 +45,7 @@ export function PodPicker({ options, selectedId, onChange }: Readonly<PodPickerP
   const selected = options.find((o) => o.podDocId === selectedId);
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <XStack
         pressStyle={PRESS_STYLE.surface}
         testID="pod-picker"
@@ -57,7 +57,7 @@ export function PodPicker({ options, selectedId, onChange }: Readonly<PodPickerP
         alignItems="center"
         gap={8}
         minHeight={52}
-        paddingHorizontal={14}
+        paddingHorizontal={12}
         paddingVertical={8}
         borderRadius={14}
         borderWidth={1}
@@ -106,7 +106,7 @@ export function PodPicker({ options, selectedId, onChange }: Readonly<PodPickerP
                   setOpen(false);
                 }}
                 paddingHorizontal={12}
-                paddingVertical={10}
+                paddingVertical={8}
                 backgroundColor={isSelected ? '$primary' : 'transparent'}
                 pressStyle={PRESS_STYLE.control}
               >

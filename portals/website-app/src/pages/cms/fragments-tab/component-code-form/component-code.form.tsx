@@ -57,7 +57,7 @@ export default function ComponentCodeForm({ values, tokens, submitting, errorMes
           />
         </Stack>
         {mode === 'astro' && <Alert severity="info">{t('websiteApp.cms.componentCode.astroNote')}</Alert>}
-        <CodeField control={control} name="html" label={t('websiteApp.cms.componentCode.markup')} language={mode} minRows={14} onProblemsChange={reporter('html')} />
+        <CodeField control={control} name="html" label={t('websiteApp.cms.componentCode.markup')} hint={`${t('websiteApp.cms.componentCode.markupHint')} ${t('websiteApp.cms.code.editorHint')}`} language={mode} minRows={14} onProblemsChange={reporter('html')} />
         <CodeField
           control={control}
           name="scss"

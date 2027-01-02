@@ -123,6 +123,7 @@ describe('CLUB_ADMIN_PODS_TABLE', () => {
     const editOnly = rowFields.filter((field) => !listFields.has(field));
     expect([...editOnly].sort((a, b) => a.localeCompare(b))).toEqual([
       'host_names',
+      'host_venue',
       'is_deleted',
       'location_id',
       'place_charges',

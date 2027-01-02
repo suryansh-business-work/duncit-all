@@ -85,6 +85,11 @@ describe('ProfileHeader', () => {
     expect(screen.getByText('hi there')).toBeOnTheScreen();
   });
 
+  it('does not print the USER role every member has', () => {
+    header({ roles: ['USER'] });
+    expect(screen.queryByTestId('profile-roles')).toBeNull();
+  });
+
   it('leaves out the tick, roles and bio when there are none', () => {
     header({ is_email_verified: false, roles: [], bio: null });
     expect(screen.queryByTestId('profile-verified')).toBeNull();

@@ -97,7 +97,8 @@ export function RunningCamera({
       <DuncitButton
         testID={`${testID}-stop`}
         label={t('venueSmartCameras.processor.stop')}
-        icon={<MaterialIcons name="stop" size={20} color={colors.onDanger} />}
+        icon={<MaterialIcons name="stop" size={20} color={colors.danger} />}
+        variant="outline"
         tone="danger"
         fullWidth
         onPress={onStop}

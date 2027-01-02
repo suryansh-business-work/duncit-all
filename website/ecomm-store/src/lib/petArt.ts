@@ -1,6 +1,8 @@
 /** The store's own pictures that show a dog or a cat, by the start of their file name. Packs, collars and the like stay still. */
 const PET_ART = [
   'hero-',
+  'cover-dog-harness',
+  'cover-sweater',
   'dogs.',
   'cats.',
   'community-',

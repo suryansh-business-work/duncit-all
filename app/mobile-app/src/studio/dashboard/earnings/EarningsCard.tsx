@@ -6,7 +6,9 @@ import {
   type StudioEarnings,
   type StudioHomeId,
 } from '@duncit/utils';
+import { spacing } from '@duncit/auth-tokens';
 
+import { Reveal } from '@/animations/Reveal';
 import { DuncitButton } from '@/components/DuncitButton';
 import { InfoTip } from '@/components/InfoTip';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -93,18 +95,24 @@ export function EarningsCard({ studio, choice, window, onPeriodChange, state }: 
   const { t } = useStudioCopy();
   const title = t('studioApp.dashboard.earnings.title');
   return (
-    <SurfaceCard testID="studio-earnings" gap={14}>
-      <XStack alignItems="center" gap={8}>
-        <Text role="heading" fontSize={19} fontWeight="700" color="$color">
-          {title}
+    <Reveal enter={2}>
+      <SurfaceCard testID="studio-earnings" gap={spacing.md}>
+        <XStack alignItems="center" gap={8}>
+          <Text role="heading" fontSize={19} fontWeight="700" color="$color">
+            {title}
+          </Text>
+          <InfoTip
+            testID="earnings-info"
+            title={title}
+            text={t(STUDIO_EARNINGS_COPY[studio].info)}
+          />
+        </XStack>
+        <PeriodPicker choice={choice} window={window} onChange={onPeriodChange} />
+        <EarningsBody state={state} />
+        <Text testID="earnings-caption" fontSize={12} color="$muted">
+          {t(STUDIO_EARNINGS_COPY[studio].caption)}
         </Text>
-        <InfoTip testID="earnings-info" title={title} text={t(STUDIO_EARNINGS_COPY[studio].info)} />
-      </XStack>
-      <PeriodPicker choice={choice} window={window} onChange={onPeriodChange} />
-      <EarningsBody state={state} />
-      <Text testID="earnings-caption" fontSize={12} color="$muted">
-        {t(STUDIO_EARNINGS_COPY[studio].caption)}
-      </Text>
-    </SurfaceCard>
+      </SurfaceCard>
+    </Reveal>
   );
 }

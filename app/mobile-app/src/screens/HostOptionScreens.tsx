@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Spinner, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { HostApplyBanner } from '@/components/host-manage/HostApplyBanner';
 import { HostCategoriesCard } from '@/components/host-manage/HostCategoriesCard';
@@ -26,7 +27,11 @@ function HostOptionFrame({
     <StackScreen title={title} testID={testID} info={info}>
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48,
+        }}
       >
         <YStack gap={16}>
           {isLoading && !me ? (

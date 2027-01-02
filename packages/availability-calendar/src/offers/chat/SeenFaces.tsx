@@ -19,7 +19,7 @@ export default function SeenFaces({ marks }: Readonly<{ marks: readonly VenueCha
         role="img"
         aria-label={label}
         data-testid="seen-faces"
-        sx={{ justifyContent: 'flex-end', mt: 0.25, '& .MuiAvatar-root': { width: 18, height: 18, fontSize: 10 } }}
+        sx={{ justifyContent: 'flex-end', mt: 0.5, '& .MuiAvatar-root': { width: 18, height: 18, fontSize: 10 } }}
       >
         {marks.map((mark) => (
           <Avatar key={mark.user_id} alt="" src={mark.photo ?? undefined}>

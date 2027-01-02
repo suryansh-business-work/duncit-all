@@ -6,6 +6,8 @@ import { useTranslation } from '../../i18n/useTranslation';
 import RentalItemRow from './RentalItemRow';
 import type { PodRentalPicks } from './usePodRentalPicks';
 import type { PodRentals } from './usePodRentals';
+import RollingNumber from '../../components/motion/RollingNumber';
+import { AMOUNT_SX } from '../../utils/lineSx';
 
 interface Props {
   rentals: PodRentals;
@@ -53,7 +55,7 @@ export default function PodRentList({ rentals, picks, seats, limit, joined = fal
   const cutoffHours = rentals.settings?.booking_cutoff_hours;
   const { rows, closedKey, totals } = podRentalList(catalogue, { picks: picks.picks, seats, limit, joined, isExpired, cutoffHours });
   return (
-    <Stack spacing={0.9} data-testid="pod-rent-list">
+    <Stack spacing={1} data-testid="pod-rent-list">
       {closedKey && (
         <Alert severity="info" data-testid="pod-rent-closed">
           {t(closedKey, { vars: { hours: cutoffHours ?? 0 } })}
@@ -86,8 +88,8 @@ function SummaryRow({ label, amount, testId, strong = false }: Readonly<{ label:
       <Typography variant={strong ? 'subtitle2' : 'caption'} sx={{ color: strong ? 'text.primary' : 'text.secondary', fontWeight: strong ? 700 : undefined }}>
         {label}
       </Typography>
-      <Typography variant={strong ? 'subtitle2' : 'caption'} sx={{ fontWeight: strong ? 700 : 600 }}>
-        {amount}
+      <Typography variant={strong ? 'subtitle2' : 'caption'} sx={{ ...AMOUNT_SX, fontWeight: strong ? 700 : 600 }}>
+        {strong ? <RollingNumber value={amount} /> : amount}
       </Typography>
     </Stack>
   );

@@ -5,6 +5,7 @@ import { Text, XStack } from 'tamagui';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 type Variant = 'success' | 'error';
 
@@ -35,7 +36,7 @@ export function SupportAlert({ variant, message, onClose, testID }: Readonly<Pro
       testID={testID}
       alignItems="center"
       gap={8}
-      padding={10}
+      padding={8}
       borderRadius={12}
       borderWidth={1}
       borderColor={tone}
@@ -46,6 +47,7 @@ export function SupportAlert({ variant, message, onClose, testID }: Readonly<Pro
         {message}
       </Text>
       <XStack
+        hitSlop={hitSlopFor(20)}
         testID={`${testID}-close`}
         role="button"
         tabIndex={0}

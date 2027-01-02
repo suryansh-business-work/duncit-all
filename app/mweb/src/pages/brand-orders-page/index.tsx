@@ -1,17 +1,20 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useQuery } from '@apollo/client/react';
-import { Alert, Box, Pagination, Skeleton, Stack } from '@mui/material';
+import { Alert, Skeleton, Stack } from '@mui/material';
 import LocalShippingRoundedIcon from '@mui/icons-material/LocalShippingRounded';
+import ReceiptLongRoundedIcon from '@mui/icons-material/ReceiptLongRounded';
 import { DuncitButton } from '@duncit/buttons';
 import { brandOrdersPageCount, brandOrdersTableQuery, parseApiError } from '@duncit/utils';
 import EmptyState from '../../components/EmptyState';
 import StudioPageHeader from '../../components/StudioPageHeader';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useTranslation } from '../../i18n/useTranslation';
+import DeskPager from '../brand-studio-shared/DeskPager';
 import BrandOrderCard from './BrandOrderCard';
 import BrandOrdersFilters from './BrandOrdersFilters';
 import { BRAND_ORDERS_TABLE } from './queries';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** The URL of one view — only what differs from the default is written. */
 function viewParams(status: string, q: string, page: number): URLSearchParams {
@@ -73,7 +76,7 @@ export default function BrandOrdersPage() {
     body = (
       <EmptyState
         testId="brand-orders-empty"
-        icon={<LocalShippingRoundedIcon />}
+        icon={<ReceiptLongRoundedIcon />}
         title={t(filtered ? 'mweb.brandOrders.emptyFiltered' : 'mweb.brandOrders.empty')}
       />
     );
@@ -81,32 +84,18 @@ export default function BrandOrdersPage() {
     const pages = brandOrdersPageCount(table?.total ?? 0, table?.page_size);
     body = (
       <>
-        <Stack component="ul" data-testid="brand-orders-list" spacing={1.5} sx={{ listStyle: 'none', m: 0, p: 0 }}>
+        <Stack component="ul" data-testid="brand-orders-list" spacing={1.5} sx={{ listStyle: 'none', m: 0, p: 0, ...RISE_CHILDREN_SX }}>
           {rows.map((order) => (
             <BrandOrderCard key={order.id} order={order} />
           ))}
         </Stack>
-        {pages > 1 && (
-          <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-            <Pagination
-              data-testid="brand-orders-pager"
-              count={pages}
-              page={Math.min(page, pages)}
-              onChange={(_, next) => setView(status, next)}
-              getItemAriaLabel={(type, item) => {
-                if (type === 'previous') return t('mweb.brandOrders.previousPage');
-                if (type === 'next') return t('mweb.brandOrders.nextPage');
-                return t('mweb.brandOrders.pageOf', { vars: { page: item ?? 1, pages } });
-              }}
-            />
-          </Box>
-        )}
+        <DeskPager page={page} pages={pages} onPage={(next) => setView(status, next)} testId="brand-orders-pager" />
       </>
     );
   }
 
   return (
-    <Stack spacing={2.5} sx={{ p: 2, maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="brand-orders-page">
+    <Stack spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="brand-orders-page">
       <StudioPageHeader icon={<LocalShippingRoundedIcon fontSize="small" />} title={t('mweb.studioOptions.brandOrders')} />
       <BrandOrdersFilters search={search} status={status} onSearch={setSearch} onStatus={(next) => setView(next, 1)} />
       {body}

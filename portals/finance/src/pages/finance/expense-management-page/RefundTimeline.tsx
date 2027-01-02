@@ -80,7 +80,7 @@ export default function RefundTimeline({ expense, onAdd, onRemove }: Readonly<Pr
         <Chip size="small" color="success" label={`Net ₹${expense.net_amount.toFixed(2)}`} />
       </Stack>
 
-      <Stack spacing={1.25} sx={{ pl: 0.5 }}>
+      <Stack spacing={1.5} sx={{ pl: 0.5 }}>
         <TimelineRow date={expense.date} label={t('finance.expenseManagement.expenseRecorded')} amount={-expense.amount} />
         {expense.refunds.map((r: any) => (
           <TimelineRow key={r.refund_id} date={r.date} label={r.note || 'Refund received'} amount={r.amount} onRemove={() => onRemove(r.refund_id)} />
@@ -93,7 +93,7 @@ export default function RefundTimeline({ expense, onAdd, onRemove }: Readonly<Pr
       }}>
         Record a refund (max ₹{remaining.toFixed(2)})
       </Typography>
-      <Stack direction="row" spacing={1}>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
         <DatePicker label={t('finance.expenseManagement.refundDate')} value={date} onChange={setDate} slotProps={{ textField: { size: 'small', fullWidth: true } }} />
         <TextField label={t('finance.common.amount')} required size="small" type="number" value={amount} onChange={(e) => setAmount(e.target.value)} sx={{ width: 160 }} slotProps={{
           input: { startAdornment: <InputAdornment position="start">₹</InputAdornment> }

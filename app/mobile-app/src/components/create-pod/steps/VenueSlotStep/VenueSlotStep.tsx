@@ -14,6 +14,7 @@ import type { CreatePodForm, CreatePodSlot, CreatePodVenue } from '../../create-
 import { FreeVenueNote } from '../../FreeVenueNote';
 import type { FreePodVenueNotice, SpotsBounds } from '@duncit/utils';
 import { MinAdvanceNote, usePodMinAdvanceRule } from '../../PodMinAdvance';
+import { OnScreen } from '../../ScreenGate';
 
 import { VenueOfferPicker } from './VenueOfferPicker';
 import { VenueContactFold } from './VenueContactFold';
@@ -129,67 +130,71 @@ export function VenueSlotStep({
 
   return (
     <YStack gap={16}>
-      <Controller
-        control={control}
-        name="venue_id"
-        render={({ field, fieldState }) => (
-          <VenuePicker
-            venues={clubVenues}
-            selectedId={field.value}
-            onSelect={(next) => {
-              field.onChange(next);
-              clearTime();
-              setValue('venue_space_label', '', { shouldDirty: true });
-              setValue('no_of_spots_text', '0', { shouldDirty: true });
-            }}
-            error={fieldState.error?.message}
-            required
-          />
-        )}
-      />
-      {selectedVenue ? (
-        <VenueSpaceCard
-          venue={selectedVenue}
-          spaces={spaces}
-          spaceLabel={spaceLabel}
-          spaceError={spaceError}
-          onPick={pickSpace}
-        />
-      ) : null}
-      {selectedVenue && selectedSpace ? <MinAdvanceNote /> : null}
-      {selectedVenue && selectedSpace && !bookBySlot ? (
-        <VenueOfferPicker
-          form={form}
-          venueId={selectedVenue.id}
-          spaceLabel={selectedSpace.label}
-          currencySymbol={currencySymbol}
-          spots={spots}
-          minGuests={offerMinGuests}
-        />
-      ) : null}
-      {selectedVenue && selectedSpace && bookBySlot ? (
+      <OnScreen name="venue">
         <Controller
           control={control}
-          name="venue_slot_id"
-          render={({ fieldState }) => (
-            <SlotPicker
-              slots={slotsForSpace}
-              loading={isLoading}
-              selectedSlotId={slotId}
-              onPick={pickSlot}
+          name="venue_id"
+          render={({ field, fieldState }) => (
+            <VenuePicker
+              venues={clubVenues}
+              selectedId={field.value}
+              onSelect={(next) => {
+                field.onChange(next);
+                clearTime();
+                setValue('venue_space_label', '', { shouldDirty: true });
+                setValue('no_of_spots_text', '0', { shouldDirty: true });
+              }}
               error={fieldState.error?.message}
               required
             />
           )}
         />
-      ) : null}
-      <FreeVenueNote notice={venueNotice} forClubAdmin={forClubAdmin} />
-      {selectedVenue ? <VenueContactFold venue={selectedVenue} /> : null}
-      {duration ? (
-        <Text testID="pod-duration" fontSize={14} fontWeight="600" color="$muted">
-          {t('mweb.createPod.podWindow', { vars: { duration } })}
-        </Text>
-      ) : null}
+        {selectedVenue ? (
+          <VenueSpaceCard
+            venue={selectedVenue}
+            spaces={spaces}
+            spaceLabel={spaceLabel}
+            spaceError={spaceError}
+            onPick={pickSpace}
+          />
+        ) : null}
+        {selectedVenue ? <VenueContactFold venue={selectedVenue} /> : null}
+      </OnScreen>
+      <OnScreen name="time">
+        {selectedVenue && selectedSpace ? <MinAdvanceNote /> : null}
+        {selectedVenue && selectedSpace && !bookBySlot ? (
+          <VenueOfferPicker
+            form={form}
+            venueId={selectedVenue.id}
+            spaceLabel={selectedSpace.label}
+            currencySymbol={currencySymbol}
+            spots={spots}
+            minGuests={offerMinGuests}
+          />
+        ) : null}
+        {selectedVenue && selectedSpace && bookBySlot ? (
+          <Controller
+            control={control}
+            name="venue_slot_id"
+            render={({ fieldState }) => (
+              <SlotPicker
+                slots={slotsForSpace}
+                loading={isLoading}
+                selectedSlotId={slotId}
+                onPick={pickSlot}
+                error={fieldState.error?.message}
+                required
+              />
+            )}
+          />
+        ) : null}
+        <FreeVenueNote notice={venueNotice} forClubAdmin={forClubAdmin} />
+        {duration ? (
+          <Text testID="pod-duration" fontSize={14} fontWeight="600" color="$muted">
+            {t('mweb.createPod.podWindow', { vars: { duration } })}
+          </Text>
+        ) : null}
+      </OnScreen>
     </YStack>
   );
 }

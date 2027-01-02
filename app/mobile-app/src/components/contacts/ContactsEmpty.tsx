@@ -1,4 +1,5 @@
 import { Text } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { ListSkeleton } from '@/components/Skeleton';
 import type { ContactsScope } from '@/hooks/useContacts';
@@ -36,7 +37,13 @@ export function ContactsEmpty({ scope, synced, searching, loading, error }: Read
   if (loading) return <ListSkeleton testID="contacts-list-loading" />;
   if (error) {
     return (
-      <Text testID="contacts-list-error" role="alert" padding={24} color="$danger">
+      <Text
+        testID="contacts-list-error"
+        role="alert"
+        padding={24}
+        paddingHorizontal={spacing.screen}
+        color="$danger"
+      >
         {toErrorMessage(error)}
       </Text>
     );
@@ -49,7 +56,7 @@ export function ContactsEmpty({ scope, synced, searching, loading, error }: Read
       fontSize={14}
       color="$muted"
       paddingVertical={32}
-      paddingHorizontal={24}
+      paddingHorizontal={spacing.screen}
     >
       {emptyText(t, scope, synced, searching)}
     </Text>

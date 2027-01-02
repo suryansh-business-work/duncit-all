@@ -27,6 +27,7 @@ function PanelBody({ panelKey, form }: Readonly<{ panelKey: PanelKey; form: Crea
         control={form.control}
         name="pod_info"
         label={t('mweb.createPod.podInfoLabel')}
+        hint={t('mweb.createPod.podInfoHint')}
         multiline
       />
     );
@@ -87,7 +88,7 @@ export function OptionalSettingsCards({ form }: Readonly<{ form: CreatePodForm }
               aria-expanded={open}
               onPress={() => setActive(open ? null : panel.key)}
               paddingHorizontal={16}
-              paddingVertical={14}
+              paddingVertical={12}
               gap={12}
               alignItems="center"
               pressStyle={PRESS_STYLE.row}
@@ -109,7 +110,7 @@ export function OptionalSettingsCards({ form }: Readonly<{ form: CreatePodForm }
                 <XStack
                   height={26}
                   alignItems="center"
-                  paddingHorizontal={10}
+                  paddingHorizontal={8}
                   borderRadius={999}
                   backgroundColor="$primary"
                 >

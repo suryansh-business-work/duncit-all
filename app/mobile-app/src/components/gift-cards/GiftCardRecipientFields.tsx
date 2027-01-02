@@ -51,7 +51,7 @@ export function GiftCardRecipientFields({
       />
       {printed ? null : <GiftCardSegmented options={options} value={forGift} onChange={onToggle} />}
       {forGift || printed ? (
-        <YStack gap={10}>
+        <YStack gap={8}>
           {printed ? null : (
             <Field
               label={emailLabel}

@@ -38,8 +38,15 @@ export async function pushAllowed(): Promise<boolean> {
   return status === 'granted';
 }
 
-/** Asks for push permission once in the life of the install; after that only the phone's settings can change it. Returns the Expo push token, or null if unavailable. */
-export async function registerForPushNotifications(): Promise<string | null> {
+export interface PushTokens {
+  /** What this phone is filed and unbound under: its Expo token, else its device token. */
+  token: string;
+  /** The phone's own FCM (Android) or APNs (iOS) token, which the server pushes to directly. */
+  deviceToken: string;
+}
+
+/** Asks for push permission once in the life of the install; after that only the phone's settings can change it. Returns the phone's push tokens, or null without permission. */
+export async function registerForPushNotifications(): Promise<PushTokens | null> {
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync('default', {
       name: 'default',
@@ -54,8 +61,14 @@ export async function registerForPushNotifications(): Promise<string | null> {
   }
   if (!allowed) return null;
 
-  const token = await Notifications.getExpoPushTokenAsync();
-  return token.data;
+  const device = await Notifications.getDevicePushTokenAsync();
+  const deviceToken = String(device.data);
+  // Only the server's fallback while it has no FCM/APNs credential, so an app
+  // without an Expo project (the studio apps) still registers.
+  const expo = await Notifications.getExpoPushTokenAsync({ devicePushToken: device }).catch(
+    () => null,
+  );
+  return { token: expo?.data ?? deviceToken, deviceToken };
 }
 
 /** Schedules a local notification after the given delay (seconds). */

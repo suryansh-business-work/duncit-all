@@ -79,7 +79,7 @@ describe('ShopProductCard', () => {
   it('fires onOpen with the product id when the card is clicked', () => {
     const onOpen = vi.fn();
     renderCard({ onOpen });
-    fireEvent.click(screen.getByLabelText('View Wireless Headphones'));
+    fireEvent.click(screen.getByLabelText('View Wireless Headphones details'));
     expect(onOpen).toHaveBeenCalledOnce();
     expect(onOpen).toHaveBeenCalledWith('p-1');
   });
@@ -177,5 +177,39 @@ describe('ShopProductCard', () => {
     expect(notice).toHaveTextContent('Item removed');
     act(() => vi.advanceTimersByTime(1600));
     expect(notice).toHaveTextContent('');
+  });
+});
+
+describe('ShopProductCard while ordering is not open', () => {
+  it('says "Coming soon" in place of the add button', () => {
+    renderCard({ comingSoon: true });
+    expect(screen.getByTestId('shop-product-soon-p-1')).toHaveTextContent('Coming soon');
+    expect(screen.queryByTestId('shop-product-p-1-add')).not.toBeInTheDocument();
+  });
+
+  it('lets what is in the cart come out but nothing more go in', () => {
+    const onQuantity = vi.fn();
+    renderCard({ comingSoon: true, quantity: 1, onQuantity });
+    expect(screen.getByTestId('shop-product-p-1-inc')).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Remove Wireless Headphones' }));
+    expect(onQuantity.mock.calls[0][1]).toBe(0);
+  });
+
+  it('shows the sold-out label rather than "Coming soon" for a sold-out product', () => {
+    renderCard({ comingSoon: true, product: { pod_available_count: 0 } });
+    expect(screen.getByTestId('shop-product-oos-p-1')).toBeInTheDocument();
+    expect(screen.queryByTestId('shop-product-soon-p-1')).not.toBeInTheDocument();
+  });
+});
+
+describe('ShopProductCard rating', () => {
+  it('shows the average and how many rated it', () => {
+    renderCard({ product: { review_summary: { average_rating: 4.56, total: 128 } } });
+    expect(screen.getByTestId('shop-product-rating-p-1')).toHaveTextContent('4.6(128)');
+  });
+
+  it('shows no rating before the first review', () => {
+    renderCard({ product: { review_summary: { average_rating: 0, total: 0 } } });
+    expect(screen.queryByTestId('shop-product-rating-p-1')).not.toBeInTheDocument();
   });
 });

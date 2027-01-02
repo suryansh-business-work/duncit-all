@@ -49,7 +49,7 @@ function MarkdownLink({ href, children }: MarkdownLinkProps) {
       rel="noreferrer"
       color="inherit"
       underline="always"
-      sx={{ display: 'inline-flex', alignItems: 'baseline', gap: 0.25, wordBreak: 'break-all' }}
+      sx={{ display: 'inline-flex', alignItems: 'baseline', gap: 0.5, wordBreak: 'break-all' }}
     >
       {children}
       <OpenInNewIcon sx={{ fontSize: 11 }} />
@@ -67,7 +67,7 @@ function MarkdownCode({ className, children }: MarkdownCodeProps) {
         component="code"
         sx={{
           px: 0.5,
-          py: 0.1,
+          py: 0.5,
           borderRadius: 0.75,
           bgcolor: 'action.hover',
           fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
@@ -129,7 +129,7 @@ export default function MessageText({ text, fontSize, onNavigate }: Readonly<Pro
   BARE_URL.lastIndex = 0;
 
   return (
-    <Box sx={{ fontSize, '& p': { m: 0 }, '& p + p': { mt: 0.75 }, '& ul, & ol': { my: 0.5, pl: 2.5 } }}>
+    <Box sx={{ fontSize, '& p': { m: 0 }, '& p + p': { mt: 1 }, '& ul, & ol': { my: 0.5, pl: 2.5 } }}>
       <Markdown components={MARKDOWN_COMPONENTS}>{text}</Markdown>
 
       {firstUrl && <LinkCard url={firstUrl} onNavigate={onNavigate} />}

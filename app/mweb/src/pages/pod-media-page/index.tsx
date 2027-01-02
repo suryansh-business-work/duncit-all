@@ -7,6 +7,7 @@ import HostPodActionsBridge from '../host-manage-page/HostPodActionsBridge';
 import PageBackHeader from '../pod-pending-page/PageBackHeader';
 import { useEntityPageMeta } from '../../app/pageMeta';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * Host Studio > Your Pods > ⋮ > Upload Pod Media — and the page a guest lands
@@ -27,7 +28,7 @@ function PodMediaBody({ podId }: Readonly<{ podId: string }>) {
   useEntityPageMeta(labels.pageTitle);
 
   return (
-    <Stack data-testid="pod-media-page" spacing={2.5} sx={{ p: 2, pb: 4 }}>
+    <Stack data-testid="pod-media-page" spacing={2.5} sx={{ pb: 4, ...RISE_CHILDREN_SX }}>
       <PageBackHeader title={labels.pageTitle} backLabel={labels.back} />
 
       <PodMediaView podId={podId} />

@@ -1,8 +1,11 @@
 import type { ReactNode } from 'react';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { HealthBreakdown, HealthMeter } from '@/components/health';
 import { StackScreen } from '@/components/StackScreen';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { useLoadingRegion } from '@/components/Skeleton';
 import { useAccountHealth } from '@/hooks/useHealth';
 import { toErrorMessage } from '@/utils/errors';
@@ -25,26 +28,44 @@ export function AccountHealthScreen() {
     );
   } else if (error) {
     body = (
-      <Text testID="account-health-error" role="alert" padding={24} color="$danger">
+      <Text
+        testID="account-health-error"
+        role="alert"
+        padding={24}
+        paddingHorizontal={spacing.screen}
+        color="$danger"
+      >
         {toErrorMessage(error)}
       </Text>
     );
   } else if (health) {
     body = (
-      <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16, gap: 20 }}>
-        <YStack alignItems="center">
-          <HealthMeter
-            score={health.total_score}
-            band={health.band}
-            label={t('mweb.common.accountHealth')}
-          />
-        </YStack>
-        <HealthBreakdown score={health} onAppealed={reload} />
+      <RefreshScrollView
+        flex={1}
+        contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.sectionGap }}
+      >
+        <RiseItem index={0}>
+          <YStack alignItems="center">
+            <HealthMeter
+              score={health.total_score}
+              band={health.band}
+              label={t('mweb.common.accountHealth')}
+            />
+          </YStack>
+        </RiseItem>
+        <RiseItem index={1}>
+          <HealthBreakdown score={health} onAppealed={reload} />
+        </RiseItem>
       </RefreshScrollView>
     );
   } else {
     body = (
-      <Text testID="account-health-missing" padding={24} color="$muted">
+      <Text
+        testID="account-health-missing"
+        padding={24}
+        paddingHorizontal={spacing.screen}
+        color="$muted"
+      >
         Account health is not available yet.
       </Text>
     );

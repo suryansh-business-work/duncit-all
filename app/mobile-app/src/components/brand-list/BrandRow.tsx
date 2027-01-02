@@ -1,15 +1,15 @@
-import { Image } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
+import { BrandAvatar } from '@/components/brand-studio/BrandAvatar';
 import type { DeletionRequestRow } from '@/hooks/useBrandDeletionRequests';
 import type { BrandListRow } from '@/hooks/useBrandList';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { hitSlopFor } from '@/utils/hit-slop';
 import { BrandIntegrationChips, BrandStatusChips } from './BrandChips';
-
-const LOGO = 40;
 
 interface Props {
   brand: BrandListRow;
@@ -29,11 +29,10 @@ export function BrandRow({ brand, request, onOpen, onMenu }: Readonly<Props>) {
   const name = brand.brand_name || t('partners.ecommBrandPage.untitledBrand');
   const percent = brand.completion?.percent ?? 0;
   return (
-    <XStack alignItems="flex-start" gap={10} paddingHorizontal={16} paddingVertical={12}>
-      <XStack
-        flex={1}
-        minWidth={0}
-        gap={10}
+    <YStack position="relative">
+      <YStack
+        gap={12}
+        padding={16}
         role="button"
         aria-label={name}
         tabIndex={0}
@@ -41,29 +40,9 @@ export function BrandRow({ brand, request, onOpen, onMenu }: Readonly<Props>) {
         pressStyle={PRESS_STYLE.row}
         testID={`brand-row-${brand.id}`}
       >
-        <YStack
-          width={LOGO}
-          height={LOGO}
-          borderRadius="$3"
-          overflow="hidden"
-          backgroundColor="$soft"
-          alignItems="center"
-          justifyContent="center"
-        >
-          {brand.logo_url ? (
-            <Image
-              source={{ uri: brand.logo_url }}
-              style={{ width: LOGO, height: LOGO }}
-              accessibilityIgnoresInvertColors
-            />
-          ) : (
-            <Text fontSize={16} fontWeight="700" color="$muted">
-              {name.charAt(0).toUpperCase()}
-            </Text>
-          )}
-        </YStack>
-        <YStack flex={1} minWidth={0} gap={6}>
-          <YStack gap={2}>
+        <XStack alignItems="center" gap={12} paddingRight={40}>
+          <BrandAvatar name={name} logoUrl={brand.logo_url} />
+          <YStack flex={1} minWidth={0} gap={2}>
             <Text fontSize={15} fontWeight="700" color="$color" numberOfLines={1}>
               {name}
             </Text>
@@ -71,24 +50,46 @@ export function BrandRow({ brand, request, onOpen, onMenu }: Readonly<Props>) {
               {brand.tagline || '—'}
             </Text>
           </YStack>
-          <BrandStatusChips brand={brand} request={request} />
-          <Text fontSize={12} color="$muted">
-            {t('partners.ecommBrandPage.colCompletion')}: {percent}%
-          </Text>
-          <BrandIntegrationChips brand={brand} />
+        </XStack>
+        <BrandStatusChips brand={brand} request={request} />
+        <Text fontSize={12} color="$muted">
+          {t('partners.ecommBrandPage.colCompletion')}: {percent}%
+        </Text>
+        <YStack
+          height={6}
+          borderRadius={radii.pill}
+          backgroundColor="$soft"
+          overflow="hidden"
+          role="progressbar"
+          aria-label={t('partners.ecommBrandPage.colCompletion')}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={percent}
+        >
+          <YStack
+            height={6}
+            borderRadius={radii.pill}
+            backgroundColor="$primary"
+            width={`${percent}%`}
+          />
         </YStack>
-      </XStack>
+        <BrandIntegrationChips brand={brand} />
+      </YStack>
       <XStack
+        position="absolute"
+        top={16}
+        right={8}
         role="button"
         aria-label={t('partners.ecommBrandPage.rowMenu', { vars: { brand: name } })}
         tabIndex={0}
-        padding={6}
+        padding={8}
+        hitSlop={hitSlopFor(38)}
         onPress={onMenu}
         pressStyle={PRESS_STYLE.row}
         testID={`brand-menu-${brand.id}`}
       >
         <MaterialIcons name="more-vert" size={22} color={muted} />
       </XStack>
-    </XStack>
+    </YStack>
   );
 }

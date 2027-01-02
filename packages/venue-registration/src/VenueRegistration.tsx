@@ -43,6 +43,8 @@ export interface VenueRegistrationProps {
   /** Each app draws its own page header around the shared form. */
   header: (info: VenueRegistrationHeader) => ReactNode;
   onSubmitted: (venueId: string) => void;
+  /** One line on how to fill the form, drawn under its section tabs. */
+  intro?: ReactNode;
 }
 
 /** SUBMITTED is read-only while under review; APPROVED allows its own few edits. */
@@ -79,7 +81,7 @@ function StatusAlerts({ status, notes }: Readonly<{ status?: string; notes?: str
  * reads the owner's venue and the registration settings, says where the
  * application stands, and draws the form in the mode that status allows.
  */
-export default function VenueRegistration({ venueId, current = false, header, onSubmitted }: Readonly<VenueRegistrationProps>) {
+export default function VenueRegistration({ venueId, current = false, header, onSubmitted, intro }: Readonly<VenueRegistrationProps>) {
   const { t } = useTranslation();
   const { data, loading, refetch } = useQuery<MyVenueData>(MY_VENUE, {
     variables: { venue_id: venueId ?? null },
@@ -111,7 +113,7 @@ export default function VenueRegistration({ venueId, current = false, header, on
     : t('partners.common.registerYourVenue');
 
   return (
-    <Stack spacing={2.25} sx={{ width: '100%' }}>
+    <Stack spacing={2} sx={{ width: '100%' }}>
       {header({ title, status })}
       <StatusAlerts status={status} notes={venue?.reviewer_notes} />
       {venue && status === 'APPROVED' && <PublishPageCard kind="VENUE" refId={venue.id} title={venue.venue_name ?? ''} />}
@@ -128,6 +130,7 @@ export default function VenueRegistration({ venueId, current = false, header, on
           mode={modeOf(status)}
           onPersisted={() => refetch()}
           onSubmitted={onSubmitted}
+          intro={intro}
         />
       )}
     </Stack>

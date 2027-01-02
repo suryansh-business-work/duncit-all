@@ -1,20 +1,17 @@
 import type { LayoutChangeEvent } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, XStack } from 'tamagui';
 import { podPhase } from '@duncit/utils';
 
 import { BackoutInProcessBar } from '@/components/details/BackoutInProcessBar';
 import { BarCta, BarLabel } from '@/components/details/BarLabel';
+import { FloatingBar } from '@/components/FloatingBar';
 import { MemberBookedBar } from '@/components/details/MemberBookedBar';
 import { PodBookBar } from '@/components/details/PodBookBar';
-import { AIRY_SPACE } from '@/components/ui-standard';
 import { TourAnchor } from '@/tours/TourAnchor';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { PodDetail, PodMembershipState } from '@/hooks/useDetails';
-
-const SHADOW_OFFSET = { width: 0, height: -4 };
 
 interface Props {
   pod: PodDetail;
@@ -40,7 +37,7 @@ interface Props {
 }
 
 /**
- * The booking bar, edge to edge along the bottom — the price or booking state
+ * The booking bar, floating along the bottom — the price or booking state
  * on the left and the one green action on the right. Reflects
  * the viewer's membership so a pod that is already booked shows "Pod Booked"
  * (+ Backout) instead of offering to pay again — matching mWeb's
@@ -82,67 +79,48 @@ export function PodBookingBar({
   const showBookBar = !isHost && !showClosedNotice && !isMember && !inProcess;
 
   return (
-    <YStack
-      position="absolute"
-      left={0}
-      right={0}
-      bottom={0}
-      backgroundColor="$surface"
-      shadowColor="#000000"
-      shadowOpacity={0.06}
-      shadowRadius={16}
-      shadowOffset={SHADOW_OFFSET}
-      onLayout={onLayout}
-    >
-      <SafeAreaView edges={['bottom']}>
-        {/* The whole bar, not just the Book button: which control sits here
-            depends on whether the viewer is the host, already in, backing out or
-            still deciding, and the tour describes the bar's job either way. */}
-        <TourAnchor tour="pod-details" anchor="pod-book">
-          <XStack
-            alignItems="center"
-            gap={12}
-            minHeight={80}
-            paddingVertical={16}
-            paddingHorizontal={AIRY_SPACE.gutter}
-          >
-            {isHost ? <HostBar isExpired={isExpired} onGoToDashboard={onGoToDashboard} /> : null}
-            {showClosedNotice ? <ClosedNotice /> : null}
-            {!isHost && inProcess ? (
-              <BackoutInProcessBar canCancel={canCancelBackout} onKeepSpot={onKeepSpot} />
-            ) : null}
-            {!isHost && !showClosedNotice && !inProcess && isMember ? (
-              <MemberBookedBar
-                canBackout={canBackout}
-                isExpired={isExpired}
-                releasedSeats={releasedSeats}
-                canTakeSeatsBack={canCancelBackout}
-                restoringSpot={restoringSpot}
-                onBackout={onBackout}
-                onKeepSpot={onKeepSpot}
-                isFree={isFree}
-                canCancelSpot={!!membershipState?.can_cancel_spot}
-                spotCancels={membershipState}
-                onCancelSpot={onCancelSpot}
-              />
-            ) : null}
-            {showBookBar ? (
-              <PodBookBar
-                isFree={isFree}
-                isFull={isFull}
-                podAmount={pod.pod_amount}
-                venueCharges={pod.mandatory_charges_total ?? 0}
-                smartIncentivePct={smartIncentivePct}
-                seats={seats}
-                maxSeats={Number(membershipState?.max_seats_per_booking ?? 1)}
-                onSeatsChange={onSeatsChange}
-                onCheckout={onCheckout}
-              />
-            ) : null}
-          </XStack>
-        </TourAnchor>
-      </SafeAreaView>
-    </YStack>
+    <FloatingBar testID="pod-booking-bar" onLayout={onLayout}>
+      {/* The whole bar, not just the Book button: which control sits here
+          depends on whether the viewer is the host, already in, backing out or
+          still deciding, and the tour describes the bar's job either way. */}
+      <TourAnchor tour="pod-details" anchor="pod-book">
+        <XStack alignItems="center" gap={12} minHeight={40}>
+          {isHost ? <HostBar isExpired={isExpired} onGoToDashboard={onGoToDashboard} /> : null}
+          {showClosedNotice ? <ClosedNotice /> : null}
+          {!isHost && inProcess ? (
+            <BackoutInProcessBar canCancel={canCancelBackout} onKeepSpot={onKeepSpot} />
+          ) : null}
+          {!isHost && !showClosedNotice && !inProcess && isMember ? (
+            <MemberBookedBar
+              canBackout={canBackout}
+              isExpired={isExpired}
+              releasedSeats={releasedSeats}
+              canTakeSeatsBack={canCancelBackout}
+              restoringSpot={restoringSpot}
+              onBackout={onBackout}
+              onKeepSpot={onKeepSpot}
+              isFree={isFree}
+              canCancelSpot={!!membershipState?.can_cancel_spot}
+              spotCancels={membershipState}
+              onCancelSpot={onCancelSpot}
+            />
+          ) : null}
+          {showBookBar ? (
+            <PodBookBar
+              isFree={isFree}
+              isFull={isFull}
+              podAmount={pod.pod_amount}
+              venueCharges={pod.mandatory_charges_total ?? 0}
+              smartIncentivePct={smartIncentivePct}
+              seats={seats}
+              maxSeats={Number(membershipState?.max_seats_per_booking ?? 1)}
+              onSeatsChange={onSeatsChange}
+              onCheckout={onCheckout}
+            />
+          ) : null}
+        </XStack>
+      </TourAnchor>
+    </FloatingBar>
   );
 }
 

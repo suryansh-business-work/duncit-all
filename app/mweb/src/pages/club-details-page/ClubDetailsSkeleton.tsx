@@ -1,11 +1,12 @@
 import { Box, Skeleton, Stack } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { useTranslation } from '../../i18n/useTranslation';
 
 export default function ClubDetailsSkeleton() {
   const { t } = useTranslation();
   return (
     <Stack data-testid="club-details-loading" spacing={3} role="progressbar" aria-busy aria-label={t('mweb.a11y.loading')}>
-      <Skeleton variant="rectangular" height={280} sx={{ borderRadius: '24px' }} />
+      <Skeleton variant="rectangular" height={280} sx={{ borderRadius: `${radii.xs}px` }} />
       <Stack direction="row" spacing={2} sx={{
         alignItems: "center"
       }}>
@@ -25,7 +26,7 @@ export default function ClubDetailsSkeleton() {
         }}
       >
         {[0, 1, 2].map((item) => (
-          <Skeleton key={item} variant="rectangular" height={240} sx={{ borderRadius: '24px' }} />
+          <Skeleton key={item} variant="rectangular" height={240} sx={{ borderRadius: `${radii.xs}px` }} />
         ))}
       </Box>
     </Stack>

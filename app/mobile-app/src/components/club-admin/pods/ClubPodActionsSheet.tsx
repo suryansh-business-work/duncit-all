@@ -1,4 +1,3 @@
-import { YStack } from 'tamagui';
 import {
   canOpenPodAttendance,
   changeRequestMenuKey,
@@ -8,6 +7,7 @@ import {
 
 import { DuncitDialog } from '@/components/DuncitDialog';
 import { ActionRow } from '@/components/host-manage/ActionRow';
+import { RowGroup } from '@/components/host-manage/RowGroup';
 import type { ClubAdminPodRow } from '@/hooks/useClubAdminPods';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -41,7 +41,7 @@ export function ClubPodActionsSheet({
   onDelete,
 }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { color: ink, danger, primary, success, warning } = useThemeColors();
+  const { danger, primary } = useThemeColors();
   const status = pod ? podRowStatusLabel(podRowStatus(pod), t) : undefined;
 
   return (
@@ -53,7 +53,7 @@ export function ClubPodActionsSheet({
       subtitle={status}
       closeLabel={t('mweb.common.close')}
     >
-      <YStack gap={10}>
+      <RowGroup bare>
         <ActionRow
           testID="club-pod-action-details"
           icon="info-outline"
@@ -64,9 +64,9 @@ export function ClubPodActionsSheet({
         {pod && canOpenPodAttendance(pod) ? (
           <ActionRow
             testID="club-pod-action-attendance"
-            icon="fact-check"
+            icon="how-to-reg"
             label={t('clubAdmin.pods.podAttendance')}
-            tint={success}
+            tint={primary}
             onPress={onAttendance}
           />
         ) : null}
@@ -74,14 +74,14 @@ export function ClubPodActionsSheet({
           testID="club-pod-action-edit"
           icon="edit"
           label={t('clubAdmin.pods.editPod')}
-          tint={ink}
+          tint={primary}
           onPress={onEdit}
         />
         <ActionRow
           testID="club-pod-action-activity"
-          icon="security"
+          icon="auto-awesome"
           label={t('clubAdmin.pods.aiMonitoring')}
-          tint={warning}
+          tint={primary}
           onPress={onActivity}
         />
         {/* CLUB-level, despite sitting on a pod row: the pod's club carries the
@@ -92,9 +92,9 @@ export function ClubPodActionsSheet({
         {pod && !pod.is_deleted ? (
           <ActionRow
             testID="club-pod-action-request-change"
-            icon="published-with-changes"
+            icon="swap-horiz"
             label={t(changeRequestMenuKey('CLUB_ADMIN'))}
-            tint={warning}
+            tint={primary}
             onPress={onRequestChange}
           />
         ) : null}
@@ -110,7 +110,7 @@ export function ClubPodActionsSheet({
             onPress={onDelete}
           />
         ) : null}
-      </YStack>
+      </RowGroup>
     </DuncitDialog>
   );
 }

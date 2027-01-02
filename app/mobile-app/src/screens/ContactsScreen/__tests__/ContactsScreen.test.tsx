@@ -197,6 +197,10 @@ describe('ContactsScreen', () => {
     );
     fireEvent.press(screen.getByTestId('contact-invite-select-9000000001'));
     fireEvent.press(screen.getByTestId('contact-invite-select-9000000002'));
+    expect(screen.getByTestId('contacts-invite-bar')).toContainElement(
+      screen.getByTestId('contacts-invite-selected'),
+    );
+    expect(screen.getByTestId('contacts-invite-hint')).toBeOnTheScreen();
     await act(async () => {
       fireEvent.press(screen.getByTestId('contacts-invite-selected'));
     });

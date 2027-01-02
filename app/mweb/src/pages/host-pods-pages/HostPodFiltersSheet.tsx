@@ -33,7 +33,7 @@ function ChipGroup<T extends string>({
 }>) {
   return (
     <Stack spacing={1} role="radiogroup" aria-label={title}>
-      <Typography sx={{ fontSize: 13, fontWeight: 600, letterSpacing: 0.6, textTransform: 'uppercase', color: 'text.secondary' }}>
+      <Typography sx={{ fontSize: 14, fontWeight: 600 }}>
         {title}
       </Typography>
       <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: 'wrap' }}>
@@ -48,7 +48,7 @@ function ChipGroup<T extends string>({
               label={labelOf(option)}
               clickable
               color={selected ? 'primary' : 'default'}
-              variant={selected ? 'filled' : 'outlined'}
+              variant="filled"
               onClick={() => onChange(option)}
               sx={{ height: 36 }}
             />
@@ -81,7 +81,7 @@ export default function HostPodFiltersSheet({ open, initial, onApply, onClose }:
       sheetMaxHeight="80dvh"
       actions={
         <Stack direction="row" spacing={1} sx={{ width: '100%' }}>
-          <DuncitButton variant="outlined" color="inherit" onClick={() => setDraft(DEFAULT_HOST_POD_FILTERS)} sx={{ flex: 1 }} data-testid="host-pod-filters-reset">
+          <DuncitButton variant="text" color="inherit" onClick={() => setDraft(DEFAULT_HOST_POD_FILTERS)} sx={{ flex: 1, bgcolor: 'action.hover' }} data-testid="host-pod-filters-reset">
             {t('studioMenu.pods.reset')}
           </DuncitButton>
           <DuncitButton variant="contained" onClick={() => onApply(draft)} sx={{ flex: 1 }} data-testid="host-pod-filters-apply">

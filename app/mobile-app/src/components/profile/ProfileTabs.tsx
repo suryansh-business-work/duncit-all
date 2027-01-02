@@ -33,7 +33,7 @@ export function ProfileTabs({ value, onChange, isHost, isOwner }: Readonly<Props
   }
   return (
     <XStack
-      backgroundColor="$background"
+      backgroundColor="$surface"
       borderBottomWidth={1}
       borderColor="$borderColor"
       role="tablist"
@@ -50,6 +50,7 @@ export function ProfileTabs({ value, onChange, isHost, isOwner }: Readonly<Props
             tabIndex={0}
             onPress={() => onChange(tab.key)}
             flex={1}
+            flexBasis={0}
             height={48}
             paddingHorizontal={8}
             alignItems="center"

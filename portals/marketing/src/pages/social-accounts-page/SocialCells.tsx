@@ -28,7 +28,7 @@ export function ClampedText({ text, secondary }: Readonly<{ text: string | null;
 /** The network's mark beside its name. */
 export function PlatformCell({ platform, label }: Readonly<{ platform: SocialPlatform; label: string }>) {
   return (
-    <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', height: '100%' }}>
+    <Stack direction="row" spacing={1} sx={{ alignItems: 'center', height: '100%' }}>
       <PlatformIcon platform={platform} fontSize="small" sx={{ color: 'text.secondary' }} />
       <span>{label}</span>
     </Stack>

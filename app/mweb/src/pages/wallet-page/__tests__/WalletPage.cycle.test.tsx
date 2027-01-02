@@ -9,6 +9,12 @@ import { MY_WALLET, SET_MY_PAYOUT_CYCLE } from '../queries';
 import WalletPage from '../WalletPage';
 
 vi.mock('../../../components/notify', () => ({ notifySuccess: vi.fn(), notifyError: vi.fn() }));
+// The dialog is tested with @duncit/forms; here only that the row opens and closes it.
+vi.mock('../statement', () => ({
+  StatementForm: ({ onClose }: Readonly<{ onClose: () => void }>) => (
+    <button type="button" data-testid="mock-statement" onClick={onClose} />
+  ),
+}));
 
 const wallet = (choice: string | null) => ({
   balance: 2500,
@@ -19,6 +25,9 @@ const wallet = (choice: string | null) => ({
   next_payout_at: '2026-12-21T12:30:00.000Z',
   min_withdrawal_amount: 0,
   can_withdraw: true,
+  on_hold_amount: 0,
+  pending_payouts_amount: 0,
+  verified_payout_accounts: [],
 });
 const walletMock = (choice: string | null): MockedResponse => ({
   request: { query: MY_WALLET },
@@ -52,6 +61,18 @@ describe('WalletPage payout cycle', () => {
     fireEvent.click(await screen.findByTestId('payout-cycle-MONTH_END'));
     await waitFor(() => expect(reload).toHaveBeenCalledTimes(1));
     await waitFor(() => expect(within(card).getByRole('combobox')).toHaveTextContent(fallbackT('withdraw.cycle.monthEnd')));
+  });
+
+  it('offers the statement as its own row and the withdrawal as a full-width button', async () => {
+    renderPage([walletMock(null)]);
+    const row = await screen.findByTestId('wallet-statement');
+    expect(row).toHaveTextContent(fallbackT('withdraw.statement.title'));
+    expect(row).toHaveAttribute('aria-haspopup', 'dialog');
+    expect(screen.getByTestId('wallet-withdraw')).toHaveClass('MuiButton-fullWidth');
+    expect(screen.queryByTestId('mock-statement')).not.toBeInTheDocument();
+    fireEvent.click(row);
+    fireEvent.click(screen.getByTestId('mock-statement'));
+    expect(screen.queryByTestId('mock-statement')).not.toBeInTheDocument();
   });
 
   it('shows no cycle card when the wallet could not be loaded', async () => {

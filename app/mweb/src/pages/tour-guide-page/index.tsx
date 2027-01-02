@@ -10,6 +10,7 @@ import { useTours } from '../../tours/useTours';
 import { useTranslation } from '../../i18n/useTranslation';
 import { SURFACE_SX } from '../../theme';
 import TourRow from './TourRow';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * Tour Guide centre — every guided walkthrough, restartable at any time.
@@ -41,7 +42,7 @@ export default function TourGuidePage() {
     <Stack
       data-testid="tour-guide-page"
       spacing={2}
-      sx={{ maxWidth: 720, mx: 'auto', width: '100%', px: 2, pt: 1, pb: { xs: 10, sm: 8 } }}
+      sx={{ maxWidth: 720, mx: 'auto', width: '100%', pb: { xs: 10, sm: 8 } }}
     >
       {/* The inner-page header, as native's StackScreen draws it. */}
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
@@ -58,7 +59,7 @@ export default function TourGuidePage() {
           {t('mweb.tourGuide.tourGuide')}
         </Typography>
       </Stack>
-      <Box sx={{ ...SURFACE_SX, overflow: 'hidden' }}>
+      <Box sx={{ ...SURFACE_SX, overflow: 'hidden', ...RISE_CHILDREN_SX }}>
         {tours.map((tour, index) => (
           <Fragment key={tour.id}>
             {index > 0 ? <Divider sx={{ mx: 2 }} /> : null}

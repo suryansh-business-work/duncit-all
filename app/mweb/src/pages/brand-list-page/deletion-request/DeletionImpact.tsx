@@ -1,8 +1,11 @@
 import { Box, Stack, Typography } from '@mui/material';
+import Inventory2RoundedIcon from '@mui/icons-material/Inventory2Rounded';
+import ReceiptLongRoundedIcon from '@mui/icons-material/ReceiptLongRounded';
 import { formatMoney } from '@duncit/utils';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { useDateFormat } from '../../../utils/dateFormat';
 import ToneChip from '../../brand-studio-shared/ToneChip';
+import FoldSection from '../../brand-returns-page/FoldSection';
 import type { DeletionPreview } from '../queries';
 
 /**
@@ -34,48 +37,58 @@ export default function DeletionImpact({ preview }: Readonly<{ preview: Deletion
       <Typography variant="body2">{t('partners.deletionRequest.howItWorks')}</Typography>
       <Typography variant="body2">{t('partners.deletionRequest.brandWaitsForProducts')}</Typography>
       {orders.length > 0 && (
-        <Stack spacing={0.75} data-testid="deletion-orders">
-          <Typography component="h3" variant="subtitle2" sx={{ fontWeight: 700 }}>{t('partners.deletionRequest.ordersHeading')}</Typography>
-          <Typography variant="caption" sx={{ color: 'text.secondary' }}>{t('partners.deletionRequest.ordersRefundHint')}</Typography>
-          {orders.map((order) => (
-            <Stack key={order.id} direction="row" sx={{ gap: 1, alignItems: 'center', justifyContent: 'space-between' }}>
-              <Box sx={{ minWidth: 0 }}>
-                <Typography variant="body2" sx={{ fontWeight: 600 }}>{order.order_no}</Typography>
-                <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                  {t('partners.deletionRequest.orderLine', {
-                    vars: {
-                      date: formatDate(order.created_at),
-                      units: order.units,
-                      buyer: order.buyer_name,
-                      amount: formatMoney(order.total, { decimals: 2, symbol: order.currency_symbol || undefined }),
-                    },
-                  })}
-                </Typography>
-              </Box>
-              <ToneChip label={order.fulfilment_status} tone="neutral" testId={`deletion-order-${order.id}`} />
-            </Stack>
-          ))}
-          {openOrders > orders.length && (
-            <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-              {t('partners.deletionRequest.ordersMore', { vars: { shown: orders.length, total: openOrders } })}
-            </Typography>
-          )}
-        </Stack>
+        <FoldSection
+          title={t('partners.deletionRequest.ordersHeadingCount', { vars: { count: openOrders } })}
+          summary={t('partners.deletionRequest.ordersTapHint')}
+          icon={<ReceiptLongRoundedIcon fontSize="small" />}
+          testId="deletion-orders-fold"
+        >
+          <Stack spacing={1} data-testid="deletion-orders">
+            <Typography variant="caption" sx={{ color: 'text.secondary' }}>{t('partners.deletionRequest.ordersRefundHint')}</Typography>
+            {orders.map((order) => (
+              <Stack key={order.id} direction="row" sx={{ gap: 1, alignItems: 'center', justifyContent: 'space-between' }}>
+                <Box sx={{ minWidth: 0 }}>
+                  <Typography variant="body2" sx={{ fontWeight: 600 }}>{order.order_no}</Typography>
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                    {t('partners.deletionRequest.orderLine', {
+                      vars: {
+                        date: formatDate(order.created_at),
+                        units: order.units,
+                        buyer: order.buyer_name,
+                        amount: formatMoney(order.total, { decimals: 2, symbol: order.currency_symbol || undefined }),
+                      },
+                    })}
+                  </Typography>
+                </Box>
+                <ToneChip label={order.fulfilment_status} tone="neutral" testId={`deletion-order-${order.id}`} />
+              </Stack>
+            ))}
+            {openOrders > orders.length && (
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                {t('partners.deletionRequest.ordersMore', { vars: { shown: orders.length, total: openOrders } })}
+              </Typography>
+            )}
+          </Stack>
+        </FoldSection>
       )}
       {products.length > 0 && (
-        <Stack spacing={0.75} data-testid="deletion-products">
-          <Typography component="h3" variant="subtitle2" sx={{ fontWeight: 700 }}>
-            {t('partners.deletionRequest.productsHeading', { vars: { count: products.length } })}
-          </Typography>
-          {products.map((product) => (
-            <Stack key={product.id} direction="row" sx={{ gap: 1, alignItems: 'center', justifyContent: 'space-between' }}>
-              <Typography variant="body2">{product.product_name}</Typography>
-              {!product.is_active && (
-                <ToneChip label={t('partners.ecommBrandPage.paused')} tone="pending" testId={`deletion-product-paused-${product.id}`} />
-              )}
-            </Stack>
-          ))}
-        </Stack>
+        <FoldSection
+          title={t('partners.deletionRequest.productsHeading', { vars: { count: products.length } })}
+          summary={t('partners.deletionRequest.productsTapHint')}
+          icon={<Inventory2RoundedIcon fontSize="small" />}
+          testId="deletion-products-fold"
+        >
+          <Stack spacing={1} data-testid="deletion-products">
+            {products.map((product) => (
+              <Stack key={product.id} direction="row" sx={{ gap: 1, alignItems: 'center', justifyContent: 'space-between' }}>
+                <Typography variant="body2">{product.product_name}</Typography>
+                {!product.is_active && (
+                  <ToneChip label={t('partners.ecommBrandPage.paused')} tone="pending" testId={`deletion-product-paused-${product.id}`} />
+                )}
+              </Stack>
+            ))}
+          </Stack>
+        </FoldSection>
       )}
     </Stack>
   );

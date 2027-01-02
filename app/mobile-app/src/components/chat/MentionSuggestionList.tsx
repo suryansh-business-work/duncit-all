@@ -37,7 +37,7 @@ export function MentionSuggestionList({ members, onPick }: Readonly<Props>) {
           aria-label={member.full_name}
           onPress={() => onPick(member)}
           alignItems="center"
-          gap={10}
+          gap={8}
           paddingHorizontal={12}
           minHeight={44}
           pressStyle={PRESS_STYLE.row}

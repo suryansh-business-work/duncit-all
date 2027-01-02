@@ -45,7 +45,7 @@ export default function BoostPostForm({ posts, currency, dailyCap, submitting, o
         <RhfTextField control={control} name="days" label={t('marketing.boosts.days')} slotProps={NUMBER} />
       </Stack>
       <CityField control={control} />
-      <Stack direction="row" spacing={1.5}>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
         <RhfTextField control={control} name="age_min" label={t('marketing.boosts.ageMin')} slotProps={NUMBER} />
         <RhfTextField control={control} name="age_max" label={t('marketing.boosts.ageMax')} slotProps={NUMBER} />
       </Stack>

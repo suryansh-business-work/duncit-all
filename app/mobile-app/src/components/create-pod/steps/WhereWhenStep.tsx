@@ -10,6 +10,8 @@ import type {
 } from '../create-pod.types';
 import { HostLockedNote } from '../HostLockedNote';
 import { PickedVenueNote, usePickedVenueLock } from '../PickedVenueNote';
+import { VenueSourceStep } from '../own-venue/VenueSourceStep';
+import { OnScreen } from '../ScreenGate';
 import { LocationClubStep } from './LocationClubStep';
 import { PodSpotsField } from './PodSpotsField';
 import { VenueSlotStep } from './VenueSlotStep';
@@ -74,7 +76,9 @@ export function WhereWhenStep({
 }: Readonly<Props>) {
   const physical = form.watch('pod_mode') === 'PHYSICAL';
   const hasClub = !!pinnedClub || !!form.watch('club_id');
-  const guestsWithOffer = physical && !form.watch('partner_request_id');
+  const fromRequest = !!form.watch('partner_request_id');
+  const ownVenue = form.watch('venue_source') === 'OWN';
+  const guestsWithOffer = physical && !fromRequest && !ownVenue;
   const venueLocked = usePickedVenueLock(form, pickedVenueId);
   usePickedVenueClub(form, venueLocked, clubs);
   const venueId = form.watch('venue_id');
@@ -83,30 +87,45 @@ export function WhereWhenStep({
   return (
     <YStack gap={16} testID="create-pod-where-step">
       {venueLocked ? <PickedVenueNote venues={venues} venueId={venueId} /> : null}
-      <LocationClubStep
-        form={form}
-        clubs={clubs}
-        cityClubs={cityClubs}
-        locations={locations}
-        pinnedClub={pinnedClub}
-      />
-      <HostLockedNote />
-      {hasClub || !physical ? (
-        <VenueSlotStep
+      <OnScreen name="place">
+        <LocationClubStep
           form={form}
-          venues={offered}
-          clubVenueIds={clubVenueIds}
-          currencySymbol={currencySymbol}
-          pinnedVenueId={pinnedVenueId}
-          venueNotice={venueNotice}
-          forClubAdmin={!!pinnedClub}
-          spots={spots}
-          offerMinGuests={offerMinGuests}
+          clubs={clubs}
+          cityClubs={cityClubs}
+          locations={locations}
+          pinnedClub={pinnedClub}
         />
+        <HostLockedNote />
+      </OnScreen>
+      {hasClub || !physical ? (
+        <OnScreen name={['venue', 'time']}>
+          <VenueSourceStep
+            form={form}
+            venueSettled={venueLocked || fromRequest}
+            forClubAdmin={!!pinnedClub}
+          >
+            <VenueSlotStep
+              form={form}
+              venues={offered}
+              clubVenueIds={clubVenueIds}
+              currencySymbol={currencySymbol}
+              pinnedVenueId={pinnedVenueId}
+              venueNotice={venueNotice}
+              forClubAdmin={!!pinnedClub}
+              spots={spots}
+              offerMinGuests={offerMinGuests}
+            />
+          </VenueSourceStep>
+        </OnScreen>
       ) : null}
-      <HostLockedNote kind="schedule" />
-      {guestsWithOffer ? null : <PodSpotsField form={form} spots={spots} />}
-      <HostLockedNote kind="spotsUpOnly" />
+      {/* The place is part of the schedule, so both screens say it. */}
+      <OnScreen name={['venue', 'time']}>
+        <HostLockedNote kind="schedule" />
+      </OnScreen>
+      <OnScreen name="time">
+        {guestsWithOffer ? null : <PodSpotsField form={form} spots={spots} />}
+        <HostLockedNote kind="spotsUpOnly" />
+      </OnScreen>
     </YStack>
   );
 }

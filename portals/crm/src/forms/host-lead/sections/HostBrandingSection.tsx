@@ -6,7 +6,7 @@ import { useTranslation } from '@duncit/shell';
 export default function HostBrandingSection() {
   const { t } = useTranslation();
   return (
-    <Stack spacing={1.75}>
+    <Stack spacing={2}>
       <ImageUploadField
         name="profile_photo_url"
         label={t('crm.forms.profilePhoto')}

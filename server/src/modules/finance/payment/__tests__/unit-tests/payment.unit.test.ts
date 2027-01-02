@@ -14,6 +14,12 @@ describe('payment unit', () => {
     ).rejects.toThrow();
   });
 
+  it('productCheckoutGst requires authentication', async () => {
+    await expect(
+      (async () => (paymentResolvers.Query as any).productCheckoutGst({}, { input: {} }, makeContext(null)))()
+    ).rejects.toThrow();
+  });
+
   it('createRazorpayOrder requires authentication', async () => {
     await expect(
       (async () =>

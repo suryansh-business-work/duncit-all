@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Input, Spinner, Text, XStack, YStack } from 'tamagui';
+import { Input, Text, YStack } from 'tamagui';
 
+import { DuncitButton } from '@/components/DuncitButton';
 import { Field } from '@/components/Field';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { MobileGiftCardByCodeDocument } from '@/graphql/gift-cards';
@@ -8,7 +9,6 @@ import { useFinanceCurrency } from '@/hooks/useGiftCards';
 import { useTranslation } from '@/hooks/useTranslation';
 import { graphqlRequest } from '@/services/graphql.client';
 import { toErrorMessage } from '@/utils/errors';
-import { PRESS_STYLE } from '@duncit/buttons-native';
 import { GiftCardRedeemPanel, type GiftCardByCode } from './GiftCardRedeemPanel';
 
 /** The "Gift card code" door of the Redeem screen — code entry, the looked-up
@@ -23,7 +23,6 @@ export function GiftCardCodeRedeem() {
   const [card, setCard] = useState<GiftCardByCode | null>(null);
   const [lookupError, setLookupError] = useState<string | null>(null);
   const codeLabel = t('mweb.giftCards.codeLabel');
-  const checkLabel = t('mweb.giftCards.checkCta');
 
   const check = async () => {
     const trimmed = code.trim();
@@ -49,10 +48,9 @@ export function GiftCardCodeRedeem() {
     <YStack gap={16}>
       <SurfaceCard>
         <Field label={codeLabel} hint={t('mweb.giftCards.codeHint')} testID="gift-card-code">
-          <XStack gap={8} alignItems="center">
+          <YStack gap={12}>
             <Input
               testID="gift-card-code-input"
-              flex={1}
               value={code}
               onChangeText={(next) => setCode(next.toUpperCase())}
               placeholder={codeLabel}
@@ -63,34 +61,18 @@ export function GiftCardCodeRedeem() {
                 check().catch(() => undefined);
               }}
             />
-            <XStack
+            <DuncitButton
               testID="gift-card-check"
-              role="button"
-              aria-label={checkLabel}
-              aria-disabled={checking || !code.trim()}
-              aria-busy={checking}
-              tabIndex={0}
+              label={t('mweb.giftCards.checkCta')}
+              size="lg"
+              fullWidth
+              disabled={!code.trim()}
+              loading={checking}
               onPress={() => {
                 check().catch(() => undefined);
               }}
-              alignItems="center"
-              justifyContent="center"
-              paddingHorizontal={18}
-              height={44}
-              borderRadius={999}
-              backgroundColor="$primary"
-              opacity={checking || !code.trim() ? 0.5 : 1}
-              pressStyle={PRESS_STYLE.control}
-            >
-              {checking ? (
-                <Spinner color="$onPrimary" />
-              ) : (
-                <Text fontSize={14} fontWeight="600" color="$onPrimary">
-                  {checkLabel}
-                </Text>
-              )}
-            </XStack>
-          </XStack>
+            />
+          </YStack>
         </Field>
       </SurfaceCard>
       {lookupError ? (

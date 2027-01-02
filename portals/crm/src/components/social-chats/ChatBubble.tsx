@@ -67,7 +67,7 @@ export default function ChatBubble({ message, name }: Readonly<Props>) {
       data-testid={`social-chat-message-${message.id}`}
     >
       <Paper variant="outlined" sx={{ px: 1.5, py: 1, borderRadius: 2, bgcolor: ours ? 'action.selected' : 'background.paper' }}>
-        <Stack spacing={0.75}>
+        <Stack spacing={1}>
           {message.deleted_at ? (
             <Typography variant="body2" sx={{ fontStyle: 'italic', color: 'text.secondary' }}>
               {t('socialChats.deleted')}

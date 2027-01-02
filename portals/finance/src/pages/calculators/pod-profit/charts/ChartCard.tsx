@@ -30,7 +30,7 @@ export default function ChartCard({
   return (
     <Card sx={{ flex: 1, minWidth: 0 }}>
       <CardContent>
-        <Stack spacing={0.25} sx={{ mb: 1 }}>
+        <Stack spacing={0.5} sx={{ mb: 1 }}>
           <Typography component="h2" variant="subtitle1" sx={{ fontWeight: 800 }}>
             {title}
           </Typography>

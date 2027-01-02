@@ -3,6 +3,7 @@ import { Text, XStack, YStack } from 'tamagui';
 
 import { AppImage } from '@/components/AppImage';
 import { useTranslation } from '@/hooks/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 interface Props {
@@ -24,7 +25,7 @@ export function SelectionTray({ urls, max, onRemove, deviceOnly = false }: Reado
   const { t } = useTranslation();
   const emptyHintKey = deviceOnly ? 'mweb.createPod.pickUpToFromPhone' : 'mweb.createPod.pickUpTo';
   return (
-    <YStack gap={6} testID="cover-selection-tray">
+    <YStack gap={8} testID="cover-selection-tray">
       <XStack alignItems="center" gap={8}>
         <Text fontSize={13} fontWeight="600" color="$color">
           {t('mweb.createPod.selected')}
@@ -56,7 +57,7 @@ export function SelectionTray({ urls, max, onRemove, deviceOnly = false }: Reado
               key={url}
               width={72}
               height={72}
-              borderRadius={12}
+              borderRadius={radii.xs}
               overflow="hidden"
               borderWidth={index === 0 ? 2 : 1}
               borderColor={index === 0 ? '$primary' : '$borderColor'}
@@ -67,7 +68,7 @@ export function SelectionTray({ urls, max, onRemove, deviceOnly = false }: Reado
                 position="absolute"
                 left={4}
                 bottom={4}
-                paddingHorizontal={5}
+                paddingHorizontal={4}
                 borderRadius={6}
                 backgroundColor="rgba(0,0,0,0.62)"
               >

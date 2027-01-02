@@ -2,6 +2,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { isVerificationLocked } from '@duncit/verification';
 import { Spinner, Text, XStack } from 'tamagui';
 
+import { spacing } from '@duncit/auth-tokens';
 import type { Verification } from '@/hooks/useVerifications';
 import { useThemeColors } from '@/hooks/useThemeColors';
 
@@ -40,7 +41,7 @@ function PickButton({
       aria-disabled={busy}
       onPress={busy ? undefined : onPress}
       alignItems="center"
-      gap={6}
+      gap={spacing.sm}
       paddingHorizontal={16}
       height={44}
       borderRadius={999}
@@ -68,7 +69,7 @@ export function IdentityCard({ item, busy, docError, onPickImage, onPickPdf }: R
   return (
     <VerificationCard item={item}>
       {locked ? null : (
-        <XStack gap={10} flexWrap="wrap">
+        <XStack gap={spacing.sm} flexWrap="wrap">
           <PickButton
             testID="verification-upload-photo"
             label={t('verification.uploadPhoto')}

@@ -2,6 +2,7 @@ import { fireEvent, screen } from '@testing-library/react-native';
 
 import { PodActionsSheet } from '@/components/host-manage/PodActionsSheet/PodActionsSheet';
 import type { PodActionsSheetProps } from '@/components/host-manage/PodActionsSheet/types';
+import { useThemeStore } from '@/stores/theme.store';
 import { renderWithProviders } from '@/utils/test-utils';
 
 const handlers = () => ({
@@ -43,6 +44,10 @@ const open = (over: Partial<PodActionsSheetProps> = {}) => {
 const press = (testID: string) => fireEvent.press(screen.getByTestId(testID));
 
 describe('PodActionsSheet', () => {
+  // The sheet's Modal repaints in the app's chosen mode: keep it the same as
+  // the light provider around it, as the app root does.
+  beforeEach(() => useThemeStore.setState({ scheme: 'light' }));
+
   it('puts the everyday actions in tiles and runs each one', () => {
     const props = open();
     press('pod-action-scan');
@@ -111,6 +116,18 @@ describe('PodActionsSheet', () => {
     expect(screen.getByTestId('pod-action-cancel-why')).toBeOnTheScreen();
     expect(screen.getByTestId('pod-action-host-again')).toBeEnabled();
     expect(props.onEdit).not.toHaveBeenCalled();
+  });
+
+  it('tints every open action one brand colour, keeping red for cancel', () => {
+    open();
+    press('pod-action-more-header');
+    const tint = (name: string): string => screen.UNSAFE_getByProps({ name }).props.color;
+    const brand = tint('qr-code-scanner');
+    const names = ['fact-check', 'edit', 'emoji-events', 'pending-actions', 'task-alt'];
+    for (const name of [...names, 'swap-horiz']) {
+      expect(tint(name)).toBe(brand);
+    }
+    expect(tint('cancel')).not.toBe(brand);
   });
 
   it('says a scanner is not open yet before the door opens', () => {

@@ -57,6 +57,8 @@ export const categoryTypeDefs = /* GraphQL */ `
     parent_id: ID
     is_active: Boolean!
     is_system: Boolean!
+    "True when this category is on the branch of something the caller picked in the sign-up survey."
+    matches_interests: Boolean!
     sort_order: Int!
     "SUB level only: may a host invite co-hosts to a pod in this sub-category?"
     allow_co_hosts: Boolean!

@@ -12,6 +12,7 @@ import { HostModel } from '@modules/venues/host/host.model';
 import { VenueModel } from '@modules/venues/venue/venue.model';
 import { LocationModel } from '@modules/platform/location/location.model';
 import { PaymentModel } from '@modules/finance/payment/payment.model';
+import { TicketModel } from '@modules/pods/ticket/ticket.model';
 
 const uid = () => new Types.ObjectId().toString();
 
@@ -563,6 +564,51 @@ describe('clubAdminService pod figures and test events', () => {
 
     const rows = await clubAdminService.myPods({ id: admin });
     expect(Object.fromEntries(rows.map((row) => [row.pod_title, row.is_test]))).toEqual({ Held: false, 'Only past': false, Trial: true });
+  });
+});
+
+describe('clubAdminService myPods photo and door count', () => {
+  it('serves the first photo, never a video, and the seats scanned against the seats booked', async () => {
+    const admin = uid();
+    const club = await seedClub({ admin_user_ids: [admin] });
+    const scanned = await seedPod(club._id, {
+      pod_title: 'Scanned',
+      pod_images_and_videos: [
+        { url: 'https://cdn.duncit.com/clip.mp4', type: 'VIDEO' },
+        { url: 'https://cdn.duncit.com/cover.jpg', type: 'IMAGE' },
+      ],
+    });
+    await seedPod(club._id, {
+      pod_title: 'Bare',
+      pod_images_and_videos: [{ url: 'https://cdn.duncit.com/only.mp4', type: 'VIDEO' }],
+    });
+
+    const seats = async (count: number, checkedIn: boolean) => {
+      const member = await PodMemberModel.create({ pod_id: scanned._id, user_id: new Types.ObjectId(), seats: count, status: 'JOINED' });
+      if (!checkedIn) return;
+      await TicketModel.create({
+        ticket_code: `T-${uid()}`,
+        membership_id: member._id,
+        pod_id: scanned._id,
+        user_id: member.user_id,
+        status: 'CHECKED_IN',
+      });
+    };
+    await seats(2, true);
+    await seats(3, false);
+
+    const rows = await clubAdminService.myPods({ id: admin });
+    const byTitle = new Map(rows.map((row) => [row.pod_title, row]));
+
+    expect(byTitle.get('Scanned')).toMatchObject({
+      pod_image_url: 'https://cdn.duncit.com/cover.jpg',
+      attendance: { attended_seats: 2, booked_seats: 5, recorded: true },
+    });
+    // No booking and no still: a null photo and an unrecorded zero, not "nobody came".
+    expect(byTitle.get('Bare')).toMatchObject({
+      pod_image_url: null,
+      attendance: { attended_seats: 0, booked_seats: 0, recorded: false },
+    });
   });
 });
 

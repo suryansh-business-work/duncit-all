@@ -30,7 +30,7 @@ export function CartNoticeChip({ notice, labels, testID, top = 8 }: Readonly<Pro
       {notice ? (
         <XStack
           testID={testID}
-          paddingHorizontal={10}
+          paddingHorizontal={8}
           paddingVertical={4}
           borderRadius={999}
           backgroundColor="$color"

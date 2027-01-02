@@ -2,6 +2,7 @@ import { Box, Stack, Typography } from '@mui/material';
 import { placeChargesTotal, type PodPlaceCharge } from '@duncit/utils';
 import PlaceChargeTag from '../../components/pod-details/PlaceChargeTag';
 import { formatMoney } from './checkoutMath';
+import { AMOUNT_SX } from '../../utils/lineSx';
 
 interface Props {
   charges: readonly PodPlaceCharge[];
@@ -39,7 +40,7 @@ export default function VenueChargesList({ charges, currency, totalLabel }: Read
               </Typography>
             )}
           </Box>
-          <Typography variant="body2" sx={{ fontWeight: 700 }}>
+          <Typography variant="body2" sx={{ ...AMOUNT_SX, fontWeight: 700 }}>
             {formatMoney(currency, charge.amount)}
           </Typography>
         </Stack>
@@ -48,7 +49,7 @@ export default function VenueChargesList({ charges, currency, totalLabel }: Read
         <Typography variant="body2" sx={{ fontWeight: 700 }}>
           {totalLabel}
         </Typography>
-        <Typography variant="body2" data-testid="venue-charges-total" sx={{ fontWeight: 700 }}>
+        <Typography variant="body2" data-testid="venue-charges-total" sx={{ ...AMOUNT_SX, fontWeight: 700 }}>
           {formatMoney(currency, placeChargesTotal(charges))}
         </Typography>
       </Stack>

@@ -86,13 +86,14 @@ export function OfflineCashDialog({
         open
         onClose={backToPos}
         testID="pos-offline-saved"
+        close="none"
         title={t('venueSmartPos.offline.saved', { vars: { no: saved.localNo } })}
         confirmLabel={t('venueSmartPos.common.done')}
         onConfirm={backToPos}
         busy={false}
         error={null}
       >
-        <YStack gap={14}>
+        <YStack gap={12}>
           <Text fontSize={15} color="$muted" aria-live="polite">
             {t('venueSmartPos.offline.savedHint')}
           </Text>

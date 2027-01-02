@@ -1,5 +1,5 @@
 import { formatMoney } from '@duncit/utils';
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -15,9 +15,9 @@ interface Props {
 }
 
 /**
- * The wallet's Withdraw call to action: the applicable minimum withdrawal
- * amount, and the green pill that is blocked until the server says the balance
- * clears it. mWeb's WalletPage renders the same two states with the same copy
+ * The wallet's Withdraw call to action: the full-width pill that is blocked
+ * until the server says the balance clears it, over the applicable minimum
+ * withdrawal amount. mWeb's WalletPage renders the same two states with the same copy
  * (rule 27).
  */
 export function WithdrawCta({ minAmount, symbol, eligible, disabled, onPress }: Readonly<Props>) {
@@ -27,21 +27,20 @@ export function WithdrawCta({ minAmount, symbol, eligible, disabled, onPress }: 
   const noticeColor = eligible ? '$muted' : '$warning';
 
   return (
-    <YStack gap={6}>
+    <YStack gap={12} marginTop={12}>
+      <DuncitButton
+        testID="wallet-withdraw"
+        label={t('mweb.wallet.withdraw')}
+        size="lg"
+        fullWidth
+        disabled={disabled}
+        onPress={onPress}
+      />
       {minAmount > 0 ? (
         <Text testID="wallet-minimum-notice" fontSize={12} fontWeight="600" color={noticeColor}>
           {notice}
         </Text>
       ) : null}
-      <XStack marginTop={12}>
-        <DuncitButton
-          testID="wallet-withdraw"
-          label={t('mweb.wallet.withdraw')}
-          size="lg"
-          disabled={disabled}
-          onPress={onPress}
-        />
-      </XStack>
     </YStack>
   );
 }

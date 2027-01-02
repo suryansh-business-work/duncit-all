@@ -37,7 +37,7 @@ export function JoinMeetingButton({ onJoinMeeting }: Readonly<Props>) {
   const label = pending ? t('mweb.podDetails.joiningMeeting') : t('mweb.podDetails.joinMeeting');
 
   return (
-    <YStack gap={6} alignSelf="flex-start">
+    <YStack gap={8} alignSelf="flex-start">
       <XStack
         testID="pod-join-meeting"
         role="button"
@@ -48,7 +48,7 @@ export function JoinMeetingButton({ onJoinMeeting }: Readonly<Props>) {
         disabled={pending}
         alignItems="center"
         gap={8}
-        paddingHorizontal={18}
+        paddingHorizontal={16}
         height={44}
         borderRadius={999}
         backgroundColor="$primary"

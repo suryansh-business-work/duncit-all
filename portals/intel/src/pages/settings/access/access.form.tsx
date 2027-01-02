@@ -34,10 +34,10 @@ export default function AccessForm({ values, saving, disabled, errorMessage, onS
           {LEVELS.map((level) => (
             <Stack key={level.key} spacing={1.5} component="section">
               <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>{t(level.label)}</Typography>
-              <RhfSelect control={control} name={`${level.key}.environments`} multiple label={t('intel.settings.access.environments')} options={envOptions} disabled={disabled} />
-              <RhfSelect control={control} name={`${level.key}.sources`} multiple label={t('intel.settings.access.sources')} options={sourceOptions} disabled={disabled} />
+              <RhfSelect control={control} name={`${level.key}.environments`} multiple label={t('intel.settings.access.environments')} hint={t('intel.settings.access.environmentsHint')} options={envOptions} disabled={disabled} />
+              <RhfSelect control={control} name={`${level.key}.sources`} multiple label={t('intel.settings.access.sources')} hint={t('intel.settings.access.sourcesHint')} options={sourceOptions} disabled={disabled} />
               <RhfSwitch control={control} name={`${level.key}.can_request_writes`} label={t('intel.settings.access.canWrite')} hint={t('intel.settings.access.canWriteHint')} disabled={disabled} />
-              <RhfTextField control={control} name={`${level.key}.messages_per_day`} label={t('intel.settings.access.perDay')} disabled={disabled} {...NUMERIC} />
+              <RhfTextField control={control} name={`${level.key}.messages_per_day`} label={t('intel.settings.access.perDay')} hint={t('intel.settings.access.perDayHint')} disabled={disabled} {...NUMERIC} />
             </Stack>
           ))}
           <Typography variant="caption" color="text.secondary">{t('intel.settings.access.rolesNote')}</Typography>

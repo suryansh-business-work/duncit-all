@@ -478,6 +478,28 @@ describe('CityLaunchView', () => {
     expect(h.meta).toHaveBeenCalledWith(fallbackT('mweb.meta.cityLaunch.title', { vars: { name: 'Agra' } }));
   });
 
+  it('floats the join button at the foot of the standalone page and brings the hero back on an answer', async () => {
+    localStorage.setItem('token', 't');
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    view({ data: { locationLaunchStatus: status() }, loading: false, error: undefined }, vi.fn());
+    const bar = screen.getByTestId('city-launch-join-bar');
+    expect(bar).toContainElement(screen.getByTestId('city-launch-notify'));
+    expect(screen.getByTestId('city-launch-hero')).not.toContainElement(bar);
+    fireEvent.click(screen.getByTestId('city-launch-notify'));
+    fireEvent.click(await screen.findByTestId('city-launch-share-location-yes'));
+    expect(scrollIntoView).toHaveBeenCalledWith({ block: 'center' });
+  });
+
+  it('floats no bar once the name is added, or inline on Home', () => {
+    const added = view({ data: { locationLaunchStatus: status({ is_subscribed: true }) }, loading: false, error: undefined }, vi.fn());
+    expect(screen.queryByTestId('city-launch-join-bar')).not.toBeInTheDocument();
+    added.unmount();
+    view({ data: { locationLaunchStatus: status() }, loading: false, error: undefined });
+    expect(screen.queryByTestId('city-launch-join-bar')).not.toBeInTheDocument();
+    expect(screen.getByTestId('city-launch-hero')).toContainElement(screen.getByTestId('city-launch-sign-in'));
+  });
+
   it('shows a spinner while loading with nothing cached', () => {
     view({ data: undefined, loading: true, error: undefined });
     expect(screen.getByRole('progressbar', { name: fallbackT('mweb.a11y.loading') })).toBeInTheDocument();

@@ -19,7 +19,7 @@ export function LeadDetailCard({ title, subtitle, icon, action, children }: Read
           spacing={1}
           sx={{
             alignItems: "center",
-            mb: 1.25
+            mb: 1
           }}>
           {icon}
           <Box sx={{ flex: 1, minWidth: 0 }}>

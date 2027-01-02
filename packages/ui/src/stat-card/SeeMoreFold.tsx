@@ -17,6 +17,8 @@ export interface SeeMoreFoldProps {
   testId: string;
   /** MUI spacing between the key part, the fold and the toggle. Defaults to 1.5. */
   spacing?: number;
+  /** The toggle sits in the middle, its chevron ahead of the words. */
+  centered?: boolean;
 }
 
 /**
@@ -27,9 +29,18 @@ export interface SeeMoreFoldProps {
  * partner sees. The words come from the caller, which reads them from its
  * own bundle.
  */
-export function SeeMoreFold({ children, more, moreLabel, lessLabel, testId, spacing = 1.5 }: Readonly<SeeMoreFoldProps>) {
+export function SeeMoreFold({
+  children,
+  more,
+  moreLabel,
+  lessLabel,
+  testId,
+  spacing = 1.5,
+  centered = false,
+}: Readonly<SeeMoreFoldProps>) {
   const [open, setOpen] = useState(false);
   const foldId = useId();
+  const chevron = open ? <ExpandLessIcon /> : <ExpandMoreIcon />;
   return (
     <Stack spacing={spacing}>
       {children}
@@ -41,10 +52,11 @@ export function SeeMoreFold({ children, more, moreLabel, lessLabel, testId, spac
         variant="text"
         aria-expanded={open}
         aria-controls={foldId}
-        endIcon={open ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+        startIcon={centered ? chevron : undefined}
+        endIcon={centered ? undefined : chevron}
         onClick={() => setOpen((shown) => !shown)}
         data-testid={testId}
-        sx={{ alignSelf: 'flex-start' }}
+        sx={{ alignSelf: centered ? 'center' : 'flex-start' }}
       >
         {open ? lessLabel : moreLabel}
       </DuncitButton>

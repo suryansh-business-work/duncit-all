@@ -17,13 +17,14 @@ export function ProfileStat({
       onPress={onPress}
       alignItems="center"
       flex={1}
+      flexBasis={0}
       paddingVertical={8}
       pressStyle={onPress ? PRESS_STYLE.row : undefined}
     >
-      <Text fontSize={18} fontWeight="700" color="$color">
+      <Text fontSize={18} lineHeight={20} fontWeight="700" color="$color">
         {value}
       </Text>
-      <Text fontSize={12} color="$muted" numberOfLines={1}>
+      <Text fontSize={12} lineHeight={20} color="$muted" numberOfLines={1}>
         {label}
       </Text>
     </YStack>

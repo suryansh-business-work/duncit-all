@@ -34,6 +34,7 @@ describe('E2E settings page', () => {
   it('shows when the next run is and that CI never reported', async () => {
     await mount();
     expect(screen.getByText(/^Next run /)).toBeInTheDocument();
+    expect(screen.getByText('Off: no run starts on its own. You can still start one by hand.')).toBeInTheDocument();
     expect(screen.getByText(/No run has ever reported here/)).toBeInTheDocument();
   });
 

@@ -4,6 +4,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { locationMapQuery } from '../../utils/location-tree';
 import { getGoogleMapsApiKey } from '../../config/runtimeConfig';
 import { useTranslation } from '../../i18n/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 
 interface Props {
   city?: string | null;
@@ -54,7 +55,7 @@ export default function LocationMapPreview({ city, zoneName, pincode, country }:
           rel="noreferrer"
           size="small"
           endIcon={<OpenInNewIcon fontSize="small" />}
-          sx={{ minHeight: 32, px: 1.25 }}
+          sx={{ minHeight: 32, px: 1 }}
         >
           Open in Maps
         </DuncitButton>
@@ -71,7 +72,7 @@ export default function LocationMapPreview({ city, zoneName, pincode, country }:
           width: '100%',
           height: 200,
           border: '1px solid var(--duncit-card-border)',
-          borderRadius: '18px',
+          borderRadius: `${radii.xs}px`,
           display: 'block',
           bgcolor: 'action.hover',
         }}

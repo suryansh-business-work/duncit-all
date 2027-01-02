@@ -1,10 +1,13 @@
 import { useQuery } from '@apollo/client/react';
-import { Alert, Box, CircularProgress, Stack, Typography } from '@mui/material';
+import { Alert, Box, CircularProgress, Stack } from '@mui/material';
+import MilitaryTechIcon from '@mui/icons-material/MilitaryTechRounded';
 import { sortBadgeProgress } from '@duncit/utils';
+import EmptyState from '../../components/EmptyState';
 import TwoToneHeading from '../../components/TwoToneHeading';
 import BadgeProgressCard from './BadgeProgressCard';
 import { MY_BADGE_PROGRESS, type MyBadgeProgressData } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * The Badges section — every badge Duncit publishes, each stating the goal it
@@ -35,9 +38,7 @@ export default function BadgesPage() {
     body = <Alert severity="error" data-testid="badges-error">{t('mweb.badges.loadError')}</Alert>;
   } else if (rows.length === 0) {
     body = (
-      <Typography variant="body2" sx={{ color: 'text.secondary' }} data-testid="badges-empty">
-        {t('mweb.badges.empty')}
-      </Typography>
+      <EmptyState testId="badges-empty" icon={<MilitaryTechIcon />} title={t('mweb.badges.empty')} />
     );
   } else {
     body = (
@@ -47,6 +48,7 @@ export default function BadgesPage() {
           display: 'grid',
           gap: 1.5,
           gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', sm: 'repeat(3, minmax(0, 1fr))' },
+          ...RISE_CHILDREN_SX,
         }}
       >
         {rows.map((row) => (
@@ -63,7 +65,7 @@ export default function BadgesPage() {
   return (
     <Stack
       spacing={2.5}
-      sx={{ maxWidth: 720, mx: 'auto', px: { xs: 0.5, sm: 0 }, pb: 6 }}
+      sx={{ maxWidth: 720, mx: 'auto', pb: 6 }}
       data-testid="badges-screen"
     >
       <TwoToneHeading lead={t('mweb.badges.title')} trail={summary} stacked />

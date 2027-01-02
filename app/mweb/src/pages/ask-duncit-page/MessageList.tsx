@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, type ReactNode } from 'react';
 import { Box, CircularProgress, Fab, Stack } from '@mui/material';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import { spacing } from '@duncit/auth-tokens';
 import { useTranslation } from '../../i18n/useTranslation';
 import MessageBubble from './MessageBubble';
 import type { Message } from './queries';
 import { ROW_GAP, useChatWindow } from './useChatWindow';
+import { AIRY } from '../../components/ui-standard/layout';
 
 interface Props {
   messages: Message[];
@@ -54,7 +56,7 @@ export default function MessageList(props: Readonly<Props>) {
         role="log"
         aria-live="polite"
         aria-label={t('askDuncit.conversationLabel')}
-        sx={{ height: '100%', overflowY: 'auto', overscrollBehavior: 'contain', px: 2, py: 2 }}
+        sx={{ height: '100%', overflowY: 'auto', overscrollBehavior: 'contain', px: AIRY.gutter, py: 2 }}
       >
         {loadingOlder && (
           <Stack sx={{ alignItems: 'center', py: 1 }}>
@@ -86,7 +88,7 @@ export default function MessageList(props: Readonly<Props>) {
         )}
       </Box>
       {view.showJump && (
-        <Fab size="small" color="primary" aria-label={t('askDuncit.moveToBottom')} onClick={view.jumpToBottom} sx={{ position: 'absolute', right: 16, bottom: 16 }}>
+        <Fab size="small" color="primary" aria-label={t('askDuncit.moveToBottom')} onClick={view.jumpToBottom} sx={{ position: 'absolute', right: spacing.screen, bottom: 16 }}>
           <KeyboardArrowDownIcon />
         </Fab>
       )}

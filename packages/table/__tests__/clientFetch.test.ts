@@ -221,3 +221,28 @@ describe('clientTableFetch sorting non-text cells in a text column', () => {
     expect(page.rows.map((row) => row.label)).toEqual(['callback', 'seven', 'twelve', 'text', 'flag']);
   });
 });
+
+describe('clientTableFetch columns with a sortValue', () => {
+  type Till = { id: string; open_shift_id: string | null; paise: number | null };
+  const tills: Till[] = [
+    { id: 'a', open_shift_id: 's-1', paise: 100000 },
+    { id: 'b', open_shift_id: null, paise: 4000 },
+    { id: 'c', open_shift_id: 's-2', paise: null },
+  ];
+  const fetchTills = clientTableFetch(tills, (row) => row.id, [
+    { field: 'till', headerName: 'Till', type: 'text', sortValue: (row) => (row.open_shift_id ? 'Open' : 'Closed') },
+    { field: 'total', headerName: 'Total', type: 'number', sortValue: (row) => (row.paise === null ? null : row.paise / 100) },
+  ]);
+  const idsOf = async (over: Partial<TableQueryState>) => (await fetchTills(query(over))).rows.map((row) => row.id);
+
+  it('filters and sorts on the shown word, which the row does not hold', async () => {
+    expect(await idsOf({ filters: [{ field: 'till', op: 'contains', value: 'open' }] })).toEqual(['a', 'c']);
+    expect(await idsOf({ sortBy: 'till' })).toEqual(['b', 'a', 'c']);
+  });
+
+  it('filters and sorts a money column in rupees, with no figure first and outside every bound', async () => {
+    expect(await idsOf({ filters: [{ field: 'total', op: 'gte', value: '500' }] })).toEqual(['a']);
+    expect(await idsOf({ filters: [{ field: 'total', op: 'lte', value: '40' }] })).toEqual(['b']);
+    expect(await idsOf({ sortBy: 'total' })).toEqual(['c', 'b', 'a']);
+  });
+});

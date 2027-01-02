@@ -64,7 +64,7 @@ export function BreakdownLines({
   ].filter((line) => line.amount !== 0);
 
   return (
-    <YStack gap={6} testID={testID}>
+    <YStack gap={8} testID={testID}>
       <Line
         label={t('availability.pricingModule.breakdown.base')}
         amount={breakdown.base}

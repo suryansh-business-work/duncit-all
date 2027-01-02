@@ -1,3 +1,5 @@
+import { compareByInterest } from '@duncit/utils';
+
 export type ExplorePriceFilter = 'ALL' | 'FREE' | 'PAID';
 export type ExploreDateFilter = 'ALL' | 'TODAY' | 'TOMORROW' | 'WEEK' | 'MONTH';
 export type ExplorePreset = 'ALL' | 'TRENDING' | 'NEAR' | 'TONIGHT';
@@ -92,6 +94,11 @@ function compareExplorePods(a: any, b: any, filters: ExploreFilters) {
   }
   if (filters.sort === 'PRICE_LOW') return Number(a.pod_amount ?? 0) - Number(b.pod_amount ?? 0);
   if (filters.sort === 'PRICE_HIGH') return Number(b.pod_amount ?? 0) - Number(a.pod_amount ?? 0);
+  // The default order leads with the viewer's picks; a chosen sort is left as asked.
+  if (filters.sort === 'SOONEST' && filters.preset !== 'TRENDING') {
+    const byInterest = compareByInterest(a, b);
+    if (byInterest !== 0) return byInterest;
+  }
   return new Date(a.pod_date_time || 0).getTime() - new Date(b.pod_date_time || 0).getTime();
 }
 

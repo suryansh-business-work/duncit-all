@@ -132,22 +132,21 @@ describe('CouponsDialog', () => {
     expect(screen.getByTestId('coupons-empty')).toHaveTextContent(fallbackT('mweb.checkout.couponsEmpty'));
   });
 
-  it('lists each coupon with its percentage, scope wording and minimum order, and picks by click or keyboard', () => {
+  it('lists each coupon with its percentage, scope wording and minimum order, and applies the one pressed', () => {
     const { onPick, onClose } = dialog([
       coupon({ id: 'a', code: 'A', description: 'Welcome offer', min_order_amount: 500 }),
       coupon({ id: 'b', code: 'B', scope: 'POD' }),
       coupon({ id: 'c', code: 'C' }),
     ]);
-    expect(screen.getByTestId('coupon-pick-A')).toHaveTextContent('Welcome offer');
-    expect(screen.getByTestId('coupon-pick-A')).toHaveTextContent(fallbackT('mweb.checkout.couponMin', { vars: { amount: '₹500.00' } }));
-    expect(screen.getByTestId('coupon-pick-B')).toHaveTextContent(fallbackT('mweb.checkout.couponForPod'));
-    expect(screen.getByTestId('coupon-pick-C')).toHaveTextContent(fallbackT('mweb.checkout.couponAllPods'));
-    expect(screen.getByTestId('coupon-pick-C')).not.toHaveTextContent('Min');
+    expect(screen.getByTestId('coupon-card-A')).toHaveTextContent('Welcome offer');
+    expect(screen.getByTestId('coupon-card-A')).toHaveTextContent(fallbackT('mweb.checkout.couponMin', { vars: { amount: '₹500.00' } }));
+    expect(screen.getByTestId('coupon-card-B')).toHaveTextContent(fallbackT('mweb.checkout.couponForPod'));
+    expect(screen.getByTestId('coupon-card-C')).toHaveTextContent(fallbackT('mweb.checkout.couponAllPods'));
+    expect(screen.getByTestId('coupon-card-C')).not.toHaveTextContent('Min');
+    expect(screen.getByTestId('coupon-pick-B')).toHaveAccessibleName(fallbackT('mweb.checkout.couponPickAria', { vars: { code: 'B' } }));
     fireEvent.click(screen.getByTestId('coupon-pick-A'));
-    fireEvent.keyDown(screen.getByTestId('coupon-pick-B'), { key: 'Enter' });
-    fireEvent.keyDown(screen.getByTestId('coupon-pick-C'), { key: ' ' });
-    fireEvent.keyDown(screen.getByTestId('coupon-pick-C'), { key: 'a' });
-    expect(onPick.mock.calls).toEqual([['A'], ['B'], ['C']]);
+    fireEvent.click(screen.getByTestId('coupon-pick-B'));
+    expect(onPick.mock.calls).toEqual([['A'], ['B']]);
     fireEvent.click(screen.getByTestId('coupons-sheet-close'));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
@@ -363,6 +362,14 @@ describe('SuccessReceiptCard', () => {
     expect(screen.queryByTestId('checkout-success-smart-incentive')).not.toBeInTheDocument();
   });
 
+  it('keeps the amount on one line and wraps a long id inside its own column', () => {
+    render(<SuccessReceiptCard payment={payment()} />);
+    // The amount paid rolls its digits, so the text sits inside the line that holds the layout.
+    expect(screen.getByText('₹1180.00').closest('p')).toHaveStyle({ whiteSpace: 'nowrap', flexShrink: '0' });
+    expect(screen.getByText('pay_1')).toHaveStyle({ overflowWrap: 'anywhere' });
+    expect(screen.getByText('pay_1')).not.toHaveStyle({ whiteSpace: 'nowrap' });
+  });
+
   it('shows the Smart Incentive the booking got', () => {
     render(<SuccessReceiptCard payment={payment({ smart_incentive_amount: 100 })} />);
     expect(screen.getByTestId('checkout-success-smart-incentive')).toHaveTextContent('− ₹100.00');
@@ -378,12 +385,11 @@ describe('SuccessReceiptCard', () => {
 });
 
 describe('SuccessPodCard', () => {
-  it('shows the pod, both wallet links and the venue note', () => {
+  it('shows the pod and both wallet links', () => {
     render(
       <SuccessPodCard
         title="Sunset Jam"
         when="Sat 6pm"
-        venueNote="Pay ₹50 at the venue"
         appleWalletUrl="https://server.test/p.pkpass"
         googleWalletUrl="https://pay.google.com/gp/v/save/jwt"
       />,
@@ -391,13 +397,11 @@ describe('SuccessPodCard', () => {
     expect(screen.getByTestId('confirmation-pod')).toHaveTextContent('Sunset Jam');
     expect(screen.getByTestId('success-pod-apple-wallet')).toHaveAttribute('href', 'https://server.test/p.pkpass');
     expect(screen.getByTestId('success-pod-google-wallet')).toHaveAttribute('href', 'https://pay.google.com/gp/v/save/jwt');
-    expect(screen.getByTestId('success-venue-note')).toHaveTextContent('Pay ₹50 at the venue');
   });
 
-  it('leaves out the wallet row when no wallet is set up, and the venue note when there are no charges', () => {
-    render(<SuccessPodCard title="T" when="W" venueNote={null} appleWalletUrl={null} googleWalletUrl={null} />);
+  it('leaves out the wallet row when no wallet is set up', () => {
+    render(<SuccessPodCard title="T" when="W" appleWalletUrl={null} googleWalletUrl={null} />);
     expect(screen.queryByTestId('success-pod-apple-wallet')).not.toBeInTheDocument();
     expect(screen.queryByTestId('success-pod-google-wallet')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('success-venue-note')).not.toBeInTheDocument();
   });
 });

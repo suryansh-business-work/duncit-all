@@ -24,7 +24,7 @@ interface Props {
 export default function CompanionsChecklist({ title, people }: Readonly<Props>) {
   if (people.length === 0) return null;
   return (
-    <Stack spacing={0.75} data-testid="scan-checked-in-list">
+    <Stack spacing={1} data-testid="scan-checked-in-list">
       <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
         {title}
       </Typography>

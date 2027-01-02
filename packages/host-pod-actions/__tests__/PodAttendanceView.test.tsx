@@ -646,3 +646,73 @@ describe('PodAttendanceView marking', () => {
     expect(screen.getByText('Asha Rao')).toBeInTheDocument();
   });
 });
+
+/** The member web's calm look: same board, same words, the scanner on top. */
+describe('PodAttendanceView, calm', () => {
+  const mountCalm = (over: Record<string, unknown> = {}) =>
+    render(
+      <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={[boardMock(over)]}>
+        <ThemeProvider theme={testTheme}>
+          <HostPodActionsProvider {...hostActionsConfig()}>
+            <PodAttendanceView
+              podId={POD_ID}
+              appearance="calm"
+              labels={labels}
+              formatDateTime={(iso) => `at:${iso}`}
+              notifySuccess={vi.fn()}
+              notifyError={vi.fn()}
+            />
+          </HostPodActionsProvider>
+        </ThemeProvider>
+      </MockedProvider>
+    );
+
+  it('puts the count, the payout rule and the deadline in one card above the scanner', async () => {
+    mountCalm({ lock: 'OPEN', complete_deadline: '2026-08-31T14:00:00.000Z' });
+    await settle();
+
+    const card = await screen.findByTestId('attendance-summary');
+    expect(card.textContent).toContain(labels.summary(2, 4));
+    expect(card.textContent).toContain(
+      `${labels.bookingsSummary(1, 2)} · ${labels.earningsTitle}`
+    );
+    expect(screen.getByTestId('attendance-earnings-note').textContent).toBe(labels.earningsBody);
+    expect(screen.getByTestId('attendance-deadline-note').textContent).toContain(
+      labels.deadlineTitle('at:2026-08-31T14:00:00.000Z')
+    );
+    const scan = screen.getByTestId('attendance-scan-cta');
+    expect(
+      scan.compareDocumentPosition(screen.getByText('Asha Rao')) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    // A marked row is a tick that is still read out by name.
+    expect(screen.getByTitle(labels.markedChip)).toBeInTheDocument();
+    expect(screen.getByTestId('attendance-mark-m-1')).toBeInTheDocument();
+    expect(screen.getByTestId('attendance-club-admin-card')).toBeInTheDocument();
+  });
+
+  it('keeps the lock notice and drops the payout rule once the board is closed', async () => {
+    mountCalm({ lock: 'COMPLETED', can_mark: false });
+    await settle();
+
+    const card = await screen.findByTestId('attendance-summary');
+    expect(card.textContent).toContain(labels.bookingsSummary(1, 2));
+    expect(screen.queryByTestId('attendance-earnings-note')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('attendance-deadline-note')).not.toBeInTheDocument();
+    expect(screen.getByTestId('attendance-locked-note')).toBeInTheDocument();
+    expect(screen.queryByTestId('attendance-mark-m-1')).not.toBeInTheDocument();
+  });
+
+  it('offers a club admin the by-name door on a full roster', async () => {
+    mountCalm({
+      viewer: 'CLUB_ADMIN',
+      marked_count: 2,
+      rows: [
+        row({ attended: true, attended_at: '2026-08-30T12:40:00.000Z', marked_method: 'HOST_SCAN' }),
+      ],
+    });
+    await settle();
+
+    expect(await screen.findByTestId('attendance-direct-cta')).toBeInTheDocument();
+    expect(screen.queryByTestId('attendance-club-admin-card')).not.toBeInTheDocument();
+  });
+});

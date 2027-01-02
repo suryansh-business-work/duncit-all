@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { SimpleBarChart } from '@/components/SimpleBarChart';
 import { StackScreen } from '@/components/StackScreen';
@@ -20,9 +21,9 @@ export function ProductsManageScreen() {
   if (!showProducts) {
     return (
       <StackScreen header title={t('mweb.studioOptions.dashboard')} testID="products-manage-screen">
-        <YStack padding={16}>
+        <YStack paddingVertical={16} paddingHorizontal={spacing.screen}>
           <Text testID="products-unavailable" fontSize={14} color="$muted">
-            Product features are not available right now.
+            {t('mweb.productsManage.productFeaturesAreNotAvailableRight')}
           </Text>
         </YStack>
       </StackScreen>
@@ -36,12 +37,18 @@ export function ProductsManageScreen() {
     .slice()
     .sort((a, b) => (b.available_count ?? 0) - (a.available_count ?? 0))
     .slice(0, 6)
-    .map((p) => ({ label: String(p.product_name).slice(0, 8), value: p.available_count ?? 0 }));
+    .map((p) => ({ label: String(p.product_name), value: p.available_count ?? 0 }));
+
+  const stats = [
+    { label: t('mweb.productsManage.products'), value: products.length },
+    { label: t('mweb.productsManage.inStock'), value: totalStock },
+    { label: t('mweb.productsManage.avgPrice'), value: `₹${avgPrice}` },
+  ];
 
   return (
     <StackScreen header title={t('mweb.studioOptions.dashboard')} testID="products-manage-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={16} padding={16} paddingBottom={48}>
+        <YStack gap={16} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           {isLoading ? (
             <Spinner
               role="progressbar"
@@ -50,10 +57,12 @@ export function ProductsManageScreen() {
               color="$primary"
             />
           ) : null}
-          <XStack gap={10}>
-            <StatTile label={t('mweb.productsManage.products')} value={products.length} />
-            <StatTile label={t('mweb.productsManage.inStock')} value={totalStock} />
-            <StatTile label={t('mweb.productsManage.avgPrice')} value={`₹${avgPrice}`} />
+          <XStack gap={spacing.sm} flexWrap="wrap">
+            {stats.map((stat) => (
+              <XStack key={stat.label} width="48%">
+                <StatTile label={stat.label} value={stat.value} />
+              </XStack>
+            ))}
           </XStack>
           <SurfaceCard gap={8}>
             <Text
@@ -63,10 +72,10 @@ export function ProductsManageScreen() {
               fontWeight="600"
               color="$color"
             >
-              Stock by product
+              {t('mweb.productsManage.stockByProduct')}
             </Text>
             {stockChart.length === 0 ? (
-              <YStack alignItems="center" gap={10} paddingVertical={16}>
+              <YStack alignItems="center" gap={spacing.sm} paddingVertical={16}>
                 <MaterialIcons name="inventory-2" size={48} color={muted} />
                 <Text
                   testID="ecomm-dashboard-empty"
@@ -74,11 +83,11 @@ export function ProductsManageScreen() {
                   color="$muted"
                   textAlign="center"
                 >
-                  No products in the catalogue yet.
+                  {t('mweb.productsManage.noProductsInCatalogue')}
                 </Text>
               </YStack>
             ) : (
-              <SimpleBarChart testID="ecomm-stock-chart" data={stockChart} />
+              <SimpleBarChart testID="ecomm-stock-chart" data={stockChart} horizontal />
             )}
           </SurfaceCard>
         </YStack>

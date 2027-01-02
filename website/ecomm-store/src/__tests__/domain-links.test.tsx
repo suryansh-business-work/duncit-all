@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { setProductDomains } from '@duncit/utils';
 
 import { SignInDialog } from '../components/auth/SignInDialog';
-import { AboutColumn } from '../components/footer/FooterLinkColumns';
+import { FooterMore } from '../components/footer/FooterMore';
 import { ExtrasSection } from '../components/header/mobile-menu/ExtrasSection';
 import type { StoreHomeSection, StoreSectionItem } from '../graphql/catalog';
 import { ProfilePage } from '../pages/account/ProfilePage';
@@ -16,7 +16,7 @@ vi.mock('../i18n', () => ({ useStoreT: () => ({ t: (key: string) => key }) }));
 vi.mock('../app/providers/StoreSettingsProvider', () => ({
   useStoreSettings: () => ({ support_email: '', support_phone: '', social_links: [], footer_links: [] }),
 }));
-vi.mock('../components/header/navigation', () => ({ useNavigationData: () => ({ categories: [] }) }));
+vi.mock('../components/header/navigation', () => ({ useNavigationData: () => ({ categories: [], pet_types: [], pages: [] }) }));
 vi.mock('../components/preferences', () => ({ usePreferencesDrawer: () => ({ openPreferences: () => undefined }) }));
 vi.mock('../app/providers/SessionProvider', () => ({
   useStoreSession: () => ({ me: null, dialogOpen: true, closeSignIn: () => undefined, completeSignIn: () => undefined }),
@@ -68,7 +68,7 @@ describe('links to other Duncit sites follow the Tech-portal product domains', (
   });
 
   it('sends Earn with Duncit from the footer, the mobile menu and the home promo to the loaded address', () => {
-    expect(draw(<AboutColumn />)).toContain('href="https://earn.example.com"');
+    expect(draw(<FooterMore />)).toContain('href="https://earn.example.com"');
     expect(draw(<ExtrasSection onNavigate={() => undefined} />)).toContain('href="https://earn.example.com"');
     expect(draw(<EarnPromoSection section={earnSection} />)).toContain('href="https://earn.example.com"');
   });
@@ -102,8 +102,8 @@ describe('links to other Duncit sites follow the Tech-portal product domains', (
   });
 
   it('reads the address at render time, so a later answer changes the next render', () => {
-    expect(draw(<AboutColumn />)).toContain('href="https://earn.example.com"');
+    expect(draw(<FooterMore />)).toContain('href="https://earn.example.com"');
     setProductDomains({ earnwith_url: 'https://earn2.example.com' });
-    expect(draw(<AboutColumn />)).toContain('href="https://earn2.example.com"');
+    expect(draw(<FooterMore />)).toContain('href="https://earn2.example.com"');
   });
 });

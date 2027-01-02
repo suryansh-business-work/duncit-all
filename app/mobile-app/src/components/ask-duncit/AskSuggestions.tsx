@@ -1,13 +1,16 @@
 import type { ReactNode } from 'react';
 import { ScrollView } from 'react-native';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { alertText, suggestionText, type AskOrbState } from '@duncit/utils';
 
+import { PageRise } from '@/animations/PageRise';
 import { DuncitButton } from '@/components/DuncitButton';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AskDuncitBootstrap } from '@/hooks/useAskDuncit';
 import { AskOrb } from './AskOrb';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 type Bootstrap = NonNullable<AskDuncitBootstrap>;
 
@@ -32,6 +35,7 @@ export function AskSuggestionBubbles({
     const text = suggestionText(s, t);
     return (
       <XStack
+        hitSlop={hitSlopFor(40)}
         key={s.id}
         testID={`ask-duncit-suggestion-${s.id}`}
         role="button"
@@ -75,7 +79,7 @@ export function AskSuggestionBubbles({
       keyboardShouldPersistTaps="handled"
       accessibilityLabel={t('askDuncit.suggestionsLabel')}
       style={{ flexGrow: 0 }}
-      contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }}
+      contentContainerStyle={{ gap: 8, paddingHorizontal: spacing.screen }}
     >
       {bubbles}
     </ScrollView>
@@ -92,7 +96,7 @@ export function AskAlertsBar({
   const { t } = useTranslation();
   if (!alerts.length) return null;
   return (
-    <YStack gap={8} paddingHorizontal={16} paddingTop={12}>
+    <YStack gap={8} paddingHorizontal={spacing.screen} paddingTop={12}>
       {alerts.map((alert) => (
         <XStack
           key={alert.id}
@@ -128,38 +132,45 @@ export function AskEmptyState({
 }: Readonly<{ name?: string | null; orb?: AskOrbState; children?: ReactNode }>) {
   const { t } = useTranslation();
   return (
-    <ScrollView
-      keyboardShouldPersistTaps="handled"
-      contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}
-    >
-      <YStack alignItems="center" gap={16} paddingVertical={16} paddingHorizontal={16}>
-        <AskOrb state={orb} />
-        <YStack alignItems="center" gap={8} paddingHorizontal={8}>
-          <YStack alignItems="center">
-            <Text fontSize={24} fontWeight="700" color="$color" textAlign="center">
-              {name
-                ? t('askDuncit.empty.greeting', { vars: { name } })
-                : t('askDuncit.empty.greetingAnon')}
-            </Text>
-            <Text fontSize={24} fontWeight="700" color="$primary" textAlign="center">
-              {t('askDuncit.empty.ask')}
+    <PageRise>
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}
+      >
+        <YStack
+          alignItems="center"
+          gap={16}
+          paddingVertical={16}
+          paddingHorizontal={spacing.screen}
+        >
+          <AskOrb state={orb} />
+          <YStack alignItems="center" gap={8} paddingHorizontal={8}>
+            <YStack alignItems="center">
+              <Text fontSize={24} fontWeight="700" color="$color" textAlign="center">
+                {name
+                  ? t('askDuncit.empty.greeting', { vars: { name } })
+                  : t('askDuncit.empty.greetingAnon')}
+              </Text>
+              <Text fontSize={24} fontWeight="700" color="$primary" textAlign="center">
+                {t('askDuncit.empty.ask')}
+              </Text>
+            </YStack>
+            <Text fontSize={14} lineHeight={20} color="$muted" textAlign="center">
+              {t('askDuncit.empty.lead')}
             </Text>
           </YStack>
-          <Text fontSize={14} lineHeight={20} color="$muted" textAlign="center">
-            {t('askDuncit.empty.lead')}
+          {children}
+          <Text
+            testID="ask-duncit-beta-hint"
+            fontSize={12}
+            lineHeight={18}
+            color="$muted"
+            textAlign="center"
+          >
+            {t('askDuncit.betaHint')}
           </Text>
         </YStack>
-        {children}
-        <Text
-          testID="ask-duncit-beta-hint"
-          fontSize={12}
-          lineHeight={18}
-          color="$muted"
-          textAlign="center"
-        >
-          {t('askDuncit.betaHint')}
-        </Text>
-      </YStack>
-    </ScrollView>
+      </ScrollView>
+    </PageRise>
   );
 }

@@ -5,10 +5,11 @@ import ErrorOutlineIcon from '@mui/icons-material/ErrorOutlineRounded';
 import ReceiptIcon from '@mui/icons-material/ReceiptLongOutlined';
 import { DuncitButton } from '@duncit/buttons';
 import { logs } from '@duncit/logs';
-import { FOOD_ORDER_STATUS_KEYS, buildFoodOrderTimeline, type VenueFoodOrder } from '@duncit/utils';
+import { FOOD_ORDER_STATUS_KEYS, buildFoodOrderTimeline, canRateFoodOrder, type VenueFoodOrder } from '@duncit/utils';
 import { useEntityPageMeta } from '../../app/pageMeta';
 import EmptyState from '../../components/EmptyState';
 import PageHeader from '../../components/PageHeader';
+import { PINNED_BAR_ROOM } from '../../components/PinnedBottomBar';
 import SectionHeader from '../../components/SectionHeader';
 import { useTranslation } from '../../i18n/useTranslation';
 import { SURFACE_SX } from '../../theme';
@@ -21,6 +22,7 @@ import FoodOrderInvoiceCard from './FoodOrderInvoiceCard';
 import FoodOrderPaymentCard from './FoodOrderPaymentCard';
 import FoodOrderSummary from './FoodOrderSummary';
 import { useFoodOrder } from './useFoodOrder';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** The answers that mean "this link does not open an order" rather than "try again". */
 const NO_ORDER_CODES = new Set(['FORBIDDEN', 'NOT_FOUND']);
@@ -133,8 +135,11 @@ export default function VenueFoodOrderPage() {
     );
   }
 
+  // The rating form pins its Send, so the page keeps room for it.
+  const bottom = order && canRateFoodOrder(order) ? PINNED_BAR_ROOM : 4;
+
   return (
-    <Stack spacing={2} sx={{ py: 0.5, pb: 4 }} data-testid="food-order-screen">
+    <Stack spacing={2} sx={{ py: 0.5, pb: bottom, ...RISE_CHILDREN_SX }} data-testid="food-order-screen">
       <PageHeader testId="food-order-header" title={t('mweb.venueFood.order.title')} />
       {body}
     </Stack>

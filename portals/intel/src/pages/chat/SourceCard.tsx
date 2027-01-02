@@ -41,7 +41,7 @@ export default function SourceCard({ card, runs = NO_RUNS }: Readonly<{ card: In
       variant="outlined"
       role="group"
       aria-label={`${label}: ${state}. ${detail}`}
-      sx={{ p: 1.5, borderRadius: 2, height: '100%', display: 'flex', flexDirection: 'column', gap: 0.75, transition: 'border-color .2s, transform .2s', '&:hover': { borderColor: 'primary.main', transform: 'translateY(-1px)' } }}
+      sx={{ p: 1.5, borderRadius: 2, height: '100%', display: 'flex', flexDirection: 'column', gap: 1, transition: 'border-color .2s, transform .2s', '&:hover': { borderColor: 'primary.main', transform: 'translateY(-1px)' } }}
     >
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center', minWidth: 0 }}>
         <Box sx={{ color: 'primary.main', display: 'flex', flexShrink: 0 }} aria-hidden>

@@ -95,7 +95,7 @@ export function GoogleLinkConsentModal({
               </Text>
             ) : null}
 
-            <XStack gap={10} marginTop={4}>
+            <XStack gap={8} marginTop={4}>
               <XStack
                 testID="google-link-deny"
                 role="button"

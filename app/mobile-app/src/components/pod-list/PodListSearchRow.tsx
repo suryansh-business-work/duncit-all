@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { XStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { SearchPill } from '@/components/pod-list/SearchPill';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -18,7 +19,7 @@ export function PodListSearchRow({ testID, query, onQueryChange, filterAction }:
   const { t } = useTranslation();
 
   return (
-    <XStack marginHorizontal={16} marginTop={12} alignItems="center" gap={8}>
+    <XStack marginHorizontal={spacing.screen} marginTop={12} alignItems="center" gap={8}>
       <SearchPill
         testID={`${testID}-search-input`}
         ariaLabel={t('mweb.home.searchPods')}

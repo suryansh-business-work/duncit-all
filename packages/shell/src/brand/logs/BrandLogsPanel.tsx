@@ -37,7 +37,7 @@ export function BrandLogsPanel({ brandId, tableId }: Readonly<BrandLogsPanelProp
 
   return (
     <Stack spacing={2} data-testid="brand-logs-panel">
-      <Stack spacing={0.25}>
+      <Stack spacing={0.5}>
         <Typography variant="subtitle1" component="h2" sx={{ fontWeight: 'fontWeightBold' }}>
           {t('shell.brandConsole.logsTitle')}
         </Typography>

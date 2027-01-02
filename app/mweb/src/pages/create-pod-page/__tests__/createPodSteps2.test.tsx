@@ -184,6 +184,16 @@ describe('VenueQuoteCard', () => {
     const total = screen.getByTestId('create-pod-venue-quote-total');
     expect(total.compareDocumentPosition(included) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
+
+  it('says nothing about ticket money on a free pod, which sells no ticket', () => {
+    const hint = fallbackT('mweb.createPod.quoteHint');
+    const { unmount } = render(<VenueQuoteCard quote={quote} loading={false} error={null} />);
+    expect(screen.getByText(hint)).toBeInTheDocument();
+    unmount();
+    render(<VenueQuoteCard quote={quote} loading={false} error={null} podFree />);
+    expect(screen.getByTestId('create-pod-venue-quote-total')).toBeInTheDocument();
+    expect(screen.queryByText(hint)).not.toBeInTheDocument();
+  });
 });
 
 describe('BookingGuestFields', () => {

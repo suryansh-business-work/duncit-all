@@ -1,6 +1,7 @@
 import { Text, XStack, YStack } from 'tamagui';
 import { podRentalList, rentalMoney } from '@duncit/utils';
 
+import { RollingNumber } from '@/animations/RollingNumber';
 import { NoticeCard } from '@/components/attendance/NoticeCard';
 import { DuncitButton } from '@/components/DuncitButton';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -126,15 +127,26 @@ function SummaryRow({
   return (
     <XStack justifyContent="space-between" alignItems="center" gap={8} testID={testID}>
       <Text
+        flexShrink={1}
         fontSize={strong ? 13.5 : 12}
         fontWeight={strong ? '700' : '400'}
         color={strong ? '$color' : '$muted'}
       >
         {label}
       </Text>
-      <Text fontSize={strong ? 15 : 12} fontWeight={strong ? '700' : '600'} color="$color">
-        {amount}
-      </Text>
+      {strong ? (
+        <RollingNumber
+          value={amount}
+          fontSize={15}
+          lineHeight={20}
+          fontWeight="700"
+          color="$color"
+        />
+      ) : (
+        <Text fontSize={12} fontWeight="600" color="$color">
+          {amount}
+        </Text>
+      )}
     </XStack>
   );
 }

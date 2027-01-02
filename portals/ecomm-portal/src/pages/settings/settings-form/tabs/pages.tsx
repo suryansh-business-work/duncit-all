@@ -27,7 +27,7 @@ const toValues = (s: StoreSettings): PagesValues => ({
 function CustomPagesNote() {
   const { t } = useTranslation();
   return (
-    <Stack spacing={0.25} data-testid="settings-custom-pages">
+    <Stack spacing={0.5} data-testid="settings-custom-pages">
       <Typography component="h3" variant="subtitle2">
         {t('ecommPortal.settings.customPages')}
       </Typography>

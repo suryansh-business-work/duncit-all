@@ -4,6 +4,7 @@ import { Text, XStack } from 'tamagui';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   filterCount: number;
@@ -20,6 +21,7 @@ export function PodHistoryToolbar({ filterCount, onFilter, onSort }: Readonly<Pr
   return (
     <XStack gap={8} alignItems="center">
       <XStack
+        hitSlop={hitSlopFor(40)}
         testID="pod-history-filter-button"
         role="button"
         tabIndex={0}
@@ -32,9 +34,7 @@ export function PodHistoryToolbar({ filterCount, onFilter, onSort }: Readonly<Pr
         height={40}
         paddingHorizontal={filterActive ? 12 : 0}
         borderRadius={999}
-        borderWidth={1}
-        borderColor={filterActive ? '$primary' : '$cardBorder'}
-        backgroundColor={filterActive ? '$primary' : '$surface'}
+        backgroundColor={filterActive ? '$primary' : 'transparent'}
         pressStyle={PRESS_STYLE.control}
       >
         <MaterialIcons name="filter-list" size={20} color={filterActive ? onPrimary : color} />
@@ -56,9 +56,6 @@ export function PodHistoryToolbar({ filterCount, onFilter, onSort }: Readonly<Pr
         width={40}
         height={40}
         borderRadius={999}
-        borderWidth={1}
-        borderColor="$cardBorder"
-        backgroundColor="$surface"
         pressStyle={PRESS_STYLE.control}
       >
         <MaterialIcons name="swap-vert" size={20} color={color} />

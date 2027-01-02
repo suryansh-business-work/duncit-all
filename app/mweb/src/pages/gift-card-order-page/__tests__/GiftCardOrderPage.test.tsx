@@ -84,7 +84,12 @@ describe('GiftCardOrderPage', () => {
     const scans = within(screen.getByTestId('gift-card-order-scans')).getAllByRole('listitem');
     expect(scans[0]).toHaveTextContent('In transit');
     expect(scans[1]).toHaveTextContent('Picked up');
-    expect(screen.getByTestId('gift-card-order-live')).toBeInTheDocument();
+    expect(screen.getByTestId('gift-card-order-live')).toHaveTextContent(fallbackT('mweb.giftCards.orderLiveHint'));
+    expect(screen.getByTestId('gift-card-order-ship-to')).toHaveTextContent(fallbackT('mweb.giftCards.deliverTo'));
+    expect(screen.getByTestId('gift-card-order-ship-to')).toHaveTextContent('Priya Nair · 12 MG Road');
+    // Delivery is read first, then what was paid, then the note that the page keeps itself fresh.
+    const ids = screen.getAllByTestId(/^gift-card-order-(tracking|total|live)$/).map((node) => node.dataset.testid);
+    expect(ids).toEqual(['gift-card-order-tracking', 'gift-card-order-total', 'gift-card-order-live']);
     expect(h.startPolling).toHaveBeenCalledWith(30_000);
   });
 

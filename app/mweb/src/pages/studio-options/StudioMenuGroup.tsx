@@ -3,8 +3,9 @@ import { Box, ButtonBase, Collapse, Divider, Typography } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { layout } from '@duncit/auth-tokens';
 import { SURFACE_SX } from '../../theme';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
-/** A fold the parent owns and remembers (Recent), shown as a word, not a chevron. */
+/** A fold the parent owns and remembers (Recent), shown as a word and a chevron. */
 export interface StudioGroupFold {
   open: boolean;
   onToggle: () => void;
@@ -34,7 +35,7 @@ export default function StudioMenuGroup({ id, title, rows, fold }: Readonly<Prop
   const toggle = fold?.onToggle ?? (() => setOwnOpen((value) => !value));
   const panelId = `studio-group-${id}`;
   const card = (
-    <Box id={panelId} data-testid={panelId} sx={{ ...SURFACE_SX, overflow: 'hidden' }}>
+    <Box id={panelId} data-testid={panelId} sx={{ ...SURFACE_SX, overflow: 'hidden', ...RISE_CHILDREN_SX }}>
       {rows.map((row, index) => (
         <Fragment key={row.key}>
           {index > 0 ? <Divider sx={{ mx: 2 }} /> : null}
@@ -43,9 +44,9 @@ export default function StudioMenuGroup({ id, title, rows, fold }: Readonly<Prop
       ))}
     </Box>
   );
-  if (title === null) return <Box sx={{ px: 2 }}>{card}</Box>;
+  if (title === null) return <Box>{card}</Box>;
   return (
-    <Box component="section" sx={{ px: 2 }}>
+    <Box component="section">
       <ButtonBase
         onClick={toggle}
         aria-label={fold?.label}
@@ -57,16 +58,17 @@ export default function StudioMenuGroup({ id, title, rows, fold }: Readonly<Prop
         <Typography component="h2" sx={{ fontSize: 13, fontWeight: 600, letterSpacing: 0.6, textTransform: 'uppercase', color: 'text.secondary' }}>
           {title}
         </Typography>
-        {fold ? (
-          <Typography component="span" sx={{ fontSize: 14, fontWeight: 600, color: 'primary.main' }}>
-            {fold.text}
-          </Typography>
-        ) : (
+        <Box component="span" sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+          {fold ? (
+            <Typography component="span" sx={{ fontSize: 14, fontWeight: 600, color: 'primary.main' }}>
+              {fold.text}
+            </Typography>
+          ) : null}
           <ExpandMoreIcon
             aria-hidden
             sx={{ color: 'text.secondary', transform: open ? 'rotate(180deg)' : 'none', transition: 'transform 150ms' }}
           />
-        )}
+        </Box>
       </ButtonBase>
       <Collapse in={open} unmountOnExit={false}>
         {card}

@@ -22,7 +22,7 @@ interface BuyBoxProps {
   picker: ReactNode;
 }
 
-/** Options, the price, how many, Add to Cart / Buy now, and delivery. */
+/** The price, the options, how many, Add to Cart / Buy now, and delivery. */
 export function BuyBox({ product, variant, picker }: Readonly<BuyBoxProps>) {
   const { t } = useStoreT();
   const settings = useStoreSettings();
@@ -41,9 +41,9 @@ export function BuyBox({ product, variant, picker }: Readonly<BuyBoxProps>) {
   const subscribe = () => (signedIn ? setAutoshipOpen(true) : openSignIn());
 
   return (
-    <Stack sx={{ gap: '22px', pt: '30px' }}>
-      {picker}
+    <Stack sx={{ gap: '16px', pt: '16px' }}>
       <PriceLine priced={priced} />
+      {picker}
       {product.offer_text ? <OfferPill text={product.offer_text} /> : null}
       {needsChoice ? <Alert severity="info">{t('ecommStore.product.chooseOption')}</Alert> : null}
       {inStock && product.low_stock ? <Alert severity="info">{t('ecommStore.product.lowStock', { vars: { count: available } })}</Alert> : null}
@@ -53,8 +53,8 @@ export function BuyBox({ product, variant, picker }: Readonly<BuyBoxProps>) {
         </PurchaseActions>
       ) : null}
       {inStock ? null : <StockAlertForm productId={product.id} variantId={variant?.id ?? null} />}
-      <DeliveryCosts codAvailable={product.cod_available} />
       <DeliveryCheckForm productId={product.id} variantId={variant?.id ?? null} />
+      <DeliveryCosts codAvailable={product.cod_available} />
       <ProductBadges product={product} />
       {autoshipOpen ? (
         <AutoshipDialog product={product} variant={variant} qty={Math.min(qty, max)} onClose={() => setAutoshipOpen(false)} />

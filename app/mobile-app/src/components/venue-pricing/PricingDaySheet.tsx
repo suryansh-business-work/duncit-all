@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Text, YStack } from 'tamagui';
 
+import { spacing } from '@duncit/auth-tokens';
 import { DuncitDialog } from '@/components/DuncitDialog';
 import type { RuleModeName } from '@/forms/venue-pricing';
 import { useDateFormat } from '@/hooks/useDateFormat';
@@ -73,7 +74,7 @@ export function PricingDaySheet(props: Readonly<Props>) {
       closeLabel={t('mweb.common.close')}
     >
       {dayKey ? (
-        <YStack gap={14}>
+        <YStack gap={spacing.md}>
           <DayNotes day={day} booked={booked} blocked={blocked} holiday={holiday} rate={rate} />
           {props.slotModel ? <DaySlotsList slots={day?.slots ?? []} /> : null}
           {message ? (

@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Text } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { StackScreen } from '@/components/StackScreen';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { FeedbackForm } from '@/components/support/FeedbackForm';
 import { submitAppFeedback } from '@/hooks/useFeedback';
@@ -36,9 +38,9 @@ export function FeedbackScreen() {
 
   return (
     <StackScreen title={t('mweb.common.reportAProblem')} testID="feedback-screen">
-      <RefreshScrollView contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 24 }}>
-        {sent ? (
-          <SurfaceCard testID="feedback-sent" gap={6}>
+      {sent ? (
+        <RefreshScrollView contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.lg }}>
+          <SurfaceCard testID="feedback-sent" gap={spacing.sm}>
             <Text fontSize={16} fontWeight="600" color="$color">
               Thanks!
             </Text>
@@ -46,10 +48,10 @@ export function FeedbackScreen() {
               Your feedback has been sent to our team.
             </Text>
           </SurfaceCard>
-        ) : (
-          <FeedbackForm submitting={submitting} errorMessage={error} onSubmit={onSubmit} />
-        )}
-      </RefreshScrollView>
+        </RefreshScrollView>
+      ) : (
+        <FeedbackForm submitting={submitting} errorMessage={error} onSubmit={onSubmit} />
+      )}
     </StackScreen>
   );
 }

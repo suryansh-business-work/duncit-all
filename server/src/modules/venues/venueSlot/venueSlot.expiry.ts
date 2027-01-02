@@ -34,7 +34,8 @@ import { startClusterJob } from '@utils/clusterJob';
 import { VenueSlotModel } from './venueSlot.model';
 import { venueSlotService } from './venueSlot.service';
 
-const SWEEP_INTERVAL_MS = 10 * 60_000; // every 10 minutes
+// Every minute: the countdowns on screen end at the deadline, so the cancel and its messages must follow at once.
+const SWEEP_INTERVAL_MS = 60_000;
 const FIRST_SWEEP_DELAY_MS = 90_000; // ~1.5 min after boot
 
 /**

@@ -52,8 +52,10 @@ describe('Approvals', () => {
     render();
     expect(await screen.findByText(REPLY_PENDING.text)).toBeTruthy();
     expect(screen.getByTestId('reputation-reply-r1-meta')).toHaveTextContent(
-      /^Waiting for approval · Drafted with AI · .+/,
+      /^Waiting for approval · .+/,
     );
+    expect(screen.getByTestId('reputation-reply-r1-ai')).toHaveTextContent('Drafted with AI');
+    expect(screen.queryByTestId('reputation-reply-r2-ai')).toBeNull();
     expect(screen.getByTestId('reputation-reply-r2-meta')).toHaveTextContent(
       /^Waiting for approval$/,
     );

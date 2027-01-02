@@ -25,7 +25,7 @@ export function Row({ label, value, emphasis = 'default', detail }: Readonly<Row
       sx={{
         alignItems: "flex-start",
         justifyContent: "space-between",
-        py: 0.75
+        py: 1
       }}>
       <Box sx={{ flex: 1, minWidth: 0 }}>
         <Typography variant="body2" noWrap sx={{

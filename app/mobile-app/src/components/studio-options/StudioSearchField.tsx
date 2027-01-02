@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Input, XStack } from 'tamagui';
+import { radii, spacing } from '@duncit/auth-tokens';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -37,11 +38,13 @@ export function StudioSearchField({
   return (
     <XStack
       alignItems="center"
-      gap={8}
+      gap={spacing.sm}
+      height={52}
       borderWidth={1}
-      borderColor="$inputBorder"
-      borderRadius={12}
-      paddingHorizontal={12}
+      borderColor="$cardBorder"
+      borderRadius={radii.pill}
+      backgroundColor="$surface"
+      paddingHorizontal={spacing.lg}
     >
       <MaterialIcons name="search" size={18} color={muted} />
       <Input

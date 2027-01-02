@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { ResultOf } from '@graphql-typed-document-node/core';
 import { Image } from 'expo-image';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import {
   giftCardOrderHeadline,
@@ -96,7 +97,7 @@ export function GiftCardOrdersList({ onOpen }: Readonly<{ onOpen: (orderNo: stri
     );
   }
   return (
-    <YStack gap={10} testID="gift-card-orders-list">
+    <YStack gap={8} testID="gift-card-orders-list">
       {rows.map((order) => {
         const delivery =
           order.delivery_mode === 'PHYSICAL'
@@ -114,7 +115,7 @@ export function GiftCardOrdersList({ onOpen }: Readonly<{ onOpen: (orderNo: stri
               {order.design_front_url ? (
                 <Image
                   source={{ uri: order.design_front_url }}
-                  style={{ width: 64, height: 40, borderRadius: 6 }}
+                  style={{ width: 64, height: 40, borderRadius: radii.xs }}
                   contentFit="cover"
                 />
               ) : null}

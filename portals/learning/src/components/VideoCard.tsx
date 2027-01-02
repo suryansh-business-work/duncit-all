@@ -45,13 +45,13 @@ export default function VideoCard({ id, title, thumbnailUrl, durationSec, percen
           <Box component="img" src={thumbnailUrl} alt="" loading="lazy" sx={THUMB_SX} />
           <Typography
             variant="caption"
-            sx={{ position: 'absolute', insetInlineEnd: 8, insetBlockEnd: 8, px: 0.75, borderRadius: 1, bgcolor: 'grey.900', color: 'common.white' }}
+            sx={{ position: 'absolute', insetInlineEnd: 8, insetBlockEnd: 8, px: 1, borderRadius: 1, bgcolor: 'grey.900', color: 'common.white' }}
           >
             {formatClock(durationSec)}
           </Typography>
         </Box>
         <Stack spacing={0.5} sx={{ p: 1.5 }}>
-          <Stack direction="row" spacing={0.75} sx={{ alignItems: 'flex-start' }}>
+          <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
             <Typography variant="subtitle2" component="h3" sx={{ flex: 1 }}>
               {title}
             </Typography>

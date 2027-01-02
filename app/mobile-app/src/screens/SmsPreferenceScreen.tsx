@@ -1,10 +1,12 @@
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { findCommChannel } from '@duncit/utils';
 
 import { AuthMessagesCard } from '@/components/comm-preference';
 import { AddContactButton } from '@/components/contact-change/AddContactButton';
 import { DetailSkeleton } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { useCommPreference } from '@/hooks/useCommPreference';
 import { useTranslation } from '@/hooks/useTranslation';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -32,13 +34,19 @@ export function SmsPreferenceScreen() {
     : t('mweb.smsPreference.noNumber');
 
   const body = failed ? (
-    <YStack flex={1} alignItems="center" justifyContent="center" padding={24}>
+    <YStack
+      flex={1}
+      alignItems="center"
+      justifyContent="center"
+      padding={24}
+      paddingHorizontal={spacing.screen}
+    >
       <Text testID="sms-preference-error" role="alert" color="$muted">
         {t('mweb.smsPreference.loadFailed')}
       </Text>
     </YStack>
   ) : (
-    <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}>
+    <RefreshScrollView flex={1} contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.lg }}>
       <Text fontSize={14} color="$muted">
         {subtitle}
       </Text>

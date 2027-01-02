@@ -79,7 +79,7 @@ export default function ReportRowActions({ report, handlers, withOpen = false }:
   const vars = { report_no: report.report_no };
 
   return (
-    <Stack direction="row" spacing={0.25} component="span" data-testid={`report-actions-${report.id}`}>
+    <Stack direction="row" spacing={0.5} component="span" data-testid={`report-actions-${report.id}`}>
       {withOpen && (
         <ActionButton
           title={t('reportLogs.openNamed', { vars })}

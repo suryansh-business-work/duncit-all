@@ -81,7 +81,7 @@ export function QuickAccessEditorRow({
         onPress={blocked ? undefined : onToggle}
         alignItems="center"
         gap={12}
-        paddingVertical={10}
+        paddingVertical={8}
         opacity={blocked ? 0.5 : 1}
         pressStyle={blocked ? undefined : PRESS_STYLE.row}
       >

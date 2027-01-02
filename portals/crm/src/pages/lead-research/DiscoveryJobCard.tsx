@@ -35,7 +35,7 @@ export default function DiscoveryJobCard({ job, busy, error, onCancel, onRetry, 
       <CardContent>
         <Stack spacing={1.5}>
           <Stack direction="row" spacing={1} sx={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <Stack spacing={0.25} sx={{ minWidth: 0 }}>
+            <Stack spacing={0.5} sx={{ minWidth: 0 }}>
               <Typography component="h3" variant="subtitle1" sx={{ fontWeight: 700 }}>
                 {job.label}
               </Typography>

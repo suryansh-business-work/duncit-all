@@ -13,7 +13,7 @@ export default function ReelChatAttachments({ images, onRemove }: Readonly<Props
   const { t } = useTranslation();
   if (images.length === 0) return null;
   return (
-    <Stack direction="row" role="group" aria-label={t('ai.reels.chat.attachments')} sx={{ flexWrap: 'wrap', gap: 0.75 }}>
+    <Stack direction="row" role="group" aria-label={t('ai.reels.chat.attachments')} sx={{ flexWrap: 'wrap', gap: 1 }}>
       {images.map((url, index) => (
         <Stack
           key={url}

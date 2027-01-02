@@ -52,6 +52,8 @@ export const MY_POD_MEMBERSHIPS = gql`
         pod_type
         is_deleted
         no_of_spots
+        locality
+        zone_name
         pod_images_and_videos {
           url
           type
@@ -158,6 +160,48 @@ export const POD_HISTORY_TICKET_PDF = gql`
   }
 `;
 
+/** The door ticket as the booking page draws it: where to go and the code to show. */
+export const POD_HISTORY_BOOKING_TICKET = gql`
+  query PodHistoryBookingTicket($podId: ID!) {
+    myEventTicketForPod(pod_doc_id: $podId) {
+      id
+      seats
+      venue_name
+      venue_address
+      qr_token_image
+    }
+  }
+`;
+
+/** What was actually paid for a booking, as the server recorded it. */
+export const POD_HISTORY_PAYMENT = gql`
+  query PodHistoryPayment($id: ID!) {
+    myPayment(payment_doc_id: $id) {
+      id
+      total
+      coupon_discount
+      coins_redeemed
+      currency_symbol
+    }
+  }
+`;
+
+export interface BookingTicket {
+  id: string;
+  seats: number;
+  venue_name?: string | null;
+  venue_address?: string | null;
+  qr_token_image: string;
+}
+
+export interface BookingPayment {
+  id: string;
+  total: number;
+  coupon_discount: number;
+  coins_redeemed: number;
+  currency_symbol: string;
+}
+
 export interface PodHistoryItem {
   id: string;
   pod_id?: string | null;
@@ -187,8 +231,14 @@ export interface PodHistoryItem {
     pod_type: string;
     is_deleted?: boolean | null;
     no_of_spots?: number | null;
+    locality?: string | null;
+    zone_name?: string;
     pod_images_and_videos: Array<{ url: string; type: string }>;
-    club?: { id: string; category_id?: string | null; super_category_id?: string | null } | null;
+    club?: {
+      id: string;
+      category_id?: string | null;
+      super_category_id?: string | null;
+    } | null;
   } | null;
 }
 

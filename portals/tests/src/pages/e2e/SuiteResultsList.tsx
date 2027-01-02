@@ -30,7 +30,7 @@ function SuiteRow({ result, statusLabel, countsLabel, jobLabel, watchLabel }: Re
       sx={{
         borderTop: 1,
         borderColor: 'divider',
-        py: 1.25,
+        py: 1.5,
         display: 'flex',
         gap: 1.5,
         alignItems: 'flex-start',

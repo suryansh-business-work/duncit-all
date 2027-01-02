@@ -57,7 +57,7 @@ export function UsernameField({ control, current, onStatusChange }: Readonly<Use
   const statusLine = labels.status(status, typed);
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <Field
         label={labels.label}
         hint={statusLine || labels.hint}

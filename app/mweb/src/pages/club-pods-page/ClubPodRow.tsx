@@ -1,7 +1,8 @@
-import { Box, Chip, Stack, Typography } from '@mui/material';
+import { Card, Chip, Stack, Typography } from '@mui/material';
 import EventRoundedIcon from '@mui/icons-material/EventRounded';
-import { POD_ROW_STATUS_COLORS, podRowStatus, podRowStatusLabel } from '@duncit/utils';
-import FactLine from '../../components/club-admin/FactLine';
+import { coverImageUrl, POD_ROW_STATUS_COLORS, podRowStatus, podRowStatusLabel } from '@duncit/utils';
+import StatStrip from '../../components/club-admin/StatStrip';
+import PodThumb from '../../components/PodThumb';
 import { podPriceLabel } from '../../components/studio-pods/summary';
 import { usePricing } from '../../hooks/usePricing';
 import { useDateFormat } from '../../utils/dateFormat';
@@ -18,9 +19,9 @@ interface Props {
 }
 
 /**
- * One pod of the club, as a row of the list card: its name, where it sits in
- * the booking cycle (the same status vocabulary the Partners console chips),
- * when it runs and who is in, with the row's actions underneath.
+ * One pod of the club as its own card: its name, when and where it runs, where
+ * it sits in the booking cycle (the same status vocabulary the Partners console
+ * chips), who is in, who hosts it, and the row's actions behind its ⋮.
  */
 export default function ClubPodRow({
   pod,
@@ -39,32 +40,30 @@ export default function ClubPodRow({
     ? [pod.attendance.attended_seats, pod.attendance.booked_seats].join(' / ')
     : t('mweb.studioPods.attendedNone');
   const price = podPriceLabel(pod, currency, t('mweb.podDetails.free'));
+  const spots = [pod.seats_taken, pod.no_of_spots].join(' / ');
+  const hosts = pod.host_names.filter(Boolean).join(', ') || t('mweb.studioPods.hostsNone');
 
   return (
-    <Box data-testid={`club-pod-row-${pod.id}`} sx={{ px: 2, pt: 1.75, pb: 0.75 }}>
-      <Stack spacing={0.5}>
-        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-          <Typography noWrap sx={{ flex: 1, fontSize: '1rem', fontWeight: 600 }}>
+    <Card data-testid={`club-pod-row-${pod.id}`} sx={{ px: 2, py: 1.5 }}>
+      <Stack spacing={1}>
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
+        <PodThumb url={coverImageUrl(pod.pod_images_and_videos)} testId={`club-pod-row-${pod.id}-thumb`} />
+        <Stack spacing={0.5} sx={{ flex: 1, minWidth: 0, alignItems: 'flex-start' }}>
+          <Typography noWrap sx={{ maxWidth: '100%', fontSize: '1rem', fontWeight: 600 }}>
             {pod.pod_title}
           </Typography>
+          <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', color: 'text.secondary' }}>
+            <EventRoundedIcon sx={{ fontSize: 14 }} />
+            <Typography variant="caption" noWrap>
+              {formatDateTime(pod.pod_date_time)}
+            </Typography>
+          </Stack>
+          {pod.place_label && (
+            <Typography variant="caption" noWrap sx={{ maxWidth: '100%', color: 'text.secondary' }}>
+              {pod.place_label}
+            </Typography>
+          )}
           <Chip data-testid={`club-pod-row-${pod.id}-status`} size="small" label={podRowStatusLabel(status, t)} color={POD_ROW_STATUS_COLORS[status]} />
-        </Stack>
-        <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', color: 'text.secondary' }}>
-          <EventRoundedIcon sx={{ fontSize: 14 }} />
-          <Typography variant="caption" noWrap>
-            {formatDateTime(pod.pod_date_time)}
-          </Typography>
-        </Stack>
-        {pod.place_label && (
-          <Typography variant="caption" noWrap sx={{ color: 'text.secondary' }}>
-            {pod.place_label}
-          </Typography>
-        )}
-        <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1.25 }}>
-          <FactLine value={String(pod.pod_attendees.length)} label={t('mweb.studioPods.attendees')} />
-          <FactLine value={String(pod.no_of_spots)} label={t('mweb.studioPods.spots')} />
-          <FactLine value={attended} label={t('mweb.studioPods.attended')} />
-          <FactLine value={price} label={t('mweb.studioPods.ticket')} />
         </Stack>
         <ClubPodActions
           pod={pod}
@@ -73,7 +72,18 @@ export default function ClubPodRow({
           onRequestChange={() => onRequestChange(pod)}
           onDelete={() => onDelete(pod)}
         />
+        </Stack>
+        <StatStrip
+          stats={[
+            { testId: `club-pod-row-${pod.id}-spots`, label: t('mweb.studioPods.spots'), value: spots },
+            { testId: `club-pod-row-${pod.id}-attended`, label: t('mweb.studioPods.attended'), value: attended },
+            { testId: `club-pod-row-${pod.id}-ticket`, label: t('mweb.studioPods.ticket'), value: price },
+          ]}
+        />
+        <Typography data-testid={`club-pod-row-${pod.id}-hosts`} variant="caption" sx={{ color: 'text.secondary' }}>
+          {t('mweb.studioPods.hosts')}: {hosts}
+        </Typography>
       </Stack>
-    </Box>
+    </Card>
   );
 }

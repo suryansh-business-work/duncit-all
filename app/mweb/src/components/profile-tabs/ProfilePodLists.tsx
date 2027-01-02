@@ -10,6 +10,7 @@ import ProfilePodPills, { type PodsWhen } from './ProfilePodPills';
 import ProfilePodRow from './ProfilePodRow';
 import { profilePodText, type ProfilePod } from './profilePodText';
 import type { ProfilePodsKind } from './ProfilePodsPanel';
+import { RISE_CHILDREN_SX } from '../motion/riseChildren';
 
 /** The pills over a tab's pods: Upcoming as big cards with the latest past ones
  * under them, Past as rows. Native twin: ProfilePodLists. */
@@ -44,6 +45,7 @@ export default function ProfilePodLists({
             // `min(…, 100%)` keeps a lone column inside a narrow container.
             gridTemplateColumns: 'repeat(auto-fill, minmax(min(268px, 100%), 1fr))',
             gap: 3,
+            ...RISE_CHILDREN_SX,
           }}
         >
           {upcoming.map((pod) => (
@@ -52,9 +54,9 @@ export default function ProfilePodLists({
         </Box>
       )}
       {rows.length > 0 && (
-        <Stack spacing={2}>
+        <Stack spacing={2} sx={RISE_CHILDREN_SX}>
           {when === 'upcoming' && (
-            <Typography component="h2" sx={{ fontSize: 15, fontWeight: 700 }}>
+            <Typography component="h2" sx={{ fontSize: 15, fontWeight: 700, pt: 1 }}>
               {t('mweb.profile.pastPods')}
             </Typography>
           )}

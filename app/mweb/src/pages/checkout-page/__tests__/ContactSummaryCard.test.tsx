@@ -13,9 +13,9 @@ const contact: CheckoutContact = {
   phoneNumber: '9876543210',
 };
 
-function Harness({ contact: value, loading }: Readonly<{ contact: CheckoutContact | null; loading: boolean }>) {
+function Harness({ contact: value, loading, hideTitle }: Readonly<{ contact: CheckoutContact | null; loading: boolean; hideTitle?: boolean }>) {
   const { control } = useForm<CheckoutForm, any, CheckoutForm>({ defaultValues: checkoutDefaults });
-  return <ContactSummaryCard control={control} contact={value} loading={loading} />;
+  return <ContactSummaryCard control={control} contact={value} loading={loading} hideTitle={hideTitle} />;
 }
 
 describe('ContactSummaryCard', () => {
@@ -24,6 +24,15 @@ describe('ContactSummaryCard', () => {
     expect(screen.getByText('Jane Doe')).toBeInTheDocument();
     expect(screen.getByText('jane@example.com')).toBeInTheDocument();
     expect(screen.getByText('+91 9876543210')).toBeInTheDocument();
+  });
+
+  it('drops its own heading and box inside a sheet that already names them', () => {
+    const { rerender } = render(<Harness contact={contact} loading={false} />);
+    expect(screen.getByTestId('checkout-contact-summary')).toHaveStyle({ borderRadius: '16px' });
+    rerender(<Harness contact={contact} loading={false} hideTitle />);
+    expect(screen.queryByText('Contact details')).not.toBeInTheDocument();
+    expect(screen.getByTestId('checkout-contact-summary')).not.toHaveStyle({ borderRadius: '16px' });
+    expect(screen.getByText('Jane Doe')).toBeInTheDocument();
   });
 
   it('shows skeleton placeholders (no contact values) while me is loading', () => {

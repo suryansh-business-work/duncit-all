@@ -16,6 +16,8 @@ jest.mock('@/hooks/useMe', () => ({ useMe: () => ({ data: { me: { first_name: 'A
 jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn().mockResolvedValue({}) }));
 jest.mock('@/hooks/useAskDuncit', () => ({ useAskDuncit: jest.fn() }));
 let mockPhase = 'IDLE';
+let mockSpeakError: string | null = null;
+const mockClearSpeakError = jest.fn();
 jest.mock('@/hooks/useAskDuncitVoice', () => ({
   useAskDuncitVoice: () => ({
     speakingId: null,
@@ -27,6 +29,8 @@ jest.mock('@/hooks/useAskDuncitVoice', () => ({
       cancel: jest.fn(),
     },
     speak: jest.fn(),
+    speakError: mockSpeakError,
+    clearSpeakError: mockClearSpeakError,
   }),
 }));
 jest.mock('@/hooks/useKeyboardInset', () => ({ useKeyboardInset: jest.fn(() => 0) }));
@@ -85,6 +89,8 @@ function liftAbove(testID: string): number | undefined {
 describe('AskDuncitScreen', () => {
   beforeEach(() => {
     mockPhase = 'IDLE';
+    mockSpeakError = null;
+    mockClearSpeakError.mockReset();
     mockAssistant();
   });
 
@@ -122,6 +128,16 @@ describe('AskDuncitScreen', () => {
     expect(screen.getByText('Good to see you, Asha.')).toBeTruthy();
     fireEvent.press(screen.getByTestId('ask-duncit-suggestion-own'));
     expect(send).toHaveBeenCalledWith('Diwali pods', []);
+  });
+
+  it('says so when an answer could not be read aloud, and lets the line be dismissed', () => {
+    mockSpeakError = 'askDuncit.errors.INTERNAL';
+    const clearError = jest.fn();
+    mockAssistant({ clearError });
+    renderWithProviders(<AskDuncitScreen />);
+    fireEvent.press(screen.getByRole('alert'));
+    expect(clearError).toHaveBeenCalled();
+    expect(mockClearSpeakError).toHaveBeenCalled();
   });
 
   it('keeps a way back while loading, and retries a failed start', () => {

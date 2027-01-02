@@ -68,6 +68,9 @@ describe('statusValue', () => {
 
   it('names the venue\'s answer while the pod is still waiting on it', () => {
     expect(statusValue(pod({ venue_approval_status: 'PENDING' }))).toBe('Awaiting venue');
+    expect(statusValue(pod({ venue_approval_status: 'PENDING', host_venue: { name: 'The Terrace Room' } }))).toBe(
+      'Awaiting venue review',
+    );
     expect(statusValue(pod({ venue_approval_status: 'DECLINED' }))).toBe('Venue rejected');
   });
 

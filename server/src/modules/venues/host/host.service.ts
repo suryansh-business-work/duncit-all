@@ -174,6 +174,7 @@ const redactForPublic = (h: ReturnType<typeof toPub>) => ({
   phone: '',
   reviewer_notes: '',
   host_commission_pct: null,
+  own_venue_commission_override: null,
   venue_gst_inclusive: null,
   venue_commission_inclusive: null,
 });
@@ -230,6 +231,7 @@ const toPub = (h: IHost) => ({
   reviewer_notes: h.reviewer_notes ?? '',
   host_commission_pct: null as number | null,
   host_commission_override: null as number | null,
+  own_venue_commission_override: null as number | null,
   venue_gst_inclusive: null as boolean | null,
   venue_commission_inclusive: null as boolean | null,
   submitted_at: h.submitted_at ? h.submitted_at.toISOString() : null,
@@ -326,14 +328,15 @@ async function removeUserRole(userId: string, role: string) {
 async function withCommission(rows: ReturnType<typeof toPub>[]) {
   if (rows.length === 0) return rows;
   const users = await UserModel.find({ _id: { $in: rows.map((r) => r.user_id) } }).select(
-    'finance.host_commission_pct finance.host_commission_zero finance.venue_gst_inclusive finance.venue_commission_inclusive'
+    'finance.host_commission_pct finance.host_commission_zero finance.own_venue_commission_pct finance.venue_gst_inclusive finance.venue_commission_inclusive'
   );
   const byId = new Map(users.map((u: any) => [String(u._id), u.finance]));
   return rows.map((r) => {
     const finance = byId.get(r.user_id);
     const host_commission_pct = finance?.host_commission_pct ?? 0;
     const host_commission_override = commissionOverride(host_commission_pct, finance?.host_commission_zero);
-    return { ...r, host_commission_pct, host_commission_override, ...inclusionOut(finance) };
+    const own_venue_commission_override = finance?.own_venue_commission_pct ?? null;
+    return { ...r, host_commission_pct, host_commission_override, own_venue_commission_override, ...inclusionOut(finance) };
   });
 }
 

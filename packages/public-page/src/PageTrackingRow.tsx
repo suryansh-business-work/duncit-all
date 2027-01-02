@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { Box, Dialog, DialogContent, IconButton } from '@mui/material';
-import CloseRounded from '@mui/icons-material/CloseRounded';
+import { useId, useState } from 'react';
+import { Dialog, DialogContent, IconButton, Stack, Typography } from '@mui/material';
+import ArrowBackRounded from '@mui/icons-material/ArrowBackRounded';
 import InsightsRounded from '@mui/icons-material/InsightsRounded';
 import { useTranslation } from '@duncit/app-settings';
-import { publicPageTiles, type PublicPageInsights } from '@duncit/utils';
+import { publicPageSummary, type PublicPageInsights } from '@duncit/utils';
 import { ActionRow } from './ActionRow';
 import { PublicPageStatsPanel } from './PublicPageStatsPanel';
 
@@ -13,17 +13,12 @@ interface Props {
   onDaysChange: (days: number) => void;
 }
 
-/** The two numbers the row shows before it is opened. */
-const SUMMARY_KEYS = ['clicks', 'paid'];
-
 /** "Page tracking" as one row on a phone: the numbers open on their own full screen. */
 export function PageTrackingRow({ insights, days, onDaysChange }: Readonly<Props>) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
-  const summary = publicPageTiles(insights)
-    .filter((tile) => SUMMARY_KEYS.includes(tile.key))
-    .map((tile) => `${t(tile.labelKey)} ${tile.value}`)
-    .join(' · ');
+  const titleId = useId();
+  const summary = t('publicPage.stats.summary', { vars: publicPageSummary(insights) });
 
   return (
     <>
@@ -38,18 +33,22 @@ export function PageTrackingRow({ insights, days, onDaysChange }: Readonly<Props
         fullScreen
         open={open}
         onClose={() => setOpen(false)}
-        aria-label={t('publicPage.stats.title')}
+        aria-labelledby={titleId}
       >
         <DialogContent>
-          <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+          <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', mb: 2 }}>
             <IconButton
               aria-label={t('shell.common.close')}
               onClick={() => setOpen(false)}
+              sx={{ border: 1, borderColor: 'divider', bgcolor: 'background.paper' }}
               data-testid="public-page-tracking-close"
             >
-              <CloseRounded />
+              <ArrowBackRounded />
             </IconButton>
-          </Box>
+            <Typography id={titleId} variant="h6" component="h2" sx={{ fontWeight: 700 }}>
+              {t('publicPage.stats.title')}
+            </Typography>
+          </Stack>
           <PublicPageStatsPanel insights={insights} days={days} onDaysChange={onDaysChange} />
         </DialogContent>
       </Dialog>

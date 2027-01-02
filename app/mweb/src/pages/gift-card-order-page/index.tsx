@@ -10,23 +10,26 @@ import OrderStatusChip from './OrderStatusChip';
 import OrderProgress from './OrderProgress';
 import OrderTrackingCard from './OrderTrackingCard';
 import { MY_GIFT_CARD_ORDER, type GiftCardOrder } from './queries';
+import { AMOUNT_SX, LONG_VALUE_SX } from '../../utils/lineSx';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
+import RollingNumber from '../../components/motion/RollingNumber';
 
-function Line({ label, value, testId, bold = false }: Readonly<{ label: string; value: string; testId: string; bold?: boolean }>) {
+function Line({ label, value, testId, bold = false, long = false }: Readonly<{ label: string; value: string; testId: string; bold?: boolean; long?: boolean }>) {
   return (
-    <Stack data-testid={testId} direction="row" sx={{ justifyContent: 'space-between' }}>
+    <Stack data-testid={testId} direction="row" spacing={2} sx={{ justifyContent: 'space-between' }}>
       <Typography variant="body2" sx={{ color: bold ? 'text.primary' : 'text.secondary', fontWeight: bold ? 700 : 500 }}>
         {label}
       </Typography>
-      <Typography variant="body2" sx={{ fontWeight: bold ? 700 : 600 }}>
-        {value}
+      <Typography variant="body2" sx={{ ...(long ? LONG_VALUE_SX : AMOUNT_SX), fontWeight: bold ? 700 : 600 }}>
+        {bold ? <RollingNumber value={value} /> : value}
       </Typography>
     </Stack>
   );
 }
 
 /**
- * One gift card order — its status, progress, what was paid, and for printed
- * cards the courier and every scan. Re-reads itself while the order is still
+ * One gift card order — its status, progress, for printed cards the courier and
+ * every scan, and what was paid. Re-reads itself while the order is still
  * moving, so a courier update shows without a refresh. Twin of the native
  * GiftCardOrderScreen; the links in the order emails and WhatsApp open here.
  */
@@ -51,7 +54,7 @@ export default function GiftCardOrderPage() {
 
   return (
     <Box data-testid="gift-card-order-screen" sx={{ maxWidth: 560, mx: 'auto', py: 0.5 }}>
-      <Stack spacing={2}>
+      <Stack spacing={2} sx={RISE_CHILDREN_SX}>
         <PageHeader
           testId="gift-card-order-header"
           title={t('mweb.giftCards.orderTitle', { vars: { order: orderNo } })}
@@ -80,22 +83,23 @@ export default function GiftCardOrderPage() {
               artworkBackUrl={order.design_back_url}
               amount={order.amount}
               currencySymbol={order.currency_symbol}
+              sealedLabel={t('mweb.giftCards.sealedOrdered')}
             />
             <OrderProgress order={order} />
-            {live && (
-              <Typography data-testid="gift-card-order-live" variant="caption" sx={{ color: 'text.secondary', textAlign: 'center' }}>
-                {t('mweb.giftCards.orderLiveHint')}
-              </Typography>
-            )}
+            {order.delivery_mode === 'PHYSICAL' && <OrderTrackingCard order={order} />}
             <Card sx={{ p: 2 }}>
               <Stack spacing={1}>
                 <Line testId="gift-card-order-cards" label={t('mweb.giftCards.totalCards', { vars: { n: order.quantity, amount: money(order.amount) } })} value={money(order.cards_value)} />
                 {order.shipping_fee > 0 && <Line testId="gift-card-order-fee" label={t('mweb.giftCards.totalDelivery')} value={money(order.shipping_fee)} />}
                 <Line testId="gift-card-order-total" bold label={t('mweb.giftCards.checkoutTotal')} value={money(order.total)} />
-                {order.recipient_email && <Line testId="gift-card-order-sent-to" label={t('mweb.giftCards.sentTo')} value={order.recipient_email} />}
+                {order.recipient_email && <Line long testId="gift-card-order-sent-to" label={t('mweb.giftCards.sentTo')} value={order.recipient_email} />}
               </Stack>
             </Card>
-            {order.delivery_mode === 'PHYSICAL' && <OrderTrackingCard order={order} />}
+            {live && (
+              <Alert data-testid="gift-card-order-live" severity="info">
+                {t('mweb.giftCards.orderLiveHint')}
+              </Alert>
+            )}
           </>
         )}
       </Stack>

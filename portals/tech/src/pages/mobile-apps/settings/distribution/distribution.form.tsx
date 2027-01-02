@@ -21,17 +21,21 @@ interface Props {
 
 const BLANK = { organization_id: '', name: '', description: '' };
 
+/** A release waits for the first two steps; the last is only a record (server `setupGaps`). */
+const REQUIRED = 'techMobile.setupRequiredHint';
+const OPTIONAL = 'techMobile.setupOptionalHint';
+
 /** What each step is called on each store, and the one the store itself calls by another name. */
-const STATUS_FIELDS: Record<AppBuildPlatform, readonly { name: 'enrollment_status' | 'distribution_status' | 'management_status'; key: string }[]> = {
+const STATUS_FIELDS: Record<AppBuildPlatform, readonly { name: 'enrollment_status' | 'distribution_status' | 'management_status'; key: string; hint: string }[]> = {
   ANDROID: [
-    { name: 'enrollment_status', key: 'techMobile.setupAndroidEnterprise' },
-    { name: 'distribution_status', key: 'techMobile.setupManagedPlay' },
-    { name: 'management_status', key: 'techMobile.setupManagedTesting' },
+    { name: 'enrollment_status', key: 'techMobile.setupAndroidEnterprise', hint: REQUIRED },
+    { name: 'distribution_status', key: 'techMobile.setupManagedPlay', hint: REQUIRED },
+    { name: 'management_status', key: 'techMobile.setupManagedTesting', hint: OPTIONAL },
   ],
   IOS: [
-    { name: 'enrollment_status', key: 'techMobile.setupAppleBusiness' },
-    { name: 'distribution_status', key: 'techMobile.setupCustomApp' },
-    { name: 'management_status', key: 'techMobile.setupMdm' },
+    { name: 'enrollment_status', key: 'techMobile.setupAppleBusiness', hint: REQUIRED },
+    { name: 'distribution_status', key: 'techMobile.setupCustomApp', hint: REQUIRED },
+    { name: 'management_status', key: 'techMobile.setupMdm', hint: OPTIONAL },
   ],
 };
 
@@ -74,8 +78,8 @@ export default function DistributionForm({ platform, stored, busy, onSubmit }: R
               hint={t(platform === 'ANDROID' ? 'techMobile.organizationIdHintGoogle' : 'techMobile.organizationIdHintApple')}
               required
             />
-            <RhfTextField control={control} name={`organizations.${index}.name`} label={t('techMobile.organizationName')} />
-            <RhfTextField control={control} name={`organizations.${index}.description`} label={t('techMobile.organizationDescription')} />
+            <RhfTextField control={control} name={`organizations.${index}.name`} label={t('techMobile.organizationName')} hint={t('techMobile.organizationNameHint')} />
+            <RhfTextField control={control} name={`organizations.${index}.description`} label={t('techMobile.organizationDescription')} hint={t('techMobile.organizationDescriptionHint')} />
             <DuncitIconButton aria-label={t('techMobile.removeOrganization', { vars: { number: String(index + 1) } })} onClick={() => remove(index)}>
               <DeleteIcon fontSize="small" />
             </DuncitIconButton>
@@ -86,8 +90,8 @@ export default function DistributionForm({ platform, stored, busy, onSubmit }: R
             {t('techMobile.addOrganization')}
           </DuncitButton>
         </Stack>
-        {STATUS_FIELDS[platform].map(({ name, key }) => (
-          <RhfTextField key={name} control={control} name={name} label={t(key)} select>
+        {STATUS_FIELDS[platform].map(({ name, key, hint }) => (
+          <RhfTextField key={name} control={control} name={name} label={t(key)} hint={t(hint)} select>
             {SETUP_STATUSES.map((status) => (
               <MenuItem key={status} value={status}>
                 {t(SETUP_STATUS_KEY[status])}

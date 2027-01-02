@@ -2,6 +2,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import { View, type GestureResponderEvent, type LayoutChangeEvent } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import {
   clampToFrame,
   isVenueNetworkCameraKind,
@@ -82,7 +83,7 @@ export function FrameCanvas({ testID, camera, label, onDraw, children }: Readonl
       style={{
         width: '100%',
         aspectRatio: aspect,
-        borderRadius: 16,
+        borderRadius: radii.xs,
         overflow: 'hidden',
         backgroundColor: soft,
       }}
@@ -95,7 +96,7 @@ export function FrameCanvas({ testID, camera, label, onDraw, children }: Readonl
           flex={1}
           alignItems="center"
           justifyContent="center"
-          gap={6}
+          gap={8}
           padding={16}
         >
           <MaterialIcons name="videocam" size={32} color={muted} />

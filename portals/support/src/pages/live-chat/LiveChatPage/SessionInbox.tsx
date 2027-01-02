@@ -77,7 +77,7 @@ export default function SessionInbox({
         </DuncitIconButton>
       </Stack>
       <SessionFilter value={statusFilter} onChange={onStatusChange} />
-      <Box sx={{ px: 1.5, py: 1.25 }}>
+      <Box sx={{ px: 1.5, py: 1.5 }}>
         <TextField
           size="small"
           fullWidth

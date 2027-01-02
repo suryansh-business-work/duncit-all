@@ -3,6 +3,7 @@ import { useWindowDimensions, type LayoutChangeEvent, type ScrollView } from 're
 import { MaterialIcons } from '@expo/vector-icons';
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { ImageViewerModal } from '@/components/ImageViewerModal';
@@ -25,14 +26,16 @@ import { VenueFoodOrderingScope } from '@/components/details/venue-food/VenueFoo
 import { VenueDuncitRatingCard } from '@/components/venue-feedback/VenueDuncitRatingCard';
 import type { ClubPod } from '@/hooks/useDetails';
 import type { PublicVenueDetails as PublicVenue } from '@/hooks/useHostsVenues';
+import { useMeasuredHeight } from '@/hooks/useMeasuredHeight';
 import { useOwnPublicPage } from '@/hooks/useOwnPublicPage';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { VenueDuncitRating } from '@/hooks/useVenueFeedback';
 import type { RootStackParamList } from '@/navigation/types';
+import { Reveal } from '@/animations/Reveal';
 
 /** The scroll body's side padding — the hero spans the width inside it. */
-const PAGE_PADDING = 16;
+const PAGE_PADDING = spacing.screen;
 
 interface Props {
   venue: PublicVenue;
@@ -74,8 +77,11 @@ export function VenueDetailsContent({ venue, gallery, onRefresh }: Readonly<Prop
     jumping.current = false;
     scrollRef.current?.scrollTo({ y: event.nativeEvent.layout.y, animated: true });
   };
-  // Room under the last row for the floating cart button, wherever a menu is open.
-  const paddingBottom = 32 + (menuOpen ? FOOD_CART_BUTTON_SPACE : 0);
+  // Room under the last row for whatever floats there: the cart button while a
+  // menu is open, the pinned bar while it is not.
+  const barRoom = useMeasuredHeight();
+  const paddingBottom =
+    32 + (menuOpen ? FOOD_CART_BUTTON_SPACE : 0) + (preview ? barRoom.height : 0);
 
   return (
     <VenueFoodOrderingScope venue={venue} onRefresh={onRefresh}>
@@ -86,14 +92,18 @@ export function VenueDetailsContent({ venue, gallery, onRefresh }: Readonly<Prop
         contentContainerStyle={{ padding: PAGE_PADDING, gap: 20, paddingBottom }}
       >
         {ownPage ? <OwnPublicPageNotice kind="VENUE" /> : null}
-        <HeroCarousel
-          media={gallery.map((url) => ({ url, type: 'IMAGE' }))}
-          width={windowWidth - PAGE_PADDING * 2}
-          height={240}
-          placeholder={<MaterialIcons name="storefront" size={44} color={brand} />}
-          onOpen={setViewerIndex}
-        />
-        <VenueSummary venue={venue} rating={rating} />
+        <Reveal enter={0}>
+          <HeroCarousel
+            media={gallery.map((url) => ({ url, type: 'IMAGE' }))}
+            width={windowWidth - PAGE_PADDING * 2}
+            height={240}
+            placeholder={<MaterialIcons name="storefront" size={44} color={brand} />}
+            onOpen={setViewerIndex}
+          />
+        </Reveal>
+        <Reveal enter={1}>
+          <VenueSummary venue={venue} rating={rating} />
+        </Reveal>
         <VenueInfoCard venue={venue} pods={pods} />
         {menuOpen ? (
           <YStack testID="venue-menu-open" onLayout={jumpToMenu}>
@@ -122,7 +132,7 @@ export function VenueDetailsContent({ venue, gallery, onRefresh }: Readonly<Prop
         />
       </RefreshScrollView>
       {preview ? (
-        <PinnedBottomBar testID="venue-bottom-bar">
+        <PinnedBottomBar testID="venue-bottom-bar" onLayout={barRoom.onLayout}>
           <YStack flex={1}>
             <DuncitButton
               testID="venue-order-food"

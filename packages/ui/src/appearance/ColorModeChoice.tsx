@@ -47,7 +47,7 @@ export function ColorModeChoice({
       onChange={(_, next: ColorModeChoiceValue | null) => {
         if (next) onChange(next);
       }}
-      sx={{ '& .MuiToggleButton-root': { minHeight: 44, gap: 0.75, fontWeight: 600, textTransform: 'none' } }}
+      sx={{ '& .MuiToggleButton-root': { minHeight: 44, gap: 1, fontWeight: 600, textTransform: 'none' } }}
     >
       {OPTIONS.map((option) => (
         <ToggleButton key={option.value} value={option.value} data-testid={`${testIdPrefix}-${option.value}`}>

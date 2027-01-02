@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { XStack, YStack } from 'tamagui';
+import { MaterialIcons } from '@expo/vector-icons';
+import { YStack } from 'tamagui';
 import {
   makeVenueCameraNameSchema,
   VENUE_CAMERA_TEXT_MAX,
@@ -14,6 +15,8 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { DuncitDialog } from '@/components/DuncitDialog';
 import { ConfirmFooter } from '@/components/DuncitDialog/ConfirmFooter';
 import { FormTextField } from '@/components/FormTextField';
+import { SurfaceCard } from '@/components/SurfaceCard';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { graphqlRequest } from '@/services/graphql.client';
 import { useTranslation } from '@/hooks/useTranslation';
 import { forgetCameraSignIn } from '@/venueSmart/cameras/cameraSignIn';
@@ -21,6 +24,7 @@ import { forgetCameraSignIn } from '@/venueSmart/cameras/cameraSignIn';
 import { ActionError } from '../devices/LoadStates';
 import { useVenueSmartAction } from '../devices/useVenueSmartAction';
 import { CameraAddressEdit } from './CameraAddressEdit';
+import { ManageRow } from './ManageRow';
 import { DeleteVenueSmartCameraDocument, SaveVenueSmartCameraDocument } from './queries';
 import type { CameraDetail } from './useCameras';
 
@@ -34,6 +38,7 @@ interface Props {
 /** Rename the camera, change a network camera's address, or take it away (its counts stay in the reports) after a confirmation. */
 export function CameraManage({ camera, onSaved, onDeleted }: Readonly<Props>) {
   const { t } = useTranslation();
+  const { danger } = useThemeColors();
   const [dialog, setDialog] = useState<'rename' | 'delete' | null>(null);
   const action = useVenueSmartAction('manageCamera', t('venueSmartCameras.common.saveFailed'));
   const schema = useMemo(() => makeVenueCameraNameSchema(t), [t]);
@@ -67,29 +72,26 @@ export function CameraManage({ camera, onSaved, onDeleted }: Readonly<Props>) {
   };
 
   return (
-    <YStack gap={8}>
-      <CameraAddressEdit camera={camera} onSaved={onSaved} />
-      <XStack gap={12}>
-        <YStack flex={1}>
-          <DuncitButton
-            testID="venue-smart-camera-rename"
-            label={t('venueSmartCameras.cameras.detail.rename')}
-            variant="outline"
-            fullWidth
-            onPress={() => setDialog('rename')}
-          />
-        </YStack>
-        <YStack flex={1}>
-          <DuncitButton
-            testID="venue-smart-camera-delete"
-            label={t('venueSmartCameras.cameras.detail.delete')}
-            variant="soft"
-            tone="danger"
-            fullWidth
-            onPress={() => setDialog('delete')}
-          />
-        </YStack>
-      </XStack>
+    <YStack gap={12}>
+      <SurfaceCard padding={0} overflow="hidden">
+        <ManageRow
+          testID="venue-smart-camera-rename"
+          icon="edit"
+          title={t('venueSmartCameras.cameras.detail.rename')}
+          subtitle={camera.name}
+          onPress={() => setDialog('rename')}
+        />
+        <CameraAddressEdit camera={camera} onSaved={onSaved} />
+      </SurfaceCard>
+      <DuncitButton
+        testID="venue-smart-camera-delete"
+        label={t('venueSmartCameras.cameras.detail.delete')}
+        variant="outline"
+        tone="danger"
+        icon={<MaterialIcons name="delete-outline" size={18} color={danger} />}
+        fullWidth
+        onPress={() => setDialog('delete')}
+      />
       <DuncitDialog
         open={dialog === 'rename'}
         onClose={close}
@@ -129,6 +131,7 @@ export function CameraManage({ camera, onSaved, onDeleted }: Readonly<Props>) {
         confirmLabel={t('venueSmartCameras.cameras.detail.delete')}
         cancelLabel={t('venueSmartCameras.common.cancel')}
         destructive
+        outline
         busy={action.busy}
         onConfirm={() => void remove()}
         onCancel={close}

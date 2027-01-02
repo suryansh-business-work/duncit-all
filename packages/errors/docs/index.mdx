@@ -48,6 +48,10 @@ try {
 `fallbackMessage` is the caller's localized copy — the package ships no
 user-facing text (rule 38).
 
+It reads every shape the apps throw: Apollo Client 4's `CombinedGraphQLErrors`
+(`errors`), the older `graphQLErrors`, and the native `ApiError` with
+`extensions` on the error itself. An `errors` list on any other error is ignored.
+
 ## Feeding the Tech portal's Error Logs
 
 ```ts

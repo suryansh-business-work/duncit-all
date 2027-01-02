@@ -24,14 +24,9 @@ describe('PodHistoryActions busy ticket', () => {
             refund_status: 'NONE',
           } as never
         }
-        backingOut={false}
-        rejoining={false}
         invoiceBusy={false}
         ticketBusy
         onPodDetails={jest.fn()}
-        onBackout={jest.fn()}
-        onRejoin={jest.fn()}
-        onRefundStatus={jest.fn()}
         onInvoice={jest.fn()}
         onTicket={jest.fn()}
         onSupport={jest.fn()}
@@ -70,6 +65,7 @@ describe('PublicProfileBadges', () => {
         ]}
       />,
     );
+    fireEvent.press(screen.getByTestId('public-profile-badges-toggle'));
     fireEvent.press(screen.getByTestId('badge-b1'));
     fireEvent(screen.UNSAFE_getByType(Modal), 'requestClose');
     expect(screen.getByTestId('public-profile-badges')).toBeOnTheScreen();

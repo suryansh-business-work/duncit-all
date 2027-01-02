@@ -1,8 +1,7 @@
-import { Chip, InputAdornment, Stack, TextField } from '@mui/material';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
+import { Chip, Stack } from '@mui/material';
 import { ALL_FULFILMENT_STATUSES, statusLabel } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
-import { testIdProps } from '../../utils/testIdProps';
+import DeskSearch from '../brand-studio-shared/DeskSearch';
 
 interface Props {
   search: string;
@@ -21,7 +20,7 @@ export default function BrandOrdersFilters({ search, status, onSearch, onStatus 
       label={label}
       clickable
       color={status === value ? 'primary' : 'default'}
-      variant={status === value ? 'filled' : 'outlined'}
+      variant="filled"
       aria-pressed={status === value}
       onClick={() => onStatus(value)}
       data-testid={`brand-orders-status-${value || 'all'}`}
@@ -29,22 +28,11 @@ export default function BrandOrdersFilters({ search, status, onSearch, onStatus 
   );
   return (
     <Stack spacing={1.5}>
-      <TextField
-        size="small"
-        type="search"
+      <DeskSearch
         value={search}
-        onChange={(e) => onSearch(e.target.value)}
+        onChange={onSearch}
         label={t('mweb.brandOrders.searchLabel')}
-        slotProps={{
-          htmlInput: testIdProps('brand-orders-search'),
-          input: {
-            startAdornment: (
-              <InputAdornment position="start">
-                <SearchRoundedIcon fontSize="small" />
-              </InputAdornment>
-            ),
-          },
-        }}
+        testId="brand-orders-search"
       />
       <Stack
         direction="row"

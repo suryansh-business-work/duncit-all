@@ -2,6 +2,7 @@ import { Input, Text, XStack, YStack } from 'tamagui';
 
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   index: number;
@@ -32,7 +33,7 @@ export function CompanionCodeEntry({
   const { t } = useTranslation();
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       {testCode ? (
         <Text fontSize={12} fontWeight="700" color="$success">
           {t('mweb.attendance.otpTestCode', { vars: { code: testCode } })}
@@ -53,6 +54,7 @@ export function CompanionCodeEntry({
       />
       <XStack gap={8}>
         <XStack
+          hitSlop={hitSlopFor(38)}
           testID={`companion-otp-verify-${index}`}
           tabIndex={0}
           role="button"
@@ -60,7 +62,7 @@ export function CompanionCodeEntry({
           aria-disabled={verifying}
           onPress={verifying ? undefined : onVerify}
           height={38}
-          paddingHorizontal={18}
+          paddingHorizontal={16}
           alignItems="center"
           justifyContent="center"
           borderRadius={999}
@@ -73,13 +75,14 @@ export function CompanionCodeEntry({
           </Text>
         </XStack>
         <XStack
+          hitSlop={hitSlopFor(38)}
           testID={`companion-otp-cancel-${index}`}
           tabIndex={0}
           role="button"
           aria-label={t('mweb.attendance.otpCancel')}
           onPress={onCancel}
           height={38}
-          paddingHorizontal={18}
+          paddingHorizontal={16}
           alignItems="center"
           justifyContent="center"
           borderRadius={999}

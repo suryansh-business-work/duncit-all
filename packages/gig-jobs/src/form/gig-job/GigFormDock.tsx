@@ -1,5 +1,8 @@
 import { Stack } from '@mui/material';
+import type { Theme } from '@mui/material/styles';
+import { spacing } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
+import { FLOATING_BAR_BOTTOM, floatingSurfaceSx } from '@duncit/ui/floating-bar';
 import { useTranslation } from '@duncit/app-settings';
 import { gigFormNextKey } from '@duncit/utils';
 
@@ -23,20 +26,14 @@ export default function GigFormDock({ step, editing, busy, onCancel, onPrevious 
     <Stack
       direction="row"
       spacing={1}
-      sx={{
+      sx={[floatingSurfaceSx, {
         position: 'sticky',
-        bottom: 'var(--duncit-bottom-nav-overlay-offset, 0px)',
+        bottom: FLOATING_BAR_BOTTOM,
         zIndex: 5,
-        mx: -2,
-        px: 2,
-        pt: 1.5,
-        pb: 2,
-        bgcolor: 'background.paper',
-        borderTopLeftRadius: 24,
-        borderTopRightRadius: 24,
+        p: `${spacing.md}px`,
         transform: 'translateY(var(--duncit-bottom-nav-shift, 0px))',
-        transition: (theme) => theme.transitions.create('transform', { duration: theme.transitions.duration.short }),
-      }}
+        transition: (theme: Theme) => theme.transitions.create('transform', { duration: theme.transitions.duration.short }),
+      }]}
     >
       <DuncitButton onClick={step === 0 ? onCancel : onPrevious} disabled={busy} sx={PILL}>
         {step === 0 ? t('gigJobs.form.cancel') : t('gigJobs.form.previous')}

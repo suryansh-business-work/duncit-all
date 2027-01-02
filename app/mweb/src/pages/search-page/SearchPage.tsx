@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
-import { Box, Container } from '@mui/material';
+import { Box, Container, Stack } from '@mui/material';
 import PageHeader from '../../components/PageHeader';
 import { useTranslation } from '../../i18n/useTranslation';
 import SearchBar from './SearchBar';
 import SearchResults from './SearchResults';
 import CategoryActions from './CategoryActions';
+import SearchBrowse from './SearchBrowse';
 import { useSearchDiscovery, useSearchCategories } from './useSearchDiscovery';
 import { useFollowedClubs } from '../../hooks/useFollowedClubs';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
@@ -24,7 +25,7 @@ export default function SearchPage() {
   const [sort, setSort] = useState<SearchSort>('RELEVANCE');
 
   const debounced = useDebouncedValue(text.trim());
-  const { buttons, groups, nameOf } = useSearchCategories();
+  const { tree, groups, nameOf } = useSearchCategories();
   const { happening, moreClubs, loading, active, refetch } = useSearchDiscovery(debounced, categoryId);
   const follow = useFollowedClubs();
 
@@ -41,17 +42,22 @@ export default function SearchPage() {
     }
   };
 
+  const openClub = (slug: string) => navigate(clubUrl(slug));
+  const openPod = (clubSlug: string, podSlug: string) => navigate(podUrl(clubSlug, podSlug));
+
   const pickCategory = (id: string) => {
     setCategoryId(id);
     setText('');
   };
 
   return (
-    <Container data-testid="search-page" maxWidth="md" sx={{ pb: 2 }}>
+    <Container data-testid="search-page" maxWidth="md"
+      disableGutters
+      sx={{ pb: 2 }}>
       <PageHeader testId="search-page-header" title={t('mweb.common.search')} onBack={() => navigate(-1)} />
       <Box
         data-testid="search-page-search-bar"
-        sx={{ position: 'sticky', top: 0, zIndex: 4, pt: 1.5, pb: 2.5, bgcolor: 'background.default' }}
+        sx={{ position: 'sticky', top: 0, zIndex: 4, pt: 0.5, pb: 2.5, bgcolor: 'background.default' }}
       >
         <SearchBar value={text} onChange={setText} onPick={setText} />
       </Box>
@@ -63,20 +69,29 @@ export default function SearchPage() {
           keyword={debounced}
           sort={sort}
           onSortChange={setSort}
-          categories={buttons}
+          categories={tree}
           categoryId={categoryId}
           onCategoryChange={setCategoryId}
           categoryNameOf={nameOf}
           isFollowing={follow.isFollowing}
           followBusy={follow.loading}
           onToggleFollow={handleToggleFollow}
-          onOpenClub={(slug) => navigate(clubUrl(slug))}
-          onOpenPod={(clubSlug, podSlug) => navigate(podUrl(clubSlug, podSlug))}
+          onOpenClub={openClub}
+          onOpenPod={openPod}
           onShareIdea={() => navigate('/pod-ideas')}
           onEarn={() => navigate('/earn')}
         />
       ) : (
-        <CategoryActions groups={groups} onSelect={pickCategory} />
+        <Stack spacing={2.5}>
+          <SearchBrowse
+            happening={happening}
+            moreClubs={moreClubs}
+            categoryNameOf={nameOf}
+            onOpenClub={openClub}
+            onOpenPod={openPod}
+          />
+          <CategoryActions groups={groups} onSelect={pickCategory} />
+        </Stack>
       )}
     </Container>
   );

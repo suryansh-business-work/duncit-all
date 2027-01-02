@@ -91,7 +91,7 @@ export default function ForceMarkDialog({
           <Alert severity="warning" icon={<WarningAmberIcon />}>
             {labels.forceWarning}
           </Alert>
-          <Stack spacing={0.25}>
+          <Stack spacing={0.5}>
             <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
               {row?.name}
             </Typography>

@@ -29,7 +29,7 @@ export default function StudioHeader({ id, name, timeline, saveState, onOpen }: 
       <DuncitIconButton component={RouterLink} to={SIMULATOR_PATHS.editor} size="small" aria-label={t('simulatorEditor.studio.back')}>
         <ArrowBackIcon />
       </DuncitIconButton>
-      <Stack sx={{ flex: 1, minWidth: 160 }}>
+      <Stack sx={{ flex: { xs: '1 1 calc(100% - 48px)', sm: 1 }, minWidth: 160 }}>
         <Typography variant="subtitle1" component="h1" noWrap sx={{ fontWeight: 700 }}>
           {name}
         </Typography>

@@ -116,8 +116,10 @@ export const notificationTypeDefs = /* GraphQL */ `
     deleteNotification(notification_doc_id: ID!): Boolean!
     savePushSubscription(input: PushSubscriptionInput!): Boolean!
     deletePushSubscription(endpoint: String!): Boolean!
-    "Register a native (Expo) push token for the signed-in device."
-    saveExpoPushToken(token: String!, platform: String): Boolean!
+    "Register the signed-in phone for push. token: its Expo token, or the device token when it has none. deviceToken: its own FCM or APNs token, which the server pushes to directly once that credential is configured. countdown: this build draws a live countdown notification and takes it down again. liveStartToken: an iPhone's push-to-start token, so a countdown can be started as a Live Activity."
+    saveExpoPushToken(token: String!, platform: String, countdown: Boolean, deviceToken: String, liveStartToken: String): Boolean!
+    "An iPhone reporting the token of a Live Activity a push started, so it can be changed and ended. No sign-in: the ticket, which only that phone was sent, is the proof. False when there is no such card or it is already over."
+    registerLiveActivity(ticket: String!, activityToken: String!): Boolean!
     deleteExpoPushToken(token: String!): Boolean!
     markNotificationRead(user_notification_doc_id: ID!): Boolean!
     markAllNotificationsRead: Boolean!

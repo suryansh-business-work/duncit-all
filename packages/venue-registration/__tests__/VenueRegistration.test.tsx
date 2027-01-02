@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+import type { ReactNode } from 'react';
 import VenueRegistration, { type VenueRegistrationProps } from '../src/VenueRegistration';
 import { MY_VENUE, REGISTRATION_CONFIG } from '../src/queries';
 import { sectionConfig } from './sections/sectionHarness';
@@ -18,8 +19,10 @@ vi.mock('../src/register-venue', async (importOriginal) => ({
     locations: unknown[];
     onPersisted: () => void;
     onSubmitted: (id: string) => void;
+    intro?: ReactNode;
   }) => (
     <section data-testid="stub-form">
+      <p data-testid="form-intro">{props.intro}</p>
       <output data-testid="form-props">
         {JSON.stringify({
           venue: props.venue?.id ?? null,
@@ -71,7 +74,7 @@ const detail = (venue: Record<string, unknown> | null, me: Record<string, unknow
 const onSubmitted = vi.fn();
 
 const mount = (
-  props: Pick<VenueRegistrationProps, 'venueId' | 'current'>,
+  props: Pick<VenueRegistrationProps, 'venueId' | 'current' | 'intro'>,
   data: ReturnType<typeof detail>,
   answers: Record<string, ScriptedAnswer> = {},
   sent: SentOperation[] = [],
@@ -102,6 +105,11 @@ const mount = (
 const formProps = async () => JSON.parse((await screen.findByTestId('form-props')).textContent ?? '{}');
 
 describe('VenueRegistration', () => {
+  it('hands the form the line on how to fill it, for under its section tabs', async () => {
+    mount({ intro: 'Complete each section.' }, detail(null));
+    expect(await screen.findByTestId('form-intro')).toHaveTextContent('Complete each section.');
+  });
+
   it('shows a spinner while the venue or the registration config loads', async () => {
     mount({}, detail(null), { MyVenue: STAY_PENDING });
     expect(await screen.findByRole('progressbar')).toBeTruthy();

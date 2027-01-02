@@ -55,7 +55,7 @@ export default function CalendarDay({ day, today, inMonth, entries, path }: Read
       aria-label={dayTitle(day)}
       aria-current={isToday ? 'date' : undefined}
       data-testid={`calendar-${day}`}
-      sx={{ minHeight: 112, minWidth: 0, p: 0.75, borderRight: 1, borderBottom: 1, borderColor: 'divider', bgcolor: inMonth ? 'background.paper' : 'action.hover' }}
+      sx={{ minHeight: 112, minWidth: 0, p: 1, borderRight: 1, borderBottom: 1, borderColor: 'divider', bgcolor: inMonth ? 'background.paper' : 'action.hover' }}
     >
       <Typography variant="caption" component="div" sx={{ mb: 0.5, fontWeight: isToday ? 700 : 500, color: isToday ? 'primary.main' : 'text.secondary' }}>
         {dayNumber(day)}

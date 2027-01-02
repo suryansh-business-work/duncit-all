@@ -3,6 +3,7 @@ import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { Box, ButtonBase, useMediaQuery } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { isVideoMedia, MEDIA_SCRIM } from '@duncit/utils';
 import MomentLightbox from '../../components/moments/MomentLightbox';
 import GroupsIcon from '@mui/icons-material/GroupsRounded';
@@ -13,6 +14,7 @@ import VideoMedia from '../../components/media/VideoMedia';
 import { useTranslation } from '../../i18n/useTranslation';
 import ClubHeroActions from './ClubHeroActions';
 import SlideshowToggle from '../pod-details-page/SlideshowToggle';
+import { AIRY } from '../../components/ui-standard/layout';
 
 interface Props {
   media: { url: string; type: string }[];
@@ -29,8 +31,8 @@ interface Props {
 const FRAME_SX = {
   position: 'relative',
   mt: -2,
-  mx: { xs: -2, sm: -3 },
-  borderRadius: '0 0 24px 24px',
+  mx: -AIRY.gutter,
+  borderRadius: `0 0 ${radii.xs}px ${radii.xs}px`,
   overflow: 'hidden',
 } as const;
 

@@ -257,6 +257,19 @@ bankAttemptsExhausted(row); // bank_attempts_left === 0 → the form explains an
 The daily cap (3 by default) is set in Onboarding › Verification › Settings
 (`updateVerificationSettings`). A null count is never read as zero: the server refuses anyway.
 
+## The pinned action and the member look
+
+The address card's **Submit address** and the bank form's **Verify with ₹1** (with its Cancel) are
+wrapped in `PinnedAction` from `@duncit/ui/pinned-action`. A host that wraps the cards in
+`PinnedActionProvider` (mWeb's check page) draws them on its own floating bar; the button stays
+inside its `<form>`. The consoles provide no bar, so the buttons stay where they were. The app pins
+the same two buttons with `PinnedActions`.
+
+With a `surfaceSx` (the member look) the bank card reads the account on file, the name at the bank
+and the checks left today as key/value rows (`InfoRow`), keeps the checks left in view beside an
+approved account, and the ₹1 note sits in a soft info box under the fields. The consoles keep their
+plain lines and the caption above the form.
+
 ## Payout accounts saved on a record
 
 A host, venue, e-commerce brand or club admin keeps its payout account on the record, so the ₹1
@@ -318,6 +331,13 @@ ask for or type a code. Each send and check is a `PHONE_OTP` / `PHONE_VERIFY` /
 green and closed once `isVerificationSettled(status)`, yellow and open while the person still has
 something to do. The details stay mounted while closed, so a half-typed form survives a collapse.
 Tests can read `data-state="verified" | "unverified"` on `verification-${type}`.
+
+## Summary rows and check pages
+
+mWeb and the native app list every check with `VerificationRows`; a row opens
+that check's own page (`/verification?check=<TYPE>`, or the `Verification`
+screen's `check` param). That page renders `VerificationCards` with `open`, so a
+verified card does not start closed. `/verification` itself is unchanged.
 
 ## Vendor checks (Sandbox, Cashfree, Surepass)
 

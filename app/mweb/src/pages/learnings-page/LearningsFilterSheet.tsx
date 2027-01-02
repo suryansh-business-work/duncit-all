@@ -27,11 +27,11 @@ const CHIP_SX = { height: 36, minHeight: 36, fontWeight: 600, px: 0.5 } as const
 function ChoiceRow<T extends string>({ label, testId, choices, value, onPick }: Readonly<{ label: string; testId: string; choices: readonly Choice<T>[]; value: T | ''; onPick: (value: T | '') => void }>) {
   const { t } = useTranslation();
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       <Typography variant="overline" component="h3" sx={{ color: 'text.secondary', fontWeight: 600 }}>
         {label}
       </Typography>
-      <Stack direction="row" useFlexGap spacing={0.75} role="group" aria-label={label} sx={{ flexWrap: 'wrap' }}>
+      <Stack direction="row" useFlexGap spacing={1} role="group" aria-label={label} sx={{ flexWrap: 'wrap' }}>
         {choices.map((choice) => {
           const selected = value === choice.value;
           return (

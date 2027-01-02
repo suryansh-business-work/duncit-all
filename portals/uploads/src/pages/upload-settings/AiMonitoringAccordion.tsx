@@ -4,6 +4,7 @@ import {
   AccordionSummary,
   Alert,
   FormControlLabel,
+  FormHelperText,
   Stack,
   Switch,
   Typography,
@@ -43,11 +44,12 @@ export default function AiMonitoringAccordion({ settings, saving, onSave }: Read
                 checked={settings.ai_image_monitoring_enabled}
                 disabled={saving}
                 onChange={(e) => onSave({ ai_image_monitoring_enabled: e.target.checked })}
-                slotProps={{ input: { 'data-testid': 'upload-settings-ai-switch' } as Record<string, string> }}
+                slotProps={{ input: { 'data-testid': 'upload-settings-ai-switch', 'aria-describedby': 'upload-ai-review-hint' } as Record<string, string> }}
               />
             }
             label={t('admin.uploads.aiReview')}
           />
+          <FormHelperText id="upload-ai-review-hint">{t('uploads.settings.aiReviewHint')}</FormHelperText>
           <Alert severity="info">
             {t('uploads.settings.aiHistoryNote')}
           </Alert>

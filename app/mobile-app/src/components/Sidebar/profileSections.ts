@@ -33,6 +33,7 @@ export const MENU_DESTINATIONS: Readonly<Record<ProfileMenuKey, Destination>> = 
   gigs: { route: 'GigJobs', icon: 'work-outline' },
   referral: { route: 'Referral', icon: 'card-giftcard' },
   'duncit-coin': { route: 'DuncitCoin', icon: 'monetization-on' },
+  coupons: { route: 'Coupons', icon: 'local-offer' },
   membership: { route: 'Membership', icon: 'card-membership' },
   shop: { route: 'Shop', icon: 'storefront' },
   cart: { route: 'Cart', icon: 'shopping-cart' },

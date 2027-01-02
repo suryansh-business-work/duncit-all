@@ -2,8 +2,9 @@ import type { ReactNode } from 'react';
 import { ScrollView } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { XStack, YStack } from 'tamagui';
-import { auth, radii } from '@duncit/auth-tokens';
+import { auth, radii, spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { AuthBackground, AuthHero, useAuthHeroMedia } from '@/components/AuthBackground';
 import { AuthTopEntry } from '@/components/AuthTopEntry';
 import { KeyboardScreen } from '@/components/KeyboardScreen';
@@ -74,9 +75,9 @@ export function AuthScaffold({
             <AuthHero room={top + size(FIT.heroRoom)}>
               <YStack
                 width="100%"
-                maxWidth={COLUMN_MAX_WIDTH + 2 * FIT.gap}
+                maxWidth={COLUMN_MAX_WIDTH + 2 * spacing.screen}
                 alignSelf="center"
-                paddingHorizontal={FIT.gap}
+                paddingHorizontal={spacing.screen}
                 paddingTop={hasHero ? 0 : top + gap}
                 paddingBottom={overlap + gap}
               >
@@ -88,25 +89,27 @@ export function AuthScaffold({
               borderTopLeftRadius={overlap}
               borderTopRightRadius={overlap}
               backgroundColor="$background"
-              paddingHorizontal={FIT.gap}
+              paddingHorizontal={spacing.screen}
               paddingTop={hasHero ? gap : 0}
             >
-              <YStack
-                width="100%"
-                maxWidth={COLUMN_MAX_WIDTH}
-                alignSelf="center"
-                gap={size(FIT.gap * (2 / 3))}
-              >
-                {children}
-              </YStack>
+              <RiseItem index={0}>
+                <YStack
+                  width="100%"
+                  maxWidth={COLUMN_MAX_WIDTH}
+                  alignSelf="center"
+                  gap={size(FIT.gap * (2 / 3))}
+                >
+                  {children}
+                </YStack>
+              </RiseItem>
             </YStack>
             {/* Side by side, or one under the other when the words do not fit. */}
             <XStack
               testID="auth-top-row"
               position="absolute"
               top={top + 12}
-              left={16}
-              right={16}
+              left={spacing.screen}
+              right={spacing.screen}
               zIndex={2}
               gap={8}
               flexWrap="wrap"

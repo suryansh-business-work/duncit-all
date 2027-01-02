@@ -47,7 +47,7 @@ export default function BuilderToolbar({ workflow, issues, dirty, busy, onBack, 
       <DuncitIconButton aria-label={t('workflows.builder.back')} onClick={onBack}>
         <ArrowBackIcon />
       </DuncitIconButton>
-      <Box sx={{ minWidth: 0, flex: 1 }}>
+      <Box sx={{ minWidth: 0, flex: { xs: '1 1 calc(100% - 48px)', sm: 1 } }}>
         <Typography variant="subtitle1" component="h1" noWrap title={workflow.name} sx={{ fontWeight: 700 }}>
           {workflow.name}
         </Typography>

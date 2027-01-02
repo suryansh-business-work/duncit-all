@@ -1,6 +1,7 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 
+import { radii } from '@duncit/auth-tokens';
 import type { ClubCityGroup } from '@duncit/utils';
 
 import { PressScale } from '@/animations/PressScale';
@@ -30,7 +31,7 @@ export function ClubCityCard({ group, onPress }: Readonly<Props>) {
       <SurfaceCard padding={12}>
         <YStack
           height={120}
-          borderRadius={18}
+          borderRadius={radii.xs}
           overflow="hidden"
           backgroundColor="$soft"
           alignItems="center"

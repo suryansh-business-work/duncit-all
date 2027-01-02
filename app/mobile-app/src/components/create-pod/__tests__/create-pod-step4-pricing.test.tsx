@@ -266,15 +266,26 @@ describe('usePodPricing', () => {
 
   it('drops the venue args until a slot is picked', () => {
     renderHook(() => usePodPricing({ ...input, slotPrice: null }));
-    expect(mockedEarnings).toHaveBeenCalledWith(1000, 30, null, null);
+    expect(mockedEarnings).toHaveBeenCalledWith(1000, 30, null, null, false);
+  });
+
+  it('asks for the own-venue commission for a pod at the host’s own venue', () => {
+    renderHook(() => usePodPricing({ ...input, slotPrice: null, ownVenue: true }));
+    expect(mockedEarnings).toHaveBeenCalledWith(1000, 30, null, null, true);
   });
 
   it('prices a held slot by its own price, with no commission on top', () => {
     renderHook(() => usePodPricing(input));
-    expect(mockedEarnings).toHaveBeenCalledWith(1000, 30, 'v1', {
-      venue_amount: 300,
-      venue_commission_on_top: null,
-    });
+    expect(mockedEarnings).toHaveBeenCalledWith(
+      1000,
+      30,
+      'v1',
+      {
+        venue_amount: 300,
+        venue_commission_on_top: null,
+      },
+      false,
+    );
   });
 
   it('sends an offer’s venue payout and Duncit’s commission on top', () => {
@@ -284,7 +295,7 @@ describe('usePodPricing', () => {
     const { result } = renderHook(() =>
       usePodPricing({ ...input, slotPrice: 1239, offerEarnings }),
     );
-    expect(mockedEarnings).toHaveBeenCalledWith(1000, 30, 'v1', offerEarnings);
+    expect(mockedEarnings).toHaveBeenCalledWith(1000, 30, 'v1', offerEarnings, false);
     expect(result.current.venuePicked).toBe(true);
   });
 
@@ -297,13 +308,13 @@ describe('usePodPricing', () => {
       venue_commission_on_top_at_min: 150,
     };
     renderHook(() => usePodPricing({ ...input, slotPrice: 6300, offerEarnings }));
-    expect(mockedEarnings).toHaveBeenCalledWith(1000, 30, 'v1', offerEarnings);
+    expect(mockedEarnings).toHaveBeenCalledWith(1000, 30, 'v1', offerEarnings, false);
   });
 
   it('sends no venue money for a pod with no venue booked, even with a stale offer', () => {
     const offerEarnings = { venue_amount: 1180, venue_commission_on_top: 59 };
     renderHook(() => usePodPricing({ ...input, isPhysical: false, offerEarnings }));
-    expect(mockedEarnings).toHaveBeenCalledWith(1000, 30, null, null);
+    expect(mockedEarnings).toHaveBeenCalledWith(1000, 30, null, null, false);
   });
 
   it('marks a 1-spot pod as host-only', () => {
@@ -326,10 +337,16 @@ describe('usePodPricing', () => {
       isLoading: false,
     });
     const { result } = renderHook(() => usePodPricing({ ...input, podAmount: 100, isFree: true }));
-    expect(mockedEarnings).toHaveBeenLastCalledWith(0, 30, 'v1', {
-      venue_amount: 300,
-      venue_commission_on_top: null,
-    });
+    expect(mockedEarnings).toHaveBeenLastCalledWith(
+      0,
+      30,
+      'v1',
+      {
+        venue_amount: 300,
+        venue_commission_on_top: null,
+      },
+      false,
+    );
     // No guard can fire on a pod that has no calculation — not even a stale refusal.
     expect(result.current.ready).toBe(false);
     expect(result.current.notViable).toBe(false);
@@ -480,13 +497,27 @@ describe('Money venue-price guard', () => {
     );
   });
 
-  it('leaves the section neutral when the pod covers the slot', () => {
+  it('opens the split by itself for a price the server refuses', () => {
     mockedEarnings.mockReturnValue({
       projection: brokeProjection,
       waterfall: brokeWaterfall,
       isLoading: false,
     });
     renderWithProviders(<PricingHarness initial={{ ...paidPod, pod_amount_text: '900' }} />);
+    expect(screen.getByTestId('create-pod-price-panel')).toBeOnTheScreen();
+  });
+
+  it('leaves the section neutral when the pod covers the slot', () => {
+    mockedEarnings.mockReturnValue({
+      projection: healthyProjection,
+      waterfall: healthy,
+      isLoading: false,
+    });
+    renderWithProviders(<PricingHarness initial={{ ...paidPod, pod_amount_text: '900' }} />);
+    // Nothing is wrong, so the split waits folded until the host opens it.
+    expect(screen.queryByTestId('create-pod-price-panel')).toBeNull();
+    fireEvent.press(screen.getByTestId('create-pod-earnings-fold-toggle'));
+    expect(screen.getByTestId('create-pod-price-panel')).toBeOnTheScreen();
     expect(screen.queryByTestId('price-panel-venue-group-invalid')).toBeNull();
   });
 });
@@ -606,6 +637,17 @@ describe('Money more options', () => {
     renderWithProviders(<PricingHarness initial={{ ...paidPod, payment_terms: 'No refunds' }} />);
     expect(screen.getByTestId('create-pod-money-more-toggle')).toHaveProp('aria-expanded', true);
     expect(screen.getByTestId('pricing-step-payment-terms-card')).toBeOnTheScreen();
+  });
+
+  it('says what payment terms and place charges are for', () => {
+    renderWithProviders(<PricingHarness initial={paidPod} />);
+    openMoneyMore();
+    expect(screen.getByText('Refund policy, cancellation, tax info.')).toBeOnTheScreen();
+    expect(
+      screen.getByText(
+        'Charges guests pay at the venue (entry, table, etc.). Say who pays each one.',
+      ),
+    ).toBeOnTheScreen();
   });
 
   it('has nothing to offer a free virtual pod without products', () => {
@@ -764,11 +806,17 @@ describe('Money products — category empty state', () => {
 });
 
 describe('Create Pod button gating', () => {
-  const setup = (over: Partial<CreatePodFormValues> = {}) =>
+  const page = {
+    pod_title: 'Sunday community hike',
+    pod_description: 'A relaxed group hike around the lake.',
+    media_text: 'https://cdn/img.jpg',
+    what_this_pod_offers: ['Guided trail'],
+  };
+  /** Opens Details on its pod page and moves on to Review, where Money's guard holds Create Pod. */
+  const setup = async (over: Partial<CreatePodFormValues> = {}) => {
     renderWithProviders(
       <CreatePodStepper
-        initialValues={{ ...blankCreatePodForm, ...paidPod, ...over }}
-        // Details, the last step — Money's guard holds Create Pod there.
+        initialValues={{ ...blankCreatePodForm, ...paidPod, ...page, ...over }}
         initialStep={3}
         initialDraftId={null}
         clubs={[]}
@@ -784,6 +832,9 @@ describe('Create Pod button gating', () => {
         onPublish={jest.fn().mockResolvedValue(undefined)}
       />,
     );
+    fireEvent.press(screen.getByTestId('create-pod-submit'));
+    await screen.findByTestId('create-pod-terms');
+  };
 
   // A virtual pod books no venue, so the server's verdict alone decides.
   const virtual = { pod_mode: 'VIRTUAL' as const };
@@ -796,8 +847,7 @@ describe('Create Pod button gating', () => {
       isLoading: false,
       failed: false,
     });
-    setup(virtual);
-    await screen.findByTestId('create-pod-details-step');
+    await setup(virtual);
     expect(screen.getByTestId('create-pod-submit')).toBeDisabled();
   });
 
@@ -807,8 +857,7 @@ describe('Create Pod button gating', () => {
   ])('disables Create Pod while the projection is %s', async (_state, flags) => {
     mockGraphqlRequest.mockResolvedValue({ venueAvailableSlots: [] });
     mockedEarnings.mockReturnValue({ projection: null, waterfall: null, ...flags });
-    setup(virtual);
-    await screen.findByTestId('create-pod-details-step');
+    await setup(virtual);
     expect(screen.getByTestId('create-pod-submit')).toBeDisabled();
   });
 
@@ -820,8 +869,7 @@ describe('Create Pod button gating', () => {
       isLoading: false,
       failed: false,
     });
-    setup(virtual);
-    await screen.findByTestId('create-pod-details-step');
+    await setup(virtual);
     expect(screen.getByTestId('create-pod-submit')).not.toBeDisabled();
   });
 
@@ -833,15 +881,13 @@ describe('Create Pod button gating', () => {
       isLoading: false,
       failed: false,
     });
-    setup();
-    await screen.findByTestId('create-pod-details-step');
+    await setup();
     expect(screen.getByTestId('create-pod-submit')).toBeDisabled();
   });
 
   it('never holds back a free pod', async () => {
     mockGraphqlRequest.mockResolvedValue({ venueAvailableSlots: [] });
-    setup({ ...virtual, pod_type: 'FREE', pod_amount_text: '0' });
-    await screen.findByTestId('create-pod-details-step');
+    await setup({ ...virtual, pod_type: 'FREE', pod_amount_text: '0' });
     expect(screen.getByTestId('create-pod-submit')).not.toBeDisabled();
   });
 });

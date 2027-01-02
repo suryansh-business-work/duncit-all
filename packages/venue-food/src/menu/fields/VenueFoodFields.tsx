@@ -6,6 +6,7 @@ import FoodDishList from './FoodDishList';
 import type { FoodPhotoUpload } from './FoodDishPhotos';
 import FoodLicenceFields from './FoodLicenceFields';
 import FoodOffersSwitch from './FoodOffersSwitch';
+import FoodSettingsRows from './FoodSettingsRows';
 import FoodTablesFields from './FoodTablesFields';
 import FoodOrderingFields, { type FoodAccountMode } from './FoodOrderingFields';
 import { offersFoodPath, type FoodControlProps } from './food-paths';
@@ -28,6 +29,8 @@ export interface VenueFoodFieldsProps<T extends FieldValues, TOut = T> extends F
   /** Which half to draw: the dishes only (Food Menu), everything but the
    * dishes (Food Settings), or both. Default both. */
   part?: FoodFormPart;
+  /** Food Settings only: fold licences, ordering and tables into rows that open on a tap. */
+  sectionRows?: boolean;
 }
 
 /**
@@ -48,6 +51,7 @@ export default function VenueFoodFields<T extends FieldValues, TOut = T>({
   hasSavedTables = false,
   showMenu = true,
   part = 'all',
+  sectionRows = false,
 }: Readonly<VenueFoodFieldsProps<T, TOut>>) {
   const offersFood = useWatch({ control, name: offersFoodPath<T>() }) === true;
   const dishes = <FoodDishList control={control} config={config} upload={upload} idPrefix={idPrefix} />;
@@ -55,13 +59,51 @@ export default function VenueFoodFields<T extends FieldValues, TOut = T>({
   // Food Menu: the dishes alone — "serves food" and the rest are Food Settings'.
   if (part === 'menu') return offersFood ? dishes : null;
   const showDishes = showMenu && part === 'all';
+  const rows = sectionRows && part === 'settings';
+  const licences = <FoodLicenceFields control={control} upload={upload} idPrefix={idPrefix} titled={!rows} />;
+  const ordering = (
+    <FoodOrderingFields control={control} config={config} account={account} idPrefix={idPrefix} titled={!rows} />
+  );
+  const tables = (
+    <FoodTablesFields
+      control={control}
+      limit={config.food_table_limit}
+      venueId={upload.venueId}
+      venueName={venueName}
+      hasSavedTables={hasSavedTables}
+      idPrefix={idPrefix}
+      titled={!rows}
+    />
+  );
+
+  if (rows) {
+    return (
+      <Stack spacing={2}>
+        <FoodOffersSwitch control={control} idPrefix={idPrefix} />
+        {offersFood && (
+          <FoodSettingsRows
+            control={control}
+            idPrefix={idPrefix}
+            licences={licences}
+            ordering={
+              <Stack spacing={2.5}>
+                {ordering}
+                {gstin}
+              </Stack>
+            }
+            tables={tables}
+          />
+        )}
+      </Stack>
+    );
+  }
 
   return (
     <Stack spacing={2.5}>
       <FoodOffersSwitch control={control} idPrefix={idPrefix} />
       {offersFood && (
         <>
-          <FoodLicenceFields control={control} upload={upload} idPrefix={idPrefix} />
+          {licences}
           {showDishes && (
             <>
               <Divider flexItem />
@@ -69,17 +111,10 @@ export default function VenueFoodFields<T extends FieldValues, TOut = T>({
             </>
           )}
           <Divider flexItem />
-          <FoodOrderingFields control={control} config={config} account={account} idPrefix={idPrefix} />
+          {ordering}
           {gstin}
           <Divider flexItem />
-          <FoodTablesFields
-            control={control}
-            limit={config.food_table_limit}
-            venueId={upload.venueId}
-            venueName={venueName}
-            hasSavedTables={hasSavedTables}
-            idPrefix={idPrefix}
-          />
+          {tables}
         </>
       )}
     </Stack>

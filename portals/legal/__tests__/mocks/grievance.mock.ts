@@ -3,6 +3,7 @@ import type { GrievanceOfficer, GrievanceTicket, LegalInfo } from '@duncit/gql-t
 import {
   GRIEVANCE_OFFICER,
   GRIEVANCE_STATS,
+  SAVE_DARK_PATTERN_AUDIT,
   SAVE_GRIEVANCE_OFFICER,
   SAVE_LEGAL_INFO,
   UPDATE_GRIEVANCE_STATUS,
@@ -105,6 +106,7 @@ export const makeLegalInfo = (over: Partial<LegalInfoMock> = {}): LegalInfoMock 
   business_address: '',
   support_email: 'support@example.com',
   support_phone: '+91 90000 00000',
+  dark_pattern_audit: { __typename: 'DarkPatternAudit', audited_on: '', certified_by: '', current: false },
   updated_at: null,
   ...over,
 });
@@ -116,6 +118,19 @@ export const grievanceOfficerMock = (
 ): MockedResponse => ({
   request: { query: GRIEVANCE_OFFICER },
   result: { data: { grievanceOfficer: officer, legalInfo } },
+});
+
+export const saveAuditMock = (
+  input: { audited_on: string; certified_by: string },
+  legalInfo: LegalInfoMock,
+): MockedResponse => ({
+  request: { query: SAVE_DARK_PATTERN_AUDIT, variables: { input } },
+  result: { data: { saveDarkPatternAudit: legalInfo } },
+});
+
+export const saveAuditErrorMock = (message: string): MockedResponse => ({
+  request: { query: SAVE_DARK_PATTERN_AUDIT, variables: () => true },
+  result: { errors: [{ message }] },
 });
 
 export const saveLegalInfoMock = (legalInfo: LegalInfoMock): MockedResponse => ({

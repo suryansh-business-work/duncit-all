@@ -92,20 +92,22 @@ bookings stay linked.
 ## A rental's detail
 
 Every board row opens that rental's detail: click the row, press Enter on a focused cell, or use its
-**Open** button. The detail is a right-hand drawer (full width on a phone) addressed by
+**Open** button (the venue's own list passes `wordedOpen` to
+`RentalBookingsBoard`, which words the button "Open rental", or "Open" beside a row's other actions). The detail is a right-hand drawer (full width on a phone) addressed by
 `?rental=<id>` (`useRentalParam`, `RENTAL_PARAM`), so a reload or a shared link opens the same
 rental. It loads `rentalBookingDetail(id)` and shows: the item, its charge and status; **Rented by**;
 the **Pod** (with *Open pod* on mWeb); **Return to**; **Money** (rent, deposit, commission, venue
 earns, damage kept, deposit policy); **Refund** (eligible, pending, refunded, outstanding, its state
 and, in review, why); the **Razorpay refunds**; the **Payment**; the **Proofs**; and the **Activity**
-timeline.
+timeline, drawn as a line of dots.
 
 The server decides the view (`viewer`): **FINANCE** sees the guest's and venue's email, the payment
 and the Razorpay refund ids, attempts and errors, and an *Open profile* link (the Admin console's
 `/users/:user_id`); **VENUE** (the owner or a Venues-console editor) sees the guest's name and phone to
 arrange the return, never those. The UI hides the Finance-only parts too.
 
-**Add proof** (Finance and the venue): an optional note (at most `RENTAL_PROOF_NOTE_MAX` characters),
+**Add proof** (Finance and the venue) is a full-width button under the proofs list, in the same place in the
+app. It takes an optional note (at most `RENTAL_PROOF_NOTE_MAX` characters),
 photos (at most `RENTAL_PROOF_IMAGES_MAX`, uploaded through the venue photo field's ImageKit picker),
 or both, never neither (`makeRentalProofSchema` from `@duncit/forms/schemas`). Proofs are notes:
 Razorpay's record, not a proof, is what shows a refund happened.

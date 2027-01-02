@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, XStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { EmptyState } from '@/components/EmptyState';
 import { FeedList } from '@/components/FeedList';
 import { FeedPostCard } from '@/components/following/FeedPostCard';
 import { PostViewerSheet } from '@/components/profile/post-viewer/PostViewerSheet';
@@ -17,6 +19,7 @@ import type { Translate } from '@/i18n/fallback';
 import type { RootStackParamList } from '@/navigation/types';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 const TABS: FeedSource[] = ['PEOPLE', 'CLUBS'];
 const TAB_LABELS: Record<FeedSource, string> = { PEOPLE: 'People', CLUBS: 'Clubs' };
@@ -63,13 +66,14 @@ export function FollowingScreen() {
         testID="following-tabs"
         role="tablist"
         gap={8}
-        paddingHorizontal={16}
+        paddingHorizontal={spacing.screen}
         paddingVertical={8}
       >
         {TABS.map((value) => {
           const selected = tab === value;
           return (
             <XStack
+              hitSlop={hitSlopFor(40)}
               key={value}
               testID={`following-tab-${value.toLowerCase()}`}
               role="tab"
@@ -97,6 +101,9 @@ export function FollowingScreen() {
         isLoading={feed.isLoading}
         isEmpty={feed.posts.length === 0}
         emptyText={emptyText(t)[tab]}
+        emptyComponent={
+          <EmptyState icon="group" title={emptyText(t)[tab]} testID="following-feed-empty" />
+        }
         data={feed.posts}
         keyExtractor={(post) => post.id}
         renderItem={(post) => (

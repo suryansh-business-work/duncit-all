@@ -77,7 +77,7 @@ export function SocialHandlesSection({ handles, brandLinks }: Readonly<Props>) {
             minHeight={44}
             alignItems="center"
             gap={8}
-            paddingHorizontal={14}
+            paddingHorizontal={12}
             borderRadius={999}
             borderWidth={1}
             borderColor="$borderColor"

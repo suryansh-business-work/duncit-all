@@ -17,7 +17,7 @@ export default function DeductedNotice() {
   const { data } = useQuery<{ publicFinanceSettings: { refund_processing_days: number } }>(REFUND_DAYS);
   const days = data?.publicFinanceSettings.refund_processing_days;
   return (
-    <Alert severity="info" icon={false} data-testid="payment-deducted-notice">
+    <Alert severity="info" data-testid="payment-deducted-notice">
       <Typography variant="body2">
         {days ? t('mweb.payment.deductedNoticeDays', { count: days }) : t('mweb.payment.deductedNotice')}
       </Typography>

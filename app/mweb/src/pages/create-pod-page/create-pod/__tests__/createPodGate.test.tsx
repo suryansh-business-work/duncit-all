@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 
-import { firstStepWithError, showFirstError } from '../CreatePodStepper/useStepGate';
+import { firstScreenWithError, showFirstError } from '../CreatePodStepper/useStepGate';
 import { StepperNotice } from '../StepBlockedNotice';
 import { MIN_POD_DURATION_MINUTES, makeCreatePodSchema } from '../create-pod.form';
 import { refinePodWindow } from '../create-pod.refine';
@@ -71,11 +71,16 @@ describe('makeCreatePodSchema with no start picked', () => {
   });
 });
 
-describe('firstStepWithError', () => {
-  it('names the earliest step holding an error, else the fallback', () => {
-    expect(firstStepWithError({ pod_title: { type: 'x' }, club_id: { type: 'x' } }, 3)).toBe(1);
-    expect(firstStepWithError({ host_category_key: { type: 'x' } }, 3)).toBe(0);
-    expect(firstStepWithError({}, 2)).toBe(2);
+describe('firstScreenWithError', () => {
+  it('names the earliest screen holding an error, else the fallback', () => {
+    expect(firstScreenWithError({ pod_title: { type: 'x' }, club_id: { type: 'x' } }, 'review')).toBe('place');
+    expect(firstScreenWithError({ host_category_key: { type: 'x' } }, 'review')).toBe('category');
+    expect(firstScreenWithError({}, 'ticket')).toBe('ticket');
+  });
+
+  it('sends a free justification to the offer under a free venue, else to the ticket', () => {
+    expect(firstScreenWithError({ free_reason: { type: 'x' } }, 'review', true)).toBe('offer');
+    expect(firstScreenWithError({ free_reason: { type: 'x' } }, 'review')).toBe('ticket');
   });
 });
 

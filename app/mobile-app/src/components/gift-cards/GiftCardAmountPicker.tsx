@@ -6,6 +6,7 @@ import { SurfaceCard } from '@/components/SurfaceCard';
 import { useTranslation } from '@/hooks/useTranslation';
 import { formatMoney } from '@/utils/checkout-math';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   denominations: readonly number[];
@@ -54,6 +55,7 @@ export function GiftCardAmountPicker({
           const label = formatMoney(currency, amount);
           return (
             <XStack
+              hitSlop={hitSlopFor(36)}
               key={amount}
               testID={`gift-card-amount-${amount}`}
               role="radio"

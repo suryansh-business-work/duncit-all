@@ -328,6 +328,11 @@ describe('cost warnings', () => {
 
   it('saves the marks', async () => {
     draw();
+    expect(screen.getByRole('spinbutton', { name: /High input price/ })).toHaveAccessibleDescription('A model whose input price is this or more is marked high cost.');
+    expect(screen.getByRole('spinbutton', { name: /High output price/ })).toHaveAccessibleDescription('A model whose output price is this or more is marked high cost.');
+    expect(screen.getByRole('spinbutton', { name: /days before a model closes/ })).toHaveAccessibleDescription(
+      'A model is flagged as closing soon once its shutdown date is this many days away or fewer.',
+    );
     type(/High output price/, '12');
     save();
     await waitFor(() => expect(mutation('UpdateOpenAiModelLimits')).toHaveBeenCalledWith({ variables: { input: { high_input_per_1m: 5, high_output_per_1m: 12, shutdown_warn_days: 90 } } }));

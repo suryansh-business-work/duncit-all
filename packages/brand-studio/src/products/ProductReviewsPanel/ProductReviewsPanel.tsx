@@ -15,7 +15,7 @@ import { PRODUCT_REVIEWS, REPLY_TO_REVIEW, type Review } from './queries';
 import ReviewRow from './ReviewRow';
 
 /** Seller view of a product's reviews with a reply box per review. */
-export default function ProductReviewsPanel({ productId }: Readonly<{ productId: string }>) {
+export default function ProductReviewsPanel({ productId, inSheet }: Readonly<{ productId: string; inSheet?: boolean }>) {
   const { t } = useTranslation();
   const { data, loading, refetch } = useQuery<any>(PRODUCT_REVIEWS, {
     variables: { id: productId },
@@ -38,11 +38,13 @@ export default function ProductReviewsPanel({ productId }: Readonly<{ productId:
 
   return (
     <Box sx={{ p: 2.5, borderRadius: 2, border: 1, borderColor: 'divider' }}>
-      <Typography variant="h6" component="h2" sx={{
-        fontWeight: 900
-      }}>
-        {t('partners.listProductsPage.ratingsAndReviews')}
-      </Typography>
+      {!inSheet && (
+        <Typography variant="h6" component="h2" sx={{
+          fontWeight: 900
+        }}>
+          {t('partners.listProductsPage.ratingsAndReviews')}
+        </Typography>
+      )}
       {summary && summary.total > 0 && (
         <Stack
           direction="row"

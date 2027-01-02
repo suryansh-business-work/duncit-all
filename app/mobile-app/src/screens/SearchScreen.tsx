@@ -3,14 +3,21 @@ import type { TextInput } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { StackScreen } from '@/components/StackScreen';
 import { SearchPill } from '@/components/pod-list/SearchPill';
 import { CategoryActions } from '@/components/search/CategoryActions';
+import { SearchBrowse } from '@/components/search/SearchBrowse';
 import { SearchResults } from '@/components/search/SearchResults';
 import { SearchSuggestions } from '@/components/search/SearchSuggestions';
 import { useDetailNav } from '@/hooks/useDetailNav';
-import { useSearchCategories, useSearchDiscovery, useSearchSuggestions } from '@/hooks/useSearch';
+import {
+  useSearchCategories,
+  useSearchDiscovery,
+  useSearchSuggestions,
+  type SearchClubResult,
+} from '@/hooks/useSearch';
 import type { RootStackParamList } from '@/navigation/types';
 import type { SearchSort } from '@/utils/search-sort';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -31,7 +38,7 @@ export function SearchScreen() {
 
   const { happening, moreClubs, loading, active } = useSearchDiscovery(query, categoryId);
   const suggestions = useSearchSuggestions(query);
-  const { categories, groups, nameOf } = useSearchCategories();
+  const { tree, groups, nameOf } = useSearchCategories();
 
   useEffect(() => {
     const timer = setTimeout(
@@ -52,6 +59,9 @@ export function SearchScreen() {
     setShowSuggest(false);
   };
 
+  const openResultPod = (pod: SearchClubResult['upcoming_pods'][number]) =>
+    openPod(pod.club_slug, pod.pod_id, pod.id);
+
   const pickCategory = (id: string) => {
     setCategoryId(id);
     setQuery('');
@@ -60,7 +70,7 @@ export function SearchScreen() {
 
   return (
     <StackScreen title={t('mweb.common.search')} testID="search-screen">
-      <XStack paddingHorizontal={16} paddingTop={4}>
+      <XStack paddingHorizontal={spacing.screen} paddingTop={4}>
         <SearchPill
           inputRef={inputRef}
           testID="search-input"
@@ -76,7 +86,13 @@ export function SearchScreen() {
       <SearchSuggestions suggestions={showSuggest ? suggestions : []} onPick={pickSuggestion} />
 
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack padding={16} paddingTop={20} gap={20} paddingBottom={40}>
+        <YStack
+          paddingVertical={16}
+          paddingHorizontal={spacing.screen}
+          paddingTop={20}
+          gap={20}
+          paddingBottom={40}
+        >
           {active ? (
             <SearchResults
               happening={happening}
@@ -85,17 +101,26 @@ export function SearchScreen() {
               keyword={query.trim()}
               sort={sort}
               onSortChange={setSort}
-              categories={categories}
+              categories={tree}
               categoryId={categoryId}
               onCategoryChange={setCategoryId}
               categoryNameOf={nameOf}
               onOpenClub={openClub}
-              onOpenPod={(pod) => openPod(pod.club_slug, pod.pod_id, pod.id)}
+              onOpenPod={openResultPod}
               onShareIdea={() => navigation.navigate('PodIdeas')}
               onEarn={() => navigation.navigate('Earn')}
             />
           ) : (
-            <CategoryActions groups={groups} onSelect={pickCategory} />
+            <>
+              <SearchBrowse
+                happening={happening}
+                moreClubs={moreClubs}
+                categoryNameOf={nameOf}
+                onOpenClub={openClub}
+                onOpenPod={openResultPod}
+              />
+              <CategoryActions groups={groups} onSelect={pickCategory} />
+            </>
           )}
         </YStack>
       </RefreshScrollView>

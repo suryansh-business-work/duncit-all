@@ -13,7 +13,7 @@ import type { OfferFreeJustification } from '../queries';
 function Fact({ label, value }: Readonly<{ label: string; value: string }>) {
   return (
     <Typography variant="body2">
-      <Typography component="span" variant="caption" sx={{ color: 'text.secondary', fontWeight: 700, mr: 0.75 }}>
+      <Typography component="span" variant="caption" sx={{ color: 'text.secondary', fontWeight: 700, mr: 1 }}>
         {label}
       </Typography>
       {value}
@@ -72,7 +72,7 @@ export default function OfferMoveDetails({ move, money, open, podIsFree = false,
   const when = slotSpanLabel(move.start_at, move.end_at, false, fmt, t('availability.wholeDay'));
 
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       <Typography variant="body2" sx={{ fontWeight: 700 }} data-testid="offer-move-terms">
         {offerTermsLabel(t, move.model, move.rate)}
       </Typography>

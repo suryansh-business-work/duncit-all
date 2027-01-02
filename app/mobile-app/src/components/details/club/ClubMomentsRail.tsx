@@ -1,4 +1,5 @@
 import { useWindowDimensions } from 'react-native';
+import { radii } from '@duncit/auth-tokens';
 import { AppImage } from '@/components/AppImage';
 
 import { XStack, YStack } from 'tamagui';
@@ -20,7 +21,7 @@ export function ClubMomentsRail({ moments }: Readonly<{ moments: ClubMoment[] }>
   if (moments.length === 0) return null;
   const tile = Math.floor((width - SIDE_PADDING * 2 - GAP * (COLUMNS - 1)) / COLUMNS);
   return (
-    <YStack gap={10} testID="club-moments">
+    <YStack gap={8} testID="club-moments">
       <SectionHeader title={t('mweb.clubDetailsPage.moments')} />
       <XStack flexWrap="wrap" gap={GAP}>
         {moments.map((moment, i) => (
@@ -30,7 +31,7 @@ export function ClubMomentsRail({ moments }: Readonly<{ moments: ClubMoment[] }>
             accessibilityLabel={t('mweb.a11y.imageOf', {
               vars: { current: i + 1, total: moments.length },
             })}
-            style={{ width: tile, height: tile, borderRadius: 18 }}
+            style={{ width: tile, height: tile, borderRadius: radii.xs }}
             resizeMode="cover"
           />
         ))}

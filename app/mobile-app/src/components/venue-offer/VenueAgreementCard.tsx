@@ -101,7 +101,7 @@ export function VenueAgreementCard({
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const fmt = useDateFormat();
-  const { success, primary } = useThemeColors();
+  const { success, onPrimary } = useThemeColors();
   const cutoff = agreement.booking_cutoff_at ? fmt.formatDateTime(agreement.booking_cutoff_at) : '';
   const payout = {
     min: { paid_guests: agreement.confirm_at_paid_guests, amount: agreement.payout_min },
@@ -147,12 +147,12 @@ export function VenueAgreementCard({
           testID={`${testID}-pdf`}
           label={t('availability.agreement.viewPdf')}
           onPress={() => fireAndForget(Linking.openURL(agreement.pdf_url))}
-          variant="outline"
-          icon={<MaterialIcons name="picture-as-pdf" size={18} color={primary} />}
+          size="lg"
+          icon={<MaterialIcons name="picture-as-pdf" size={18} color={onPrimary} />}
           fullWidth
         />
       ) : null}
-      <Text fontSize={12} color="$muted">
+      <Text fontSize={12} color="$muted" textAlign="center">
         {t('availability.agreement.sent')}
       </Text>
     </SurfaceCard>

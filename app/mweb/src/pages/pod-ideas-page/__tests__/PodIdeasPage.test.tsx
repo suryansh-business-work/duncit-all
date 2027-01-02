@@ -165,10 +165,13 @@ describe('PodIdeasPage', () => {
     expect(screen.getByText('Matching')).toBeInTheDocument();
   });
 
-  it('prompts to sign in when a signed-out user taps "Share idea"', async () => {
+  it('prompts to sign in when a signed-out user taps "Share an idea"', async () => {
     renderPage(baseMocks({ me: null }));
     await screen.findByText('Rooftop yoga');
-    fireEvent.click(screen.getByRole('button', { name: 'Share idea' }));
+    expect(screen.getByTestId('pod-ideas-share-bar')).toContainElement(
+      screen.getByRole('button', { name: 'Share an idea' }),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Share an idea' }));
     expect(await screen.findByText('Please sign in to share an idea')).toBeInTheDocument();
     // composer stays closed
     expect(screen.queryByText('Share a pod idea')).not.toBeInTheDocument();
@@ -177,7 +180,7 @@ describe('PodIdeasPage', () => {
   it('validates the composer: missing text then missing category', async () => {
     renderPage(baseMocks());
     await screen.findByText('Rooftop yoga');
-    fireEvent.click(screen.getByRole('button', { name: 'Share idea' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Share an idea' }));
     const dialog = await screen.findByRole('dialog');
 
     // empty title/description
@@ -216,7 +219,7 @@ describe('PodIdeasPage', () => {
     };
     renderPage([...baseMocks(), createMock]);
     await screen.findByText('Rooftop yoga');
-    fireEvent.click(screen.getByRole('button', { name: 'Share idea' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Share an idea' }));
     const dialog = await screen.findByRole('dialog');
 
     fireEvent.change(within(dialog).getByRole('textbox', { name: /Title/i }), {
@@ -250,7 +253,7 @@ describe('PodIdeasPage', () => {
     };
     renderPage([...baseMocks(), createErr]);
     await screen.findByText('Rooftop yoga');
-    fireEvent.click(screen.getByRole('button', { name: 'Share idea' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Share an idea' }));
     const dialog = await screen.findByRole('dialog');
     fireEvent.change(within(dialog).getByRole('textbox', { name: /Title/i }), {
       target: { value: 'New idea' },

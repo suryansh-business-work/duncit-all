@@ -10,7 +10,7 @@ export default function TargetGoalsCard({ goals, notes }: Readonly<{ goals: Empl
     <SectionCard title={t('employeeTargets.goals.title')}>
       <Stack spacing={1} divider={<Divider flexItem />} component="ol" sx={{ m: 0, p: 0, listStyle: 'none' }} data-testid="my-target-goals">
         {goals.map((goal, index) => (
-          <Stack component="li" key={`${index}-${goal.title}`} spacing={0.25}>
+          <Stack component="li" key={`${index}-${goal.title}`} spacing={0.5}>
             <Typography variant="body2" sx={{ fontWeight: 600 }}>
               {t('employeeTargets.goals.numbered', { vars: { index: index + 1, title: goal.title } })}
             </Typography>

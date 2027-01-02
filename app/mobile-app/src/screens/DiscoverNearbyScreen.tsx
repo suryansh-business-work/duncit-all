@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { nearbyFilterDefaults, type NearbyFilterValues } from '@duncit/forms/schemas';
 import { groupNearbyByPlace } from '@duncit/utils';
@@ -17,6 +18,7 @@ import { useNearbyCentre } from '@/hooks/useNearbyCentre';
 import { useNearbyPods } from '@/hooks/useNearbyPods';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /**
  * Discover pods near you: a radar while it finds the member and the pods, then
@@ -111,6 +113,7 @@ export function DiscoverNearbyScreen() {
       testID="discover-nearby-screen"
       right={
         <XStack
+          hitSlop={hitSlopFor(40)}
           testID="nearby-filter-open"
           role="button"
           aria-label={filterLabel}
@@ -132,7 +135,7 @@ export function DiscoverNearbyScreen() {
         <Text
           testID="nearby-summary"
           role="status"
-          paddingHorizontal={16}
+          paddingHorizontal={spacing.screen}
           fontSize={13}
           color="$muted"
         >

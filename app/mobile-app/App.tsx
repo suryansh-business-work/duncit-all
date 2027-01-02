@@ -3,11 +3,10 @@ import { NavigationContainer } from '@react-navigation/native';
 import { Platform } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context';
 import { TamaguiProvider } from 'tamagui';
 
 import { ErrorBoundary } from '@/components/ErrorBoundary';
-import { BootScreen } from '@/components/BootScreen';
 import { ColorThemeLayer } from '@/components/ColorThemeLayer';
 import { ClickstreamRoot } from '@/components/clickstream';
 import { useAppBoot } from '@/hooks/useAppBoot';
@@ -17,6 +16,7 @@ import { setWebFavicon } from '@/services/web-favicon';
 import { cachedDuid, logClientInfo } from '@/services/device';
 import { OfflineBanner } from '@/components/OfflineBanner';
 import { ChatNewBanner } from '@/components/chat/ChatNewBanner';
+import { VenueRequestToast } from '@/components/venue-request-toast';
 import { RootNavigator } from '@/navigation/RootNavigator';
 import { NativeTourProvider } from '@/tours/NativeTourProvider';
 import { SplashOverlay } from '@/components/SplashOverlay';
@@ -82,7 +82,7 @@ configureLogs(
  * App root: Tamagui theming + SafeArea + React Navigation. The theme store and
  * auth store are hydrated on launch; the app waits until the persisted token and
  * the intro flag have been read so the navigation gate starts on the correct
- * group, showing the boot screen meanwhile.
+ * group, with the boot splash on screen meanwhile.
  */
 export default function App() {
   const scheme = useThemeStore((s) => s.scheme);
@@ -116,62 +116,61 @@ export default function App() {
   // Product analytics + clickstream: app_open, lifecycle, screens, touches (ClickstreamRoot).
   useEffect(() => startProductAnalytics(), []);
 
-  if (!booted) {
-    return (
-      <TamaguiProvider config={tamaguiConfig} defaultTheme={mode}>
-        <ColorThemeLayer mode={mode} festive={Boolean(look)}>
-          <ErrorBoundary scope="root">
-            <BootScreen />
-          </ErrorBoundary>
-        </ColorThemeLayer>
-      </TamaguiProvider>
-    );
-  }
-
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <TamaguiProvider config={tamaguiConfig} defaultTheme={mode}>
         <ColorThemeLayer mode={mode} festive={Boolean(look)}>
-          <SafeAreaProvider>
-            <ErrorBoundary scope="root">
-              <OfflineBanner />
-              <ClickstreamRoot>
-                <NavigationContainer
-                  ref={navigationRef}
-                  theme={navTheme}
-                  linking={linking}
-                  onReady={trackCurrentScreen}
-                  onStateChange={onRouteChange}
-                >
-                  <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />
-                  {/* Inside NavigationContainer so a tour survives the
-                      navigation that takes the user to its screen. */}
-                  <NativeTourProvider>
-                    <RootNavigator />
-                  </NativeTourProvider>
-                  {/* Over every screen: a message in a room that is not open. */}
-                  <ChatNewBanner />
-                </NavigationContainer>
-                {/* The festive look over every screen, under the splash and
-                    gates; touches pass through all but its own buttons. */}
-                <OccasionLayer look={look} greet={splashDone} />
-                <SplashOverlay onDone={onSplashDone} />
-                {/* Below the update gate on purpose: a blocked build must see
-                    the store prompt, not a campaign image over it. */}
-                <AppPopup />
-                {/* Asks for the device's location right after a login or signup. */}
-                <SignInLocation />
-                {/* The first-launch tracking question, and the signed-in sync
-                    that records the answer on the server. */}
-                <ConsentHost />
-                {/* "AI usage limit reached", raised by any AI call on any screen. */}
-                <AiLimitGate />
-                <ForceUpdateGate />
-                {/* Global, like the two above: the back button is pressed from
-                    every screen, so the guard cannot live inside one. */}
-                <ExitConfirmGate />
-              </ClickstreamRoot>
-            </ErrorBoundary>
+          <SafeAreaProvider initialMetrics={initialWindowMetrics}>
+            {/* Nothing mounts until the saved session is read, so the
+                navigation gate starts on the right group. */}
+            {booted ? (
+              <ErrorBoundary scope="root">
+                <OfflineBanner />
+                <ClickstreamRoot>
+                  <NavigationContainer
+                    ref={navigationRef}
+                    theme={navTheme}
+                    linking={linking}
+                    onReady={trackCurrentScreen}
+                    onStateChange={onRouteChange}
+                  >
+                    {/* Not while the splash is up: the one mounted last wins, and
+                        dark icons would sit on its red. */}
+                    {splashDone ? <StatusBar style={mode === 'dark' ? 'light' : 'dark'} /> : null}
+                    {/* Inside NavigationContainer so a tour survives the
+                        navigation that takes the user to its screen. */}
+                    <NativeTourProvider>
+                      <RootNavigator />
+                    </NativeTourProvider>
+                    {/* Over every screen: a message in a room that is not open. */}
+                    <ChatNewBanner />
+                    {/* A venue owner's waiting booking requests, until each is answered, and
+                        a host's news of their own requests on the home screen. */}
+                    <VenueRequestToast />
+                  </NavigationContainer>
+                  {/* The festive look over every screen, under the splash and
+                      gates; touches pass through all but its own buttons. */}
+                  <OccasionLayer look={look} greet={splashDone} />
+                  {/* Below the update gate on purpose: a blocked build must see
+                      the store prompt, not a campaign image over it. */}
+                  <AppPopup />
+                  {/* Asks for the device's location right after a login or signup. */}
+                  <SignInLocation />
+                  {/* The first-launch tracking question, and the signed-in sync
+                      that records the answer on the server. */}
+                  <ConsentHost />
+                  {/* "AI usage limit reached", raised by any AI call on any screen. */}
+                  <AiLimitGate />
+                  <ForceUpdateGate />
+                  {/* Global, like the two above: the back button is pressed from
+                      every screen, so the guard cannot live inside one. */}
+                  <ExitConfirmGate />
+                </ClickstreamRoot>
+              </ErrorBoundary>
+            ) : null}
+            {/* Over everything from the first frame: it is the boot screen
+                too, so the OS splash hands over without a colour change. */}
+            <SplashOverlay ready={booted} onDone={onSplashDone} />
           </SafeAreaProvider>
         </ColorThemeLayer>
       </TamaguiProvider>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Alert, Box, Button, Chip, Collapse, FormControlLabel, Paper, Stack, Switch, Typography } from '@mui/material';
+import { Alert, Box, Button, Chip, Collapse, FormControlLabel, FormHelperText, Paper, Stack, Switch, Typography } from '@mui/material';
 import type { IntelConnector, IntelSyncProgress, IntelTestResult } from '@duncit/gql-types';
 import { useTranslation } from '@duncit/app-settings';
 import { ConfirmDialog } from '@duncit/dialogs';
@@ -49,8 +49,9 @@ export default function ConnectorCard({ connector: c, builtin, actions, testResu
         <Typography variant="subtitle1" sx={{ fontWeight: 700, flex: 1, minWidth: 160 }}>{c.name}</Typography>
         <Chip size="small" label={t(ENV_LABEL_KEYS[c.environment] ?? 'intel.env.STAGING')} color={c.environment === 'PRODUCTION' ? 'error' : 'default'} variant="outlined" />
         <ConnectorStatusChip connector={c} syncing={Boolean(run)} />
-        <FormControlLabel control={<Switch checked={c.enabled} onChange={() => bg(actions.toggle(c), 'toggle')} />} label={c.enabled ? t('intel.settings.connectors.on') : t('intel.settings.connectors.off')} />
+        <FormControlLabel control={<Switch checked={c.enabled} onChange={() => bg(actions.toggle(c), 'toggle')} slotProps={{ input: { 'aria-describedby': `connector-${c.id}-enabled-hint` } }} />} label={c.enabled ? t('intel.settings.connectors.on') : t('intel.settings.connectors.off')} />
       </Stack>
+      <FormHelperText id={`connector-${c.id}-enabled-hint`} sx={{ mx: 0 }}>{t('intel.settings.connectors.enabledHint')}</FormHelperText>
       <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
         {t('intel.settings.connectors.entryLine', { vars: { entry: c.env_entry_name || t('intel.settings.connectors.entryMissing') } })}
       </Typography>

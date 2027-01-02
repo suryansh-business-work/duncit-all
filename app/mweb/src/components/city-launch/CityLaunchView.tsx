@@ -1,13 +1,16 @@
 import { useQuery } from '@apollo/client/react';
 import { Alert, Box, CircularProgress, Stack, Typography } from '@mui/material';
 import { LAUNCH_ROLE_SECTIONS, parseApiError } from '@duncit/utils';
+import { dock } from '@duncit/auth-tokens';
 import { useEntityPageMeta } from '../../app/pageMeta';
 import PageHeader from '../PageHeader';
+import { PINNED_BAR_ROOM } from '../PinnedBottomBar';
 import { useTranslation } from '../../i18n/useTranslation';
 import CityLaunchHero from './CityLaunchHero';
 import CityLaunchRoleSection from './CityLaunchRoleSection';
 import { LOCATION_LAUNCH_STATUS, type CityLaunchStatus } from './queries';
 import { useLaunchViewportHeight } from './useLaunchViewportHeight';
+import { AIRY } from '../ui-standard/layout';
 
 interface Props {
   /** The city's slug from a shared link, or its `Location.id` (Home, older links)
@@ -42,15 +45,21 @@ export default function CityLaunchView({ locationId, onBack }: Readonly<Props>) 
   const header = onBack ? <PageHeader testId="city-launch-header" title={city} onBack={onBack} /> : null;
 
   if (status) {
+    // The standalone page floats the join button; the first screen is sized to sit above it.
+    const pinCta = !!onBack && !status.is_subscribed;
     // Edge to edge: the shell's 16px gutters are undone so every screen's
     // video reaches the sides, the way the native twin draws it.
     return (
-      <Box data-testid="city-launch-view" sx={{ mx: -2, mt: -2, minWidth: 0 }}>
+      <Box
+        data-testid="city-launch-view"
+        sx={{ mx: -AIRY.gutter, mt: -2, minWidth: 0, pb: pinCta ? PINNED_BAR_ROOM : 0 }}
+      >
         <CityLaunchHero
           status={status}
           city={city}
           locationId={locationId}
-          minHeight={minHeight}
+          minHeight={pinCta ? minHeight - (dock.height + dock.gap * 2) : minHeight}
+          pinCta={pinCta}
           header={header ? <Box sx={{ color: 'common.white' }}>{header}</Box> : null}
         />
         {LAUNCH_ROLE_SECTIONS.map((role) => (

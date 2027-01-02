@@ -214,7 +214,7 @@ describe('CategoryFormDialog', () => {
 
   it('reveals the co-host limit on SUB only once co-hosting is switched on', () => {
     const { unmount } = renderDialog(dialogState('SUB', { allow_co_hosts: false }));
-    expect(screen.getByLabelText('Allow Co-Hosts')).toBeTruthy();
+    expect(screen.getByLabelText('Allow Co-Hosts')).toHaveAccessibleDescription('When on, a host can invite co-hosts to a pod in this sub-category.');
     expect(screen.queryByLabelText('Max co-hosts per pod')).toBeNull();
     unmount();
 

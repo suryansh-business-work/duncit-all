@@ -38,10 +38,10 @@ export function PaymentSupportSection({ paymentDocId }: Readonly<{ paymentDocId:
         aria-label={label}
         onPress={() => setOpen(true)}
         alignItems="center"
-        gap={10}
+        gap={8}
         minHeight={48}
-        paddingHorizontal={14}
-        paddingVertical={10}
+        paddingHorizontal={12}
+        paddingVertical={8}
         borderRadius={16}
         borderWidth={1}
         borderColor="$borderColor"

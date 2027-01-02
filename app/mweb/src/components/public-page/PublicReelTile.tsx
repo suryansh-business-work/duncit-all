@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Box, ButtonBase } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { coverImageUrl } from '@duncit/utils';
 import ExploreReelVideo from '../../pages/explore-page/ExploreReelVideo';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -33,7 +34,7 @@ export default function PublicReelTile({ pod, onOpen }: Readonly<Props>) {
       onMouseLeave={() => setPlaying(false)}
       onFocus={() => setPlaying(true)}
       onBlur={() => setPlaying(false)}
-      sx={{ position: 'relative', flex: '0 0 auto', width: 128, aspectRatio: '9 / 16', borderRadius: 2, overflow: 'hidden', bgcolor: 'action.hover' }}
+      sx={{ position: 'relative', flex: '0 0 auto', width: 128, aspectRatio: '9 / 16', borderRadius: `${radii.xs}px`, overflow: 'hidden', bgcolor: 'action.hover' }}
     >
       {cover && (
         <Box component="img" src={cover} alt="" sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />

@@ -74,6 +74,8 @@ const RELEASE_ROW_FIELDS = gql`
     approval_reason
     reviewed_at
     shortfall_funding_note
+    commission_invoice_no
+    commission_gst_deducted
     breakdown {
       version
       collected_total
@@ -106,6 +108,17 @@ const RELEASE_ROW_FIELDS = gql`
       venue_gst_inclusive
       venue_commission_inclusive
       funding_shortfall
+    }
+  }
+`;
+
+/** Duncit's commission tax invoice on a seller payout, as a PDF (base64). */
+export const COMMISSION_INVOICE_FILE = gql`
+  query FinanceCommissionInvoiceFile($release_doc_id: ID!) {
+    commissionInvoiceFile(release_doc_id: $release_doc_id) {
+      filename
+      mime
+      content_base64
     }
   }
 `;
@@ -270,6 +283,10 @@ export interface PaymentReleaseRow {
   approved_amount?: number | null;
   /** Who funds the snapshot's shortfall, as the approving reviewer stated it ('' when there was none). */
   shortfall_funding_note: string;
+  /** Set on a seller payout that has Duncit's commission tax invoice. */
+  commission_invoice_no: string | null;
+  /** GST on Duncit's commission charged on top of it, taken from this payout; 0 when the commission held it. */
+  commission_gst_deducted: number;
   breakdown?: ReleaseBreakdown | null;
 }
 /** The pod's coin movement and Smart Incentive discounts, for the release

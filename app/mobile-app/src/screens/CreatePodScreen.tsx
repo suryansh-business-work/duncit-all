@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { Reveal } from '@/animations/Reveal';
 import { clubCityName, type DraftAutosaveHandle } from '@duncit/utils';
@@ -11,15 +12,19 @@ import { CreatePodStartGate } from '@/components/create-pod/start/CreatePodStart
 import { CommissionOfferBanner } from '@/components/commission-offer/CommissionOfferBanner';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DraftSaveIndicator } from '@/components/create-pod/DraftSaveIndicator';
+import { EmptyState } from '@/components/EmptyState';
 import { HostAgainNotice } from '@/components/create-pod/HostAgainNotice';
 import { useCreatePodDraftId } from '@/hooks/useCreatePodDraftId';
 import { useDraftLeaveGuard } from '@/hooks/useDraftLeaveGuard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { StackScreen } from '@/components/StackScreen';
+import { STATE_PAD } from '@/components/ui-standard';
 import { useCreatePod } from '@/hooks/useCreatePod';
 import { useCreatePodLanding } from '@/hooks/useCreatePodLanding';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
+
+const CENTRED = { flex: 1, alignItems: 'center', justifyContent: 'center' } as const;
 
 /** Host-only Create Pod screen — reached from the Home "+" button, by resuming
  * a draft from Host Management, or by "Host again" on one of the host's pods.
@@ -93,7 +98,7 @@ export function CreatePodScreen() {
         </YStack>
       ) : null}
       {!isLoading && loadFailed ? (
-        <YStack flex={1} alignItems="center" justifyContent="center" gap={14} padding={24}>
+        <YStack {...CENTRED} gap={spacing.md} {...STATE_PAD}>
           <Text testID="create-pod-load-failed" role="alert" textAlign="center" color="$danger">
             {t('mweb.createPod.autosave.loadFailed')}
           </Text>
@@ -105,19 +110,19 @@ export function CreatePodScreen() {
         </YStack>
       ) : null}
       {ready && !isHost ? (
-        <YStack flex={1} alignItems="center" justifyContent="center" gap={14} padding={24}>
-          <Text testID="create-pod-not-host" textAlign="center" color="$muted">
-            {t('mweb.createPod.hostRequired')}
-          </Text>
-          <PrimaryButton
-            testID="create-pod-become-host"
-            label={t('mweb.createPod.becomeHost')}
-            onPress={() => navigation.navigate('BecomeHost')}
+        <YStack padding={spacing.screen}>
+          <EmptyState
+            testID="create-pod-not-host"
+            icon="storefront"
+            title={t('mweb.createPod.hostRequired')}
+            actionLabel={t('mweb.createPod.becomeHost')}
+            actionTestID="create-pod-become-host"
+            onAction={() => navigation.navigate('BecomeHost')}
           />
         </YStack>
       ) : null}
       {ready && isHost && hostAgain === 'failed' ? (
-        <YStack flex={1} alignItems="center" justifyContent="center" padding={24}>
+        <YStack flex={1} alignItems="center" justifyContent="center" {...STATE_PAD}>
           <Text
             testID="create-pod-host-again-failed"
             role="alert"
@@ -134,6 +139,7 @@ export function CreatePodScreen() {
           hostCategories={hostCategories}
           categoryIcons={categoryIcons}
           currencySymbol={finance.currency_symbol}
+          header={<CommissionOfferBanner kind="HOST" inset />}
         >
           {(category) => (
             <CreatePodStepper
@@ -141,7 +147,7 @@ export function CreatePodScreen() {
                 <Reveal>
                   <CommissionOfferBanner kind="HOST" inset />
                   {copied ? (
-                    <YStack paddingHorizontal={16} paddingTop={12}>
+                    <YStack paddingHorizontal={spacing.screen} paddingTop={12}>
                       <HostAgainNotice
                         sourceTitle={copied.source_title}
                         notices={copied.notices}

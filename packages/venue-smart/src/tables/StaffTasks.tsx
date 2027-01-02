@@ -9,6 +9,7 @@ import { newestVenueStaffTasksFirst } from '@duncit/utils';
 import { useFloorCopy } from '../common/copy';
 import LoadState from '../common/LoadState';
 import { useReread } from '../common/host';
+import { iconDiscSx, onPhone, softGround, useIsPhone } from '../common/phone';
 import { useSmartAction } from '../common/useSmartAction';
 import CompletedTasks from './CompletedTasks';
 import { WEB_ACCEPT_TASK, WEB_COMPLETE_TASK, WEB_STAFF_TASKS } from './tables.documents';
@@ -29,37 +30,51 @@ function TaskRow({ task, busy, onSettle }: Readonly<RowProps>) {
   const Icon = task.kind === 'SERVICE_CALL' ? NotificationsActiveOutlinedIcon : CleaningServicesOutlinedIcon;
   const vars = { vars: { table: task.table_label } };
   const detail = open ? formatTime(task.created_at) : t('venueSmartFloor.tasks.takenBy', { vars: { name: task.accepted_by } });
+  const kind = t(`venueSmartFloor.tasks.${task.kind}`);
+  // The app names the call first on a phone, then the table it is at.
+  const isPhone = useIsPhone();
+  const title = isPhone ? kind : task.table_label;
+  const line = `${isPhone ? task.table_label : kind} · ${detail}`;
   return (
-    <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', py: 1 }} data-testid={`staff-task-${task.id}`}>
-      <Icon color="primary" aria-hidden />
+    <Stack
+      direction="row"
+      spacing={1.5}
+      useFlexGap
+      sx={[{ alignItems: 'center', py: 1 }, onPhone({ flexWrap: 'wrap', py: 2, borderTop: 1, borderColor: 'divider' })]}
+      data-testid={`staff-task-${task.id}`}
+    >
+      <Icon color="primary" aria-hidden sx={iconDiscSx} />
       <Stack sx={{ flex: 1 }}>
-        <Typography sx={{ fontWeight: 700 }}>{task.table_label}</Typography>
+        <Typography sx={{ fontWeight: 700 }}>{title}</Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          {t(`venueSmartFloor.tasks.${task.kind}`)} · {detail}
+          {line}
         </Typography>
       </Stack>
-      {open ? (
+      <Stack direction="row" spacing={1.5} sx={onPhone({ width: '100%', justifyContent: 'flex-end' })}>
+        {open ? (
+          <DuncitButton
+            variant="outlined"
+            size="small"
+            disabled={busy !== null}
+            aria-label={t('venueSmartFloor.tasks.acceptLabel', vars)}
+            onClick={() => onSettle(task.id, false)}
+            data-testid={`staff-task-accept-${task.id}`}
+          >
+            {t('venueSmartFloor.tasks.accept')}
+          </DuncitButton>
+        ) : null}
         <DuncitButton
-          variant="outlined"
+          variant="contained"
           size="small"
           disabled={busy !== null}
-          aria-label={t('venueSmartFloor.tasks.acceptLabel', vars)}
-          onClick={() => onSettle(task.id, false)}
-          data-testid={`staff-task-accept-${task.id}`}
+          aria-label={t('venueSmartFloor.tasks.doneLabel', vars)}
+          sx={onPhone({ bgcolor: softGround, color: 'text.primary', boxShadow: 'none', '&:hover': { bgcolor: softGround } })}
+          onClick={() => onSettle(task.id, true)}
+          data-testid={`staff-task-done-${task.id}`}
         >
-          {t('venueSmartFloor.tasks.accept')}
+          {t('venueSmartFloor.tasks.done')}
         </DuncitButton>
-      ) : null}
-      <DuncitButton
-        variant="contained"
-        size="small"
-        disabled={busy !== null}
-        aria-label={t('venueSmartFloor.tasks.doneLabel', vars)}
-        onClick={() => onSettle(task.id, true)}
-        data-testid={`staff-task-done-${task.id}`}
-      >
-        {t('venueSmartFloor.tasks.done')}
-      </DuncitButton>
+      </Stack>
     </Stack>
   );
 }
@@ -106,7 +121,7 @@ export default function StaffTasks({ venueId }: Readonly<{ venueId: string }>) {
         </Card>
       )}
       {data ? (
-        <DuncitButton size="small" aria-expanded={showDone} onClick={() => setShowDone((shown) => !shown)} sx={{ alignSelf: 'flex-start' }} data-testid="staff-tasks-completed-toggle">
+        <DuncitButton size="small" aria-expanded={showDone} onClick={() => setShowDone((shown) => !shown)} sx={[{ alignSelf: 'flex-start' }, onPhone({ alignSelf: 'center' })]} data-testid="staff-tasks-completed-toggle">
           {t(`venueSmartFloor.tasks.${showDone ? 'completedHide' : 'completedShow'}`)}
         </DuncitButton>
       ) : null}

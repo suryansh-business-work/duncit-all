@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useController, type Control } from 'react-hook-form';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -14,6 +15,13 @@ import { SelectChip } from '@/components/venue-availability/SelectChip';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { OwnEntry } from './OwnEntry';
+import { hitSlopFor } from '@/utils/hit-slop';
+
+export interface AmenityValues {
+  amenities: string[];
+  facilities: string[];
+  security: string[];
+}
 
 export interface AmenityGroupDef {
   name: 'amenities' | 'facilities' | 'security';
@@ -24,19 +32,20 @@ export interface AmenityGroupDef {
 }
 
 interface Props {
+  control: Control<AmenityValues>;
   group: AmenityGroupDef;
-  value: string[];
-  onChange: (next: string[]) => void;
   search: string;
   limits: OwnOptionLimits;
 }
 
 /**
  * One list (Amenities, Facilities or Venue Security): the catalogue's options,
- * then the venue's own entries (removable), then "+" — all narrowed by the
+ * then the venue's own entries (removable), then "+" in the same row — all narrowed by the
  * page's one search. The Tamagui twin of the Partner app's AmenityGroup.
  */
-export function AmenityGroup({ group, value, onChange, search, limits }: Readonly<Props>) {
+export function AmenityGroup({ control, group, search, limits }: Readonly<Props>) {
+  const { field } = useController({ control, name: group.name });
+  const { value, onChange } = field;
   const { t } = useTranslation();
   const { onPrimary } = useThemeColors();
   const { taken, options, ownShown, term, nothingMatches, canAdd } = useMemo(
@@ -46,13 +55,13 @@ export function AmenityGroup({ group, value, onChange, search, limits }: Readonl
 
   return (
     <YStack gap={8} testID={`amenity-group-${group.name}`}>
-      <Text fontSize={14} fontWeight="700" color="$color">
+      <Text role="heading" fontSize={18} fontWeight="700" color="$color">
         {group.label}
       </Text>
       <Text fontSize={12} color="$muted">
         {group.hint}
       </Text>
-      <XStack gap={6} flexWrap="wrap" role="group" aria-label={group.label}>
+      <XStack gap={8} flexWrap="wrap" role="group" aria-label={group.label}>
         {options.map((option) => (
           <SelectChip
             key={option}
@@ -65,6 +74,7 @@ export function AmenityGroup({ group, value, onChange, search, limits }: Readonl
         ))}
         {ownShown.map((entry) => (
           <XStack
+            hitSlop={hitSlopFor(36)}
             key={entry}
             testID={`amenity-${group.name}-own-${entry}`}
             role="button"
@@ -75,7 +85,7 @@ export function AmenityGroup({ group, value, onChange, search, limits }: Readonl
             alignItems="center"
             gap={4}
             minHeight={36}
-            paddingHorizontal={14}
+            paddingHorizontal={12}
             borderRadius={999}
             backgroundColor="$primary"
           >
@@ -85,17 +95,18 @@ export function AmenityGroup({ group, value, onChange, search, limits }: Readonl
             <MaterialIcons name="close" size={16} color={onPrimary} />
           </XStack>
         ))}
+        {canAdd ? (
+          <OwnEntry
+            groupLabel={group.label}
+            maxLength={limits.maxLength}
+            taken={taken}
+            initial={term}
+            onAdd={(entry) => onChange(addOwnEntry(value, group.options, entry))}
+            testID={`amenity-${group.name}-add`}
+          />
+        ) : null}
       </XStack>
-      {canAdd ? (
-        <OwnEntry
-          groupLabel={group.label}
-          maxLength={limits.maxLength}
-          taken={taken}
-          initial={term}
-          onAdd={(entry) => onChange(addOwnEntry(value, group.options, entry))}
-          testID={`amenity-${group.name}-add`}
-        />
-      ) : (
+      {canAdd ? null : (
         <Text testID={`amenity-${group.name}-limit`} fontSize={12} color="$muted">
           {t('partners.registerVenuePage.ownEntryLimitReached', { vars: { limit: limits.limit } })}
         </Text>

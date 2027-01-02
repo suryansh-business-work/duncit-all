@@ -1,3 +1,5 @@
+import { spacing } from '@duncit/auth-tokens';
+
 /**
  * The Home design standard's spacing and shape, in theme units — every screen
  * that adopts the standard reads these instead of its own numbers. Spacing is
@@ -12,13 +14,13 @@ export const UI = {
 
 /**
  * Home and the pod page: one more step of air than the rest of the app, all on
- * the 8px grid. Native twin: AIRY_SPACE.
+ * the 8px grid, but for the page gutter (`spacing.screen`). Native twin: AIRY_SPACE.
  */
 export const AIRY = {
-  /** The page's left/right inset: 24px. */
-  gutter: 3,
-  /** Between sections: 40px. */
-  section: 5,
+  /** The page's left/right inset (`spacing.screen`), in theme units. */
+  gutter: spacing.screen / 8,
+  /** Between sections (`spacing.sectionGap`), in theme units. */
+  section: spacing.sectionGap / 8,
   /** Between the rows of the top group: 24px. */
   cluster: 3,
   /** Between a section's title and its content, and between cards: 16px. */

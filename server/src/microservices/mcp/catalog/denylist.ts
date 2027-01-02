@@ -158,6 +158,10 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['iosSigningBundle', 'returns the iOS signing key and the App Store Connect key; CI only'],
   ['crmIosSigningBundle', 'returns the iOS signing key and the App Store Connect key; CI only'],
   ['appIosSigningBundle', 'returns the iOS signing key and the App Store Connect key; CI only'],
+  // The iOS workflows' profile for the countdown widget; asking also registers its App ID at Apple.
+  ['iosWidgetSigning', 'called by CI, not a person: signs the countdown widget of an iOS build'],
+  // The iPhone a push started a countdown card on, proving it with the ticket inside that card.
+  ['registerLiveActivity', 'reported by an iPhone about the countdown card it was sent'],
   // App builds: a build row is what a runner produced, and its artifact is what a
   // release sends. An agent that could write either could pass any file off as
   // a checked build of an application.
@@ -201,6 +205,8 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['markRentalRefunded', 'retired: rental refunds are sent through Razorpay, never marked paid by hand'],
   // Retired and always refused: staff set a host's switches (setHostPricingInclusion).
   ['setMyVenuePricingInclusion', "retired: a host's venue-offer pricing is set by Duncit staff"],
+  // Every payee's whole PAN. Finance downloads it in the console; taxDeductionReport masks it.
+  ['taxDeductionReportFile', "returns payees' whole PANs: Finance downloads the file in the console"],
   // A person's full bank account number and PAN. HR reads them in the console,
   // where every reveal is written to the worker history; never into a chat.
   ['hrEmployeeBankDetails', 'returns a full bank account number and PAN'],
@@ -233,6 +239,8 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['decideAskDuncitAction', 'approving a change Ask Duncit proposed is a human decision'],
   // The statement's rows are myWalletStatement; this is the file a person saves.
   ['myWalletStatementFile', 'served by uploads_download_file as a private link that saves the file for 10 minutes'],
+  ['myPayoutStatementFile', 'served by uploads_download_file as a private link that saves the file for 10 minutes'],
+  ['commissionInvoiceFile', 'served by uploads_download_file as a private link that saves the file for 10 minutes'],
   // Reel Studio's browser tab keeps the record of an export it is rendering in
   // these four steps. An agent renders nothing in a browser, so it could only
   // write a record of a render that never happened; it exports with

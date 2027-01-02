@@ -14,7 +14,7 @@ interface UploadQueueProps {
 function QueueRow({ item, onRetry }: Readonly<{ item: QueueItem; onRetry: (item: QueueItem) => void }>) {
   const { t } = useTranslation();
   return (
-    <Stack component="li" spacing={0.75} data-testid={`uploads-queue-${item.status}`}>
+    <Stack component="li" spacing={1} data-testid={`uploads-queue-${item.status}`}>
       <Stack direction="row" spacing={1} sx={{ justifyContent: 'space-between' }}>
         <Typography variant="body2" noWrap sx={{ minWidth: 0 }}>
           {item.file.name}

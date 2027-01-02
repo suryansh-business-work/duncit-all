@@ -13,12 +13,14 @@ interface Props {
   body: string;
   submitLabel: string;
   testId: string;
+  /** The step takes something away: its button is a red outline. */
+  danger?: boolean;
   onSubmit: (values: ReasonValues) => Promise<void>;
   onCancel: () => void;
 }
 
 /** A step that needs a reason: what it does, the reason, and the one button. */
-export default function ReasonForm({ body, submitLabel, testId, onSubmit, onCancel }: Readonly<Props>) {
+export default function ReasonForm({ body, submitLabel, testId, danger, onSubmit, onCancel }: Readonly<Props>) {
   const { t } = useVenueSmartCopy();
   const schema = useMemo(() => makeReasonSchema(t), [t]);
   const { control, handleSubmit, formState } = useForm<ReasonValues>({ resolver: zodResolver(schema), defaultValues: REASON_DEFAULTS });
@@ -33,7 +35,7 @@ export default function ReasonForm({ body, submitLabel, testId, onSubmit, onCanc
         minRows={2}
         slotProps={{ htmlInput: { maxLength: REASON_MAX } }}
       />
-      <FormButtons submitLabel={submitLabel} busy={formState.isSubmitting} onCancel={onCancel} testId={testId} />
+      <FormButtons submitLabel={submitLabel} busy={formState.isSubmitting} onCancel={onCancel} testId={testId} danger={danger} />
     </Stack>
   );
 }

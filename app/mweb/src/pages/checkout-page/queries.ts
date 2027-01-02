@@ -97,6 +97,13 @@ export const CHECKOUT_POD = gql`
       club_id
       location_id
       venue_id
+      host_venue {
+        name
+        address
+        landmark
+        image_urls
+        maps_url
+      }
     }
   }
 `;
@@ -317,6 +324,7 @@ export const PRODUCT_SHIPPING_QUOTE = gql`
         charge
         quoted
         free
+        etd
       }
     }
   }
@@ -340,6 +348,8 @@ export interface ProductShippingQuoteLine {
   quoted: boolean;
   /** True when every line in this warehouse group met its product's free-delivery threshold. */
   free: boolean;
+  /** The courier's expected delivery date for this shipment; '' when no courier dated it. */
+  etd: string;
 }
 
 export interface ProductShippingQuote {

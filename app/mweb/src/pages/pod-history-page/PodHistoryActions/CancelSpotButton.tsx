@@ -22,7 +22,7 @@ export default function CancelSpotButton({
       onClick={onCancelSpot}
       disabled={disabled || maxed}
       color="error"
-      variant="outlined"
+      variant="text"
       startIcon={<EventBusyIcon />}
       data-testid="ph-cancel-spot"
     >

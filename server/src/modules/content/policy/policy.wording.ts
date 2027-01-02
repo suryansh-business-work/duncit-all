@@ -9,6 +9,7 @@ import type { Passage } from '@utils/rewording';
  * is how the two came to disagree.
  */
 const UPDATED = 'December 27, 2026';
+const REFUND_UPDATED = 'January 2, 2027';
 
 const link = (href: string, text: string) =>
   `<a target="_blank" rel="noreferrer" href="${href}">${text}</a>`;
@@ -46,8 +47,8 @@ export const BACKOUT_TERMS_HTML =
   `<p>Read this with our ${REFUND_POLICY}. For a complaint, see ${GRIEVANCE}.</p>`;
 
 export const REFUND_POLICY_HTML =
-  `<p><strong>Last Updated: </strong>${UPDATED}</p><hr>` +
-  '<p>This policy explains when you get your money back for payments made to Duncit on our website and apps. It covers pod bookings and the products you buy with a pod or from the shop inside Duncit.</p>' +
+  `<p><strong>Last Updated: </strong>${REFUND_UPDATED}</p><hr>` +
+  '<p>This policy explains when you get your money back for payments made to Duncit on our website and apps, and for food you pay a venue for through Duncit. It covers pod bookings, items you rent from a venue with a booking, food you order at a venue, and the products you buy with a pod or from the shop inside Duncit.</p>' +
   `<p>The Duncit Pet Store is separate. It has its own policies and its own complaint desk at ${PET_STORE}.</p>` +
   '<p>The terms shown to you when you paid are the terms that apply to that payment. A later change to this policy does not reduce a refund you were already promised.</p>' +
   '<h3>1. When you get a full refund</h3>' +
@@ -69,26 +70,42 @@ export const REFUND_POLICY_HTML =
   '<p>If the pod takes place and you do not come, come late or leave early, there is no refund. If you could not attend because of something we, the host or the venue did wrong, tell us and we will look into it.</p>' +
   '<h3>4. Products</h3>' +
   '<p>The return period of each product is shown before you buy it. Whatever that period is, we will not refuse to take back or refund a product that is defective, damaged, fake, expired, wrong, or not as described. Tell us as soon as you notice the problem.</p>' +
-  '<h3>5. Failed payments</h3>' +
+  '<h3>5. Items you rent with a booking</h3>' +
+  '<p>The venue provides the rented items. You pay their rent, and any deposit, with your booking. Coupons and Duncit coins cannot be used on them.</p>' +
+  list(
+    'If the pod is cancelled, if you give up your spot because its date, time or venue changed, or if an item is not available after you have paid, you get its rent and any deposit back.',
+    'If you back out of a paid pod and every spot on your booking is taken, you get any deposit back. On a free pod, you get it back when you give up your spot. The payment screen tells you whether the rent comes back too.',
+    'If you back out and nobody takes your spot, the items stay on your booking and the rent is not refunded.',
+    'After the pod starts, the venue marks each item as returned or damaged. For a returned item, the deposit goes back to the payment method you used, unless the deposit was shown to you as non-refundable. For a damaged item, the cost of the damage is kept from the deposit, never more than the deposit. The rent is not refunded.',
+    'If the venue does not mark an item within a set time after the pod ends, we treat it as returned and refund its deposit automatically, unless the deposit is non-refundable.'
+  ) +
+  '<h3>6. Food you order at a venue</h3>' +
+  '<p>The venue sells and prepares the food, and your payment goes to the venue.</p>' +
+  list(
+    'You cannot cancel an order once you have paid.',
+    'The venue can cancel a paid order until it is marked as served. You then get the full amount back, to the payment method you used.',
+    'The refund is sent from the venue’s own payment account when it cancels. Your bank may need some more days to show it in your account.'
+  ) +
+  '<h3>7. Failed payments</h3>' +
   '<p>If money left your account but the payment failed, your bank or payment provider normally returns it by itself. If it does not come back, write to us with the date and the amount and we will trace it.</p>' +
-  '<h3>6. How and when you are paid</h3>' +
+  '<h3>8. How and when you are paid</h3>' +
   list(
     'The refund goes back to the payment method you used. Any part you paid with Duncit coins comes back as coins.',
     'We refund what you actually paid, after any coupon or offer.',
     'Any tax charged on the refunded amount is refunded with it.',
-    'We start the refund within the number of working days shown on the payment screen and in your booking. Your bank may need some more days to show it in your account.'
+    'For a booking or a product, we start the refund within the number of working days shown on the payment screen and in your booking. Your bank may need some more days to show it in your account.'
   ) +
-  '<h3>7. Checks</h3>' +
+  '<h3>9. Checks</h3>' +
   '<p>We may pause a refund while we check a suspected fraud. We tell you the reason, and we finish the check as fast as we can. A pause does not take away your right to complain.</p>' +
-  '<h3>8. Events nobody can control</h3>' +
+  '<h3>10. Events nobody can control</h3>' +
   '<p>If a pod cannot take place because of something like a flood, an epidemic or a government order, section 1 still applies and you get a full refund. We may offer you another date or a credit instead, but only if you agree to it.</p>' +
-  '<h3>9. Payment disputes with your bank</h3>' +
+  '<h3>11. Payment disputes with your bank</h3>' +
   '<p>Please write to us first, as it is usually faster. If you raise a dispute with your bank, we may pause the related booking or refund until the bank decides, so that the same money is not paid back twice.</p>' +
-  '<h3>10. Help and complaints</h3>' +
-  `<p>Write to ${SUPPORT} with your booking or payment number.</p>` +
+  '<h3>12. Help and complaints</h3>' +
+  `<p>Write to ${SUPPORT} with your booking, order or payment number.</p>` +
   COMPLAINT_STEPS +
   `<p>Our company details and the name of the Grievance Officer are at ${LEGAL}.</p>` +
-  '<h3>11. Your rights</h3>' +
+  '<h3>13. Your rights</h3>' +
   '<p>Nothing in this policy limits a right you have under the Consumer Protection Act, 2019, the Consumer Protection (E-Commerce) Rules, 2020, or any other Indian law.</p>';
 
 const TERMS_SELLERS_AND_COMPLAINTS =
@@ -132,8 +149,12 @@ const TERMS_PASSAGES: readonly Passage[] = [
 
 export interface PolicyRewording {
   slug: string;
-  /** sha256 of the wording this was written against. Any other wording is Legal's own and is left alone. */
-  from: string;
+  /**
+   * sha256 of each wording this replaces: the one it was written against, and
+   * any earlier correction already stored. Any other wording is Legal's own and
+   * is left alone.
+   */
+  from: string | readonly string[];
   /** The whole new text, or the passages of the current one that change. */
   to: string | readonly Passage[];
 }
@@ -146,7 +167,11 @@ export const POLICY_REWORDINGS: readonly PolicyRewording[] = [
   },
   {
     slug: 'refund-cancellation-policy',
-    from: '7f6a2fc9d835f2e82599954cb0708fb60c81ae01f61d0ef26dc4752afdaea9a0',
+    from: [
+      '7f6a2fc9d835f2e82599954cb0708fb60c81ae01f61d0ef26dc4752afdaea9a0',
+      // The 27 December 2026 correction, which left out rented items and food orders.
+      '0ec9751bcef24235061f73f95c525fbd855d87d23585ada7ebaaa377ee5055e8',
+    ],
     to: REFUND_POLICY_HTML,
   },
   {

@@ -23,7 +23,7 @@ export function ReportPendingNotice({ reportNo }: Readonly<Props>) {
       testID="report-content-pending"
       role="status"
       alignItems="center"
-      gap={10}
+      gap={8}
       paddingVertical={12}
     >
       <MaterialIcons name="hourglass-empty" size={40} color={primary} />

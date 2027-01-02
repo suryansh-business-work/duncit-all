@@ -46,16 +46,26 @@ export default function GigCategoryStrip({ categories, value, onChange }: Readon
             flexShrink: 0,
             flexDirection: 'column',
             justifyContent: 'flex-start',
-            gap: 0.75,
+            gap: 0.5,
             borderRadius: 2,
             '&.Mui-focusVisible': { outline: 2, outlineColor: 'primary.main', outlineStyle: 'solid' },
           }}
         >
           <GigIconTile icon={tile.icon} size={56} tone="surface" selected={value === tile.id} />
+          {/* Two lines, so "All categories" is never cut short. */}
           <Typography
             variant="caption"
-            noWrap
-            sx={{ maxWidth: '100%', fontWeight: 600, color: value === tile.id ? 'text.primary' : 'text.secondary' }}
+            sx={{
+              maxWidth: '100%',
+              fontWeight: 600,
+              lineHeight: 1.25,
+              textAlign: 'center',
+              display: '-webkit-box',
+              WebkitLineClamp: 2,
+              WebkitBoxOrient: 'vertical',
+              overflow: 'hidden',
+              color: value === tile.id ? 'text.primary' : 'text.secondary',
+            }}
           >
             {tile.short}
           </Typography>

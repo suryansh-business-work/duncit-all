@@ -18,6 +18,7 @@ export function useSuggestedTicketPrices(
   noOfSpots: number,
   venueId: string | null,
   venueAmount: number | null,
+  ownVenue = false,
 ) {
   const [prices, setPrices] = useState<SuggestedTicketPrice[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -39,7 +40,12 @@ export function useSuggestedTicketPrices(
     setError(false);
     graphqlRequest(
       SuggestedTicketPricesDocument,
-      { no_of_spots: noOfSpots, venue_id: venueId, venue_amount: venueAmount },
+      {
+        no_of_spots: noOfSpots,
+        venue_id: venueId,
+        venue_amount: venueAmount,
+        ...(ownVenue ? { own_venue: true } : {}),
+      },
       { auth: true },
     )
       .then((res) => {
@@ -54,7 +60,7 @@ export function useSuggestedTicketPrices(
     return () => {
       active = false;
     };
-  }, [enabled, noOfSpots, venueId, venueAmount]);
+  }, [enabled, noOfSpots, venueId, venueAmount, ownVenue]);
 
   return { prices, isLoading, error };
 }

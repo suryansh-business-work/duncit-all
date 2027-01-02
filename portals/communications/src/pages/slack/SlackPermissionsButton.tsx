@@ -51,11 +51,11 @@ function ScopeRow({ scope, known, optionalLabel }: Readonly<ScopeRowProps>) {
     <Stack direction="row" spacing={1} sx={{
       alignItems: "flex-start"
     }}>
-      <Box sx={{ pt: 0.25 }}>
+      <Box sx={{ pt: 0.5 }}>
         <ScopeIcon granted={scope.granted} known={known} />
       </Box>
       <Stack sx={{ minWidth: 0 }}>
-        <Stack direction="row" spacing={0.75} sx={{
+        <Stack direction="row" spacing={1} sx={{
           alignItems: "center"
         }}>
           <Typography variant="body2" sx={{ fontFamily: 'monospace', fontSize: 12 }}>
@@ -81,7 +81,7 @@ function PermissionsBody({ data }: Readonly<{ data: SlackPermissions }>) {
   }
 
   return (
-    <Stack spacing={1.25}>
+    <Stack spacing={1.5}>
       {data.team && (
         <Typography variant="caption" sx={{
           color: "text.secondary"

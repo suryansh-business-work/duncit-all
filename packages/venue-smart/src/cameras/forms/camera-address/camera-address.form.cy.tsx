@@ -26,6 +26,14 @@ describe('CameraAddressForm', () => {
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
+  it('ends with Cancel and Save in a dialog', () => {
+    const onCancel = vi.fn();
+    render(<CameraAddressForm camera={RECORDER} busy={false} onSubmit={vi.fn(async () => undefined)} onCancel={onCancel} />);
+    expect(screen.getByRole('button', { name: 'Save' })).toBeEnabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(onCancel).toHaveBeenCalledTimes(1);
+  });
+
   it('is locked while a change is with the server', () => {
     render(<CameraAddressForm camera={RECORDER} busy onSubmit={vi.fn(async () => undefined)} />);
     expect(screen.getByTestId('camera-address-save')).toBeDisabled();

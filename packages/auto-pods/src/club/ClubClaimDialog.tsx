@@ -3,7 +3,6 @@ import { useMutation, useQuery } from '@apollo/client/react';
 import Alert from '@mui/material/Alert';
 import Dialog from '@mui/material/Dialog';
 import LinearProgress from '@mui/material/LinearProgress';
-import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 import MenuItem from '@mui/material/MenuItem';
@@ -14,6 +13,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { autoPodCityLabel, type AutoPodRow, type AutoPodLabels } from '@duncit/utils';
 import { CLUB_CLAIM_AUTO_POD, MY_ADMIN_CLUBS_FOR_AUTO_POD } from '../queries';
 import { enrolmentFailure } from '../failure-message';
+import { ClaimActions } from '../ClaimActions';
 
 interface ClubOption {
   id: string;
@@ -32,6 +32,8 @@ export interface ClubClaimDialogProps {
   onClose: () => void;
   onClaimed: () => void;
   formatWhen: (iso: string) => string;
+  /** mWeb's look: the two answers stacked across the width. */
+  stacked?: boolean;
 }
 
 /**
@@ -48,6 +50,7 @@ export function ClubClaimDialog({
   onClose,
   onClaimed,
   formatWhen,
+  stacked = false,
 }: Readonly<ClubClaimDialogProps>) {
   const [clubId, setClubId] = useState('');
   const [failure, setFailure] = useState<string | null>(null);
@@ -140,8 +143,12 @@ export function ClubClaimDialog({
           {failure ? <Alert severity="error" data-testid="auto-pod-club-claim-error">{failure}</Alert> : null}
         </Stack>
       </DialogContent>
-      <DialogActions>
-        <DuncitButton onClick={handleClose} data-testid="auto-pod-club-claim-dismiss">{labels.dismiss}</DuncitButton>
+      <ClaimActions
+        stacked={stacked}
+        dismissLabel={labels.dismiss}
+        dismissTestId="auto-pod-club-claim-dismiss"
+        onDismiss={handleClose}
+      >
         <DuncitButton
           variant="contained"
           onClick={handleClaim}
@@ -151,7 +158,7 @@ export function ClubClaimDialog({
         >
           {labels.claimForClubCta}
         </DuncitButton>
-      </DialogActions>
+      </ClaimActions>
     </Dialog>
   );
 }

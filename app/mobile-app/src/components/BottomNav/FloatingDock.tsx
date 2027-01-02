@@ -4,6 +4,7 @@ import { XStack, YStack } from 'tamagui';
 import { dock, motion } from '@duncit/auth-tokens';
 import { withAlpha } from '@duncit/buttons-native';
 
+import { FLOATING_SURFACE } from '@/components/FloatingBar';
 import { useReduceMotion } from '@/hooks/useReduceMotion';
 import { useThemeColors } from '@/hooks/useThemeColors';
 
@@ -75,15 +76,7 @@ export function FloatingDock({ index, count, testID, children }: Readonly<Props>
         height={dock.height}
         paddingHorizontal={dock.padding - BORDER}
         alignItems="center"
-        borderRadius={dock.radius}
-        borderWidth={BORDER}
-        borderColor="$borderColor"
-        backgroundColor="$surface"
-        shadowColor="#000000"
-        shadowOpacity={0.18}
-        shadowRadius={16}
-        shadowOffset={{ width: 0, height: 8 }}
-        elevation={8}
+        {...FLOATING_SURFACE}
       >
         {index >= 0 && width > 0 ? (
           <Highlight testID={`${testID}-highlight`} index={index} width={width} />

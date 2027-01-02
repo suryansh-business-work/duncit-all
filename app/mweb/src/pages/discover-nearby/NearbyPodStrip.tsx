@@ -22,7 +22,7 @@ function StripCard({ pod, distanceKm }: Readonly<{ pod: NearbyPodData; distanceK
       sx={(theme) => ({
         width: CARD_WIDTH,
         p: 1,
-        gap: 1.25,
+        gap: 1,
         borderRadius: 2,
         bgcolor: 'background.paper',
         justifyContent: 'flex-start',
@@ -30,7 +30,7 @@ function StripCard({ pod, distanceKm }: Readonly<{ pod: NearbyPodData; distanceK
         '&:focus-visible': { outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: -2 },
       })}
     >
-      <PodThumb pod={pod} width={THUMB_WIDTH} radius={10} />
+      <PodThumb pod={pod} width={THUMB_WIDTH} />
       <Box sx={{ minWidth: 0 }}>
         <Typography variant="body2" noWrap sx={{ fontWeight: 700 }}>
           {pod.pod_title}
@@ -55,7 +55,7 @@ export default function NearbyPodStrip({ rows }: Readonly<{ rows: NearbyPodsData
       component="ul"
       aria-label={t('discoverNearby.podList')}
       data-testid="nearby-strip"
-      sx={{ display: 'flex', gap: 1.25, m: 0, p: 1.25, listStyle: 'none', overflowX: 'auto', scrollSnapType: 'x mandatory', flexShrink: 0 }}
+      sx={{ display: 'flex', gap: 1, m: 0, p: 1, listStyle: 'none', overflowX: 'auto', scrollSnapType: 'x mandatory', flexShrink: 0 }}
     >
       {rows.map((row) => (
         <Box component="li" key={row.pod.id} sx={{ flex: '0 0 auto', scrollSnapAlign: 'start' }}>

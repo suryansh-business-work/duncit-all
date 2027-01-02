@@ -2,6 +2,7 @@ import { Text, XStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import type { UploadCropPreset } from '@/hooks/useUploadSettings';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface ChipsProps {
   options: readonly UploadCropPreset[];
@@ -24,6 +25,7 @@ export function CropPresetChips({
         const suffix = preset.key === suggestedKey ? ' · Suggested' : '';
         return (
           <XStack
+            hitSlop={hitSlopFor(36)}
             key={preset.key}
             testID={`crop-preset-${preset.key}`}
             role="button"
@@ -39,8 +41,8 @@ export function CropPresetChips({
             aria-pressed={selected}
             tabIndex={0}
             onPress={() => onSelect(preset.key)}
-            paddingHorizontal={14}
-            paddingVertical={9}
+            paddingHorizontal={12}
+            paddingVertical={8}
             borderRadius={999}
             borderWidth={1}
             borderColor={selected ? '$primary' : 'rgba(255,255,255,0.3)'}

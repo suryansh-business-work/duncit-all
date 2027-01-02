@@ -16,6 +16,7 @@ import { FormTextField } from '@/components/FormTextField';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { formResolver } from '@/utils/form-resolver';
+import { TEXT_TARGET } from '@/utils/hit-slop';
 
 interface Props {
   videos: string[];
@@ -68,6 +69,7 @@ export function FoodDishVideos({ videos, onChange, limit, name, testID, error }:
               color="$primary"
               numberOfLines={1}
               onPress={() => fireAndForget(Linking.openURL(url))}
+              {...TEXT_TARGET}
             >
               {label}
             </Text>

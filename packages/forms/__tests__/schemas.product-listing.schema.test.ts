@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { emptyListingValues, emptyVariant, isLowStock, PRODUCT_LISTING_STEP_FIELDS } from '../src/schemas/product-listing';
+import {
+  emptyListingValues,
+  emptyVariant,
+  GST_RATE_OPTIONS,
+  gstRateOptions,
+  isLowStock,
+  PRODUCT_LISTING_STEP_FIELDS,
+} from '../src/schemas/product-listing';
 import {
   makeProductListingSchema,
   makeProductSettingsSchema,
@@ -39,7 +46,30 @@ const messagesOf = (input: unknown) => {
   return result.success ? [] : result.error.issues.map((issue) => `${issue.path.join('.')}|${issue.message}`);
 };
 
+describe('gstRateOptions', () => {
+  it('offers Finance’s rates, lowest first', () => {
+    expect(gstRateOptions([40, 0, 5, 18], 18)).toEqual([0, 5, 18, 40]);
+  });
+
+  it.each([12, 28])('keeps a listing saved at %s%% on offer after Finance drops it', (saved) => {
+    expect(gstRateOptions([0, 5, 18], saved)).toEqual([0, 5, 18, saved].sort((a, b) => a - b));
+  });
+
+  it.each([[undefined], [null], [[]]])('offers the built-in rates while Finance’s are %j', (rates) => {
+    expect(gstRateOptions(rates, 18)).toEqual([...GST_RATE_OPTIONS]);
+  });
+});
+
 describe('makeProductListingSchema', () => {
+  it.each([
+    [40, true],
+    [50, true],
+    [51, false],
+    [-1, false],
+  ])('takes a GST rate of %s as valid: %s', (tax_percent, valid_rate) => {
+    expect(makeProductListingSchema(t).safeParse({ ...valid, tax_percent }).success).toBe(valid_rate);
+  });
+
   it('accepts a complete ShipRocket listing and turns blanks into "none"', () => {
     const result = makeProductListingSchema(t).safeParse(valid);
     expect(result.success).toBe(true);
@@ -92,7 +122,37 @@ describe('makeProductSettingsSchema', () => {
       low_stock_alert: 5,
       notify_low_stock: true,
       return_window_days: 7,
+      country_of_origin: '',
+      importer_details: '',
+      warranty_terms: '',
+      return_shipping: '',
     });
+  });
+
+  it('trims the warranty and return shipping lines, and caps them at 200', () => {
+    const base = { low_stock_alert: 0, notify_low_stock: false, return_window_days: 0 };
+    expect(schema.parse({ ...base, warranty_terms: ' 1 year ', return_shipping: ' Free ' })).toMatchObject({
+      warranty_terms: '1 year',
+      return_shipping: 'Free',
+    });
+    const long = schema.safeParse({ ...base, warranty_terms: 'x'.repeat(201), return_shipping: 'x'.repeat(201) });
+    expect(long.success ? [] : long.error.issues.map((issue) => issue.message)).toEqual([
+      `partners.productSettings.originTooLong:${JSON.stringify({ max: 200 })}`,
+      `partners.productSettings.originTooLong:${JSON.stringify({ max: 200 })}`,
+    ]);
+  });
+
+  it('trims the country of origin and importer, and caps their length', () => {
+    const base = { low_stock_alert: 0, notify_low_stock: false, return_window_days: 0 };
+    expect(schema.parse({ ...base, country_of_origin: ' India ', importer_details: ' Acme ' })).toMatchObject({
+      country_of_origin: 'India',
+      importer_details: 'Acme',
+    });
+    const long = schema.safeParse({ ...base, country_of_origin: 'x'.repeat(81), importer_details: 'x'.repeat(501) });
+    expect(long.success ? [] : long.error.issues.map((issue) => issue.message)).toEqual([
+      `partners.productSettings.originTooLong:${JSON.stringify({ max: 80 })}`,
+      `partners.productSettings.originTooLong:${JSON.stringify({ max: 500 })}`,
+    ]);
   });
 
   it('accepts the boundaries: 0 alert, 0 and the max return window', () => {

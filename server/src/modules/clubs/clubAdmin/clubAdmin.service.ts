@@ -23,6 +23,7 @@ import {
   type TableQueryInput,
 } from '@utils/table-query';
 import { podSeatsTaken } from '@modules/pods/pod/pod.seats';
+import { attendanceSummary, fetchPodAttendance } from '@modules/pods/pod/pod.attendance.loader';
 import { bucketForPod, type HostStatusCounts } from '@modules/finance/finance/breakdown.service';
 
 type Actor = { id: string; roles?: string[] };
@@ -248,6 +249,10 @@ const MY_ADMIN_CLUBS_TABLE_CONFIG: TableEntityConfig = {
 const firstImageUrl = (media: Array<{ url?: string; type?: string }> = []) =>
   media.find((m) => m.type === 'IMAGE')?.url ?? media[0]?.url ?? null;
 
+/** The first still, never a video: a row thumbnail cannot draw one. */
+const firstPhotoUrl = (media: Array<{ url?: string; type?: string }> = []) =>
+  media.find((m) => m.type === 'IMAGE')?.url ?? null;
+
 const nameOf = (names: Map<string, string>, id: unknown) => {
   if (!id) return null;
   const key = id as string;
@@ -411,7 +416,8 @@ const CLUB_POD_LIMIT = 500;
 /** Pods across `clubIds`, newest first, at every lifecycle stage (cancelled and
  * awaiting-venue-approval included, like clubAdminPodsTable). The row shape
  * mirrors venuePodsService.listForOwner field-for-field so Club Studio and
- * Venue Studio share one client component. Callers pass an ALREADY-SCOPED club
+ * Venue Studio share one client component, plus the photo and the door count
+ * only a club's row draws — both read in one go for the whole list. Callers pass an ALREADY-SCOPED club
  * id list — this function does no permission work. */
 async function buildClubPods(clubIds: string[]) {
   if (clubIds.length === 0) return [];
@@ -429,9 +435,10 @@ async function buildClubPods(clubIds: string[]) {
     (clubs as any[]).map((c) => [String(c._id), c.club_name])
   );
   const hostIds = [...new Set((pods as any[]).flatMap((p) => (p.pod_hosts_id ?? []).map(String)))];
-  const hosts = await UserModel.find({ _id: { $in: hostIds } })
-    .select('profile.first_name profile.last_name')
-    .lean();
+  const [hosts, attendance] = await Promise.all([
+    UserModel.find({ _id: { $in: hostIds } }).select('profile.first_name profile.last_name').lean(),
+    fetchPodAttendance(pods.map((pod) => String(pod._id))),
+  ]);
   const hostNameById = new Map<string, string>(
     (hosts as any[]).map((u) => [String(u._id), fullNameOf(u)])
   );
@@ -460,6 +467,8 @@ async function buildClubPods(clubIds: string[]) {
     completed_at: pod.completed_at?.toISOString?.() ?? null,
     cancelled_at: pod.deleted_at?.toISOString?.() ?? null,
     created_at: pod.created_at?.toISOString?.() ?? '',
+    pod_image_url: firstPhotoUrl(pod.pod_images_and_videos),
+    attendance: attendanceSummary(attendance.get(String(pod._id))),
   }));
 }
 

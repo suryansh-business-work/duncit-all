@@ -81,7 +81,8 @@ export const askDuncitConversations = {
     const filter: Record<string, unknown> = { user_id: userId, deleted_at: null };
     if (opts.before) filter.last_message_at = { $lt: new Date(opts.before) };
     const search = opts.search?.trim();
-    if (search) filter.title = new RegExp(search.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`).slice(0, 80), 'i');
+    // Cut first, then escape: cutting an escaped string can leave half an escape, which is no pattern at all.
+    if (search) filter.title = new RegExp(search.slice(0, 80).replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`), 'i');
     const rows = await AskDuncitConversationModel.find(filter).sort({ last_message_at: -1 }).limit(limit + 1).lean<IAskDuncitConversation[]>();
     return { items: rows.slice(0, limit).map(pubConversation), has_more: rows.length > limit };
   },

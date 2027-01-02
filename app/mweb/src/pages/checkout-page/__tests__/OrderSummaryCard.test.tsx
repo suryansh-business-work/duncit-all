@@ -17,18 +17,25 @@ describe('OrderSummaryCard', () => {
     expect(screen.getByText('Sunset Yoga')).toBeInTheDocument();
     // Date/time and zone share one line, joined by a middle dot.
     expect(screen.getByText(/^\S.* · North Zone$/)).toBeInTheDocument();
-    expect(screen.getByText('GST (18%)')).toBeInTheDocument();
-    expect(screen.getByText('₹180.00')).toBeInTheDocument();
-    expect(screen.getByText('Total payable')).toBeInTheDocument();
-    // No products => ticket price equals total, so ₹1180.00 appears twice.
-    expect(screen.getByText('Ticket price')).toBeInTheDocument();
-    expect(screen.getAllByText('₹1180.00')).toHaveLength(2);
+    expect(screen.getByTestId('order-summary-gst')).toHaveTextContent('GST (18%)₹180.00');
+    expect(screen.getByTestId('order-summary-amount')).toHaveTextContent('₹1180.00');
+    expect(screen.getByTestId('order-summary-total')).toHaveTextContent('Total payable₹1180.00');
+    // The tax lines are behind their row, which names what it holds.
+    const row = screen.getByTestId('checkout-row-price');
+    expect(row).toHaveTextContent('Price detailsSubtotal (excl. GST), GST (18%)');
+    fireEvent.click(row);
+    const sheet = screen.getByRole('dialog', { name: /^Price details/ });
+    expect(within(sheet).getByText('Ticket price')).toBeInTheDocument();
+    expect(within(sheet).getByTestId('price-details-total')).toHaveTextContent('Total payable₹1180.00');
   });
 
   it('takes the ticket price apart: pod, platform fee and GST, all inside the total', () => {
     const paid = { ...breakup, fee: 50, feePct: 5 };
     const { rerender } = render(<OrderSummaryCard pod={null} breakup={paid} />);
-    expect(screen.getByText('Your ticket price of ₹1180.00 includes')).toBeInTheDocument();
+    const row = screen.getByTestId('checkout-row-included');
+    expect(row).toHaveTextContent('Your ticket price of ₹1180.00 includesPod price, Platform fee (5%)');
+    fireEvent.click(row);
+    expect(screen.getByRole('dialog', { name: /^Your ticket price of/ })).toBeInTheDocument();
     expect(screen.getByTestId('included-pod-price')).toHaveTextContent('Pod price₹950.00');
     expect(screen.getByTestId('included-platform-fee')).toHaveTextContent('Platform fee (5%)₹50.00');
     expect(screen.getByTestId('included-gst')).toHaveTextContent('GST (18%)₹180.00');
@@ -69,7 +76,8 @@ describe('OrderSummaryCard', () => {
     expect(screen.queryByText('Product add-ons')).not.toBeInTheDocument();
     expect(screen.queryByText(/T-Shirt/)).not.toBeInTheDocument();
     // Ticket price equals the whole payable.
-    expect(screen.getAllByText('₹1180.00')).toHaveLength(2);
+    expect(screen.getByTestId('order-summary-total')).toHaveTextContent('₹1180.00');
+    expect(screen.getByTestId('order-summary-amount')).toHaveTextContent('₹1180.00');
   });
 
   it('shows venue charges block and opens/closes the info dialog', async () => {
@@ -81,16 +89,31 @@ describe('OrderSummaryCard', () => {
       ],
     };
     render(<OrderSummaryCard pod={pod} breakup={breakup} />);
-    expect(screen.getByText('Venue Charges')).toBeInTheDocument();
-    expect(screen.getByText('₹80.00')).toBeInTheDocument(); // venue total 50+30
+    // The row carries the venue total (50+30) and says where it is paid.
+    const row = screen.getByRole('button', { name: /Venue Charges/ });
+    expect(row).toHaveTextContent('₹80.00 · Payable directly at the venue');
 
-    fireEvent.click(screen.getByRole('button', { name: 'About venue charges' }));
+    fireEvent.click(row);
     const dialog = screen.getByRole('dialog');
     expect(within(dialog).getByText('Parking')).toBeInTheDocument();
     expect(within(dialog).getByText('Per car')).toBeInTheDocument();
 
     fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
     await waitForElementToBeRemoved(() => screen.queryByRole('dialog'));
+  });
+
+  it('has no price details row when the ticket line is the whole story', () => {
+    const untaxed = { currency: '₹', total: 1000, gst: 0, gstPct: 0, subtotal: 1000, fee: 0, feePct: 0 };
+    render(<OrderSummaryCard pod={{ pod_title: 'Pod U' }} breakup={untaxed} />);
+    expect(screen.queryByTestId('checkout-row-price')).not.toBeInTheDocument();
+  });
+
+  it('names the booking kind beside the seats, once', () => {
+    const { rerender } = render(<OrderSummaryCard pod={{ pod_title: 'Pod K' }} breakup={breakup} seats={2} />);
+    expect(screen.getByTestId('order-summary-seats')).toHaveTextContent('Pod booking · 2 seats');
+    // With no title of its own the heading already says "Pod booking".
+    rerender(<OrderSummaryCard pod={null} breakup={breakup} seats={2} />);
+    expect(screen.getByTestId('order-summary-seats')).toHaveTextContent(/^2 seats$/);
   });
 
   it('renders no venue charges block when place_charges is empty', () => {
@@ -111,8 +134,10 @@ describe('OrderSummaryCard', () => {
     expect(screen.queryByTestId('order-summary-gst')).not.toBeInTheDocument();
     expect(screen.queryByText(/GST/)).not.toBeInTheDocument();
     expect(screen.queryByText('Taxable value')).not.toBeInTheDocument();
-    expect(screen.getByText('Coupon SAVE100')).toBeInTheDocument();
+    // Named on the price details row, and again on its line inside.
+    expect(screen.getAllByText('Coupon SAVE100')).toHaveLength(2);
     expect(screen.getByText('− ₹100.00')).toBeInTheDocument();
+    expect(screen.getByTestId('checkout-row-price')).toHaveTextContent('Coupon SAVE100');
     expect(screen.getByTestId('order-summary-total')).toHaveTextContent('₹1000.00');
   });
 

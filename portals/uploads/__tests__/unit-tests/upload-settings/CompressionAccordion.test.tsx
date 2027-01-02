@@ -35,6 +35,18 @@ describe('CompressionAccordion', () => {
     });
   });
 
+  it('says what each compression control does', () => {
+    renderOpen();
+
+    expect(screen.getByRole('switch', { name: /Compress images server-side/ })).toHaveAccessibleDescription(
+      'Off: images keep their quality and are not limited to a largest size.',
+    );
+    expect(screen.getByRole('switch', { name: /Compress videos server-side/ })).toHaveAccessibleDescription(
+      'Off: videos are stored as uploaded, unless one has to be converted to play.',
+    );
+    expect(screen.getByText('Higher keeps more detail and makes bigger files.')).toBeInTheDocument();
+  });
+
   it('sends the edited switches, sliders and caps', () => {
     const { onSave } = renderOpen();
 

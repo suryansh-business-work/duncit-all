@@ -14,7 +14,7 @@ function Fact({
   value,
 }: Readonly<{ icon: GigIconName; label: string; value: string }>) {
   return (
-    <XStack width="50%" gap={10} alignItems="center" paddingRight={8}>
+    <XStack width="50%" gap={8} alignItems="center" paddingRight={8}>
       <GigIconTile icon={icon} size={40} />
       <YStack flex={1}>
         <Text fontSize={12} color="$muted">
@@ -30,7 +30,7 @@ function Fact({
 
 function Section({ title, children }: Readonly<{ title: string; children: ReactNode }>) {
   return (
-    <SurfaceCard gap={10}>
+    <SurfaceCard gap={8}>
       <Text fontSize={13.5} fontWeight="700" color="$color" role="heading">
         {title}
       </Text>
@@ -49,7 +49,7 @@ export function GigFacts({ job }: Readonly<{ job: GigJob }>) {
   const where = [job.location, gigPlaceText(job)].filter(Boolean).join(', ');
 
   return (
-    <YStack gap={14}>
+    <YStack gap={12}>
       <SurfaceCard>
         <XStack flexWrap="wrap" rowGap={16}>
           <Fact
@@ -68,7 +68,7 @@ export function GigFacts({ job }: Readonly<{ job: GigJob }>) {
             <XStack
               key={role}
               paddingHorizontal={12}
-              paddingVertical={6}
+              paddingVertical={8}
               borderRadius={999}
               backgroundColor="$soft"
             >

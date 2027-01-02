@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { BadgeArt } from '@/components/badges/BadgeArt';
@@ -9,45 +10,67 @@ import type { UserBadge } from '@/hooks/usePublicProfile';
 import { formatDate } from '@/utils/date-format';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { RiseItem } from '@/animations/RiseItem';
 
-/** Badge grid with a details sheet — RN twin of mWeb's PublicProfileBadges. */
+/** Badges folded to one row ("6 unlocked"); tapping it shows them all, with a
+ * details sheet — RN twin of mWeb's PublicProfileBadges. */
 export function PublicProfileBadges({ badges }: Readonly<{ badges: UserBadge[] }>) {
   const { t } = useTranslation();
-  const { accent, color } = useThemeColors();
+  const { accent, color, muted } = useThemeColors();
   const [active, setActive] = useState<UserBadge | null>(null);
+  const [open, setOpen] = useState(false);
   if (badges.length === 0) return null;
+  const unlocked = t('mweb.badges.unlockedCount', { vars: { unlocked: badges.length } });
 
   return (
     <SurfaceCard testID="public-profile-badges" gap={12}>
-      <XStack alignItems="baseline" gap={6}>
-        <Text accessibilityRole="header" fontSize={17} fontWeight="600" color="$color">
-          Badges
-        </Text>
-        <Text fontSize={12} fontWeight="500" color="$muted">
-          ({badges.length})
-        </Text>
+      <XStack
+        testID="public-profile-badges-toggle"
+        role="button"
+        tabIndex={0}
+        aria-label={`${t('mweb.profile.badges')}, ${unlocked}`}
+        aria-expanded={open}
+        onPress={() => setOpen((value) => !value)}
+        minHeight={44}
+        alignItems="center"
+        gap={12}
+        pressStyle={PRESS_STYLE.control}
+      >
+        <MaterialIcons name="workspace-premium" size={24} color={accent} />
+        <YStack flex={1}>
+          <Text accessibilityRole="header" fontSize={16} fontWeight="600" color="$color">
+            {t('mweb.profile.badges')}
+          </Text>
+          <Text fontSize={12} fontWeight="500" color="$muted">
+            {unlocked}
+          </Text>
+        </YStack>
+        <MaterialIcons name={open ? 'expand-more' : 'chevron-right'} size={22} color={muted} />
       </XStack>
-      <XStack flexWrap="wrap" gap={12}>
-        {badges.map((item) => (
-          <YStack
-            key={item.id}
-            testID={`badge-${item.id}`}
-            role="button"
-            tabIndex={0}
-            aria-label={item.badge?.title ?? 'Badge'}
-            onPress={() => setActive(item)}
-            width={72}
-            alignItems="center"
-            gap={4}
-            pressStyle={PRESS_STYLE.control}
-          >
-            <BadgeArt uri={item.badge?.image_url} width={56} iconColor={accent} />
-            <Text fontSize={13} fontWeight="600" color="$color" numberOfLines={1}>
-              {item.badge?.title}
-            </Text>
-          </YStack>
-        ))}
-      </XStack>
+      {open ? (
+        <XStack flexWrap="wrap" gap={12}>
+          {badges.map((item, index) => (
+            <RiseItem key={item.id} index={index}>
+              <YStack
+                testID={`badge-${item.id}`}
+                role="button"
+                tabIndex={0}
+                aria-label={item.badge?.title ?? 'Badge'}
+                onPress={() => setActive(item)}
+                width={72}
+                alignItems="center"
+                gap={4}
+                pressStyle={PRESS_STYLE.control}
+              >
+                <BadgeArt uri={item.badge?.image_url} width={56} iconColor={accent} />
+                <Text fontSize={13} fontWeight="600" color="$color" numberOfLines={1}>
+                  {item.badge?.title}
+                </Text>
+              </YStack>
+            </RiseItem>
+          ))}
+        </XStack>
+      ) : null}
 
       {/* On DuncitDialog because `badge.description` is server free text: the
           sheet had no height cap and no scroller, so a long citation pushed the
@@ -78,7 +101,7 @@ export function PublicProfileBadges({ badges }: Readonly<{ badges: UserBadge[] }
           </XStack>
         }
       >
-        <YStack gap={10} alignItems="center">
+        <YStack gap={8} alignItems="center">
           <BadgeArt uri={active?.badge?.image_url} width={72} iconColor={accent} />
           {active?.badge?.description ? (
             <Text fontSize={13} color="$muted" textAlign="center">

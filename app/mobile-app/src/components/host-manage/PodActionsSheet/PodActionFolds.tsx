@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { YStack } from 'tamagui';
 
 import { Accordion } from '@/components/details/Accordion';
 import { ActionRow } from '@/components/host-manage/ActionRow';
@@ -29,7 +30,7 @@ export function PodActionFolds({
   onCopyFeedback,
 }: Readonly<PodActionsSheetProps>) {
   const { t } = useTranslation();
-  const { danger, primary, warning } = useThemeColors();
+  const { danger, primary } = useThemeColors();
   const [linksOpen, setLinksOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
 
@@ -46,6 +47,7 @@ export function PodActionFolds({
       {/* A pod the venue refused never sold a seat: no media, no ratings. */}
       {venueRejected ? null : (
         <Accordion
+          flat
           testID="pod-action-links"
           icon="ios-share"
           title={t('mweb.podMedia.uploadPodMedia')}
@@ -64,7 +66,11 @@ export function PodActionFolds({
           />
         </Accordion>
       )}
+      {venueRejected ? null : (
+        <YStack height={1} marginHorizontal={16} backgroundColor="$borderColor" />
+      )}
       <Accordion
+        flat
         testID="pod-action-more"
         icon="more-horiz"
         title={t('mweb.createPod.moreOptions')}
@@ -93,7 +99,7 @@ export function PodActionFolds({
             testID="pod-action-request-change"
             icon="swap-horiz"
             label={requestChange}
-            tint={warning}
+            tint={primary}
             enabled={canAmend}
             reason={amendClosed}
             onPress={onRequestChange}

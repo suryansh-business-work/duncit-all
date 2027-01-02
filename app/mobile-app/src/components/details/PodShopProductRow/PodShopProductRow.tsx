@@ -6,6 +6,8 @@ import { CartQuantityControl } from '@/components/cart/CartQuantityControl';
 import { cartControlLabels } from '@/components/cart/cartControlLabels';
 import { useCartControlNotice } from '@/hooks/useCartControlNotice';
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { formatRupees } from '@/utils/product-specs';
+import { podShopRowText } from '@duncit/utils';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
@@ -21,6 +23,7 @@ export function PodShopProductRow({
   onInfo,
   readOnly,
   isExpired = false,
+  comingSoon = false,
 }: Readonly<{
   product: Product;
   quantity: number;
@@ -29,6 +32,8 @@ export function PodShopProductRow({
   readOnly?: boolean;
   /** The pod is over: the product and its price, with no stock left to report. */
   isExpired?: boolean;
+  /** View only until ordering opens: nothing more can be picked, what is picked can come out. */
+  comingSoon?: boolean;
 }>) {
   const { t } = useTranslation();
   const { muted } = useThemeColors();
@@ -43,7 +48,7 @@ export function PodShopProductRow({
   const lineTotal = unitCost * quantity;
   const priceLabel = selected ? `+₹${lineTotal}` : `₹${unitCost}`;
   // Nothing to add from a sold-out row; a row already in the cart keeps its pill.
-  const canBuy = !readOnly && (quantity > 0 || maxQuantity > 0);
+  const canBuy = !readOnly && (comingSoon ? quantity > 0 : quantity > 0 || maxQuantity > 0);
   return (
     <ProductRowShell testID={`pod-shop-row-${product.product_id}`} selected={selected}>
       <ProductThumb image={image} />
@@ -56,11 +61,26 @@ export function PodShopProductRow({
             Available {maxQuantity}
           </Text>
         )}
+        {!isExpired && product.pod_shop_terms ? (
+          <Text testID={`pod-shop-terms-${product.product_id}`} fontSize={12} color="$muted">
+            {podShopRowText(product.pod_shop_terms, { t, formatPrice: formatRupees })}
+          </Text>
+        ) : null}
+        {comingSoon && !readOnly ? (
+          <Text
+            testID={`pod-shop-soon-${product.product_id}`}
+            fontSize={12}
+            fontWeight="700"
+            color="$color"
+          >
+            {t('mweb.shop.comingSoon')}
+          </Text>
+        ) : null}
         {canBuy ? (
-          <XStack marginTop={6}>
+          <XStack marginTop={8}>
             <CartQuantityControl
               quantity={quantity}
-              max={maxQuantity}
+              max={comingSoon ? quantity : maxQuantity}
               labels={labels}
               size="sm"
               onChange={(next) => onUpdate(product.product_id, next)}

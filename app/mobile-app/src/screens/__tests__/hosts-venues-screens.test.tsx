@@ -64,6 +64,10 @@ describe('HostsVenuesScreen', () => {
 
   it('lists hosts, switches to venues, and opens both detail screens', () => {
     renderWithProviders(<HostsVenuesScreen />);
+    expect(screen.getByText('Hosts 1')).toBeOnTheScreen();
+    expect(screen.getByText('Venues 1')).toBeOnTheScreen();
+    expect(screen.getByTestId('hv-tab-hosts')).toHaveProp('aria-selected', true);
+    expect(screen.getByTestId('hosts-list')).toBeOnTheScreen();
     expect(hvBase.statusFor).toHaveBeenCalledWith('h1');
     expect(screen.getByTestId('host-follow-h1')).toHaveProp('aria-label', 'Follow');
     fireEvent.press(screen.getByTestId('host-follow-h1'));
@@ -77,6 +81,17 @@ describe('HostsVenuesScreen', () => {
     // the name block opens the venue.
     fireEvent.press(screen.getByRole('button', { name: 'Cafe' }));
     expect(mockNavigate).toHaveBeenCalledWith('VenueDetails', { venueId: 'v1' });
+  });
+
+  it('stacks the hosts on one card, ruled off from the second row on', () => {
+    mockedHV.mockReturnValue({
+      ...hvBase,
+      hosts: [...hvBase.hosts, { id: 'b', user_id: 'h2', full_name: 'Host Two', tags: [] }],
+    });
+    renderWithProviders(<HostsVenuesScreen />);
+    expect(screen.getAllByTestId('hosts-list')).toHaveLength(1);
+    expect(screen.getByTestId('host-card-h1')).toHaveStyle({ borderTopWidth: 0 });
+    expect(screen.getByTestId('host-card-h2')).toHaveStyle({ borderTopWidth: 1 });
   });
 
   it('shows the empty states for both tabs', () => {
@@ -145,6 +160,8 @@ describe('PublicProfileScreen', () => {
     });
     const { rerender } = renderWithProviders(<PublicProfileScreen />);
     expect(screen.getByText('Follow')).toBeOnTheScreen();
+    // The profile card's Follow spans the card.
+    expect(screen.getByTestId('public-profile-follow')).toHaveStyle({ alignSelf: 'stretch' });
     fireEvent.press(screen.getByTestId('public-profile-follow'));
     expect(toggle).toHaveBeenCalled();
 
@@ -159,6 +176,30 @@ describe('PublicProfileScreen', () => {
     rerender(<PublicProfileScreen />);
     expect(screen.getByText('Following')).toBeOnTheScreen();
     expect(screen.getByTestId('public-profile-follow')).toHaveProp('aria-disabled', true);
+  });
+
+  it('puts an open follow request on its own card and answers it', () => {
+    const answerRequest = jest.fn().mockResolvedValue(undefined);
+    mockedProfile.mockReturnValue({
+      user: { user_id: 'h1', full_name: 'Riya' },
+      isOwner: false,
+      badges: [],
+      posts: [],
+      stories: [],
+      canView: true,
+      followStatus: 'NONE',
+      followsViewer: false,
+      followBusy: false,
+      inboundRequestId: 'req-1',
+      answerBusy: false,
+      toggleFollow: jest.fn().mockResolvedValue(undefined),
+      answerRequest,
+      isLoading: false,
+    });
+    renderWithProviders(<PublicProfileScreen />);
+    expect(screen.getByTestId('public-profile-inbound-request')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('follow-request-accept'));
+    expect(answerRequest).toHaveBeenCalledWith(true);
   });
 
   it('renders a non-owner profile without the edit action (and no route params)', () => {

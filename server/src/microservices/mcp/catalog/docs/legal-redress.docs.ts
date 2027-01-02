@@ -44,6 +44,10 @@ export const LEGAL_REDRESS_DOCS: FieldDocs = {
   'QUERY:legalInfo': { summary: 'The company details duncit.com and the apps publish. Blank means Legal has not filled it in.' },
   'MUTATION:saveLegalInfo': { summary: `Publishes the company details on duncit.com and in the apps. ${LEGAL_STAFF}`, args: ENTITY_INPUT },
   'MUTATION:saveGrievanceOfficer': { summary: `Publishes Duncit's Grievance Officer. ${LEGAL_STAFF}`, args: OFFICER_INPUT },
+  'MUTATION:saveDarkPatternAudit': {
+    summary: `Records Duncit's yearly dark-pattern self-audit; the member apps show its certificate for a year. Only record an audit a person really did. ${LEGAL_STAFF}`,
+    args: { input: 'audited_on (yyyy-MM-dd, not in the future) and certified_by (name and designation of who signs it).' },
+  },
   'QUERY:grievanceTicketsTable': { summary: `Duncit's grievances (GRV-…). Never holds pet-store complaints. ${LEGAL_STAFF}`, args: { query: TABLE } },
   'QUERY:grievanceTicket': { summary: `One Duncit grievance with its history. ${LEGAL_STAFF}`, args: { id: 'An id from legal_grievance_tickets_table, not the GRV number.' } },
   'QUERY:grievanceStats': { summary: `How many Duncit grievances stand at each status, and how many are past the time limit. ${LEGAL_STAFF}` },

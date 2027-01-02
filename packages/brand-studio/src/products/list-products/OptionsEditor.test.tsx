@@ -72,3 +72,21 @@ describe('OptionsEditor', () => {
     expect(screen.getAllByRole('button', { name: 'Remove option' })).toHaveLength(1);
   });
 });
+
+describe('OptionsEditor on a phone', () => {
+  it('folds into one row that says what the product varies by', () => {
+    const apiRef: { current: ProductFormApi | null } = { current: null };
+    renderWithProviders(
+      <ProductFormHarness
+        apiRef={apiRef}
+        defaultValues={{ options: [{ name: 'Flavour', values: ['Chicken', 'Lamb'] }] }}
+        renderFields={({ control }) => <OptionsEditor control={control} phone />}
+      />,
+    );
+
+    const row = screen.getByRole('button', { name: /Flavour: Chicken, Lamb/ });
+    expect(row.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(row);
+    expect(row.getAttribute('aria-expanded')).toBe('true');
+  });
+});

@@ -118,6 +118,8 @@ function CloseView({ venueId, shift, setShift }: Readonly<ViewProps>) {
               label={t('venueSmartPos.close.note')}
               maxLength={NOTE_MAX}
             />
+            {/* The figures so far, shareable before the drawer is closed. */}
+            <ShareShift shift={shift} testID="pos-close-share" soft />
           </YStack>
         )}
       </PosScroll>
@@ -125,7 +127,7 @@ function CloseView({ venueId, shift, setShift }: Readonly<ViewProps>) {
         <ErrorLine testID="pos-close-error" message={write.error} />
         {closed ? (
           <>
-            <ShareShift shift={shift} testID="pos-close-share" />
+            <ShareShift shift={shift} testID="pos-close-share" soft />
             <DuncitButton
               testID="pos-close-done"
               label={t('venueSmartPos.common.done')}

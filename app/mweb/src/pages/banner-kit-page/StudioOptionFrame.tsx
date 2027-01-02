@@ -8,6 +8,7 @@ import { useTranslation } from '../../i18n/useTranslation';
 import VenuePageFrame from '../venue-manage-page/VenuePageFrame';
 import { MY_VENUES_SWITCHER } from '../venue-manage-page/queries';
 import type { BannerKitEntity } from './banner-kit-form';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface Props {
   entity: BannerKitEntity;
@@ -35,7 +36,7 @@ export default function StudioOptionFrame({ entity, titleKey, hintKey, testId, c
 
   if (entity === 'HOST') {
     return (
-      <Stack spacing={2.5} sx={{ p: 2, maxWidth: 760, mx: 'auto', width: '100%' }} data-testid={testId}>
+      <Stack spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }} data-testid={testId}>
         <StudioPageHeader icon={<ImageRoundedIcon fontSize="small" />} title={t(titleKey)} />
         <Typography variant="body2" sx={HINT_SX}>
           {t(hintKey)}
@@ -56,7 +57,7 @@ export default function StudioOptionFrame({ entity, titleKey, hintKey, testId, c
       noVenuesMessage={t('mweb.venueSettingsPage.noVenues')}
     >
       {venue && (
-        <Stack spacing={2} data-testid={testId}>
+        <Stack spacing={2} data-testid={testId} sx={RISE_CHILDREN_SX}>
           <Typography variant="body2" sx={HINT_SX}>
             {t(hintKey)}
           </Typography>

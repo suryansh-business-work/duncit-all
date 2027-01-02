@@ -27,7 +27,7 @@ export default function ClubOption({ club, place, ...optionProps }: Readonly<Pro
       {...optionProps}
       aria-label={ariaLabel}
       data-testid={`create-pod-club-option-${club.id}`}
-      sx={{ display: 'flex', alignItems: 'center', gap: 0.75, minWidth: 0 }}
+      sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 0 }}
     >
       <Typography variant="body2" noWrap sx={{ minWidth: 0 }}>
         {club.club_name}

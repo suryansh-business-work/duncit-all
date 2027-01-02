@@ -50,12 +50,12 @@ export default function NotifyCard({ email, subscribed }: Readonly<Props>) {
   if (isOnList) {
     return (
       <Card data-testid="membership-notify-done" sx={{ p: 2 }}>
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
+        <Stack spacing={1.5} sx={{ alignItems: 'center', textAlign: 'center' }}>
           <Box sx={DONE_DISC_SX}>
             <MarkEmailReadIcon />
           </Box>
           <Box sx={{ minWidth: 0 }}>
-            <Typography variant="body2" sx={{ fontWeight: 600 }}>
+            <Typography component="h2" sx={{ fontSize: '1.0625rem', fontWeight: 600 }}>
               {t('mweb.membership.notifyDone')}
             </Typography>
             <Typography variant="body2" sx={{ color: 'text.secondary' }}>

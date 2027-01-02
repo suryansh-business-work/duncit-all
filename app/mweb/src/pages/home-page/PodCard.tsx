@@ -1,3 +1,4 @@
+import { radii } from '@duncit/auth-tokens';
 import { podCoverHeight } from '@duncit/utils';
 import { Box, Card } from '@mui/material';
 import CategoryPill from '../../components/CategoryPill';
@@ -59,7 +60,7 @@ export default function PodCard({ pod, onOpen, categoryLabel, categoryIcon, show
           height: CARD_HEIGHT,
           p: 0,
           border: 0,
-          borderRadius: AIRY.radius,
+          borderRadius: `${radii.xs}px`,
           display: 'flex',
           flexDirection: 'column',
           cursor: 'pointer',

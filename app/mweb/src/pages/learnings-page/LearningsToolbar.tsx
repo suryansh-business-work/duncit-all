@@ -12,6 +12,7 @@ import { useTranslation } from '../../i18n/useTranslation';
 import SearchPillField from '../pod-list/SearchPillField';
 import LearningsFilterSheet from './LearningsFilterSheet';
 import type { LearningTopic } from './queries';
+import { AIRY } from '../../components/ui-standard/layout';
 
 interface Props {
   filters: TutorialFilters;
@@ -34,7 +35,7 @@ const HEADER_BUTTON_SX = {
 const TOPICS_SX = {
   display: 'flex',
   gap: 1,
-  mx: -2,
+  mx: -AIRY.gutter,
   px: 2,
   my: -0.5,
   py: 0.5,
@@ -83,7 +84,7 @@ export default function LearningsToolbar({ filters, topics, onChange }: Readonly
         variant={selected ? 'filled' : 'outlined'}
         aria-pressed={selected}
         onClick={() => onChange({ topic: key, focus: '' })}
-        sx={{ flexShrink: 0, height: 36, px: 0.75 }}
+        sx={{ flexShrink: 0, height: 36, px: 1 }}
       />
     );
   };

@@ -69,7 +69,7 @@ export interface StatCardProps {
   skeletonProps?: SkeletonProps;
   /** Default 'outlined'. */
   cardVariant?: 'outlined' | 'elevation';
-  /** Extra sx for the `default` layout's header row (e.g. { mb: 0.75 }). */
+  /** Extra sx for the `default` layout's header row (e.g. { mb: 1 }). */
   headerSx?: SxProps<Theme>;
   /** Card sx (flex sizing, minWidth, borderRadius, height). */
   sx?: SxProps<Theme>;

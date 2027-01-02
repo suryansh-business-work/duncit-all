@@ -1,6 +1,7 @@
 import { MAX_CO_HOSTS, MIN_CO_HOSTS, MIN_PAX_CEILING, MIN_PAX_FLOOR } from '@modules/pods/category/category.model';
 import { POD_AMOUNT_MAX, POD_AMOUNT_MIN } from '@modules/pods/pod/pod.validation';
 import type { ArgDoc, FieldDocs } from '../field-docs';
+import { hostVenueArgs } from './host-venue.docs';
 
 /** Pods, pod ideas, drafts, plans, categories, interviews, tickets and referrals: the writes. */
 
@@ -101,6 +102,7 @@ const CREATE_INPUT: Record<string, string | ArgDoc> = {
   'input.co_host_user_ids[]': 'A user id from pods_co_host_candidates. Invited as PENDING; they co-host only after accepting.',
   'input.venue_offer': "An offer to book a venue window instead of a slot. The server prices it; another partner's venue then accepts, declines or counters, and the pod stays offline until it accepts.",
   'input.partner_request_id': 'The Pod Request whose confirmed slot this pod books. Only on pods_create_partner_pod; ignored by pods_create_pod.',
+  ...hostVenueArgs('input.host_venue', 'Only for a host creating their own pod (pods_create_partner_pod or a draft published as one); refused otherwise. An external venue, one Duncit has not onboarded: send no venue_id, slot or offer.'),
   ...prefixed('input.', POD_FIELDS),
 };
 
@@ -186,14 +188,23 @@ const COMPANIONS: Record<string, string> = {
 };
 
 export const POD_WRITE_DOCS: FieldDocs = {
+  'MUTATION:clubAdminCreatePod': {
+    args: { 'input.host_venue': 'Refused here: only a host adds an external venue, on their own pod.' },
+  },
+  'MUTATION:hostResubmitPod': {
+    args: hostVenueArgs(
+      'input.host_venue',
+      'An external venue to send to Duncit\'s review: corrected details, or a switch to one. Send no venue_id, slot or offer. Left out, a pod already at an external venue sends the stored details again unless it books a Duncit venue or goes online.'
+    ),
+  },
   'MUTATION:createPod': {
     summary:
-      'Admin (SUPER_ADMIN, CITY_ADMIN or ZONAL_ADMIN): create a pod for any hosts and club. Checks the image, content rules, a future start, price 0-1999 incl. GST, venue cost against payout, the venue minimum business and the activity minimum spots. Books or requests the venue slot or offer, reserves products, claims Loyalty commission offers and writes a CREATE row in the pod history. Hosts join as attendees and co-hosts are invited. Not held to the Minimum Advance Days.',
+      'Admin (SUPER_ADMIN, CITY_ADMIN or ZONAL_ADMIN): create a pod for any hosts and club. Checks the image, content rules, a future start, price 0-1999 incl. GST, venue cost against payout, the venue minimum business and the activity minimum spots. Books or requests the venue slot or offer, reserves products, claims Loyalty commission offers and writes a CREATE row in the pod history. Hosts join as attendees and co-hosts are invited. Not held to the Minimum Advance Days. An external venue (input.host_venue) is refused here: only a host adds one, on their own pod.',
     args: CREATE_INPUT,
   },
   'MUTATION:createPartnerPod': {
     summary:
-      "An active host creates their own pod: they become its only host and first attendee (pod_hosts_id and pod_attendees are overwritten). Same checks as pods_create_pod, plus the host's Minimum Advance Days (counted in the admin time zone) and, for a physical pod, an approved active venue: any venue with a slot or offer, else one the host owns. Another partner's venue must accept before the pod goes online. Writes a CREATE history row.",
+      "An active host creates their own pod: they become its only host and first attendee (pod_hosts_id and pod_attendees are overwritten). Same checks as pods_create_pod, plus the host's Minimum Advance Days (counted in the admin time zone) and, for a physical pod, an approved active venue: any venue with a slot or offer, else one the host owns. Another partner's venue must accept before the pod goes online. Instead of a venue the host may give an external one (input.host_venue): the pod stays off sale until Duncit approves it and is charged the external-venue commission, offered only while pods_host_venue_options says own_venue_enabled. Writes a CREATE history row.",
     args: CREATE_INPUT,
   },
   'MUTATION:updatePod': {

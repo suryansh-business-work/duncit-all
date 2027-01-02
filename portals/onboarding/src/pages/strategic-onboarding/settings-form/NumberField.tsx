@@ -8,10 +8,12 @@ interface Props {
   label: string;
   limits: Readonly<{ min: number; max: number }>;
   testId: string;
+  /** What the number sets, shown while it has no error. */
+  hint?: string;
 }
 
 /** A whole number of the settings form. An emptied box is "not a number", which the schema refuses with its own message. */
-export default function NumberField({ control, name, label, limits, testId }: Readonly<Props>) {
+export default function NumberField({ control, name, label, limits, testId, hint }: Readonly<Props>) {
   return (
     <Controller
       control={control}
@@ -26,7 +28,7 @@ export default function NumberField({ control, name, label, limits, testId }: Re
           value={Number.isNaN(value) ? '' : value}
           onChange={(event) => onChange(event.target.value === '' ? Number.NaN : Number(event.target.value))}
           error={Boolean(error)}
-          helperText={error?.message}
+          helperText={error?.message ?? hint}
           slotProps={{ htmlInput: { ...limits, step: 1, 'data-testid': testId } }}
         />
       )}

@@ -13,7 +13,7 @@ export function ChatClosedNotice() {
       testID="chat-closed-notice"
       alignItems="center"
       justifyContent="center"
-      gap={6}
+      gap={8}
       paddingHorizontal={12}
       paddingVertical={16}
       backgroundColor="$surface"

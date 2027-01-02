@@ -108,7 +108,7 @@ export function PodDeleteDialog({ podId, podTitle, onClose, onDeleted }: Readonl
               maxHeight="86%"
               backgroundColor="$background"
               borderRadius={28}
-              padding={18}
+              padding={16}
             >
               <ModalSafeArea edges={[]} style={SHEET_SAFE_AREA}>
                 <Text
@@ -124,7 +124,7 @@ export function PodDeleteDialog({ podId, podTitle, onClose, onDeleted }: Readonl
                   You're cancelling "{podTitle}". This can't be undone.
                 </Text>
                 <ScrollView showsVerticalScrollIndicator={false}>
-                  <YStack gap={10} paddingBottom={6}>
+                  <YStack gap={8} paddingBottom={8}>
                     {impact ? (
                       <ImpactSummary impact={impact} />
                     ) : (

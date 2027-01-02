@@ -89,16 +89,16 @@ describe('AdminClubRow', () => {
   it('shows the four figures', () => {
     mount(clubOf());
     expect(screen.getByTestId('club-followers')).toHaveTextContent(
-      `clubAdmin.clubs.followers${formatCount(1200)}`,
+      `${formatCount(1200)}clubAdmin.clubs.followers`,
     );
     expect(screen.getByTestId('club-pods')).toHaveTextContent(
-      `clubAdmin.clubs.pods${formatCount(14)}`,
+      `${formatCount(14)}clubAdmin.clubs.pods`,
     );
     expect(screen.getByTestId('club-upcoming')).toHaveTextContent(
-      `clubAdmin.clubs.upcoming${formatCount(3)}`,
+      `${formatCount(3)}clubAdmin.clubs.upcoming`,
     );
     expect(screen.getByTestId('club-venues')).toHaveTextContent(
-      `clubAdmin.clubs.venues${formatCount(5)}`,
+      `${formatCount(5)}clubAdmin.clubs.venues`,
     );
   });
 
@@ -154,9 +154,9 @@ describe('YourClubsSection', () => {
     return handlers;
   };
 
-  it('shows a row per club under the section title', () => {
+  it('shows a row per club, with no second section title', () => {
     mount(stateOf());
-    expect(screen.getByText('mweb.clubStudio.yourClubs')).toBeOnTheScreen();
+    expect(screen.queryByText('mweb.clubStudio.yourClubs')).toBeNull();
     expect(screen.getByTestId('club-studio-club-c1')).toBeOnTheScreen();
     expect(screen.getByTestId('club-studio-club-c2')).toBeOnTheScreen();
     expect(screen.queryByTestId('club-studio-clubs-empty')).toBeNull();
@@ -166,6 +166,7 @@ describe('YourClubsSection', () => {
     const { onQuery } = mount(stateOf(), 'smash');
     const box = screen.getByTestId('field-club-studio-clubs-search');
     expect(box.props.value).toBe('smash');
+    expect(box.props.placeholder).toBe('clubAdmin.clubs.search');
     fireEvent.changeText(box, 'rally');
     expect(onQuery).toHaveBeenCalledWith('rally');
   });

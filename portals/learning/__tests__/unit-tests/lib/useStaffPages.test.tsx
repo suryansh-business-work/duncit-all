@@ -1,7 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { ObservableQuery } from '@apollo/client';
 import { useApolloClient } from '@apollo/client/react';
 import { refreshLearningLists } from '../../../src/lib/cache';
+import { LEARNING_PORTAL_LOGGER } from '../../../src/lib/learning';
 import { STAFF_LEARNING_CARDS } from '../../../src/lib/queries';
 import { useStaffPages } from '../../../src/lib/useStaffPages';
 import { cardRow } from '../helpers/fixtures';
@@ -43,5 +45,21 @@ describe('useStaffPages', () => {
 
     await waitFor(() => expect(pagesAsked(sent)).toEqual([1, 2, 1, 2]));
     await waitFor(() => expect(ids()).toBe('a,b'));
+  });
+
+  it.each<[string, unknown]>([
+    ['an Error', new Error('link closed')],
+    ['a bare value', 'link closed'],
+  ])('keeps the first page and logs why when the next one is refused with %s', async (_kind, reason) => {
+    const fetchMore = vi.spyOn(ObservableQuery.prototype, 'fetchMore').mockRejectedValue(reason);
+    const warn = vi.spyOn(LEARNING_PORTAL_LOGGER, 'warn').mockImplementation(() => undefined);
+
+    renderScreen(<Pages />, { StaffLearningCards: TWO_PAGES });
+
+    await waitFor(() => expect(warn).toHaveBeenCalledWith('LearningPages', 'nextPage', { message: 'link closed' }));
+    expect(ids()).toBe('a');
+    expect(fetchMore).toHaveBeenCalledTimes(1);
+    fetchMore.mockRestore();
+    warn.mockRestore();
   });
 });

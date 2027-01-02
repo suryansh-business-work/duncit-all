@@ -41,7 +41,7 @@ export default function LivePodCard({ pod, alone, onOpen }: Readonly<Props>) {
         scrollSnapAlign: 'start',
       }}
     >
-      <PodThumb pod={pod} width={96} radius={12} />
+      <PodThumb pod={pod} width={96} />
       <Box sx={{ flex: 1, minWidth: 0 }}>
         <Stack direction="row" spacing={1} sx={{ alignItems: 'center', color: 'success.main' }}>
           <Box aria-hidden sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: 'currentColor' }} />

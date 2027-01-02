@@ -207,6 +207,7 @@ export const hostRecord: HostDetail = {
   reviewer_notes: 'Police verification checked.',
   host_commission_pct: 12,
   host_commission_override: 12,
+  own_venue_commission_override: null,
   // GST is set: inside the price; the commission follows the venue's setting.
   venue_gst_inclusive: true,
   venue_commission_inclusive: null,

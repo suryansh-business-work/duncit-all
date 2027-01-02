@@ -45,7 +45,7 @@ export function VenueDuncitRatingCard({
     <SurfaceCard gap={12} testID="venue-duncit-rating">
       <SectionHeader title={t('venueFeedback.rating.title')} />
       {rating.count > 0 ? (
-        <XStack alignItems="center" gap={6}>
+        <XStack alignItems="center" gap={8}>
           <MaterialIcons name="star" size={22} color={warning} />
           <Text testID="venue-duncit-rating-average" fontSize={20} fontWeight="700" color="$color">
             {formatFoodRating(rating.average)}
@@ -63,7 +63,7 @@ export function VenueDuncitRatingCard({
         {t('venueFeedback.rating.about')}
       </Text>
       {rating.recent.length ? (
-        <YStack gap={10}>
+        <YStack gap={8}>
           <Text fontSize={14} fontWeight="600" color="$color">
             {t('venueFeedback.rating.recent')}
           </Text>

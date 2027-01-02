@@ -10,6 +10,7 @@ import type { DeskNoticeValue } from '@/components/brand-studio/DeskNotice';
 import { FieldErrorText } from '@/components/Field';
 import { FormTextField } from '@/components/FormTextField';
 import { PrimaryButton } from '@/components/PrimaryButton';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { BrandConsentPolicyDocument, SignBrandConsentDocument } from '@/graphql/brand-wizard';
 import type { WizardBrand } from '@/hooks/useBrandWizard';
 import { useDateFormat } from '@/hooks/useDateFormat';
@@ -54,7 +55,7 @@ function SignForm({ brand, say, onChanged }: Readonly<Omit<Props, 'locked'>>) {
     }
   });
   return (
-    <YStack gap={14}>
+    <YStack gap={12}>
       <Controller
         control={control}
         name="accepted"
@@ -67,7 +68,7 @@ function SignForm({ brand, say, onChanged }: Readonly<Omit<Props, 'locked'>>) {
               aria-checked={field.value}
               aria-label={t('partners.brandWizard.consent.acceptLabel')}
               onPress={() => field.onChange(!field.value)}
-              gap={10}
+              gap={8}
               minHeight={44}
               alignItems="center"
               pressStyle={PRESS_STYLE.row}
@@ -150,22 +151,16 @@ export function ConsentStep({ brand, locked, say, onChanged }: Readonly<Props>) 
       <Text fontSize={13} color="$muted">
         {t('partners.brandWizard.consent.intro')}
       </Text>
-      <Text role="heading" fontSize={16} fontWeight="700" color="$color">
-        {policy.title}
-      </Text>
-      <ScrollView
-        nestedScrollEnabled
-        maxHeight={320}
-        borderWidth={1}
-        borderColor="$borderColor"
-        borderRadius={14}
-        contentContainerStyle={{ padding: 14 }}
-        testID="brand-consent-policy"
-      >
-        <Text fontSize={14} lineHeight={22} color="$color">
-          {stripHtml(policy.content)}
+      <SurfaceCard gap={8}>
+        <Text role="heading" fontSize={16} fontWeight="700" color="$color">
+          {policy.title}
         </Text>
-      </ScrollView>
+        <ScrollView nestedScrollEnabled maxHeight={320} testID="brand-consent-policy">
+          <Text fontSize={14} lineHeight={22} color="$color">
+            {stripHtml(policy.content)}
+          </Text>
+        </ScrollView>
+      </SurfaceCard>
       {signedCurrent ? (
         <WizardNote
           tone="success"

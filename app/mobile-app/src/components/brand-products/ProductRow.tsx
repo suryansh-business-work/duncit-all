@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { isLowStock } from '@duncit/forms/schemas';
 import { formatINR } from '@duncit/utils';
@@ -39,12 +40,12 @@ export function ProductRow({
   const image = product.image_url || product.images[0];
   return (
     <YStack
-      gap={10}
+      gap={8}
       paddingHorizontal={16}
-      paddingVertical={14}
+      paddingVertical={12}
       testID={`product-row-${product.id}`}
     >
-      <XStack alignItems="center" gap={10}>
+      <XStack alignItems="center" gap={8}>
         <XStack
           flex={1}
           minWidth={0}
@@ -60,7 +61,7 @@ export function ProductRow({
           <YStack
             width={THUMB}
             height={THUMB}
-            borderRadius="$3"
+            borderRadius={radii.xs}
             overflow="hidden"
             backgroundColor="$soft"
             alignItems="center"
@@ -90,7 +91,7 @@ export function ProductRow({
           role="button"
           aria-label={`${t('partners.listProductsPage.productActions')}, ${name}`}
           tabIndex={0}
-          padding={11}
+          padding={12}
           onPress={onMenu}
           pressStyle={PRESS_STYLE.row}
           testID={`product-menu-${product.id}`}
@@ -101,7 +102,7 @@ export function ProductRow({
       <XStack gap={8} flexWrap="wrap" alignItems="center">
         <ListingStateChip product={product} />
         <DeletionChip request={request} />
-        <Text fontSize={14} fontWeight="700" color="$color">
+        <Text marginLeft="auto" fontSize={14} fontWeight="700" color="$color">
           {formatINR(product.unit_cost)}
         </Text>
       </XStack>

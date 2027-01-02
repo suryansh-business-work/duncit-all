@@ -24,6 +24,7 @@ describe('Starting a dine-in bill', () => {
     for (let i = 0; i < 3; i += 1) fireEvent.click(more);
     fireEvent.click(less);
     expect(screen.getByTestId('pos-new-guests-count').textContent).toBe('3');
+    expect(getComputedStyle(screen.getByTestId('pos-new-guests-row')).justifyContent).toBe('space-between');
     fireEvent.mouseDown(await screen.findByLabelText('Table'));
     const listbox = await screen.findByRole('listbox');
     expect(within(listbox).getAllByRole('option').map((option) => option.textContent)).toEqual(['No table', 'T1 · Ground · 4 seats · Free', 'T2 · 2 seats · Occupied']);
@@ -125,6 +126,7 @@ describe('Ringing up a bill', () => {
     await tapDish('d-coffee');
     const dialog = await screen.findByTestId('dish-pick-dialog');
     expect(within(dialog).getByText('Choose for Cold coffee')).toBeTruthy();
+    expect(within(dialog).getByTestId('dish-pick-dialog-subtitle').textContent).toBe('₹120');
     expect(within(dialog).getByText('Milk · Required')).toBeTruthy();
     expect(within(dialog).getByText('Extras · Choose any')).toBeTruthy();
     fireEvent.click(within(dialog).getByTestId('dish-pick-submit'));

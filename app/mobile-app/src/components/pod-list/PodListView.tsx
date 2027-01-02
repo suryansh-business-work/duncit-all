@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { FlatList, useWindowDimensions, type ListRenderItemInfo } from 'react-native';
 import { YStack } from 'tamagui';
 
+import { spacing } from '@duncit/auth-tokens';
 import {
   buildFeedRows,
   buildOffsets,
@@ -24,8 +25,8 @@ import { useTranslation } from '@/hooks/useTranslation';
 
 const POD_HEIGHT = POD_CARD_HEIGHT;
 const AD_HEIGHT = 120;
-const GAP = 16;
-const LEAD = 16;
+const GAP = spacing.lg;
+const LEAD = spacing.lg;
 const AD_EVERY = 4;
 /** Stable default so an ad-less list does not rebuild its rows every render. */
 const NO_ADS: ActiveAd[] = [];
@@ -122,7 +123,7 @@ export function PodListView({
   const renderRow = ({ item: row }: ListRenderItemInfo<PodFeedRow>) => {
     if (isAdRow(row)) {
       return (
-        <YStack paddingHorizontal={16} height={AD_HEIGHT}>
+        <YStack paddingHorizontal={spacing.screen} height={AD_HEIGHT}>
           <AdCard ad={row.ad} variant="banner" />
         </YStack>
       );
@@ -130,10 +131,10 @@ export function PodListView({
     const pod = row.items[0];
     if (!pod) return null;
     return (
-      <YStack paddingHorizontal={16} height={POD_HEIGHT}>
+      <YStack paddingHorizontal={spacing.screen} height={POD_HEIGHT}>
         <PodCard
           pod={pod}
-          width={width - 32}
+          width={width - spacing.screen * 2}
           onPress={() => openPod(pod.club_slug, pod.pod_id, pod.id)}
         />
       </YStack>

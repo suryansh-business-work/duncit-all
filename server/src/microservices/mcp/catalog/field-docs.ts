@@ -1,16 +1,19 @@
 import { AI_LIMIT_DOCS } from './docs/ai-limits.docs';
 import { AUDIENCE_CONTACT_DOCS } from './docs/audience-contacts.docs';
 import { CLICKSTREAM_DOCS } from './docs/clickstream.docs';
+import { BRANDING_DOCS } from './docs/branding.docs';
 import { CAMPAIGN_APP_DOCS } from './docs/campaigns-app.docs';
 import { CAMPAIGN_SOCIAL_DOCS } from './docs/campaigns-social.docs';
 import { CAMPAIGN_WHATSAPP_DOCS } from './docs/campaigns-whatsapp.docs';
 import { CAMPAIGN_DOCS } from './docs/campaigns.docs';
 import { COMMISSION_OFFER_DOCS } from './docs/commission-offers.docs';
+import { TIMED_OFFER_DOCS } from './docs/timed-offers.docs';
 import { COIN_PAYOUT_CONVERSION_DOCS } from './docs/coin-payout-conversions.docs';
 import { COMPETITOR_DOCS } from './docs/competitors.docs';
 import { CRM_LEAD_FUNNEL_DOCS } from './docs/crm-lead-funnel.docs';
 import { CRM_LEADS_DASHBOARD_DOCS } from './docs/crm-leads-dashboard.docs';
 import { HOST_MONEY_DOCS } from './docs/host-money.docs';
+import { HOST_VENUE_DOCS } from './docs/host-venue.docs';
 import { MARKETING_ALERT_DOCS } from './docs/marketing-alerts.docs';
 import { MOBILE_APP_DOCS } from './docs/mobile-apps.docs';
 import { OPENAI_MODEL_DOCS } from './docs/openai-models.docs';
@@ -44,7 +47,9 @@ import { LEARNING_ASK_DOCS } from './docs/learning-ask.docs';
 import { LEARNING_DOCS } from './docs/learning.docs';
 import { MARKETING_CONSENT_DOCS } from './docs/marketing-consent.docs';
 import { LEGAL_REDRESS_DOCS } from './docs/legal-redress.docs';
+import { POD_SHOP_POLICY_DOCS } from './docs/pod-shop-policy.docs';
 import { META_ADS_DOCS } from './docs/meta-ads.docs';
+import { SUPPORT_ITEM_DOCS } from './docs/support-items.docs';
 import type { JsonSchema, ToolInputSchema } from './json-schema';
 import type { OperationKind } from './risk';
 
@@ -66,8 +71,11 @@ export interface ArgDoc {
   text?: string;
   minimum?: number;
   maximum?: number;
+  /** 0 on a required text means an empty string is a value: it is not refused as blank. */
   minLength?: number;
   maxLength?: number;
+  /** The values the server accepts, where GraphQL types the argument as plain text. */
+  enum?: string[];
 }
 
 export interface FieldDoc {
@@ -84,16 +92,19 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
   Object.entries({
     ...AI_LIMIT_DOCS,
     ...AUDIENCE_CONTACT_DOCS,
+    ...BRANDING_DOCS,
     ...CAMPAIGN_DOCS,
     ...CAMPAIGN_WHATSAPP_DOCS,
     ...CAMPAIGN_APP_DOCS,
     ...CAMPAIGN_SOCIAL_DOCS,
     ...COMMISSION_OFFER_DOCS,
+    ...TIMED_OFFER_DOCS,
     ...COIN_PAYOUT_CONVERSION_DOCS,
     ...COMPETITOR_DOCS,
     ...CRM_LEAD_FUNNEL_DOCS,
     ...CRM_LEADS_DASHBOARD_DOCS,
     ...HOST_MONEY_DOCS,
+    ...HOST_VENUE_DOCS,
     ...MARKETING_ALERT_DOCS,
     ...MARKETING_CONSENT_DOCS,
     ...MOBILE_APP_DOCS,
@@ -112,6 +123,7 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...SOCIAL_POST_INSIGHTS_DOCS,
     ...SOCIAL_BOOST_DOCS,
     ...META_ADS_DOCS,
+    ...SUPPORT_ITEM_DOCS,
     ...UPLOAD_PART_DOCS,
     ...WORKFLOW_DOCS,
     ...CLICKSTREAM_DOCS,
@@ -129,6 +141,7 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...LEARNING_ASK_DOCS,
     ...LEARNING_DOCS,
     ...LEGAL_REDRESS_DOCS,
+    ...POD_SHOP_POLICY_DOCS,
   })
 );
 

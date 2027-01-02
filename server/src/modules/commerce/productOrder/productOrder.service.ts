@@ -30,6 +30,8 @@ import { notifyOrderStatus } from './productOrder.notify';
 import { notifyBrandsOfDeliveryIssue } from './productOrder.brandNotify';
 import type { ShipmentDocument } from '@modules/commerce/shiprocket/shiprocket.shipment';
 import { roundAmount as round2 } from '@utils/money';
+import { brandPolicyOf } from '@modules/commerce/podShopPolicy/podShopPolicy.lookup';
+import { effectiveReturnDays } from '@modules/commerce/podShopPolicy/podShopPolicy.rules';
 
 const newOrderNo = () =>
   `ord_${Date.now().toString(36)}${crypto.randomBytes(4).toString('hex')}`;
@@ -269,8 +271,10 @@ async function buildLineItem(line: any, petStore: boolean, session?: ClientSessi
     length_cm: Number(variant?.length_cm || (product as any)?.length_cm || 0),
     breadth_cm: Number(variant?.breadth_cm || (product as any)?.breadth_cm || 0),
     height_cm: Number(variant?.height_cm || (product as any)?.height_cm || 0),
-    // The return policy the buyer bought under; the pet store runs its own returns.
-    return_window_days: petStore ? 0 : Math.max(0, Math.floor(Number(product?.get?.('return_window_days')) || 0)),
+    // The return policy the buyer bought under (the brand's rule, else the product's); the pet store runs its own returns.
+    return_window_days: petStore
+      ? 0
+      : effectiveReturnDays(product?.get?.('return_window_days'), await brandPolicyOf((product as { brand_id?: unknown } | null)?.brand_id, session)),
   };
 }
 

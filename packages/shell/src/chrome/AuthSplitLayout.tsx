@@ -102,7 +102,7 @@ export function AuthSplitLayout({
         <FormInner>
           <Stack
             direction="row"
-            spacing={1.25}
+            spacing={1.5}
             sx={{
               alignItems: "center",
               display: { xs: 'flex', md: 'none' },
@@ -122,7 +122,7 @@ export function AuthSplitLayout({
               sx={{ fontWeight: 700, letterSpacing: 0.3 }}
             />
           </Stack>
-          <Stack spacing={0.75} sx={{ mb: 3 }}>
+          <Stack spacing={1} sx={{ mb: 3 }}>
             <Typography variant="h4" sx={{ fontWeight: 700 }}>
               {title}
             </Typography>

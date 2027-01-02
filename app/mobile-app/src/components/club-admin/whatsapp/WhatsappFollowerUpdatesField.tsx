@@ -1,5 +1,5 @@
 import { Controller, useWatch, type Control } from 'react-hook-form';
-import { YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 import {
   CLUB_WA_FOLLOWER_MODES,
   type ClubWaSettingsFormInput,
@@ -10,7 +10,6 @@ import { FormTextField } from '@/components/FormTextField';
 import { ChipSelectField } from '@/components/create-pod';
 import { useTranslation } from '@/hooks/useTranslation';
 import { FOLLOWER_MODE_LABEL } from './clubWhatsapp.labels';
-import { WhatsappSubheading } from './WhatsappSection';
 
 interface Props {
   control: Control<ClubWaSettingsFormInput, unknown, ClubWaSettingsValues>;
@@ -25,11 +24,10 @@ export function WhatsappFollowerUpdatesField({ control }: Readonly<Props>) {
     label: t(FOLLOWER_MODE_LABEL[value]),
   }));
   return (
-    <YStack gap={10}>
-      <WhatsappSubheading
-        title={t('directory.clubs.whatsapp.followers.title')}
-        hint={t('directory.clubs.whatsapp.followers.hint')}
-      />
+    <YStack gap={8}>
+      <Text fontSize={13} color="$muted">
+        {t('directory.clubs.whatsapp.followers.hint')}
+      </Text>
       <Controller
         control={control}
         name="follower_update_mode"

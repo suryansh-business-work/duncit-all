@@ -2,7 +2,10 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { PageRise } from '@/animations/PageRise';
+import { ScreenFooterProvider } from '@/components/ScreenFooter';
 import { CheckoutSuccess } from '@/components/checkout';
 import { StackScreen } from '@/components/StackScreen';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -53,21 +56,33 @@ export function FreeJoinSuccessScreen() {
     body = <TipsLoader testID="free-join-success-loading" />;
   } else if (error || !pod) {
     body = (
-      <Text role="alert" testID="free-join-success-error" padding={24} color="$danger">
+      <Text
+        role="alert"
+        testID="free-join-success-error"
+        padding={24}
+        paddingHorizontal={spacing.screen}
+        color="$danger"
+      >
         {error ?? t('mweb.podHistory.notFound')}
       </Text>
     );
   } else {
     body = (
-      <RefreshScrollView contentContainerStyle={{ padding: 16 }}>
-        <CheckoutSuccess
-          payment={null}
-          pod={pod}
-          onDownloadTicket={() => download(podId)}
-          onHome={() => navigation.navigate('Home')}
-          onProfile={() => navigation.navigate('PodHistory')}
-        />
-      </RefreshScrollView>
+      <ScreenFooterProvider>
+        <PageRise>
+          <RefreshScrollView
+            contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen }}
+          >
+            <CheckoutSuccess
+              payment={null}
+              pod={pod}
+              onDownloadTicket={() => download(podId)}
+              onHome={() => navigation.navigate('Home')}
+              onProfile={() => navigation.navigate('PodHistory')}
+            />
+          </RefreshScrollView>
+        </PageRise>
+      </ScreenFooterProvider>
     );
   }
 

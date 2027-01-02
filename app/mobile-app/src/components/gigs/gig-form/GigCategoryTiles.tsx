@@ -19,7 +19,7 @@ interface Props {
 export function GigCategoryTiles({ label, categories, value, onChange, error }: Readonly<Props>) {
   const { color, onPrimary } = useThemeColors();
   return (
-    <YStack gap={6} testID="gig-form-category">
+    <YStack gap={8} testID="gig-form-category">
       <FieldLabel label={label} required testID="gig-form-category" />
       <XStack flexWrap="wrap" justifyContent="space-between" rowGap={8} role="radiogroup">
         {categories.map((category) => {
@@ -38,7 +38,7 @@ export function GigCategoryTiles({ label, categories, value, onChange, error }: 
               paddingHorizontal={4}
               alignItems="center"
               justifyContent="center"
-              gap={6}
+              gap={8}
               borderRadius={16}
               backgroundColor={selected ? '$primary' : '$surface'}
               pressStyle={PRESS_STYLE.control}

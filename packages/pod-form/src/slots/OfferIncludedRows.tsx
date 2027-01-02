@@ -30,7 +30,7 @@ export default function OfferIncludedRows({ quote, quoteMin, money, skipVenueRec
   const lowOf = (id: string, fallback: number) => low.find((line) => line.id === id)?.amount ?? fallback;
 
   return (
-    <Stack spacing={0.25} data-testid="pod-form-offer-included">
+    <Stack spacing={0.5} data-testid="pod-form-offer-included">
       <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 700 }}>
         {t('podForm.offer.includedTitle')}
       </Typography>

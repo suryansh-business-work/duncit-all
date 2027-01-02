@@ -1,9 +1,10 @@
-import { Alert, Box, LinearProgress, Stack, Typography } from '@mui/material';
+import { Alert, LinearProgress, Stack } from '@mui/material';
 import BackupIcon from '@mui/icons-material/Backup';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import UploadFileIcon from '@mui/icons-material/UploadFile';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/shell';
+import { PageHeader } from '@duncit/ui';
 import BackupScheduleCard from './BackupScheduleCard';
 import BackupStoreCard from './BackupStoreCard';
 import BackupsTable from './BackupsTable';
@@ -30,46 +31,34 @@ export default function DbBackupsPage() {
 
   return (
     <Stack spacing={2.5}>
-      <Stack
-        direction="row"
-        spacing={1}
-        useFlexGap
-        sx={{
-          alignItems: "center",
-          flexWrap: "wrap"
-        }}>
-        <BackupIcon color="primary" />
-        <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Typography variant="h5" component="h1" sx={{
-            fontWeight: 800
-          }}>
-            {t('tech.dbBackup.title')}
-          </Typography>
-          <Typography variant="body2" sx={{
-            color: "text.secondary"
-          }}>
-            {t('tech.dbBackup.subtitle')}
-          </Typography>
-        </Box>
-        {/* Not disabled while a backup walks: an upload writes one file and
-            reads it back, so it competes with the walk for nothing. */}
-        <DuncitButton
-          variant="outlined"
-          startIcon={<UploadFileIcon />}
-          onClick={() => page.setUploadOpen(true)}
-          disabled={!page.settings}
-        >
-          {t('tech.dbBackup.upload')}
-        </DuncitButton>
-        <DuncitButton
-          variant="contained"
-          startIcon={<PlayArrowIcon />}
-          onClick={page.onRunNow}
-          disabled={page.running || page.starting}
-        >
-          {page.starting ? t('tech.dbBackup.starting') : t('tech.dbBackup.runNow')}
-        </DuncitButton>
-      </Stack>
+      <PageHeader
+        icon={<BackupIcon color="primary" />}
+        title={t('tech.dbBackup.title')}
+        titleWeight={800}
+        subtitle={t('tech.dbBackup.subtitle')}
+        actions={
+          <>
+            {/* Not disabled while a backup walks: an upload writes one file and
+                reads it back, so it competes with the walk for nothing. */}
+            <DuncitButton
+              variant="outlined"
+              startIcon={<UploadFileIcon />}
+              onClick={() => page.setUploadOpen(true)}
+              disabled={!page.settings}
+            >
+              {t('tech.dbBackup.upload')}
+            </DuncitButton>
+            <DuncitButton
+              variant="contained"
+              startIcon={<PlayArrowIcon />}
+              onClick={page.onRunNow}
+              disabled={page.running || page.starting}
+            >
+              {page.starting ? t('tech.dbBackup.starting') : t('tech.dbBackup.runNow')}
+            </DuncitButton>
+          </>
+        }
+      />
 
       {(page.settingsLoading || page.starting) && <LinearProgress />}
 

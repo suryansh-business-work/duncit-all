@@ -9,6 +9,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 
 import type { PlaceChargesDialogProps, PlaceChargesReport } from './usePlaceChargesConfirm';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /** The one-tap support line under the charges: a button until the ticket is
  * raised, then the ticket number. Announced as it changes (live region). */
@@ -33,7 +34,7 @@ function ReportLine({
     ? t('mweb.podDetails.placeChargesReporting')
     : t('mweb.podDetails.placeChargesReport');
   return (
-    <YStack gap={6} aria-live="polite">
+    <YStack gap={8} aria-live="polite">
       {report.status === 'failed' ? (
         <Text testID="place-charges-report-failed" fontSize={12} color="$danger">
           {t('mweb.podDetails.placeChargesReportFailed')}
@@ -43,6 +44,7 @@ function ReportLine({
         {t('mweb.podDetails.placeChargesWrongPrompt')}
       </Text>
       <XStack
+        hitSlop={hitSlopFor(34)}
         testID="place-charges-report"
         role="button"
         tabIndex={0}
@@ -53,7 +55,7 @@ function ReportLine({
         pressStyle={PRESS_STYLE.surface}
         alignSelf="flex-start"
         alignItems="center"
-        gap={6}
+        gap={8}
         paddingVertical={8}
       >
         {pending ? (

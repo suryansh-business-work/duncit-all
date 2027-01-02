@@ -94,9 +94,9 @@ export default function SearchBar({ value, onChange, onPick }: Readonly<Props>) 
                     key={suggestionKey}
                     data-testid={`search-bar-suggestion-${suggestionKey}`}
                     onClick={() => pick(s.text)}
-                    sx={{ py: 1.25, px: 2, borderRadius: 0 }}
+                    sx={{ py: 1, px: 2, borderRadius: 0 }}
                   >
-                    <SearchRoundedIcon fontSize="small" sx={{ mr: 1.25, color: 'text.secondary' }} />
+                    <SearchRoundedIcon fontSize="small" sx={{ mr: 1, color: 'text.secondary' }} />
                     <ListItemText primary={s.text} slotProps={{
                       primary: { noWrap: true, sx: { fontWeight: 600 } }
                     }} />

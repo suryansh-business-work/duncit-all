@@ -711,6 +711,9 @@ export const FINANCE_BUNDLE: NestedCatalogue = {
       denominationsHint: 'Comma-separated whole rupees, e.g. 500, 1000, 2000',
       minAmountLabel: 'Minimum amount',
       maxAmountLabel: 'Maximum amount',
+      minAmountHint: 'The smallest amount a buyer may choose for a gift card.',
+      maxAmountHint: 'The largest amount a buyer may choose for a gift card.',
+      validityHint: 'How many months a gift card can be used after it is issued. Up to 60.',
       maxBelowMin: 'The maximum must be at least the minimum amount.',
       validityLabel: 'Validity (months)',
       saveSettings: 'Save policy',
@@ -831,6 +834,7 @@ export const FINANCE_BUNDLE: NestedCatalogue = {
       gstToGovernment: 'GST (to government)',
       hostCommission: 'Host commission',
       hostCommissionDuncitIncome: 'Host commission — Duncit income',
+      useOwnVenueRate: 'Price it as an external venue ({pct}% commission, no venue charge)',
       hostReceives: 'Host receives',
       netAfterGst: 'Net after GST',
       multiplePods: 'Multiple pods',
@@ -955,6 +959,12 @@ export const FINANCE_BUNDLE: NestedCatalogue = {
       commissionFromHost: 'Commission from host',
       commissionFromVenue: 'Commission from venue',
       host: 'Host',
+      ownVenueTitle: 'External venues',
+      ownVenueSubtitle:
+        'Pods at a venue Duncit has not onboarded. No venue money or venue commission is deducted; the host pays this commission instead. Each is reviewed in the Pods portal before it goes on sale.',
+      ownVenueSwitch: 'Let hosts publish pods at an external venue',
+      ownVenueCommission: 'Commission from host at an external venue',
+      ownVenueNotHigher: 'This is not higher than the {pct}% taken at a Duncit approved venue.',
       platformFees: 'Platform Fees',
       productCommission: 'Product commission',
       products: 'Products',
@@ -1004,6 +1014,308 @@ export const FINANCE_BUNDLE: NestedCatalogue = {
       gstHint: 'A whole number from {min} to {max}. Invoices show it as CGST and SGST, half each.',
       saved: 'Food menu defaults saved',
       loading: 'Loading the food menu defaults',
+    },
+    // Finance → GST & tax: Duncit's tax identity and the GST rate per kind of payment.
+    gstSetup: {
+      title: 'GST & tax',
+      subtitle: 'Duncit’s tax details and the GST rate for each kind of payment.',
+      caNote:
+        'Have a chartered accountant confirm every rate before you switch it on. GST rates and rules change, and this screen does not update itself.',
+      thresholdNote:
+        'GST registration is compulsory above ₹20 lakh yearly turnover for services or ₹40 lakh for goods (CGST Act s.22, lower in some states), and from the first sale for e-commerce operators (s.24).',
+      loading: 'Loading the GST and tax setup',
+      loadFailed: 'The GST and tax setup could not be loaded.',
+      save: 'Save',
+      saved: 'GST and tax setup saved',
+      infoLabel: 'About {field}',
+      tabs: {
+        label: 'GST and tax sections',
+        registration: 'Registration',
+        business: 'Business details',
+        rates: 'Rates',
+        categories: 'Category rates',
+        premises: 'Hotel premises',
+        deductions: 'TDS & TCS',
+        deductionReport: 'TDS & TCS report',
+      },
+      premises: {
+        title: 'Restaurants in hotels (specified premises)',
+        intro:
+          'A hotel venue whose room charge was above this amount last financial year, or that opted in, bills food at the rate below. Other venues are not changed.',
+        threshold: 'Room charge threshold (₹ per night)',
+        thresholdHint: 'A hotel is specified premises only when a room charge is above this amount.',
+        rate: 'Food GST at specified premises (%)',
+        rateHint: 'A whole number. A venue that sets its own food GST keeps that rate.',
+      },
+      shop: {
+        formLabel: 'Pod shop ordering',
+        open: 'Open: buyers can order from the pod shop.',
+        closed: 'View only: the pod shop and pod products show Coming soon, and no order can be placed.',
+        switchLabel: 'Hold the pod shop until GSTIN and TAN are on file',
+        hintOn: 'On: view only until Duncit is GST-registered with a GSTIN and a TAN. A brand without a GSTIN stays view only.',
+        hintOff: 'Off: the pod shop sells as normal.',
+      },
+      business: {
+        formLabel: 'Business details',
+        legalName: 'Legal name',
+        legalNameHint: 'Optional. The name on the GST registration certificate.',
+        legalNameInfo:
+          'A tax invoice must show the supplier’s name, address and GSTIN (CGST Act s.31, CGST Rules rule 46).',
+        gstin: 'GSTIN',
+        gstinHint: 'Optional. 15 characters, for example 27AAAAA0000A1Z5.',
+        gstinInfo:
+          'Issued on registration (CGST Act s.25). Only a registered person may collect GST (s.32), and tax collected must be paid to the government (s.76).',
+        tan: 'TAN',
+        tanHint: 'Optional. 10 characters, for example PNEA12345B.',
+        tanInfo:
+          'Tax Deduction Account Number, needed to deduct or collect income tax at source (Income-tax Act, 2025 s.397; s.203A of the 1961 Act). It is not a GST number.',
+        address: 'Registered address',
+        addressHint: 'Optional. The principal place of business on the certificate.',
+        addressInfo: 'The place of business declared at registration (CGST Act s.25), printed on tax invoices (rule 46).',
+      },
+      rates: {
+        formLabel: 'GST rates by payment type',
+        intro: 'A switch that is off changes nothing: that payment is billed exactly as before.',
+        switchLabel: 'Use this rate for {type}',
+        rateLabel: '{type} GST (%)',
+        notApplied: 'Recorded only. This rate is not yet added to any bill.',
+        commissionSac: 'SAC on commission invoices',
+        commissionSacHint: '6 digits starting 99, confirmed by your CA. No commission invoice is issued while this is empty.',
+        commissionGstOnTop: 'Charge GST on top of the commission',
+        commissionGstOnTopHint:
+          'Off: the GST is inside the commission. On: it is charged on top and also taken from the brand’s payout. Have your CA confirm it.',
+        commissionGstOnTopWarning:
+          'Brands receive less. Payouts approved from now on also lose the GST on the commission, while Platform commission is on, Duncit is GST-registered with a GSTIN and a SAC is entered. Earlier payouts and invoices do not change.',
+        slabs: 'Valid GST slabs (%)',
+        slabsHint: 'Separate with commas, for example 0, 5, 18, 40. A rate outside this list is flagged.',
+        slabsInfo:
+          'Since 22 September 2025 most supplies fall under 0, 5, 18 or 40%, with 0.25, 1.5 and 3% for precious stones and metals (Notification 9/2025-Central Tax (Rate)).',
+      },
+      types: {
+        POD_BOOKING: {
+          name: 'Pod and event booking',
+          hint: 'Charged only while Duncit is GST-registered. The ticket price stays the same.',
+          info: 'Services are rated by Notification 11/2017-Central Tax (Rate). Admission of up to ₹500 a person to concerts, shows and sports events is exempt (Notification 12/2017-CT(R), entry 81); that exemption is not applied for you.',
+        },
+        VENUE_RENT: {
+          name: 'Pod and venue rent',
+          hint: 'Charged only for a venue that has its own GSTIN.',
+          info: 'Renting commercial space is a service under the CGST Act, rated 18% by Notification 11/2017-Central Tax (Rate).',
+        },
+        RESTAURANT_ORDER: {
+          name: 'Cafe and restaurant order',
+          hint: 'A whole number. Replaces the Food Menu Defaults rate for venues without their own.',
+          info: 'Restaurant service is 5%, or 18% inside hotels with rooms above ₹7,500 a night (Notification 11/2017-CT(R), as amended by 15/2025 and 6/2026-CT(R)).',
+        },
+        SHOP_PRODUCT: {
+          name: 'Shop product',
+          hint: 'Used when a product’s HSN matches no row under Category rates.',
+          info: 'Goods are rated by HSN under Notification 9/2025-Central Tax (Rate).',
+        },
+        PLATFORM_COMMISSION: {
+          name: 'Platform commission',
+          hint: 'Stated on commission invoices to sellers. The switch below sets whether it is inside the commission or on top. Have your CA confirm it.',
+          info: 'Platform and intermediary services are generally 18% (Notification 11/2017-Central Tax (Rate)). With this on and a SAC entered, each approved seller payout gets a tax invoice for the commission. A payout changes only when the GST is charged on top.',
+        },
+        DELIVERY_FEE: {
+          name: 'Delivery fee',
+          hint: 'Charged on the delivery and cash-on-delivery fee of a product order.',
+          info: 'Delivery sold with goods by the same seller follows the goods’ rate (CGST Act s.8). An e-commerce operator pays the tax on delivery by an unregistered supplier (s.9(5); Notifications 11/2017 and 9/2026-CT(R)).',
+        },
+      },
+      categories: {
+        formLabel: 'GST rates by category',
+        eventTitle: 'Event categories',
+        eventHint: 'A pod booking in one of these categories uses its rate while Pod and event booking is on.',
+        shopTitle: 'Shop categories',
+        shopHint: 'A product uses the row with the longest HSN matching its own, while Shop product is on.',
+        category: 'Event category',
+        categoryHint: 'The club’s category.',
+        sac: 'SAC (optional)',
+        sacHint: '6 digits starting 99.',
+        label: 'Category name',
+        labelHint: 'For your own reference.',
+        hsn: 'HSN',
+        hsnHint: '4 to 8 digits.',
+        rate: 'GST (%)',
+        rateHint: 'From 0 to 50.',
+        addEvent: 'Add event category',
+        addShop: 'Add shop category',
+        remove: 'Remove row {row} of {list}',
+        empty: 'No category rates. The payment type rate applies.',
+        categoriesFailed: 'The event categories could not be loaded.',
+      },
+      warnings: {
+        notRegistered:
+          'Duncit is not marked GST-registered, so no GST is charged on: {types}. An unregistered business must not collect GST (CGST Act s.32).',
+        noGstin: 'Duncit is marked GST-registered but no GSTIN is on file. A tax invoice must carry it (CGST Act s.31).',
+        slab: '{name}: {rate}% is not one of the valid GST slabs.',
+      },
+      validation: {
+        gstin: 'Enter a valid 15-character GSTIN',
+        tan: 'Enter a valid 10-character TAN',
+        tooLong: 'Use at most {max} characters',
+        rate: 'Enter a percent from 0 to {max}',
+        restaurantRate: 'Restaurant GST must be a whole number from 0 to {max}',
+        tariffThreshold: 'Enter a room charge above 0 and up to {max}',
+        slabs: 'Enter 1 to {count} percentages from 0 to {max}, separated by commas',
+        category: 'Choose an event category',
+        categoryRepeat: 'This category already has a rate',
+        sac: 'A SAC is 6 digits starting 99',
+        label: 'Name this category',
+        hsn: 'Enter an HSN code of 4 to 8 digits',
+        hsnRepeat: 'This HSN already has a rate',
+      },
+    },
+    // Finance → Invoice Management: what each setting does.
+    invoiceHints: {
+      businessName: 'The issuer name printed on every invoice and ticket.',
+      address: 'Printed under the issuer name.',
+      gstin: '15 characters. Printed on every tax invoice.',
+      logo: 'Web address of the logo drawn on the invoice.',
+      heading: 'The title at the top of the document.',
+      currency: 'Shown before every amount.',
+      prefix: 'Starts every new invoice number.',
+      email: 'Where a buyer writes about an invoice.',
+      phone: 'The number a buyer calls about an invoice.',
+      terms: 'Printed on every invoice.',
+      footer: 'The closing line at the bottom of the document.',
+      paymentMode: 'Dummy mode records payments without charging anyone. Live mode charges real money through Razorpay.',
+    },
+    // The Act or notification behind a tax setting, and what a risky value means.
+    taxRules: {
+      ticket: {
+        rule:
+          'Rule: CGST Act s.22 and s.24 decide who must register, s.32 who may collect GST, and Notification 11/2017-Central Tax (Rate) sets the rate on admission to events.',
+        unusualRate:
+          'Admission to events is usually rated 18% (40% for IPL-type sporting events) under Notification 11/2017-Central Tax (Rate). Have your CA confirm this rate before saving.',
+      },
+      food: {
+        rule:
+          'Rule: restaurant service is 5% without input tax credit, or 18% at specified premises (Notification 11/2017-Central Tax (Rate)).',
+        unusualRate:
+          'This is not a restaurant rate: Notification 11/2017-Central Tax (Rate) sets 5%, or 18% at specified premises. Have your CA confirm it before saving.',
+      },
+      premises: {
+        rule:
+          'Rule: specified premises means a hotel that supplied a room above ₹7,500 per unit per day in the last financial year, or that declared itself one (Notification 05/2025-Central Tax (Rate)).',
+        unusualThreshold:
+          'Notification 05/2025-Central Tax (Rate) sets the limit at ₹7,500 per unit per day. Another figure bills some hotels differently from the rule.',
+        unusualRate:
+          'Restaurant service at specified premises is rated 18% (Notification 11/2017-Central Tax (Rate)). Have your CA confirm another rate before saving.',
+      },
+      categories: {
+        rule:
+          'Rule: services carry a SAC and are rated by Notification 11/2017-Central Tax (Rate); goods carry an HSN and are rated by Notification 9/2025-Central Tax (Rate).',
+      },
+      invoice: {
+        rule:
+          'Rule: a tax invoice must show the supplier’s name, address and GSTIN, and a number of at most 16 characters (CGST Act s.31, CGST Rules rule 46).',
+        gstinMissing: 'No GSTIN: a tax invoice must carry it (CGST Act s.31, CGST Rules rule 46).',
+        gstinInvalid: 'This is not a valid 15-character GSTIN, and it is printed on every tax invoice (CGST Rules rule 46).',
+        prefixLong:
+          'Invoice numbers are the prefix plus 12 characters, and may not pass 16 (CGST Rules rule 46(b)). Use at most {max} characters.',
+        prefixChars: 'An invoice number may hold only letters, numbers, hyphens and slashes (CGST Rules rule 46(b)).',
+      },
+    },
+    // Finance → GST & tax → TDS & TCS: what is held back from partner payouts.
+    taxDeductions: {
+      formLabel: 'TDS and TCS rules',
+      loading: 'Loading TDS and TCS',
+      loadFailed: 'The TDS and TCS rules could not be loaded.',
+      saved: 'TDS and TCS rules saved',
+      caWarning:
+        'These rules change what partners are paid. Keep both switches off until a chartered accountant has confirmed that Duncit must deduct these taxes, and at what figures. A change applies to payouts approved after it and never to earlier ones.',
+      tanMissing: 'Add Duncit’s TAN under Business details before TDS can be switched on.',
+      gstinMissing: 'Add Duncit’s GSTIN under Business details before TCS can be switched on.',
+      tds: {
+        title: 'Income-tax TDS on e-commerce participants',
+        enabled: 'Deduct TDS from payouts',
+        enabledHint: 'Off: no payout has any TDS taken from it.',
+        rate: 'TDS rate (%)',
+        rateHint: 'Charged on the sale, before Duncit’s commission.',
+        noPanRate: 'TDS rate without a PAN (%)',
+        noPanRateHint: 'For a payee with no PAN on file. No threshold applies to them.',
+        threshold: 'Yearly threshold (₹)',
+        thresholdHint: 'An individual or HUF with a PAN has no TDS while their sales from April to March stay at or under this.',
+        catchUp: 'Deduct on earlier sales once the threshold is crossed',
+        catchUpHint: 'The payout that crosses the threshold also carries TDS on the year’s earlier sales.',
+        kinds: 'Payouts that carry TDS',
+        kindsHint: 'Club admin commissions and venue rental money are never included.',
+        rule: 'Rule: Income-tax Act 2025, section 393(1), table serial 8(v), formerly section 194-O of the 1961 Act: 0.1% of the gross amount of sales.',
+      },
+      tcs: {
+        title: 'GST tax collected at source (TCS)',
+        enabled: 'Collect TCS from payouts',
+        enabledHint: 'Off: no payout has any TCS taken from it.',
+        rate: 'TCS rate (%)',
+        rateHint: 'CGST and SGST together, or IGST, on the payee’s taxable sale. Only payees with a GSTIN.',
+        kinds: 'Payouts that carry TCS',
+        kindsHint: 'A payee with no GSTIN, or under the composition scheme, is left out.',
+        rule: 'Rule: CGST Act s.52, at 0.5% from 10 July 2024 (Notification 15/2024-Central Tax). Returns go in GSTR-8.',
+      },
+      basis: { title: 'Basis and confirmation' },
+      hostBase: {
+        label: 'What a host is taxed on',
+        hint: 'Your CA decides whether a host sells their own share or the whole ticket.',
+        HOST_SHARE: 'The host’s own share of the pod',
+        TICKET_SALES: 'All ticket sales of the pod, before GST',
+      },
+      confirmation: {
+        label: 'CA confirmation',
+        hint: 'Who confirmed these rules, and when. Required to switch either tax on.',
+      },
+      kinds: {
+        HOST_PAYMENT: 'Host payouts',
+        VENUE_BILLING: 'Venue payouts',
+        ECOMM_PAYMENT: 'Product seller payouts',
+      },
+      status: {
+        DEDUCTED: 'Deducted',
+        BELOW_THRESHOLD: 'Below threshold',
+        COLLECTED: 'Collected',
+        PAYEE_NOT_REGISTERED: 'No GSTIN',
+        COMPOSITION: 'Composition scheme',
+        NOT_APPLICABLE: 'Not applied',
+      },
+      validation: {
+        range: 'Enter a number from 0 to {max}',
+        tooLong: 'Use at most {max} characters',
+        confirmation: 'Write who confirmed these rules, and when',
+        kinds: 'Choose at least one payout',
+      },
+      warnings: {
+        tdsRate: 'The law sets 0.1% for e-commerce participants. Have your CA confirm another rate before saving.',
+        noPanRate: 'The law sets 5% where no PAN is given. Have your CA confirm another rate before saving.',
+        threshold: 'The law sets ₹5,00,000 a year for individuals and HUFs. Have your CA confirm another figure before saving.',
+        tcsRate: 'The notified TCS rate is 0.5%. Have your CA confirm another rate before saving.',
+      },
+      report: {
+        title: 'TDS and TCS by payout',
+        month: 'Month',
+        download: 'Download CSV',
+        downloadFailed: 'The file could not be downloaded.',
+        loadFailed: 'The report could not be loaded.',
+        empty: 'No TDS or TCS was recorded in this month.',
+        search: 'Search payee, pod or release',
+        totalTaxable: 'Taxable sales',
+        totalTds: 'TDS deducted',
+        totalTcs: 'TCS collected',
+        columns: {
+          approved: 'Approved on',
+          release: 'Release',
+          kind: 'Payout',
+          payee: 'Payee',
+          pan: 'PAN',
+          gstin: 'GSTIN',
+          taxable: 'Taxable sale',
+          tds: 'TDS',
+          tdsStatus: 'TDS status',
+          tcs: 'TCS',
+          tcsStatus: 'TCS status',
+          net: 'Net paid',
+        },
+      },
     },
     // Finance → Default Deductions → GST: Duncit's own GST registration.
     gstRegistration: {
@@ -1122,6 +1434,7 @@ export const FINANCE_BUNDLE: NestedCatalogue = {
     // edits. The option LABELS are data and live in the database — only the
     // chrome around them is copy.
     expenseConfig: {
+      offeredAbout: 'Off hides this choice when a new expense is filled in.',
       title: 'Expense Settings',
       subtitle:
         'Every dropdown the Expense screens render. Add, reword, reorder or switch off an option here and it changes everywhere, with no release.',
@@ -1312,6 +1625,9 @@ export const FINANCE_BUNDLE: NestedCatalogue = {
       fundingNoteTooShort: 'Say who funds the shortfall in at least {min} characters.',
       fundingNoteTooLong: 'Keep the funding note to {max} characters or fewer.',
       fundingNoteRecorded: 'Shortfall funding: {note}',
+      commissionInvoice: 'Commission invoice {number}',
+      commissionInvoiceFailed: 'The commission invoice could not be prepared. Please try again.',
+      commissionGstDeducted: 'GST on commission, also deducted',
       // The typed bill did not set the venue's money — the booked price was paid.
       billEvidenceOnly: 'Final bill uploaded (recorded as evidence only, not paid)',
     },

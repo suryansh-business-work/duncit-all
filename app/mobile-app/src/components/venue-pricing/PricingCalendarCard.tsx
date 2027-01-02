@@ -26,7 +26,7 @@ interface Props {
   /** null: the month without prices — bookings, blocked dates and holidays only
    * (Venue Options › Calendar). */
   pricing: SavedPricing | null;
-  /** The heading and the line under the grid; the pricing calendar's own by default. */
+  /** The heading (the pricing calendar's own by default) and the line under it. */
   title?: string;
   hint?: string;
   days: ReadonlyMap<string, BookingDay>;
@@ -37,7 +37,13 @@ interface Props {
   onPickDay: (dayKey: string) => void;
   isLoading: boolean;
   error: string | null;
+  /** Draws the month on the page itself, with no card around it (Venue Options › Calendar). */
+  flat?: boolean;
 }
+
+/** What turns the card into plain page content. */
+const FLAT = { padding: 0, borderWidth: 0, backgroundColor: 'transparent' } as const;
+const CARD = { padding: 12 } as const;
 
 /**
  * The Venue Pricing Module's month: each day's price under the selected model
@@ -69,8 +75,13 @@ export function PricingCalendarCard(props: Readonly<Props>) {
   };
 
   return (
-    <SurfaceCard testID="pricing-calendar" gap={12} padding={12}>
+    <SurfaceCard testID="pricing-calendar" gap={12} {...(props.flat ? FLAT : CARD)}>
       <SectionHeader title={props.title ?? t('availability.pricingModule.calendar.title')} />
+      {props.hint ? (
+        <Text testID="pricing-calendar-hint" fontSize={12} color="$muted">
+          {props.hint}
+        </Text>
+      ) : null}
       {modelLabel ? (
         <Text testID="pricing-calendar-model" fontSize={13} color="$muted">
           {t('availability.pricingModule.calendar.modelLine', { vars: { model: modelLabel } })}
@@ -104,7 +115,7 @@ export function PricingCalendarCard(props: Readonly<Props>) {
         </Text>
       ) : null}
       {props.isLoading ? <Spinner testID="pricing-calendar-loading" color="$primary" /> : null}
-      <YStack gap={6} role="radiogroup">
+      <YStack gap={8} role="radiogroup">
         <WeekdayHeader initials={weekdayInitials(fmt)} />
         {viewCells('month', anchor).map((row) => {
           const rowKey = row.find(Boolean) ?? '';
@@ -132,11 +143,6 @@ export function PricingCalendarCard(props: Readonly<Props>) {
           );
         })}
       </YStack>
-      {props.hint ? (
-        <Text testID="pricing-calendar-hint" fontSize={12} color="$muted">
-          {props.hint}
-        </Text>
-      ) : null}
     </SurfaceCard>
   );
 }

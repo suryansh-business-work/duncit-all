@@ -1,7 +1,9 @@
 import type { ComponentProps } from 'react';
+import { StyleSheet } from 'react-native';
 import { fireEvent, screen } from '@testing-library/react-native';
 
 import { ProductOrderSummary } from '@/components/checkout/ProductOrderSummary';
+import { Row } from '@/components/checkout/ProductOrderSummary/SummaryRow';
 import type { CartLine } from '@/stores/cart.store';
 import type { ProductShippingQuote } from '@/hooks/useProductShippingQuote';
 import type { CheckoutBreakup } from '@/utils/checkout-math';
@@ -80,6 +82,7 @@ const quoted: ProductShippingQuote = {
       charge: 60,
       quoted: true,
       free: false,
+      etd: 'Jan 08, 2027',
     },
     {
       pod_id: 'p2',
@@ -89,6 +92,7 @@ const quoted: ProductShippingQuote = {
       charge: 0,
       quoted: true,
       free: true,
+      etd: '',
     },
   ],
 };
@@ -115,9 +119,11 @@ describe('ProductOrderSummary', () => {
     // No pod sub-headers — products and pods are separate entities.
     expect(screen.queryByTestId('summary-pod-p1')).toBeNull();
     expect(screen.queryByTestId('summary-pod-p2')).toBeNull();
-    expect(screen.getByText('Alpha Tee × 2')).toBeOnTheScreen();
-    expect(screen.getByText('Alpha Tee — L / Blue × 1')).toBeOnTheScreen();
-    expect(screen.getByText('Beta Mug × 1')).toBeOnTheScreen();
+    expect(screen.getByText('Alpha Tee')).toBeOnTheScreen();
+    expect(screen.getByText('Alpha Tee — L / Blue')).toBeOnTheScreen();
+    expect(screen.getByText('Beta Mug')).toBeOnTheScreen();
+    expect(screen.getByText('Qty 2')).toBeOnTheScreen();
+    expect(screen.getAllByText('Qty 1')).toHaveLength(2);
     // Every line has an info button (opens the product details).
     expect(screen.getByTestId('summary-info-p1:a')).toBeOnTheScreen();
     expect(screen.getByText('Subtotal')).toBeOnTheScreen();
@@ -188,6 +194,14 @@ describe('ProductOrderSummary', () => {
     expect(screen.queryByTestId('product-shipping-estimated')).toBeNull();
   });
 
+  it('dates each shipment its courier dated, and no other (mWeb twin)', () => {
+    render({ pincodeValid: true, quote: quoted });
+    expect(screen.getByTestId('product-delivery-etd-p1:w1')).toHaveTextContent(
+      'Courier estimate: Jan 08, 2027',
+    );
+    expect(screen.queryByTestId('product-delivery-etd-p2:w1')).toBeNull();
+  });
+
   it('marks manual-fallback groups as estimated with the courier fallback label', () => {
     const fallback: ProductShippingQuote = {
       total: 30,
@@ -202,6 +216,7 @@ describe('ProductOrderSummary', () => {
           charge: 30,
           quoted: false,
           free: false,
+          etd: '',
         },
       ],
     };
@@ -226,5 +241,19 @@ describe('ProductOrderSummary — no GST charged', () => {
     render({ breakup: { ...breakup, gst: 0, gstPct: 0, subtotal: 130 } });
     expect(screen.queryByText(/GST/)).toBeNull();
     expect(screen.getByText('Total payable')).toBeOnTheScreen();
+  });
+});
+
+describe('a summary row', () => {
+  it('draws a bold figure larger than an ordinary one', () => {
+    renderWithProviders(
+      <>
+        <Row label="Total" value="₹900" bold />
+        <Row label="Subtotal" value="₹800" />
+      </>,
+    );
+    const size = (text: string) => StyleSheet.flatten(screen.getByText(text).props.style).fontSize;
+    expect(size('₹900')).toBeGreaterThan(size('₹800'));
+    expect(size('Total')).toBeGreaterThan(size('Subtotal'));
   });
 });

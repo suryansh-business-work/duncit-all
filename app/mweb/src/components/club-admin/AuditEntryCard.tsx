@@ -52,8 +52,8 @@ export default function AuditEntryCard({ entry, title, onOpen, children }: Reado
   return (
     <RowSurface onOpen={onOpen}>
       <Box data-testid={onOpen ? undefined : 'audit-entry-card'} sx={{ px: 2, py: 1.5 }}>
-        <Stack spacing={0.75}>
-          <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+        <Stack spacing={1}>
+          <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
             <AuditActionChip action={entry.action} />
             <Typography data-testid="audit-entry-card-title" noWrap sx={{ flex: 1, fontSize: '0.95rem', fontWeight: 600 }}>
               {title ?? actor}

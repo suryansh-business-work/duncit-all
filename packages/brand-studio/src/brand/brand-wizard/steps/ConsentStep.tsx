@@ -18,10 +18,12 @@ interface Props {
   locked: boolean;
   ensureBrandId: () => Promise<string | null>;
   onChanged: () => void;
+  /** The member apps' phone layout: the wording in a card, a full-width sign button. */
+  appLayout?: boolean;
 }
 
 /** Step 9 — read the Brand Consent and sign it by name; recorded with the wording signed. */
-export default function ConsentStep({ brandId, consent, locked, ensureBrandId, onChanged }: Readonly<Props>) {
+export default function ConsentStep({ brandId, consent, locked, ensureBrandId, onChanged, appLayout }: Readonly<Props>) {
   const { t } = useTranslation();
   const { formatDate } = useDateFormat();
   const { data, loading } = useQuery<any>(BRAND_CONSENT_POLICY, { fetchPolicy: 'cache-and-network' });
@@ -59,7 +61,7 @@ export default function ConsentStep({ brandId, consent, locked, ensureBrandId, o
       </Typography>
       <Box
         className="ql-editor"
-        sx={{ ...RICH_TEXT_BODY_SX, maxHeight: 360, overflowY: 'auto', border: 1, borderColor: 'divider', borderRadius: 1, p: 2 }}
+        sx={{ ...RICH_TEXT_BODY_SX, maxHeight: 360, overflowY: 'auto', border: appLayout ? 0 : 1, borderColor: 'divider', borderRadius: appLayout ? 3 : 1, bgcolor: appLayout ? 'background.paper' : undefined, p: 2 }}
         dangerouslySetInnerHTML={{ __html: policy.content || '' }}
         data-testid="brand-consent-policy"
       />
@@ -105,7 +107,7 @@ export default function ConsentStep({ brandId, consent, locked, ensureBrandId, o
             sx={{ maxWidth: 420 }}
             data-testid="brand-consent-signed-name"
           />
-          <DuncitButton type="submit" variant="contained" loading={signState.loading} sx={{ alignSelf: 'flex-start' }} data-testid="brand-consent-sign">
+          <DuncitButton type="submit" variant="contained" loading={signState.loading} fullWidth={appLayout} sx={{ alignSelf: appLayout ? 'stretch' : 'flex-start' }} data-testid="brand-consent-sign">
             {t('partners.brandWizard.consent.sign')}
           </DuncitButton>
         </Stack>

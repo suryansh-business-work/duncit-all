@@ -33,7 +33,10 @@ import { notifyPodReopened } from './pod.revoke.notify';
 const REVOKE_NOTE = 'Cancellation revoked by Duncit';
 
 /** Back ONLINE — except a pod its venue never answered: publishing it would advertise a booking the venue has not agreed to. */
-const isActiveAfterRevoke = (doc: IPod): boolean => doc.venue_approval_status !== 'PENDING';
+const isActiveAfterRevoke = (doc: IPod): boolean =>
+  doc.venue_approval_status !== 'PENDING' &&
+  // A host's own venue that Duncit has not approved never goes back on sale.
+  (!doc.host_venue || doc.host_venue.review.status === 'APPROVED');
 
 const REFUSAL: Record<Exclude<RevokeBlockedReason, 'REPLACEMENT_SLOT_INVALID' | 'INVENTORY_SHORT'>, string> = {
   NOT_CANCELLED: 'This pod is not cancelled.',

@@ -40,7 +40,7 @@ export function FreeAcceptCheckbox<T extends FieldValues>({
         aria-label={label}
         aria-checked={checked}
         onPress={() => field.onChange(!checked)}
-        gap={10}
+        gap={8}
         alignItems="flex-start"
         pressStyle={PRESS_STYLE.row}
       >

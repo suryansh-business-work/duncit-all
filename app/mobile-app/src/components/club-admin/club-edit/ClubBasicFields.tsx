@@ -35,7 +35,7 @@ export function ClubBasicFields({ form }: Readonly<Props>) {
   };
 
   return (
-    <YStack gap={14}>
+    <YStack gap={12}>
       <FormTextField
         control={control}
         name="club_name"

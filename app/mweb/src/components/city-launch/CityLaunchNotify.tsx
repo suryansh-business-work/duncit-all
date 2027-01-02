@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { useMutation } from '@apollo/client/react';
 import { useLocation, useNavigate } from 'react-router';
-import { Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForwardRounded';
 import PersonAddIcon from '@mui/icons-material/PersonAddAlt1Rounded';
 import { DuncitButton } from '@duncit/buttons';
@@ -12,6 +13,7 @@ import { useTranslation } from '../../i18n/useTranslation';
 import { redirectPathFromLocation } from '../../utils/redirect';
 import CityLaunchLocationDialog from './CityLaunchLocationDialog';
 import AddContactPrompt from '../AddContactPrompt';
+import PinnedBottomBar from '../PinnedBottomBar';
 import { LaunchGlass } from './LaunchGlass';
 import {
   LOCATION_LAUNCH_STATUS,
@@ -23,6 +25,8 @@ import {
 interface Props {
   locationId: string;
   city: string;
+  /** The standalone route floats the button in a bar at the foot of the page. */
+  pinned?: boolean;
 }
 
 /**
@@ -33,7 +37,7 @@ interface Props {
  * is then asked the same question.
  * Native twin: components/city-launch/CityLaunchNotify.
  */
-export default function CityLaunchNotify({ locationId, city }: Readonly<Props>) {
+export default function CityLaunchNotify({ locationId, city, pinned = false }: Readonly<Props>) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
@@ -52,9 +56,24 @@ export default function CityLaunchNotify({ locationId, city }: Readonly<Props>) 
     },
   });
   const signedIn = !!localStorage.getItem('token');
+  // Where the button would sit in the hero: a pinned press brings it back into
+  // view, so the answer (added, or the number prompt) is seen.
+  const anchor = useRef<HTMLDivElement>(null);
+  // Portalled out of the hero, whose own stacking context would draw the later
+  // screens over the bar.
+  const place = (cta: ReactNode) =>
+    pinned ? (
+      <>
+        <Box ref={anchor} />
+        {createPortal(<PinnedBottomBar testId="city-launch-join-bar">{cta}</PinnedBottomBar>, document.body)}
+      </>
+    ) : (
+      cta
+    );
 
   const onAnswer = async (locationShared: boolean) => {
     setAsking(false);
+    anchor.current?.scrollIntoView({ block: 'center' });
     try {
       await subscribe({ variables: { locationId, locationShared } });
     } catch (error) {
@@ -69,7 +88,7 @@ export default function CityLaunchNotify({ locationId, city }: Readonly<Props>) 
 
   if (!signedIn) {
     const redirect = encodeURIComponent(redirectPathFromLocation(location));
-    return (
+    return place(
       <DuncitButton
         data-testid="city-launch-sign-in"
         variant="contained"
@@ -104,17 +123,19 @@ export default function CityLaunchNotify({ locationId, city }: Readonly<Props>) 
 
   return (
     <>
-      <DuncitButton
-        data-testid="city-launch-notify"
-        variant="contained"
-        size="large"
-        fullWidth
-        startIcon={<PersonAddIcon />}
-        endIcon={<ArrowForwardIcon />}
-        onClick={() => setAsking(true)}
-      >
-        {t('mweb.cityLaunch.notifyCta')}
-      </DuncitButton>
+      {place(
+        <DuncitButton
+          data-testid="city-launch-notify"
+          variant="contained"
+          size="large"
+          fullWidth
+          startIcon={<PersonAddIcon />}
+          endIcon={<ArrowForwardIcon />}
+          onClick={() => setAsking(true)}
+        >
+          {t('mweb.cityLaunch.notifyCta')}
+        </DuncitButton>,
+      )}
       <CityLaunchLocationDialog open={asking} onAnswer={onAnswer} />
     </>
   );

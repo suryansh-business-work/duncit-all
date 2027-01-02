@@ -1,5 +1,6 @@
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { useGoBack } from '@/hooks/useGoBack';
@@ -15,10 +16,17 @@ export function AskUnready({
   const goBack = useGoBack();
   return (
     <SafeAreaView edges={['top', 'bottom']} style={{ flex: 1 }}>
-      <YStack alignItems="flex-start" paddingHorizontal={16} paddingVertical={8}>
+      <YStack alignItems="flex-start" paddingHorizontal={spacing.screen} paddingVertical={8}>
         <AskBackButton onPress={goBack} />
       </YStack>
-      <YStack flex={1} alignItems="center" justifyContent="center" gap={12} padding={24}>
+      <YStack
+        flex={1}
+        alignItems="center"
+        justifyContent="center"
+        gap={12}
+        padding={24}
+        paddingHorizontal={spacing.screen}
+      >
         {failed ? (
           <>
             <Text color="$danger" role="alert">

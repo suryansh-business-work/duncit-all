@@ -1,5 +1,5 @@
-import { ScrollView } from 'react-native';
-import { Text, XStack } from 'tamagui';
+import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import {
   LEADERBOARD_CATEGORIES,
@@ -9,8 +9,10 @@ import {
   type LeaderboardCategory,
   type LeaderboardPeriodKey,
 } from '@duncit/utils';
+import { PillTabs } from '@/components/PillTabs';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 type ChipTone = '$onPrimary' | '$color';
 
@@ -19,8 +21,8 @@ interface ChipProps {
   selected: boolean;
   testID: string;
   onPress: () => void;
-  /** Segments share the track's width; chips size to their label. */
-  segment?: boolean;
+  /** The resting fill: `$surface` on a sheet, `$soft` on the page ground. */
+  rest?: '$surface' | '$soft';
 }
 
 /** One pill of a chip row — also the Studio's role switcher (studio-options). */
@@ -29,23 +31,22 @@ export function FilterChip({
   selected,
   testID,
   onPress,
-  segment = false,
+  rest = '$surface',
 }: Readonly<ChipProps>) {
   const ink: ChipTone = selected ? '$onPrimary' : '$color';
-  const rest = segment ? 'transparent' : '$surface';
   return (
     <XStack
+      hitSlop={hitSlopFor(36)}
       testID={testID}
       role="tab"
       aria-label={label}
       aria-selected={selected}
       tabIndex={0}
       onPress={onPress}
-      flex={segment ? 1 : undefined}
       height={36}
       alignItems="center"
       justifyContent="center"
-      paddingHorizontal={14}
+      paddingHorizontal={12}
       borderRadius={999}
       backgroundColor={selected ? '$primary' : rest}
       pressStyle={PRESS_STYLE.control}
@@ -57,59 +58,48 @@ export function FilterChip({
   );
 }
 
-/** The five board tabs — a horizontally scrolling chip row. */
+/** The five boards as soft pills that wrap. mWeb twin: the page's chip strip. */
 export function LeaderboardCategoryTabs({
   value,
   onChange,
 }: Readonly<{ value: LeaderboardCategory; onChange: (next: LeaderboardCategory) => void }>) {
   const { t } = useTranslation();
   return (
-    <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      contentContainerStyle={{ paddingHorizontal: 16, gap: 8 }}
-      role="tablist"
-    >
+    <XStack flexWrap="wrap" gap={8} marginHorizontal={spacing.screen} role="tablist">
       {LEADERBOARD_CATEGORIES.map((category) => (
         <FilterChip
           key={category}
           testID={`leaderboard-tab-${category}`}
           label={t(LEADERBOARD_TAB_KEY[category])}
           selected={category === value}
+          rest="$soft"
           onPress={() => onChange(category)}
         />
       ))}
-    </ScrollView>
+    </XStack>
   );
 }
 
-/** This month / this year / all time — a pill segmented control: a soft
- * track, the chosen window a green pill. mWeb twin: the page's toggle group. */
+/** This month / this year / all time — underline tabs. mWeb twin: the page's
+ * period DuncitTabs. */
 export function LeaderboardPeriodToggle({
   value,
   onChange,
 }: Readonly<{ value: LeaderboardPeriodKey; onChange: (next: LeaderboardPeriodKey) => void }>) {
   const { t } = useTranslation();
   return (
-    <XStack
-      marginHorizontal={16}
-      padding={4}
-      gap={4}
-      borderRadius={999}
-      backgroundColor="$soft"
-      role="tablist"
-      aria-label={t('mweb.a11y.leaderboardPeriod')}
-    >
-      {LEADERBOARD_PERIODS.map((period) => (
-        <FilterChip
-          key={period}
-          segment
-          testID={`leaderboard-period-${period}`}
-          label={t(LEADERBOARD_PERIOD_KEY[period])}
-          selected={period === value}
-          onPress={() => onChange(period)}
-        />
-      ))}
-    </XStack>
+    <YStack marginHorizontal={spacing.screen}>
+      <PillTabs<LeaderboardPeriodKey>
+        underline
+        testIDPrefix="leaderboard-period"
+        ariaLabel={t('mweb.a11y.leaderboardPeriod')}
+        value={value}
+        onChange={onChange}
+        tabs={LEADERBOARD_PERIODS.map((period) => ({
+          key: period,
+          labelKey: LEADERBOARD_PERIOD_KEY[period],
+        }))}
+      />
+    </YStack>
   );
 }

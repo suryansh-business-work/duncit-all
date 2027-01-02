@@ -36,6 +36,8 @@ export const searchTypeDefs = /* GraphQL */ `
   input SearchDiscoveryInput {
     query: String
     category_id: ID
+    "With no query and no category, return what is on (clubs with pods this week, then recently updated clubs) instead of nothing."
+    browse: Boolean
   }
 
   extend type Query {

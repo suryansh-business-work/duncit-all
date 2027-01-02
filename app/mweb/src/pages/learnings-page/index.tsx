@@ -7,6 +7,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { hasTutorialFilters, parseTutorialFilters, SUPPORT_FLAGS, tutorialFilterParams, type TutorialFilters } from '@duncit/utils';
 import ReportContentDialog from '../../components/content-report/ReportContentDialog';
 import EmptyState from '../../components/EmptyState';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useFeatureFlag } from '../../hooks/useFeatureFlag';
 import SupportShell from '../support-hub/SupportShell';
@@ -20,12 +21,13 @@ import { useLearningFeed } from './useLearningFeed';
 import { useLearningMenu } from './useLearningMenu';
 import { useLearningOptions } from './useLearningOptions';
 import { LEARNING_TOPICS, type LearningCard, type LearningTopicsData } from './queries';
+import { AIRY } from '../../components/ui-standard/layout';
 
 /** What the toolbar leaves, with the state centred in it — as on native. */
 const STATE_SX = { flex: 1, minHeight: 0, alignItems: 'center', justifyContent: 'center' } as const;
 
 /** The reel fills the same space, edge to edge: it steps out of the shell's 16px gutter. */
-const REEL_SX = { flex: 1, minHeight: 0, mx: -2, position: 'relative', overflow: 'hidden' } as const;
+const REEL_SX = { flex: 1, minHeight: 0, mx: -AIRY.gutter, position: 'relative', overflow: 'hidden' } as const;
 
 /** What decides the list: a change of any of these is a new feed, read from its top. */
 const feedKey = (filters: TutorialFilters) =>
@@ -130,7 +132,7 @@ function LearningsReel() {
   };
 
   return (
-    <Stack data-testid="learnings-page" useFlexGap spacing={1.5} sx={{ height: '100%', minHeight: 0 }}>
+    <Stack data-testid="learnings-page" useFlexGap spacing={1.5} sx={{ height: '100%', minHeight: 0, ...RISE_CHILDREN_SX }}>
       <LearningsToolbar filters={filters} topics={topics} onChange={setFilters} />
       {renderBody()}
       <LearningCommentsDrawer card={commentsFor} onClose={() => setCommentsFor(null)} onCountChange={onCountChange} />

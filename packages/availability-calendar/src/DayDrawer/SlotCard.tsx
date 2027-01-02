@@ -24,7 +24,7 @@ export default function SlotCard({ slot, onToggleBlock, onRequestDelete }: Reado
   return (
     <Box
       data-testid={`day-slot-${slot.id}`}
-      sx={{ p: 1.25, borderRadius: 1.5, border: 1, borderColor: 'divider' }}
+      sx={{ p: 1.5, borderRadius: 1.5, border: 1, borderColor: 'divider' }}
     >
       <Stack
         direction="row"
@@ -37,7 +37,7 @@ export default function SlotCard({ slot, onToggleBlock, onRequestDelete }: Reado
         }}>
           {slotWhenLabel(slot, t)}
         </Typography>
-        <Stack direction="row" spacing={0.75} sx={{
+        <Stack direction="row" spacing={1} sx={{
           alignItems: "center"
         }}>
           <Typography

@@ -13,6 +13,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 
 import { NearbyFilterForm } from './NearbyFilterForm';
 import { MAP_LAYERS, type MapLayer } from './nearby-map-styles';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 const LAYER_TABS: readonly PillTab<MapLayer>[] = MAP_LAYERS.map((key) => ({
   key,
@@ -77,6 +78,7 @@ export function NearbyFilterSheet({
                   {t('discoverNearby.filter.title')}
                 </Text>
                 <XStack
+                  hitSlop={hitSlopFor(40)}
                   testID="nearby-filter-close"
                   role="button"
                   aria-label={t('discoverNearby.close')}

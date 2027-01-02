@@ -66,7 +66,7 @@ export default function ChallengesPage() {
 
   return (
     <Stack spacing={2.5}>
-      <Stack direction="row" spacing={1.25} sx={{
+      <Stack direction="row" spacing={1.5} sx={{
         alignItems: "center"
       }}>
         <EmojiEventsIcon color="primary" />

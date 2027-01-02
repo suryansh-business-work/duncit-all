@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { startOfDay } from 'date-fns';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { logs } from '@duncit/logs';
 import { toggleDayKey } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { PinnedActions } from '@/components/PinnedActions';
 import { PrimaryButton } from '@/components/PrimaryButton';
-import { SectionHeader } from '@/components/SectionHeader';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { DateTimePickerField } from '@/components/venue-availability/DateTimePickerField';
 import { dayKeyOf } from '@/components/venue-availability/availability-grid';
@@ -37,7 +38,7 @@ interface Props {
 export function VenueLeavesCard({ venueId, holidays, onSaved }: Readonly<Props>) {
   const { t } = useTranslation();
   const fmt = useDateFormat();
-  const { color: ink, danger } = useThemeColors();
+  const { color: ink, danger, primary } = useThemeColors();
   const [dates, setDates] = useState<string[]>([...holidays]);
   const [picked, setPicked] = useState<Date | null>(null);
   const [saving, setSaving] = useState(false);
@@ -78,52 +79,47 @@ export function VenueLeavesCard({ venueId, holidays, onSaved }: Readonly<Props>)
   };
 
   return (
-    <SurfaceCard gap={14} testID="venue-leaves-card">
-      <SectionHeader title={t('partners.registerVenuePage.leavesAndHolidays')} />
-      <Text fontSize={12} color="$muted">
-        {t('partners.venueSetup.leavesIntro')}
-      </Text>
-      <DateTimePickerField
-        testID="venue-leaves-date"
-        label={t('partners.registerVenuePage.addALeaveDate')}
-        hint={t('partners.registerVenuePage.pickADateThenPressAdd')}
-        value={picked}
-        onChange={setPicked}
-        minDateTime={startOfDay(appNow())}
-      />
-      <XStack>
+    <YStack gap={spacing.cardGap} testID="venue-leaves-card">
+      <SurfaceCard gap={spacing.md} testID="venue-leaves-add-card">
+        <DateTimePickerField
+          testID="venue-leaves-date"
+          label={t('partners.registerVenuePage.addALeaveDate')}
+          hint={t('partners.registerVenuePage.pickADateThenPressAdd')}
+          value={picked}
+          onChange={setPicked}
+          minDateTime={startOfDay(appNow())}
+        />
         <DuncitButton
           testID="venue-leaves-add"
           label={t('partners.venueSetup.addLeave')}
           icon={<MaterialIcons name="add" size={18} color={ink} />}
           onPress={add}
           disabled={!pickedKey}
-          variant="outline"
+          variant="soft"
           tone="neutral"
-          size="sm"
+          size="lg"
+          fullWidth
         />
-      </XStack>
-      {dates.length === 0 ? (
-        <Text testID="venue-leaves-empty" fontSize={14} color="$muted">
-          {t('partners.registerVenuePage.noLeaveDatesYet')}
-        </Text>
-      ) : (
-        <XStack flexWrap="wrap" gap={8} testID="venue-leaves-list">
-          {dates.map((date) => (
+        {dates.length === 0 ? (
+          <Text testID="venue-leaves-empty" fontSize={14} color="$muted">
+            {t('partners.registerVenuePage.noLeaveDatesYet')}
+          </Text>
+        ) : null}
+      </SurfaceCard>
+      {dates.length > 0 ? (
+        <SurfaceCard paddingVertical={spacing.sm} testID="venue-leaves-list">
+          {dates.map((date, index) => (
             <XStack
               key={date}
               testID={`venue-leaves-date-${date}`}
               alignItems="center"
-              gap={6}
-              paddingLeft={12}
-              paddingRight={4}
-              paddingVertical={4}
-              borderRadius={999}
-              borderWidth={1}
-              borderColor="$danger"
+              gap={12}
+              minHeight={48}
+              borderTopWidth={index > 0 ? 1 : 0}
+              borderColor="$borderColor"
             >
-              <MaterialIcons name="event-busy" size={16} color={danger} />
-              <Text fontSize={13} color="$danger">
+              <MaterialIcons name="event-busy" size={20} color={primary} />
+              <Text flex={1} fontSize={14} fontWeight="600" color="$color">
                 {fmt.formatDay(date)}
               </Text>
               <XStack
@@ -133,26 +129,26 @@ export function VenueLeavesCard({ venueId, holidays, onSaved }: Readonly<Props>)
                   vars: { date: fmt.formatDay(date) },
                 })}
                 hitSlop={8}
-                padding={4}
+                padding={8}
                 onPress={() => setDates((current) => toggleDayKey(current, date))}
               >
-                <MaterialIcons name="close" size={16} color={danger} />
+                <MaterialIcons name="close" size={18} color={danger} />
               </XStack>
             </XStack>
           ))}
-        </XStack>
-      )}
-      {feedback ? (
-        <Text
-          testID="venue-leaves-feedback"
-          role={feedback.ok ? 'status' : 'alert'}
-          fontSize={13}
-          color={feedback.ok ? '$success' : '$danger'}
-        >
-          {feedback.text}
-        </Text>
+        </SurfaceCard>
       ) : null}
-      <YStack>
+      <PinnedActions>
+        {feedback ? (
+          <Text
+            testID="venue-leaves-feedback"
+            role={feedback.ok ? 'status' : 'alert'}
+            fontSize={13}
+            color={feedback.ok ? '$success' : '$danger'}
+          >
+            {feedback.text}
+          </Text>
+        ) : null}
         <PrimaryButton
           testID="venue-leaves-save"
           label={saving ? t('shell.common.saving') : t('partners.venueSetup.saveLeaves')}
@@ -160,7 +156,7 @@ export function VenueLeavesCard({ venueId, holidays, onSaved }: Readonly<Props>)
           disabled={!dirty || saving}
           loading={saving}
         />
-      </YStack>
-    </SurfaceCard>
+      </PinnedActions>
+    </YStack>
   );
 }

@@ -86,6 +86,9 @@ it('lists every venue option with search, wired to the member Studio menu', () =
     onOpen: mockMenu.open,
   });
   expect(screen.queryByTestId('email-notice')).toBeNull();
+  expect(screen.getByTestId('studio-venue-hint')).toHaveTextContent(
+    'Every venue option opens for this venue',
+  );
 });
 
 it('locks the list behind email verification when the studio needs it', () => {
@@ -111,6 +114,7 @@ it.each([
   mockStudio = STUDIO_VARIANTS[id];
   renderWithProviders(<StudioScreen />);
   expect(mockListProps).toMatchObject({ mode });
+  expect(screen.queryByTestId('studio-venue-hint')).toBeNull();
 });
 
 it('lists nothing in Gig Jobs, which has no studio', () => {

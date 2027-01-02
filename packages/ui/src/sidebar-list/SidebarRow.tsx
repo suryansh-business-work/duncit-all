@@ -32,7 +32,7 @@ export default function SidebarRow({
           color: 'text.secondary',
           minWidth: 22,
           textAlign: 'right',
-          pt: 0.35,
+          pt: 0.5,
           fontVariantNumeric: 'tabular-nums',
         }}
       >
@@ -56,11 +56,11 @@ export default function SidebarRow({
             variant="outlined"
             color={item.badge.muted ? 'default' : 'primary'}
             label={item.badge.label}
-            sx={{ mt: 0.25, fontVariantNumeric: 'tabular-nums' }}
+            sx={{ mt: 0.5, fontVariantNumeric: 'tabular-nums' }}
           />
         </Tooltip>
       )}
-      {item.off && <Chip size="small" label="off" sx={{ mt: 0.25 }} />}
+      {item.off && <Chip size="small" label="off" sx={{ mt: 0.5 }} />}
     </ListItemButton>
   );
 }

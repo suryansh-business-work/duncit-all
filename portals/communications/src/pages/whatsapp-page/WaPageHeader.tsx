@@ -12,7 +12,7 @@ interface WaPageHeaderProps {
 export default function WaPageHeader({ title, children }: Readonly<WaPageHeaderProps>) {
   const { t } = useTranslation();
   return (
-    <Stack spacing={0.25} sx={{ mb: 2 }}>
+    <Stack spacing={0.5} sx={{ mb: 2 }}>
       <Typography variant="overline" sx={{ color: 'text.secondary' }}>
         {t('shell.nav.whatsapp')}
       </Typography>

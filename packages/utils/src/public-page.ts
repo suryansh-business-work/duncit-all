@@ -131,6 +131,11 @@ export function publicPageTiles(insights: PublicPageInsights): PublicPageTile[] 
   ];
 }
 
+/** The two numbers "Page tracking" shows before it is opened (`publicPage.stats.summary`). */
+export function publicPageSummary(insights: PublicPageInsights): { opens: number; booked: number } {
+  return { opens: insights.stats?.total_clicks ?? 0, booked: stepCount(insights, 'PAID') };
+}
+
 /**
  * The sentence for a failed load or publish. A venue that is not approved yet,
  * or an account that is not a host, is told why rather than "try again" —

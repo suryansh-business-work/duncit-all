@@ -26,7 +26,7 @@ function Why({ text, error = false }: Readonly<{ text: string; error?: boolean }
 export function SentimentCell({ sentiment, reason, t }: Readonly<{ sentiment: SocialSentiment | null; reason: string | null; t: Translate }>) {
   if (!sentiment) return <>{t('marketing.comments.notRead')}</>;
   return (
-    <Stack spacing={0.25} sx={{ py: 0.5, minWidth: 0, alignItems: 'flex-start' }}>
+    <Stack spacing={0.5} sx={{ py: 0.5, minWidth: 0, alignItems: 'flex-start' }}>
       <EnumChip value={sentiment} colors={SENTIMENT_COLORS} labels={SENTIMENT_LABEL} t={t} />
       {reason && <Why text={reason} />}
     </Stack>
@@ -45,7 +45,7 @@ export function AutomationChip({ automation, t }: Readonly<{ automation: SocialC
 export function AutomationCell({ automation, t }: Readonly<{ automation: SocialCommentAutomation | null; t: Translate }>) {
   if (!automation) return <>{EM_DASH}</>;
   return (
-    <Stack spacing={0.25} sx={{ py: 0.5, minWidth: 0, alignItems: 'flex-start' }}>
+    <Stack spacing={0.5} sx={{ py: 0.5, minWidth: 0, alignItems: 'flex-start' }}>
       <AutomationChip automation={automation} t={t} />
       <Why text={automationWhy(automation, t)} error={automation.state === 'FAILED'} />
     </Stack>

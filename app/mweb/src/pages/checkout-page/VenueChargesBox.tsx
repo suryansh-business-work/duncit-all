@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Box, Stack, Typography } from '@mui/material';
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
-import { DuncitIconButton } from '@duncit/buttons';
+import { Box } from '@mui/material';
+import StorefrontIcon from '@mui/icons-material/Storefront';
 import { useTranslation } from '../../i18n/useTranslation';
+import SummaryNavRow from './SummaryNavRow';
 import VenueChargesDialog, { type VenueCharge } from './VenueChargesDialog';
 
 interface Props {
@@ -18,34 +18,15 @@ export default function VenueChargesBox({ charges, currency, fmt }: Readonly<Pro
   const total = charges.reduce((sum, charge) => sum + Number(charge.amount || 0), 0);
   if (charges.length === 0) return null;
   return (
-    <>
-      <Box data-testid="venue-charges-row" sx={{ mt: 1, p: 1.5, borderRadius: '16px', bgcolor: 'action.hover' }}>
-        <Stack
-          direction="row"
-          spacing={1}
-          sx={{
-            justifyContent: "space-between",
-            alignItems: "center"
-          }}>
-          <Stack direction="row" spacing={0.5} sx={{
-            alignItems: "center"
-          }}>
-            <Typography variant="body2" sx={{
-              fontWeight: 600
-            }}>{t('mweb.checkout.venueCharges')}</Typography>
-            <DuncitIconButton data-testid="venue-charges-info" size="small" aria-label={t('mweb.checkout.venueChargesAbout')} onClick={() => setOpen(true)} sx={{ p: 0.25 }}>
-              <InfoOutlinedIcon fontSize="inherit" color="action" />
-            </DuncitIconButton>
-          </Stack>
-          <Typography variant="body2" sx={{
-            fontWeight: 700
-          }}>{fmt(total)}</Typography>
-        </Stack>
-        <Typography variant="caption" sx={{
-          color: "text.secondary"
-        }}>{t('mweb.checkout.venuePayAtVenue')}</Typography>
-      </Box>
+    <Box data-testid="venue-charges-row">
+      <SummaryNavRow
+        testId="venue-charges-info"
+        icon={<StorefrontIcon />}
+        title={t('mweb.checkout.venueCharges')}
+        subtitle={`${fmt(total)} · ${t('mweb.checkout.venuePayAtVenue')}`}
+        onClick={() => setOpen(true)}
+      />
       <VenueChargesDialog open={open} charges={charges} currency={currency} onClose={() => setOpen(false)} />
-    </>
+    </Box>
   );
 }

@@ -32,7 +32,7 @@ describe('splitFacts', () => {
 describe('a product page', () => {
   it('says what the product is made of, line by line', async () => {
     const { user } = await openProduct({
-      short_description: 'Real chicken first.',
+      short_description: '**Real chicken** first.',
       weight_volume: '1 kg',
       description: 'Real chicken – for muscle\nEgg – for growth\nMade in India.',
       ingredients: 'Chicken, egg, milk',
@@ -43,6 +43,7 @@ describe('a product page', () => {
       facets: [{ name: 'Life stage', values: ['Puppy', 'Junior'] }],
       faqs: [{ question: 'Is it safe?', answer: 'Yes.' }],
     });
+    expect(await screen.findByText('Real chicken first.')).toBeTruthy();
     const details = screen.getByRole('region', { name: 'What’s in it, and why' });
     expect(within(details).getAllByRole('term')[0].textContent).toBe('Real chicken');
     expect(within(details).getByText('Made in India.')).toBeTruthy();
@@ -52,9 +53,10 @@ describe('a product page', () => {
     expect(within(details).getByText('Chicken, egg, milk')).toBeTruthy();
     expect(screen.getByText('1 kg')).toBeTruthy();
     const faq = screen.getByRole('button', { name: 'Is it safe?' });
-    expect(faq.getAttribute('aria-expanded')).toBe('false');
-    await user.click(faq);
+    // Every answer starts open, and can be closed.
     expect(faq.getAttribute('aria-expanded')).toBe('true');
+    await user.click(faq);
+    expect(faq.getAttribute('aria-expanded')).toBe('false');
   });
 
   it('reads a text pasted into two fields only once', async () => {

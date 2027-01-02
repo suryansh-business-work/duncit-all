@@ -2,6 +2,8 @@ import { Schema, model, Types, type Document } from 'mongoose';
 import { nextEntityNo } from '@modules/venues/entityIdCounter';
 import { attachEntityAudit } from '@modules/platform/entityAudit/entityAudit.attach';
 import { isBrandLive } from './ecommBrand.completion';
+import { podShopPolicySchema } from '@modules/commerce/podShopPolicy/podShopPolicy.model';
+import type { BrandPodShopPolicy } from '@modules/commerce/podShopPolicy/podShopPolicy.rules';
 
 export type EcommBrandStatus = 'DRAFT' | 'SUBMITTED' | 'APPROVED' | 'REJECTED';
 
@@ -97,6 +99,8 @@ export interface IEcommBrand extends Document {
   registered_business_name: string;
   gstin: string;
   pan: string;
+  /** Tax Deduction Account Number, when the business holds one. */
+  tan: string;
   established_year: number | null;
   // Address
   address_line1: string;
@@ -143,6 +147,8 @@ export interface IEcommBrand extends Document {
    * before integrations were required to go live — it stays live without them. */
   integration_waived: boolean;
   reviewer_notes: string;
+  /** The brand's Pod Shop rules; every field unset until staff set it. */
+  pod_shop_policy?: BrandPodShopPolicy;
   submitted_at: Date | null;
   approved_at: Date | null;
   rejected_at: Date | null;
@@ -225,6 +231,7 @@ const ecommBrandSchema = new Schema<IEcommBrand>(
     registered_business_name: { type: String, default: '' },
     gstin: { type: String, default: '' },
     pan: { type: String, default: '' },
+    tan: { type: String, default: '' },
     established_year: { type: Number, default: null },
     address_line1: { type: String, default: '' },
     city: { type: String, default: '' },
@@ -254,6 +261,7 @@ const ecommBrandSchema = new Schema<IEcommBrand>(
     live_since: { type: Date, default: null },
     integration_waived: { type: Boolean, default: false },
     reviewer_notes: { type: String, default: '' },
+    pod_shop_policy: { type: podShopPolicySchema, default: () => ({}) },
     submitted_at: { type: Date, default: null },
     approved_at: { type: Date, default: null },
     rejected_at: { type: Date, default: null },

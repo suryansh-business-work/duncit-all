@@ -64,7 +64,7 @@ function AttachmentPreview({ url, onRemove, testId }: Readonly<PreviewProps & { 
     <Box data-testid={testId} sx={{ position: 'relative' }}>
       <Stack
         direction="row"
-        spacing={0.75}
+        spacing={1}
         sx={{
           alignItems: "center",
           height: 72,

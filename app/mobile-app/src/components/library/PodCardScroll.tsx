@@ -1,9 +1,12 @@
-import { useWindowDimensions } from 'react-native';
 import { Text } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
-import { PodCard } from '@/components/home/PodCard';
+import { RiseItem } from '@/animations/RiseItem';
+import { EmptyState } from '@/components/EmptyState';
+import { SavedPodRow } from '@/components/library/SavedPodRow';
 import { ListSkeleton } from '@/components/Skeleton';
 import type { SavedPod } from '@/hooks/useSavedPods';
+import { useTranslation } from '@/hooks/useTranslation';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 
 interface PodCardScrollProps {
@@ -12,19 +15,24 @@ interface PodCardScrollProps {
   emptyText: string;
   testID: string;
   onOpen: (pod: SavedPod) => void;
+  onUnsave: (pod: SavedPod) => void;
+  /** The pod whose bookmark is being removed. */
+  busyId?: string | null;
+  unsaveFailed?: boolean;
 }
 
-/** A simple vertical scroll of pod cards with skeleton/empty states — shared by
- * Saved Items and Pod History. */
+/** Saved Items' compact rows, with skeleton and empty states. */
 export function PodCardScroll({
   pods,
   isLoading,
   emptyText,
   testID,
   onOpen,
+  onUnsave,
+  busyId,
+  unsaveFailed = false,
 }: Readonly<PodCardScrollProps>) {
-  const { width } = useWindowDimensions();
-  const cardWidth = Math.min(width - 32, 520);
+  const { t } = useTranslation();
 
   if (isLoading && pods.length === 0) {
     return <ListSkeleton testID={`${testID}-loading`} />;
@@ -34,22 +42,25 @@ export function PodCardScroll({
     <RefreshScrollView
       flex={1}
       showsVerticalScrollIndicator={false}
-      contentContainerStyle={{ padding: 16, gap: 14, paddingBottom: 24 }}
+      contentContainerStyle={{
+        padding: 16,
+        paddingHorizontal: spacing.screen,
+        gap: 12,
+        paddingBottom: 24,
+      }}
     >
-      {pods.length === 0 ? (
-        <Text
-          testID={`${testID}-empty`}
-          role="status"
-          textAlign="center"
-          fontSize={13}
-          color="$muted"
-          paddingVertical={40}
-        >
-          {emptyText}
+      {unsaveFailed ? (
+        <Text role="alert" testID="saved-unsave-error" color="$danger">
+          {t('mweb.saved.unsaveFailed')}
         </Text>
+      ) : null}
+      {pods.length === 0 ? (
+        <EmptyState icon="bookmark-border" title={emptyText} testID={`${testID}-empty`} />
       ) : (
-        pods.map((pod) => (
-          <PodCard key={pod.id} pod={pod} width={cardWidth} onPress={() => onOpen(pod)} />
+        pods.map((pod, index) => (
+          <RiseItem key={pod.id} index={index}>
+            <SavedPodRow pod={pod} onOpen={onOpen} onUnsave={onUnsave} busy={busyId === pod.id} />
+          </RiseItem>
         ))
       )}
     </RefreshScrollView>

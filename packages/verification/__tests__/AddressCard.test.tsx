@@ -4,8 +4,9 @@
  */
 import { type MockedResponse } from '@apollo/client/testing';
 import { MockedProvider } from '@apollo/client/testing/react';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { PinnedActionProvider, type PinnedActionBar } from '@duncit/ui/pinned-action';
 
 import AddressCard from '../src/mui/AddressCard';
 import { SUBMIT_ADDRESS_VERIFICATION } from '../src/mui/queries';
@@ -145,5 +146,22 @@ describe('AddressCard', () => {
 
     await waitFor(() => expect(onError).toHaveBeenCalledWith('Address service is down'));
     expect(onChanged).not.toHaveBeenCalled();
+  });
+});
+
+describe('AddressCard on a page that pins its main action', () => {
+  const Bar: PinnedActionBar = ({ children, testId }) => <footer data-testid={testId}>{children}</footer>;
+
+  it('puts Submit address on the bar, and it still refuses an empty address', () => {
+    const onError = vi.fn();
+    render(
+      <MockedProvider mocks={[]}>
+        <PinnedActionProvider bar={Bar}>
+          <AddressCard item={row()} onChanged={vi.fn()} onError={onError} />
+        </PinnedActionProvider>
+      </MockedProvider>,
+    );
+    fireEvent.click(within(screen.getByTestId('verification-address-bar')).getByTestId('verification-submit-address'));
+    expect(onError).toHaveBeenCalledTimes(1);
   });
 });

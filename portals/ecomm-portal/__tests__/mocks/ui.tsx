@@ -22,3 +22,4 @@ export { InfoRow, type InfoRowVariant } from '../../../../packages/ui/src/InfoRo
 export { SectionCard } from '../../../../packages/ui/src/SectionCard';
 export { PageHeader } from '../../../../packages/ui/src/PageHeader';
 export { QueryGuard } from '../../../../packages/ui/src/QueryGuard';
+export { mergeSx } from '../../../../packages/ui/src/mergeSx';

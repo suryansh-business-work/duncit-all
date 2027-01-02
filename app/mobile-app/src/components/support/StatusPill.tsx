@@ -28,8 +28,8 @@ export function StatusPill({ status, label, testID }: Readonly<Props>) {
     <XStack
       testID={testID}
       borderRadius={999}
-      paddingHorizontal={10}
-      paddingVertical={3}
+      paddingHorizontal={8}
+      paddingVertical={4}
       backgroundColor={tone.bg}
     >
       <Text fontSize={11} fontWeight="600" color={tone.fg}>

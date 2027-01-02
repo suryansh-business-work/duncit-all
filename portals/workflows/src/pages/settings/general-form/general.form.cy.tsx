@@ -1,6 +1,15 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
 import type { Settings } from '../../../lib/types';
+import GeneralForm from './general.form';
 import { buildGeneralSchema, generalValues } from './general.types';
+
+// The model picker reads the model list from the API; the form only has to place it.
+vi.mock('@duncit/shell', async (io) => ({
+  ...(await io<typeof import('@duncit/shell')>()),
+  useTranslation: () => ({ t }),
+  RhfModelSelect: ({ label }: { label: string }) => <div>{label}</div>,
+}));
 
 const t = (key: string, options?: { vars?: Record<string, unknown> }) => (options?.vars ? `${key}:${JSON.stringify(options.vars)}` : key);
 const schema = buildGeneralSchema(t as never);
@@ -36,5 +45,19 @@ describe('the general settings', () => {
     expect(issues({ retention_days: 6 })).toEqual(['retention_days: workflows.settings.range:{"min":7,"max":1095}']);
     expect(issues({ retention_days: 30.5 })).toEqual(['retention_days: workflows.settings.whole']);
     expect(issues({ retention_days: '30' })).toEqual([]);
+  });
+});
+
+describe('the general settings form', () => {
+  it('says what each number and the email switch do', () => {
+    render(<GeneralForm settings={settings} busy={false} onSubmit={vi.fn()} />);
+    const number = (name: string) => screen.getByRole('spinbutton', { name });
+    expect(number('workflows.settings.parallel')).toHaveAccessibleDescription('workflows.settings.parallelHint');
+    expect(number('workflows.settings.perDay')).toHaveAccessibleDescription('workflows.settings.perDayHint');
+    expect(number('workflows.settings.approvalHours')).toHaveAccessibleDescription('workflows.settings.approvalHoursHint');
+    expect(number('workflows.settings.retention')).toHaveAccessibleDescription('workflows.settings.retentionHint');
+    expect(screen.getByRole('switch', { name: 'workflows.settings.emailApprovals' })).toHaveAccessibleDescription(
+      'workflows.settings.emailApprovalsHint',
+    );
   });
 });

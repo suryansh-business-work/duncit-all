@@ -13,7 +13,7 @@ interface Props {
 function NameList({ title, names }: Readonly<{ title: string; names: readonly string[] }>) {
   if (names.length === 0) return null;
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       <Typography variant="subtitle2" component="h3">
         {title}
       </Typography>
@@ -54,11 +54,11 @@ export default function FileDialog({ file, onClose }: Readonly<Props>) {
               <NameList title={t('testsUnit.files.mockedModules')} names={file.mocks} />
               <NameList title={t('testsUnit.files.mockedOperations')} names={file.gql_mocks} />
               {file.titles.length > 0 && (
-                <Stack spacing={0.75}>
+                <Stack spacing={1}>
                   <Typography variant="subtitle2" component="h3">
                     {t('testsUnit.files.notRunTitles')}
                   </Typography>
-                  <Stack component="ul" spacing={0.25} sx={{ m: 0, pl: 2.5 }}>
+                  <Stack component="ul" spacing={0.5} sx={{ m: 0, pl: 2.5 }}>
                     {file.titles.map((title) => (
                       <Typography key={title} component="li" variant="body2">
                         {title}

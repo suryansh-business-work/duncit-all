@@ -1,8 +1,10 @@
 import { useQuery } from '@apollo/client/react';
-import { Alert } from '@mui/material';
+import { Alert, Box } from '@mui/material';
 import SellRoundedIcon from '@mui/icons-material/SellRounded';
 import { VenuePricingModule } from '@duncit/availability-calendar';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import VenuePageFrame from '../venue-manage-page/VenuePageFrame';
+import PinnedActionPage from '../../components/PinnedActionPage';
 import { MY_VENUES_AVAILABILITY, type AvailabilityVenue } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useSelectedVenue } from '../../hooks/useSelectedVenue';
@@ -23,7 +25,12 @@ function AvailabilityEditor({ venue, onVenueChanged }: Readonly<EditorProps>) {
       </Alert>
     );
   }
-  return <VenuePricingModule key={venue.id} venue={venue} onVenueChanged={onVenueChanged} />;
+  // The module's alert, form and calendar rise in turn once they have loaded.
+  return (
+    <Box key={venue.id} sx={{ '& [data-testid="venue-pricing-module"]': RISE_CHILDREN_SX }}>
+      <VenuePricingModule venue={venue} onVenueChanged={onVenueChanged} />
+    </Box>
+  );
 }
 
 /**
@@ -44,27 +51,29 @@ export default function VenueAvailabilityPage() {
   const { venue, selectVenue } = useSelectedVenue(venues);
 
   return (
-    <VenuePageFrame
-      icon={<SellRoundedIcon fontSize="small" />}
-      title={t('venuePricing.page.title')}
-      venues={venues}
-      venue={venue}
-      onSelect={selectVenue}
-      loading={loading && !data}
-      // A holiday writes the venue's settings, then this page re-reads them:
-      // the calendar dims for that round trip instead of sitting there stale.
-      refreshing={loading && !!data}
-      error={error}
-      noVenuesMessage={t('mweb.venueAvailabilityPage.noVenues')}
-    >
-      {venue && (
-        <AvailabilityEditor
-          venue={venue}
-          onVenueChanged={async () => {
-            await refetch();
-          }}
-        />
-      )}
-    </VenuePageFrame>
+    <PinnedActionPage>
+      <VenuePageFrame
+        icon={<SellRoundedIcon fontSize="small" />}
+        title={t('venuePricing.page.title')}
+        venues={venues}
+        venue={venue}
+        onSelect={selectVenue}
+        loading={loading && !data}
+        // A holiday writes the venue's settings, then this page re-reads them:
+        // the calendar dims for that round trip instead of sitting there stale.
+        refreshing={loading && !!data}
+        error={error}
+        noVenuesMessage={t('mweb.venueAvailabilityPage.noVenues')}
+      >
+        {venue && (
+          <AvailabilityEditor
+            venue={venue}
+            onVenueChanged={async () => {
+              await refetch();
+            }}
+          />
+        )}
+      </VenuePageFrame>
+    </PinnedActionPage>
   );
 }

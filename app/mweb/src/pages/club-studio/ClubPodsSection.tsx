@@ -34,6 +34,7 @@ export default function ClubPodsSection() {
   return (
     <>
       <StudioPodsSection
+        carded
         title={t('mweb.studioPods.clubTitle')}
         subtitle={t('mweb.studioPods.clubSubtitle')}
         scopeLabel={t('mweb.studioPods.clubs')}

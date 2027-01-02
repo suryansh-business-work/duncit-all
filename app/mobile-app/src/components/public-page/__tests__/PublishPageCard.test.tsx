@@ -1,10 +1,11 @@
-import { fireEvent, screen } from '@testing-library/react-native';
+import { fireEvent, screen, within } from '@testing-library/react-native';
 
 import { PublishPageCard } from '@/components/public-page/PublishPageCard';
 import { usePublicPage } from '@/components/public-page/usePublicPage';
 import { usePublicPageActions } from '@/components/public-page/usePublicPageActions';
 import { renderWithProviders } from '@/utils/test-utils';
 
+jest.mock('@/hooks/useGoBack', () => ({ useGoBack: () => jest.fn() }));
 jest.mock('@/components/public-page/usePublicPage', () => ({ usePublicPage: jest.fn() }));
 jest.mock('@/components/public-page/usePublicPageActions', () => ({
   usePublicPageActions: jest.fn(),
@@ -81,6 +82,10 @@ describe('PublishPageCard', () => {
     expect(actions.downloadPoster).toHaveBeenCalledTimes(1);
     expect(screen.queryByTestId('public-page-download-table-label')).toBeNull();
     expect(screen.queryByTestId('public-page-notice')).toBeNull();
+    // The downloads have a card of their own under the publish card.
+    const publishCard = screen.getByTestId('public-page-card');
+    expect(within(publishCard).queryByTestId('public-page-download-qr')).toBeNull();
+    expect(within(publishCard).getByTestId('public-page-copy-link')).toBeOnTheScreen();
   });
 
   it('gives a venue its table label and says what happened', () => {
@@ -110,14 +115,19 @@ describe('PublishPageCard', () => {
   it('opens Page tracking from its row and changes the period', () => {
     card({ isLoading: true });
 
-    expect(screen.getByTestId('public-page-tracking')).toHaveTextContent(/214/);
+    expect(screen.getByTestId('public-page-tracking')).toHaveTextContent(
+      /214 link opens · 9 booked/,
+    );
     expect(screen.queryByTestId('public-page-stats')).toBeNull();
     fireEvent.press(screen.getByTestId('public-page-tracking'));
     expect(screen.getByTestId('public-page-stats')).toBeOnTheScreen();
     expect(screen.getByTestId('public-page-stats-loading')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('public-page-range-7'));
     expect(page.setDays).toHaveBeenCalledWith(7);
-    fireEvent.press(screen.getByTestId('public-page-tracking-sheet-close'));
+    expect(screen.getByTestId('public-page-tracking-sheet-title')).toHaveTextContent(
+      'Page tracking',
+    );
+    fireEvent.press(screen.getByTestId('public-page-tracking-sheet-back'));
     expect(screen.queryByTestId('public-page-stats')).toBeNull();
   });
 

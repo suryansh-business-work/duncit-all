@@ -90,7 +90,7 @@ export default function VenueChatThread({ podId, side, subject, podIsFree = fals
         </Typography>
       )}
       {thread.lines.length > 0 && (
-        <Stack component="ul" role="log" aria-live="polite" aria-label={t('partners.venueChat.messagesLabel')} spacing={1.25} sx={{ m: 0, mt: 1, p: 0.5 }}>
+        <Stack component="ul" role="log" aria-live="polite" aria-label={t('partners.venueChat.messagesLabel')} spacing={1} sx={{ m: 0, mt: 1, p: 0.5 }}>
           {thread.lines.map((line) =>
             isOfferChatLine(line) ? (
               <Box component="li" key={line.id} sx={{ listStyle: 'none' }}>

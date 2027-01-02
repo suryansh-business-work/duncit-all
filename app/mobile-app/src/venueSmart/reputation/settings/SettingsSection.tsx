@@ -1,9 +1,12 @@
 import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { FormTextField } from '@/components/FormTextField';
+import { PinnedActions } from '@/components/PinnedActions';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { ToggleRow } from '@/components/ToggleRow';
 import { StatementChoice } from '@/components/wallet/StatementDialog/StatementChoice';
 import { VenueReplyStyle } from '@/generated/graphql/graphql';
@@ -14,7 +17,7 @@ import { fireAndForget } from '@/utils/fire-and-forget';
 import { ActionError, LoadStates } from '../../devices/LoadStates';
 import { useVenueSmartAction } from '../../devices/useVenueSmartAction';
 import { VenueSmartReputationSaveSettingsDocument } from '../mutations';
-import { DoneLine, SectionCard } from '../parts';
+import { DoneLine } from '../parts';
 import { makeSettingsSchema, REPUTATION_LIMITS, type SettingsValues } from '../schemas';
 import { useReputationSettings, type ReputationSettings } from '../useReputation';
 
@@ -65,7 +68,7 @@ function SettingsForm({
   });
 
   return (
-    <SectionCard title={t('venueReputation.tabs.settings')} testID="reputation-settings">
+    <YStack testID="reputation-settings" gap={12}>
       <FormTextField
         control={control}
         name="google_place_id"
@@ -74,13 +77,21 @@ function SettingsForm({
         maxLength={REPUTATION_LIMITS.placeIdMax}
         autoCapitalize="none"
       />
-      <ToggleRow
-        testID="reputation-settings-ai"
-        label={t('venueReputation.settings.aiEnabled')}
-        hint={t('venueReputation.settings.aiEnabledHint')}
-        value={aiEnabled}
-        onChange={(next) => setValue('ai_enabled', next)}
-      />
+      <SurfaceCard gap={12}>
+        <ToggleRow
+          testID="reputation-settings-ai"
+          label={t('venueReputation.settings.aiEnabled')}
+          hint={t('venueReputation.settings.aiEnabledHint')}
+          value={aiEnabled}
+          onChange={(next) => setValue('ai_enabled', next)}
+        />
+        <ToggleRow
+          testID="reputation-settings-complaints"
+          label={t('venueReputation.settings.complaints')}
+          value={complaintsEnabled}
+          onChange={(next) => setValue('complaints_enabled', next)}
+        />
+      </SurfaceCard>
       <FormTextField
         control={control}
         name="brand_voice"
@@ -100,22 +111,19 @@ function SettingsForm({
         value={replyStyle}
         onChange={(next) => setValue('reply_style', next)}
       />
-      <ToggleRow
-        testID="reputation-settings-complaints"
-        label={t('venueReputation.settings.complaints')}
-        value={complaintsEnabled}
-        onChange={(next) => setValue('complaints_enabled', next)}
-      />
-      <DuncitButton
-        testID="reputation-settings-save"
-        label={t('venueReputation.common.save')}
-        loading={action.busy}
-        disabled={action.busy}
-        onPress={() => fireAndForget(save())}
-      />
       <ActionError message={action.error} testID="reputation-settings-error" />
       <DoneLine message={done} testID="reputation-settings-done" />
-    </SectionCard>
+      <PinnedActions>
+        <DuncitButton
+          testID="reputation-settings-save"
+          label={t('venueReputation.common.save')}
+          loading={action.busy}
+          disabled={action.busy}
+          fullWidth
+          onPress={() => fireAndForget(save())}
+        />
+      </PinnedActions>
+    </YStack>
   );
 }
 

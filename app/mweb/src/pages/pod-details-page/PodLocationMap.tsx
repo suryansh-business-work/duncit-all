@@ -3,6 +3,7 @@ import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { DuncitButton } from '@duncit/buttons';
 import { mapEmbedUrl, mapSearchUrl } from '../../utils/mapEmbed';
 import { useTranslation } from '../../i18n/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 
 interface Props {
   locationName?: string | null;
@@ -35,7 +36,7 @@ export default function PodLocationMap({ locationName, zoneName, pincode }: Read
           width: '100%',
           height: { xs: 240, sm: 280 },
           border: 0,
-          borderRadius: '18px',
+          borderRadius: `${radii.xs}px`,
           display: 'block',
           bgcolor: 'action.hover',
         }}

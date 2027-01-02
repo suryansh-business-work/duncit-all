@@ -4,6 +4,7 @@ import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import { formatUnreadBadge } from '@duncit/utils';
 import { SURFACE_SX } from '../../theme';
 import { useTranslation } from '../../i18n/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 
 interface Props {
   testId: string;
@@ -41,7 +42,7 @@ export default function ChatRoomRowShell({
         alt=""
         src={coverUrl || undefined}
         variant="rounded"
-        sx={{ width: 48, height: 48, borderRadius: '12px', bgcolor: 'primary.main', color: 'primary.contrastText', flexShrink: 0 }}
+        sx={{ width: 48, height: 48, borderRadius: `${radii.xs}px`, bgcolor: 'primary.main', color: 'primary.contrastText', flexShrink: 0 }}
       >
         {fallbackIcon}
       </Avatar>
@@ -59,7 +60,7 @@ export default function ChatRoomRowShell({
           sx={{
             minWidth: 22,
             height: 22,
-            px: 0.75,
+            px: 1,
             borderRadius: 999,
             bgcolor: 'primary.main',
             color: 'primary.contrastText',

@@ -31,7 +31,7 @@ function TallyChips({ items, empty }: Readonly<{ items: Tally[]; empty: string }
     );
   }
   return (
-    <Stack direction="row" sx={{ gap: 0.75, flexWrap: 'wrap' }}>
+    <Stack direction="row" sx={{ gap: 1, flexWrap: 'wrap' }}>
       {items.map((item) => (
         <Chip key={item.label} size="small" label={`${item.label} · ${item.count}`} />
       ))}

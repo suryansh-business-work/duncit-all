@@ -20,7 +20,7 @@ export function OfferAsk({ offerings, note, by }: Readonly<AskProps>) {
   if (points.length === 0 && !note) return null;
 
   return (
-    <Stack spacing={0.75} data-testid="offer-ask">
+    <Stack spacing={1} data-testid="offer-ask">
       {points.length > 0 && (
         <Box>
           <Typography id={listId} variant="caption" sx={{ color: 'text.secondary', fontWeight: 700 }}>

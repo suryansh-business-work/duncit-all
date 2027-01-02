@@ -42,6 +42,13 @@ describe('VenueLeavesCard', () => {
     );
   });
 
+  it('asks for a date in one card and lists the saved dates in another', () => {
+    mount(['2027-03-10']);
+    const asking = screen.getByTestId('venue-leaves-add-card');
+    expect(asking).toContainElement(screen.getByTestId('venue-leaves-add'));
+    expect(asking).not.toContainElement(screen.getByTestId('venue-leaves-list'));
+  });
+
   it('adds a picked date, clears the picker and turns Save on', () => {
     mount(['2027-03-10']);
     pick('2027-02-01');

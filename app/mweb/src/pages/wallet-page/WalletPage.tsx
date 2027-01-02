@@ -3,12 +3,18 @@ import { useQuery } from '@apollo/client/react';
 import { Alert, Card, CircularProgress, Stack, Typography } from '@mui/material';
 import DownloadIcon from '@mui/icons-material/Download';
 import { DuncitButton } from '@duncit/buttons';
-import { formatMoney } from '@duncit/utils';
+import { WalletHoldCard } from '@duncit/ui';
+import { formatMoney, walletHoldView } from '@duncit/utils';
 import PageHeader from '../../components/PageHeader';
+import RollingNumber from '../../components/motion/RollingNumber';
+import RowCard from '../checkout-page/RowCard';
+import SummaryNavRow from '../checkout-page/SummaryNavRow';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import { useTranslation } from '../../i18n/useTranslation';
 import { MY_WALLET } from './queries';
 import { StatementForm } from './statement';
 import PayoutCycleCard from './PayoutCycleCard';
+import { useLedgerFormat } from './useLedgerFormat';
 import { WithdrawForm } from './withdraw';
 import { fmtDate, TxnRow, WalletSection, WithdrawalRow } from './WalletRows';
 
@@ -23,6 +29,7 @@ export default function WalletPage() {
   const [open, setOpen] = useState(false);
   const [statementOpen, setStatementOpen] = useState(false);
   const { t } = useTranslation();
+  const format = useLedgerFormat(data?.myWallet?.currency_symbol ?? '₹');
 
   if (loading && !data) {
     return (
@@ -51,7 +58,7 @@ export default function WalletPage() {
   const payoutKey: string | undefined = PAYOUT_LABEL_KEY[wallet?.payout_mode];
 
   return (
-    <Stack data-testid="wallet-page" spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%', py: 0.5 }}>
+    <Stack data-testid="wallet-page" spacing={3} sx={{ maxWidth: 760, mx: 'auto', width: '100%', ...RISE_CHILDREN_SX }}>
       <PageHeader testId="wallet-page-header" title={t('mweb.studioOptions.withdrawal')} />
 
       {error && <Alert severity="error" data-testid="wallet-page-error">{error.message}</Alert>}
@@ -63,28 +70,15 @@ export default function WalletPage() {
           {t('mweb.wallet.availableBalance')}
         </Typography>
         <Typography sx={{ fontSize: '2rem', fontWeight: 700, lineHeight: 1.2, mt: 0.5 }} data-testid="wallet-balance">
-          {currency}
-          {balance.toFixed(2)}
+          <RollingNumber value={`${currency}${balance.toFixed(2)}`} />
         </Typography>
         <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.5 }}>
           {payoutKey ? t(payoutKey) : ''} · {t('mweb.wallet.nextCycle', { vars: { date: fmtDate(wallet?.next_payout_at) } })}
         </Typography>
-        {minAmount > 0 && (
-          <Typography
-            variant="caption"
-            color={eligible ? 'text.secondary' : 'warning.main'}
-            data-testid="wallet-minimum-notice"
-            sx={{
-              display: "block",
-              mt: 0.5,
-              fontWeight: 600
-            }}>
-            {minNotice}
-          </Typography>
-        )}
         <DuncitButton
           variant="contained"
           size="large"
+          fullWidth
           disabled={!eligible || balance <= 0}
           onClick={() => setOpen(true)}
           sx={{ mt: 2 }}
@@ -92,17 +86,33 @@ export default function WalletPage() {
         >
           {t('mweb.wallet.withdraw')}
         </DuncitButton>
-        <DuncitButton
-          variant="outlined"
-          size="large"
-          startIcon={<DownloadIcon />}
-          onClick={() => setStatementOpen(true)}
-          sx={{ mt: 2, ml: 1 }}
-          data-testid="wallet-statement"
-        >
-          {t('withdraw.statement.title')}
-        </DuncitButton>
+        {minAmount > 0 && (
+          <Typography
+            variant="caption"
+            color={eligible ? 'text.secondary' : 'warning.main'}
+            data-testid="wallet-minimum-notice"
+            sx={{
+              display: "block",
+              mt: 1.5,
+              fontWeight: 600
+            }}>
+            {minNotice}
+          </Typography>
+        )}
       </Card>
+
+      {wallet && (
+        <WalletHoldCard testId="wallet-hold" title={t('withdraw.ledger.hold.title')} view={walletHoldView(wallet, format)} />
+      )}
+
+      <RowCard>
+        <SummaryNavRow
+          testId="wallet-statement"
+          icon={<DownloadIcon />}
+          title={t('withdraw.statement.title')}
+          onClick={() => setStatementOpen(true)}
+        />
+      </RowCard>
 
       {wallet && (
         <PayoutCycleCard

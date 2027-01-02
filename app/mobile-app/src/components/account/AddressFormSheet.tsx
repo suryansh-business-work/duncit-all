@@ -1,10 +1,12 @@
 import { formResolver } from '../../utils/form-resolver';
 import { useEffect, useMemo } from 'react';
 import { Modal } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
 import { z } from 'zod';
 import { useForm } from 'react-hook-form';
 import { ScrollView, Text, XStack, YStack } from 'tamagui';
 
+import { DuncitButton } from '@/components/DuncitButton';
 import { KeyboardScreen } from '@/components/KeyboardScreen';
 import { ModalThemeScope } from '@/components/ModalThemeScope';
 import { useBottomInset } from '@/hooks/useBottomNavSpace';
@@ -45,7 +47,7 @@ export function AddressFormSheet({
   onSubmit,
 }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { onPrimary } = useThemeColors();
+  const { color } = useThemeColors();
   // The sheet sits flush on the bottom edge, which the edge-to-edge window lets
   // the Android navigation bar paint over — without this the Save row is under it.
   const bottomInset = useBottomInset();
@@ -96,71 +98,82 @@ export function AddressFormSheet({
               borderTopRightRadius={22}
               padding={16}
               paddingBottom={16 + bottomInset}
-              gap={10}
+              gap={8}
             >
-              <Text
-                testID="address-form-title"
-                role="heading"
-                fontSize={17}
-                fontWeight="700"
-                color="$color"
-              >
-                {title}
-              </Text>
+              <XStack alignItems="center" gap={8}>
+                <Text
+                  testID="address-form-title"
+                  role="heading"
+                  flex={1}
+                  fontSize={17}
+                  fontWeight="700"
+                  color="$color"
+                >
+                  {title}
+                </Text>
+                <XStack
+                  testID="address-close"
+                  role="button"
+                  aria-label={t('mweb.common.close')}
+                  tabIndex={0}
+                  onPress={onCancel}
+                  width={44}
+                  height={44}
+                  alignItems="center"
+                  justifyContent="center"
+                  pressStyle={PRESS_STYLE.control}
+                >
+                  <MaterialIcons name="close" size={20} color={color} />
+                </XStack>
+              </XStack>
               <ScrollView>
-                <YStack gap={10} paddingBottom={12}>
+                <YStack gap={8} paddingBottom={12}>
                   <Field name="label" label={t('mweb.account.labelHomeOffice')} control={control} />
                   <Field name="name" label={t('mweb.account.receiverName')} control={control} />
                   <Field name="phone" label={t('mweb.common.phone')} control={control} />
                   <Field name="line1" label={t('mweb.common.addressLine1')} control={control} />
                   <Field name="line2" label={t('mweb.account.addressLine2')} control={control} />
                   <Field name="landmark" label={t('mweb.account.landmark')} control={control} />
-                  <Field name="city" label={t('mweb.common.city')} control={control} />
-                  <Field name="state" label={t('mweb.common.state')} control={control} />
-                  <Field name="pincode" label={t('mweb.common.pincode')} control={control} />
-                  <Field name="country" label={t('mweb.common.country')} control={control} />
+                  <XStack gap={12}>
+                    <YStack flex={1}>
+                      <Field name="city" label={t('mweb.common.city')} control={control} />
+                    </YStack>
+                    <YStack flex={1}>
+                      <Field name="state" label={t('mweb.common.state')} control={control} />
+                    </YStack>
+                  </XStack>
+                  <XStack gap={12}>
+                    <YStack flex={1}>
+                      <Field name="pincode" label={t('mweb.common.pincode')} control={control} />
+                    </YStack>
+                    <YStack flex={1}>
+                      <Field name="country" label={t('mweb.common.country')} control={control} />
+                    </YStack>
+                  </XStack>
                 </YStack>
               </ScrollView>
               <XStack gap={12}>
-                <XStack
-                  testID="address-cancel"
-                  role="button"
-                  aria-label={t('mweb.common.cancel')}
-                  tabIndex={0}
-                  onPress={onCancel}
-                  flex={1}
-                  height={46}
-                  alignItems="center"
-                  justifyContent="center"
-                  borderRadius={12}
-                  borderWidth={1}
-                  borderColor="$borderColor"
-                  pressStyle={PRESS_STYLE.control}
-                >
-                  <Text fontSize={14} fontWeight="600" color="$color">
-                    Cancel
-                  </Text>
-                </XStack>
-                <XStack
-                  testID="address-save"
-                  role="button"
-                  aria-label={t('mweb.account.saveAddress')}
-                  aria-disabled={saving}
-                  tabIndex={0}
-                  onPress={saving ? undefined : handleSubmit(onSubmit)}
-                  flex={1}
-                  height={46}
-                  alignItems="center"
-                  justifyContent="center"
-                  borderRadius={12}
-                  backgroundColor="$primary"
-                  opacity={saving ? 0.6 : 1}
-                  pressStyle={PRESS_STYLE.control}
-                >
-                  <Text fontSize={14} fontWeight="700" color={onPrimary}>
-                    Save address
-                  </Text>
-                </XStack>
+                <YStack flex={1}>
+                  <DuncitButton
+                    testID="address-cancel"
+                    label={t('mweb.common.cancel')}
+                    variant="soft"
+                    tone="neutral"
+                    size="lg"
+                    fullWidth
+                    onPress={onCancel}
+                  />
+                </YStack>
+                <YStack flex={1}>
+                  <DuncitButton
+                    testID="address-save"
+                    label={t('mweb.account.saveAddress')}
+                    size="lg"
+                    fullWidth
+                    disabled={saving}
+                    onPress={handleSubmit(onSubmit)}
+                  />
+                </YStack>
               </XStack>
             </YStack>
           </YStack>

@@ -2,7 +2,7 @@ import { Types } from 'mongoose';
 import type { GraphQLContext } from '@context';
 import { secretKey } from '@modules/commerce/store/store.shared';
 import { getFinanceSettings, type IFinanceSettings } from '@modules/finance/finance/finance.model';
-import { effectiveFoodTax, foodTaxDefaultsOf, type FoodTax } from '@modules/finance/finance/foodTaxDefaults';
+import { venueFoodTax, type FoodTax } from '@modules/finance/finance/foodTaxDefaults';
 import {
   createRazorpayOrder,
   verifyRazorpaySignature,
@@ -119,7 +119,7 @@ export interface VerifyFoodOrderInput {
 /** A venue that can be ordered from right now: live, serving food, ordering on, an account to be paid on. */
 async function orderableVenue(venueId: Types.ObjectId, finance: IFinanceSettings, callerId: string | null) {
   const venue = await VenueModel.findById(venueId).select(
-    'owner_user_id venue_name status is_active offers_food food_menu food_ordering food_licences gstin address_line1 address_line2 locality city state postal_code'
+    'owner_user_id venue_name status is_active offers_food food_menu food_ordering food_licences gstin tax_profile address_line1 address_line2 locality city state postal_code'
   );
   if (venue?.status !== 'APPROVED' || venue.is_active === false) return fail('NOT_FOUND', 'Venue not found');
   // The owner opening their own menu sees it as guests do, but paying their
@@ -135,7 +135,7 @@ async function orderableVenue(venueId: Types.ObjectId, finance: IFinanceSettings
     integrationId: ordering.razorpay_integration_id,
     discountPct: ordering.discount_pct ?? 0,
     // The venue's own GST while it overrides, otherwise Finance's default, and none without its GSTIN — read now, snapshotted on the order.
-    tax: effectiveFoodTax(ordering, foodTaxDefaultsOf(finance), venue.gstin),
+    tax: venueFoodTax(venue, finance),
   };
 }
 
@@ -344,6 +344,7 @@ export const venueFoodOrderService = {
         venue_id: venueId,
         venue_name: venue.venue_name,
         venue_gstin: text(venue.gstin),
+        venue_tax_registration: venue.tax_profile?.registration ?? '',
         venue_address: invoiceAddress(venue),
         venue_fssai: text(venue.food_licences?.fssai_number),
         subscribe_events: input.subscribe_events === true,

@@ -16,7 +16,7 @@ type Translate = ReturnType<typeof useTranslation>['t'];
 const getRowId = (row: RateLimitRuleRow) => row.id;
 
 const renderName = (row: RateLimitRuleRow) => (
-  <Stack sx={{ gap: 0.25, py: 0.5 }}>
+  <Stack sx={{ gap: 0.5, py: 0.5 }}>
     <Typography variant="body2" sx={{ fontWeight: 600 }}>
       {row.name}
     </Typography>
@@ -37,7 +37,7 @@ const renderMode = (row: RateLimitRuleRow, t: Translate) => (
 );
 
 const renderScope = (row: RateLimitRuleRow, t: Translate) => (
-  <Stack sx={{ gap: 0.25, py: 0.5 }}>
+  <Stack sx={{ gap: 0.5, py: 0.5 }}>
     <Typography variant="body2">{enumLabel(t, row.surface)}</Typography>
     <Typography variant="caption" sx={{ color: 'text.secondary' }}>
       {row.app === '*' ? enumLabel(t, 'ALL') : row.app} · {enumLabel(t, row.channel)}
@@ -46,7 +46,7 @@ const renderScope = (row: RateLimitRuleRow, t: Translate) => (
 );
 
 const renderAllowance = (row: RateLimitRuleRow, t: Translate) => (
-  <Stack sx={{ gap: 0.25, py: 0.5 }}>
+  <Stack sx={{ gap: 0.5, py: 0.5 }}>
     <Typography variant="body2" sx={{ fontWeight: 600 }}>
       {allowance(row.limit, row.window_seconds)}
     </Typography>

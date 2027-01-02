@@ -31,6 +31,10 @@ export const BrandProductFieldsFragment = gql(`
     low_stock_alert
     notify_low_stock
     return_window_days
+    country_of_origin
+    importer_details
+    warranty_terms
+    return_shipping
     unit_cost
     commission_pct
     delivery_target
@@ -156,12 +160,20 @@ export const UpdateProductSettingsDocument = gql(`
     $low_stock_alert: Int!
     $notify_low_stock: Boolean!
     $return_window_days: Int
+    $country_of_origin: String
+    $importer_details: String
+    $warranty_terms: String
+    $return_shipping: String
   ) {
     updateMyProductSettings(
       product_doc_id: $id
       low_stock_alert: $low_stock_alert
       notify_low_stock: $notify_low_stock
       return_window_days: $return_window_days
+      country_of_origin: $country_of_origin
+      importer_details: $importer_details
+      warranty_terms: $warranty_terms
+      return_shipping: $return_shipping
     ) {
       id
     }
@@ -247,6 +259,24 @@ export const SubmitAdRequestDocument = gql(`
     submitAdRequest(input: $input) {
       id
       trace_id
+    }
+  }
+`);
+
+export const MobileProductGstRatesDocument = gql(`
+  query MobileProductGstRates {
+    publicFinanceSettings {
+      product_gst_rates
+    }
+  }
+`);
+
+export const MobileCommissionGstTermsDocument = gql(`
+  query MobileCommissionGstTerms {
+    commissionGstTerms {
+      charged
+      on_top
+      rate_pct
     }
   }
 `);

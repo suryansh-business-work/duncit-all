@@ -1,7 +1,5 @@
 import type { ReactNode } from 'react';
-import { Box, Card, CardContent, Chip, Divider, Stack, Typography } from '@mui/material';
-import GroupsIcon from '@mui/icons-material/Groups';
-import { alpha } from '@mui/material/styles';
+import { Card, CardContent, Stack } from '@mui/material';
 import { useTranslation } from '../../i18n/useTranslation';
 import { formatMoney } from './checkoutMath';
 import type { VenueCharge } from './VenueChargesDialog';
@@ -9,7 +7,10 @@ import VenueChargesBox from './VenueChargesBox';
 import Row from './SummaryRow';
 import CoinSummaryRows from './CoinSummaryRows';
 import IncludedInTicket from './IncludedInTicket';
-import { exclusiveOfGstBill, isVideoMedia, round2, videoSourceUrl, type CoinCheckoutSummary } from '@duncit/utils';
+import OrderSummaryHeader from './OrderSummaryHeader';
+import PriceDetails from './PriceDetails';
+import { ROW_LINES_SX } from './RowCard';
+import { exclusiveOfGstBill, round2, type CoinCheckoutSummary } from '@duncit/utils';
 import { formatDateTime } from '../../utils/dateFormat';
 
 /** One line of money taken off the bill — the Smart Incentive, a coupon, redeemed coins. */
@@ -69,7 +70,6 @@ export default function OrderSummaryCard({
   const whenWhere = [when, pod?.zone_name].filter(Boolean).join(' · ');
   const fmt = (value: number) => formatMoney(breakup.currency, value);
   const media = (pod?.pod_images_and_videos ?? []).find((item: any) => item?.url);
-  const mediaIsVideo = isVideoMedia(media);
   // Pod checkout is membership only — the ticket is the whole bill. Products
   // are purchased separately through the standalone product checkout. This is
   // the price BEFORE deductions, so the rows below have something to subtract
@@ -78,8 +78,6 @@ export default function OrderSummaryCard({
   // Read like a GST invoice: the discounts come off the value BEFORE tax, so
   // subtotal and discounts are excl. GST and the GST row is the tax charged.
   const bill = exclusiveOfGstBill(ticketTotal, discounts, breakup.subtotal, breakup.gstPct);
-  // No GST is charged while Duncit is not GST-registered: the bill then has no tax rows at all.
-  const taxed = breakup.gstPct > 0;
   // The ticket line says what the total multiplies: seats.
   const ticketLine = (() => {
     if (unitAmount > 0 && seats > 1) {
@@ -92,53 +90,30 @@ export default function OrderSummaryCard({
   // NOT added to the online "Total payable".
   const venueCharges: VenueCharge[] = pod?.place_charges ?? [];
 
+  const total = fmt(round2(breakup.total + roundOff + (rentals?.total ?? 0)));
+  const podBooking = t('mweb.checkout.podBooking');
+
   return (
-    <Card data-testid="order-summary" sx={{ flex: 1 }}>
+    <Card data-testid="order-summary">
       <CardContent sx={{ p: 2 }}>
-        {media?.url && (
-          <Box sx={{ aspectRatio: '16 / 9', borderRadius: '18px', overflow: 'hidden', bgcolor: 'action.hover', mb: 1.5 }}>
-            <Box component={mediaIsVideo ? 'video' : 'img'} src={mediaIsVideo ? videoSourceUrl(media.url) : media.url} alt="" autoPlay muted loop playsInline sx={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
-          </Box>
-        )}
-        <Typography data-testid="order-summary-title" noWrap sx={{ fontSize: 16, fontWeight: 600 }}>{title}</Typography>
-        {whenWhere && (
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            {whenWhere}
-          </Typography>
-        )}
-        <Chip
-          data-testid="order-summary-seats"
-          size="small"
-          icon={<GroupsIcon />}
-          label={seatsText}
-          sx={(theme) => ({ mt: 1.25, bgcolor: alpha(theme.palette.primary.main, 0.12), color: 'primary.main', '& .MuiChip-icon': { color: 'primary.main' } })}
+        <OrderSummaryHeader
+          media={media}
+          title={title}
+          kind={title === podBooking ? '' : podBooking}
+          seatsText={seatsText}
+          whenWhere={whenWhere}
+          amount={total}
         />
-        <Divider sx={{ my: 1.5 }} />
-        <Stack spacing={0.75}>
+        <Stack spacing={1} sx={{ mt: 2 }}>
           <Row label={ticketLine.label} value={ticketLine.value} />
-          {taxed && <Row label={t('mweb.checkout.subtotalExclGst')} value={fmt(bill.subtotal)} />}
-          {bill.discounts.map((discount) => (
-            <Row
-              key={discount.key}
-              testId={discount.testId}
-              label={discount.label}
-              value={`− ${fmt(discount.amount)}`}
-              tone="success.main"
-            />
-          ))}
-          {taxed && bill.discounts.length > 0 && (
-            <Row label={t('mweb.checkout.taxableValue')} value={fmt(breakup.subtotal)} />
-          )}
-          {taxed && <Row testId="order-summary-gst" label={t('mweb.checkout.gst', { vars: { pct: breakup.gstPct } })} value={fmt(breakup.gst)} />}
-          {roundOff > 0 && (
-            <Row testId="order-summary-round-off" label={t('mweb.checkout.roundOff')} value={`+ ${fmt(roundOff)}`} />
-          )}
           {rentals?.rows}
-          <Divider sx={{ my: 1 }} />
-          <Row testId="order-summary-total" label={t('mweb.checkout.totalPayable')} value={fmt(round2(breakup.total + roundOff + (rentals?.total ?? 0)))} bold />
-          <IncludedInTicket breakup={breakup} />
+          <Row testId="order-summary-total" label={t('mweb.checkout.totalPayable')} value={total} bold rolls />
           <CoinSummaryRows coins={coins} />
+        </Stack>
+        <Stack sx={{ mt: 1.5, ...ROW_LINES_SX }}>
+          <PriceDetails ticket={ticketLine} bill={bill} breakup={breakup} roundOff={roundOff} total={total} fmt={fmt} />
           <VenueChargesBox charges={venueCharges} currency={breakup.currency} fmt={fmt} />
+          <IncludedInTicket breakup={breakup} />
         </Stack>
       </CardContent>
     </Card>

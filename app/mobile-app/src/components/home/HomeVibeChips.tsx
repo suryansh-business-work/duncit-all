@@ -7,6 +7,7 @@ import type { VibeCategory } from '@/hooks/useHomeFeed';
 import type { CategoryDarkIcons } from '@/hooks/useCategoryDarkIcons';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface HomeVibeChipsProps {
   categories: VibeCategory[];
@@ -45,6 +46,7 @@ export function VibeSubChip({
   const hasMark = Boolean(icon);
   return (
     <XStack
+      hitSlop={hitSlopFor(32)}
       testID={testID}
       role="button"
       aria-label={label}
@@ -53,9 +55,9 @@ export function VibeSubChip({
       tabIndex={0}
       onPress={onPress}
       height={32}
-      gap={6}
+      gap={8}
       paddingLeft={hasMark ? 6 : 14}
-      paddingRight={14}
+      paddingRight={12}
       alignItems="center"
       borderRadius={999}
       borderWidth={1}

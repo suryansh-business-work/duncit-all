@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii, spacing } from '@duncit/auth-tokens';
 import {
   makeVenueSpaceSchema,
   SPACE_OTHER,
@@ -66,13 +67,13 @@ export function SpaceSheet({
   const table = kind === SPACE_TABLE;
 
   const footer = (
-    <YStack gap={10}>
+    <YStack gap={8}>
       {error ? (
         <Text role="alert" testID="space-error" fontSize={13} color="$danger">
           {error}
         </Text>
       ) : null}
-      <XStack gap={10}>
+      <XStack gap={8}>
         <YStack flex={1}>
           <DuncitButton
             testID="space-cancel"
@@ -119,9 +120,9 @@ export function SpaceSheet({
               render={({ field }) => (
                 <YStack
                   testID="space-ai"
-                  padding={12}
-                  gap={4}
-                  borderRadius={14}
+                  padding={spacing.md}
+                  gap={spacing.xs}
+                  borderRadius={radii.md}
                   backgroundColor="$soft"
                 >
                   <ToggleRow

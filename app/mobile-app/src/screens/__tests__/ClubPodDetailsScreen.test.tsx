@@ -119,6 +119,17 @@ describe('ClubPodDetailsScreen', () => {
     expect(screen.getByTestId('screen-title')).toHaveTextContent('clubAdmin.pods.podDetails');
   });
 
+  it('opens on the pod photo, and draws no box for a pod without one', () => {
+    mount({
+      pod: { ...POD, pod_images_and_videos: [{ url: 'https://cdn/smash.jpg', type: 'IMAGE' }] },
+    });
+    expect(screen.getByTestId('club-pod-detail-cover')).toBeOnTheScreen();
+    screen.unmount();
+
+    mount();
+    expect(screen.queryByTestId('club-pod-detail-cover')).toBeNull();
+  });
+
   it('offers editing from the header', () => {
     mount();
     fireEvent.press(screen.getByTestId('club-pod-detail-edit'));

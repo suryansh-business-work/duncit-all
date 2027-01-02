@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { ScrollView } from 'react-native';
 import { Text, XStack, YStack } from 'tamagui';
 import { layout } from '@duncit/auth-tokens';
+import { pressStyle } from '@duncit/buttons-native';
 import {
   hourChips,
   MERIDIEMS,
@@ -59,6 +60,7 @@ export function TimeChip({
       paddingHorizontal={paddingHorizontal}
       opacity={blocked ? 0.35 : 1}
       {...chipStyle(selected)}
+      pressStyle={pressStyle('control', blocked)}
     >
       <Text fontSize={13} fontWeight="600" color={blocked ? '$muted' : ink}>
         {children}
@@ -128,7 +130,7 @@ export function TimeChipRows({
         {t('mweb.createPod.timeHeading')}
       </Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-        <XStack gap={6}>
+        <XStack gap={8}>
           {chips.map((chip) => (
             <TimeChip
               key={chip.hour}
@@ -152,7 +154,7 @@ export function TimeChipRows({
             ariaLabel={t('mweb.createPod.minuteAria', { vars: { minute: m } })}
             selected={m === minute}
             blocked={isMinuteBlocked(m)}
-            paddingHorizontal={14}
+            paddingHorizontal={12}
             onPress={() => onMinute(m)}
           >
             :{pad2(m)}
@@ -166,7 +168,7 @@ export function TimeChipRows({
                 ariaLabel={meridiemLabel[meridiem]}
                 selected={meridiem === active}
                 blocked={hourChips(true, meridiem).every((chip) => isHourBlocked(chip.hour))}
-                paddingHorizontal={14}
+                paddingHorizontal={12}
                 onPress={() => pickMeridiem(meridiem)}
               >
                 {meridiemLabel[meridiem]}

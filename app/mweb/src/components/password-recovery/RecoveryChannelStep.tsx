@@ -127,13 +127,13 @@ export default function RecoveryChannelStep({
           )}
 
           {notFound && (
-            <FormHelperText data-testid="recovery-not-found" error role="alert" sx={{ mx: 1.75 }}>
+            <FormHelperText data-testid="recovery-not-found" error role="alert" sx={{ mx: 1.5 }}>
               {labels.notFound}
             </FormHelperText>
           )}
 
           {notSent && (
-            <FormHelperText data-testid="recovery-not-sent" error role="alert" sx={{ mx: 1.75 }}>
+            <FormHelperText data-testid="recovery-not-sent" error role="alert" sx={{ mx: 1.5 }}>
               {labels.notSent}
             </FormHelperText>
           )}

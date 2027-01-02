@@ -22,7 +22,7 @@ export default function ReviewChoices({ googleReviewUrl, signedIn, onGoogle, onF
   const { t } = useTranslation();
   return (
     <Stack spacing={2} data-testid="review-choices">
-      <Stack spacing={0.75}>
+      <Stack spacing={1}>
         <DuncitButton
           variant="contained"
           fullWidth
@@ -38,7 +38,7 @@ export default function ReviewChoices({ googleReviewUrl, signedIn, onGoogle, onF
           {t(googleReviewUrl ? 'venueFeedback.landing.googleHint' : 'venueFeedback.landing.noGoogle')}
         </Typography>
       </Stack>
-      <Stack spacing={0.75}>
+      <Stack spacing={1}>
         <DuncitButton
           variant="outlined"
           fullWidth

@@ -81,7 +81,7 @@ export function AppHeader({
 
   return (
     <AppBar position="sticky" color="inherit" elevation={0} sx={{ borderBottom: 1, borderColor: 'divider' }}>
-      <Toolbar sx={{ minHeight: `${tokens.size.headerHeight}px !important`, gap: compact ? 0.25 : 1, px: { xs: 1.25, sm: 2 } }}>
+      <Toolbar sx={{ minHeight: `${tokens.size.headerHeight}px !important`, gap: compact ? 0.25 : 1, px: { xs: 1.5, sm: 2 } }}>
         <DuncitIconButton
           size="small"
           edge="start"

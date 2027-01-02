@@ -14,12 +14,12 @@ interface Props {
 export default function FoldGroup({ title, hint, icon, testId, children }: Readonly<Props>) {
   const [open, setOpen] = useState(false);
   return (
-    <Box sx={{ mx: 2, mb: 1.5, border: 1, borderColor: 'divider', borderRadius: 3 }}>
+    <Box sx={{ mx: 2, '& + &': { borderTop: 1, borderColor: 'divider' } }}>
       <ListItemButton
         aria-expanded={open}
         onClick={() => setOpen((shown) => !shown)}
         data-testid={testId}
-        sx={{ minHeight: 64, borderRadius: 3 }}
+        sx={{ minHeight: 64 }}
       >
         <ListItemIcon sx={{ minWidth: 36 }}>{icon}</ListItemIcon>
         <ListItemText

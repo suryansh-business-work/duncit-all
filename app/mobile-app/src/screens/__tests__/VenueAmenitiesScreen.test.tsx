@@ -98,6 +98,13 @@ describe('VenueAmenitiesScreen — picking from the catalogue', () => {
     expect(screen.getByTestId('venue-amenities-save')).toBeDisabled();
   });
 
+  it('puts each list’s Add in the same row as its choices', async () => {
+    await mount();
+    const row = screen.getByLabelText('Amenities');
+    expect(row).toContainElement(screen.getByTestId('amenity-amenities-WiFi'));
+    expect(row).toContainElement(screen.getByTestId('amenity-amenities-add'));
+  });
+
   it('saves the three lists together after toggling and removing', async () => {
     await mount();
     fireEvent.press(screen.getByTestId('amenity-amenities-WiFi'));

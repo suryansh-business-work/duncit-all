@@ -5,6 +5,7 @@ import { formatFoodMoney, type FoodCartPrice } from '@duncit/utils';
 import { APP_SHELL_MAX_WIDTH } from '../../../app/appLayout';
 import { STICKY_BAR_SX } from '../../../components/cart/stickyBarSx';
 import { useTranslation } from '../../../i18n/useTranslation';
+import RollingNumber from '../../../components/motion/RollingNumber';
 
 interface Props {
   price: FoodCartPrice;
@@ -73,7 +74,7 @@ export default function FoodCartBar({ price, currency, onOpen }: Readonly<Props>
               {one ? t('mweb.cartControl.foodCartOne') : t('mweb.cartControl.foodCartMany', { vars: { count } })}
             </Typography>
             <Typography component="span" variant="body2" sx={{ fontWeight: 700 }} data-testid="food-cart-bar-total">
-              {total}
+              <RollingNumber value={total} />
             </Typography>
           </Fab>
         </Box>

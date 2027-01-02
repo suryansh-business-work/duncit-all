@@ -18,7 +18,7 @@ interface Props {
 export function StatusSwitcher({ value, busy, onChange }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       <Text role="heading" fontSize={16} fontWeight="700" color="$color">
         {t('venueSmartFloor.detail.statusHeading')}
       </Text>
@@ -26,7 +26,7 @@ export function StatusSwitcher({ value, busy, onChange }: Readonly<Props>) {
         role="radiogroup"
         aria-label={t('venueSmartFloor.detail.statusHeading')}
         flexWrap="wrap"
-        gap={10}
+        gap={8}
       >
         {TABLE_STATUS_ORDER.map((status) => {
           const selected = status === value;

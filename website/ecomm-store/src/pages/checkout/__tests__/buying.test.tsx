@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { screen, waitFor, within } from '@testing-library/react';
 
-import { SETTINGS, cartLine, cartOf, order, quoteOf } from '../../../__tests__/support/fixtures';
+import { SETTINGS, card, cartLine, cartOf, order, quoteOf } from '../../../__tests__/support/fixtures';
 import { openStore, setUpStoreApp, signInAs, type Answers } from '../../../__tests__/support/store-app';
 import type { StoreCart } from '../../../graphql/cart';
 import { addressLine, contactLine } from '../stepLines';
@@ -33,13 +33,14 @@ const main = () => within(screen.getByRole('main'));
 
 describe('/cart', () => {
   it('says delivery is free once, above the lines, when the basket has earned it', async () => {
-    await openStore('/cart', keptCart(cartOf([cartLine('bed', { variant_label: 'Large' })], { savings: 250 })));
+    await openStore('/cart', { ...keptCart(cartOf([cartLine('bed', { variant_label: 'Large' })], { savings: 250 })), EcommStoreCartSuggestions: { storeCartSuggestions: [card('mat', { title: 'Soft mat' })] } });
     expect(await main().findByText('You have unlocked free delivery!')).toBeTruthy();
     const summary = main().getByRole('complementary', { name: 'Order summary' });
     expect(within(summary).getByText('Free')).toBeTruthy();
     expect(within(summary).getByText('You save')).toBeTruthy();
     expect(within(summary).queryByText('Delivery charges are worked out at checkout.')).toBeNull();
     expect(main().getByText('Large')).toBeTruthy();
+    expect(await main().findByRole('region', { name: 'Goes well with it' })).toBeTruthy();
   });
 
   it('shows how far free delivery is, and that charges come later, until then', async () => {
@@ -160,8 +161,12 @@ describe('/checkout', () => {
 
   it('goes back to a finished step to change it', async () => {
     const store = await checkout();
+    const reached = () => screen.getByTestId('checkout-progress').querySelectorAll('[data-reached="true"]').length;
+    expect(reached()).toBe(1);
     await giveContact(store);
+    await waitFor(() => expect(reached()).toBe(2));
     await store.user.click(main().getByRole('button', { name: 'Change Contact' }));
+    await waitFor(() => expect(reached()).toBe(1));
     expect((await main().findByRole('textbox', { name: /Full name/ }) as HTMLInputElement).value).toBe('Aarav Sharma');
     expect(step('Delivery address').getAttribute('aria-current')).toBeNull();
   });
@@ -253,10 +258,9 @@ describe('/checkout', () => {
     expect(store.asked('EcommStoreVerifyCodOtp').at(-1)).toEqual({ challenge_id: 'cod-1', code: '123456' });
   });
 
-  it('gives a signed-in shopper their coins and an address to keep', async () => {
+  it('offers a signed-in shopper an address to keep, and no Duncit Coins', async () => {
     const store = await checkout({}, {
       ...signInAs(),
-      EcommStoreCoinBalance: { myCoinBalance: { balance: 120, __typename: 'CoinBalance' } },
       EcommStoreMyAddresses: { myAddresses: [] },
       EcommStoreSaveAddress: () => { throw new Error('Address book is full'); },
     });
@@ -264,11 +268,10 @@ describe('/checkout', () => {
     expect((await main().findByRole('checkbox', { name: 'Save this address to my account' }) as HTMLInputElement).checked).toBe(true);
     await store.user.click(main().getByRole('checkbox', { name: 'Save this address to my account' }));
     await giveAddress(store);
-    const coins = await main().findByRole('switch', { name: /Duncit Coins/ });
-    expect(main().getByText(/Each coin takes ₹1 off what you pay/)).toBeTruthy();
-    await waitFor(() => expect((coins as HTMLInputElement).disabled).toBe(false));
-    await store.user.click(coins);
-    await waitFor(() => expect(store.asked('EcommStoreCheckoutQuote').at(-1)).toMatchObject({ input: { redeem_coins: 120 } }));
+    const review = await main().findByRole('button', { name: 'Review order' });
+    expect(main().queryByText(/Duncit Coins/)).toBeNull();
+    expect(store.asked('EcommStoreCheckoutQuote').at(-1)).not.toHaveProperty('input.redeem_coins');
+    await waitFor(() => expect((review as HTMLButtonElement).disabled).toBe(false));
     await store.user.click(main().getByRole('button', { name: 'Review order' }));
     expect(within(step('Review & place order')).getByText('Pay online (UPI, cards, net banking)')).toBeTruthy();
   });

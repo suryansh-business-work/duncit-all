@@ -49,8 +49,11 @@ describe('ConfirmedGuestSearch', () => {
 
     await user.type(screen.getByRole('searchbox', { name: 'Search confirmed guests' }), 'ravi');
 
-    await vi.waitFor(() => expect(screen.queryByText('Meera Shah')).not.toBeInTheDocument());
-    expect(screen.getByText('Ravi Kumar')).toBeInTheDocument();
+    // The list is empty for a moment while the search loads, so wait for both.
+    await vi.waitFor(() => {
+      expect(screen.queryByText('Meera Shah')).not.toBeInTheDocument();
+      expect(screen.getByText('Ravi Kumar')).toBeInTheDocument();
+    });
   });
 
   it('checks a guest in from the list, reports them and refreshes', async () => {

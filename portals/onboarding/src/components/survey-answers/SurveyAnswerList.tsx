@@ -44,7 +44,7 @@ export default function SurveyAnswerList({ items, loading = false, title }: Read
           {t('onboarding.surveys.noSurveyAnswersOnFile')}
         </Typography>
       )}
-      <Stack spacing={0.75} sx={{ mt: 0.5 }}>
+      <Stack spacing={1} sx={{ mt: 0.5 }}>
         {items.map((it) => (
           <Box key={`${it.label}-${it.answer}`}>
             <Typography variant="caption" sx={{ color: 'text.secondary' }}>

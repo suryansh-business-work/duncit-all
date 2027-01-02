@@ -7,6 +7,8 @@ import {
   type Document,
   type Query,
 } from 'mongoose';
+import { venueRequestOutcomeSchema, type IVenueRequestOutcome } from './pod.requestOutcome';
+import { hostVenueSchema, type IHostVenue } from '@modules/venues/hostVenue/hostVenue.model';
 import { ClubModel } from '@modules/clubs/club/club.model';
 import { freeJustificationSchema } from '@modules/venues/venueOffer/venueOffer.schema.model';
 import type { FreeJustification, VenueAgreement } from '@modules/venues/venueOffer/venueOffer.types';
@@ -278,6 +280,10 @@ export interface IPod extends Document {
   venue_agreement?: VenueAgreement | null;
   /** The venue's words when it turned the pod down (Requested Pods › Rejected); cleared once the host sends it again. */
   venue_decline_reason?: string | null;
+  /** How the last booking request ended without a booking (pod.requestOutcome); cleared once the host sends it again. */
+  venue_request_outcome?: IVenueRequestOutcome | null;
+  /** Set when the pod is at the host's own venue (venues/hostVenue): no venue_id, no slot. */
+  host_venue?: IHostVenue | null;
   /** The Auto Pod offer this pod materialized from (null for ordinary pods). */
   source_auto_pod_id?: Types.ObjectId | null;
   /** Retired recurring pods, kept on the rows so a rollback can rebuild them:
@@ -460,6 +466,8 @@ const podSchema = new Schema<IPod>(
       default: 'NONE',
     },
     venue_decline_reason: { type: String, default: null, trim: true, maxlength: 1000 },
+    venue_request_outcome: { type: venueRequestOutcomeSchema, default: null },
+    host_venue: { type: hostVenueSchema, default: null },
     min_paid_guests: { type: Number, default: null, min: 1 },
     // The agreed terms (VenueAgreement): written once per booking by venueOffer.agreement.
     venue_agreement: { type: Schema.Types.Mixed, default: null },
@@ -476,6 +484,9 @@ podSchema.index({ club_id: 1, pod_id: 1 }, { unique: true });
 podSchema.index({ club_id: 1, pod_date_time: -1 });
 podSchema.index({ location_id: 1, zone_name: 1, pod_date_time: -1 });
 podSchema.index({ venue_id: 1, pod_date_time: -1 });
+// Pods console › Host venue reviews, newest request first.
+podSchema.index({ 'host_venue.review.submitted_at': -1 }, { sparse: true });
+podSchema.index({ 'host_venue.venue_key': 1 }, { sparse: true });
 // The shown booking cutoff of undecided agreements (the sweep itself works the deadline out live).
 podSchema.index({ 'venue_agreement.booking_cutoff_at': 1 }, { sparse: true });
 // "Pods I'm co-hosting" / "my pods that have co-hosts" both look up by co-host

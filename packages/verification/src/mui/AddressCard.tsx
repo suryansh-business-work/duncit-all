@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useMutation } from '@apollo/client/react';
 import { Stack, TextField } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
+import { PinnedAction } from '@duncit/ui/pinned-action';
 
 import {
   ADDRESS_ROWS,
@@ -86,25 +87,28 @@ export default function AddressCard({ item, onChanged, onError }: Readonly<Props
 
   return (
     <VerificationCardShell item={item}>
-      <Stack spacing={1.25} sx={{ mt: 1.5 }}>
+      <Stack spacing={1.5} sx={{ mt: 1.5 }}>
         {ADDRESS_ROWS.map((row) => (
           <Stack
             key={row.map((f) => f.name).join('-')}
             direction={{ xs: 'column', sm: 'row' }}
-            spacing={1.25}
+            spacing={1.5}
           >
             {row.map(field)}
           </Stack>
         ))}
-        <DuncitButton
-          variant="outlined"
-          disabled={busy}
-          onClick={() => onSubmit().catch(() => undefined)}
-          data-testid="verification-submit-address"
-          sx={{ borderRadius: 999, fontWeight: 700, alignSelf: 'flex-start' }}
-        >
-          {submitLabel}
-        </DuncitButton>
+        <PinnedAction testId="verification-address-bar">
+          <DuncitButton
+            variant="contained"
+            fullWidth
+            disabled={busy}
+            onClick={() => onSubmit().catch(() => undefined)}
+            data-testid="verification-submit-address"
+            sx={{ borderRadius: 999, fontWeight: 700 }}
+          >
+            {submitLabel}
+          </DuncitButton>
+        </PinnedAction>
       </Stack>
     </VerificationCardShell>
   );

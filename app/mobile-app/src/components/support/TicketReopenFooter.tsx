@@ -3,6 +3,7 @@ import { Text, XStack, YStack } from 'tamagui';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 interface Props {
@@ -63,7 +64,7 @@ export function TicketReopenFooter({
         fontSize={11}
         color="$muted"
         textAlign="center"
-        paddingHorizontal={16}
+        paddingHorizontal={spacing.screen}
         paddingTop={8}
       >
         The re-open window has passed — start a new ticket if you still need help.

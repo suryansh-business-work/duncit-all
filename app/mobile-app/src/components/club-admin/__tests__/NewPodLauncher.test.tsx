@@ -4,6 +4,11 @@ import { NewPodLauncher } from '@/components/club-admin/NewPodLauncher';
 import { renderWithProviders } from '@/utils/test-utils';
 
 const mockNavigate = jest.fn();
+const mockTrackPress = jest.fn();
+jest.mock('@/services/product-analytics', () => ({
+  ...jest.requireActual('@/services/product-analytics'),
+  trackPress: (element: unknown) => mockTrackPress(element),
+}));
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ navigate: mockNavigate }),
 }));
@@ -14,16 +19,31 @@ jest.mock('@/hooks/useFeatureFlag', () => ({
 
 beforeEach(() => {
   mockNavigate.mockClear();
+  mockTrackPress.mockClear();
   mockAutoPods = false;
 });
 
 describe('NewPodLauncher', () => {
   it('opens the ordinary editor at once while Auto Pods are off', () => {
     renderWithProviders(<NewPodLauncher clubId="c1" />);
-    expect(screen.getByTestId('club-pods-new')).toHaveTextContent('New Pod');
+    // A round "+" in the header: the words are its name, not its face.
+    expect(screen.getByTestId('club-pods-new').props['aria-label']).toBe('New Pod');
     fireEvent.press(screen.getByTestId('club-pods-new'));
     expect(mockNavigate).toHaveBeenCalledWith('ClubPodEditor', { clubId: 'c1' });
     expect(screen.queryByTestId('pod-kind-auto')).toBeNull();
+    expect(mockTrackPress).toHaveBeenCalledWith({
+      id: 'club-pods-new',
+      name: 'New Pod',
+      type: 'button',
+    });
+  });
+
+  it('draws the empty card with the same door when the list has nothing', () => {
+    renderWithProviders(<NewPodLauncher clubId="c1" emptyText="No pods here" />);
+    expect(screen.getByTestId('club-pods-empty')).toHaveTextContent(/No pods here/);
+    expect(screen.queryByTestId('club-pods-new')).toBeNull();
+    fireEvent.press(screen.getByTestId('club-pods-empty-action'));
+    expect(mockNavigate).toHaveBeenCalledWith('ClubPodEditor', { clubId: 'c1' });
   });
 
   it('asks Normal Pod or Auto Pod first, with the same words as mWeb', () => {

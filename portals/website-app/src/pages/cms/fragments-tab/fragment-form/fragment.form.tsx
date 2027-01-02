@@ -32,9 +32,9 @@ export default function FragmentForm({ fragment, submitting, errorMessage, onSub
     <form onSubmit={handleSubmit(onSubmit)} noValidate data-testid="cms-fragment-form">
       <Stack spacing={2} sx={{ mt: 1 }}>
         {errorMessage && <Alert severity="error">{errorMessage}</Alert>}
-        <RhfTextField control={control} name="name" label={t('websiteApp.cms.fragmentForm.name')} required />
+        <RhfTextField control={control} name="name" label={t('websiteApp.cms.fragmentForm.name')} hint={t('websiteApp.cms.fragmentForm.nameHint')} required />
         <RhfTextField control={control} name="key" label={t('websiteApp.cms.fragmentForm.key')} hint={t('websiteApp.cms.fragmentForm.keyHint')} required />
-        <RhfTextField control={control} name="kind" select label={t('websiteApp.cms.fragmentForm.kind')}>
+        <RhfTextField control={control} name="kind" select label={t('websiteApp.cms.fragmentForm.kind')} hint={t('websiteApp.cms.fragmentForm.kindHint')}>
           {(['HEADER', 'FOOTER', 'SECTION'] as const).map((kind) => (
             <MenuItem key={kind} value={kind}>
               {labels.fragmentKind[kind]}
@@ -42,7 +42,7 @@ export default function FragmentForm({ fragment, submitting, errorMessage, onSub
           ))}
         </RhfTextField>
         <RhfTextField control={control} name="category" label={t('websiteApp.cms.fragmentForm.category')} hint={t('websiteApp.cms.fragmentForm.categoryHint')} />
-        <RhfTextField control={control} name="description" label={t('websiteApp.cms.fragmentForm.description')} multiline minRows={2} />
+        <RhfTextField control={control} name="description" label={t('websiteApp.cms.fragmentForm.description')} hint={t('websiteApp.cms.fragmentForm.descriptionHint')} multiline minRows={2} />
       </Stack>
       <DialogActions sx={{ px: 0, pt: 2 }}>
         <DuncitButton onClick={onCancel} disabled={submitting}>

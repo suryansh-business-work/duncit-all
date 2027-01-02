@@ -22,7 +22,7 @@ interface Props {
   onMore: () => void;
 }
 
-/** The bill's next step: take payment (with Send to kitchen and More beside it), resume a held bill, or the receipt. */
+/** The bill's next step: take payment (with Send to kitchen and More under it), resume a held bill, or the receipt. */
 export function BillFooter({ bill, symbol, write, onBill, onSent, onMore }: Readonly<Props>) {
   const { t } = useTranslation();
   const navigation = usePosNav();
@@ -89,6 +89,16 @@ export function BillFooter({ bill, symbol, write, onBill, onSent, onMore }: Read
   return (
     <YStack gap={8}>
       <ErrorLine testID="pos-bill-error" message={write.error} />
+      <DuncitButton
+        testID="pos-bill-pay"
+        label={t('venueSmartPos.bill.takePayment', {
+          vars: { amount: money(bill.due_paise, symbol) },
+        })}
+        size="lg"
+        fullWidth
+        disabled={busy || bill.lines.every((line) => line.voided)}
+        onPress={() => navigation.navigate('VenueSmartPosPay', { orderId: bill.id })}
+      />
       <XStack gap={8}>
         {unsent ? (
           <YStack flex={1}>
@@ -114,16 +124,6 @@ export function BillFooter({ bill, symbol, write, onBill, onSent, onMore }: Read
           />
         </YStack>
       </XStack>
-      <DuncitButton
-        testID="pos-bill-pay"
-        label={t('venueSmartPos.bill.takePayment', {
-          vars: { amount: money(bill.due_paise, symbol) },
-        })}
-        size="lg"
-        fullWidth
-        disabled={busy || bill.lines.every((line) => line.voided)}
-        onPress={() => navigation.navigate('VenueSmartPosPay', { orderId: bill.id })}
-      />
     </YStack>
   );
 }

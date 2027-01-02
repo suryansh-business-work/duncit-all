@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { Route, useLocation } from 'react-router';
 import { renderWithProviders } from '../testkit';
+import { FROM_SM, FROM_XS, mediaStyle } from '../../../../packages/ui/__tests__/helpers/mediaStyle';
 import { ops, resetOps } from '../mocks/ops';
 import { crmApp, memberApp, mobilePlatform, studioApp, venueApp } from '../mocks/mobile-apps.mock';
 
@@ -338,6 +339,15 @@ describe('which environment’s values are edited', () => {
     renderWithProviders(<EnvironmentSwitch current="STAGING" otherUrl="https://tech.example.test" />);
     expect(screen.getByText('Editing Staging values')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Open Production values/ })).toBeInTheDocument();
+  });
+
+  it('puts the chip above the link on a phone, and beside it from sm up', () => {
+    renderWithProviders(<EnvironmentSwitch current="PRODUCTION" otherUrl="https://staging.tech.example.test" />);
+    const row = screen.getByTestId('environment-switch');
+    expect(mediaStyle(row, FROM_XS, 'flex-direction')).toBe('column');
+    expect(mediaStyle(row, FROM_SM, 'flex-direction')).toBe('row');
+    expect(row.firstElementChild).toHaveTextContent('Editing Production values');
+    expect(row.lastElementChild).toBe(screen.getByRole('link', { name: /Open Staging values/ }));
   });
 
   it('is read from the server this console talks to', () => {

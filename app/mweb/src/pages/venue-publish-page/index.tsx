@@ -1,11 +1,12 @@
 import { useQuery } from '@apollo/client/react';
-import { Alert } from '@mui/material';
+import { Alert, Box } from '@mui/material';
 import PublicRoundedIcon from '@mui/icons-material/PublicRounded';
 import { PublishPageCard } from '@duncit/public-page';
 import { useSelectedVenue } from '../../hooks/useSelectedVenue';
 import { useTranslation } from '../../i18n/useTranslation';
 import VenuePageFrame from '../venue-manage-page/VenuePageFrame';
 import { MY_VENUES_SWITCHER } from '../venue-manage-page/queries';
+import { RISE_IN_SX } from '../../components/motion/riseChildren';
 
 /**
  * Venue Options → Publish Your Venue: the venue's public page, link, QR code
@@ -30,7 +31,9 @@ export default function VenuePublishPage() {
       noVenuesMessage={t('mweb.studioOptions.noVenuesYet')}
     >
       {venue?.status === 'APPROVED' ? (
-        <PublishPageCard kind="VENUE" refId={venue.id} title={venue.venue_name ?? ''} />
+        <Box sx={RISE_IN_SX}>
+          <PublishPageCard kind="VENUE" refId={venue.id} title={venue.venue_name ?? ''} />
+        </Box>
       ) : (
         <Alert severity="info" data-testid="venue-publish-needs-approval">
           {t('mweb.studioOptions.publishNeedsApproval')}

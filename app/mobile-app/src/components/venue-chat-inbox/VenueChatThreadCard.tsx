@@ -1,10 +1,9 @@
 import { MaterialIcons } from '@expo/vector-icons';
-import { Text, YStack } from 'tamagui';
+import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { ChatRoomAvatar } from '@/components/chat/ChatRoomAvatar';
 import { ChatUnreadBadge } from '@/components/chat/ChatUnreadBadge';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import type { VenueChatThreadItem } from '@/hooks/useVenueChatThreads';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -16,8 +15,9 @@ function previewOf(row: VenueChatThreadItem, t: ReturnType<typeof useTranslation
   return row.last_message || t('mweb.venueChat.noMessagesYet');
 }
 
-/** One venue chat in the inbox — the host's photo, the pod, the newest line,
- * its time and the unread count. mWeb twin: @duncit/ui VenueChatThreadList. */
+/** One venue chat, a row of the inbox card — the host's photo and name, the pod
+ * with its newest line, its time and the unread count. A host not on record
+ * leaves the pod to name the row. mWeb twin: @duncit/ui VenueChatThreadList. */
 export function VenueChatThreadCard({
   row,
   onPress,
@@ -25,35 +25,41 @@ export function VenueChatThreadCard({
   const { t } = useTranslation();
   const { muted } = useThemeColors();
   const unread = row.unread_count > 0;
+  const title = row.host_name || row.pod_title;
+  const line = [row.host_name ? row.pod_title : '', previewOf(row, t)].filter(Boolean).join(' · ');
   return (
-    <SurfaceCard
+    <XStack
       testID={`venue-chat-thread-${row.pod_id}`}
       role="button"
       tabIndex={0}
-      aria-label={`${row.pod_title}, ${row.host_name}`}
+      aria-label={[row.host_name, row.pod_title].filter(Boolean).join(', ')}
       onPress={onPress}
-      flexDirection="row"
       alignItems="center"
       gap={12}
       padding={12}
-      pressStyle={PRESS_STYLE.surface}
+      pressStyle={PRESS_STYLE.row}
     >
       <ChatRoomAvatar coverUrl={row.host_photo} fallbackIcon="forum" />
       <YStack flex={1} gap={4}>
         <Text fontSize={15} fontWeight={unread ? '700' : '600'} color="$color" numberOfLines={1}>
-          {row.pod_title}
+          {title}
         </Text>
         <Text fontSize={13} color="$muted" numberOfLines={1}>
-          {`${row.host_name} · ${previewOf(row, t)}`}
+          {line}
         </Text>
+      </YStack>
+      <YStack alignItems="flex-end" gap={4}>
         {row.last_message_at ? (
           <Text fontSize={11} color="$muted">
             {formatDateTime(row.last_message_at)}
           </Text>
         ) : null}
+        <ChatUnreadBadge
+          count={row.unread_count}
+          testID={`venue-chat-thread-${row.pod_id}-unread`}
+        />
       </YStack>
-      <ChatUnreadBadge count={row.unread_count} testID={`venue-chat-thread-${row.pod_id}-unread`} />
       <MaterialIcons name="chevron-right" size={22} color={muted} />
-    </SurfaceCard>
+    </XStack>
   );
 }

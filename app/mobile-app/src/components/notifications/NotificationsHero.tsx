@@ -1,6 +1,8 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text } from 'tamagui';
 
+import { spacing } from '@duncit/auth-tokens';
+
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { AppSwitch } from '@/components/AppSwitch';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -18,12 +20,13 @@ export function NotificationsHero({ enabled, onToggle }: Readonly<Props>) {
   const { muted } = useThemeColors();
   return (
     <SurfaceCard
+      testID="notifications-hero"
       flexDirection="row"
       alignItems="center"
       gap={12}
-      marginHorizontal={16}
+      marginHorizontal={spacing.screen}
       marginBottom={12}
-      paddingVertical={10}
+      paddingVertical={8}
     >
       <MaterialIcons name="notifications-none" size={22} color={muted} />
       <Text flex={1} fontSize={14} fontWeight="600" color="$color">

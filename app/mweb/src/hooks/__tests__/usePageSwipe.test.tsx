@@ -13,6 +13,9 @@ function Harness({ onSwipe }: Readonly<{ onSwipe: (way: string) => void }>) {
         <div data-testid="row" style={{ overflowX: 'auto' }}>
           <span data-testid="chip">chip</span>
         </div>
+        <div data-swipe-row>
+          <span data-testid="draft">draft</span>
+        </div>
         <div data-testid="wide" style={{ overflowX: 'hidden' }}>
           clipped
         </div>
@@ -53,6 +56,12 @@ describe('usePageSwipe', () => {
     const { onSwipe } = mount();
     drag(screen.getByTestId('page'), 200, 180);
     drag(screen.getByTestId('page'), 300, 100, 2);
+    expect(onSwipe).not.toHaveBeenCalled();
+  });
+
+  it('leaves a swipe-to-delete row its own drags', () => {
+    const { onSwipe } = mount();
+    drag(screen.getByTestId('draft'), 300, 150);
     expect(onSwipe).not.toHaveBeenCalled();
   });
 

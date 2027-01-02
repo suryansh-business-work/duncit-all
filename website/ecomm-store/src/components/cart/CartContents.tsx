@@ -39,7 +39,7 @@ export function CartLines({ onNavigate, roomy = false }: Readonly<CartLinesProps
   }
   const { sets, loose } = splitCart(cart.lines, cart.sets);
   return (
-    <Stack component="ul" sx={{ listStyle: 'none', p: 0, m: 0 }}>
+    <Stack component="ul" sx={{ listStyle: 'none', p: 0, m: 0, ...(roomy ? { '& > li:first-of-type': { borderTop: 0 } } : {}) }}>
       {sets.map(({ set, rows }) => (
         <Box component="li" key={set.combo_id} sx={{ py: '14px' }}>
           <CartSetBox set={set} saving={cart.combos.find((c) => c.combo_id === set.combo_id)?.saving ?? 0}>

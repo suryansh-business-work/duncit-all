@@ -188,6 +188,8 @@ describe('the env registry (env-registry.json)', () => {
       SANDBOX_KYC: ['api_key', 'api_secret'],
       // Cashfree Secure ID sends the client ID and secret as a pair on every call.
       CASHFREE_KYC: ['client_id', 'client_secret'],
+      // Firebase (Android) and APNs (iPhone) are set up separately: either can be saved without the other.
+      MOBILE_PUSH: [],
     };
     for (const category of ENV_CATEGORIES) {
       const required = CATEGORY_FIELDS[category].filter((f) => f.validation.required).map((f) => f.name);

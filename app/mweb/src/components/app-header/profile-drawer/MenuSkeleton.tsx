@@ -1,4 +1,5 @@
 import { Box, Skeleton, Stack } from '@mui/material';
+import { spacing } from '@duncit/auth-tokens';
 import { SURFACE_SX } from '../../../theme';
 import { useTranslation } from '../../../i18n/useTranslation';
 
@@ -9,7 +10,7 @@ const GRID_TILES = ['a', 'b', 'c', 'd'];
 
 function TileSkeleton() {
   return (
-    <Stack spacing={1.25} sx={{ ...SURFACE_SX, borderRadius: '16px', p: 1.75 }}>
+    <Stack spacing={1} sx={{ ...SURFACE_SX, borderRadius: '16px', p: 1.5 }}>
       <Skeleton variant="circular" width={36} height={36} />
       <Skeleton width="70%" height={20} />
     </Stack>
@@ -18,7 +19,7 @@ function TileSkeleton() {
 
 function CardSkeleton() {
   return (
-    <Box sx={{ px: 2, pb: 1.5 }}>
+    <Box sx={{ px: `${spacing.screen}px`, pb: 1.5 }}>
       <Stack direction="row" spacing={1.5} sx={{ ...SURFACE_SX, p: 2, alignItems: 'center' }}>
         <Skeleton variant="circular" width={44} height={44} />
         <Box sx={{ flex: 1, minWidth: 0 }}>
@@ -32,7 +33,7 @@ function CardSkeleton() {
 
 function ListSkeleton() {
   return (
-    <Box sx={{ px: 2, pb: 1.5 }}>
+    <Box sx={{ px: `${spacing.screen}px`, pb: 1.5 }}>
       <Skeleton width="35%" height={24} sx={{ mb: 1 }} />
       <Box sx={{ ...SURFACE_SX, px: 2 }}>
         {LIST_ROWS.map((row) => (
@@ -56,8 +57,8 @@ export default function MenuSkeleton() {
   const { t } = useTranslation();
   return (
     <Box data-testid="menu-skeleton" role="progressbar" aria-busy aria-label={t('mweb.a11y.loading')}>
-      <Box sx={{ px: 2, pb: 1.5 }}>
-        <Stack direction="row" spacing={1.75} sx={{ ...SURFACE_SX, p: 2, alignItems: 'center' }}>
+      <Box sx={{ px: `${spacing.screen}px`, pb: 1.5 }}>
+        <Stack direction="row" spacing={1.5} sx={{ ...SURFACE_SX, p: 2, alignItems: 'center' }}>
           <Skeleton variant="circular" width={52} height={52} />
           <Box sx={{ flex: 1, minWidth: 0 }}>
             <Skeleton width="55%" height={26} />
@@ -68,7 +69,7 @@ export default function MenuSkeleton() {
 
       <Box
         sx={{
-          px: 2,
+          px: `${spacing.screen}px`,
           pb: 1.5,
           display: 'grid',
           gridTemplateColumns: 'repeat(2, 1fr)',
@@ -80,7 +81,7 @@ export default function MenuSkeleton() {
         ))}
       </Box>
 
-      <Box sx={{ px: 2, pb: 1.5 }}>
+      <Box sx={{ px: `${spacing.screen}px`, pb: 1.5 }}>
         <Skeleton variant="rectangular" height={132} sx={{ borderRadius: '16px' }} />
       </Box>
 

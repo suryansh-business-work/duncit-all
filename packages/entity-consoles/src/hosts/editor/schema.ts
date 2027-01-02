@@ -90,6 +90,7 @@ export function makeHostFormSchema(t: Translate) {
     status: z.enum(['DRAFT', 'SUBMITTED', 'APPROVED', 'REJECTED']),
     is_active: z.boolean(),
     host_commission_pct: commissionField(t, t('directory.hostEditor.colCommission')),
+    own_venue_commission_pct: commissionField(t, t('directory.hostEditor.ownVenueRate')),
     venue_requests_limit_override: podRequestOverrideField(t),
     // Empty = the Pod Settings value; else a whole number in the server's 1–30.
     pod_min_advance_days_override: z

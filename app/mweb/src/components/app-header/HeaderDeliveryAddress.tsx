@@ -1,34 +1,29 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Box, ButtonBase, Skeleton, Stack, Typography } from '@mui/material';
+import { ButtonBase, Skeleton, Typography } from '@mui/material';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
-import { deliveryAddressLine } from '@duncit/utils';
+import { deliveryAreaLine } from '@duncit/utils';
 import DeliveryAddressDialog from './DeliveryAddressDialog';
 import { useDeliveryAddress } from '../../hooks/useDeliveryAddress';
 import { useTranslation } from '../../i18n/useTranslation';
 
-/** The same 40-tall surface pill as the city pill it stands in for. */
-const PILL_SX = {
+/** The one line under the Pod Shop title: a pin, the place, a chevron. */
+const LINE_SX = {
   display: 'inline-flex',
   alignItems: 'center',
-  gap: 0.75,
-  flex: '0 1 auto',
-  height: 40,
+  gap: 0.25,
   minWidth: 0,
   maxWidth: '100%',
-  px: 1.5,
-  borderRadius: 999,
-  bgcolor: 'background.paper',
-  border: '1px solid var(--duncit-card-border)',
+  minHeight: 24,
   textAlign: 'left',
 } as const;
 
-/** On the Pod Shop the header's city pill becomes "Deliver to" — the address
- * the shop's orders ship to, from the buyer's address book. Tapping lists every
- * saved address to switch between (and a way into the address book). Signed
- * out, it leads to the address book, which asks them to sign in first.
- * Native twin: components/shop/DeliveryAddressBar. */
+/** The Pod Shop ships to an address rather than a city: the line under its
+ * title names where, and tapping lists every saved address to switch between
+ * (and a way into the address book). Signed out, it leads to the address book,
+ * which asks them to sign in first. Native twin:
+ * components/shop/DeliveryAddressBar. */
 export default function HeaderDeliveryAddress({ signedIn }: Readonly<{ signedIn: boolean }>) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -38,7 +33,7 @@ export default function HeaderDeliveryAddress({ signedIn }: Readonly<{ signedIn:
     setOpen(false);
     navigate('/address-book');
   };
-  const line = selected ? deliveryAddressLine(selected) : t('mweb.shop.addDeliveryAddress');
+  const line = selected ? deliveryAreaLine(selected) : t('mweb.shop.addDeliveryAddress');
 
   return (
     <>
@@ -47,33 +42,22 @@ export default function HeaderDeliveryAddress({ signedIn }: Readonly<{ signedIn:
         aria-label={`${t('mweb.shop.changeDeliveryAddress')}: ${line}`}
         aria-haspopup="dialog"
         onClick={signedIn ? () => setOpen(true) : manage}
-        sx={PILL_SX}
+        sx={LINE_SX}
       >
-        <LocationOnIcon sx={{ fontSize: 18, color: 'secondary.main', flex: '0 0 auto' }} />
+        <LocationOnIcon sx={{ fontSize: 14, color: 'primary.main', flex: '0 0 auto' }} />
         {loading ? (
           <Skeleton variant="text" width={120} height={16} />
         ) : (
-          <Stack sx={{ minWidth: 0, lineHeight: 1 }}>
-            <Typography
-              noWrap
-              sx={{ fontSize: 10, fontWeight: 600, color: 'text.secondary', lineHeight: 1.2 }}
-            >
-              {selected
-                ? `${t('mweb.checkout.deliverTo')} · ${selected.label}`
-                : t('mweb.checkout.deliverTo')}
+          <>
+            <Typography noWrap sx={{ fontSize: 12, fontWeight: 600, color: 'text.secondary', maxWidth: '55%', mr: 0.5 }}>
+              {selected ? `${t('mweb.checkout.deliverTo')} · ${selected.label}` : t('mweb.checkout.deliverTo')}
             </Typography>
-            <Typography
-              data-testid="header-delivery-address-line"
-              noWrap
-              sx={{ fontSize: 13, fontWeight: 600, color: 'text.primary', lineHeight: 1.3 }}
-            >
+            <Typography data-testid="header-delivery-address-line" noWrap sx={{ fontSize: 12, color: 'text.secondary', minWidth: 0 }}>
               {line}
             </Typography>
-          </Stack>
+          </>
         )}
-        <Box component="span" sx={{ display: 'flex', flex: '0 0 auto' }}>
-          <KeyboardArrowDownIcon sx={{ fontSize: 18, color: 'text.secondary' }} />
-        </Box>
+        <KeyboardArrowDownIcon sx={{ fontSize: 16, color: 'text.secondary', flex: '0 0 auto' }} />
       </ButtonBase>
       <DeliveryAddressDialog
         open={open}

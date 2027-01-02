@@ -12,6 +12,7 @@ import {
   publicPageHeadlineKey,
   publicPagePosterFileName,
   publicPageQrFileName,
+  publicPageSummary,
   publicPageTableLabelFileName,
   publicPageTableStickersFileName,
   publicPageTiles,
@@ -64,6 +65,13 @@ describe('publicPageTiles', () => {
   it('reads zero for a funnel step nobody reached yet', () => {
     const tiles = publicPageTiles(insights({ funnel: { steps: [{ step: 'SIGNED_UP', count: 3 }], conversion_rate: 0 } }));
     expect(valueOf(tiles)).toMatchObject({ 'signed-up': '3', 'viewed-pod': '0', paid: '0', conversion: '0%' });
+  });
+});
+
+describe('publicPageSummary', () => {
+  it('counts link opens and bookings, reading zero before anyone visits', () => {
+    expect(publicPageSummary(insights())).toEqual({ opens: 120, booked: 5 });
+    expect(publicPageSummary(insights({ stats: null, funnel: null }))).toEqual({ opens: 0, booked: 0 });
   });
 });
 

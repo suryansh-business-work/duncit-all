@@ -61,7 +61,7 @@ export function RentalBillRows({ rentals }: Readonly<{ rentals: CheckoutRentals 
   const refundable = settings?.deposit_refundable !== false;
   const depositLabel = refundable ? 'venueRentals.guest.depositLine' : 'venueRentals.guest.depositKept';
   return (
-    <Stack spacing={0.75} data-testid="checkout-rentals-summary">
+    <Stack spacing={1} data-testid="checkout-rentals-summary">
       <Typography variant="subtitle2" sx={{ pt: 0.5 }}>
         {t('venueRentals.guest.rentLine')}
       </Typography>

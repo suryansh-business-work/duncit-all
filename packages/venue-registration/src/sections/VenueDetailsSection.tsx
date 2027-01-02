@@ -57,7 +57,7 @@ export default function VenueDetailsSection({
   const err = (key: keyof RegisterVenueValues) => String(formState.errors[key]?.message ?? '') || undefined;
 
   return (
-    <Stack spacing={2.5}>
+    <Stack spacing={2}>
       <Controller
         name="venue_name"
         control={control}
@@ -182,7 +182,6 @@ export default function VenueDetailsSection({
           errors={{ country: err('country'), state: err('state'), city: err('city'), locality: err('locality') }}
         />
       </Fieldset>
-
       <MapEmbedCard
         parts={[
           values.address_line1,

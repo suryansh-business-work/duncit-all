@@ -99,7 +99,7 @@ export default function CodeBlock({ code, language }: Readonly<Props>) {
           alignItems: "center",
           justifyContent: "space-between",
           px: 1,
-          py: 0.25,
+          py: 0.5,
           borderBottom: 1,
           borderColor: 'divider'
         }}>

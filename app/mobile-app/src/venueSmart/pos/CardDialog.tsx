@@ -72,13 +72,14 @@ export function CardDialog({ bill, amount, lineIds, onClose, onBill }: Readonly<
       open
       onClose={onClose}
       testID="pos-card"
+      close="below"
       title={t('venueSmartPos.card.title', { vars: { amount: money(amount) } })}
       confirmLabel={t('venueSmartPos.card.confirm')}
       onConfirm={() => fireAndForget(submit())}
       busy={write.busy !== null}
       error={write.error}
     >
-      <YStack gap={14}>
+      <YStack gap={12}>
         <Text fontSize={15} color="$muted">
           {t('venueSmartPos.card.body')}
         </Text>

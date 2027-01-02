@@ -60,7 +60,7 @@ function buildColumns({ t, busyKey, onToggle }: ColumnDeps): DuncitColumn<Portal
         target="_blank"
         rel="noopener noreferrer"
         variant="body2"
-        sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.25 }}
+        sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}
       >
         {row.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
         <OpenInNewIcon sx={{ fontSize: 14 }} />

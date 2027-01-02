@@ -44,7 +44,7 @@ export function FeedUrlBar({ url, label }: Readonly<Props>) {
         component="p"
         sx={{
           color: "text.secondary",
-          mb: 0.75
+          mb: 1
         }}>
         {copy.apiHint}
       </Typography>

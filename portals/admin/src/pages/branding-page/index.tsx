@@ -12,6 +12,7 @@ import LegalLinksSection from './LegalLinksSection';
 import PlatformAssetsSection from './PlatformAssetsSection';
 import WebsiteAssetsSection from './WebsiteAssetsSection';
 import FontsSection from './FontsSection';
+import StudioSplashSection from './studio-splash';
 import { PLATFORM_SECTIONS } from './sizeGuides';
 import {
   BRANDING,
@@ -133,6 +134,11 @@ export default function BrandingPage() {
             />
           </BrandingAccordion>
         ))}
+
+        {/* Saved on its own, per app: not part of the Save Branding button below. */}
+        <BrandingAccordion title={t('admin.branding.studioSplash')} subtitle={t('admin.branding.studioSplashHint')}>
+          <StudioSplashSection />
+        </BrandingAccordion>
 
         <BrandingAccordion
           title={t('admin.branding.legalLinks')}

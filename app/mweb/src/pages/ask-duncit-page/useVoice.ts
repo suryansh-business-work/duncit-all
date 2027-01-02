@@ -6,11 +6,13 @@ import {
   ASK_DUNCIT_TRANSCRIBE_PATH,
   aiLimitFromCode,
   dictationLanguage,
+  errorKey,
   markdownToPlainText,
   raiseAiLimit,
 } from '@duncit/utils';
 import { logs } from '@duncit/logs';
 import { urlConfigs } from '../../config/url-configs';
+import { notifyError } from '../../components/notify';
 import { useTranslation } from '../../i18n/useTranslation';
 
 /**
@@ -38,11 +40,19 @@ async function refused(what: string, res: Response): Promise<never> {
 const roleQuery = (role: string) => `?role=${encodeURIComponent(role)}`;
 
 export function useVoice(role: string) {
-  const { locale } = useTranslation();
+  const { t, locale } = useTranslation();
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
+  // The newest read-aloud: an older one still on its way plays nothing.
+  const reading = useRef(0);
 
-  useEffect(() => () => audio.current?.pause(), []);
+  useEffect(
+    () => () => {
+      reading.current += 1;
+      audio.current?.pause();
+    },
+    []
+  );
 
   /** What was said, read on the server: the words, or null when nothing usable came back. */
   const transcribe = useCallback(
@@ -66,6 +76,7 @@ export function useVoice(role: string) {
   const dictation = useDictation(transcribe, { lang: dictationLanguage(locale) });
 
   const stopSpeaking = useCallback(() => {
+    reading.current += 1;
     audio.current?.pause();
     audio.current = null;
     setSpeakingId(null);
@@ -79,6 +90,7 @@ export function useVoice(role: string) {
         return true;
       }
       stopSpeaking();
+      const mine = reading.current;
       setSpeakingId(messageId);
       try {
         const res = await fetch(`${urlConfigs.apiBaseUrl}${ASK_DUNCIT_SPEAK_PATH}${roleQuery(role)}`, {
@@ -87,7 +99,10 @@ export function useVoice(role: string) {
           body: JSON.stringify({ text: markdownToPlainText(markdown) }),
         });
         if (!res.ok) return await refused('speak', res);
-        const url = URL.createObjectURL(await res.blob());
+        const clip = await res.blob();
+        // Stopped, replaced by another answer, or the page was left meanwhile.
+        if (mine !== reading.current) return true;
+        const url = URL.createObjectURL(clip);
         const player = new Audio(url);
         audio.current = player;
         player.onended = () => {
@@ -98,11 +113,13 @@ export function useVoice(role: string) {
         return true;
       } catch (error) {
         logs.mWeb.warn('ask-duncit', 'speak', { error });
+        if (mine !== reading.current) return true;
         setSpeakingId(null);
+        notifyError(t(errorKey('INTERNAL')));
         return false;
       }
     },
-    [role, speakingId, stopSpeaking]
+    [role, speakingId, stopSpeaking, t]
   );
 
   return { dictation, speakingId, speak, stopSpeaking };

@@ -51,7 +51,7 @@ interface Props {
   onImageError: (failed: boolean) => void;
 }
 
-const DIVIDER_SX = { display: { xs: 'none', sm: 'block' }, mx: 0.25 };
+const DIVIDER_SX = { display: { xs: 'none', sm: 'block' }, mx: 0.5 };
 
 export function RichTextToolbar({
   compact,
@@ -79,9 +79,9 @@ export function RichTextToolbar({
           borderColor: 'divider',
           display: 'flex',
           flexWrap: 'wrap',
-          gap: 0.25,
+          gap: 0.5,
           minHeight: 44,
-          px: 0.75,
+          px: 1,
           py: compact ? 0.25 : 0.5,
         }}
       >

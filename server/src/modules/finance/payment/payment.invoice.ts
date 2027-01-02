@@ -6,6 +6,13 @@ import type { InvoiceData, InvoiceLineItem, InvoiceSupplier, InvoiceTicketParts 
 import type { BookingTerms } from '@modules/finance/bookingTerms/bookingTerms.service';
 import { grievanceService } from '@modules/content/grievance/grievance.service';
 import { logs } from '@observability/log';
+import { isTaxInvoice } from '@services/pdf/gst';
+import {
+  invoiceDeliveryLines,
+  invoiceHsnCodes,
+  invoiceNonTaxable,
+  invoicePlaceOfSupply,
+} from './payment.invoiceTax';
 import {
   invoiceLinePhotos,
   lineOwnPhoto,
@@ -76,11 +83,16 @@ function soldTicketGross(doc: IPayment, meta: Record<string, unknown>, seats: nu
   return round2(Math.max(0, listGross - (doc.smart_incentive_amount ?? 0)));
 }
 
-export function buildInvoiceItems(doc: IPayment, photos: InvoiceLinePhotos = NO_LINE_PHOTOS): InvoiceLineItem[] {
+export function buildInvoiceItems(
+  doc: IPayment,
+  photos: InvoiceLinePhotos = NO_LINE_PHOTOS,
+  hsnCodes: ReadonlyMap<string, string> = new Map()
+): InvoiceLineItem[] {
   const meta: Record<string, unknown> = doc.metadata ?? {};
   // Rented items print beside the products: charged once, at full price.
   const productLines: Record<string, unknown>[] = [...paymentProductLines(doc), ...rentalInvoiceLines(doc.metadata)];
-  const isProductPayment = meta.source === 'app_product_checkout';
+  // The app's product checkout and the shop's: neither has a ticket to name.
+  const isProductPayment = meta.source === 'app_product_checkout' || meta.source === 'store_checkout';
   // `ticket_amount` is the price of ONE seat; the booking may hold several. The
   // split below weighs the ticket against the products, so comparing a unit
   // price with a product total handed the ticket too small a share of the bill.
@@ -118,7 +130,16 @@ export function buildInvoiceItems(doc: IPayment, photos: InvoiceLinePhotos = NO_
     const image_url = lineOwnPhoto(l) || photos.products.get(idText(l.product_id)) || undefined;
     // Rented items print in their own block: collected at the venue, deposit settled there.
     const section = l.section === RENTAL_INVOICE_SECTION ? RENTAL_INVOICE_SECTION : undefined;
-    return { description: name, qty, unit_price: round2(amount / qty), amount, image_url, ...(section ? { section } : {}) };
+    const hsn = hsnCodes.get(idText(l.product_id));
+    return {
+      description: name,
+      qty,
+      unit_price: round2(amount / qty),
+      amount,
+      image_url,
+      ...(hsn ? { hsn } : {}),
+      ...(section ? { section } : {}),
+    };
   });
   const productsNet = round2(items.reduce((sum, it) => sum + it.amount, 0));
   const residualNet = round2(doc.subtotal - productsNet);
@@ -212,21 +233,31 @@ export async function invoiceDataForPayment(
     grievanceContact(),
   ]);
   // Read off the payment, never the current switch: a bill charged no GST is a
-  // plain invoice with no GSTIN, and one that was charged GST stays a tax invoice.
-  const taxed = (Number(doc.gst_pct) || 0) > 0;
+  // plain invoice with no GSTIN, and one that was charged GST is a tax invoice
+  // once the business has a GSTIN to put on it.
+  const gstPct = Number(doc.gst_pct) || 0;
+  const taxed = isTaxInvoice(gstPct, fs.business_gstin);
+  const [place_of_supply, hsnCodes] = taxed
+    ? await Promise.all([invoicePlaceOfSupply(doc), invoiceHsnCodes(doc)])
+    : ['', new Map<string, string>()];
   return {
     invoice_no: doc.invoice_no ?? '',
     invoice_date: doc.paid_at ?? doc.created_at,
     ...invoiceBillTo(doc),
-    // A buyer's GSTIN only means something on a tax invoice.
-    ...(taxed ? {} : { customer_gstin: undefined }),
+    // A buyer's GSTIN only means something on a bill that was charged tax; the
+    // renderer also leaves it off anything that cannot be a tax invoice.
+    ...(gstPct > 0 ? {} : { customer_gstin: undefined }),
+    customer_state: doc.billing?.state || undefined,
+    deliver_to_lines: invoiceDeliveryLines(doc),
+    place_of_supply,
+    non_taxable: invoiceNonTaxable(doc),
     business_name: fs.business_name,
     business_address: fs.business_address,
     business_gstin: taxed ? fs.business_gstin : '',
     suppliers: invoiceSuppliers(doc),
     grievance_contact,
     currency_symbol: options.currencySymbol ?? fs.currency_symbol,
-    items: buildInvoiceItems(doc, photos),
+    items: buildInvoiceItems(doc, photos, hsnCodes),
     subtotal: doc.subtotal,
     gst_amount: doc.gst_amount,
     gst_pct: doc.gst_pct,

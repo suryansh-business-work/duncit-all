@@ -5,6 +5,7 @@ import AdCard from '../../components/ads/AdCard';
 import { interleaveAds, isAdEntry } from '../../components/ads/AdSlot';
 import { useActiveAds } from '../../components/ads/useActiveAds';
 import type { CardPod } from '../../utils/cardTypes';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 const AD_EVERY_CLUBS = 6;
 
@@ -27,7 +28,7 @@ interface ClubsGridProps {
 export default function ClubsGrid({ clubs, facts, onOpen, onOpenPod }: Readonly<ClubsGridProps>) {
   const { ads } = useActiveAds('CLUB_LIST');
   return (
-    <Box data-testid="clubs-grid" sx={CLUBS_GRID_SX}>
+    <Box data-testid="clubs-grid" sx={{ ...CLUBS_GRID_SX, ...RISE_CHILDREN_SX }}>
       {interleaveAds(clubs, ads, AD_EVERY_CLUBS).map((entry) => {
         if (isAdEntry(entry)) {
           return (

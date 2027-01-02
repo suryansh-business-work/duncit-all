@@ -61,7 +61,7 @@ export function ManualLogComposer(props: Readonly<Props>) {
         mentions={mentions}
         placeholder={t('crm.manualLogs.placeholder')}
       />
-      <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.75 }}>
+      <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 1 }}>
         {t('crm.manualLogs.mentionHint')}
       </Typography>
       {error ? (

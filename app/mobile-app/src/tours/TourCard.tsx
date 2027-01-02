@@ -5,6 +5,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useToursStore } from '@/stores/tours.store';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /**
  * The tooltip for a native tour step.
@@ -62,13 +63,14 @@ export function TourCard({
         </Text>
         <XStack gap={8} alignItems="center">
           <XStack
+            hitSlop={hitSlopFor(36)}
             testID="tour-skip"
             role="button"
             aria-label={t('mweb.tours.skipTour')}
             onPress={handleStop}
             height={36}
             alignItems="center"
-            paddingHorizontal={10}
+            paddingHorizontal={8}
             pressStyle={PRESS_STYLE.row}
           >
             <Text fontSize={13} fontWeight="600" color="$muted">
@@ -77,13 +79,14 @@ export function TourCard({
           </XStack>
           {isFirstStep ? null : (
             <XStack
+              hitSlop={hitSlopFor(36)}
               testID="tour-previous"
               role="button"
               aria-label={t('mweb.tours.previousStep')}
               onPress={handlePrev}
               height={36}
               alignItems="center"
-              paddingHorizontal={14}
+              paddingHorizontal={12}
               borderRadius={999}
               borderWidth={1}
               borderColor="$borderColor"
@@ -95,6 +98,7 @@ export function TourCard({
             </XStack>
           )}
           <XStack
+            hitSlop={hitSlopFor(36)}
             testID="tour-next"
             role="button"
             aria-label={isLastStep ? t('mweb.tours.finishTour') : t('mweb.tours.nextStep')}

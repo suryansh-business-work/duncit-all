@@ -5,10 +5,9 @@ import { coverImageUrl } from '@duncit/utils';
 import {
   HostPodActionsMenu,
   VENUE_REJECTED_NOTE,
-  isVenueRejected,
-  venueApprovalChip,
 } from '@duncit/host-pod-actions';
 import PodThumb from './PodThumb';
+import { podRowFacts } from './podRowFacts';
 import VenueCounteredChip from './VenueCounteredChip';
 import type { HostPodRowActions } from './hostPodRowActions';
 import { formatDateTime } from '../../utils/dateFormat';
@@ -38,12 +37,9 @@ export default function HostPodRow({
   chatWithVenueLabel,
 }: Readonly<Props>) {
   const { t } = useTranslation();
-  const approvalChip = venueApprovalChip(pod.venue_approval_status);
-  const rejected = isVenueRejected(pod.venue_approval_status);
-  const free = pod.pod_type === 'FREE';
-  const podPath = pod.club_slug && pod.pod_id ? `/club/${pod.club_slug}/pod/${pod.pod_id}` : '#';
+  const { own, approvalChip, rejected, free, podPath } = podRowFacts(pod, t);
   return (
-    <Stack data-testid={`host-pod-row-${pod.id}`} spacing={1} sx={{ px: 2, py: 1.75 }}>
+    <Stack data-testid={`host-pod-row-${pod.id}`} spacing={1} sx={{ px: 2, py: 1.5 }}>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
         <Box
           component={RouterLink}
@@ -66,7 +62,6 @@ export default function HostPodRow({
             </Typography>
             <Typography
               variant="caption"
-              noWrap
               sx={{ color: 'text.secondary', display: 'block' }}
             >
               {formatDate(pod.pod_date_time)}
@@ -81,7 +76,7 @@ export default function HostPodRow({
               {approvalChip && (
                 <Chip
                   data-testid={`host-pod-approval-${pod.id}`}
-                  label={approvalChip.label}
+                  label={own?.status ?? approvalChip.label}
                   color={approvalChip.color}
                   sx={{ height: 24 }}
                 />
@@ -111,7 +106,7 @@ export default function HostPodRow({
           icon={<InfoOutlinedIcon fontSize="small" />}
           sx={{ py: 0.25 }}
         >
-          {VENUE_REJECTED_NOTE}
+          {own?.note ?? VENUE_REJECTED_NOTE}
         </Alert>
       )}
     </Stack>

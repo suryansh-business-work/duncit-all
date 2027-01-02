@@ -31,6 +31,15 @@ export const FINANCE_READ_DOCS: FieldDocs = {
       'input.amount': 'The order total in rupees the discount applies to.',
     },
   },
+  'QUERY:productCheckoutGst': {
+    summary:
+      "The GST a Pod Shop cart's invoice would show at Finance's shop and delivery rates: gst_pct and gst_amount. Null while neither rate is switched on. Orders nothing.",
+    args: {
+      'input.items': 'The cart lines: product, pod, quantity and variant.',
+      'input.delivery_charge': 'The delivery charge in rupees that the shipping quote answered.',
+      'input.coupon_code': 'A coupon code the shopper applied, if any.',
+    },
+  },
   'QUERY:coupons': {
     summary: 'Every coupon matching the filter: code, scope, discount, limits and whether it is active. Admin and loyalty roles.',
     args: {
@@ -78,6 +87,24 @@ export const FINANCE_READ_DOCS: FieldDocs = {
   'QUERY:financeSettings': {
     summary: `Every finance setting: platform fee, default shares and commissions, GST and whether Duncit is registered, payout modes and day, refund days, invoice details and test mode. ${FINANCE_ONLY}`,
   },
+  'QUERY:gstSetup': {
+    summary: `Duncit's legal name, GSTIN, TAN and address, whether it is GST-registered, the GST rate and switch of each kind of payment, the event and shop category rates, the valid slabs, the commission invoice SAC, whether commission GST is charged on top of the commission and whether the pod shop is held as view only. ${FINANCE_ONLY}`,
+  },
+  'QUERY:commissionGstTerms': {
+    summary:
+      "Whether GST is charged on Duncit's commission on product sales, whether it is inside the commission or also taken from the seller's payout, and the rate. Any signed-in person.",
+  },
+  'QUERY:taxDeductionSettings': {
+    summary: `TDS on e-commerce participants and GST TCS: whether each is on, the rates, threshold, which payouts they apply to, what a host is taxed on, the CA confirmation and whether Duncit's TAN and GSTIN are on file. ${FINANCE_ONLY}`,
+  },
+  'QUERY:taxDeductionReport': {
+    summary:
+      'Finance roles across the platform (not a City Admin): TDS and TCS recorded on payouts approved in one Indian calendar month, one row per payout with PANs masked, and the totals. Figures are as recorded at approval.',
+    args: { month: 'The month as YYYY-MM.' },
+  },
+  'QUERY:podShopOrdering': {
+    summary: 'Whether the pod shop takes orders now, and which brands are still view only. No sign-in needed.',
+  },
   'QUERY:bookingTerms': {
     summary:
       'What a guest is told before paying: hosts, venue, the company they book through, the brands supplying products, the minimum paid guests and the refund rules.',
@@ -86,9 +113,14 @@ export const FINANCE_READ_DOCS: FieldDocs = {
       product_ids: 'Products in the order, to name the brands that supply them.',
     },
   },
+  'QUERY:foodSellerTerms': {
+    summary:
+      'Who sells a food order, as a guest is told before paying: the venue with its address, GST and FSSAI numbers, and the company the order is placed through. No sign-in needed.',
+    args: { venue_id: 'The venue the food is ordered from.' },
+  },
   'QUERY:publicFinanceSettings': {
     summary:
-      'The finance settings a shopper sees: platform fee, the GST charged now (0 while Duncit is not GST-registered), the default back-out deduction, the currency and whether payments run live. No sign-in needed.',
+      'The finance settings a shopper sees: platform fee, the GST charged now (0 while Duncit is not GST-registered), the default back-out deduction, the currency, whether payments run live and the GST rates a product listing can carry. No sign-in needed.',
   },
   'QUERY:withdrawalMinimums': {
     summary: `The smallest withdrawal each partner role may ask for, in rupees: host, venue owner, e-commerce manager and club admin. ${FINANCE_ONLY}`,
@@ -142,7 +174,7 @@ export const FINANCE_READ_DOCS: FieldDocs = {
 
   // ---------------------------------------------------------------- payouts & earnings
   'QUERY:paymentReleaseRequests': {
-    summary: `Payout requests raised when pods complete (host, venue, club admin and seller payouts), with their approval status. ${FINANCE_ONLY}`,
+    summary: `Payout requests raised when pods complete (host, venue, club admin and seller payouts), with their approval status and, on seller payouts, the commission invoice number (download with uploads_download_file commissionInvoiceFile). ${FINANCE_ONLY}`,
     args: {
       'filter.status': 'PENDING, APPROVED or REJECTED.',
       'filter.kind': 'Whose payout: VENUE_BILLING, HOST_PAYMENT, CLUB_ADMIN or ECOMM_PAYMENT (a brand\'s product sales).',

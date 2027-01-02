@@ -34,7 +34,7 @@ function AskPanel({ portal, tutorialId, language, onOpenSource, variant = 'panel
         overflow: 'hidden',
       }}
     >
-      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', px: 2, py: 1.25 }}>
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', px: 2, py: 1.5 }}>
         <AutoAwesomeIcon color="primary" aria-hidden />
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <Typography id={headingId} variant="subtitle1" component="h2">

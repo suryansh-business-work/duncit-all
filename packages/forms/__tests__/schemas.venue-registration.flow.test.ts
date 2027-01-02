@@ -108,7 +108,14 @@ describe('an approved venue', () => {
   });
 
   it('is never held back by the fields approval locked', () => {
-    expect(approvedSectionFields('documents')).toEqual(['documents']);
+    // The tax declaration stays open after approval; the ids and the categories do not.
+    expect(approvedSectionFields('documents')).toEqual([
+      'documents',
+      'tax_scheme',
+      'tax_category',
+      'room_tariff',
+      'specified_premises_opted_in',
+    ]);
     expect(approvedSectionFields('details')).not.toContain('venue_categories');
   });
 

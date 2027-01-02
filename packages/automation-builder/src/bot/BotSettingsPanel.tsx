@@ -88,7 +88,7 @@ export default function BotSettingsPanel({ flow, provider, onSaved, onClose }: R
       </Stack>
       {issues.length > 0 && (
         <Alert severity="warning" data-testid="automation-bot-issues">
-          <Stack component="ul" spacing={0.25} sx={{ m: 0, pl: 2 }}>
+          <Stack component="ul" spacing={0.5} sx={{ m: 0, pl: 2 }}>
             {issues.map((issue) => (
               <li key={issue.message}>{issue.message}</li>
             ))}

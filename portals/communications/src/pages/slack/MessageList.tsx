@@ -16,14 +16,14 @@ function MessageRow({
   repliesLabel,
 }: Readonly<{ message: SlackMessage; botLabel: string; repliesLabel: string }>) {
   return (
-    <Stack direction="row" spacing={1.25} sx={{ px: 2, py: 0.75 }}>
+    <Stack direction="row" spacing={1.5} sx={{ px: 2, py: 1 }}>
       <Avatar alt="" src={message.avatar || undefined} sx={{ width: 36, height: 36 }}>
         {message.user_name.slice(0, 1).toUpperCase()}
       </Avatar>
       <Box sx={{ minWidth: 0, flex: 1 }}>
         <Stack
           direction="row"
-          spacing={0.75}
+          spacing={1}
           sx={{
             alignItems: "baseline",
             flexWrap: "wrap"

@@ -20,7 +20,7 @@ const renderPerson = (row: LogRow) => (
 );
 
 const renderEmployee = (row: LogRow) => (
-  <Stack sx={{ alignItems: 'flex-start', gap: 0.25, minWidth: 0 }}>
+  <Stack sx={{ alignItems: 'flex-start', gap: 0.5, minWidth: 0 }}>
     <EmployeeChip isEmployee={row.is_employee} />
     {row.employee_title && (
       <Typography variant="caption" noWrap sx={{ color: 'text.secondary', maxWidth: '100%' }}>

@@ -1,5 +1,7 @@
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { SimpleBarChart, buildMonthlyCounts } from '@/components/SimpleBarChart';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StackScreen } from '@/components/StackScreen';
@@ -44,7 +46,12 @@ export function VenueManageScreen() {
   return (
     <StackScreen header title={t('mweb.studioOptions.dashboard')} testID="venue-manage-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={24} padding={16} paddingBottom={48}>
+        <YStack
+          gap={spacing.sectionGap}
+          paddingVertical={16}
+          paddingHorizontal={spacing.screen}
+          paddingBottom={48}
+        >
           {isLoading ? (
             <Spinner
               role="progressbar"
@@ -56,12 +63,18 @@ export function VenueManageScreen() {
           <VenueSwitcher venues={venues} venueId={venueId} onSelect={selectVenue} />
           {venue ? <CommissionOfferBanner kind="VENUE" venueId={venue.id} /> : null}
           {venue ? <VenueSetupCard venueId={venue.id} /> : null}
-          <XStack gap={10}>
-            <StatTile label={t('mweb.venueManagePage.listed')} value={venues.length} size="lg" />
-            <StatTile label={t('mweb.common.capacity')} value={capacity || '-'} size="lg" />
-            <StatTile label={t('mweb.venueManagePage.status')} value={venue?.status ?? 'New'} />
-          </XStack>
-          {venue ? <VenueSlotEarningsTiles stats={stats} /> : null}
+          <RiseItem index={0}>
+            <XStack gap={spacing.sm}>
+              <StatTile label={t('mweb.venueManagePage.listed')} value={venues.length} size="lg" />
+              <StatTile label={t('mweb.common.capacity')} value={capacity || '-'} size="lg" />
+              <StatTile label={t('mweb.venueManagePage.status')} value={venue?.status ?? 'New'} />
+            </XStack>
+          </RiseItem>
+          {venue ? (
+            <RiseItem index={1}>
+              <VenueSlotEarningsTiles stats={stats} />
+            </RiseItem>
+          ) : null}
           {venue ? <UpcomingBookingsCard venueId={venue.id} /> : null}
           {venues.length > 0 ? <VenueEarningsCard /> : null}
           {/* Hidden when there is no venue at all: it would fire a needless
@@ -69,12 +82,14 @@ export function VenueManageScreen() {
           {venues.length > 0 ? (
             <VenuePodFiguresCard state={podsState} testID="venue-studio-pods" />
           ) : null}
-          <YStack gap={12}>
-            <SectionHeader title="Pods at your venue" />
-            <SurfaceCard>
-              <SimpleBarChart testID="venue-pods-chart" data={buildMonthlyCounts(podDates)} />
-            </SurfaceCard>
-          </YStack>
+          <RiseItem index={2}>
+            <YStack gap={12}>
+              <SectionHeader title="Pods at your venue" />
+              <SurfaceCard>
+                <SimpleBarChart testID="venue-pods-chart" data={buildMonthlyCounts(podDates)} />
+              </SurfaceCard>
+            </YStack>
+          </RiseItem>
           {venue ? <VenueHealthTile venueId={venue.id} /> : null}
           {!isLoading && venues.length === 0 ? (
             <Text testID="venue-dashboard-empty" fontSize={14} color="$muted" textAlign="center">

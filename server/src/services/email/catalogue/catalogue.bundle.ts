@@ -292,6 +292,9 @@ export const CATALOGUE_FALLBACK: Record<string, string> = {
   'email.hostSlotRejected.title': 'Your slot was not approved',
   'email.hostSlotRejected.body':
     'The venue could not give you the slot you asked for. Pick another time or another venue and the pod can still run.',
+  'email.hostSlotExpired.title': 'Time ran out on your slot request',
+  'email.hostSlotExpired.body':
+    'Your request was cancelled automatically because the time to answer ran out. Pick this venue again or another one and the pod can still run.',
   'email.hostPodPublished.title': 'Your pod is live',
   'email.hostPodPublished.body':
     'The pod below is published and taking bookings. Your club admin is named here — they are who to reach on the day.',
@@ -557,6 +560,11 @@ export const CATALOGUE_FALLBACK: Record<string, string> = {
     'Questions about this refund? Reply to this email or reach us from Help in the app — quote your order number.',
   'email.podShopReturnUpdate.title': 'An update on your return',
   'email.podShopReturnUpdate.body': 'Here is where your return stands. We will write again at the next step.',
+  'email.ecommReturnRequested.title': 'A return is waiting for you',
+  'email.ecommReturnRequested.body':
+    'A buyer has asked to return goods from the order below. Please approve or reject the return in the Partners console.',
+  'email.ecommReturnRequested.pushTitle': 'Return requested on order {order_no}',
+  'email.ecommReturnRequested.pushBody': 'Return {return_no} is waiting for your decision.',
   'email.catalogDeletionUpdate.title': 'An update on your deletion request',
   'email.catalogDeletionUpdate.body':
     'The Duncit Products team has updated the deletion request you raised. You can follow it, or withdraw it while it is still open, from the partner portal.',

@@ -26,7 +26,7 @@ function RuntimeBody({ device }: Readonly<{ device: DeviceSession | null }>) {
     return (
       <EmptyState
         testID={`${TEST_ID}-not-paired`}
-        icon="phonelink-setup"
+        icon="videocam-off"
         title={t('venueSmartCameras.runtime.notPaired.title')}
         hint={t('venueSmartCameras.runtime.notPaired.hint')}
       />

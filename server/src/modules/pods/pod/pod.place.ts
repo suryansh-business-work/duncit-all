@@ -51,6 +51,15 @@ export async function resolvePodPlace(parent: any, carrier: any): Promise<PodPla
   }
 
   const zoneName = parent.zone_name?.trim() || '';
+  // The host's own venue has no Venue record: its words are the host's.
+  if (parent.host_venue && !parent.venue_id) {
+    parent.__podPlace = {
+      label: parent.host_venue.name,
+      detail: parent.host_venue.address || zoneName || '',
+      locality: zoneName || null,
+    };
+    return parent.__podPlace;
+  }
   if (parent.venue_id) {
     const key = String(parent.venue_id);
     if (!cache.venues.has(key)) {

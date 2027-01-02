@@ -50,7 +50,7 @@ export default function TypingIndicator({ at, name }: Readonly<Props>) {
         spacing={0.5}
         sx={{
           px: 1,
-          py: 0.75,
+          py: 1,
           borderRadius: 4,
           bgcolor: 'action.selected',
         }}

@@ -18,6 +18,20 @@ const iconOf = (testID: string): string =>
   within(screen.getByTestId(testID)).UNSAFE_getByType(MaterialIcons).props.name;
 
 describe('CartQuantityControl', () => {
+  it('drops the filled disc when plain, drawing the "+" in ink for a caller\'s own surface', () => {
+    const glyph = () =>
+      within(screen.getByTestId('cart-control-add')).UNSAFE_getByType(MaterialIcons).props.color;
+    const filled = renderWithProviders(<Control quantity={0} max={5} onChange={jest.fn()} />);
+    const onPrimary = glyph();
+    filled.unmount();
+
+    const onChange = jest.fn();
+    renderWithProviders(<Control quantity={0} max={5} plain onChange={onChange} />);
+    expect(glyph()).not.toBe(onPrimary);
+    fireEvent.press(screen.getByTestId('cart-control-add'));
+    expect(onChange).toHaveBeenCalledWith(1);
+  });
+
   it('is a lone named "+" until the product is in the cart, and adds one', () => {
     const onChange = jest.fn();
     renderWithProviders(<Control quantity={0} max={5} onChange={onChange} />);

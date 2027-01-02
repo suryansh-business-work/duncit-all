@@ -109,9 +109,10 @@ describe('Guests calling', () => {
     expect(await screen.findByText('Guests calling')).toBeTruthy();
     const rows = screen.getAllByTestId(/^staff-task-k\d$/);
     expect(rows.map((row) => row.props.testID)).toEqual(['staff-task-k2', 'staff-task-k1']);
-    expect(
-      within(screen.getByTestId('staff-task-k2')).getByText(/Needs clearing · Taken by Owner/),
-    ).toBeTruthy();
+    // A hairline parts each call from the heading and from the one above it.
+    expect(rows[1]).toHaveStyle({ borderTopWidth: 1 });
+    expect(within(screen.getByTestId('staff-task-k2')).getByText('Needs clearing')).toBeTruthy();
+    expect(within(screen.getByTestId('staff-task-k2')).getByText(/· Taken by Owner/)).toBeTruthy();
     expect(within(screen.getByTestId('staff-task-k1')).getByText(/Calling for staff/)).toBeTruthy();
     expect(screen.queryByTestId('staff-task-accept-k2')).toBeNull();
     expect(screen.getByLabelText('Accept T1')).toBeTruthy();

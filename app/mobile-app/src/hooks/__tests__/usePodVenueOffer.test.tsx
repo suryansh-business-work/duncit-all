@@ -15,7 +15,13 @@ jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn() }));
 const mockRequest = graphqlRequest as jest.Mock;
 const mockWarn = jest.fn();
 jest.mock('@duncit/logs', () => ({
-  logs: { mobileApp: { warn: (...args: unknown[]) => mockWarn(...args), error: jest.fn() } },
+  logs: {
+    mobileApp: {
+      info: jest.fn(),
+      warn: (...args: unknown[]) => mockWarn(...args),
+      error: jest.fn(),
+    },
+  },
 }));
 
 const live = counteredOffer();
@@ -59,6 +65,8 @@ describe('usePodVenueOffer', () => {
       }),
     );
     expect(result.current.offer).toBeNull();
+    // A screen with nothing to show can say why.
+    expect(result.current.failed).toBe(true);
   });
 
   it("accepts the venue's counter for the round read, then re-reads the offer and the screen", async () => {

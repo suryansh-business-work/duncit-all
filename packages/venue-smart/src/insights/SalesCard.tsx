@@ -4,6 +4,7 @@ import { venueAverageOrder, venueSalesTrend } from '@duncit/utils';
 import { useFloorCopy } from '../common/copy';
 import { useReread } from '../common/host';
 import LoadState from '../common/LoadState';
+import { reportFiguresSx } from '../common/phone';
 import { useCurrencySymbol } from '../common/useCurrencySymbol';
 import { showPaise } from '../pos/shared/money';
 import Figure from './Figure';
@@ -22,7 +23,7 @@ function SalesFigures({ sales, against }: Readonly<FiguresProps>) {
   const inRupees = (paise: number) => showPaise(paise, symbol);
   return (
     <Stack spacing={1.5}>
-      <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1.25 }}>
+      <Stack direction="row" sx={[{ flexWrap: 'wrap', gap: 1 }, reportFiguresSx]}>
         <Figure testId="sales-total" label={t('venueSmartCameras.insights.sales.total')} value={inRupees(sales.total_paise)} strong />
         <Figure testId="sales-orders" label={t('venueSmartCameras.insights.sales.paidOrders')} value={sales.paid_orders} />
         <Figure testId="sales-average" label={t('venueSmartCameras.insights.sales.average')} value={venueAverageOrder(t, sales, inRupees)} />

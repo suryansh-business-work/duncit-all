@@ -47,7 +47,7 @@ export function AppShellMain({ nav, shortName, appName, labelMap, mainRef, child
           minHeight: 0,
           overflowY: 'auto',
           overscrollBehavior: 'contain',
-          p: { xs: 1.5, sm: 2.25, md: 3 },
+          p: { xs: 1.5, sm: 2.5, md: 3 },
         }}
       >
         {children}

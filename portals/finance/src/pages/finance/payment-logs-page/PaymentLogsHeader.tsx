@@ -1,8 +1,9 @@
-import { Stack, Typography } from '@mui/material';
+import { Typography } from '@mui/material';
 import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
 import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
+import { PageHeader } from '@duncit/ui';
 import { logCopy } from './logCopy';
 import type { PaymentShop } from './queries';
 
@@ -19,29 +20,24 @@ export default function PaymentLogsHeader({ shop, exporting, onExportPdf }: Read
 
   return (
     <>
-      <Stack
-        direction="row"
-        spacing={1.5}
-        sx={{
-          alignItems: 'center',
-          mb: 1,
-        }}
-      >
-        <ReceiptLongIcon color="primary" />
-        <Typography component="h1" variant="h5" sx={{ fontWeight: 700, flex: 1 }}>
-          {title}
-        </Typography>
-        <DuncitButton
-          variant="outlined"
-          size="small"
-          startIcon={<PictureAsPdfIcon />}
-          loading={exporting}
-          onClick={onExportPdf}
-          data-testid="finance-payments-export-pdf"
-        >
-          {t('finance.payment.exportPdf')}
-        </DuncitButton>
-      </Stack>
+      <PageHeader
+        icon={<ReceiptLongIcon color="primary" />}
+        title={title}
+        titleWeight={700}
+        actions={
+          <DuncitButton
+            variant="outlined"
+            size="small"
+            startIcon={<PictureAsPdfIcon />}
+            loading={exporting}
+            onClick={onExportPdf}
+            data-testid="finance-payments-export-pdf"
+          >
+            {t('finance.payment.exportPdf')}
+          </DuncitButton>
+        }
+        sx={{ mb: 1 }}
+      />
       <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
         {subtitle}
       </Typography>

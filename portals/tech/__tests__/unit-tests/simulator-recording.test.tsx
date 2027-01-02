@@ -121,6 +121,7 @@ describe('a recording that is running', () => {
   it('marks a chapter, and counts it', async () => {
     const server = start(running);
     const label = await screen.findByLabelText('Chapter');
+    expect(screen.getByText('Starts a chapter at this moment of the recording.')).toBeInTheDocument();
     fireEvent.click(button('Mark'));
     expect(await screen.findByText('Name the chapter.')).toBeInTheDocument();
     fireEvent.change(label, { target: { value: 'a'.repeat(81) } });

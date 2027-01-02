@@ -7,11 +7,11 @@ import type { DateFilter, PriceFilter, SortBy } from '../home-page/queries';
  * `useHomeData` and to the same FilterMenu — no second filtering rule.
  * Native twin: components/pod-list/usePodListFilters.
  */
-export function usePodListFilters() {
+export function usePodListFilters(defaultSort: SortBy = 'DATE_ASC') {
   const [categoryId, setCategoryId] = useState('');
   const [priceFilter, setPriceFilter] = useState<PriceFilter>('ALL');
   const [dateFilter, setDateFilter] = useState<DateFilter>('ALL');
-  const [sortBy, setSortBy] = useState<SortBy>('DATE_ASC');
+  const [sortBy, setSortBy] = useState<SortBy>(defaultSort);
   const [open, setOpen] = useState(false);
 
   return {

@@ -102,9 +102,10 @@ export function GiftCardRedeemPanel({ card, currency }: Readonly<Props>) {
         artworkFrontUrl={card.scope_image_front_url}
         artworkBackUrl={card.scope_image_back_url}
         amountLabel={formatMoney(currency, card.initial_amount)}
+        code={card.code}
       />
       {card.sender_name ? (
-        <XStack alignItems="center" gap={6} paddingHorizontal={4}>
+        <XStack alignItems="center" gap={8} paddingHorizontal={4}>
           <MaterialIcons name="card-giftcard" size={16} color={accent} />
           <Text testID="gift-card-sender" fontSize={14} fontWeight="600" color="$color">
             {t('mweb.giftCards.claimFrom', { vars: { sender: card.sender_name } })}

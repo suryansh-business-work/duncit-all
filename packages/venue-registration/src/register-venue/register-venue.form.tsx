@@ -1,10 +1,12 @@
-import { Alert, Box, Card, CardContent, Stack } from '@mui/material';
+import type { ReactNode } from 'react';
+import { Alert, Box, Card, CardContent, Stack, Typography } from '@mui/material';
 import SectionRail from '../sections/SectionRail';
 import VenueDetailsSection from '../sections/VenueDetailsSection';
 import DocumentsSection from '../sections/DocumentsSection';
 import OwnerSection from '../sections/OwnerSection';
 import PayoutMethodSection from '../sections/PayoutMethodSection';
 import ReviewSection from '../sections/ReviewSection';
+import { PANEL_RISE_SX } from '../sections/panelRise';
 import { APPROVED_EDIT_SECTIONS, type EditableSectionKey } from '@duncit/forms/schemas';
 import { useRegisterVenueForm } from './useRegisterVenueForm';
 import SaveBar from './register-venue.save-bar';
@@ -16,6 +18,7 @@ import {
   type VenueRegistrationConfig,
 } from './register-venue.types';
 import { createLogger, fireAndForget } from '@duncit/logs';
+import { FLOATING_BAR_BOTTOM, floatingSurfaceSx } from '@duncit/ui/floating-bar';
 
 const logger = createLogger('portal');
 
@@ -27,6 +30,8 @@ interface Props {
   mode: RegisterVenueMode;
   onPersisted: () => Promise<unknown>;
   onSubmitted: (venueId: string) => void;
+  /** One line on how to fill the form, drawn under the section tabs. */
+  intro?: ReactNode;
 }
 
 export default function RegisterVenueForm({
@@ -37,6 +42,7 @@ export default function RegisterVenueForm({
   mode,
   onPersisted,
   onSubmitted,
+  intro,
 }: Readonly<Props>) {
   const { form, active, setActive, error, saved, busy, venueId, sectionState, saveSection, saveApprovedSection, submitAll } =
     useRegisterVenueForm({
@@ -58,8 +64,17 @@ export default function RegisterVenueForm({
   return (
     <Box sx={{ display: { md: 'flex' }, alignItems: 'flex-start', gap: 3 }}>
       <SectionRail active={active} sectionState={sectionState} onSelect={setActive} mode={mode} />
-      <Card variant="outlined" sx={{ borderRadius: 2, flex: 1, minWidth: 0 }}>
-        <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
+      {/* On a phone the open section sits on the page itself; the side-rail layout keeps its panel. */}
+      <Card
+        variant="outlined"
+        sx={{ flex: 1, minWidth: 0, borderWidth: { xs: 0, md: 1 }, bgcolor: { xs: 'transparent', md: 'background.paper' } }}
+      >
+        <CardContent sx={{ p: { xs: 0, md: 3 }, '&:last-child': { pb: { xs: 0, md: 3 } } }}>
+          {intro && (
+            <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }} data-testid="register-venue-intro">
+              {intro}
+            </Typography>
+          )}
           <fieldset
             disabled={viewOnly}
             aria-disabled={viewOnly}
@@ -73,26 +88,33 @@ export default function RegisterVenueForm({
               pointerEvents: viewOnly ? 'none' : undefined,
             }}
           >
-            {active === 'details' && (
-              <VenueDetailsSection
-                form={form}
-                mode={mode}
-                categoryLimit={categoryLimitOf(config)}
-                venueId={venueId ?? undefined}
-                videoLimit={config.venue_video_limit}
-              />
-            )}
-            {active === 'documents' && (
-              <DocumentsSection
-                form={form}
-                config={config}
-                mode={mode}
-                lockedDocCount={venue?.documents?.length ?? 0}
-              />
-            )}
-            {active === 'owner' && <OwnerSection form={form} accountEmail={account.email} />}
-            {active === 'payout' && <PayoutMethodSection form={form} disabled={mode === 'edit-approved'} />}
-            {active === 'review' && <ReviewSection form={form} />}
+            {/* Each section arrives as its own entry. */}
+            <Box key={active} sx={PANEL_RISE_SX}>
+              {active === 'details' && (
+                <VenueDetailsSection
+                  form={form}
+                  mode={mode}
+                  categoryLimit={categoryLimitOf(config)}
+                  venueId={venueId ?? undefined}
+                  videoLimit={config.venue_video_limit}
+                />
+              )}
+              {active === 'documents' && (
+                <DocumentsSection
+                  form={form}
+                  config={config}
+                  mode={mode}
+                  lockedDocCount={venue?.documents?.length ?? 0}
+                />
+              )}
+              {active === 'owner' && <OwnerSection form={form} accountEmail={account.email} />}
+              {active === 'payout' && <PayoutMethodSection form={form} disabled={mode === 'edit-approved'} />}
+              {active === 'review' && (
+                <Card elevation={0} sx={{ p: { xs: 2, md: 0 } }} data-testid="register-venue-review-card">
+                  <ReviewSection form={form} />
+                </Card>
+              )}
+            </Box>
           </fieldset>
           {error && (
             <Alert severity="error" sx={{ mt: 2 }} data-testid="register-venue-error">
@@ -107,20 +129,8 @@ export default function RegisterVenueForm({
           {(showRegisterBar || showApprovedBar) && (
             <Stack
               direction="row"
-              spacing={1.25}
-              sx={{
-                mt: 3,
-                position: 'sticky',
-                bottom: 12,
-                zIndex: 2,
-                p: 1,
-                mx: -0.75,
-                borderRadius: 2,
-                bgcolor: 'background.paper',
-                border: 1,
-                borderColor: 'divider',
-                boxShadow: 4
-              }}>
+              spacing={1}
+              sx={[floatingSurfaceSx, { mt: 3, position: 'sticky', bottom: FLOATING_BAR_BOTTOM, zIndex: 2, p: 1, mx: { xs: 0, md: -0.75 } }]}>
               <SaveBar
                 mode={mode}
                 active={active as EditableSectionKey | 'review'}

@@ -4,13 +4,14 @@ import { useNavigation, useRoute, type RouteProp } from '@react-navigation/nativ
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
-import { AppBackground } from '@/components/AppBackground';
 import { EmailVerificationSection } from '@/components/account';
 import { useGoBack } from '@/hooks/useGoBack';
 import { ProfileBadgesStrip } from '@/components/badges';
 import { ProfileHeader } from '@/components/profile/ProfileHeader';
 import { AddPostFab } from '@/components/profile/AddPostFab';
+import { useFabClearance } from '@/components/profile/useFabClearance';
 import { ProfileShortcuts } from '@/components/profile/ProfileShortcuts';
 import { ProfileTopBar } from '@/components/profile/ProfileTopBar';
 import { ProfilePostsGrid } from '@/components/profile/ProfilePostsGrid';
@@ -45,6 +46,7 @@ export function ProfileScreen() {
     scrollRef.current?.scrollTo({ y: Math.max(0, verifyY - 12), animated: true });
   }, [jumpToVerify, verifyY]);
   const { uploading, pickAndPost } = useProfilePostUpload();
+  const fab = useFabClearance();
   const isHost = me?.roles.includes('HOST') ?? false;
   const isVenue = me?.roles.includes('VENUE_OWNER') ?? false;
   const [tab, setTab] = useState<ProfileTab>('posts');
@@ -58,12 +60,13 @@ export function ProfileScreen() {
   const openVenue = () => navigation.navigate(isVenue ? 'VenueManage' : 'RegisterVenue');
 
   const body = me ? (
-    <YStack flex={1}>
+    <YStack flex={1} testID="profile-body" onLayout={fab.onViewport}>
       {/* The tabs are the second child — the one that sticks. */}
       <RefreshScrollView
         ref={scrollRef}
         flex={1}
         stickyHeaderIndices={[1]}
+        onScroll={fab.onScroll}
         contentContainerStyle={{ paddingBottom: 24 }}
       >
         <YStack>
@@ -79,7 +82,7 @@ export function ProfileScreen() {
           <ProfileShortcuts me={me} onOpenHost={openHost} onOpenVenue={openVenue} />
           <YStack
             testID="profile-verify-anchor"
-            paddingHorizontal={16}
+            paddingHorizontal={spacing.screen}
             paddingTop={me.is_email_verified ? 0 : 24}
             onLayout={(e) => setVerifyY(e.nativeEvent.layout.y)}
           >
@@ -93,7 +96,7 @@ export function ProfileScreen() {
           <YStack height={24} />
         </YStack>
         <ProfileTabs value={tab} onChange={setTab} isHost={isHost} isOwner />
-        <YStack>
+        <YStack testID="profile-panel" onLayout={fab.onPanel}>
           {tab === 'posts' ? (
             <ProfilePostsGrid
               posts={posts}
@@ -110,11 +113,21 @@ export function ProfileScreen() {
         </YStack>
       </RefreshScrollView>
       {tab === 'posts' ? (
-        <AddPostFab uploading={uploading} onPress={() => fireAndForget(addPost())} />
+        <AddPostFab
+          uploading={uploading}
+          shift={fab.shift}
+          onPress={() => fireAndForget(addPost())}
+        />
       ) : null}
     </YStack>
   ) : (
-    <YStack flex={1} alignItems="center" justifyContent="center" padding={24}>
+    <YStack
+      flex={1}
+      alignItems="center"
+      justifyContent="center"
+      padding={24}
+      paddingHorizontal={spacing.screen}
+    >
       <Text testID="profile-error" role="alert" color="$muted">
         {t('mweb.profile.loadError')}
       </Text>
@@ -122,8 +135,7 @@ export function ProfileScreen() {
   );
 
   return (
-    <YStack flex={1} testID="profile-screen">
-      <AppBackground />
+    <YStack flex={1} testID="profile-screen" backgroundColor="$surface">
       {/* Pushed screen with no floating tab bar, so it owns both edges — the
           edge-to-edge window would otherwise clip the last row of the grid
           behind the Android navigation bar. */}

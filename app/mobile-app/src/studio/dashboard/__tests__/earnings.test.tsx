@@ -57,8 +57,9 @@ describe('TrendBars', () => {
       `${sep} ₹2000, ${fmt.formatPattern('2026-10-01', 'MMM')} ₹0, ${fmt.formatPattern('2026-11-01', 'MMM')} ₹50`,
     );
     expect(screen.getByTestId('earnings-bar-2026-09-01')).toHaveStyle({ height: '100%' });
-    // A month with nothing earned draws no bar; a small one still shows a sliver.
-    expect(screen.getByTestId('earnings-bar-2026-10-01')).toHaveStyle({ height: 0 });
+    // A month with nothing earned draws a thin line under its zero; a small one still shows a sliver.
+    expect(screen.getByTestId('earnings-bar-2026-10-01')).toHaveStyle({ height: 0, minHeight: 4 });
+    expect(screen.getByText('₹0')).toBeTruthy();
     expect(screen.getByTestId('earnings-bar-2026-11-01')).toHaveStyle({ height: '4%' });
     expect(screen.getByText('₹2000')).toBeTruthy();
     expect(screen.getByText(sep)).toBeTruthy();
@@ -75,7 +76,7 @@ describe('TrendBars', () => {
     expect(screen.getByTestId('earnings-bar-2026-11-02')).toHaveStyle({ height: '50%' });
   });
 
-  it('draws only empty tracks when the figure is nothing', () => {
+  it('draws only thin lines with their zero when the figure is nothing', () => {
     renderWithProviders(
       <TrendBars
         testID="earnings"
@@ -83,7 +84,8 @@ describe('TrendBars', () => {
         format={rupees}
       />,
     );
-    expect(screen.getByTestId('earnings-bar-2026-11-02')).toHaveStyle({ height: 0 });
+    expect(screen.getByTestId('earnings-bar-2026-11-02')).toHaveStyle({ height: 0, minHeight: 4 });
+    expect(screen.getByText('₹0')).toBeTruthy();
   });
 });
 

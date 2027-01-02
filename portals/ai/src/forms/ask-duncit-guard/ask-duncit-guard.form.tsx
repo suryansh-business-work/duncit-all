@@ -53,13 +53,13 @@ export default function AskDuncitGuardForm({ initialValues, disabled, submitting
           {autoSuspend && (
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, sm: 4 }}>
-                <RhfTextField control={control} name="suspend_after" type="number" label={t('ai.askDuncit.guard.after')} fullWidth disabled={disabled} />
+                <RhfTextField control={control} name="suspend_after" type="number" label={t('ai.askDuncit.guard.after')} hint={t('ai.askDuncit.guard.afterHint')} fullWidth disabled={disabled} />
               </Grid>
               <Grid size={{ xs: 12, sm: 4 }}>
-                <RhfTextField control={control} name="suspend_window_minutes" type="number" label={t('ai.askDuncit.guard.window')} fullWidth disabled={disabled} />
+                <RhfTextField control={control} name="suspend_window_minutes" type="number" label={t('ai.askDuncit.guard.window')} hint={t('ai.askDuncit.guard.windowHint')} fullWidth disabled={disabled} />
               </Grid>
               <Grid size={{ xs: 12, sm: 4 }}>
-                <RhfTextField control={control} name="suspend_hours" type="number" label={t('ai.askDuncit.guard.hours')} fullWidth disabled={disabled} />
+                <RhfTextField control={control} name="suspend_hours" type="number" label={t('ai.askDuncit.guard.hours')} hint={t('ai.askDuncit.guard.hoursHint')} fullWidth disabled={disabled} />
               </Grid>
             </Grid>
           )}

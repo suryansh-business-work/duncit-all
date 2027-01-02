@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Box, ButtonBase, Stack, Typography } from '@mui/material';
 import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternate';
+import { radii } from '@duncit/auth-tokens';
 import { useTranslation } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import { rentalActorKey, type RentalProof } from '@duncit/utils';
@@ -35,7 +36,7 @@ function ProofItem({ proof, index, onOpen }: Readonly<{ proof: RentalProof; inde
                   key={url}
                   aria-label={label}
                   onClick={() => onOpen({ url, label })}
-                  sx={{ aspectRatio: '1 / 1', borderRadius: 1, overflow: 'hidden', border: 1, borderColor: 'divider' }}
+                  sx={{ aspectRatio: '1 / 1', borderRadius: `${radii.xs}px`, overflow: 'hidden', border: 1, borderColor: 'divider' }}
                 >
                   <Box component="img" src={url} alt="" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                 </ButtonBase>
@@ -57,13 +58,8 @@ function ProofItem({ proof, index, onOpen }: Readonly<{ proof: RentalProof; inde
 export default function RentalProofsSection({ proofs, onAdd }: Readonly<Props>) {
   const { t } = useTranslation();
   const [photo, setPhoto] = useState<LightboxPhoto | null>(null);
-  const add = (
-    <DuncitButton size="small" startIcon={<AddPhotoAlternateIcon />} onClick={onAdd} data-testid="rental-detail-add-proof">
-      {t('venueRentals.proof.add')}
-    </DuncitButton>
-  );
   return (
-    <DetailSection title={t('venueRentals.detail.proofs')} testId="rental-detail-proofs" action={add}>
+    <DetailSection title={t('venueRentals.detail.proofs')} testId="rental-detail-proofs">
       {proofs.length === 0 ? (
         <Typography variant="body2" color="text.secondary">
           {t('venueRentals.proof.empty')}
@@ -75,6 +71,16 @@ export default function RentalProofsSection({ proofs, onAdd }: Readonly<Props>) 
           ))}
         </Stack>
       )}
+      <DuncitButton
+        fullWidth
+        variant="outlined"
+        startIcon={<AddPhotoAlternateIcon />}
+        onClick={onAdd}
+        data-testid="rental-detail-add-proof"
+        sx={{ mt: 1.5 }}
+      >
+        {t('venueRentals.proof.add')}
+      </DuncitButton>
       <ProofPhotoLightbox photo={photo} onClose={() => setPhoto(null)} />
     </DetailSection>
   );

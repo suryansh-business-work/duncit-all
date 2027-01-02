@@ -11,10 +11,15 @@ import {
   CREATE_POD_WHERE_STEP,
   DEFAULT_SMART_INCENTIVE_MAX_PCT,
   createPodOffersFreeVenue,
+  createPodScreenFields,
+  createPodScreenForField,
   isFreePod,
   isFreeVenueOfferModel,
   isHostOfferModel,
   isMeetingPlatform,
+  hostVenueInput,
+  isOwnVenuePod,
+  ownVenueIssues,
   isVideoUrl,
   minPaidGuestsBounds,
   offerBelowFloor,
@@ -22,6 +27,7 @@ import {
   smartIncentiveInput,
   venueOfferInput,
   venueOfferPriceInput,
+  type CreatePodScreen,
   type VenueOfferFloor,
   type VenueOfferSource,
   POD_DESCRIPTION_MIN,
@@ -101,6 +107,13 @@ function refineVenue(
   t: Translate,
   offer: OfferRules,
 ) {
+  // The host's own venue books nothing: only its details are checked.
+  if (isOwnVenuePod(values)) {
+    for (const issue of ownVenueIssues(values)) {
+      ctx.addIssue({ code: 'custom', path: [issue.field], message: t(issue.key) });
+    }
+    return;
+  }
   if (values.pod_mode === 'PHYSICAL' && !values.venue_id) {
     ctx.addIssue({
       code: 'custom',
@@ -262,9 +275,15 @@ function refineMeeting(values: CreatePodFormValues, ctx: z.RefinementCtx, t: Tra
   }
 }
 
-/** The pod window: a future start and (when set) an end after it. A virtual pod
- * has no venue slot to close it, so its end is required — the server refuses
- * one without it, and the meeting-link mark needs the window. */
+/** What a missing end says: a virtual pod, and a pod at the host's own venue,
+ * have no booking to take one from — the server refuses either without it. */
+function requiredEndMessage(values: CreatePodFormValues, t: Translate) {
+  if (values.pod_mode === 'VIRTUAL') return t('mweb.createPod.validation.endRequiredVirtual');
+  return isOwnVenuePod(values) ? t('mweb.createPod.ownVenue.validation.end') : null;
+}
+
+/** The pod window: a future start and (when set) an end after it; a virtual or
+ * own-venue pod needs the end. */
 function refineSchedule(
   values: CreatePodFormValues,
   ctx: z.RefinementCtx,
@@ -272,6 +291,15 @@ function refineSchedule(
   minAdvance: MinAdvanceRule | null,
 ) {
   const start = parseDateTimeText(values.pod_date_time_text);
+  // A blank start says it is required. A venue booking's own "pick a time"
+  // message (refineVenue) runs first and wins on this field.
+  if (!values.pod_date_time_text.trim()) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['pod_date_time_text'],
+      message: t('mweb.createPod.validation.startRequired'),
+    });
+  }
   if (start && start.getTime() <= Date.now()) {
     ctx.addIssue({
       code: 'custom',
@@ -286,12 +314,9 @@ function refineSchedule(
       message: t('mweb.createPod.validation.startTooSoon', { count: minAdvance.days }),
     });
   }
-  if (values.pod_mode === 'VIRTUAL' && !values.pod_end_date_time_text.trim()) {
-    ctx.addIssue({
-      code: 'custom',
-      path: ['pod_end_date_time_text'],
-      message: t('mweb.createPod.validation.endRequiredVirtual'),
-    });
+  const endMessage = values.pod_end_date_time_text.trim() ? null : requiredEndMessage(values, t);
+  if (endMessage) {
+    ctx.addIssue({ code: 'custom', path: ['pod_end_date_time_text'], message: endMessage });
   }
   const end = parseDateTimeText(values.pod_end_date_time_text);
   if (start && end && end <= start) {
@@ -363,21 +388,21 @@ export const isFreeTicket = (
   values: Pick<CreatePodFormValues, 'pod_type' | 'pod_amount_text'>,
 ): boolean => values.pod_type === 'FREE' || (Number(values.pod_amount_text) || 0) <= 0;
 
-/** Whether the pod sends its venue a FREE offer: a physical pod with no held
- * slot, asking for the window for nothing. mWeb twin. */
-export const sendsFreeVenueOffer = (
-  values: Pick<CreatePodFormValues, 'pod_mode' | 'venue_slot_id' | 'venue_offer_model'>,
-): boolean =>
-  values.pod_mode === 'PHYSICAL' &&
-  !values.venue_slot_id &&
-  isFreeVenueOfferModel(values.venue_offer_model);
+/** What says whether the pod sends its venue an offer, and on what terms. */
+type FreeVenueFields = Pick<
+  CreatePodFormValues,
+  'pod_mode' | 'venue_slot_id' | 'venue_offer_model' | 'venue_source' | 'partner_request_id'
+>;
+
+/** Whether the pod sends its venue a FREE offer: a physical pod at a Duncit venue
+ * with no held slot or Pod Request, asking for the window for nothing. mWeb twin:
+ * offersFreeVenue. */
+export const sendsFreeVenueOffer = (values: FreeVenueFields): boolean =>
+  createPodOffersFreeVenue(values);
 
 /** Whether the host must say why something here is free — the venue, the pod or both. */
 export const needsFreeJustification = (
-  values: Pick<
-    CreatePodFormValues,
-    'pod_mode' | 'venue_slot_id' | 'venue_offer_model' | 'pod_type'
-  >,
+  values: FreeVenueFields & Pick<CreatePodFormValues, 'pod_type'>,
 ): boolean => sendsFreeVenueOffer(values) || isFreePod(values.pod_type);
 
 /** A form's free justification as the shared helpers read it (Create Pod, the resubmit sheet). */
@@ -456,8 +481,9 @@ export function makeCreatePodSchema(
         .trim()
         .min(POD_DESCRIPTION_MIN, t('mweb.createPod.validation.descriptionShort')),
       pod_info: z.string().max(2000),
+      // Blank is refineSchedule's "required"; anything typed must be a real moment.
       pod_date_time_text: z.string().refine(
-        (text) => !!parseDateTimeText(text),
+        (text) => !text.trim() || !!parseDateTimeText(text),
         t('mweb.createPod.validation.dateTimeFormat', {
           vars: { format: appFormatter().dateTimePlaceholder },
         }),
@@ -468,10 +494,17 @@ export function makeCreatePodSchema(
           vars: { format: appFormatter().dateTimePlaceholder },
         }),
       ),
-      pod_type: z.string().min(1),
+      pod_type: z.string().min(1, t('mweb.createPod.validation.podTypeRequired')),
       pod_amount_text: z
         .string()
         .refine(intIn(0, 1999), t('mweb.createPod.validation.amountRange')),
+      // The host's own venue — shape only, checked in refineVenue.
+      venue_source: z.enum(['DUNCIT', 'OWN']).default('DUNCIT'),
+      own_venue_name: z.string().default(''),
+      own_venue_address: z.string().default(''),
+      own_venue_landmark: z.string().default(''),
+      own_venue_place_id: z.string().default(''),
+      own_venue_images: z.string().default(''),
       venue_space_label: z.string(),
       venue_booking_pets: z.boolean().default(false),
       venue_offer_model: z.string().default(''),
@@ -560,6 +593,10 @@ export const STEP_FIELDS: (keyof CreatePodFormValues)[][] = [
     'location_id',
     'locality',
     'club_id',
+    'venue_source',
+    'own_venue_name',
+    'own_venue_address',
+    'own_venue_landmark',
     'venue_id',
     'venue_slot_id',
     'meeting_platform',
@@ -612,15 +649,39 @@ const FREE_JUSTIFICATION_FIELDS: (keyof CreatePodFormValues)[] = [
  */
 export function stepFieldsFor(
   step: number,
-  values: Pick<
-    CreatePodFormValues,
-    'pod_mode' | 'venue_slot_id' | 'venue_offer_model' | 'pod_type'
-  >,
+  values: FreeVenueFields & Pick<CreatePodFormValues, 'pod_type'>,
 ): (keyof CreatePodFormValues)[] {
   const fields = STEP_FIELDS[step] ?? [];
   const showsFree =
     step === CREATE_POD_MONEY_STEP && (sendsFreeVenueOffer(values) || isFreePod(values.pod_type));
   return showsFree ? [...fields, ...FREE_JUSTIFICATION_FIELDS] : fields;
+}
+
+/** `CREATE_POD_SCREEN_FIELDS` names the web form's fields; these the app holds as typed text. */
+const SCREEN_TEXT_FIELDS: Readonly<Record<string, keyof CreatePodFormValues>> = {
+  pod_date_time: 'pod_date_time_text',
+  pod_end_date_time: 'pod_end_date_time_text',
+  no_of_spots: 'no_of_spots_text',
+  pod_amount: 'pod_amount_text',
+  min_paid_guests: 'min_paid_guests_text',
+};
+
+/** The fields leaving `screen` validates (rules in @duncit/utils, shared with mWeb). */
+export function screenFieldsFor(
+  screen: CreatePodScreen,
+  values: FreeVenueFields & Pick<CreatePodFormValues, 'pod_type'>,
+): (keyof CreatePodFormValues)[] {
+  const fields = createPodScreenFields(screen, {
+    venue: sendsFreeVenueOffer(values),
+    pod: isFreePod(values.pod_type),
+  });
+  return fields.map((name) => SCREEN_TEXT_FIELDS[name] ?? (name as keyof CreatePodFormValues));
+}
+
+/** The screen a form field is drawn on — where a refused publish sends the host. */
+export function screenForField(field: string, freeVenue = false): CreatePodScreen {
+  const shared = Object.keys(SCREEN_TEXT_FIELDS).find((name) => SCREEN_TEXT_FIELDS[name] === field);
+  return createPodScreenForField(shared ?? field, freeVenue);
 }
 
 /** Catalogue keys for the four step titles, in step order. Components translate
@@ -701,7 +762,8 @@ export function venueOfferPriceOf(values: CreatePodFormValues) {
  * venue's own minimum). */
 function minPaidGuestsInput(values: CreatePodFormValues) {
   const text = values.min_paid_guests_text.trim();
-  const offering = values.pod_mode === 'PHYSICAL' && !values.venue_slot_id;
+  const offering =
+    values.pod_mode === 'PHYSICAL' && !values.venue_slot_id && !isOwnVenuePod(values);
   return offering && text && asksMinPaidGuests(values) ? { min_paid_guests: Number(text) } : {};
 }
 
@@ -728,18 +790,22 @@ const podSmartIncentiveOf = (values: CreatePodFormValues, smartIncentiveOn: bool
  */
 export function buildCreatePodInput(values: CreatePodFormValues, { smartIncentiveOn = true } = {}) {
   const virtual = values.pod_mode === 'VIRTUAL';
+  const ownVenue = isOwnVenuePod(values);
+  const noBooking = virtual || ownVenue;
   const start = parseDateTimeText(values.pod_date_time_text);
   if (!start) throw new Error('Invalid start date/time');
   return {
     pod_title: values.pod_title.trim(),
     club_id: values.club_id,
     pod_mode: values.pod_mode as PodMode,
-    venue_id: virtual ? null : values.venue_id,
+    venue_id: noBooking ? null : values.venue_id,
     // A held slot (a Pod Request) books by id; every other physical pod sends
     // the venue an offer for its window, which the venue accepts, rejects or
     // counters (the pod waits for it). mWeb twin.
-    venue_slot_id: virtual ? null : values.venue_slot_id || null,
-    venue_offer: virtual || values.venue_slot_id ? null : venueOfferOf(values),
+    venue_slot_id: noBooking ? null : values.venue_slot_id || null,
+    venue_offer: noBooking || values.venue_slot_id ? null : venueOfferOf(values),
+    // Sent only for the host's own venue: the pod waits for Duncit's review.
+    ...(ownVenue ? { host_venue: hostVenueInput(values) } : {}),
     ...minPaidGuestsInput(values),
     // A Pod Request's confirmed slot is adopted as-is (no second venue approval).
     partner_request_id: values.partner_request_id || null,

@@ -42,7 +42,7 @@ export default function MessageBubble({ message: m, time, userLastReadAt }: Read
         )}
         {m.text && <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{m.text}</Typography>}
         <AttachmentList urls={m.attachments} size={52} />
-        <Typography variant="caption" sx={{ color: timeColor, display: 'block', mt: 0.25, textAlign: 'right' }}>
+        <Typography variant="caption" sx={{ color: timeColor, display: 'block', mt: 0.5, textAlign: 'right' }}>
           {time}
           {isAgent && <MessageTicks state={tickState(m.id, m.created_at, userLastReadAt)} />}
         </Typography>

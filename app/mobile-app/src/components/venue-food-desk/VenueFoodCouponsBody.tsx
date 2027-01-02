@@ -1,10 +1,14 @@
 import { useCallback, useState } from 'react';
+import { MaterialIcons } from '@expo/vector-icons';
 import { Text, YStack } from 'tamagui';
 import { foodCouponToggledMessage, type FoodOwnerCoupon } from '@duncit/utils';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DuncitButton } from '@/components/DuncitButton';
+import { PinnedActions } from '@/components/PinnedActions';
 import { useFoodDeskList } from '@/hooks/useFoodDesk';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import {
   deleteFoodCoupon,
@@ -26,6 +30,7 @@ type Notice = { tone: 'ok' | 'error'; text: string } | null;
  */
 export function VenueFoodCouponsBody({ venueId }: Readonly<{ venueId: string }>) {
   const { t } = useTranslation();
+  const { onPrimary } = useThemeColors();
   const list = useFoodDeskList(fetchFoodCouponsPage, venueId);
   const { refetch, replaceRow } = list;
   const [editing, setEditing] = useState<FoodOwnerCoupon | 'new' | null>(null);
@@ -76,11 +81,6 @@ export function VenueFoodCouponsBody({ venueId }: Readonly<{ venueId: string }>)
 
   return (
     <YStack gap={12} testID="food-coupons">
-      <DuncitButton
-        testID="food-coupon-new"
-        label={t('venueFoodOwner.coupons.newCoupon')}
-        onPress={() => setEditing('new')}
-      />
       {notice ? (
         <Text
           role={notice.tone === 'ok' ? 'status' : 'alert'}
@@ -91,15 +91,16 @@ export function VenueFoodCouponsBody({ venueId }: Readonly<{ venueId: string }>)
           {notice.text}
         </Text>
       ) : null}
-      {list.rows.map((coupon) => (
-        <FoodCouponCard
-          key={coupon.id}
-          coupon={coupon}
-          switching={switching.has(coupon.id)}
-          onToggle={(row) => fireAndForget(toggle(row))}
-          onEdit={setEditing}
-          onDelete={setDeleting}
-        />
+      {list.rows.map((coupon, index) => (
+        <RiseItem key={coupon.id} index={index}>
+          <FoodCouponCard
+            coupon={coupon}
+            switching={switching.has(coupon.id)}
+            onToggle={(row) => fireAndForget(toggle(row))}
+            onEdit={setEditing}
+            onDelete={setDeleting}
+          />
+        </RiseItem>
       ))}
       <FoodListState
         isLoading={list.isLoading}
@@ -111,6 +112,16 @@ export function VenueFoodCouponsBody({ venueId }: Readonly<{ venueId: string }>)
         onLoadMore={() => fireAndForget(list.loadMore())}
         testID="food-coupons"
       />
+      <PinnedActions testID="food-coupon-actions">
+        <DuncitButton
+          testID="food-coupon-new"
+          label={t('venueFoodOwner.coupons.newCoupon')}
+          size="lg"
+          fullWidth
+          icon={<MaterialIcons name="add" size={20} color={onPrimary} />}
+          onPress={() => setEditing('new')}
+        />
+      </PinnedActions>
       <FoodCouponFormSheet
         venueId={venueId}
         editing={editing}

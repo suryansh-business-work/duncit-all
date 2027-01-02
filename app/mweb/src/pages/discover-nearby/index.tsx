@@ -10,6 +10,7 @@ import { groupNearbyByPlace, isUnknownFieldError, type NearbyPlace } from '@dunc
 import { fireAndForget, logs } from '@duncit/logs';
 import SearchingNearby from '../../components/searching-nearby/SearchingNearby';
 import ResponsiveDialog from '../../components/ResponsiveDialog';
+import { RISE_IN_SX } from '../../components/motion/riseChildren';
 import { useAppLocation } from '../../app/AppLocationContext';
 import { useTranslation } from '../../i18n/useTranslation';
 import { NearbyFilterForm, nearbyFilterDefaults, type NearbyFilterValues } from './nearby-filter-form';
@@ -145,7 +146,7 @@ export default function DiscoverNearbyPage() {
         onBack={() => navigate(-1)}
         onFilter={() => setFilterOpen(true)}
       />
-      <Box sx={{ position: 'relative', flex: 1, minHeight: 0 }}>{body()}</Box>
+      <Box sx={{ position: 'relative', flex: 1, minHeight: 0, ...RISE_IN_SX }}>{body()}</Box>
       {ready && data && !maps.failed ? <NearbyPodStrip rows={data.nearbyPods} /> : null}
       <ResponsiveDialog
         testId="nearby-filter-dialog"

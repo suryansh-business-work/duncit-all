@@ -6,6 +6,7 @@ import { AppImage } from '@/components/AppImage/AppImage';
 import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 type IconName = ComponentProps<typeof MaterialIcons>['name'];
@@ -56,14 +57,14 @@ function EnabledStatus({
   );
   if (!cta) return enabledLabel;
   return (
-    <XStack alignItems="center" gap={10} flexWrap="wrap">
+    <XStack alignItems="center" gap={8} flexWrap="wrap">
       {enabledLabel}
       <DuncitButton testID={`${testID}-cta`} label={cta.label} onPress={cta.onPress} size="sm" />
     </XStack>
   );
 }
 
-const IMAGE_STYLE = { width: '100%', height: 140, borderRadius: 12 } as const;
+const IMAGE_STYLE = { width: '100%', height: 140, borderRadius: radii.xs } as const;
 
 /** A single "earn" path card on the Earn with Duncit screen — disabled when the
  * user already holds the matching role. Approved cards keep the "Already enabled"
@@ -96,7 +97,7 @@ export function EarnBox({
       aria-disabled={disabled}
       onPress={handlePress}
       opacity={disabled && !cta ? 0.55 : 1}
-      gap={10}
+      gap={8}
       pressStyle={disabled ? undefined : PRESS_STYLE.surface}
     >
       {showImage ? (

@@ -5,7 +5,9 @@
  *
  *  - PUBLIC_CACHEABLE_FIELDS: results depend only on the query's own arguments,
  *    never on the caller. One cache entry is shared across every requester
- *    (authed or not), keyed by `gql:pub:<hash>`.
+ *    (authed or not), keyed by `gql:pub:<hash>`. The one variation is a
+ *    member's sign-up interests (`clubs` order, `matches_interests`): their
+ *    picks join the hash, so only members with the same picks share an entry.
  *  - PERSONAL_CACHEABLE_FIELDS: "my…" queries whose result is a pure function
  *    of `ctx.user.id` (ownership-scoped) plus the query's own arguments — safe
  *    to cache ONLY because the key also carries the caller's user id
@@ -45,6 +47,7 @@ import { Kind, type OperationDefinitionNode } from 'graphql';
 import type { GraphQLContext } from '../context';
 import { logs } from '../observability/log';
 import { canSeeHidden } from '../utils/hidden';
+import { viewerInterests } from '../modules/pods/category/category.interests';
 import { cacheGet, cacheIncr, cacheSet, redisAvailable } from './redis';
 
 /**
@@ -69,6 +72,8 @@ const PUBLIC_CACHEABLE_FIELDS = new Set([
   'studioLoginSlides',
   // Its login image and video: the same kind of answer.
   'studioLoginBackground',
+  // And its boot splash (Admin > Branding): the same again.
+  'studioSplash',
   'publicFeatureFlags',
   'publicLocales',
   'publicTranslations',
@@ -251,6 +256,24 @@ const selectsConsoleVariant = (operation: OperationDefinitionNode | undefined) =
     (s) => s.kind === Kind.FIELD && CONSOLE_VARIANT_FIELDS.has(s.name.value)
   ) ?? false;
 
+/**
+ * The part of the key that stands for the caller's sign-up interests: `clubs`
+ * lists a member's picks first, and `matches_interests` answers differently per
+ * member. Empty for everybody else, which leaves the shared entry as it was.
+ */
+async function interestVariant(
+  operation: OperationDefinitionNode | undefined,
+  query: string | undefined,
+  context: GraphQLContext
+): Promise<string> {
+  const ordered = operation?.selectionSet.selections.some(
+    (s) => s.kind === Kind.FIELD && s.name.value === 'clubs'
+  );
+  // Read off the whole document, so a fragment asking for the flag counts too.
+  if (!ordered && !query?.includes('matches_interests')) return '';
+  return (await viewerInterests(context))?.signature ?? '';
+}
+
 type CacheState = 'hit' | 'miss' | 'bypass';
 
 interface CacheAttempt {
@@ -266,12 +289,14 @@ function cacheKey(
   identity: string | null,
   query: string | undefined,
   variables: unknown,
-  operationName: string | null | undefined
+  operationName: string | null | undefined,
+  variant: string
 ): string {
   const hash = createHash('sha256')
     .update(query ?? '')
     .update(JSON.stringify(variables ?? {}))
     .update(operationName ?? '')
+    .update(variant)
     .digest('hex');
   // Disjoint prefixes so a public and a personal key can never collide even
   // if the underlying hash somehow did.
@@ -298,7 +323,10 @@ export const redisResponseCachePlugin: ApolloServerPlugin<GraphQLContext> = {
         if (scope === 'personal' && !identity) return null;
         if (!redisAvailable()) return null;
         const epoch = selectsCms(ctx.operation) ? `cms${(await cacheGet<number>(CMS_EPOCH_KEY)) ?? 0}:` : '';
-        const key = epoch + cacheKey(scope, identity, ctx.request.query, ctx.request.variables, ctx.request.operationName);
+        const variant = await interestVariant(ctx.operation, ctx.request.query, contextValue);
+        const key =
+          epoch +
+          cacheKey(scope, identity, ctx.request.query, ctx.request.variables, ctx.request.operationName, variant);
         const data = await cacheGet<Record<string, unknown>>(key);
         if (data == null) {
           attempts.set(contextValue, { key, state: 'miss' });

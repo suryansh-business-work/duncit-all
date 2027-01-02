@@ -128,7 +128,7 @@ export default function IdeaCard({
               alignItems: "center",
               mt: 1,
               flexWrap: 'wrap',
-              gap: 0.75
+              gap: 1
             }}>
             {idea.idea_no && (
               <Chip

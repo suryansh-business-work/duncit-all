@@ -95,7 +95,7 @@ export function SupportChatBubble({
           backgroundColor="$soft"
           borderRadius={999}
           overflow="hidden"
-          paddingHorizontal={10}
+          paddingHorizontal={8}
           paddingVertical={4}
         >
           {message.text}
@@ -112,7 +112,7 @@ export function SupportChatBubble({
     <XStack justifyContent={side.justify} testID={`support-msg-${message.id}`}>
       <YStack
         maxWidth="80%"
-        gap={6}
+        gap={8}
         paddingHorizontal={12}
         paddingVertical={8}
         borderRadius={18}

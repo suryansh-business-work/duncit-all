@@ -44,7 +44,7 @@ export default function DriveEntryRow({ entry, added, onEnter, onAdd, addLabels 
   if (entry.kind === 'FOLDER') {
     return (
       <ListItem disablePadding data-testid={`reel-drive-folder-${entry.id}`}>
-        <ListItemButton onClick={() => onEnter(entry)} sx={{ gap: 1.5, py: 0.75 }}>
+        <ListItemButton onClick={() => onEnter(entry)} sx={{ gap: 1.5, py: 1 }}>
           <MediaThumb kind="FOLDER" src="" />
           <ListItemText primary={entry.name} slotProps={TEXT_SLOTS} />
           <ChevronRightIcon fontSize="small" sx={{ color: 'text.secondary' }} />
@@ -74,7 +74,7 @@ export default function DriveEntryRow({ entry, added, onEnter, onAdd, addLabels 
   }
 
   return (
-    <ListItem secondaryAction={action} sx={{ gap: 1.5, py: 0.75, pr: 7 }} data-testid={`reel-drive-file-${entry.id}`}>
+    <ListItem secondaryAction={action} sx={{ gap: 1.5, py: 1, pr: 7 }} data-testid={`reel-drive-file-${entry.id}`}>
       <MediaThumb kind={entry.kind} src={entry.thumbnail_url} />
       <ListItemText primary={entry.name} secondary={entryMeta(entry)} slotProps={TEXT_SLOTS} />
     </ListItem>

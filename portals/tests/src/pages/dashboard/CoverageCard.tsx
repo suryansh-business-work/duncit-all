@@ -41,7 +41,7 @@ export default function CoverageCard({ unit }: Props) {
             <>
               <Divider />
               <Typography variant="subtitle2">{t('tests.dashboard.coverage.lowest')}</Typography>
-              <Stack component="ul" spacing={0.75} sx={{ m: 0, p: 0, listStyle: 'none' }}>
+              <Stack component="ul" spacing={1} sx={{ m: 0, p: 0, listStyle: 'none' }}>
                 {lowest.map((w) => (
                   <Stack component="li" key={w.workspace} direction="row" sx={{ justifyContent: 'space-between', gap: 1 }}>
                     <Typography variant="body2" sx={{ wordBreak: 'break-word' }}>

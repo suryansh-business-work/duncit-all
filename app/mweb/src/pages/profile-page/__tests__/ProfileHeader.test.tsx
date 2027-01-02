@@ -52,7 +52,9 @@ describe('ProfileHeader', () => {
     header(me({ roles: ['HOST', 'USER'] }));
     expect(screen.getByTestId('profile-header-name')).toHaveTextContent('Asha Rao');
     expect(screen.getByTitle('Email verified')).toBeInTheDocument();
-    expect(screen.getByTestId('profile-header-roles')).toHaveTextContent('Role HOST · Role USER');
+    expect(screen.getByTestId('profile-header-roles')).toHaveTextContent('Role HOST');
+    // Every member is a USER, so that role is not printed.
+    expect(screen.getByTestId('profile-header-roles')).not.toHaveTextContent('Role USER');
     expect(screen.getByText('Runner')).toBeInTheDocument();
     expect(screen.getByTestId('avatar')).toHaveAttribute('data-photo', 'https://img/a.png');
     expect(screen.getByTestId('profile-header-stat-posts')).toHaveTextContent('5Posts');

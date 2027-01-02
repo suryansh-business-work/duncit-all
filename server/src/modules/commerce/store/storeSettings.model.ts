@@ -95,6 +95,9 @@ export interface IStoreOccasion {
   sort_order: number;
 }
 
+/** A Meta Pixel ID: digits only — twin of `META_PIXEL_ID` in @duncit/regex (rule 40). */
+export const META_PIXEL_RE = /^\d{8,20}$/;
+
 export interface IStoreSettings extends Document {
   singleton_key: string;
   store_enabled: boolean;
@@ -139,9 +142,11 @@ export interface IStoreSettings extends Document {
   about_html: string;
   social_links: IStoreSocialLink[];
   payment_badges: IStorePaymentBadge[];
+  /** The Meta Pixel the store's pages load once marketing cookies are allowed; '' loads none. */
+  meta_pixel_id: string;
   /** The phone home page's greeting line; '' shows none. */
   home_greeting: string;
-  /** The desktop header's links after "Shop by pet"; empty lists the menu aisles automatically. */
+  /** The desktop header's menu; empty lets the store build one from its pets and aisles. */
   nav_links: IStoreNavLink[];
   /** Extra links in the footer's About column. */
   footer_links: IStoreNavLink[];
@@ -251,6 +256,7 @@ const storeSettingsSchema = new Schema<IStoreSettings>(
     about_html: { type: String, default: '', maxlength: 50000 },
     social_links: { type: [socialLinkSchema], default: [] },
     payment_badges: { type: [paymentBadgeSchema], default: [] },
+    meta_pixel_id: { type: String, default: '', trim: true, maxlength: 20 },
     home_greeting: { type: String, default: '', trim: true, maxlength: 80 },
     nav_links: { type: [navLinkSchema], default: [] },
     footer_links: { type: [navLinkSchema], default: [] },

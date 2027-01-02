@@ -5,7 +5,7 @@ import { Box, Stack } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { TAB_PARAM } from '@duncit/tabs';
 import { FOOD_TABLE_PARAM, FOOD_TABLE_QR_PARAM } from '@duncit/utils';
-import PinnedBottomBar from '../../components/PinnedBottomBar';
+import PinnedBottomBar, { PINNED_BAR_ROOM } from '../../components/PinnedBottomBar';
 import PublicReelsSection from '../../components/public-page/PublicReelsSection';
 import { useTranslation } from '../../i18n/useTranslation';
 import VenueImagesGrid from '../venues-page/VenueImagesGrid';
@@ -19,6 +19,7 @@ import VenueHostTermsCard from './VenueHostTermsCard';
 import VenueInfoCard from './VenueInfoCard';
 import VenueOffers from './VenueOffers';
 import VenueSummary from './VenueSummary';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** The links that mean "I came to order": a table sticker, or a chosen tab. */
 const ORDER_PARAMS = [FOOD_TABLE_PARAM, FOOD_TABLE_QR_PARAM, TAB_PARAM];
@@ -70,7 +71,7 @@ export default function VenueDetailsBody({ venue, images, ownPage, onOpenImage, 
   const preview = serves && !menuOpen;
 
   return (
-    <Stack spacing={3} sx={{ pb: preview ? 10 : 0 }} data-testid="venue-details-body">
+    <Stack spacing={3} sx={{ pb: preview ? PINNED_BAR_ROOM : 0, ...RISE_CHILDREN_SX }} data-testid="venue-details-body">
       <VenueSummary venue={venue} />
       <VenueInfoCard venue={venue} />
       {menuOpen ? (

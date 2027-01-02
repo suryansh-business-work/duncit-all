@@ -1,14 +1,15 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { DuncitButton } from '@/components/DuncitButton';
-import { useBottomInset } from '@/hooks/useBottomNavSpace';
 import { useCategoryLevel } from '@/hooks/useCategoryLevel';
 import { type CategoryOption } from '@/graphql/onboarding-survey';
 import type { CategoryLabels, Scope } from './useOnboardingFlow';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { LoadingIndicator } from '@/components/LoadingIndicator/LoadingIndicator';
+import { SurveyActions } from './SurveyActions';
 
 const EMPTY_SCOPE: Scope = { super_category_id: '', category_id: '', sub_category_id: '' };
 
@@ -20,7 +21,7 @@ interface Props {
   disabledIds?: string[];
   /** Prior selection to seed the picker with when re-entered to edit. */
   initialScope?: Scope;
-  /** The last row of the scroll, under Continue — the social media handles. */
+  /** The last row of the scroll — the social media handles. */
   footer?: ReactNode;
 }
 
@@ -33,9 +34,6 @@ export function CategoryPhase({
   initialScope,
   footer,
 }: Readonly<Props>) {
-  // Same as the other phases: the Continue button is the last row of the scroll
-  // and the edge-to-edge window paints the Android navigation bar over it.
-  const bottomInset = useBottomInset();
   const disabledSet = useMemo(() => new Set(disabledIds ?? []), [disabledIds]);
   const [scope, setScope] = useState<Scope>(initialScope ?? EMPTY_SCOPE);
   const [validationError, setValidationError] = useState<string | null>(null);
@@ -80,7 +78,7 @@ export function CategoryPhase({
     });
   };
 
-  // Calm pills: surface when idle, green with white text when picked.
+  // Calm pills: soft when idle, filled with white text when picked (mWeb's CategoryChips).
   const group = (label: string, level: keyof Scope, options: CategoryOption[]) =>
     options.length === 0 ? null : (
       <YStack gap={8}>
@@ -101,13 +99,13 @@ export function CategoryPhase({
                 tabIndex={0}
                 aria-disabled={heldDisabled}
                 disabled={heldDisabled}
-                height={40}
+                height={44}
                 paddingHorizontal={16}
                 alignItems="center"
                 borderRadius={999}
                 borderWidth={1}
-                borderColor={selected ? '$primary' : '$borderColor'}
-                backgroundColor={selected ? '$primary' : '$surface'}
+                borderColor={selected ? '$primary' : '$soft'}
+                backgroundColor={selected ? '$primary' : '$soft'}
                 opacity={heldDisabled ? 0.4 : 1}
                 pressStyle={PRESS_STYLE.control}
                 onPress={heldDisabled ? undefined : () => pick(level, c.id)}
@@ -125,27 +123,36 @@ export function CategoryPhase({
   const message = validationError || error;
   const initialLoad = supersLoading && supers.length === 0;
   return (
-    <RefreshScrollView
-      contentContainerStyle={{ padding: 16, paddingBottom: bottomInset + 16, gap: 16 }}
-    >
-      {initialLoad ? <LoadingIndicator testID="category-loading" /> : null}
-      {initialLoad ? null : group('Super Category *', 'super_category_id', supers)}
-      {initialLoad ? null : group('Category *', 'category_id', cats)}
-      {initialLoad ? null : group('Sub-Category *', 'sub_category_id', subs)}
-      {message ? (
-        <Text testID="category-error" role="alert" color="$danger">
-          {message}
-        </Text>
-      ) : null}
-      <DuncitButton
-        testID="primary-action"
-        label={busy ? 'Loading…' : 'Continue'}
-        size="lg"
-        fullWidth
-        disabled={busy}
-        onPress={onContinuePress}
-      />
-      {footer}
-    </RefreshScrollView>
+    <>
+      <RefreshScrollView
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 16,
+          gap: 16,
+        }}
+      >
+        {initialLoad ? <LoadingIndicator testID="category-loading" /> : null}
+        {initialLoad ? null : group('Super Category *', 'super_category_id', supers)}
+        {initialLoad ? null : group('Category *', 'category_id', cats)}
+        {initialLoad ? null : group('Sub-Category *', 'sub_category_id', subs)}
+        {footer}
+      </RefreshScrollView>
+      <SurveyActions testID="category-step-bar">
+        {message ? (
+          <Text testID="category-error" role="alert" color="$danger">
+            {message}
+          </Text>
+        ) : null}
+        <DuncitButton
+          testID="primary-action"
+          label={busy ? 'Loading…' : 'Continue'}
+          size="lg"
+          fullWidth
+          disabled={busy}
+          onPress={onContinuePress}
+        />
+      </SurveyActions>
+    </>
   );
 }

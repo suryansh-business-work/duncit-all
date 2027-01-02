@@ -63,7 +63,7 @@ function turn(role: TurnContext['role'], allowed: McpTool[], requiresApproval = 
     user: { id: ME, roles: ['USER'] },
     role,
     actor: { user_id: ME, role_key: role },
-    settings: { features: { ...DEFAULT_FEATURES }, context: { ...DEFAULT_CONTEXT }, guard: DEFAULT_GUARD },
+    settings: { enabled: true, kill_switch: false, features: { ...DEFAULT_FEATURES }, context: { ...DEFAULT_CONTEXT }, guard: DEFAULT_GUARD },
     policy: defaultRolePolicy(role),
     trace: emptyTrace(),
     caps: { byName: new Map(allowed.map((t) => [t.name, t])), tools: allowed, canWrite: true, scopes: [], requiresApproval: () => requiresApproval },

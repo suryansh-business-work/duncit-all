@@ -6,6 +6,8 @@ import { CAPPED_PANEL_SX } from '../../../components/scroll-panel/scrollPanelSx'
 import { SURFACE_SX } from '../../../theme';
 import { useTranslation } from '../../../i18n/useTranslation';
 import PodShopRow from './PodShopRow';
+import { canOrderProduct } from '@duncit/utils';
+import { useShopOrdering } from '../../../hooks/useShopOrdering';
 
 interface Props {
   pod: any;
@@ -32,10 +34,11 @@ function productCountLabel(count: number): string {
 
 /** Under the products: a closed note, else the running total of what is selected. */
 function ShopFooter({ closed, label, total }: Readonly<{ closed: boolean; label: string; total: string }>) {
+  const { t } = useTranslation();
   if (closed) {
     return (
       <Typography variant="caption" data-testid="pod-shop-closed-note" sx={{ color: 'text.secondary' }}>
-        The shop is currently closed.
+        {t('mweb.podDetails.shopClosed')}
       </Typography>
     );
   }
@@ -61,6 +64,11 @@ export default function PodCommercePreview({ pod, priceFormat, selectedProducts,
   // Add-to-cart works until the pod is over, unless its owner closed the shop.
   const closed = pod.products_enabled === false;
   const readOnly = closed || isExpired;
+  // View only until ordering opens; the server refuses it at checkout too.
+  const ordering = useShopOrdering();
+  const comingSoon = !readOnly && !ordering.open;
+  let statusLabel = pod.products_enabled ? 'Available' : 'Closed';
+  if (comingSoon) statusLabel = t('mweb.shop.comingSoon');
   const [infoProductId, setInfoProductId] = useState<string | null>(null);
 
   const baseTotal = useMemo(
@@ -97,7 +105,12 @@ export default function PodCommercePreview({ pod, priceFormat, selectedProducts,
           <SectionHeader testId="pod-shop-header" title={t(isExpired ? 'mweb.podDetails.whatWasOnOffer' : 'mweb.shop.title')} />
         </Box>
         {!isExpired && (
-          <Chip size="small" label={pod.products_enabled ? 'Available' : 'Closed'} sx={{ bgcolor: 'action.hover', color: 'text.primary' }} />
+          <Chip
+            size="small"
+            data-testid="pod-shop-status"
+            label={statusLabel}
+            sx={{ bgcolor: 'action.hover', color: 'text.primary' }}
+          />
         )}
       </Stack>
       )}
@@ -116,7 +129,7 @@ export default function PodCommercePreview({ pod, priceFormat, selectedProducts,
           </Typography>
         </Stack>
       ) : (
-        <Stack spacing={0.9} data-testid="pod-shop-rows" sx={embedded ? undefined : { ...CAPPED_PANEL_SX, mt: 2 }}>
+        <Stack spacing={1} data-testid="pod-shop-rows" sx={embedded ? undefined : { ...CAPPED_PANEL_SX, mt: 2 }}>
           {(limit ? requests.slice(0, limit) : requests).map((item: any) => (
             <PodShopRow
               key={`${item.product_id}-${item.product_name}`}
@@ -124,6 +137,7 @@ export default function PodCommercePreview({ pod, priceFormat, selectedProducts,
               quantity={selectedProducts[item.product_id] || 0}
               readOnly={readOnly}
               isExpired={isExpired}
+              comingSoon={!canOrderProduct(ordering, item.product_id)}
               priceFormat={priceFormat}
               onQuantity={updateQuantity}
               onInfo={setInfoProductId}
@@ -135,6 +149,11 @@ export default function PodCommercePreview({ pod, priceFormat, selectedProducts,
       {!isExpired && (
         <>
           <Divider sx={{ my: 1.5 }} />
+          {comingSoon && (
+            <Typography variant="caption" data-testid="pod-shop-soon-note" sx={{ display: 'block', mb: 1, color: 'text.secondary' }}>
+              {t('mweb.shop.comingSoonNote')}
+            </Typography>
+          )}
           <ShopFooter closed={closed} label={productCountLabel(selectedCount)} total={priceFormat(shownTotal)} />
         </>
       )}
@@ -144,7 +163,7 @@ export default function PodCommercePreview({ pod, priceFormat, selectedProducts,
         onClose={() => setInfoProductId(null)}
         selection={selectedProducts}
         maxQuantity={infoMax}
-        viewOnly={readOnly}
+        viewOnly={readOnly || (!!infoProductId && !canOrderProduct(ordering, infoProductId))}
         onUpdateLine={updateInfoLine}
       />
     </Box>

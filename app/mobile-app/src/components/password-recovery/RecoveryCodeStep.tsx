@@ -89,7 +89,7 @@ export function RecoveryCodeStep({
         disabled={busy || !isValid}
         onPress={submit}
       />
-      <XStack gap={4} justifyContent="center">
+      <XStack gap={4} justifyContent="center" alignItems="center">
         <Text fontSize={14} color="$muted">
           {labels.didntGetIt}
         </Text>

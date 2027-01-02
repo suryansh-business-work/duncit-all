@@ -57,6 +57,7 @@ vi.mock('../../../components/content-report/ReportContentDialog', () => ({
     ) : null,
 }));
 vi.mock('../PublicProfilePosts', () => ({ default: (p: Record<string, unknown>) => <div data-testid="posts" data-can-view={String(p.canView)} data-owner={String(p.isOwner)} data-host={String(p.isHost)} data-name={String(p.name)} data-me={String(p.meId)} /> }));
+vi.mock('../ProfileFollowRequest', () => ({ default: (p: { requestId: string }) => <div data-testid="follow-request" data-id={p.requestId} /> }));
 vi.mock('../ProfileFollowActions', () => ({ default: (p: { profile: { user_id: string } }) => <div data-testid="follow-actions" data-user={p.profile.user_id} /> }));
 
 const Where = () => <div data-testid="where">{useLocation().pathname}</div>;
@@ -82,8 +83,9 @@ describe('PublicProfileHeader', () => {
     expect(screen.getByText('@asha')).toBeInTheDocument();
     expect(screen.getByText('Kothrud, Pune')).toBeInTheDocument();
     expect(screen.getByText('Runner')).toBeInTheDocument();
-    expect(screen.getByTestId('public-profile-header-stat-followers')).toHaveTextContent('12');
-    expect(screen.getByTestId('public-profile-header-stat-following')).toHaveTextContent('7');
+    // The label reads above its number.
+    expect(screen.getByTestId('public-profile-header-stat-followers')).toHaveTextContent('Followers12');
+    expect(screen.getByTestId('public-profile-header-stat-following')).toHaveTextContent('Following7');
   });
 
   it('opens the followers list and the following list for this member, as the viewer', () => {
@@ -115,6 +117,7 @@ describe('PublicProfileHeader', () => {
 });
 
 describe('PublicProfileBadges', () => {
+  const unfold = () => fireEvent.click(screen.getByTestId('public-profile-badges-toggle'));
   const badges = [
     { id: 'b1', awarded_at: '2026-05-01', awarded_reason: '4/10', badge: { id: 'x', title: 'Host Hero', image_url: 'https://img/b.png' } },
     { id: 'b2', awarded_at: null, awarded_reason: '', badge: { id: 'y', title: 'Explorer', image_url: '' } },
@@ -141,7 +144,12 @@ describe('PublicProfileBadges', () => {
     h.useQuery.mockReturnValue({ data: { userBadges: badges }, loading: false });
     render(<PublicProfileBadges userId="u1" />);
     expect(h.useQuery.mock.calls[0][1]).toMatchObject({ variables: { user_id: 'u1' } });
-    expect(screen.getByTestId('public-profile-badges')).toHaveTextContent('(3)');
+    expect(screen.getByTestId('public-profile-badges')).toHaveTextContent(fallbackT('mweb.badges.unlockedCount', { vars: { unlocked: 3 } }));
+    // Folded to one row until tapped.
+    expect(screen.getByTestId('public-profile-badges-toggle')).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByTestId('public-profile-badges-grid')).not.toBeInTheDocument();
+    unfold();
+    expect(screen.getByTestId('public-profile-badges-toggle')).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByTestId('public-profile-badges-badge-b1')).toHaveAccessibleName('View badge Host Hero');
     expect(screen.getByTestId('public-profile-badges-badge-b3')).toHaveAccessibleName('View badge');
     fireEvent.click(screen.getByTestId('public-profile-badges-badge-b1'));
@@ -155,6 +163,7 @@ describe('PublicProfileBadges', () => {
   it('opens the details for a badge with no award date or no badge record', () => {
     h.useQuery.mockReturnValue({ data: { userBadges: badges }, loading: false });
     render(<PublicProfileBadges userId="u1" />);
+    unfold();
     fireEvent.click(screen.getByTestId('public-profile-badges-badge-b3'));
     expect(screen.getByTestId('badge-sheet')).not.toHaveAttribute('data-title');
     fireEvent.click(screen.getByTestId('badge-close'));
@@ -165,7 +174,10 @@ describe('PublicProfileBadges', () => {
   it('keeps showing the badges during a refresh', () => {
     h.useQuery.mockReturnValue({ data: { userBadges: badges }, loading: true });
     render(<PublicProfileBadges userId="u1" />);
+    unfold();
     expect(screen.getByTestId('public-profile-badges-grid')).toBeInTheDocument();
+    unfold();
+    expect(screen.queryByTestId('public-profile-badges-grid')).not.toBeInTheDocument();
   });
 });
 
@@ -340,10 +352,30 @@ describe('PublicProfilePage', () => {
     page({ data: { publicUserProfile: profile(), me: { user_id: 'me' } } });
     expect(h.meta).toHaveBeenCalledWith('Asha Rao');
     expect(screen.getByTestId('follow-actions')).toHaveAttribute('data-user', 'u1');
+    // Follow sits on the identity card, under the counts.
+    expect(screen.getByTestId('public-profile-header')).toContainElement(screen.getByTestId('follow-actions'));
     expect(screen.getByTestId('public-profile-actions-trigger')).toBeInTheDocument();
     expect(screen.getByTestId('posts')).toHaveAttribute('data-can-view', 'true');
     expect(screen.getByTestId('posts')).toHaveAttribute('data-owner', 'false');
     expect(screen.queryByTestId('public-profile-owner-actions')).not.toBeInTheDocument();
+  });
+
+  it('puts an open follow request on its own card above the profile', () => {
+    page({ data: { publicUserProfile: profile({ inbound_request_id: 'req1' }), me: { user_id: 'me' } } });
+    const card = screen.getByTestId('follow-request');
+    expect(card).toHaveAttribute('data-id', 'req1');
+    expect(screen.getByTestId('public-profile-header')).not.toContainElement(card);
+    expect(card.compareDocumentPosition(screen.getByTestId('public-profile-header'))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
+  it('shows how many posts there are beside the follower counts, when the server says', () => {
+    const { unmount } = page({ data: { publicUserProfile: profile({ posts_count: 12 }), me: { user_id: 'me' } } });
+    expect(screen.getByTestId('public-profile-header-stat-posts')).toHaveTextContent('Posts12');
+    expect(screen.getByTestId('public-profile-header-stat-followers')).toBeInTheDocument();
+    expect(screen.getByTestId('public-profile-header-stat-following')).toBeInTheDocument();
+    unmount();
+    page({ data: { publicUserProfile: profile(), me: { user_id: 'me' } } });
+    expect(screen.queryByTestId('public-profile-header-stat-posts')).not.toBeInTheDocument();
   });
 
   it('shows no block menu to a signed-out viewer', () => {
@@ -354,7 +386,7 @@ describe('PublicProfilePage', () => {
 
   it('shows the owner their own profile with owner actions, no follow button and no block menu', () => {
     page({ data: { publicUserProfile: profile(), me: { user_id: 'u1' } } });
-    expect(screen.getByTestId('public-profile-owner-actions')).toBeInTheDocument();
+    expect(screen.getByTestId('public-profile-header')).toContainElement(screen.getByTestId('public-profile-owner-actions'));
     expect(screen.queryByTestId('follow-actions')).not.toBeInTheDocument();
     expect(screen.queryByTestId('public-profile-actions-trigger')).not.toBeInTheDocument();
     expect(screen.getByTestId('posts')).toHaveAttribute('data-owner', 'true');

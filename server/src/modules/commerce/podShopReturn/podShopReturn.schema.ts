@@ -63,6 +63,8 @@ export const podShopReturnTypeDefs = /* GraphQL */ `
     "Goods value being returned, at the order's prices."
     gross: Float!
     decision_note: String!
+    "Staff only: whether Duncit's commission goes back with this refund. Recorded, never calculated. Null when unset."
+    commission_returned_on_refund: Boolean
     events: [PodShopReturnEvent!]!
     pickup: PodShopReturnPickup!
     refund: OrderRefund!

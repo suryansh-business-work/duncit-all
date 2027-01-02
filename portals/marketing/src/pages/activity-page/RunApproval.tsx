@@ -18,7 +18,7 @@ export default function RunApproval({ approval }: Readonly<{ approval: Marketing
       <Typography component="h3" variant="subtitle2" sx={{ mb: 1 }}>
         {t('marketing.runs.approvalTitle')}
       </Typography>
-      <Stack spacing={0.75}>
+      <Stack spacing={1}>
         {approval.requested_at && (
           <InfoRow
             variant="inline"

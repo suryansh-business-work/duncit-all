@@ -8,6 +8,8 @@ import { parseApiError } from '@duncit/utils';
 import BrandCommercePanel from './BrandCommercePanel';
 import BrandSummaryCard from './BrandSummaryCard';
 import BrandDeliveryPincodesPanel from './delivery-pincodes/BrandDeliveryPincodesPanel';
+import BrandPodShopPolicyPanel from './pod-shop-policy/BrandPodShopPolicyPanel';
+import { GAPS_OPERATION_NAME } from './pod-shop-policy/queries';
 import { BrandForm, toFormValues, toSubmitInput, type BrandFormValues } from './brand-form';
 import { ADMIN_UPDATE_ECOMM_BRAND, CATALOG_BRAND, type CatalogBrandDetail } from './queries';
 import { useTranslation } from '@duncit/shell';
@@ -26,7 +28,8 @@ export default function CatalogBrandDetailPage() {
     variables: { id: brandId },
     fetchPolicy: 'cache-and-network',
   });
-  const [updateBrand, updateState] = useMutation<any>(ADMIN_UPDATE_ECOMM_BRAND);
+  // The seller's name, address and GSTIN live on this record, so a save can close a gap.
+  const [updateBrand, updateState] = useMutation<any>(ADMIN_UPDATE_ECOMM_BRAND, { refetchQueries: [GAPS_OPERATION_NAME] });
 
   const brand: CatalogBrandDetail | null = brandQuery.data?.ecommBrand ?? null;
   const initialValues = useMemo(() => toFormValues(brand), [brand]);
@@ -79,6 +82,8 @@ export default function CatalogBrandDetailPage() {
       <BrandCommercePanel brand={brand} onChanged={brandQuery.refetch} />
 
       <BrandDeliveryPincodesPanel brandId={brandId} />
+
+      <BrandPodShopPolicyPanel brandId={brandId} />
 
       <Card variant="outlined" sx={{ borderRadius: 3 }}>
         <CardContent>

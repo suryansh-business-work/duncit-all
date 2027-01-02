@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { FEATURED_QUICK_ACCESS } from '@duncit/utils';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -20,7 +21,7 @@ function TileBadge({ count }: Readonly<{ count: number }>) {
       right={8}
       minWidth={20}
       height={20}
-      paddingHorizontal={5}
+      paddingHorizontal={4}
       borderRadius={10}
       alignItems="center"
       justifyContent="center"
@@ -109,7 +110,7 @@ export function SidebarQuickGrid({
 }>) {
   const { t } = useTranslation();
   return (
-    <YStack paddingHorizontal={16} paddingBottom={16} gap={10}>
+    <YStack paddingHorizontal={spacing.screen} paddingBottom={16} gap={8}>
       <XStack alignItems="center" justifyContent="space-between">
         <Text role="heading" fontSize={16} fontWeight="700" color="$color">
           {t('mweb.sidebar.quickAccess')}
@@ -128,12 +129,7 @@ export function SidebarQuickGrid({
           </Text>
         </XStack>
       </XStack>
-      <XStack
-        testID="sidebar-quick-grid"
-        flexWrap="wrap"
-        rowGap={10}
-        justifyContent="space-between"
-      >
+      <XStack testID="sidebar-quick-grid" flexWrap="wrap" rowGap={8} justifyContent="space-between">
         {tiles.map((tile) => {
           const anchor = TOUR_ANCHORS[tile.key];
           const body = (

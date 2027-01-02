@@ -56,7 +56,7 @@ export function OfferSummary({
   ].filter(Boolean);
 
   return (
-    <YStack gap={10} testID={`offer-summary-${offer.slot_id}`}>
+    <YStack gap={8} testID={`offer-summary-${offer.slot_id}`}>
       <Text fontSize={13} color="$muted">
         {booking.join(' · ')}
       </Text>

@@ -22,6 +22,7 @@ const RETURN_FIELDS = `
   comments
   status
   gross
+  commission_returned_on_refund
   decision_note
   events {
     status
@@ -120,6 +121,8 @@ export interface PodShopReturnRow {
   comments: string;
   status: ReturnStatus;
   gross: number;
+  /** The brand's rule when the return was raised; null when none was set. Recorded only. */
+  commission_returned_on_refund: boolean | null;
   decision_note: string;
   events: { status: string; note: string; by: string; at: string }[];
   pickup: { awb: string; courier_name: string; status: string; tracking_status: string; last_error: string };

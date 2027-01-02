@@ -20,7 +20,7 @@ interface Props {
 export default function AmountList({ title, items, total, testId }: Readonly<Props>) {
   if (items.length === 0 && !total) return null;
   return (
-    <Stack spacing={0.75} data-testid={testId}>
+    <Stack spacing={1} data-testid={testId}>
       <Typography variant="subtitle2" component="h3">
         {title}
       </Typography>

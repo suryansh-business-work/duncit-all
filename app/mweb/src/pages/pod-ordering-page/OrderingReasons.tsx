@@ -3,9 +3,9 @@ import { Box, Stack, Typography } from '@mui/material';
 /** One list's rules, numbered: the strongest reason first. */
 export default function OrderingReasons({ points }: Readonly<{ points: string[] }>) {
   return (
-    <Stack component="ol" spacing={1.75} sx={{ listStyle: 'none', m: 0, p: 0 }}>
+    <Stack component="ol" spacing={1.5} sx={{ listStyle: 'none', m: 0, p: 0 }}>
       {points.map((point, index) => (
-        <Stack component="li" key={point} direction="row" spacing={1.75} sx={{ alignItems: 'flex-start' }}>
+        <Stack component="li" key={point} direction="row" spacing={1.5} sx={{ alignItems: 'flex-start' }}>
           <Box
             aria-hidden
             sx={{

@@ -114,7 +114,7 @@ export function ClubStoriesRail({ clubId, clubName, canPost }: Readonly<Props>) 
   const railError = error || deleteError;
 
   return (
-    <YStack gap={10} testID="club-stories">
+    <YStack gap={8} testID="club-stories">
       <SectionHeader title={t('mweb.clubDetailsPage.stories')} />
       {railError ? (
         <Text role="alert" testID="club-story-error" fontSize={12} color="$danger">

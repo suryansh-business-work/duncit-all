@@ -11,6 +11,7 @@ import PodPaymentDetailsSection from '../../components/pod-details/PodPaymentDet
 import SectionHeader from '../../components/SectionHeader';
 import { AIRY } from '../../components/ui-standard';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface Props {
   pod: any;
@@ -64,7 +65,7 @@ export default function PodDetailAccordions({
   );
 
   return (
-    <Stack data-testid="pod-detail-accordions" spacing={AIRY.section}>
+    <Stack data-testid="pod-detail-accordions" spacing={AIRY.section} sx={RISE_CHILDREN_SX}>
       <OpenSection id="about" title={t('mweb.podDetails.sectionAbout')}>
         <PodAboutSection description={pod.pod_description} info={pod.pod_info} />
       </OpenSection>

@@ -8,6 +8,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { locationMapEmbedUrl, mapEmbedHtml } from '@/utils/location-tree';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { radii } from '@duncit/auth-tokens';
 
 interface Props {
   query: string;
@@ -28,7 +29,7 @@ export function MapEmbed({ query, height = 220 }: Readonly<Props>) {
 
   return (
     <YStack gap={4}>
-      <YStack height={height} borderRadius={18} overflow="hidden" backgroundColor="$soft">
+      <YStack height={height} borderRadius={radii.xs} overflow="hidden" backgroundColor="$soft">
         <WebView
           testID="pod-map"
           // The same name the web build gives its <iframe> title.
@@ -49,7 +50,7 @@ export function MapEmbed({ query, height = 220 }: Readonly<Props>) {
         alignItems="center"
         alignSelf="flex-end"
         gap={4}
-        paddingVertical={6}
+        paddingVertical={8}
         paddingHorizontal={4}
         pressStyle={PRESS_STYLE.row}
       >

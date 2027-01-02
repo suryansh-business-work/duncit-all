@@ -105,6 +105,35 @@ describe('PodProductOrderItem', () => {
     expect(openURL).not.toHaveBeenCalled();
   });
 
+  it('names the seller over the lines and gives the courier’s estimate', () => {
+    renderWithProviders(
+      <PodProductOrderItem
+        order={shipOrder({
+          line_items: [
+            line({ brand_id: 'b1', brand_name: 'Acme' }),
+            line({ product_id: 'pr3', name: 'Cap', brand_id: null, brand_name: '' }),
+          ],
+          shiprocket: {
+            awb: 'AWB1',
+            courier_name: 'Delhivery',
+            tracking_status: '',
+            label_url: '',
+            etd: '27 Jul',
+          },
+        })}
+      />,
+    );
+    expect(screen.getByText('Sold by Acme')).toBeOnTheScreen();
+    expect(screen.getByText('Sold by Duncit')).toBeOnTheScreen();
+    expect(screen.getByTestId('po-estimate-o1')).toHaveTextContent('Courier estimate: 27 Jul');
+  });
+
+  it('says nothing about a seller or an estimate the order does not record', () => {
+    renderWithProviders(<PodProductOrderItem order={shipOrder()} />);
+    expect(screen.queryByText(/Sold by/)).toBeNull();
+    expect(screen.queryByTestId('po-estimate-o1')).toBeNull();
+  });
+
   it('PICKUP: shows the pickup code + location and the image fallback', () => {
     renderWithProviders(<PodProductOrderItem order={pickupOrder()} />);
     expect(screen.getByText(/PU-ABC/)).toBeOnTheScreen();

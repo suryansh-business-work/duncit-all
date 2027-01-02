@@ -70,7 +70,8 @@ describe('Duncit feedback', () => {
     render();
     const card = await screen.findByTestId(CARD);
     expect(within(card).getByText('Ravi')).toBeTruthy();
-    expect(within(card).getByText('2 stars')).toBeTruthy();
+    expect(within(card).getByLabelText('2 stars')).toBeTruthy();
+    expect(within(card).getByText('Complaint')).toBeTruthy();
     expect(within(card).getByText('We waited 40 minutes')).toBeTruthy();
     expect(within(card).getByText('Service: 1 stars')).toBeTruthy();
     expect(within(card).getByText('Happy to be contacted')).toBeTruthy();
@@ -80,7 +81,8 @@ describe('Duncit feedback', () => {
     expect(within(card).getByText('refund offered')).toBeTruthy();
     const plain = screen.getByTestId('reputation-feedback-f2');
     expect(within(plain).getByText('Guest')).toBeTruthy();
-    expect(within(plain).getByText('5 stars')).toBeTruthy();
+    expect(within(plain).getByLabelText('5 stars')).toBeTruthy();
+    expect(within(plain).queryByText('Complaint')).toBeNull();
     expect(within(plain).getByText('Did not ask to be contacted')).toBeTruthy();
     expect(screen.queryByTestId('reputation-feedback-f2-complaint')).toBeNull();
     expect(screen.queryByTestId('reputation-feedback-f2-categories')).toBeNull();

@@ -25,7 +25,7 @@ const availabilityDate = (value?: string | null) => formatDate(value) || 'Not av
 const getVenueRowId = (venue: VenueListingRow) => venue.id;
 
 const renderVenue = (venue: VenueListingRow) => (
-  <Stack direction="row" spacing={1.25} sx={{
+  <Stack direction="row" spacing={1} sx={{
     alignItems: "center"
   }}>
     <Avatar

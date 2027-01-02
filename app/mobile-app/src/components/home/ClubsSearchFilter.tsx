@@ -1,4 +1,5 @@
 import { XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { OptionChipRow } from '@/components/home/HomeFilterParts';
 import { SearchPill } from '@/components/pod-list/SearchPill';
@@ -26,7 +27,14 @@ export function ClubsSearchFilter({
   const options: CategoryOption[] = [['', t('mweb.common.all')], ...categoryOptions];
 
   return (
-    <YStack gap={16} paddingHorizontal={16} paddingTop={12} paddingBottom={4}>
+    <YStack
+      testID="clubs-search-filter"
+      gap={spacing.lg}
+      paddingHorizontal={spacing.screen}
+      paddingTop={spacing.lg}
+      // With the list's own top padding: one section gap down to the results.
+      paddingBottom={spacing.sm}
+    >
       <XStack>
         <SearchPill
           testID="clubs-search-input"

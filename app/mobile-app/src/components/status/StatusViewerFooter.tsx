@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import type { StatusSlide } from '@/hooks/useStatus';
@@ -44,7 +45,7 @@ function StatusLikeButton({
         aria-label={liked ? t('mweb.a11y.unlikeStory') : t('mweb.a11y.likeStory')}
         onPress={onPress}
         alignItems="center"
-        gap={6}
+        gap={8}
         pressStyle={PRESS_STYLE.row}
       >
         <MaterialIcons
@@ -82,7 +83,7 @@ function StatusActionButton({
         height={52}
         alignItems="center"
         justifyContent="center"
-        gap={6}
+        gap={8}
         borderRadius={999}
         backgroundColor="$primary"
         pressStyle={PRESS_STYLE.control}
@@ -123,6 +124,7 @@ export function StatusViewerFooter({
           fontSize={14}
           textAlign="center"
           padding={16}
+          paddingHorizontal={spacing.screen}
         >
           {slide.caption}
         </Text>
@@ -140,7 +142,7 @@ export function StatusViewerFooter({
             aria-label={t('mweb.common.seeWhoViewedThisStory')}
             onPress={() => onViewers(slide.id)}
             alignItems="center"
-            gap={6}
+            gap={8}
             pressStyle={PRESS_STYLE.row}
           >
             <MaterialIcons name="visibility" size={20} color="#ffffff" />

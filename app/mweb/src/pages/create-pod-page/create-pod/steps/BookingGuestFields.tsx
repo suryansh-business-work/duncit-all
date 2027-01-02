@@ -2,6 +2,7 @@ import { FormControlLabel, Stack, Switch, Typography } from '@mui/material';
 import { SpotsStepper, mwebSpotsLabels } from '@duncit/ui';
 import type { SpotsBounds } from '@duncit/utils';
 import { useTranslation } from '../../../../i18n/useTranslation';
+import MoreOptionsSection from '../MoreOptionsSection';
 import type { CreatePodForm } from '../create-pod.types';
 
 interface Props {
@@ -46,16 +47,18 @@ export default function BookingGuestFields({ form, spots, minGuests = 0 }: Reado
           {t('availability.offers.ask.venueMinimum', { vars: { min: minGuests } })}
         </Typography>
       )}
-      <FormControlLabel
-        control={
-          <Switch
-            data-testid="create-pod-booking-pets"
-            checked={pets}
-            onChange={(e) => form.setValue('venue_booking_pets', e.target.checked, DIRTY)}
-          />
-        }
-        label={t('mweb.createPod.bookingPets')}
-      />
+      <MoreOptionsSection testId="create-pod-booking-more" hint={t('mweb.createPod.moreOptionsTimeHint')} defaultOpen={pets}>
+        <FormControlLabel
+          control={
+            <Switch
+              data-testid="create-pod-booking-pets"
+              checked={pets}
+              onChange={(e) => form.setValue('venue_booking_pets', e.target.checked, DIRTY)}
+            />
+          }
+          label={t('mweb.createPod.bookingPets')}
+        />
+      </MoreOptionsSection>
     </Stack>
   );
 }

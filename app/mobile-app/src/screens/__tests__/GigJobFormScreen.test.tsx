@@ -1,3 +1,4 @@
+import { ScrollView } from 'react-native';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { CreateGigJobDocument, UpdateGigJobDocument } from '@/graphql/gigs';
@@ -163,6 +164,21 @@ beforeEach(() => {
 });
 
 describe('GigJobFormScreen — what shows', () => {
+  it('pads the form by the height of the floating step dock', () => {
+    mount();
+    // The page's own scroll is the one that reserves room at its foot.
+    const room = () =>
+      screen
+        .UNSAFE_getAllByType(ScrollView)
+        .map((view) => view.props.contentContainerStyle?.paddingBottom)
+        .find((padding) => padding !== undefined);
+    expect(room()).toBe(24);
+    fireEvent(screen.getByTestId('gig-dock'), 'layout', {
+      nativeEvent: { layout: { height: 100 } },
+    });
+    expect(room()).toBe(124);
+  });
+
   it('titles a new post and an edit, and only reads a gig when editing', () => {
     mount();
     expect(screen.getByTestId('screen-title')).toHaveTextContent('gigJobs.form.createTitle');

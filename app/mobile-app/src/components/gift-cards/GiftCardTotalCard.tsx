@@ -17,7 +17,7 @@ export function GiftCardTotalCard({
 }: Readonly<{ totals: GiftCardPurchaseTotals; currency: string }>) {
   const { t } = useTranslation();
   return (
-    <SurfaceCard gap={10} testID="gift-card-order-total">
+    <SurfaceCard gap={8} testID="gift-card-order-total">
       <GiftCardSummaryRow
         testID="gift-card-total-cards"
         label={t('mweb.giftCards.totalCards', {

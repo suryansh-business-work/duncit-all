@@ -41,7 +41,7 @@ export function AttachmentTray({ items, onRemove }: Readonly<{ items: readonly C
   const { t } = useTranslation();
   if (items.length === 0) return null;
   return (
-    <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 0.75, px: 1, pt: 0.5 }} aria-live="polite">
+    <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, px: 1, pt: 0.5 }} aria-live="polite">
       {items.map((item) => {
         const label = item.status === 'uploading' ? t('intel.composer.attachUploading', { vars: { name: item.name, progress: item.progress } }) : item.name;
         return (

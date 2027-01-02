@@ -34,6 +34,11 @@ describe('PoliciesListPage', () => {
 
     expect(screen.getByRole('heading', { name: 'Policies' })).toBeInTheDocument();
     expect(screen.getByTestId('policy-row-privacy')).toHaveTextContent('Privacy Policy');
+    // The app's twin draws each policy with a document icon.
+    expect(screen.getByTestId('policy-row-privacy').querySelector('[data-testid="DescriptionIcon"]')).not.toBeNull();
+    // The group has its own page gutter, so it gives the shell's back: 15px, not 30.
+    const bleed = screen.getByTestId('policies-list').parentElement?.parentElement;
+    expect(bleed).toHaveStyle({ marginLeft: '-15px', marginRight: '-15px' });
     fireEvent.click(screen.getByTestId('policy-row-terms'));
     expect(screen.getByTestId('where')).toHaveTextContent('/policies/terms');
   });

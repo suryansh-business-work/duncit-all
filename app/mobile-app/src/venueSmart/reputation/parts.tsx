@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react';
-import { Text } from 'tamagui';
+import { MaterialIcons } from '@expo/vector-icons';
+import { Text, XStack } from 'tamagui';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { StatementChoice } from '@/components/wallet/StatementDialog/StatementChoice';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 
 /** A card of the Reviews & ratings screen, with its heading. */
@@ -40,6 +42,31 @@ export function HelpLine({ text, testID }: Readonly<{ text: string; testID?: str
     <Text testID={testID} fontSize={13} color="$muted">
       {text}
     </Text>
+  );
+}
+
+const STARS = [1, 2, 3, 4, 5] as const;
+
+/** A rating as five stars, announced in words. */
+export function Stars({ count }: Readonly<{ count: number }>) {
+  const { t } = useTranslation();
+  const { warning, muted } = useThemeColors();
+  return (
+    <XStack
+      accessible
+      role="img"
+      aria-label={t('venueReputation.common.stars', { vars: { count } })}
+      gap={2}
+    >
+      {STARS.map((star) => (
+        <MaterialIcons
+          key={star}
+          name={star <= count ? 'star' : 'star-border'}
+          size={18}
+          color={star <= count ? warning : muted}
+        />
+      ))}
+    </XStack>
   );
 }
 

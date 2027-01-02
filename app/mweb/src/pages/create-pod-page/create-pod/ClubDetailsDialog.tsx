@@ -2,6 +2,7 @@ import { useQuery } from '@apollo/client/react';
 import { Alert, Box, CircularProgress, Dialog, DialogContent, DialogTitle, Stack, Typography } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import StarIcon from '@mui/icons-material/Star';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitRoundButton } from '@duncit/buttons';
 import { useTranslation } from '../../../i18n/useTranslation';
 import ClubSocialLinks from '../../club-details-page/ClubSocialLinks';
@@ -62,7 +63,7 @@ export default function ClubDetailsDialog({ club, open, onClose }: Readonly<Prop
           )}
         </Stack>
         <ClubSocialLinks club={details} />
-        <Stack spacing={1.25}>
+        <Stack spacing={1}>
           <Typography variant="subtitle2">{t('mweb.createPod.clubAdmins')}</Typography>
           {details.club_admins.length === 0 ? (
             <Typography variant="body2" sx={{ color: 'text.secondary' }}>
@@ -87,7 +88,7 @@ export default function ClubDetailsDialog({ club, open, onClose }: Readonly<Prop
         </DuncitRoundButton>
       </DialogTitle>
       <DialogContent dividers>
-        <Stack spacing={1.75}>
+        <Stack spacing={1.5}>
           {images.length > 0 && (
             <Stack direction="row" spacing={1} sx={{ overflowX: 'auto', pb: 0.5 }}>
               {images.map((item) => (
@@ -96,7 +97,7 @@ export default function ClubDetailsDialog({ club, open, onClose }: Readonly<Prop
                   component="img"
                   src={item.url}
                   alt={club.club_name}
-                  sx={{ width: 88, height: 66, objectFit: 'cover', borderRadius: 1, flexShrink: 0 }}
+                  sx={{ width: 88, height: 66, objectFit: 'cover', borderRadius: `${radii.xs}px`, flexShrink: 0 }}
                 />
               ))}
             </Stack>

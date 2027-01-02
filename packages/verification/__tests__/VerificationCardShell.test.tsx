@@ -6,6 +6,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
+import { CardSurfaceContext } from '../src/mui/appearance';
 import VerificationCardShell from '../src/mui/VerificationCardShell';
 import type { Verification } from '../src';
 
@@ -114,5 +115,23 @@ describe('VerificationCardShell', () => {
       </VerificationCardShell>,
     );
     expect(screen.getByRole('button', { name: 'Upload document' })).toBeInTheDocument();
+  });
+});
+
+describe('VerificationCardShell, calm', () => {
+  it('keeps the name, status and heading on a plain card without the state glyph', () => {
+    render(
+      <CardSurfaceContext.Provider value={{ borderRadius: '24px' }}>
+        <VerificationCardShell item={row()} />
+      </CardSurfaceContext.Provider>,
+    );
+    expect(screen.getByRole('heading', { level: 3, name: 'Identity Not Verified' })).toBeInTheDocument();
+    expect(screen.queryByTestId('PendingOutlinedIcon')).not.toBeInTheDocument();
+    expect(screen.getByTestId('verification-IDENTITY')).toHaveAttribute('data-state', 'unverified');
+  });
+
+  it('draws the state glyph on a console, where the card is tinted', () => {
+    render(<VerificationCardShell item={row()} />);
+    expect(screen.getByTestId('PendingOutlinedIcon')).toBeInTheDocument();
   });
 });

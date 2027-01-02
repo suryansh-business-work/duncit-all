@@ -31,14 +31,14 @@ export default function CustomFontForm({ onSubmit, onCancel }: Readonly<Props>) 
       <Stack spacing={2}>
         <RhfTextField control={control} name="family" label={t('websiteApp.cms.fonts.family')} hint={t('websiteApp.cms.fonts.familyHint')} required />
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
-          <RhfTextField control={control} name="role" select label={t('websiteApp.cms.fonts.role')}>
+          <RhfTextField control={control} name="role" select label={t('websiteApp.cms.fonts.role')} hint={t('websiteApp.cms.fonts.roleHint')}>
             {roles.map((role) => (
               <MenuItem key={role.value} value={role.value}>
                 {role.label}
               </MenuItem>
             ))}
           </RhfTextField>
-          <RhfTextField control={control} name="fallback" label={t('websiteApp.cms.fonts.fallback')} />
+          <RhfTextField control={control} name="fallback" label={t('websiteApp.cms.fonts.fallback')} hint={t('websiteApp.cms.fonts.fallbackHint')} />
         </Stack>
         <Stack spacing={1} role="group" aria-labelledby="cms-font-files">
           <FormLabel id="cms-font-files">{t('websiteApp.cms.fonts.files')}</FormLabel>

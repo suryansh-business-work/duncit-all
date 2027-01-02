@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { ScrollView, Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { makeFreelancerProfileSchema } from '@duncit/forms/schemas';
 import { logs } from '@duncit/logs';
 import {
@@ -67,7 +68,7 @@ function FreelancerForm({ initial, categories, joined }: Readonly<FormProps>) {
   });
 
   return (
-    <YStack gap={14}>
+    <YStack gap={12}>
       {apiError ? (
         <Text role="alert" fontSize={13} color="$danger">
           {apiError}
@@ -134,7 +135,12 @@ export function FreelancerProfileScreen() {
       <ScrollView
         flex={1}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ padding: 16, gap: 14, paddingBottom: 40 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          gap: 12,
+          paddingBottom: 40,
+        }}
       >
         <Text fontSize={13.5} color="$muted">
           {t('gigJobs.freelancer.intro')}

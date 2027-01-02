@@ -216,8 +216,8 @@ function matchesComparison(cell: Comparable, filter: TableFilterValue, type: Tab
 }
 
 /** One filter against one row, with the operators the server's table engine answers. */
-function matchesFilter(row: unknown, filter: TableFilterValue, type: TableColumnType): boolean {
-  const cell = toComparable(readTableField(row, filter.field), type);
+function matchesFilter(raw: unknown, filter: TableFilterValue, type: TableColumnType): boolean {
+  const cell = toComparable(raw, type);
   const values = (filter.values ?? []).map((value) => toComparable(value, type));
   if (filter.op === 'is_true') return cell === true;
   if (filter.op === 'is_false') return cell === false;
@@ -239,26 +239,29 @@ export interface TableRowsQuery {
 /**
  * Rows already in hand, searched, filtered and ordered as the server would.
  * With no sort column the given order is kept. `searchOf` is the text one row
- * is matched against; `typeOf` says how a field compares.
+ * is matched against; `typeOf` says how a field compares. `readValue` is what a
+ * row holds for a field — `row[field]` unless the caller's column shows
+ * something the row does not hold there (a computed word, paise shown as money).
  */
 export function queryTableRows<T>(
   rows: readonly T[],
   query: TableRowsQuery,
   searchOf: (row: T) => string,
   typeOf: (field: string) => TableColumnType,
+  readValue: (row: T, field: string) => unknown = readTableField,
 ): T[] {
   const term = query.search.trim().toLowerCase();
   const filters = query.filters.map((filter) => ({ filter, type: typeOf(filter.field) }));
   const matched = rows.filter(
     (row) =>
       (!term || searchOf(row).toLowerCase().includes(term)) &&
-      filters.every(({ filter, type }) => matchesFilter(row, filter, type)),
+      filters.every(({ filter, type }) => matchesFilter(readValue(row, filter.field), filter, type)),
   );
   const field = query.sortBy;
   if (!field) return matched;
   const type = typeOf(field);
   const dir = query.sortDir === 'desc' ? -1 : 1;
-  const valueOf = (row: T) => toComparable(readTableField(row, field), type);
+  const valueOf = (row: T) => toComparable(readValue(row, field), type);
   matched.sort((a, b) => dir * compare(valueOf(a), valueOf(b)));
   return matched;
 }

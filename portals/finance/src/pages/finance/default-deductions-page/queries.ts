@@ -6,6 +6,7 @@ export const DEDUCTION_SETTINGS = gql`
     financeSettings {
       platform_fee_pct
       default_host_commission_pct
+      default_own_venue_commission_pct
       default_venue_commission_pct
       default_product_commission_pct
       default_club_admin_pct
@@ -22,6 +23,7 @@ export const UPDATE_DEDUCTIONS = gql`
     updateFinanceSettings(input: $input) {
       platform_fee_pct
       default_host_commission_pct
+      default_own_venue_commission_pct
       default_venue_commission_pct
       default_product_commission_pct
       default_club_admin_pct

@@ -133,7 +133,7 @@ export function AddSlotForm({ date, spaces, onCreate }: Readonly<Props>) {
   const message = error ?? liveIssue;
 
   return (
-    <YStack gap={14} paddingTop={16} borderTopWidth={1} borderTopColor="$borderColor">
+    <YStack gap={12} paddingTop={16} borderTopWidth={1} borderTopColor="$borderColor">
       <SectionHeader title={t('availability.addTitle')} />
       <AddSlotFields
         draft={draft}

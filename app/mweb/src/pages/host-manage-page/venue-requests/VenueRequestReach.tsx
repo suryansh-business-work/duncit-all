@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import { useLazyQuery } from '@apollo/client/react';
 import { Stack, Typography } from '@mui/material';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutlineRounded';
-import ContactPhoneOutlinedIcon from '@mui/icons-material/ContactPhoneOutlined';
+import CallIcon from '@mui/icons-material/Call';
 import { VenueChatContactSheet } from '@duncit/availability-calendar';
 import { DuncitButton } from '@duncit/buttons';
 import { logs } from '@duncit/logs';
@@ -39,7 +39,7 @@ export default function VenueRequestReach({ podId }: Readonly<{ podId: string }>
   };
 
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       {/* Two equal halves: talk to the venue, or get its number. */}
       <Stack direction="row" spacing={1.5}>
         <DuncitButton
@@ -56,12 +56,12 @@ export default function VenueRequestReach({ podId }: Readonly<{ podId: string }>
           variant="outlined"
           color="secondary"
           loading={loading}
-          startIcon={<ContactPhoneOutlinedIcon />}
+          startIcon={<CallIcon />}
           onClick={showContact}
           data-testid={`venue-request-contact-${podId}`}
           sx={{ flex: 1, bgcolor: 'action.hover' }}
         >
-          {t('availability.offers.chat.contact')}
+          {t('mweb.createPod.callVenue')}
         </DuncitButton>
       </Stack>
       {error && (

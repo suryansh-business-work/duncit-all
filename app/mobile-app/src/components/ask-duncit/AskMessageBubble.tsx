@@ -52,7 +52,7 @@ function OwnBubble({ message }: Readonly<{ message: AskDuncitMessageView }>) {
     <YStack
       maxWidth="85%"
       paddingHorizontal={16}
-      paddingVertical={10}
+      paddingVertical={8}
       borderRadius={18}
       borderBottomRightRadius={6}
       backgroundColor="$primary"
@@ -85,7 +85,7 @@ function AnswerCard({ message, voice, speaking, onRate, onSpeak }: Readonly<Answ
         testID="ask-duncit-answer"
         flex={1}
         minWidth={0}
-        padding={14}
+        padding={12}
         borderRadius={20}
         borderTopLeftRadius={6}
         backgroundColor="$surface"

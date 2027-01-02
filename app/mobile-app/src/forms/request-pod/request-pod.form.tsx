@@ -58,7 +58,7 @@ export function RequestPodSheet({
         />
       }
     >
-      <YStack gap={14} testID="request-pod-form">
+      <YStack gap={12} testID="request-pod-form">
         <Text fontSize={16} fontWeight="700" color="$color">
           {targetName}
         </Text>

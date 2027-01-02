@@ -68,7 +68,7 @@ export default function ComparisonTable({ plans, benefits }: Readonly<Props>) {
   const noLabel = t('mweb.membership.notIncluded');
 
   return (
-    <Stack spacing={1.25} data-testid="membership-comparison">
+    <Stack spacing={1} data-testid="membership-comparison">
       <SectionHeader testId="membership-comparison-header" title={t('mweb.membership.compareTitle')} />
 
       <Box sx={{ ...SURFACE_SX, overflowX: 'auto' }}>
@@ -97,7 +97,7 @@ export default function ComparisonTable({ plans, benefits }: Readonly<Props>) {
                 <TableRow>
                   <TableCell
                     colSpan={plans.length + 1}
-                    sx={{ bgcolor: 'action.hover', py: 0.75 }}
+                    sx={{ bgcolor: 'action.hover', py: 1 }}
                   >
                     <Typography
                       variant="overline"

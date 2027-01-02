@@ -58,7 +58,7 @@ export default function VenuePricingModule({ venue, onVenueChanged }: Readonly<P
   };
 
   return (
-    <Stack spacing={2.5} data-testid="venue-pricing-module">
+    <Stack spacing={3} data-testid="venue-pricing-module">
       {!pricing.configured && (
         <Alert severity="warning" data-testid="venue-pricing-not-configured">
           {t('venuePricing.notConfigured')}

@@ -92,29 +92,42 @@ afterEach(() => {
 });
 
 describe('ReferralCodeCard', () => {
-  const card = () => {
-    const spies = { onCopyCode: vi.fn(), onCopyLink: vi.fn(), onShare: vi.fn() };
-    return { spies, ...wrap(<ReferralCodeCard referral={REFERRAL} {...spies} />) };
+  const card = (referral: MyReferral = REFERRAL) => {
+    const spies = { onCopyCode: vi.fn(), onCopyLink: vi.fn() };
+    return { spies, ...wrap(<ReferralCodeCard referral={referral} {...spies} />) };
   };
 
   it('shows the code itself, which is the part that gets read out loud', () => {
     expect(card().container.textContent).toContain('MEERA50');
   });
 
-  it('offers all three ways out — they travel differently and losing one loses a channel', () => {
-    const { container, spies } = card();
+  it('offers both ways to copy — a code and a link travel differently', () => {
+    const { getByTestId, spies } = card();
 
-    for (const control of container.querySelectorAll<HTMLElement>('button')) {
-      fireEvent.click(control);
-    }
+    fireEvent.click(getByTestId('referral-copy-code'));
+    fireEvent.click(getByTestId('referral-copy-link'));
 
-    expect(spies.onShare).toHaveBeenCalled();
-    expect(spies.onCopyCode).toHaveBeenCalled();
-    expect(spies.onCopyLink).toHaveBeenCalled();
+    expect(spies.onCopyCode).toHaveBeenCalledTimes(1);
+    expect(spies.onCopyLink).toHaveBeenCalledTimes(1);
   });
 
-  it('says what a referral is worth, so the reason to share it is on the card', () => {
-    expect(card().container.textContent).toContain('50');
+  it('says what a referral is worth and what Finance wrote about the gift', () => {
+    const { getByTestId } = card();
+
+    expect(getByTestId('referral-hero').textContent).toContain('50 Duncit Coins');
+    expect(getByTestId('referral-hero').textContent).toContain('50 coins for both of you');
+  });
+
+  it('keeps the gift line when no coins are configured', () => {
+    const { getByTestId } = card({ ...REFERRAL, coins_per_referral: 0 });
+
+    expect(getByTestId('referral-hero').textContent).toBe('50 coins for both of you');
+  });
+
+  it('draws no empty reward card when there is nothing to promise', () => {
+    const { queryByTestId } = card({ ...REFERRAL, coins_per_referral: 0, gift_description: '' });
+
+    expect(queryByTestId('referral-hero')).toBeNull();
   });
 });
 
@@ -244,5 +257,43 @@ describe('ReferralPage', () => {
     }
 
     expect(container.textContent).toContain('MEERA50');
+  });
+
+  it('pins the share action and titles the page with a way back', async () => {
+    const { getByTestId } = wrap(<ReferralPage />);
+    await settle();
+    await settle();
+
+    expect(getByTestId('referral-share-bar').contains(getByTestId('referral-share'))).toBe(true);
+    expect(getByTestId('studio-page-header-title').textContent).toBe('Refer & Earn');
+    expect(getByTestId('referral-page-friends-count').textContent).toBe('Friends you referred (2)');
+  });
+
+  it('falls back to the clipboard when the browser has no share sheet', async () => {
+    const { getByTestId } = wrap(<ReferralPage />);
+    await settle();
+    await settle();
+
+    fireEvent.click(getByTestId('referral-share'));
+    await settle();
+
+    expect(written).toEqual([expect.stringContaining('MEERA50')]);
+  });
+
+  it('invites a first share when nobody has joined yet', async () => {
+    const { getByTestId } = wrap(<ReferralPage />, answering({ ...REFERRAL, referred: [] }));
+    await settle();
+    await settle();
+
+    expect(getByTestId('referral-page-friends-empty').textContent).toContain('No referrals yet');
+  });
+
+  it('names a friend who has not set a name yet', async () => {
+    const referred = [{ user_id: 'u-9', full_name: '', referred_at: '2026-08-01T10:00:00.000Z' }];
+    const { getByTestId } = wrap(<ReferralPage />, answering({ ...REFERRAL, referred }));
+    await settle();
+    await settle();
+
+    expect(getByTestId('referral-page-friend-u-9').textContent).toContain('New member');
   });
 });

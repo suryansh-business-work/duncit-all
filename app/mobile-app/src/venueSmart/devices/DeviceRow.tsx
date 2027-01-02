@@ -5,6 +5,7 @@ import { PRESS_STYLE } from '@duncit/buttons-native';
 import { useDateFormat } from '@/hooks/useDateFormat';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { IconDisc } from '@/studio/components/IconDisc';
 
 import { DEVICE_ROLE_COPY, type VenueSmartDevice } from './deviceRoles';
 
@@ -28,7 +29,7 @@ export function DeviceRow({
   onOpen,
 }: Readonly<{ device: VenueSmartDevice; onOpen: (device: VenueSmartDevice) => void }>) {
   const { t } = useTranslation();
-  const { accent, muted } = useThemeColors();
+  const { muted } = useThemeColors();
   const role = DEVICE_ROLE_COPY[device.role];
   const seen = useSeenLine(device);
   return (
@@ -40,11 +41,11 @@ export function DeviceRow({
       onPress={() => onOpen(device)}
       pressStyle={PRESS_STYLE.row}
       alignItems="center"
-      gap={14}
+      gap={12}
       minHeight={56}
-      paddingVertical={10}
+      paddingVertical={8}
     >
-      <MaterialIcons name={role.icon} size={24} color={accent} />
+      <IconDisc name={role.icon} />
       <YStack flex={1} gap={2}>
         <Text fontSize={16} fontWeight="600" color="$color" numberOfLines={1}>
           {device.name}
@@ -53,7 +54,7 @@ export function DeviceRow({
           {t(role.labelKey)}
         </Text>
       </YStack>
-      <XStack alignItems="center" gap={6}>
+      <XStack alignItems="center" gap={8}>
         <YStack
           testID={`venue-smart-device-${device.id}-dot`}
           width={10}

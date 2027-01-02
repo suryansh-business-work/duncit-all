@@ -29,7 +29,7 @@ export default function PreviousPodsRail({ pods, filtered }: Readonly<Props>) {
       title={t('mweb.home.previousPodsTitle')}
       onSeeAll={() => navigate('/previous-pods')}
     >
-      <HomeRail testId="previous-pods-rail-list">
+      <HomeRail testId="previous-pods-rail-list" depth>
         {pods.slice(0, RAIL_CAP).map((pod: any) => (
           <PreviousPodCard key={pod.id} pod={pod} onOpen={() => openPod(navigate, pod)} />
         ))}

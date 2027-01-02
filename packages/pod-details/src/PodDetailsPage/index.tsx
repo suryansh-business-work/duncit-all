@@ -5,6 +5,7 @@ import { QueryGuard } from '@duncit/ui';
 import { useFeatureFlag } from '@duncit/app-settings';
 import { POD_DETAIL, type AdminPodAttendeeRow } from '../queries';
 import { PodDetailsScopeProvider, usePodDetailsScope } from '../scope';
+import { PodDetailsAppearanceContext } from '../appearance';
 import PodOverviewCard from '../PodOverviewCard';
 import PodTimelineSection from '../PodTimelineSection';
 import PodAttendeesSection from '../PodAttendeesSection';
@@ -14,6 +15,8 @@ import PodClubCard from '../PodClubCard';
 import PodClubAdminsCard from '../PodClubAdminsCard';
 import PodFinanceSection from '../PodFinanceSection';
 import PodFeedbackSection from '../PodFeedbackSection';
+import PodHostVenueCard from '../PodHostVenueCard';
+import PodCoverHero from '../PodCoverHero';
 import PodDetailsHeader from './PodDetailsHeader';
 import type { PodDetailsViewProps } from './types';
 
@@ -33,7 +36,9 @@ const GAP = 2.5;
 export default function PodDetailsPage(props: Readonly<PodDetailsViewProps>) {
   return (
     <PodDetailsScopeProvider scope={props.scope ?? 'ADMIN'}>
-      <PodDetailsView {...props} />
+      <PodDetailsAppearanceContext.Provider value={props.appearance ?? 'console'}>
+        <PodDetailsView {...props} />
+      </PodDetailsAppearanceContext.Provider>
     </PodDetailsScopeProvider>
   );
 }
@@ -82,9 +87,14 @@ function PodDetailsView({
             editTo={editTo}
           />
 
+          <PodCoverHero pod={pod} />
+
           {/* The portal's own block, above the columns: what a reader must
               see before anything else about this pod. */}
           {banner(pod)}
+
+          {/* A venue the host chose is said before anything else is read. */}
+          <PodHostVenueCard pod={pod} />
 
           {/* Two columns that end at roughly the same line. The old layout
               paired each tall card with a short one, which is what left the

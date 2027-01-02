@@ -1,10 +1,11 @@
 import { formResolver } from '../../../utils/form-resolver';
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { useForm } from 'react-hook-form';
 import type { GrievanceSupportTicketOption } from '@duncit/utils';
 import { Text } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { PinnedScroll } from '@/components/PinnedScroll';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useTranslation } from '@/hooks/useTranslation';
 import { GrievanceField } from './GrievanceField';
@@ -20,13 +21,16 @@ interface Props {
   /** The signed-in account's contact details, once loaded. */
   prefill?: GrievanceValues;
   onSubmit: (values: GrievanceValues) => void;
+  /** What scrolls above and below the form on its screen. */
+  header?: ReactNode;
+  footer?: ReactNode;
 }
 
 /**
  * Raise a grievance — the RN twin of mWeb's GrievanceForm.
  *
  * Same fields in the same order, same shared rules, same localization keys.
- * Only the widgets differ.
+ * Only the widgets differ. Submit is pinned to the foot of the screen.
  */
 export function GrievanceForm({
   submitting,
@@ -35,6 +39,8 @@ export function GrievanceForm({
   ticketsLoading,
   prefill,
   onSubmit,
+  header,
+  footer,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   // Rebuilt when the language changes so the messages follow it.
@@ -56,64 +62,74 @@ export function GrievanceForm({
   });
 
   return (
-    <SurfaceCard testID="grievance-form" gap={12}>
-      <GrievanceField
-        control={control}
-        name="name"
-        label={t('grievance.field.name')}
-        required
-        {...fromAccount('name')}
-      />
-      <GrievanceField
-        control={control}
-        name="email"
-        label={t('grievance.field.email')}
-        required
-        {...fromAccount('email')}
-      />
-      <GrievanceField
-        control={control}
-        name="phone"
-        label={t('grievance.field.phone')}
-        required
-        {...fromAccount('phone')}
-      />
-      <GrievanceField
-        control={control}
-        name="address"
-        label={t('grievance.field.address')}
-        hint={t('grievance.optional')}
-        multiline
-        {...fromAccount('address')}
-      />
-      <GrievanceField
-        control={control}
-        name="subject"
-        label={t('grievance.field.subject')}
-        required
-      />
-      <GrievanceField
-        control={control}
-        name="description"
-        label={t('grievance.field.description')}
-        hint={t('grievance.descriptionHint')}
-        required
-        multiline
-      />
-      <GrievanceTicketField control={control} options={tickets} loading={ticketsLoading} />
-      {errorMessage ? (
-        <Text role="alert" fontSize={12} color="$danger" testID="grievance-error">
-          {errorMessage}
-        </Text>
-      ) : null}
-      <DuncitButton
-        testID="grievance-submit"
-        size="lg"
-        fullWidth
-        disabled={submitting}
-        label={submitting ? t('grievance.submitting') : t('grievance.submit')}
-        onPress={handleSubmit(onSubmit)}
-      />
-    </SurfaceCard>
+    <PinnedScroll
+      barTestID="grievance-send-bar"
+      bar={
+        <>
+          {errorMessage ? (
+            <Text role="alert" fontSize={12} color="$danger" testID="grievance-error">
+              {errorMessage}
+            </Text>
+          ) : null}
+          <DuncitButton
+            testID="grievance-submit"
+            size="lg"
+            fullWidth
+            disabled={submitting}
+            label={submitting ? t('grievance.submitting') : t('grievance.submit')}
+            onPress={handleSubmit(onSubmit)}
+          />
+        </>
+      }
+    >
+      {header}
+      <SurfaceCard testID="grievance-form" gap={12}>
+        <GrievanceField
+          control={control}
+          name="name"
+          label={t('grievance.field.name')}
+          required
+          {...fromAccount('name')}
+        />
+        <GrievanceField
+          control={control}
+          name="email"
+          label={t('grievance.field.email')}
+          required
+          {...fromAccount('email')}
+        />
+        <GrievanceField
+          control={control}
+          name="phone"
+          label={t('grievance.field.phone')}
+          required
+          {...fromAccount('phone')}
+        />
+        <GrievanceField
+          control={control}
+          name="address"
+          label={t('grievance.field.address')}
+          hint={t('grievance.optional')}
+          multiline
+          {...fromAccount('address')}
+        />
+        <GrievanceField
+          control={control}
+          name="subject"
+          label={t('grievance.field.subject')}
+          required
+        />
+        <GrievanceField
+          control={control}
+          name="description"
+          label={t('grievance.field.description')}
+          hint={t('grievance.descriptionHint')}
+          required
+          multiline
+        />
+        <GrievanceTicketField control={control} options={tickets} loading={ticketsLoading} />
+      </SurfaceCard>
+      {footer}
+    </PinnedScroll>
   );
 }

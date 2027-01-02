@@ -50,7 +50,7 @@ export default function IntegrationsPage() {
   };
 
   return (
-    <Stack spacing={2.25} sx={{ width: '100%' }} data-testid="integrations-page">
+    <Stack spacing={2} sx={{ width: '100%' }} data-testid="integrations-page">
       <Box sx={{ p: 2.5, borderRadius: 2, color: 'common.white', background: primaryHeroBackground }}>
         <Typography variant="overline" sx={{ fontWeight: 800 }}>
           {t('partners.common.partnerTools')}

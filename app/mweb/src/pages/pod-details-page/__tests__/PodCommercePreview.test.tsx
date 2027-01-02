@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom/vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import PodCommercePreview from '../PodCommercePreview';
 
 // Stub the detail dialog so this suite stays focused on the commerce preview.
@@ -35,6 +35,9 @@ vi.mock('../ProductDetailDialog', () => ({
     </div>
   ),
 }));
+
+const shop = vi.hoisted(() => ({ ordering: { open: true, closed_product_ids: [] as string[] } }));
+vi.mock('../../../hooks/useShopOrdering', () => ({ useShopOrdering: () => shop.ordering }));
 
 const priceFormat = (amount: number) => `₹${amount}`;
 
@@ -78,6 +81,16 @@ function renderPreview(props: Partial<React.ComponentProps<typeof PodCommercePre
 }
 
 describe('PodCommercePreview', () => {
+  it('says under each product whether it can be returned and what delivery costs', () => {
+    const terms = { returnable: true, return_window_days: 7, ships: true, delivery_fee: 40, free_delivery_above: null };
+    renderPreview({ pod: makePod({ product_requests: [{ ...requestA, pod_shop_terms: terms }, requestB] }) });
+    const line = screen.getByTestId('pod-shop-terms-p1');
+    expect(line).toHaveTextContent('7');
+    expect(line).toHaveTextContent('₹40');
+    // A row the server sent no terms for says nothing rather than guessing.
+    expect(screen.queryByTestId('pod-shop-terms-p2')).not.toBeInTheDocument();
+  });
+
   it('renders the header, Available chip and filters out nameless requests', () => {
     renderPreview();
     // The header is the section title alone — the "Products" eyebrow was dropped.
@@ -301,5 +314,39 @@ describe('PodCommercePreview', () => {
       expect(screen.queryByTestId('pod-shop-closed-note')).not.toBeInTheDocument();
       expect(screen.queryByText('Closed')).not.toBeInTheDocument();
     });
+  });
+});
+
+describe('PodCommercePreview while ordering is not open yet', () => {
+  afterEach(() => {
+    shop.ordering = { open: true, closed_product_ids: [] };
+  });
+
+  it('says "Coming soon" and offers no add control', () => {
+    shop.ordering = { open: false, closed_product_ids: [] };
+    renderPreview();
+    expect(screen.getByTestId('pod-shop-status')).toHaveTextContent('Coming soon');
+    expect(screen.getByTestId('pod-shop-soon-note')).toBeInTheDocument();
+    expect(screen.getByTestId('pod-shop-soon-p1')).toHaveTextContent('Coming soon');
+    expect(screen.queryByTestId('pod-shop-p1-add')).not.toBeInTheDocument();
+    expect(screen.getByTestId('detail-viewonly')).toHaveTextContent('false');
+    fireEvent.click(screen.getByTestId('pod-shop-info-p1'));
+    expect(screen.getByTestId('detail-viewonly')).toHaveTextContent('true');
+  });
+
+  it('lets what was already picked come out, but nothing more go in', () => {
+    shop.ordering = { open: false, closed_product_ids: [] };
+    const { onSelectionChange } = renderPreview({ selectedProducts: { p1: 1 } });
+    expect(screen.getByTestId('pod-shop-p1-inc')).toBeDisabled();
+    fireEvent.click(screen.getByTestId('pod-shop-p1-dec'));
+    expect(onSelectionChange).toHaveBeenCalledWith({});
+  });
+
+  it('holds only the closed product while the shop is open', () => {
+    shop.ordering = { open: true, closed_product_ids: ['p2'] };
+    renderPreview();
+    expect(screen.queryByTestId('pod-shop-soon-note')).not.toBeInTheDocument();
+    expect(screen.getByTestId('pod-shop-p1-add')).toBeInTheDocument();
+    expect(screen.queryByTestId('pod-shop-p2-add')).not.toBeInTheDocument();
   });
 });

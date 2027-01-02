@@ -36,6 +36,7 @@ export default function SiteCollectionFields({ control }: Readonly<{ control: Co
               size="small"
               disabled={!rows?.[index]?.enabled}
               label={t('websiteApp.cms.site.collectionPath', { vars: { name } })}
+              hint={t('websiteApp.cms.site.collectionPathHint')}
             />
           </Stack>
         );

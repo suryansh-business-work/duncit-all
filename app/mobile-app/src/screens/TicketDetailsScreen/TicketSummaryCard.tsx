@@ -1,5 +1,7 @@
 import { Text } from 'tamagui';
 
+import { spacing } from '@duncit/auth-tokens';
+
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { TicketMeta } from '@/components/support/TicketMeta';
 import type { TicketDetail } from '@/hooks/useUnifiedTickets';
@@ -7,7 +9,12 @@ import type { TicketDetail } from '@/hooks/useUnifiedTickets';
 /** The ticket's subject and meta (number, status, priority, dates) in one card. */
 export function TicketSummaryCard({ ticket }: Readonly<{ ticket: TicketDetail }>) {
   return (
-    <SurfaceCard testID="ticket-summary-card" marginHorizontal={16} marginTop={4} gap={6}>
+    <SurfaceCard
+      testID="ticket-summary-card"
+      marginHorizontal={spacing.screen}
+      marginTop={4}
+      gap={spacing.sm}
+    >
       <Text testID="ticket-summary-card-subject" fontSize={16} fontWeight="600" color="$color">
         {ticket.subject}
       </Text>

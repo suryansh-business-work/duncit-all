@@ -9,7 +9,9 @@ import { PageSkeleton } from '../../components/PageSkeleton';
 import { EmptyState } from '../../components/EmptyState';
 import { STORE_SEARCH } from '../../graphql/catalog';
 import { useStoreT } from '../../i18n';
+import { STORE_TOKENS as T } from '../../theme/tokens';
 import { FilterBar } from './filter-bar';
+import { FilterPanel } from './filter-bar/FilterPanel';
 import { ShelfResults } from './ShelfResults';
 import { toSearchInput, useShelfFilters, type ShelfScope } from './useShelfFilters';
 
@@ -19,7 +21,10 @@ interface ShelfViewProps {
   header: ReactNode;
 }
 
-/** Every product listing: its heading, the row of filter chips and the grid, all kept in the URL. */
+/** The filters' card beside the grid, from a tablet up. */
+const ASIDE_SX = { display: { xs: 'none', md: 'block' }, bgcolor: T.surface, border: 1, borderColor: T.border, borderRadius: `${T.radius.card}px`, p: '20px' } as const;
+
+/** Every product listing: its heading, the filters and the grid, all kept in the URL. */
 export function ShelfView({ scope, header }: Readonly<ShelfViewProps>) {
   const { t } = useStoreT();
   const controls = useShelfFilters();
@@ -30,20 +35,27 @@ export function ShelfView({ scope, header }: Readonly<ShelfViewProps>) {
   return (
     <Box>
       {header}
-      <FilterBar page={page} controls={controls} scope={scope} />
-      {error ? <Alert severity="error">{parseApiError(error, t('ecommStore.common.loadFailed'))}</Alert> : null}
-      {loading && !page ? <PageSkeleton of="cards" /> : null}
-      {page?.items.length === 0 ? (
-        <EmptyState
-          icon={<SearchOffRoundedIcon />}
-          title={t('ecommStore.shelf.emptyTitle')}
-          body={t('ecommStore.shelf.emptyBody')}
-          action={<DuncitButton onClick={controls.clearAll}>{t('ecommStore.filters.clearAll')}</DuncitButton>}
-        />
-      ) : null}
-      {page && page.items.length > 0 ? (
-        <ShelfResults input={input} first={page} pages={controls.filters.page} onMore={() => controls.setPage(controls.filters.page + 1)} />
-      ) : null}
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: '260px minmax(0, 1fr)' }, columnGap: '28px', alignItems: 'start', mt: { xs: '16px', md: '24px' } }}>
+        <Box component="aside" aria-label={t('ecommStore.filters.title')} sx={ASIDE_SX}>
+          <FilterPanel page={page} controls={controls} scope={scope} />
+        </Box>
+        <Box sx={{ minWidth: 0 }}>
+          <FilterBar page={page} controls={controls} scope={scope} />
+          {error ? <Alert severity="error">{parseApiError(error, t('ecommStore.common.loadFailed'))}</Alert> : null}
+          {loading && !page ? <PageSkeleton of="cards" /> : null}
+          {page?.items.length === 0 ? (
+            <EmptyState
+              icon={<SearchOffRoundedIcon />}
+              title={t('ecommStore.shelf.emptyTitle')}
+              body={t('ecommStore.shelf.emptyBody')}
+              action={<DuncitButton onClick={controls.clearAll}>{t('ecommStore.filters.clearAll')}</DuncitButton>}
+            />
+          ) : null}
+          {page && page.items.length > 0 ? (
+            <ShelfResults input={input} first={page} pages={controls.filters.page} onMore={() => controls.setPage(controls.filters.page + 1)} />
+          ) : null}
+        </Box>
+      </Box>
     </Box>
   );
 }

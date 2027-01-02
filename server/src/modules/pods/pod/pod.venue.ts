@@ -24,6 +24,7 @@ import { getUrlConfigs } from '@config/url-configs';
 import { logs } from '@observability/log';
 import { appDate, appDateTime, appTime } from '@utils/app-time';
 import { emailTranslationVars, recipientLocale } from '@services/email/email-i18n';
+import { deadlineText, requestDeadline, translatorFor } from '@modules/venues/venueOffer/venueRequest.text';
 import { isFreePod } from './pod.model';
 import type { IVenueSlot } from '@modules/venues/venueSlot/venueSlot.model';
 import {
@@ -125,8 +126,14 @@ export async function notifyVenueSlotRequested(pod: any, slot: any) {
       body: `"${pod.pod_title}" requested your venue slot on ${when}. Review it in the Partners portal.${noticeLine}`,
       scope: 'USER',
       target_user_ids: [String(slot.owner_user_id)],
-      silent: false,
+      // The push is the request's own countdown notification, sent below.
+      silent: true,
     });
+    const { startVenueRequestPush } = await import('@modules/venues/venueOffer/venueRequestPush');
+    // Callers pass the slot as read before the hold went on it (still AVAILABLE),
+    // which the push would take for a request nobody is waiting on.
+    const held = await VenueSlotModel.findById(slot._id);
+    if (held) await startVenueRequestPush(held, { podTitle: pod.pod_title });
   } catch (err) {
     logs.server.error('pod', 'notifyVenueSlotRequested', {
       error: err,
@@ -176,9 +183,13 @@ export async function emailVenueSlotRequested(pod: any, slot: any) {
     // no template edit — by the notice. `free_pod_notice` is passed too, so a
     // Communications Portal edit can place it more prominently.
     const notice = isFreePod(pod) ? await freePodVenueNotice(pod, await recipientLocale(to)) : '';
-    const freeVars = notice
-      ? { extra_vars: { free_pod_notice: notice, 't:email.venueSlotRequest.earningsNote': notice } }
+    const freeVars: Record<string, string> = notice
+      ? { free_pod_notice: notice, 't:email.venueSlotRequest.earningsNote': notice }
       : {};
+    // Email and WhatsApp go once, so each names the answer time and what is left of it.
+    const t = await translatorFor(to);
+    const deadline = requestDeadline(slot);
+    const answerBy = deadlineText(t, 'slotDeadline', deadline);
     await sendVenueSlotRequestEmail({
       to,
       owner_name: ownerName,
@@ -189,7 +200,11 @@ export async function emailVenueSlotRequested(pod: any, slot: any) {
       review_url: reviewUrl,
       approve_url: `${decisionUrl}?action=approve`,
       decline_url: `${decisionUrl}?action=decline`,
-      ...freeVars,
+      extra_vars: {
+        answer_by: answerBy,
+        't:email.venueSlotRequest.hold': `${t('email.venueSlotRequest.hold')} ${answerBy}`,
+        ...freeVars,
+      },
     });
     await whatsappService.send({
       event: 'VENUE_SLOT_REQUESTED',
@@ -201,7 +216,7 @@ export async function emailVenueSlotRequested(pod: any, slot: any) {
         ownerName,
         pod.pod_title,
         appDate(slot.start_at),
-        appTime(slot.start_at),
+        deadlineText(t, 'slotTimeWhatsapp', deadline, { time: appTime(slot.start_at) }),
         hostName,
         reviewUrl,
       ],

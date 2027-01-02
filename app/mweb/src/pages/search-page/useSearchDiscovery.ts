@@ -15,13 +15,15 @@ export interface SearchCategory {
   is_active?: boolean | null;
 }
 
-/** Discovery results for the active query/category. Skipped (and `active=false`)
- * when there is nothing to search, so the page can show category quick-actions. */
+/** Discovery results for the active query/category. With nothing to search
+ * (`active=false`) the server is asked to browse instead: what is on, for the
+ * idle screen. */
 export function useSearchDiscovery(query: string, categoryId: string) {
   const active = query.length > 0 || categoryId.length > 0;
   const { data, loading, refetch } = useQuery<any>(SEARCH_DISCOVERY, {
-    variables: { input: { query: query || undefined, category_id: categoryId || undefined } },
-    skip: !active,
+    variables: {
+      input: active ? { query: query || undefined, category_id: categoryId || undefined } : { browse: true },
+    },
     fetchPolicy: 'cache-and-network',
   });
   const result = data?.searchDiscovery;
@@ -76,7 +78,7 @@ export function useSearchCategories() {
 
   const matchesCategory = useMemo(() => makeCategoryMatcher(all), [all]);
 
-  return { all, buttons, groups, nameOf, matchesCategory };
+  return { all, tree: active, buttons, groups, nameOf, matchesCategory };
 }
 
 /** The CATEGORY-level chips that descend from `superId` (all of them when no

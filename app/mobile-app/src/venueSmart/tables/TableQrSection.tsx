@@ -31,7 +31,7 @@ interface Props {
  */
 export function TableQrSection({ id, label, qrToken, rotating, onRotate }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { accent } = useThemeColors();
+  const { accent, color } = useThemeColors();
   const [confirming, setConfirming] = useState(false);
   const share = useFloorAction('shareQr');
   const picture = useTableQrCode(id);
@@ -55,7 +55,7 @@ export function TableQrSection({ id, label, qrToken, rotating, onRotate }: Reado
 
   return (
     <SurfaceCard testID="table-qr" gap={12}>
-      <XStack alignItems="center" gap={10}>
+      <XStack alignItems="center" gap={8}>
         <MaterialIcons name="qr-code-2" size={28} color={accent} />
         <Text role="heading" flex={1} fontSize={16} fontWeight="700" color="$color">
           {t('venueSmartFloor.qr.heading')}
@@ -84,13 +84,14 @@ export function TableQrSection({ id, label, qrToken, rotating, onRotate }: Reado
           {share.error}
         </Text>
       ) : null}
-      <XStack gap={10}>
+      <XStack gap={8}>
         {link ? (
           <YStack flex={1}>
             <DuncitButton
               testID="table-qr-share"
               label={t('venueSmartFloor.qr.share')}
-              variant="outline"
+              variant="soft"
+              icon={<MaterialIcons name="ios-share" size={18} color={accent} />}
               fullWidth
               onPress={() => shareLink(link)}
             />
@@ -102,6 +103,7 @@ export function TableQrSection({ id, label, qrToken, rotating, onRotate }: Reado
             label={t('venueSmartFloor.qr.rotate')}
             variant="outline"
             tone="neutral"
+            icon={<MaterialIcons name="refresh" size={18} color={color} />}
             fullWidth
             onPress={() => setConfirming(true)}
           />

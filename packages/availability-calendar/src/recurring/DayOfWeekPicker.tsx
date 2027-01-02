@@ -44,12 +44,12 @@ export default function DayOfWeekPicker({
     <Box data-testid={testId}>
       <Stack
         direction="row"
-        sx={{ alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', mb: 0.25 }}
+        sx={{ alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', mb: 0.5 }}
       >
         <Typography variant="body2" sx={{ fontWeight: 800 }}>
           {label ?? t('availability.recurring.repeatOn')}
         </Typography>
-        <Stack direction="row" spacing={0.25}>
+        <Stack direction="row" spacing={0.5}>
           {presets(t).map((preset) => (
             <DuncitButton
               key={preset.id}

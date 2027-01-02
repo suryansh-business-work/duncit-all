@@ -46,6 +46,9 @@ module.exports = {
     'src/**/*.{ts,tsx}',
     // Config plugin with pure, unit-tested transforms (plugins/__tests__).
     'plugins/withIosSceneLifecycle.js',
+    // The Firebase file a CI build compiles in (scripts/__tests__).
+    'app.config.js',
+    'scripts/lib/firebaseBuildEnv.js',
     '!src/**/*.d.ts',
     '!src/**/index.{ts,tsx}',
     '!src/types/**',

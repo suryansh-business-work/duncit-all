@@ -4,7 +4,9 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { studioMoreRows, type StudioMoreRow } from '@duncit/utils';
+import { spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { IconDisc } from '@/studio/components/IconDisc';
@@ -45,32 +47,33 @@ export function MoreTab({ onTab, device = false }: Readonly<Props>) {
       <SurfaceCard paddingVertical={8}>
         <YStack>
           {rows.map((row, index) => (
-            <XStack
-              key={row.key}
-              testID={`venue-smart-more-${row.key}`}
-              role="button"
-              aria-label={t(row.labelKey)}
-              tabIndex={0}
-              onPress={() => open(row)}
-              pressStyle={PRESS_STYLE.row}
-              alignItems="center"
-              gap={16}
-              minHeight={68}
-              paddingVertical={12}
-              borderTopWidth={index === 0 ? 0 : 1}
-              borderColor="$borderColor"
-            >
-              <IconDisc name={row.icon} />
-              <YStack flex={1} gap={2}>
-                <Text fontSize={15} fontWeight="600" color="$color">
-                  {t(row.labelKey)}
-                </Text>
-                <Text fontSize={13} color="$muted">
-                  {t(row.hintKey)}
-                </Text>
-              </YStack>
-              <MaterialIcons name="chevron-right" size={20} color={muted} />
-            </XStack>
+            <RiseItem key={row.key} index={index}>
+              <XStack
+                testID={`venue-smart-more-${row.key}`}
+                role="button"
+                aria-label={t(row.labelKey)}
+                tabIndex={0}
+                onPress={() => open(row)}
+                pressStyle={PRESS_STYLE.row}
+                alignItems="center"
+                gap={16}
+                minHeight={68}
+                paddingVertical={12}
+                borderTopWidth={index === 0 ? 0 : 1}
+                borderColor="$borderColor"
+              >
+                <IconDisc name={row.icon} />
+                <YStack flex={1} gap={spacing.xs}>
+                  <Text fontSize={15} fontWeight="600" color="$color">
+                    {t(row.labelKey)}
+                  </Text>
+                  <Text fontSize={13} color="$muted">
+                    {t(row.hintKey)}
+                  </Text>
+                </YStack>
+                <MaterialIcons name="chevron-right" size={20} color={muted} />
+              </XStack>
+            </RiseItem>
           ))}
         </YStack>
       </SurfaceCard>

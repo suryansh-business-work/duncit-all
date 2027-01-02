@@ -82,7 +82,7 @@ export function LikesListSheet({ open, userIds, onClose }: Readonly<Props>) {
             onPress={() => openProfile(item.user_id)}
             alignItems="center"
             gap={12}
-            paddingVertical={10}
+            paddingVertical={8}
           >
             {item.profile_photo ? (
               <AppImage

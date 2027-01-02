@@ -9,7 +9,7 @@ export function GigFormProgress({ step }: Readonly<{ step: number }>) {
   return (
     <XStack gap={8} aria-label={t('gigJobs.form.stepsLabel')}>
       {gigFormStepKeys().map((key, index) => (
-        <YStack key={key} flex={1} gap={6} aria-selected={index === step}>
+        <YStack key={key} flex={1} gap={8} aria-selected={index === step}>
           <YStack
             height={4}
             borderRadius={2}

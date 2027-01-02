@@ -2,14 +2,16 @@ import { useState } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { buildDetailedOrderTimeline, orderSupportDraft } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { EmptyState } from '@/components/EmptyState';
 import {
   OrderActionsCard,
+  OrderCheckoutSection,
   OrderDetailTimeline,
-  OrderItemsCard,
+  OrderItemsSection,
   OrderShipmentCard,
   OrderSummaryCard,
 } from '@/components/order-detail';
@@ -30,8 +32,8 @@ import { fireAndForget } from '@/utils/fire-and-forget';
 
 /**
  * My Product Orders → one order (orders/:orderId): where it is and every scan
- * that got it there, how it reaches the buyer, what was bought and paid, its
- * cancellation / refund and returns, the invoices and a way to ask for help.
+ * that got it there, how it reaches the buyer, what was bought and paid, the
+ * checkout it was part of, its cancellation / refund and returns, the invoices and a way to ask for help.
  * What the last action did is said at the top. mWeb twin: pages/order-detail-page.
  */
 export function OrderDetailScreen() {
@@ -91,7 +93,14 @@ export function OrderDetailScreen() {
           <OrderShipmentCard order={order} onNotice={setNotice} />
         </SurfaceCard>
         <SurfaceCard>
-          <OrderItemsCard order={order} />
+          <OrderItemsSection order={order} />
+        </SurfaceCard>
+        <SurfaceCard>
+          <OrderCheckoutSection
+            order={order}
+            returns={desk.returns}
+            onOpen={(id) => navigation.push('OrderDetail', { orderId: id })}
+          />
         </SurfaceCard>
         {desk.returnsError ? (
           <Text role="alert" fontSize={13} color="$danger" testID="order-returns-error">
@@ -137,7 +146,11 @@ export function OrderDetailScreen() {
     <StackScreen title={t('mweb.orderDetail.title')} testID="order-detail-screen">
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48,
+        }}
       >
         <YStack gap={16}>
           {notice ? (

@@ -46,7 +46,7 @@ export function GigCategoryStrip({ categories, value, onChange }: Readonly<Props
             onPress={() => onChange(tile.id)}
             width={72}
             alignItems="center"
-            gap={6}
+            gap={8}
             pressStyle={PRESS_STYLE.control}
           >
             <GigIconTile icon={tile.icon} size={56} tone="surface" selected={value === tile.id} />
@@ -54,7 +54,9 @@ export function GigCategoryStrip({ categories, value, onChange }: Readonly<Props
               fontSize={12}
               fontWeight="600"
               color={value === tile.id ? '$color' : '$muted'}
-              numberOfLines={1}
+              // Two lines, so "All categories" is never cut short.
+              numberOfLines={2}
+              textAlign="center"
               maxWidth="100%"
             >
               {tile.short}

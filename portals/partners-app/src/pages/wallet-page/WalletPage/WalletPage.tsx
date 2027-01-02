@@ -16,7 +16,9 @@ import { MY_WALLET } from '../queries';
 import { StatementForm } from '../statement';
 import { WithdrawForm } from '../withdraw';
 import { useTranslation } from '@duncit/shell';
-import { PAYOUT_LABEL, fmtDate } from './helpers';
+import { PageHeader, WalletHoldCard } from '@duncit/ui';
+import { walletHoldView } from '@duncit/utils';
+import { PAYOUT_LABEL_KEY, fmtDate, useLedgerFormat } from './helpers';
 import PayoutCycleCard from './PayoutCycleCard';
 import WithdrawalsCard from './WithdrawalsCard';
 import TransactionsCard from './TransactionsCard';
@@ -31,6 +33,7 @@ export default function WalletPage() {
   });
   const [open, setOpen] = useState(false);
   const [statementOpen, setStatementOpen] = useState(false);
+  const format = useLedgerFormat(data?.myWallet?.currency_symbol ?? '₹');
 
   if (loading && !data) {
     return (
@@ -54,32 +57,27 @@ export default function WalletPage() {
   const minWithdrawal = wallet?.min_withdrawal_amount ?? 0;
   const canWithdraw = wallet?.can_withdraw ?? balance > 0;
   const belowMinimum = !canWithdraw && minWithdrawal > 0;
+  const payoutKey: string | undefined = PAYOUT_LABEL_KEY[wallet?.payout_mode];
   const transactions = data?.myWalletTransactions ?? [];
   const withdrawals = data?.myWithdrawals ?? [];
 
   return (
-    <Stack data-testid="wallet-page" spacing={2.25} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }}>
-      <Stack direction="row" spacing={1.25} sx={{
-        alignItems: "center"
-      }}>
-        <AccountBalanceWalletIcon color="primary" />
-        <Typography variant="h4" component="h1" sx={{ fontWeight: 950, flex: 1 }}>
-          {t('partners.walletPage.title')}
-        </Typography>
-        <DuncitButton variant="outlined" startIcon={<DownloadIcon />} onClick={() => setStatementOpen(true)}>
-          {t('withdraw.statement.title')}
-        </DuncitButton>
-      </Stack>
+    <Stack data-testid="wallet-page" spacing={2} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }}>
+      <PageHeader
+        icon={<AccountBalanceWalletIcon color="primary" />}
+        title={t('partners.walletPage.title')}
+        titleVariant="h4"
+        titleWeight={950}
+        actions={
+          <DuncitButton variant="outlined" startIcon={<DownloadIcon />} onClick={() => setStatementOpen(true)}>
+            {t('withdraw.statement.title')}
+          </DuncitButton>
+        }
+      />
 
       {error && <Alert severity="error">{error.message}</Alert>}
 
-      <Card
-        variant="outlined"
-        sx={{
-          borderRadius: 4,
-          background: 'linear-gradient(135deg, rgba(255,79,115,0.12), rgba(255,122,89,0.12))',
-        }}
-      >
+      <Card variant="outlined">
         <CardContent>
           <Typography
             variant="caption"
@@ -87,7 +85,7 @@ export default function WalletPage() {
               color: "primary.main",
               fontWeight: 900
             }}>
-            Available balance
+            {t('withdraw.ledger.availableBalance')}
           </Typography>
           <Typography variant="h3" data-testid="wallet-balance" sx={{ fontWeight: 950, my: 0.5 }}>
             {currency}
@@ -96,7 +94,7 @@ export default function WalletPage() {
           <Typography variant="caption" sx={{
             color: "text.secondary"
           }}>
-            {PAYOUT_LABEL[wallet?.payout_mode] ?? ''} · Next cycle {fmtDate(wallet?.next_payout_at)}
+            {payoutKey ? t(payoutKey) : ''} · {t('withdraw.ledger.nextCycle', { vars: { date: fmtDate(wallet?.next_payout_at) } })}
           </Typography>
           <Box sx={{ mt: 1.5 }}>
             <DuncitButton
@@ -115,14 +113,18 @@ export default function WalletPage() {
                 sx={{
                   color: "text.secondary",
                   display: 'block',
-                  mt: 0.75
+                  mt: 1
                 }}>
-                {`You can withdraw once your balance reaches ${currency}${minWithdrawal.toFixed(2)}.`}
+                {t('withdraw.ledger.minimumBlocked', { vars: { amount: `${currency}${minWithdrawal.toFixed(2)}` } })}
               </Typography>
             )}
           </Box>
         </CardContent>
       </Card>
+
+      {wallet && (
+        <WalletHoldCard testId="wallet-hold" title={t('withdraw.ledger.hold.title')} view={walletHoldView(wallet, format)} />
+      )}
 
       {wallet && (
         <PayoutCycleCard

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Stack, Typography } from '@mui/material';
-import NoteIcon from '@mui/icons-material/StickyNote2';
+import NoteIcon from '@mui/icons-material/EditNote';
 import { DuncitButton } from '@duncit/buttons';
 import type { BillActions } from '../desk/useBillActions';
 import { NoteForm, type NoteValues } from '../forms/note';

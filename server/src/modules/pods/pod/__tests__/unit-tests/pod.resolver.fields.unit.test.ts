@@ -14,6 +14,7 @@ jest.mock('@modules/access/user/user.loaders', () => ({ loadUserActors: (...a: u
 jest.mock('../../pod.place', () => ({ resolvePodPlace: (...a: unknown[]) => resolvePodPlace(...a) }));
 jest.mock('../../pod.reelAudio', () => ({ reelHasAudio: (...a: unknown[]) => reelHasAudio(...a) }));
 jest.mock('../../pod.attendance.loader', () => ({
+  ...jest.requireActual('../../pod.attendance.loader'),
   loadPodAttendance: (...a: unknown[]) => loadPodAttendance(...a),
 }));
 jest.mock('@utils/hidden', () => ({

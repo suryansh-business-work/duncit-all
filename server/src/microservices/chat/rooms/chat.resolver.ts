@@ -13,7 +13,14 @@ import {
   type ChatRoomRef,
 } from './chat.access';
 import { notifyNewChatMessage } from './chat.notify';
-import { shapeClubRoom, shapePodRoom, type ClubRoomDoc, type StoredMessage } from './chat.shape';
+import {
+  lastLineFields,
+  shapeClubRoom,
+  shapePodRoom,
+  type ClubRoomDoc,
+  type StoredMessage,
+} from './chat.shape';
+import { lastLines } from './chat.last';
 import { shapeMessages, shapeOne } from './chat.messages';
 import { chatMuteService } from './chat.mute';
 import { unreadCounts } from './chat.unread';
@@ -156,8 +163,13 @@ export const chatResolvers = {
         chatService.listMyChatRooms(uid),
         chatRetention(),
       ]);
-      const stateOf = await roomStates(uid, 'POD', pods.map((p) => String(p._id)));
-      return pods.map((p) => ({ ...shapePodRoom(p, podHours), ...stateOf(String(p._id)) }));
+      const ids = pods.map((p) => String(p._id));
+      const [stateOf, last] = await Promise.all([roomStates(uid, 'POD', ids), lastLines(uid, 'POD', ids)]);
+      return pods.map((p) => ({
+        ...shapePodRoom(p, podHours),
+        ...lastLineFields(last.get(String(p._id)) ?? null),
+        ...stateOf(String(p._id)),
+      }));
     },
     chatParticipants: async (_: unknown, args: { pod_id: string }, ctx: GraphQLContext) => {
       const uid = requireAuth(ctx);

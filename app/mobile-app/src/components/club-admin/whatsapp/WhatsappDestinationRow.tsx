@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Controller, type Control } from 'react-hook-form';
 import { MaterialIcons } from '@expo/vector-icons';
-import { XStack, YStack } from 'tamagui';
+import { XStack } from 'tamagui';
 import {
   CLUB_WA_BATCH_WINDOWS,
   clubWaGroupKey,
@@ -11,6 +11,7 @@ import {
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { FormTextField } from '@/components/FormTextField';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { ToggleRow } from '@/components/ToggleRow';
 import { ChipSelectField } from '@/components/create-pod';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -51,13 +52,7 @@ export function WhatsappDestinationRow({ control, index, choices, onRemove }: Re
   const testID = `club-wa-destination-${index}`;
 
   return (
-    <YStack
-      gap={12}
-      paddingVertical={8}
-      borderTopWidth={1}
-      borderColor="$borderColor"
-      testID={testID}
-    >
+    <SurfaceCard gap={12} testID={testID}>
       <Controller
         control={control}
         name={`destinations.${index}.group`}
@@ -119,7 +114,7 @@ export function WhatsappDestinationRow({ control, index, choices, onRemove }: Re
           />
         )}
       />
-      <XStack>
+      <XStack justifyContent="center">
         <DuncitButton
           label={t('directory.clubs.whatsapp.removeGroup')}
           variant="ghost"
@@ -130,6 +125,6 @@ export function WhatsappDestinationRow({ control, index, choices, onRemove }: Re
           testID={`${testID}-remove`}
         />
       </XStack>
-    </YStack>
+    </SurfaceCard>
   );
 }

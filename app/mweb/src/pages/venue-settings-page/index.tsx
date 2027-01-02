@@ -16,6 +16,7 @@ import {
 import { MY_VENUES_CANCELLATION, UPDATE_VENUE_CANCELLATION_POLICY, type SettingsVenue } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useSelectedVenue } from '../../hooks/useSelectedVenue';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * Venue Settings, for a venue owner on their phone: the cancellation policy of
@@ -69,7 +70,7 @@ export default function VenueSettingsPage() {
       error={error}
       noVenuesMessage={t('mweb.venueSettingsPage.noVenues')}
     >
-      <Stack spacing={2}>
+      <Stack spacing={2} sx={RISE_CHILDREN_SX}>
         <Card sx={{ overflow: 'visible' }} data-testid="venue-settings-page">
           <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
             <Stack spacing={1.5}>

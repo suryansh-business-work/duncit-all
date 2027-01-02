@@ -1,4 +1,4 @@
-import { XStack, YStack } from 'tamagui';
+import { YStack } from 'tamagui';
 import type { AutoPodLabels } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
@@ -10,7 +10,7 @@ interface HostClaimFooterProps {
   onAssign: () => void;
 }
 
-/** Dismiss / "Assign Myself" — the sheet's footer row. */
+/** "Assign Myself" over Cancel, across the width — the sheet's footer. */
 export function HostClaimFooter({
   labels,
   disabled,
@@ -18,24 +18,22 @@ export function HostClaimFooter({
   onAssign,
 }: Readonly<HostClaimFooterProps>) {
   return (
-    <XStack gap={10}>
-      <YStack flex={1}>
-        <DuncitButton
-          testID="auto-pod-assign-cancel"
-          label={labels.dismiss}
-          onPress={onClose}
-          variant="soft"
-          tone="neutral"
-        />
-      </YStack>
-      <YStack flex={1}>
-        <DuncitButton
-          testID="auto-pod-assign-confirm"
-          label={labels.assignMyselfCta}
-          onPress={onAssign}
-          disabled={disabled}
-        />
-      </YStack>
-    </XStack>
+    <YStack gap={8}>
+      <DuncitButton
+        testID="auto-pod-assign-confirm"
+        label={labels.assignMyselfCta}
+        onPress={onAssign}
+        disabled={disabled}
+        fullWidth
+      />
+      <DuncitButton
+        testID="auto-pod-assign-cancel"
+        label={labels.dismiss}
+        onPress={onClose}
+        variant="outline"
+        tone="neutral"
+        fullWidth
+      />
+    </YStack>
   );
 }

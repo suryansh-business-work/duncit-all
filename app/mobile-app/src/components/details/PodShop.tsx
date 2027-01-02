@@ -2,14 +2,16 @@ import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { ScrollView, Text, XStack, YStack } from 'tamagui';
 
-import { SectionHeader } from '@/components/SectionHeader';
 import { AIRY_SPACE } from '@/components/ui-standard';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { NESTED_SCROLL_HEIGHT } from '@/constants/nested-scroll';
 import type { PodDetail } from '@/hooks/useDetails';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { useShopOrdering } from '@/hooks/useShopOrdering';
+import { canOrderProduct } from '@duncit/utils';
 import { PodShopProductRow } from './PodShopProductRow';
+import { PodShopFooter, PodShopHeader } from './PodShopParts';
 import { ProductDetailSheet, type VariantPick } from './ProductDetailSheet';
 
 interface PodShopProps {
@@ -32,65 +34,6 @@ interface PodShopProps {
 /** An embedded shop sits flat inside its host card. */
 const EMBEDDED_CARD = { padding: 0, borderWidth: 0, backgroundColor: 'transparent' } as const;
 
-/** Footer caption: neutral when nothing is picked, else the count of picks. */
-function productCountLabel(count: number): string {
-  if (count === 0) return 'Selected product total';
-  return `${count} product${count === 1 ? '' : 's'} selected`;
-}
-
-/** The standalone shop's title and its open/closed chip — no chip once the pod is over. */
-function PodShopHeader({ isExpired, open }: Readonly<{ isExpired: boolean; open: boolean }>) {
-  const { t } = useTranslation();
-  return (
-    <XStack alignItems="center" justifyContent="space-between" gap={12}>
-      <YStack flex={1}>
-        <SectionHeader
-          title={t(isExpired ? 'mweb.podDetails.whatWasOnOffer' : 'mweb.shop.title')}
-        />
-      </YStack>
-      {isExpired ? null : (
-        <XStack
-          paddingHorizontal={10}
-          paddingVertical={5}
-          borderRadius={999}
-          backgroundColor="$soft"
-        >
-          <Text fontSize={12} fontWeight="600" color="$color">
-            {open ? 'Available' : 'Closed'}
-          </Text>
-        </XStack>
-      )}
-    </XStack>
-  );
-}
-
-interface PodShopFooterProps {
-  readOnly: boolean;
-  selectedCount: number;
-  total: number;
-}
-
-/** Under the products: a closed note when read-only, else the running selected total. */
-function PodShopFooter({ readOnly, selectedCount, total }: Readonly<PodShopFooterProps>) {
-  if (readOnly) {
-    return (
-      <Text testID="pod-shop-closed-note" fontSize={12.5} color="$muted">
-        The shop is currently closed.
-      </Text>
-    );
-  }
-  return (
-    <XStack justifyContent="space-between" alignItems="center" testID="pod-shop-total">
-      <Text fontSize={12} color="$muted">
-        {productCountLabel(selectedCount)}
-      </Text>
-      <Text fontSize={15} fontWeight="700" color="$color">
-        ₹{total}
-      </Text>
-    </XStack>
-  );
-}
-
 /** Pod Shop — lists the pod's real products with buyer selection (checkbox +
  * quantity steppers) tracked as a `{ productId: qty }` map, plus a running
  * selected-total. RN port of mWeb's PodCommercePreview; only real products, no
@@ -107,6 +50,10 @@ export function PodShop({
 }: Readonly<PodShopProps>) {
   const { muted } = useThemeColors();
   const listingOnly = readOnly || isExpired;
+  // View only until ordering opens; the server refuses it at checkout too.
+  const { t } = useTranslation();
+  const ordering = useShopOrdering();
+  const comingSoon = !listingOnly && !ordering.open;
   const [infoProductId, setInfoProductId] = useState<string | null>(null);
   const products = pod.product_requests ?? [];
   const baseTotal = products.reduce(
@@ -139,11 +86,17 @@ export function PodShop({
   return (
     <SurfaceCard
       marginHorizontal={embedded ? 0 : AIRY_SPACE.gutter}
-      gap={14}
+      gap={12}
       testID="pod-shop"
       {...(embedded ? EMBEDDED_CARD : {})}
     >
-      {embedded ? null : <PodShopHeader isExpired={isExpired} open={!!pod.products_enabled} />}
+      {embedded ? null : (
+        <PodShopHeader
+          isExpired={isExpired}
+          open={!!pod.products_enabled}
+          comingSoon={comingSoon}
+        />
+      )}
 
       {products.length === 0 ? (
         <XStack gap={8} alignItems="center" testID="pod-shop-empty">
@@ -165,11 +118,18 @@ export function PodShop({
                 onInfo={setInfoProductId}
                 readOnly={listingOnly}
                 isExpired={isExpired}
+                comingSoon={!canOrderProduct(ordering, product.product_id)}
               />
             ))}
           </YStack>
         </ScrollView>
       )}
+
+      {comingSoon ? (
+        <Text testID="pod-shop-soon-note" fontSize={12.5} color="$muted">
+          {t('mweb.shop.comingSoonNote')}
+        </Text>
+      ) : null}
 
       {products.length > 0 && !isExpired ? (
         <PodShopFooter readOnly={readOnly} selectedCount={selectedCount} total={shownTotal} />
@@ -180,7 +140,7 @@ export function PodShop({
         onClose={() => setInfoProductId(null)}
         selection={selectedProducts}
         maxQuantity={infoMax}
-        readOnly={listingOnly}
+        readOnly={listingOnly || (!!infoProductId && !canOrderProduct(ordering, infoProductId))}
         onUpdateLine={onUpdateInfoLine}
       />
     </SurfaceCard>

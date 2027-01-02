@@ -8,7 +8,8 @@ export const EDGE_PX = 24;
 function keepsSwipe(target: Element, root: Element): boolean {
   let node: Element | null = target;
   while (node && node !== root) {
-    if (node.matches('input, textarea, [role="slider"]')) return true;
+    // A swipe-to-delete row reads its own sideways drags.
+    if (node.matches('input, textarea, [role="slider"], [data-swipe-row]')) return true;
     if (node.scrollWidth > node.clientWidth) {
       const { overflowX } = globalThis.getComputedStyle(node);
       if (overflowX === 'auto' || overflowX === 'scroll') return true;

@@ -10,15 +10,25 @@ import {
   ProductSettingsPage,
 } from '@duncit/brand-studio';
 import { urlConfigs } from '../../config/url-configs';
+import { PINNED_BAR_ROOM } from '../../components/PinnedBottomBar';
+import BrandProductsFrame from './BrandProductsFrame';
+import ListingActionsBar from './ListingActionsBar';
+import ProductDetailFrame from './ProductDetailFrame';
 import ProductListingCards from './ProductListingCards';
+import ProductSettingsFrame from './ProductSettingsFrame';
 
 const PAGES = {
   wizard: <BrandWizardRoute />,
   settings: <BrandSettingsPage />,
-  products: <ListProductsPage Listings={ProductListingCards} />,
-  'product-editor': <ProductListingEditorPage />,
-  'product-details': <ProductDetailPage />,
-  'product-settings': <ProductSettingsPage />,
+  products: <ListProductsPage Listings={ProductListingCards} Frame={BrandProductsFrame} />,
+  'product-editor': (
+    // Room under the page for the pinned Back / Next, which wraps to two rows on the last step.
+    <Box sx={{ pb: PINNED_BAR_ROOM, mb: 6 }}>
+      <ProductListingEditorPage ActionsFrame={ListingActionsBar} />
+    </Box>
+  ),
+  'product-details': <ProductDetailPage Frame={ProductDetailFrame} />,
+  'product-settings': <ProductSettingsPage Frame={ProductSettingsFrame} />,
 } satisfies Record<string, ReactElement>;
 
 export type BrandStudioPageKey = keyof typeof PAGES;
@@ -32,7 +42,7 @@ export type BrandStudioPageKey = keyof typeof PAGES;
 export default function BrandStudioPage({ page }: Readonly<{ page: BrandStudioPageKey }>) {
   return (
     <BrandStudioHost apiOrigin={urlConfigs.apiBaseUrl}>
-      <Box sx={{ p: 2, maxWidth: 1080, mx: 'auto', width: '100%' }} data-testid={`brand-studio-${page}`}>
+      <Box sx={{ maxWidth: 1080, mx: 'auto', width: '100%' }} data-testid={`brand-studio-${page}`}>
         {PAGES[page]}
       </Box>
     </BrandStudioHost>

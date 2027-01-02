@@ -79,7 +79,7 @@ export function AutoPodVenuePicker({ value, onChange, labels, size = 'small' }: 
 
   const paths = venueCategoryPaths(value);
   return (
-    <Stack spacing={0.75} data-testid="auto-pod-venue-picker">
+    <Stack spacing={1} data-testid="auto-pod-venue-picker">
       <TextField
         select
         size={size}

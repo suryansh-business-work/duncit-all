@@ -142,4 +142,45 @@ describe('StudioPodRow', () => {
     expect(screen.queryByTestId(`${ROW}-state`)).not.toBeInTheDocument();
     expect(document.querySelector('[data-testid$="-hosts"]')).toBeNull();
   });
+
+  it('gives a club pod its cover and the door count beside the other figures', () => {
+    const club = pod({
+      pod_image_url: 'https://cdn/jam.jpg',
+      attendance: { attended_seats: 5, booked_seats: 6, recorded: true },
+    });
+    render(<StudioPodRow pod={club} currencySymbol="₹" testId={ROW} />);
+
+    expect(screen.getByTestId(`${ROW}-thumb`).querySelector('img')).toHaveAttribute('src', 'https://cdn/jam.jpg');
+    expect(screen.getByTestId(`${ROW}-attended`)).toHaveTextContent('5 / 6Attended');
+    expect(screen.getByTestId(`${ROW}-spots`)).toHaveTextContent('6/10Spots');
+    expect(screen.getByTestId(`${ROW}-people`)).toHaveTextContent('4People');
+    expect(screen.getByTestId(`${ROW}-price`)).toHaveTextContent(/499/);
+    expect(screen.getByRole('progressbar', { name: 'Spots' })).toHaveAttribute('aria-valuenow', '60');
+    expect(screen.getByTestId(`${ROW}-hosts`)).toHaveTextContent('HostsAsha, Ravi');
+  });
+
+  it('says the door was never marked and draws the glyph for a pod with no photo', () => {
+    const club = pod({ pod_image_url: null, attendance: { attended_seats: 0, booked_seats: 6, recorded: false } });
+    render(<StudioPodRow pod={club} currencySymbol="₹" testId={ROW} />);
+
+    expect(screen.getByTestId(`${ROW}-attended`)).toHaveTextContent('Not markedAttended');
+    expect(screen.getByTestId(`${ROW}-thumb`).querySelector('img')).toBeNull();
+    expect(within(screen.getByTestId(`${ROW}-thumb`)).getByTestId('EventIcon')).toBeInTheDocument();
+  });
+
+  it('keeps the club figures when the row has no test id', () => {
+    render(
+      <StudioPodRow
+        pod={pod({ attendance: { attended_seats: 1, booked_seats: 2, recorded: true } })}
+        currencySymbol="₹"
+      />,
+    );
+    expect(screen.getByTestId('p1-attended')).toHaveTextContent('1 / 2');
+  });
+
+  it('draws no cover or door count for a venue pod', () => {
+    render(<StudioPodRow pod={pod()} currencySymbol="₹" testId={ROW} />);
+    expect(screen.queryByTestId(`${ROW}-thumb`)).not.toBeInTheDocument();
+    expect(screen.queryByTestId(`${ROW}-attended`)).not.toBeInTheDocument();
+  });
 });

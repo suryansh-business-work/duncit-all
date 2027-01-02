@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Image } from 'react-native';
+import { radii, spacing } from '@duncit/auth-tokens';
 import { howToBook, type BookingQuestion } from '@duncit/utils';
 import { Text, YStack } from 'tamagui';
 
@@ -20,9 +21,16 @@ export function HowToBookScreen() {
 
   return (
     <StackScreen title={t('mweb.howToBook.title')} testID="how-to-book-screen">
-      <RefreshScrollView contentContainerStyle={{ padding: 16, gap: 20, paddingBottom: 48 }}>
+      <RefreshScrollView
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          gap: 20,
+          paddingBottom: 48,
+        }}
+      >
         {/* Decoration: the steps under it say everything. */}
-        <YStack width="100%" aspectRatio={16 / 9} borderRadius={24} overflow="hidden">
+        <YStack width="100%" aspectRatio={16 / 9} borderRadius={radii.xs} overflow="hidden">
           <Image
             testID="how-to-book-hero"
             accessibilityIgnoresInvertColors

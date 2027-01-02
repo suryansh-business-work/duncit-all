@@ -30,9 +30,9 @@ describe('ClubHostRowCard', () => {
     expect(within(row).getByText('Active')).toBeInTheDocument();
     expect(within(row).getByTestId('club-host-contact-h1-phone')).toHaveAttribute('href', 'tel:+919876543210');
     expect(within(row).queryByTestId('club-host-contact-h1-whatsapp')).toBeNull();
-    expect(row).toHaveTextContent('Last pod: No pod yet');
-    expect(row).toHaveTextContent('6 / 8 This month');
-    expect(row).toHaveTextContent('2 Upcoming');
+    expect(within(row).getByTestId('club-host-row-h1-last-pod')).toHaveTextContent('No pod yetLast pod');
+    expect(within(row).getByTestId('club-host-row-h1-month')).toHaveTextContent('6 / 8This month');
+    expect(within(row).getByTestId('club-host-row-h1-upcoming')).toHaveTextContent('2Upcoming');
     expect(within(row).getByRole('progressbar', { name: 'Performance score 75 percent' })).toBeInTheDocument();
     expect(within(row).queryByText('Inactive')).toBeNull();
   });

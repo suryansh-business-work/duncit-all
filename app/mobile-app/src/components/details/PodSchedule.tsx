@@ -1,6 +1,9 @@
 import { useState, type ReactNode } from 'react';
+import { Linking } from 'react-native';
 import { Text, XStack, YStack } from 'tamagui';
+import { hostVenueAddress } from '@duncit/utils';
 
+import { ExternalVenueNotice } from '@/components/details/ExternalVenueNotice';
 import { JoinMeetingButton } from '@/components/details/JoinMeetingButton';
 import { PodMetaRow } from '@/components/details/PodMetaRow';
 import { RowLink } from '@/components/details/RowLink';
@@ -10,6 +13,7 @@ import { AIRY_SPACE, DateBlock, TicketEdge } from '@/components/ui-standard';
 import { useDateFormat } from '@/hooks/useDateFormat';
 import type { PodDetail, PodLocation, PodVenue } from '@/hooks/useDetails';
 import { useTranslation } from '@/hooks/useTranslation';
+import { fireAndForget } from '@/utils/fire-and-forget';
 import { formatMeetingPlatform } from '@/utils/pod-format';
 
 interface Props {
@@ -64,8 +68,12 @@ export function PodSchedule({
   const isVirtual = pod.pod_mode === 'VIRTUAL';
   const zone = location?.location_zones.find((z) => z.zone_name === pod.zone_name);
   const pincode = zone?.pincode || location?.location_pincode || '';
-  const placeName = venue ? venue.venue_name : location?.location_name || pod.zone_name || '';
-  const address = venue ? venueParts(venue).slice(1).join(', ') : '';
+  // The host's own venue, not onboarded on Duncit: what they entered, and a warning.
+  const hostVenue = isVirtual ? null : pod.host_venue;
+  const areaName = venue ? venue.venue_name : location?.location_name || pod.zone_name || '';
+  const placeName = hostVenue?.name ?? areaName;
+  const venueAddress = venue ? venueParts(venue).slice(1).join(', ') : '';
+  const address = hostVenue ? hostVenueAddress(hostVenue) : venueAddress;
   let mapQuery: string;
   if (venue) {
     mapQuery =
@@ -131,6 +139,7 @@ export function PodSchedule({
           </PodMetaRow>
         ) : (
           <>
+            {hostVenue ? <ExternalVenueNotice venue={hostVenue} /> : null}
             <PodMetaRow icon="place">
               <YStack>
                 <Value>{placeName || '—'}</Value>
@@ -141,7 +150,15 @@ export function PodSchedule({
                 ) : null}
               </YStack>
               <XStack gap={24}>
-                {placeName ? (
+                {hostVenue ? (
+                  <RowLink
+                    testID="pod-host-venue-maps"
+                    label={t('mweb.podDetails.openInMaps')}
+                    icon="chevron-right"
+                    onPress={() => fireAndForget(Linking.openURL(hostVenue.maps_url))}
+                  />
+                ) : null}
+                {placeName && !hostVenue ? (
                   <RowLink
                     testID="pod-map-toggle"
                     label={t('mweb.podDetails.map')}

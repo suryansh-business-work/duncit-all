@@ -18,7 +18,7 @@ function Waiting({ board }: Readonly<{ board: OrdersBoard }>) {
   return (
     <Stack spacing={1} role="list" data-testid="orders-list">
       {waiting.slice(0, LIVE_DESK_ORDERS_SHOWN).map((card) => (
-        <Stack key={card.id} direction="row" role="listitem" sx={{ alignItems: 'center', gap: 2, py: 0.75, borderBottom: 1, borderColor: 'divider' }} data-testid={`order-${card.id}`}>
+        <Stack key={card.id} direction="row" role="listitem" sx={{ alignItems: 'center', gap: 2, py: 1, borderBottom: 1, borderColor: 'divider' }} data-testid={`order-${card.id}`}>
           <Typography sx={{ fontWeight: 700, flex: 1 }}>{card.title}</Typography>
           <Typography variant="body2" sx={{ flex: 1 }}>
             {card.table_label ? t('venueSmartWebFloor.liveDesk.orders.table', { vars: { label: card.table_label } }) : t('venueSmartWebFloor.liveDesk.orders.counter')}

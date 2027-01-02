@@ -8,6 +8,7 @@ import { REPRINT_KOT } from '../pos.mutations';
 import { useVenueSmartCopy } from '../shared/copy';
 import LoadState from '../shared/LoadState';
 import { useSmartHost } from '../../common/host';
+import { onPhone, softButtonSx } from '../../common/phone';
 import PosDialog from '../shared/PosDialog';
 
 /** POS stations' shared words. */
@@ -43,11 +44,11 @@ export default function KotDialog({ kotId, onClose }: Readonly<{ kotId: string; 
                 </ListItem>
               ))}
             </List>
-            <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end' }} data-no-print>
+            <Stack direction="row" sx={[{ justifyContent: 'flex-end', gap: 1 }, onPhone({ flexDirection: 'column-reverse' })]} data-no-print>
               <DuncitButton onClick={onClose} data-testid="kot-close">
                 {t('venueSmartWebPos.common.close')}
               </DuncitButton>
-              <DuncitButton variant="contained" startIcon={<PrintIcon />} onClick={() => globalThis.print()} data-testid="kot-print">
+              <DuncitButton variant="contained" startIcon={<PrintIcon />} onClick={() => globalThis.print()} sx={softButtonSx} data-testid="kot-print">
                 {t('venueSmartWebPos.kot.print')}
               </DuncitButton>
             </Stack>

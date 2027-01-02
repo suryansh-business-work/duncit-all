@@ -8,10 +8,12 @@ interface Props {
   busy: boolean;
   onCancel?: () => void;
   onSubmit: () => void;
+  /** The send button's words in fast mode; the resubmit wording otherwise. */
+  submitLabel?: string;
 }
 
 /** Cancel / Resubmit action row for the resubmission sheet. */
-export function ResubmitFooter({ busy, onCancel, onSubmit }: Readonly<Props>) {
+export function ResubmitFooter({ busy, onCancel, onSubmit, submitLabel }: Readonly<Props>) {
   const { t } = useTranslation();
   const { onPrimary } = useThemeColors();
   return (
@@ -41,7 +43,7 @@ export function ResubmitFooter({ busy, onCancel, onSubmit }: Readonly<Props>) {
         testID="pod-resubmit-save"
         tabIndex={0}
         role="button"
-        aria-label={t('mweb.hostManage.resubmitRequest')}
+        aria-label={submitLabel ?? t('mweb.hostManage.resubmitRequest')}
         aria-disabled={busy}
         onPress={busy ? undefined : onSubmit}
         flex={1}
@@ -56,7 +58,7 @@ export function ResubmitFooter({ busy, onCancel, onSubmit }: Readonly<Props>) {
       >
         {busy ? <Spinner size="small" color={onPrimary} /> : null}
         <Text fontSize={14} fontWeight="600" color="$onPrimary">
-          {busy ? 'Resubmitting…' : 'Resubmit request'}
+          {busy ? 'Resubmitting…' : (submitLabel ?? 'Resubmit request')}
         </Text>
       </XStack>
     </XStack>

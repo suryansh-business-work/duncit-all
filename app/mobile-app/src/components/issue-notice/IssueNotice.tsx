@@ -7,6 +7,7 @@ import { submitAppFeedback } from '@/hooks/useFeedback';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /**
  * A server-operation failure, said properly, with a way to tell somebody.
@@ -46,9 +47,9 @@ export function IssueNotice({ issue, page }: Readonly<{ issue: ParsedIssue; page
     <XStack
       testID="issue-notice"
       alignItems="center"
-      gap={10}
-      paddingHorizontal={14}
-      paddingVertical={10}
+      gap={8}
+      paddingHorizontal={12}
+      paddingVertical={8}
       borderRadius={16}
       borderWidth={1}
       borderColor="$borderColor"
@@ -61,6 +62,7 @@ export function IssueNotice({ issue, page }: Readonly<{ issue: ParsedIssue; page
       </Text>
       {issue.offerReport && !sent ? (
         <XStack
+          hitSlop={hitSlopFor(36)}
           role="button"
           tabIndex={0}
           aria-label={reportLabel}

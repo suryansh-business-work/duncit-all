@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
 import { renderWithProviders } from '../testkit';
+import { FROM_SM, FROM_XS, mediaStyle } from '../../../../packages/ui/__tests__/helpers/mediaStyle';
 import {
   DATA_CLONE_SETTINGS,
   SAVE_DATA_CLONE_CONNECTION,
@@ -70,6 +71,21 @@ describe('DataCloneSettingsDialog', () => {
     expect(dbFields()[0]).toHaveValue('duncit-prod');
     // Only the end that already has a string can be re-tested.
     expect(screen.getAllByText('Check again')).toHaveLength(1);
+  });
+
+  it('lets a connection heading wrap, with its status below it on a phone', async () => {
+    renderDialog([settingsMock()]);
+    const label = await screen.findByText('Production — the database that is read');
+    const heading = label.parentElement as HTMLElement;
+    const content = heading.parentElement as HTMLElement;
+
+    // A label held on one line is wider than a phone's dialog and is clipped at both ends.
+    expect(label).not.toHaveClass('MuiTypography-noWrap');
+    expect(content).toHaveClass('MuiAccordionSummary-content');
+    expect(content).toHaveStyle({ minWidth: '0' });
+    expect(mediaStyle(heading, FROM_XS, 'flex-direction')).toBe('column');
+    expect(mediaStyle(heading, FROM_SM, 'flex-direction')).toBe('row');
+    expect(heading).toContainElement(screen.getByText('Connected'));
   });
 
   it('says never checked when a database is named but was not tested, and shows the last error', async () => {

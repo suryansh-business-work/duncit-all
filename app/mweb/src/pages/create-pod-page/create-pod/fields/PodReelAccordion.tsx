@@ -14,6 +14,7 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import MovieOutlinedIcon from '@mui/icons-material/MovieOutlined';
 import VideocamOutlinedIcon from '@mui/icons-material/VideocamOutlined';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
 import { useApolloClient } from '@apollo/client/react';
 import { AiMonitoringChip } from '@duncit/ai-monitoring/mui';
@@ -133,7 +134,7 @@ export default function PodReelAccordion({ form }: Readonly<Props>) {
         </Stack>
       </AccordionSummary>
       <AccordionDetails sx={{ px: 2, pb: 2 }}>
-        <Stack spacing={1.25}>
+        <Stack spacing={1}>
           <Typography variant="caption" sx={{
             color: "text.secondary"
           }}>
@@ -150,7 +151,7 @@ export default function PodReelAccordion({ form }: Readonly<Props>) {
               src={reelUrl}
               controls
               playsInline
-              sx={{ width: '100%', maxHeight: 320, borderRadius: '18px', bgcolor: 'common.black' }}
+              sx={{ width: '100%', maxHeight: 320, borderRadius: `${radii.xs}px`, bgcolor: 'common.black' }}
             />
           )}
           {error && (

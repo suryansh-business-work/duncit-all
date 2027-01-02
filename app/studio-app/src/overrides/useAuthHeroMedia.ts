@@ -11,7 +11,7 @@ import {
 } from '@studio/login/loginSlides';
 import { currentStudio } from '@studio/variant/currentStudio';
 
-/** One request per app launch: the boot and sign-in screens all share it. */
+/** One request per app launch: the sign-in screens all share it. */
 export const useLoginBackgroundStore = createQueryStore(() =>
   graphqlRequest(StudioLoginBackgroundDocument, { app: STUDIO_BUILD_APP[currentStudio().id] }),
 );

@@ -180,6 +180,8 @@ export const ecommBrandTypeDefs = gql`
     "The commission set on this brand (0 = a real 0%), or null when each product's own applies."
     product_commission_override: Float
     pan: String!
+    "The business's 10-character TAN, or empty."
+    tan: String!
     established_year: Int
     address_line1: String!
     city: String!
@@ -237,6 +239,8 @@ export const ecommBrandTypeDefs = gql`
     registered_business_name: String
     gstin: String
     pan: String
+    "10-character TAN. Left out: the stored one is kept."
+    tan: String
     established_year: Int
     address_line1: String
     city: String

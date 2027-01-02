@@ -201,6 +201,10 @@ describe('VenueTypeCapacityScreen — your spaces', () => {
     expect(screen.getByTestId('space-0')).toHaveTextContent(/Hall.*Hall · 40 people/);
     expect(screen.getByTestId('space-1')).toHaveTextContent(/Table number 5.*Table · 4 people/);
     expect(screen.getByTestId('venue-spaces-total')).toHaveTextContent('44 people in all');
+    // The heading and its total sit on the page; only the rows are in the list card.
+    const list = screen.getByTestId('venue-spaces-list');
+    expect(list).toContainElement(screen.getByTestId('space-0'));
+    expect(list).not.toContainElement(screen.getByTestId('venue-spaces-total'));
     expect(screen.queryByTestId('space-0-ai')).toBeNull();
     expect(screen.getByTestId('space-1-ai-switch').props.value).toBe(true);
     expect(screen.getByLabelText('AI table status for Table number 5')).toBeOnTheScreen();

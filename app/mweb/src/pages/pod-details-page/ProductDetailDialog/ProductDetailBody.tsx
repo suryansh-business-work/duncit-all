@@ -1,6 +1,9 @@
 import { Box, ButtonBase, Stack, Typography } from '@mui/material';
 import Chip from '@mui/material/Chip';
+import { radii } from '@duncit/auth-tokens';
 import { ScrollRail } from '@duncit/ui';
+import type { PodShopTermsView } from '@duncit/utils';
+import ProductSellerInfo from '../../product-detail-page/ProductSellerInfo';
 import ProductReviews from '../ProductReviews';
 import { formatRupees, type ProductSpec } from '../product-specs';
 import { useTranslation } from '../../../i18n/useTranslation';
@@ -9,7 +12,7 @@ import ProductSpecsTable from './ProductSpecsTable';
 import type { ProductVariantOption } from './types';
 
 interface Props {
-  product: { id: string; product_name: string; brand_name?: string | null };
+  product: { id: string; product_name: string; brand_name?: string | null; pod_shop_terms?: PodShopTermsView | null };
   images: string[];
   specs: ProductSpec[];
   price: number;
@@ -51,13 +54,13 @@ export default function ProductDetailBody({
               onClick={() => onZoom(imageIndex)}
               aria-label={t('mweb.common.zoomImage')}
               data-testid={`product-detail-image-${imageIndex}`}
-              sx={{ borderRadius: '16px', flex: '0 0 auto' }}
+              sx={{ borderRadius: `${radii.xs}px`, flex: '0 0 auto' }}
             >
               <Box
                 component="img"
                 src={url}
                 alt={product.product_name}
-                sx={{ width: 160, height: 160, borderRadius: '16px', objectFit: 'cover' }}
+                sx={{ width: 160, height: 160, borderRadius: `${radii.xs}px`, objectFit: 'cover' }}
               />
             </ButtonBase>
           ))}
@@ -117,6 +120,7 @@ export default function ProductDetailBody({
         {description || 'No description provided.'}
       </Typography>
       <ProductSpecsTable specs={specs} />
+      <ProductSellerInfo terms={product.pod_shop_terms} withDelivery />
       <ProductReviews productId={product.id} />
     </Stack>
   );

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useMutation } from '@apollo/client/react';
 import { Alert, MenuItem, Stack, TextField, Typography } from '@mui/material';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlineOutlined';
 import { DuncitButton } from '@duncit/buttons';
 import {
   editableTableZones,
@@ -106,7 +107,7 @@ export default function TableZonesEditor({ camera, first, tables }: Readonly<{ c
           {t('venueSmartCameras.common.save')}
         </DuncitButton>
         {current ? (
-          <DuncitButton color="error" onClick={removeBox} data-testid="camera-zones-remove">
+          <DuncitButton color="error" startIcon={<DeleteOutlineIcon />} onClick={removeBox} data-testid="camera-zones-remove">
             {t('venueSmartCameras.cameras.zones.remove', vars)}
           </DuncitButton>
         ) : null}

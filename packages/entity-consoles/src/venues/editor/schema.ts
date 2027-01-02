@@ -4,6 +4,7 @@ import { BANK_ACCOUNT_NUMBER, IFSC, PHONE_INTL_PLUS, UPI_ID } from '@duncit/rege
 import { duplicateCategoryRows, isCompleteCategory, type AdminCategoryValue } from '@duncit/category';
 import {
   makeVenueFoodRefinement,
+  makeVenueTaxRefinement,
   NO_FOOD_MENU_LIMITS,
   pricingInclusionSchema,
   venueFoodShape,
@@ -323,6 +324,11 @@ export function makeVenueFormSchema(
         (value) => !value || GSTIN_PATTERN.test(value),
         t('directory.venueEditor.errGstin'),
       ),
+    // The GST declaration (shared `VenueTaxValues`); its rules are the shared refinement below.
+    tax_scheme: z.string().default('REGISTERED'),
+    tax_category: z.string().default(''),
+    room_tariff: z.union([z.number(), z.string()]).default(''),
+    specified_premises_opted_in: z.boolean().default(false),
     pan: z
       .string()
       .trim()
@@ -361,7 +367,8 @@ export function makeVenueFormSchema(
   })
     // The dishes, QR ordering and its GST — the same rules as the owner's form and
     // the Food Menu tab. The account is the owner's, so ordering needs their link.
-    .superRefine(makeVenueFoodRefinement(t, { limits: foodLimits, editsAccount: false }));
+    .superRefine(makeVenueFoodRefinement(t, { limits: foodLimits, editsAccount: false }))
+    .superRefine(makeVenueTaxRefinement(t));
 }
 
 export type VenueFormSchemaValues = z.infer<ReturnType<typeof makeVenueFormSchema>>;

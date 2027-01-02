@@ -65,6 +65,11 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       enabled: 'Enabled',
       noAppPopupsYet: 'No app popups yet',
       showCloseButton: 'Show ✕ close button',
+      enabledHint: 'Off: the popup is not shown, whatever its dates say.',
+      closeButtonHint: 'Off: there is no close button, but tapping outside the popup still closes it.',
+      startsHint: 'When the popup starts showing',
+      endsHint: 'It stops on its own after this',
+      platformHint: 'Which app builds see it',
     },
     common: {
       audience: 'Audience',
@@ -1926,6 +1931,9 @@ export const MARKETING_BUNDLE: NestedCatalogue = {
       empty: 'Nothing waiting on you. New approvals and follow-ups will appear here.',
     },
     outreach: {
+      nameAbout: 'Only your team sees this name.',
+      descriptionAbout: 'A note on what this sequence is for.',
+      stopOnReplyAbout: 'No further step is sent to somebody who has replied.',
       title: 'Sequences',
       subtitle: 'Step-by-step outreach to your leads, stopped by a reply or an opt-out.',
       introSummary:

@@ -517,7 +517,7 @@ export const policyService = {
     const reworded: string[] = [];
     for (const { slug, from, to } of rewordings) {
       const doc = await PolicyModel.findOne({ ...LIVE, slug });
-      if (!doc || policyContentHash(doc.content || '') !== from) continue;
+      if (!doc || ![from].flat().includes(policyContentHash(doc.content || ''))) continue;
       const content = typeof to === 'string' ? to : rewordText(doc.content, to);
       if (content === null) {
         logs.server.warn('policy.service', 'applyRewordings', { slug, msg: 'passage not found' });

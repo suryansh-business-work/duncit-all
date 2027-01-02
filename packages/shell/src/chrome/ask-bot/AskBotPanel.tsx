@@ -70,7 +70,7 @@ export function AskBotPanel({ botKey, height = 560 }: Readonly<Props>) {
       data-testid="ask-bot-panel"
       sx={{ display: 'flex', flexDirection: 'column', height, minHeight: 0 }}
     >
-      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', px: 2, py: 1.25, borderBottom: 1, borderColor: 'divider' }}>
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', px: 2, py: 1.5, borderBottom: 1, borderColor: 'divider' }}>
         <AppIcon name={bot?.icon ?? 'hub'} fontSize="small" color="primary" />
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <Typography variant="subtitle1" component="h2" noWrap sx={{ fontWeight: 600 }}>

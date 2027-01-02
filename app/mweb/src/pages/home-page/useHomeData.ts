@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo } from 'react';
 import { useQuery } from '@apollo/client/react';
-import { activeCategories, splitPodsByPhase, withinHappeningNearbyWindow } from '@duncit/utils';
+import { activeCategories, matchingFirst, splitPodsByPhase, withinHappeningNearbyWindow } from '@duncit/utils';
 import { useHappeningNearbyDays } from '../../utils/dateFormat';
 import { HEADER_STATIC, HOME_REFRESH_EVENT } from '../../components/app-header/queries';
 import { useUserInfo } from '../../user-info/useUserInfo';
@@ -264,15 +264,17 @@ export function useHomeData({
         ),
     [phases]
   );
-  // Earliest start first, so the pod that has been running longest leads the
-  // rail — the same date-ASC reading the other two rails give.
+  // The member's picks first, then earliest start, so the pod that has been
+  // running longest leads its half — the same reading the other rails give.
   const ongoingPods = useMemo(
     () =>
-      phases.ongoing
-        .slice()
-        .sort(
-          (a: any, b: any) => new Date(a.pod_date_time).getTime() - new Date(b.pod_date_time).getTime()
-        ),
+      matchingFirst(
+        phases.ongoing
+          .slice()
+          .sort(
+            (a: any, b: any) => new Date(a.pod_date_time).getTime() - new Date(b.pod_date_time).getTime()
+          )
+      ),
     [phases]
   );
   const previousPods = useMemo(
@@ -320,19 +322,14 @@ export function useHomeData({
   // as far ahead as the admin's window (Pods > Pod Settings, a week by
   // default). The club sections below keep every upcoming pod.
   const nearbyDays = useHappeningNearbyDays();
+  // Within that window the member's picks lead, each half still by date. The
+  // rail is the head of this one list, so "See all" continues where it stopped.
   const nearbyPods = useMemo(
-    () => withinHappeningNearbyWindow(activePods, nearbyDays),
+    () => matchingFirst(withinHappeningNearbyWindow<any>(activePods, nearbyDays)),
     [activePods, nearbyDays]
   );
 
-  const featuredPods = useMemo(() => {
-    return nearbyPods
-      .slice()
-      .sort(
-        (a: any, b: any) => new Date(a.pod_date_time).getTime() - new Date(b.pod_date_time).getTime()
-      )
-      .slice(0, 10);
-  }, [nearbyPods]);
+  const featuredPods = useMemo(() => nearbyPods.slice(0, 10), [nearbyPods]);
 
   // The pod card's category chip (mock: "Sports" over the image) — the pod's
   // club's CATEGORY name, resolved through the same catalogue the vibe chips use.
@@ -444,9 +441,11 @@ export function useHomeData({
     // When the admin toggle is on, show every category/sub (with its icon) even
     // ones with no pods yet; otherwise only those that currently have pods.
     const isVisible = (c: any) => isActiveCategory(c) && (showAllVibes || chipHasPods(c.id));
-    const categories = cats
-      .filter((c: any) => c.level === 'CATEGORY' && inScope(c) && isVisible(c))
-      .sort((a: any, b: any) => a.name.localeCompare(b.name));
+    const categories = matchingFirst(
+      cats
+        .filter((c: any) => c.level === 'CATEGORY' && inScope(c) && isVisible(c))
+        .sort((a: any, b: any) => a.name.localeCompare(b.name))
+    );
     const subsByParent = new Map<string, any[]>();
     cats
       // inScope here too: without it every SUB in the catalogue is bucketed
@@ -466,7 +465,7 @@ export function useHomeData({
       name: c.name,
       icon: c.icon ?? null,
       iconLayout: c.icon_layout_mweb ?? null,
-      subs: (subsByParent.get(c.id) ?? []).map((s: any) => ({ id: s.id, name: s.name, icon: s.icon ?? null })),
+      subs: matchingFirst(subsByParent.get(c.id) ?? []).map((s: any) => ({ id: s.id, name: s.name, icon: s.icon ?? null })),
     }));
   }, [data, selectedSuperId, isDescendantOf, podCategoryIds, showAllVibes, isActiveCategory]);
 

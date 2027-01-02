@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { AppImage } from '@/components/AppImage';
@@ -20,7 +21,7 @@ export function CartNudgeThumbs({ lines }: Readonly<{ lines: CartLine[] }>) {
       <YStack
         width={THUMB}
         height={THUMB}
-        borderRadius={8}
+        borderRadius={radii.xs}
         alignItems="center"
         justifyContent="center"
         backgroundColor="$primary"
@@ -35,7 +36,7 @@ export function CartNudgeThumbs({ lines }: Readonly<{ lines: CartLine[] }>) {
         <YStack
           key={`${line.pod_id}-${line.product_id}-${line.variant_id}`}
           marginLeft={index === 0 ? 0 : -12}
-          borderRadius={8}
+          borderRadius={radii.xs}
           borderWidth={2}
           borderColor="$surface"
           overflow="hidden"

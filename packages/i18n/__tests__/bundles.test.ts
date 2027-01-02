@@ -85,13 +85,16 @@ describe('shipped fallback bundles', () => {
 });
 
 describe('SHELL_FOOD_TAX_SLICE', () => {
-  it('is exactly the shell bundle’s food-tax words, under their own keys, and nothing else of the shell', () => {
+  it('is exactly the shell bundle’s food and venue GST words, under their own keys, and nothing else of the shell', () => {
     const slice = flattenCatalogue(bundles.SHELL_FOOD_TAX_SLICE);
     const shell = flattenCatalogue(SHELL_BUNDLE);
-    const foodTaxKeys = Object.keys(shell).filter((key) => key.startsWith('shell.foodTax.'));
-    expect(Object.keys(slice).sort()).toEqual(foodTaxKeys.sort());
-    expect(foodTaxKeys.length).toBeGreaterThan(0);
-    for (const key of foodTaxKeys) expect(slice[key]).toBe(shell[key]);
+    const taxKeys = Object.keys(shell).filter(
+      (key) => key.startsWith('shell.foodTax.') || key.startsWith('shell.venueTax.'),
+    );
+    expect(Object.keys(slice).sort()).toEqual(taxKeys.sort());
+    expect(taxKeys).toContain('shell.foodTax.taxMode');
+    expect(taxKeys).toContain('shell.venueTax.category');
+    for (const key of taxKeys) expect(slice[key]).toBe(shell[key]);
   });
 });
 
@@ -129,6 +132,7 @@ describe('NATIVE_STUDIO_SETUP_SLICE', () => {
   const PREFIXES = [
     'venuePricing.',
     'shell.foodTax.',
+    'shell.venueTax.',
     'shell.bannerKit.',
     'shell.podBanners.',
     'shell.richText.',

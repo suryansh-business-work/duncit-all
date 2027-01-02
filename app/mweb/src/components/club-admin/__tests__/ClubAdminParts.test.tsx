@@ -9,6 +9,7 @@ import FactLine from '../FactLine';
 import PagedListBody from '../PagedListBody';
 import PillChips from '../PillChips';
 import QuickActionList from '../QuickActionList';
+import StatStrip from '../StatStrip';
 import type { AuditEntry } from '../audit-entry';
 import { fallbackT } from '../../../i18n/fallback';
 
@@ -37,6 +38,14 @@ describe('FactLine', () => {
   });
 });
 
+describe('StatStrip', () => {
+  it('names each figure under its value', () => {
+    render(<StatStrip stats={[{ testId: 'stat-pods', label: 'Pods', value: '12' }, { testId: 'stat-venues', label: 'Venues', value: '3' }]} />);
+    expect(screen.getByTestId('stat-pods')).toHaveTextContent('12Pods');
+    expect(screen.getByTestId('stat-venues')).toHaveTextContent('3Venues');
+  });
+});
+
 describe('PillChips', () => {
   const options = [
     { value: 'a', label: 'Alpha' },
@@ -52,6 +61,12 @@ describe('PillChips', () => {
     expect(screen.getByTestId('pill-chips-b')).toHaveAttribute('aria-pressed', 'false');
     fireEvent.click(screen.getByTestId('pill-chips-b'));
     expect(onChange).toHaveBeenCalledWith('b');
+  });
+
+  it('fills the picked chip with the primary colour and the rest softly, never outlined', () => {
+    render(<PillChips label="Pick" options={options} value="a" onChange={vi.fn()} />);
+    expect(screen.getByTestId('pill-chips-a')).toHaveClass('MuiChip-filled', 'MuiChip-colorPrimary');
+    expect(screen.getByTestId('pill-chips-b')).toHaveClass('MuiChip-filled', 'MuiChip-colorDefault');
   });
 
   it('can hide the visible heading and still name the group', () => {
@@ -118,6 +133,12 @@ describe('PagedListBody', () => {
     expect(screen.getByTestId('paged-list-body-empty')).toHaveTextContent('Nothing here');
   });
 
+  it('draws the page’s own empty card in place of the plain line', () => {
+    body({ count: 0, empty: <div data-testid="own-empty">Start here</div> });
+    expect(screen.getByTestId('own-empty')).toHaveTextContent('Start here');
+    expect(screen.queryByTestId('paged-list-body-empty')).not.toBeInTheDocument();
+  });
+
   it('shows rows with no load-more when there are no more pages', () => {
     body();
     expect(screen.getByTestId('row')).toBeInTheDocument();
@@ -129,6 +150,12 @@ describe('PagedListBody', () => {
     body({ error: 'Page 2 failed' });
     expect(screen.getByTestId('paged-list-body-error')).toHaveTextContent('Page 2 failed');
     expect(screen.getByTestId('row')).toBeInTheDocument();
+  });
+
+  it('gives each row its own card instead of one shared card when asked', () => {
+    body({ separate: true });
+    expect(screen.getByTestId('paged-list-body-cards')).toContainElement(screen.getByTestId('row'));
+    expect(screen.getByTestId('paged-list-body-cards').parentElement).toBe(screen.getByTestId('paged-list-body'));
   });
 
   it('loads more on press, and disables the button while loading', () => {

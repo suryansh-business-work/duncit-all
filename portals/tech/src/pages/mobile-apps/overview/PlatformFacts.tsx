@@ -42,7 +42,7 @@ export default function PlatformFacts({ app, platform }: Readonly<{ app: AppBuil
   const connection = connectionChip(platform);
 
   return (
-    <Stack spacing={0.75} sx={{ flex: 1, minWidth: 0 }} data-testid={`platform-facts-${platform.platform.toLowerCase()}`}>
+    <Stack spacing={1} sx={{ flex: 1, minWidth: 0 }} data-testid={`platform-facts-${platform.platform.toLowerCase()}`}>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
         {android ? <AndroidIcon fontSize="small" /> : <AppleIcon fontSize="small" />}
         <Typography variant="subtitle2" component="h3">

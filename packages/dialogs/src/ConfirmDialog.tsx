@@ -26,6 +26,8 @@ export interface ConfirmDialogProps {
   destructive?: boolean;
   /** Explicit confirm-button color; wins over `destructive`. */
   confirmColor?: ConfirmColor;
+  /** Draws the confirm button as an outline in its color instead of filled. */
+  outlined?: boolean;
   /** Disables both actions and backdrop close; shows a spinner on the confirm button. */
   busy?: boolean;
   /** Alias of `busy`. */
@@ -52,6 +54,7 @@ export function ConfirmDialog({
   cancelLabel,
   destructive,
   confirmColor,
+  outlined,
   busy,
   loading,
   busyLabel,
@@ -107,7 +110,7 @@ export function ConfirmDialog({
           {cancelLabel ?? t('shell.common.cancel')}
         </DuncitButton>
         <DuncitButton
-          variant="contained"
+          variant={outlined ? 'outlined' : 'contained'}
           color={color}
           startIcon={startIcon}
           onClick={onConfirm}

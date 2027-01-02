@@ -8,6 +8,7 @@ import { ScrollView, Text, XStack, YStack } from 'tamagui';
 import { ModalThemeScope } from '@/components/ModalThemeScope';
 import { Section, OptionChipRow } from '@/components/home/HomeFilterParts';
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { hitSlopFor } from '@/utils/hit-slop';
 import {
   DEFAULT_HOST_PODS_FILTERS,
   HOST_PRICE_OPTIONS,
@@ -80,6 +81,7 @@ export function HostPodsFilterSheet({ open, initial, onApply, onClose }: Readonl
                   Filter pods
                 </Text>
                 <XStack
+                  hitSlop={hitSlopFor(40)}
                   pressStyle={PRESS_STYLE.surface}
                   testID="host-filter-close"
                   tabIndex={0}

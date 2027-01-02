@@ -5,7 +5,7 @@ import ReplayIcon from '@mui/icons-material/Replay';
 import { DuncitButton } from '@duncit/buttons';
 import { formatDateTime, useTranslation } from '@duncit/app-settings';
 import { parseApiError } from '@duncit/utils';
-import { SectionCard } from '@duncit/ui';
+import { PanelBlock, PanelFrame } from './hub/PanelFrame';
 import { CLUB_WHATSAPP_STATUS, RETRY_CLUB_WHATSAPP_EVENT } from './queries';
 import { TRIGGER_LABEL } from './settings/TriggersField';
 
@@ -17,8 +17,24 @@ const PROBLEM_LABEL: Readonly<Record<string, string>> = {
 
 const when = (iso: string | null | undefined): string => (iso ? formatDateTime(iso) : '—');
 
+/** One count as a tile: its name over the number. */
+function CountTile({ label, value, testId }: Readonly<{ label: string; value: number; testId: string }>) {
+  return (
+    <Box sx={{ flex: 1 }} data-testid={testId}>
+      <PanelBlock bare>
+        <Typography variant="caption" component="p" sx={{ color: 'text.secondary', fontWeight: 600 }}>
+          {label}
+        </Typography>
+        <Typography variant="h6" component="p" sx={{ fontWeight: 700 }}>
+          {value}
+        </Typography>
+      </PanelBlock>
+    </Box>
+  );
+}
+
 /** What is waiting, what was held back as a repeat, what failed, and when each group may speak again. */
-export default function StatusCard({ clubId }: Readonly<{ clubId: string }>) {
+export default function StatusCard({ clubId, bare = false }: Readonly<{ clubId: string; bare?: boolean }>) {
   const { t } = useTranslation();
   const { data, error, refetch } = useQuery(CLUB_WHATSAPP_STATUS, { variables: { clubId }, fetchPolicy: 'cache-and-network' });
   const [retry, { loading: retrying }] = useMutation(RETRY_CLUB_WHATSAPP_EVENT);
@@ -30,18 +46,24 @@ export default function StatusCard({ clubId }: Readonly<{ clubId: string }>) {
   };
 
   return (
-    <SectionCard icon={<MonitorHeartIcon color="primary" />} title={t('directory.clubs.whatsapp.statusTitle')}>
+    <PanelFrame bare={bare} icon={<MonitorHeartIcon color="primary" />} title={t('directory.clubs.whatsapp.statusTitle')}>
       <Stack spacing={2}>
         {error && <Alert severity="error">{parseApiError(error)}</Alert>}
         {status?.global_paused && <Alert severity="warning">{t('directory.clubs.whatsapp.globalPaused')}</Alert>}
-        {status && (
+        {status && bare && (
+          <Stack direction="row" spacing={1.5}>
+            <CountTile label={t('directory.clubs.whatsapp.pending')} value={status.pending} testId="club-wa-pending" />
+            <CountTile label={t('directory.clubs.whatsapp.suppressed')} value={status.suppressed} testId="club-wa-suppressed" />
+          </Stack>
+        )}
+        {status && !bare && (
           <Stack direction="row" spacing={1}>
             <Chip label={`${t('directory.clubs.whatsapp.pending')}: ${status.pending}`} />
             <Chip label={`${t('directory.clubs.whatsapp.suppressed')}: ${status.suppressed}`} />
           </Stack>
         )}
         {status?.destinations.map((destination) => (
-          <Box key={destination.destination_id}>
+          <PanelBlock key={destination.destination_id} bare={bare}>
             <Typography variant="subtitle2">{destination.group_name}</Typography>
             <Typography variant="body2" sx={{ color: 'text.secondary' }}>
               {t('directory.clubs.whatsapp.lastSent')}: {when(destination.last_sent_at)} · {t('directory.clubs.whatsapp.nextEligible')}: {when(destination.next_eligible_at)}
@@ -56,10 +78,10 @@ export default function StatusCard({ clubId }: Readonly<{ clubId: string }>) {
                 {destination.last_error}
               </Alert>
             )}
-          </Box>
+          </PanelBlock>
         ))}
         {status && status.failed.length > 0 && (
-          <Box>
+          <PanelBlock bare={bare}>
             <Typography variant="subtitle2" component="h3">
               {t('directory.clubs.whatsapp.failedTitle')}
             </Typography>
@@ -73,9 +95,9 @@ export default function StatusCard({ clubId }: Readonly<{ clubId: string }>) {
                 </DuncitButton>
               </Stack>
             ))}
-          </Box>
+          </PanelBlock>
         )}
       </Stack>
-    </SectionCard>
+    </PanelFrame>
   );
 }

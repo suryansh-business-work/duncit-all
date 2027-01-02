@@ -29,6 +29,7 @@ describe('hostColumns', () => {
       'status',
       'is_active',
       'host_commission_pct',
+      'own_venue_commission_pct',
       'created_at',
     ]);
   });
@@ -50,6 +51,13 @@ describe('hostColumns', () => {
 
   it('shows an em-dash when a host runs nothing yet', () => {
     expect(column('host_categories').valueGetter?.({ ...row, host_categories: [] })).toBe('—');
+  });
+
+  it("reads the own-venue commission apart from the Duncit venue one", () => {
+    const own = column('own_venue_commission_pct');
+    expect(own.valueGetter?.({ ...row, own_venue_commission_override: 18 })).toBe('18%');
+    expect(own.valueGetter?.({ ...row, own_venue_commission_override: 0 })).toBe('0%');
+    expect(own.valueGetter?.(row)).toBe('directory.hostEditor.commissionDefault');
   });
 
   it('reads a set commission as a percentage and an unset one as the default', () => {

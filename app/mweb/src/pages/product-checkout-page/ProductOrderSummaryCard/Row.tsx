@@ -1,4 +1,5 @@
 import { Stack, Typography } from '@mui/material';
+import RollingNumber from '../../../components/motion/RollingNumber';
 
 /** A summary row: label muted, value ink; the total row is 700 and ink. */
 export default function Row({
@@ -6,7 +7,8 @@ export default function Row({
   value,
   bold,
   testId,
-}: Readonly<{ label: string; value: string; bold?: boolean; testId?: string }>) {
+  rolls,
+}: Readonly<{ label: string; value: string; bold?: boolean; testId?: string; rolls?: boolean }>) {
   const size = bold ? '1rem' : '0.875rem';
   return (
     <Stack
@@ -18,7 +20,9 @@ export default function Row({
       <Typography sx={{ fontSize: size, fontWeight: bold ? 700 : 500, color: bold ? 'text.primary' : 'text.secondary' }}>
         {label}
       </Typography>
-      <Typography sx={{ fontSize: size, fontWeight: bold ? 700 : 600, textAlign: 'right' }}>{value}</Typography>
+      <Typography sx={{ fontSize: size, fontWeight: bold ? 700 : 600, textAlign: 'right', whiteSpace: 'nowrap' }}>
+        {rolls ? <RollingNumber value={value} /> : value}
+      </Typography>
     </Stack>
   );
 }

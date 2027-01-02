@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link as RouterLink } from 'react-router';
 import { useMutation } from '@apollo/client/react';
-import { Alert, Link, MenuItem, Stack, TextField } from '@mui/material';
+import { Alert, Box, Link, MenuItem, Stack, TextField, Typography } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import { DuncitButton } from '@duncit/buttons';
 import { ConfirmDialog, notifyError, notifySuccess } from '@duncit/dialogs';
@@ -28,6 +28,7 @@ interface Props {
   ensureBrandId: () => Promise<string | null>;
   /** The brand's integration facts changed on the server; reload them. */
   onChanged: () => void;
+  appLayout?: boolean;
 }
 
 /**
@@ -36,7 +37,7 @@ interface Props {
  * Add dialog here), never per brand; only an account that passed its check
  * can be picked.
  */
-export default function IntegrationPicker({ provider, status, connections, locked, ensureBrandId, onChanged }: Readonly<Props>) {
+export default function IntegrationPicker({ provider, status, connections, locked, ensureBrandId, onChanged, appLayout }: Readonly<Props>) {
   const { t } = useTranslation();
   const [adding, setAdding] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -77,13 +78,8 @@ export default function IntegrationPicker({ provider, status, connections, locke
     if (saved.status.connected) pick(saved.id).catch(() => undefined);
   };
 
-  return (
-    <SectionCard
-      title={title}
-      subtitle={integrationIntro(t, provider)}
-      icon={<IntegrationLogo vendor={provider} label={title} />}
-      action={<IntegrationChips status={status} />}
-    >
+  const content = (
+    <>
       <Stack spacing={2} data-testid={`integration-picker-${key}`}>
         {status?.configured && !status.connected && <IntegrationResult result={status} />}
         {connections?.length === 0 && (
@@ -121,9 +117,11 @@ export default function IntegrationPicker({ provider, status, connections, locke
                 {t('partners.brandWizard.integration.disconnect')}
               </DuncitButton>
             )}
-            <Link component={RouterLink} to={INTEGRATIONS_PATH} variant="body2">
-              {t('partners.integrations.manage')}
-            </Link>
+            {!appLayout && (
+              <Link component={RouterLink} to={INTEGRATIONS_PATH} variant="body2">
+                {t('partners.integrations.manage')}
+              </Link>
+            )}
           </Stack>
         )}
       </Stack>
@@ -138,6 +136,32 @@ export default function IntegrationPicker({ provider, status, connections, locke
         onConfirm={runDisconnect}
         onClose={() => setConfirmOpen(false)}
       />
+    </>
+  );
+
+  return appLayout ? (
+    <Stack spacing={1.5} sx={{ border: 1, borderColor: 'divider', borderRadius: 2, p: 1.5 }}>
+      <Box>
+        <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 700 }}>
+          {title}
+        </Typography>
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          {integrationIntro(t, provider)}
+        </Typography>
+      </Box>
+      <Box sx={{ alignSelf: 'flex-start' }}>
+        <IntegrationChips status={status} />
+      </Box>
+      {content}
+    </Stack>
+  ) : (
+    <SectionCard
+      title={title}
+      subtitle={integrationIntro(t, provider)}
+      icon={<IntegrationLogo vendor={provider} label={title} />}
+      action={<IntegrationChips status={status} />}
+    >
+      {content}
     </SectionCard>
   );
 }

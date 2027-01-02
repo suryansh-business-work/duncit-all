@@ -32,9 +32,9 @@ export default function TokenRows({ control }: Readonly<{ control: Control<Desig
               background: values?.[index]?.value ?? 'transparent',
             }}
           />
-          <RhfTextField control={control} name={`tokens.${index}.name`} size="small" label={t('websiteApp.cms.design.tokenName')} />
-          <RhfTextField control={control} name={`tokens.${index}.value`} size="small" label={t('websiteApp.cms.design.tokenValue')} />
-          <RhfTextField control={control} name={`tokens.${index}.group`} size="small" label={t('websiteApp.cms.design.tokenGroup')} sx={{ maxWidth: { sm: 160 } }} />
+          <RhfTextField control={control} name={`tokens.${index}.name`} size="small" label={t('websiteApp.cms.design.tokenName')} hint={t('websiteApp.cms.design.tokenNameHint')} />
+          <RhfTextField control={control} name={`tokens.${index}.value`} size="small" label={t('websiteApp.cms.design.tokenValue')} hint={t('websiteApp.cms.design.tokenValueHint')} />
+          <RhfTextField control={control} name={`tokens.${index}.group`} size="small" label={t('websiteApp.cms.design.tokenGroup')} hint={t('websiteApp.cms.design.tokenGroupHint')} sx={{ maxWidth: { sm: 160 } }} />
           <DuncitIconButton aria-label={t('websiteApp.cms.design.removeToken')} onClick={() => remove(index)} sx={{ mt: 0.5 }}>
             <DeleteOutlineIcon fontSize="small" />
           </DuncitIconButton>

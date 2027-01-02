@@ -13,6 +13,7 @@ import {
   type IosSigningFileKind,
 } from './iosSigning.service';
 import { companionIosSigningBundle, crmIosSigningBundle, generateCompanionIosSigning, isCompanionApp } from './iosSigning.crm';
+import { iosWidgetSigning } from './iosSigning.widget';
 import type { ReleaseConfirmation } from '@modules/platform/mobileApp/releasePolicy';
 import type { TableQueryInput } from '@utils/table-query';
 
@@ -132,6 +133,10 @@ export const appBuildResolvers = {
         });
       }
       return companionIosSigningBundle(args.app, user.email ?? user.id);
+    },
+    iosWidgetSigning: (_p: unknown, args: { app: AppBuildApp }, ctx: GraphQLContext) => {
+      const user = requireRole(ctx, BUILDS_MANAGE);
+      return iosWidgetSigning(args.app, user.email ?? user.id);
     },
     downloadIosSigningFile: (
       _p: unknown,

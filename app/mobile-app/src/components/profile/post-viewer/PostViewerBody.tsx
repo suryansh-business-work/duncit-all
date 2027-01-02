@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import type { PostComment, PostDetail } from '@/hooks/usePostViewer';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -28,7 +29,7 @@ function PostCommentRow({
   const initial = (author?.first_name?.[0] ?? author?.full_name?.[0] ?? 'U').toUpperCase();
 
   return (
-    <XStack gap={10} paddingVertical={8} alignItems="flex-start">
+    <XStack gap={8} paddingVertical={8} alignItems="flex-start">
       <YStack
         width={32}
         height={32}
@@ -78,14 +79,17 @@ export function PostViewerBody({ post, meId, onToggleLike, onDeleteComment }: Re
   const { muted, danger } = useThemeColors();
 
   return (
-    <RefreshScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: 16 }}>
+    <RefreshScrollView
+      style={{ flex: 1 }}
+      contentContainerStyle={{ paddingHorizontal: spacing.screen }}
+    >
       {post.caption ? (
         <Text fontSize={14} color="$color" paddingVertical={8}>
           {post.caption}
         </Text>
       ) : null}
 
-      <XStack alignItems="center" gap={18} paddingVertical={10}>
+      <XStack alignItems="center" gap={16} paddingVertical={8}>
         <XStack
           testID="post-like"
           role="button"
@@ -97,7 +101,7 @@ export function PostViewerBody({ post, meId, onToggleLike, onDeleteComment }: Re
           hitSlop={12}
           onPress={onToggleLike}
           alignItems="center"
-          gap={6}
+          gap={8}
           pressStyle={PRESS_STYLE.inline}
         >
           <MaterialIcons
@@ -109,7 +113,7 @@ export function PostViewerBody({ post, meId, onToggleLike, onDeleteComment }: Re
             {post.likes_count}
           </Text>
         </XStack>
-        <XStack alignItems="center" gap={6}>
+        <XStack alignItems="center" gap={8}>
           <MaterialIcons name="chat-bubble-outline" size={18} color={muted} />
           <Text fontSize={13.5} fontWeight="600" color="$muted">
             {post.comments_count}

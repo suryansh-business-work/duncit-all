@@ -14,7 +14,7 @@ export function StatusBadge({
   const { t } = useTranslation();
   const tone = STATUS_TONE[status];
   return (
-    <XStack testID={testID} alignItems="center" gap={6}>
+    <XStack testID={testID} alignItems="center" gap={8}>
       <YStack width={10} height={10} borderRadius={999} backgroundColor={tone} />
       <Text fontSize={14} fontWeight="600" color="$color">
         {t(venueTableStatusKey(status))}

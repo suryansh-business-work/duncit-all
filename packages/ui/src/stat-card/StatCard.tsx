@@ -13,7 +13,7 @@ function UsageBar({ percent, progressColor }: Readonly<Pick<StatCardProps, 'perc
       variant="determinate"
       value={Math.max(0, Math.min(100, percent))}
       color={progressColor ?? usageColor(percent)}
-      sx={{ mt: 1.25, height: 6, borderRadius: 3 }}
+      sx={{ mt: 1.5, height: 6, borderRadius: 3 }}
     />
   );
 }

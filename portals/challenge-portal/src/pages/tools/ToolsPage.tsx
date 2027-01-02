@@ -57,7 +57,7 @@ export default function ToolsPage() {
 
   return (
     <Stack spacing={2.5}>
-      <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>
+      <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
         <HandymanIcon color="primary" />
         <Typography component="h1" variant="h5" sx={{ fontWeight: 800 }}>
           {t('challenge.tools.title')}

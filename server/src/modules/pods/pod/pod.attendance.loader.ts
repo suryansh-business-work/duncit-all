@@ -60,6 +60,13 @@ export async function fetchPodAttendance(ids: string[]): Promise<Map<string, Pod
   return out;
 }
 
+/** The counts as `PodAttendanceSummary` serves them. "Nobody scanned" is not
+ * "nobody came" — a virtual pod, or a host who never opened the scanner, must
+ * not read as total absence, so that case is flagged rather than left as zero. */
+export function attendanceSummary(counts: Readonly<PodAttendanceCounts> = ZERO) {
+  return { ...counts, recorded: counts.attended_seats > 0 };
+}
+
 /** One pod's counts. A pod with no booking has no row, which means zero. */
 export async function loadPodAttendance(carrier: CacheCarrier, id: string): Promise<PodAttendanceCounts> {
   return (await loadOne<PodAttendanceCounts>(carrier, BUCKET, id, fetchPodAttendance)) ?? { ...ZERO };

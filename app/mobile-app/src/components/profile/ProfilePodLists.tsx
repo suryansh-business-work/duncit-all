@@ -9,6 +9,7 @@ import { useDetailNav } from '@/hooks/useDetailNav';
 import type { ProfilePod, ProfilePodsKind } from '@/hooks/useProfilePods';
 import { useTranslation } from '@/hooks/useTranslation';
 import { profilePodText } from '@/utils/profile-pod-text';
+import { RiseItem } from '@/animations/RiseItem';
 
 /** The pills over a tab's pods: Upcoming as big cards with the latest past ones
  * under them, Past as rows. mWeb twin: profile-tabs/ProfilePodLists. */
@@ -41,17 +42,23 @@ export function ProfilePodLists({
         </Text>
       ) : null}
       {when === 'upcoming'
-        ? upcoming.map((pod) => <ProfilePodCard key={pod.id} {...props(pod)} />)
+        ? upcoming.map((pod, index) => (
+            <RiseItem key={pod.id} index={index}>
+              <ProfilePodCard {...props(pod)} />
+            </RiseItem>
+          ))
         : null}
       {rows.length > 0 ? (
         <YStack gap={16}>
           {when === 'upcoming' ? (
-            <Text role="heading" fontSize={15} fontWeight="700" color="$color">
+            <Text role="heading" fontSize={15} fontWeight="700" color="$color" paddingTop={8}>
               {t('mweb.profile.pastPods')}
             </Text>
           ) : null}
-          {rows.map((pod) => (
-            <ProfilePodRow key={pod.id} {...props(pod)} />
+          {rows.map((pod, index) => (
+            <RiseItem key={pod.id} index={index}>
+              <ProfilePodRow {...props(pod)} />
+            </RiseItem>
           ))}
         </YStack>
       ) : null}

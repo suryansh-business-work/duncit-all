@@ -3,6 +3,7 @@ import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { Alert, Box, CircularProgress, Stack, TextField } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
+import { PinnedAction } from '@duncit/ui/pinned-action';
 import { DIAL_CODE, PHONE_INTL } from '@duncit/regex';
 import SlotPicker from './SlotPicker';
 import { MEETING_SLOTS, type MeetingSlot, type SurveyKind } from './queries';
@@ -34,11 +35,13 @@ interface Props {
   submitting: boolean;
   error?: string | null;
   onSubmit: (input: MeetingInput) => void;
+  /** The pinned bar's Back: the gate's previous step, as its header arrow. */
+  onBack: () => void;
 }
 
 /** Final gate step: pick an open onboarding slot (booked ones — including the
  * user's own bookings in other onboarding flows — are disabled). */
-export default function MeetingForm({ kind, submitting, error: submitError, onSubmit }: Readonly<Props>) {
+export default function MeetingForm({ kind, submitting, error: submitError, onSubmit, onBack }: Readonly<Props>) {
   const { t } = useTranslation();
   const { data, loading, error } = useQuery<{ meetingSlots: MeetingSlot[] }>(MEETING_SLOTS, {
     variables: { kind },
@@ -147,19 +150,38 @@ export default function MeetingForm({ kind, submitting, error: submitError, onSu
         fullWidth
         slotProps={{ htmlInput: { 'data-testid': 'meeting-notes' } }}
       />
-      {(formError || submitError) && (
-        <Alert data-testid="meeting-form-error" severity="warning">{formError ?? submitError}</Alert>
-      )}
-      <DuncitButton
-        data-testid="primary-action"
-        variant="contained"
-        size="large"
-        fullWidth
-        onClick={submit}
-        disabled={submitting}
-      >
-        {submitting ? 'Booking…' : 'Book this slot'}
-      </DuncitButton>
+      <PinnedAction testId="meeting-form-bar">
+        {(formError || submitError) && (
+          <Alert data-testid="meeting-form-error" severity="warning">{formError ?? submitError}</Alert>
+        )}
+        <Stack direction="row" spacing={1.5}>
+          <Box sx={{ flex: 1, display: 'flex' }}>
+            <DuncitButton
+              data-testid="meeting-back"
+              color="inherit"
+              size="large"
+              fullWidth
+              onClick={onBack}
+              disabled={submitting}
+              sx={{ bgcolor: 'var(--duncit-soft, transparent)' }}
+            >
+              {t('mweb.common.back')}
+            </DuncitButton>
+          </Box>
+          <Box sx={{ flex: 2, display: 'flex' }}>
+            <DuncitButton
+              data-testid="primary-action"
+              variant="contained"
+              size="large"
+              fullWidth
+              onClick={submit}
+              disabled={submitting}
+            >
+              {submitting ? 'Booking…' : 'Book this slot'}
+            </DuncitButton>
+          </Box>
+        </Stack>
+      </PinnedAction>
     </Stack>
   );
 }

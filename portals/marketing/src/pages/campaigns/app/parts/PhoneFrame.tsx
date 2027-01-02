@@ -16,7 +16,7 @@ export default function PhoneFrame({ label, children }: Readonly<Props>) {
     <Box
       component="section"
       aria-label={label}
-      sx={{ width: (theme) => theme.spacing(WIDTH), maxWidth: '100%', aspectRatio: '9 / 17', mx: 'auto', p: 0.75, borderRadius: 6, bgcolor: 'grey.900', boxShadow: 8 }}
+      sx={{ width: (theme) => theme.spacing(WIDTH), maxWidth: '100%', aspectRatio: '9 / 17', mx: 'auto', p: 1, borderRadius: 6, bgcolor: 'grey.900', boxShadow: 8 }}
     >
       <Box sx={{ position: 'relative', height: '100%', overflow: 'hidden', borderRadius: 5, bgcolor: 'background.default' }}>{children}</Box>
     </Box>

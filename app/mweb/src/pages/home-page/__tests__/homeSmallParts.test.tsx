@@ -67,7 +67,7 @@ describe('MyStatusUploadTile', () => {
 
   it('invites adding a status when there are no stories and opens the picker on tap', () => {
     render(<MyStatusUploadTile me={{ full_name: 'Asha Verma', profile_photo: 'me.jpg' }} />);
-    expect(h.tile).toMatchObject({ label: 'My status', add: true, active: false, imageUrl: 'me.jpg', videoUrl: null, initials: 'AV' });
+    expect(h.tile).toMatchObject({ label: 'Your story', add: true, active: false, imageUrl: 'me.jpg', videoUrl: null, initials: 'AV' });
     fireEvent.click(screen.getByTestId('tile'));
     expect(h.openProfilePicker).toHaveBeenCalledTimes(1);
     expect(screen.queryByTestId('my-status-upload-tile-add')).not.toBeInTheDocument();
@@ -110,7 +110,7 @@ describe('MyStatusUploadTile', () => {
   it('shows upload progress, ignores taps while uploading and hides the add button', () => {
     h.upload = { active: true, kind: 'profile', progress: 40, profileUrl: null };
     render(<MyStatusUploadTile me={{ my_stories: [story()] }} onView={vi.fn()} />);
-    expect(h.tile?.label).toBe('Uploading…');
+    expect(h.tile?.label).toBe('Posting…');
     expect(screen.getByText('40%')).toBeInTheDocument();
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '40');
     fireEvent.click(screen.getByTestId('tile'));
@@ -126,7 +126,7 @@ describe('MyStatusUploadTile', () => {
     h.upload = { active: true, kind: 'club', progress: 70, profileUrl: null };
     render(<MyStatusUploadTile me={{}} />);
     expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
-    expect(h.tile?.label).toBe('My status');
+    expect(h.tile?.label).toBe('Your story');
   });
 });
 
@@ -310,5 +310,29 @@ describe('ClubRecommendationRow', () => {
     h.followLoading = true;
     inRouter(<ClubRecommendationRow clubs={[club('a')]} />);
     expect(screen.getByTestId('club-recommendation-join')).toBeDisabled();
+  });
+});
+
+describe('ClubRecommendationRow with sign-up interests', () => {
+  const club = (id: string, matches: boolean) => ({
+    id,
+    club_id: `slug-${id}`,
+    club_name: `Club ${id}`,
+    matches_interests: matches,
+    club_feature_images_and_videos: [],
+  });
+
+  it("draws from the clubs on the viewer's picks, whatever the dice say", () => {
+    h.isFollowing.mockReturnValue(false);
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    inRouter(<ClubRecommendationRow clubs={[club('a', false), club('b', true)]} />);
+    expect(screen.getByTestId('club-recommendation')).toHaveTextContent('Club b');
+  });
+
+  it('still prefers a club not followed yet over a followed one on the picks', () => {
+    h.isFollowing.mockImplementation((id: string) => id === 'b');
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    inRouter(<ClubRecommendationRow clubs={[club('a', false), club('b', true)]} />);
+    expect(screen.getByTestId('club-recommendation')).toHaveTextContent('Club a');
   });
 });

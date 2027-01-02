@@ -4,6 +4,7 @@ import { useMutation, useQuery } from '@apollo/client/react';
 import { Box, Skeleton, Stack, Typography } from '@mui/material';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutlineRounded';
 import StorefrontIcon from '@mui/icons-material/StorefrontOutlined';
+import { radii } from '@duncit/auth-tokens';
 import type { VenueReviewTarget } from '@duncit/gql-types';
 import { logs } from '@duncit/logs';
 import { firstGraphQLError } from '@duncit/utils';
@@ -20,6 +21,7 @@ import {
 } from './queries';
 import ReviewChoices from './ReviewChoices';
 import { hasSession } from './session';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** The answers that mean "this link does not open a venue" rather than "try again". */
 const DEAD_LINK_CODES = new Set(['NOT_FOUND', 'BAD_USER_INPUT', 'FORBIDDEN']);
@@ -84,7 +86,7 @@ export default function VenueReviewLandingPage() {
             src={landing.cover_image_url}
             alt=""
             data-testid="review-landing-cover"
-            sx={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: 2, display: 'block' }}
+            sx={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: `${radii.xs}px`, display: 'block' }}
           />
         )}
         <Stack spacing={1}>
@@ -116,7 +118,7 @@ export default function VenueReviewLandingPage() {
   }
 
   return (
-    <Stack spacing={2.5} sx={{ py: 0.5, pb: 4 }} data-testid="review-landing-screen">
+    <Stack spacing={2.5} sx={{ py: 0.5, pb: 4, ...RISE_CHILDREN_SX }} data-testid="review-landing-screen">
       {body}
     </Stack>
   );

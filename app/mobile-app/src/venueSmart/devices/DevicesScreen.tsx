@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Text, YStack } from 'tamagui';
+import { YStack } from 'tamagui';
 import { VENUE_SMART_FLAGS } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { EmptyState } from '@/components/EmptyState';
+import { GroupLabel } from '@/components/GroupLabel';
+import { PinnedActions } from '@/components/PinnedActions';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -18,7 +20,7 @@ import { LoadStates } from './LoadStates';
 import { useDevices } from './useDevices';
 import { VenueSmartPage } from './VenueSmartPage';
 
-/** One of the list's two groups, under its plain heading; nothing when it is empty. */
+/** One of the list's two groups: its small heading over a card of rows; nothing when it is empty. */
 function DeviceGroup({
   titleKey,
   devices,
@@ -33,14 +35,14 @@ function DeviceGroup({
   const { t } = useTranslation();
   if (devices.length === 0) return null;
   return (
-    <SurfaceCard testID={testID} gap={4}>
-      <Text role="heading" fontSize={15} fontWeight="700" color="$color">
-        {t(titleKey)}
-      </Text>
-      {devices.map((device) => (
-        <DeviceRow key={device.id} device={device} onOpen={onOpen} />
-      ))}
-    </SurfaceCard>
+    <YStack testID={testID} gap={8}>
+      <GroupLabel title={t(titleKey)} />
+      <SurfaceCard gap={4}>
+        {devices.map((device) => (
+          <DeviceRow key={device.id} device={device} onOpen={onOpen} />
+        ))}
+      </SurfaceCard>
+    </YStack>
   );
 }
 
@@ -56,14 +58,16 @@ function DevicesBody({ venueId }: Readonly<{ venueId: string }>) {
 
   return (
     <YStack gap={16}>
-      <DuncitButton
-        testID="venue-smart-devices-add"
-        label={t('venueSmartCameras.devices.add')}
-        icon={<MaterialIcons name="add" size={20} color={onPrimary} />}
-        size="lg"
-        fullWidth
-        onPress={() => setAdding(true)}
-      />
+      <PinnedActions>
+        <DuncitButton
+          testID="venue-smart-devices-add"
+          label={t('venueSmartCameras.devices.add')}
+          icon={<MaterialIcons name="add" size={20} color={onPrimary} />}
+          size="lg"
+          fullWidth
+          onPress={() => setAdding(true)}
+        />
+      </PinnedActions>
       <LoadStates state={devices} testID="venue-smart-devices">
         {empty ? (
           <EmptyState

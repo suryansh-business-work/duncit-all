@@ -1,4 +1,5 @@
 import { Text, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import type { DayTag } from './pricing-calendar';
@@ -54,7 +55,7 @@ export function PricingDayCell({
       minHeight={56}
       padding={4}
       gap={2}
-      borderRadius={12}
+      borderRadius={radii.md}
       borderWidth={1.5}
       borderColor={isToday && !selected ? '$primary' : 'transparent'}
       backgroundColor={paint.background}

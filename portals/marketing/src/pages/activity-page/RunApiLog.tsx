@@ -17,7 +17,7 @@ function ApiEntry({ entry, t, formatDateTime }: Readonly<EntryProps>) {
   // When it happened and what came back, as one line; either may be missing.
   const detail = [entry.at ? formatDateTime(entry.at) : '', entry.summary].filter(Boolean).join(' · ');
   return (
-    <Stack component="li" spacing={0.25} sx={{ py: 0.75, borderBottom: 1, borderColor: 'divider' }} data-testid="marketing-run-api-entry">
+    <Stack component="li" spacing={0.5} sx={{ py: 1, borderBottom: 1, borderColor: 'divider' }} data-testid="marketing-run-api-entry">
       <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'baseline', flexWrap: 'wrap' }}>
         <Typography variant="caption" sx={{ fontWeight: 700 }}>
           {entry.service}

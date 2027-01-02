@@ -323,16 +323,16 @@ export {
   WHATSAPP_BUNDLE,
 };
 
+const shellBranch = (key: string) => catalogueBranch(catalogueBranch(SHELL_BUNDLE, 'shell'), key);
+
 /**
- * Just `shell.foodTax.*` — the GST words and rule messages of the venue food
- * forms, for the surfaces that render them without the portal shell: mWeb and
- * the native app's food menu.
+ * Just the venue's GST words and rule messages — `shell.foodTax.*` (the food
+ * menu forms) and `shell.venueTax.*` (venue registration) — for the surfaces
+ * that render them without the portal shell: mWeb and the native app.
  */
 export const SHELL_FOOD_TAX_SLICE: NestedCatalogue = {
-  shell: { foodTax: catalogueBranch(catalogueBranch(SHELL_BUNDLE, 'shell'), 'foodTax') },
+  shell: { foodTax: shellBranch('foodTax'), venueTax: shellBranch('venueTax') },
 };
-
-const shellBranch = (key: string) => catalogueBranch(catalogueBranch(SHELL_BUNDLE, 'shell'), key);
 const partnersBranch = (key: string) => catalogueBranch(catalogueBranch(PARTNERS_BUNDLE, 'partners'), key);
 /** A few keys of a branch, so a slice does not carry a whole page for two words. */
 const only = (branch: NestedCatalogue, ...keys: readonly string[]): NestedCatalogue =>

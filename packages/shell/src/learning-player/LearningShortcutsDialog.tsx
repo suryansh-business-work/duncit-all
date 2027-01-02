@@ -44,12 +44,12 @@ export default function LearningShortcutsDialog({ open, onClose, pageShortcuts, 
               <Typography id={`learning-shortcut-group-${group.id}`} variant="overline" component="h3" sx={{ color: 'text.secondary' }}>
                 {t(`learning.player.shortcutGroup.${group.id}`)}
               </Typography>
-              <Box component="dl" sx={{ m: 0, display: 'grid', gridTemplateColumns: 'auto 1fr', columnGap: 2, rowGap: 0.75, alignItems: 'center' }}>
+              <Box component="dl" sx={{ m: 0, display: 'grid', gridTemplateColumns: 'auto 1fr', columnGap: 2, rowGap: 1, alignItems: 'center' }}>
                 {group.items.map((item) => (
                   <Box key={item.id} sx={{ display: 'contents' }}>
                     <Box component="dt" sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap' }}>
                       {item.keys.map((key) => (
-                        <Box key={key} component="kbd" sx={{ px: 0.75, py: 0.25, border: 1, borderColor: 'divider', borderRadius: 1, bgcolor: 'action.hover', typography: 'caption', fontFamily: 'inherit' }}>
+                        <Box key={key} component="kbd" sx={{ px: 1, py: 0.5, border: 1, borderColor: 'divider', borderRadius: 1, bgcolor: 'action.hover', typography: 'caption', fontFamily: 'inherit' }}>
                           {key}
                         </Box>
                       ))}

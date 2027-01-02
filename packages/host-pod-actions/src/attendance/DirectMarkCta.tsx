@@ -15,14 +15,15 @@ import { DuncitButton } from '@duncit/buttons';
 export default function DirectMarkCta({
   label,
   onOpen,
-}: Readonly<{ label: string; onOpen: () => void }>) {
+  calm,
+}: Readonly<{ label: string; onOpen: () => void; calm?: boolean }>) {
   return (
     <DuncitButton
-      variant="outlined"
+      variant={calm ? 'text' : 'outlined'}
       onClick={onOpen}
       startIcon={<EditNoteIcon />}
       data-testid="attendance-direct-cta"
-      sx={{ alignSelf: 'flex-start', borderRadius: 999, fontWeight: 800 }}
+      sx={{ alignSelf: calm ? 'center' : 'flex-start', borderRadius: 999, fontWeight: 800 }}
     >
       {label}
     </DuncitButton>

@@ -44,6 +44,7 @@ const ROWS = [
   {
     id: 'pod-1',
     pod_title: 'Sunday Pottery Jam',
+    locality: 'Gomti Nagar',
     no_of_spots: 12,
     pod_amount: 799,
     pod_type: 'PAID',
@@ -52,6 +53,7 @@ const ROWS = [
   {
     id: 'pod-2',
     pod_title: 'Open Studio',
+    locality: null,
     no_of_spots: 1,
     pod_amount: 0,
     pod_type: 'FREE',
@@ -82,18 +84,33 @@ describe('CreatePodStart', () => {
       auth: true,
     });
     expect(within(paid).getByText('Sunday Pottery Jam')).toBeOnTheScreen();
-    expect(within(paid).getByText('12 spots · ₹799')).toBeOnTheScreen();
+    expect(within(paid).getByText('Gomti Nagar · 12 spots · ₹799.00')).toBeOnTheScreen();
+    // Only the latest pod is listed until the host asks for more.
+    expect(screen.queryByTestId('create-pod-start-repeat-pod-2')).toBeNull();
+    const more = screen.getByTestId('create-pod-start-more');
+    expect(more).toHaveProp('aria-expanded', false);
+    fireEvent.press(more);
+    expect(screen.getByText('Show fewer')).toBeOnTheScreen();
     // A free pod reads Free, and one spot is singular.
     expect(
       within(screen.getByTestId('create-pod-start-repeat-pod-2')).getByText('1 spot · Free'),
     ).toBeOnTheScreen();
-    expect(paid).toHaveProp('aria-label', 'Sunday Pottery Jam, 12 spots · ₹799');
+    expect(paid).toHaveProp('aria-label', 'Sunday Pottery Jam, Gomti Nagar · 12 spots · ₹799.00');
     expect(
       screen.getByText('Everything is copied from that pod. You pick a new date.'),
     ).toBeOnTheScreen();
     expect(screen.queryByTestId('create-pod-start-loading')).toBeNull();
     fireEvent.press(paid);
     expect(handlers.onRepeat).toHaveBeenCalledWith('pod-1');
+  });
+
+  it('lists the pods to repeat above the categories', async () => {
+    renderStart();
+    await screen.findByTestId('create-pod-start-repeat-pod-1');
+    const drawn = JSON.stringify(screen.toJSON());
+    expect(drawn.indexOf('create-pod-start-repeat')).toBeLessThan(
+      drawn.indexOf('create-pod-start-categories'),
+    );
   });
 
   it('offers at most six of the host’s categories and starts with the one picked', async () => {
@@ -132,6 +149,13 @@ describe('CreatePodStart', () => {
     expect(screen.queryByTestId('create-pod-start-repeat')).toBeNull();
     expect(screen.queryByTestId('create-pod-start-categories')).toBeNull();
     expect(screen.queryByTestId('create-pod-start-error')).toBeNull();
+  });
+
+  it('offers no “show more” to a host who has hosted just one pod', async () => {
+    mockedRequest.mockResolvedValue({ myHostPodsTable: { rows: ROWS.slice(0, 1) } });
+    renderStart();
+    expect(await screen.findByTestId('create-pod-start-repeat-pod-1')).toBeOnTheScreen();
+    expect(screen.queryByTestId('create-pod-start-more')).toBeNull();
   });
 
   it('says the past pods could not be loaded and still lets the host start from scratch', async () => {
@@ -188,7 +212,12 @@ describe('CreatePodStart', () => {
 describe('CreatePodStartGate', () => {
   const renderGate = (fresh: boolean) =>
     renderWithProviders(
-      <CreatePodStartGate fresh={fresh} hostCategories={CATEGORIES} currencySymbol="₹">
+      <CreatePodStartGate
+        fresh={fresh}
+        hostCategories={CATEGORIES}
+        currencySymbol="₹"
+        header={<Text testID="gate-header">offer</Text>}
+      >
         {(categoryKey) => <Text testID="stepper">{categoryKey ?? 'none'}</Text>}
       </CreatePodStartGate>,
     );
@@ -203,8 +232,11 @@ describe('CreatePodStartGate', () => {
     renderGate(true);
     await screen.findByTestId('create-pod-start-repeat-pod-1');
     expect(screen.queryByTestId('stepper')).toBeNull();
+    // The header belongs to the Start screen; the stepper draws its own.
+    expect(screen.getByTestId('gate-header')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('create-pod-start-scratch'));
     expect(screen.getByTestId('stepper')).toHaveTextContent('none');
+    expect(screen.queryByTestId('gate-header')).toBeNull();
   });
 
   it('hands the stepper the category picked on the Start screen', async () => {

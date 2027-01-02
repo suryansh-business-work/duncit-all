@@ -5,13 +5,6 @@ import { sortShopProducts, type ShopProduct, type ShopSort } from './queries';
 
 type Option = readonly [string, string];
 
-/** Minimum-average-rating buckets for the rating filter ('0' = any). */
-export const SHOP_RATING_OPTIONS: ReadonlyArray<Option> = [
-  ['0', 'Any'],
-  ['3', '3★+'],
-  ['4', '4★+'],
-];
-
 type Matcher = (product: ShopProduct, categoryId: string) => boolean;
 
 const toOptions = (categories: SearchCategory[], level: string, parentId: string): Option[] =>
@@ -39,7 +32,9 @@ export interface ShopFilters {
   superOptions: Option[];
   categoryOptions: Option[];
   subOptions: Option[];
+  /** How many filter choices narrow the list (sort is not one). */
   activeCount: number;
+  clearFilters: () => void;
   visible: ShopProduct[];
 }
 
@@ -47,11 +42,7 @@ export interface ShopFilters {
  * minimum-rating bucket, an include-out-of-stock toggle (off by default so
  * unavailable products are hidden), debounced search and sort. Twin of the
  * mobile app's useShopFilters. */
-export function useShopFilters(
-  categories: SearchCategory[],
-  products: ShopProduct[],
-  matches: Matcher,
-): ShopFilters {
+export function useShopFilters(categories: SearchCategory[], products: ShopProduct[], matches: Matcher): ShopFilters {
   const [query, setQuery] = useState('');
   const [superId, setSuperId] = useState('');
   const [categoryId, setCategoryId] = useState('');
@@ -71,6 +62,11 @@ export function useShopFilters(
     setCategoryId(id);
     setSubId('');
   };
+  const clearFilters = () => {
+    selectSuper('');
+    setMinRating('0');
+    setIncludeOutOfStock(false);
+  };
 
   const superOptions = useMemo(() => toOptions(categories, 'SUPER', ''), [categories]);
   const categoryOptions = useMemo(
@@ -83,11 +79,7 @@ export function useShopFilters(
   );
 
   const effectiveCategoryId = subId || categoryId || superId;
-  const activeCount =
-    (effectiveCategoryId ? 1 : 0) +
-    (minRating === '0' ? 0 : 1) +
-    (includeOutOfStock ? 1 : 0) +
-    (sort === 'NAME' ? 0 : 1);
+  const activeCount = (effectiveCategoryId ? 1 : 0) + (minRating === '0' ? 0 : 1) + (includeOutOfStock ? 1 : 0);
 
   const visible = useMemo(() => {
     const term = search.trim().toLowerCase();
@@ -97,9 +89,7 @@ export function useShopFilters(
       if (!includeOutOfStock && p.pod_available_count <= 0) return false;
       if (min > 0 && (p.review_summary?.average_rating ?? 0) < min) return false;
       if (!term) return true;
-      return Boolean(
-        p.product_name?.toLowerCase().includes(term) || p.brand_name?.toLowerCase().includes(term),
-      );
+      return Boolean(p.product_name?.toLowerCase().includes(term) || p.brand_name?.toLowerCase().includes(term));
     };
     return sortShopProducts(products.filter(keep), sort);
   }, [products, matches, effectiveCategoryId, includeOutOfStock, minRating, search, sort]);
@@ -123,6 +113,7 @@ export function useShopFilters(
     categoryOptions,
     subOptions,
     activeCount,
+    clearFilters,
     visible,
   };
 }

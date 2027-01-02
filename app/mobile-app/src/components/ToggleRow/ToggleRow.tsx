@@ -42,7 +42,7 @@ export function ToggleRow({
       opacity={disabled ? 0.5 : 1}
     >
       <YStack flex={1} gap={2}>
-        <XStack alignItems="center" gap={6}>
+        <XStack alignItems="center" gap={8}>
           <Text fontSize={15} fontWeight="500" color="$color" flexShrink={1}>
             {label}
           </Text>

@@ -2,6 +2,7 @@ import type { ComponentProps } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { YStack } from 'tamagui';
 
+import { radii } from '@duncit/auth-tokens';
 import { AppImage } from '@/components/AppImage';
 import { useThemeColors } from '@/hooks/useThemeColors';
 
@@ -19,7 +20,7 @@ export function ChatRoomAvatar({
     <YStack
       width={48}
       height={48}
-      borderRadius={12}
+      borderRadius={radii.xs}
       overflow="hidden"
       backgroundColor="$primary"
       alignItems="center"

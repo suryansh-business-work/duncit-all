@@ -17,7 +17,7 @@ interface Props {
 export default function CouponScopeFields({ control, scope, lockedPod, pods }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <Stack direction="row" spacing={2}>
+    <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
       <RhfTextField
         control={control}
         name="scope"

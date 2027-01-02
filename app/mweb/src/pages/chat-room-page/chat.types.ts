@@ -82,6 +82,10 @@ export interface PodChatRoomsData {
     | 'club_id'
     | 'super_category_id'
     | 'unread_count'
+    | 'last_message_at'
+    | 'last_message_preview'
+    | 'last_message_type'
+    | 'last_message_sender'
   >[];
   superCategories: SuperCategoryRef[];
 }
@@ -95,6 +99,7 @@ export type ClubChatRoomRow = Pick<
   | 'last_message_at'
   | 'last_message_preview'
   | 'last_message_type'
+  | 'last_message_sender'
   | 'unread_count'
 >;
 

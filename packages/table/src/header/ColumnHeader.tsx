@@ -36,7 +36,7 @@ const SORT_LABEL_SX = {
 } as const;
 
 /** A compact filter button, so the header label keeps its width. */
-const FILTER_BUTTON_SX = { p: 0.25, flexShrink: 0 } as const;
+const FILTER_BUTTON_SX = { p: 0.5, flexShrink: 0 } as const;
 
 interface HeaderLabelProps {
   label: string;
@@ -95,7 +95,7 @@ export function ColumnHeader<T>(props: Readonly<CustomHeaderProps<T> & ColumnHea
   const onSort = sortable ? () => progressSort(false) : null;
 
   return (
-    <Stack direction="row" spacing={0.25} sx={{ alignItems: 'center', width: '100%', minWidth: 0 }}>
+    <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', width: '100%', minWidth: 0 }}>
       <HeaderLabel label={label} sort={sort} firstDir={firstDir} onSort={onSort} testId={`table-sort-${column.field}`} />
       {filterable ? (
         <Tooltip title={filterTitle}>

@@ -1,6 +1,5 @@
-import { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { useMutation, useQuery } from '@apollo/client/react';
+import { useQuery } from '@apollo/client/react';
 import {
   Alert,
   Card,
@@ -17,19 +16,17 @@ import CloseIcon from '@mui/icons-material/Close';
 import { DuncitIconButton } from '@duncit/buttons';
 import { parseApiError } from '@duncit/utils';
 import { fireAndForget, logs } from '@duncit/logs';
+import { useHeldValue } from '@duncit/ui';
 import { MY_BRANDS, type EcommBrand } from '../../queries';
-import {
-  WarehouseForm, toSaveWarehouseVariables, warehouseToValues, type WarehouseFormValues,
-} from '../warehouse-form';
+import { WarehouseForm } from '../warehouse-form';
 import WarehouseList from '../WarehouseList';
-import { MY_BRAND_WAREHOUSES, SAVE_MY_WAREHOUSE, type BrandWarehouse } from '../warehouse.queries';
+import { MY_BRAND_WAREHOUSES, type BrandWarehouse } from '../warehouse.queries';
+import { useWarehouseEditor } from '../useWarehouseEditor';
 import { useTranslation } from '@duncit/app-settings';
 import BrandSettingsHero from './BrandSettingsHero';
 import DeleteWarehouseDialog from './DeleteWarehouseDialog';
 import WarehouseSync from '../WarehouseSync';
 import { usePickupActions } from './usePickupActions';
-
-type Editing = BrandWarehouse | 'new' | null;
 
 /** How long a confirmation stays up. A refusal stays until it is dismissed — it names what to fix. */
 const NOTICE_MS = 4000;
@@ -57,37 +54,19 @@ export default function BrandSettingsPage({
     variables: { brand_doc_id: brandId },
     fetchPolicy: 'cache-and-network',
   });
-  const [saveWarehouse, saveState] = useMutation<any>(SAVE_MY_WAREHOUSE);
   const actions = usePickupActions(brandId, refetch);
   const { notice, setNotice } = actions;
-  const [editing, setEditing] = useState<Editing>(null);
-  const [apiError, setApiError] = useState<string | null>(null);
+  const shownNotice = useHeldValue(notice);
+  const editor = useWarehouseEditor(brandId, () => {
+    setNotice({ severity: 'success', text: t('partners.ecommBrandPage.warehouseSaved') });
+    return refetch();
+  });
 
   const brand: EcommBrand | null =
     brandsData?.myEcommBrands?.find((item: EcommBrand) => item.id === brandId) ?? null;
   const warehouses: BrandWarehouse[] = data?.myBrandPickupLocations ?? [];
-  const busy = saveState.loading || actions.busy;
-  const editingWarehouse = editing && editing !== 'new' ? editing : null;
-  const defaultValues = useMemo(() => warehouseToValues(editingWarehouse), [editingWarehouse]);
+  const busy = editor.saving || actions.busy;
   const brandMissing = !brandsLoading && brandsData && !brand;
-
-  const closeDialog = () => {
-    setEditing(null);
-    setApiError(null);
-  };
-  const save = async (values: WarehouseFormValues) => {
-    setApiError(null);
-    try {
-      await saveWarehouse({
-        variables: toSaveWarehouseVariables(brandId, editingWarehouse?.id ?? null, values),
-      });
-      setNotice({ severity: 'success', text: t('partners.ecommBrandPage.warehouseSaved') });
-      closeDialog();
-      await refetch();
-    } catch (saveError) {
-      setApiError(parseApiError(saveError));
-    }
-  };
 
   if ((brandsLoading && !brandsData) || (loading && !data)) {
     return (
@@ -98,7 +77,7 @@ export default function BrandSettingsPage({
   }
 
   return (
-    <Stack spacing={2.25} sx={{ width: '100%' }}>
+    <Stack spacing={2} sx={{ width: '100%' }}>
       {!embedded && <BrandSettingsHero brand={brand} onBack={() => navigate('/ecomm-brand')} />}
       {brandMissing && <Alert severity="warning" data-testid="brand-settings-not-found">{t('partners.ecommBrandPage.brandWasNotFoundInYour')}</Alert>}
       {error && !brandMissing && <Alert severity="error">{parseApiError(error)}</Alert>}
@@ -114,8 +93,8 @@ export default function BrandSettingsPage({
               <WarehouseList
                 warehouses={warehouses}
                 busy={busy}
-                onAdd={() => { setApiError(null); setEditing('new'); }}
-                onEdit={(warehouse) => { setApiError(null); setEditing(warehouse); }}
+                onAdd={() => editor.open('new')}
+                onEdit={editor.open}
                 onDelete={actions.askDelete}
                 onSetDefault={actions.makeDefault}
                 onToggleActive={actions.toggleActive}
@@ -125,21 +104,21 @@ export default function BrandSettingsPage({
         </Card>
       )}
 
-      <Dialog open={!!editing} onClose={closeDialog} fullWidth maxWidth="sm" aria-labelledby="warehouse-dialog-title">
+      <Dialog open={!!editor.editing} onClose={editor.close} fullWidth maxWidth="sm" aria-labelledby="warehouse-dialog-title">
         <DialogTitle sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1 }}>
           <span id="warehouse-dialog-title">
-            {editingWarehouse ? t('partners.warehouses.editTitle') : t('partners.warehouses.newTitle')}
+            {editor.warehouse ? t('partners.warehouses.editTitle') : t('partners.warehouses.newTitle')}
           </span>
-          <DuncitIconButton size="small" onClick={closeDialog} aria-label={t('shell.common.close')}><CloseIcon /></DuncitIconButton>
+          <DuncitIconButton size="small" onClick={editor.close} aria-label={t('shell.common.close')}><CloseIcon /></DuncitIconButton>
         </DialogTitle>
         <DialogContent dividers>
           <WarehouseForm
-            key={editingWarehouse?.id ?? 'new'}
-            defaultValues={defaultValues}
-            busy={saveState.loading}
-            apiError={apiError}
-            onSave={save}
-            onCancel={closeDialog}
+            key={editor.warehouse?.id ?? 'new'}
+            defaultValues={editor.defaultValues}
+            busy={editor.saving}
+            apiError={editor.apiError}
+            onSave={editor.save}
+            onCancel={editor.close}
           />
         </DialogContent>
       </Dialog>
@@ -153,14 +132,14 @@ export default function BrandSettingsPage({
       />
       <Snackbar
         open={!!notice}
-        autoHideDuration={notice?.severity === 'error' ? null : NOTICE_MS}
+        autoHideDuration={shownNotice?.severity === 'error' ? null : NOTICE_MS}
         onClose={(_event, reason) => {
           // A refusal is not dismissed by a stray click elsewhere on the page.
           if (reason !== 'clickaway' || notice?.severity !== 'error') setNotice(null);
         }}
       >
-        <Alert severity={notice?.severity ?? 'success'} variant="filled" onClose={() => setNotice(null)} sx={{ width: '100%' }}>
-          {notice?.text}
+        <Alert severity={shownNotice?.severity ?? 'success'} variant="filled" onClose={() => setNotice(null)} sx={{ width: '100%' }}>
+          {shownNotice?.text}
         </Alert>
       </Snackbar>
     </Stack>

@@ -29,7 +29,7 @@ export function SearchBox({
       maxLength={maxLength}
       minHeight={48}
       borderRadius={999}
-      paddingHorizontal={18}
+      paddingHorizontal={16}
       backgroundColor="$surface"
       borderColor="$cardBorder"
       color="$color"

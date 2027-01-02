@@ -1,3 +1,4 @@
+import type { ComponentType, ReactNode } from 'react';
 import { Stack } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { AiCheckingIndicator, AiMonitoringChip } from './AiMonitoring';
@@ -11,6 +12,9 @@ interface Props {
   submitLabel: string;
   onBack: () => void;
   onNext: () => void;
+  /** Where an app draws these controls; in place in the form when absent. It
+   * must stay inside the form, or Submit would not send it. */
+  Frame?: ComponentType<{ children: ReactNode }>;
 }
 
 /** Back/Next controls per wizard step; the final step swaps Next for the
@@ -24,10 +28,11 @@ export default function StepActions({
   submitLabel,
   onBack,
   onNext,
+  Frame,
 }: Readonly<Props>) {
   const { t } = useTranslation();
-  return (
-    <Stack spacing={1.25}>
+  const controls = (
+    <Stack spacing={1}>
       {isLast && <AiCheckingIndicator visible={moderating} />}
       <Stack
         direction="row"
@@ -55,4 +60,5 @@ export default function StepActions({
       </Stack>
     </Stack>
   );
+  return Frame ? <Frame>{controls}</Frame> : controls;
 }

@@ -29,11 +29,11 @@ export default function CityLaunchCount({ city, count, target }: Readonly<Props>
   return (
     <Stack spacing={1.5}>
       <LaunchGlass testId="city-launch-hero-card" sx={{ alignSelf: 'center', textAlign: 'center', minWidth: 240 }}>
-        <Stack spacing={0.75} sx={{ alignItems: 'center' }}>
+        <Stack spacing={1} sx={{ alignItems: 'center' }}>
           <Stack
             direction="row"
-            spacing={0.75}
-            sx={{ alignItems: 'center', px: 1.25, py: 0.5, borderRadius: 999, bgcolor: 'rgba(255, 255, 255, 0.14)' }}
+            spacing={1}
+            sx={{ alignItems: 'center', px: 1, py: 0.5, borderRadius: 999, bgcolor: 'rgba(255, 255, 255, 0.14)' }}
           >
             <Box aria-hidden sx={LIVE_DOT_SX} />
             <Typography sx={{ fontSize: 12, fontWeight: 600, lineHeight: '16px' }}>

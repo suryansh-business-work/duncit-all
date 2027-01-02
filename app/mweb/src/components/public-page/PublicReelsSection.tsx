@@ -34,7 +34,7 @@ export default function PublicReelsSection({ venueId, hostUserId }: Props) {
   if (reels.length === 0) return null;
 
   return (
-    <Stack spacing={1.25} data-testid="public-reels-section">
+    <Stack spacing={1} data-testid="public-reels-section">
       <SectionHeader testId="public-reels-section-header" title={t('publicPage.reels.title')} />
       <ScrollRail testId="public-reels-section-rail" gap={1.5}>
         {reels.map((pod) => (

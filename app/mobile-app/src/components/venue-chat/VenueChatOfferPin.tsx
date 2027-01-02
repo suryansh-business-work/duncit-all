@@ -1,7 +1,9 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { isFreeArrangement, venueOfferPin, type PinnedOfferSource } from '@duncit/utils';
 
+import { Reveal } from '@/animations/Reveal';
 import { OfferAnswerBy } from '@/components/venue-offer/OfferAsk';
 import type { OfferSide } from '@/components/venue-offer/offer-format';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -43,40 +45,42 @@ export function VenueChatOfferPin({ offer, side }: Readonly<Props>) {
       ].filter(Boolean);
 
   return (
-    <YStack
-      testID="venue-chat-offer-pin"
-      role="summary"
-      aria-label={t('availability.offers.pin.title')}
-      gap={4}
-      paddingHorizontal={16}
-      paddingVertical={10}
-      backgroundColor="$soft"
-      borderBottomWidth={1}
-      borderColor="$borderColor"
-    >
-      <XStack gap={8} alignItems="center">
-        <MaterialIcons name="push-pin" size={16} color={accent} aria-hidden />
-        <Text fontSize={13} fontWeight="700" color="$color">
-          {t('availability.offers.pin.title')}
-        </Text>
-        <Text
-          testID="venue-chat-offer-pin-status"
-          flex={1}
-          textAlign="right"
-          fontSize={13}
-          fontWeight="700"
-          color={pin.open ? '$accent' : '$muted'}
-          numberOfLines={1}
-        >
-          {t(pin.statusKey)}
-        </Text>
-      </XStack>
-      {pin.open && counters.length > 0 ? (
-        <Text testID="venue-chat-offer-pin-counters" fontSize={12} color="$muted">
-          {counters.join(' · ')}
-        </Text>
-      ) : null}
-      {pin.open ? <OfferAnswerBy at={pin.expiresAt} /> : null}
-    </YStack>
+    <Reveal enter={0}>
+      <YStack
+        testID="venue-chat-offer-pin"
+        role="summary"
+        aria-label={t('availability.offers.pin.title')}
+        gap={spacing.xs}
+        paddingHorizontal={spacing.screen}
+        paddingVertical={spacing.sm}
+        backgroundColor="$soft"
+        borderBottomWidth={1}
+        borderColor="$borderColor"
+      >
+        <XStack gap={8} alignItems="center">
+          <MaterialIcons name="push-pin" size={16} color={accent} aria-hidden />
+          <Text fontSize={13} fontWeight="700" color="$color">
+            {t('availability.offers.pin.title')}
+          </Text>
+          <Text
+            testID="venue-chat-offer-pin-status"
+            flex={1}
+            textAlign="right"
+            fontSize={13}
+            fontWeight="700"
+            color={pin.open ? '$accent' : '$muted'}
+            numberOfLines={1}
+          >
+            {t(pin.statusKey)}
+          </Text>
+        </XStack>
+        {pin.open && counters.length > 0 ? (
+          <Text testID="venue-chat-offer-pin-counters" fontSize={12} color="$muted">
+            {counters.join(' · ')}
+          </Text>
+        ) : null}
+        {pin.open ? <OfferAnswerBy at={pin.expiresAt} /> : null}
+      </YStack>
+    </Reveal>
   );
 }

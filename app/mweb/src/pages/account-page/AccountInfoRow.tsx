@@ -27,9 +27,10 @@ export default function AccountInfoRow({
       title={label}
       subtitle={value}
       onClick={onClick}
+      noChevron={verified}
       right={
         verified ? (
-          <VerifiedIcon fontSize="small" color="success" titleAccess={t('mweb.account.verified')} />
+          <VerifiedIcon fontSize="small" sx={{ color: 'text.secondary' }} titleAccess={t('mweb.account.verified')} />
         ) : null
       }
     />

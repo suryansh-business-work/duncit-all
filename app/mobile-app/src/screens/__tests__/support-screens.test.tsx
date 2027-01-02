@@ -168,6 +168,14 @@ describe('SupportTicketsScreen', () => {
     expect(screen.getByText('Send to support')).toBeOnTheScreen();
   });
 
+  it('drops the form and its pinned button when opening tickets is off', () => {
+    mockFlags = { support_ticket_open: false };
+    renderWithProviders(<SupportTicketsScreen />);
+    expect(screen.getByTestId('support-feature-off')).toBeOnTheScreen();
+    expect(screen.getByTestId('tickets-help-banner')).toBeOnTheScreen();
+    expect(screen.queryByTestId('ticket-send-bar')).toBeNull();
+  });
+
   it('the FAQ banner jumps to FAQs', () => {
     renderWithProviders(<SupportTicketsScreen />);
     fireEvent.press(screen.getByTestId('tickets-faq-banner'));

@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react-native';
 
-import { RentalCheckoutCard } from '@/components/checkout/RentalCheckoutCard';
+import { RentalBillRows } from '@/components/checkout/RentalCheckoutCard';
 import type { CheckoutRentals } from '@/hooks/useCheckoutRentals';
 import { renderWithProviders } from '@/utils/test-utils';
 
@@ -25,10 +25,10 @@ const rentals = (over: Partial<CheckoutRentals> = {}): CheckoutRentals => ({
   ...over,
 });
 
-describe('RentalCheckoutCard', () => {
+describe('RentalBillRows', () => {
   it('renders nothing when no item is picked', () => {
     renderWithProviders(
-      <RentalCheckoutCard
+      <RentalBillRows
         rentals={rentals({ totals: { rent: 0, deposit: 0, total: 0, count: 0 }, lines: [] })}
       />,
     );
@@ -36,7 +36,7 @@ describe('RentalCheckoutCard', () => {
   });
 
   it('lists each rented item with its rent, and its deposit as refunded by Duncit after return', () => {
-    renderWithProviders(<RentalCheckoutCard rentals={rentals()} />);
+    renderWithProviders(<RentalBillRows rentals={rentals()} />);
     const line = screen.getByTestId('checkout-rental-line');
     expect(within(line).getByTestId('checkout-rental-line-racket')).toHaveTextContent(
       /Racket × 2.*₹\s?300/,
@@ -47,7 +47,7 @@ describe('RentalCheckoutCard', () => {
   });
 
   it('adds the rent and the refundable deposit, and says coupons and coins are for the ticket only', () => {
-    renderWithProviders(<RentalCheckoutCard rentals={rentals()} />);
+    renderWithProviders(<RentalBillRows rentals={rentals()} />);
     expect(screen.getByTestId('checkout-rental-rent')).toHaveTextContent(
       /Rent subtotal.*\+ ₹\s?300/,
     );
@@ -58,7 +58,7 @@ describe('RentalCheckoutCard', () => {
   });
 
   it('says the items are collected at the venue and Duncit refunds the deposit once the venue marks them returned', () => {
-    renderWithProviders(<RentalCheckoutCard rentals={rentals()} />);
+    renderWithProviders(<RentalBillRows rentals={rentals()} />);
     const notice = screen.getByTestId('rental-collect-notice');
     expect(within(notice).getByText('Collected at the venue')).toBeOnTheScreen();
     expect(notice).toHaveTextContent(/Once the venue marks the item returned/);
@@ -69,7 +69,7 @@ describe('RentalCheckoutCard', () => {
 
   it('names the deposit as kept by the venue when Finance made deposits non-refundable', () => {
     renderWithProviders(
-      <RentalCheckoutCard
+      <RentalBillRows
         rentals={rentals({ settings: { ...SETTINGS, deposit_refundable: false } })}
       />,
     );
@@ -84,7 +84,7 @@ describe('RentalCheckoutCard', () => {
 
   it('shows no deposit line for items without one', () => {
     renderWithProviders(
-      <RentalCheckoutCard
+      <RentalBillRows
         rentals={rentals({
           totals: { rent: 300, deposit: 0, total: 300, count: 1 },
           lines: [{ id: 'racket', name: 'Racket', quantity: 1, rent: 300, deposit: 0 }],
@@ -96,7 +96,7 @@ describe('RentalCheckoutCard', () => {
   });
 
   it('reads the deposit as refundable before Finance’s rules have loaded', () => {
-    renderWithProviders(<RentalCheckoutCard rentals={rentals({ settings: null })} />);
+    renderWithProviders(<RentalBillRows rentals={rentals({ settings: null })} />);
     expect(screen.getByTestId('checkout-rental-deposit')).toHaveTextContent(/Refundable deposit/);
   });
 });

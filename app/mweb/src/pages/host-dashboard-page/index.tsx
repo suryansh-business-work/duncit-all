@@ -9,6 +9,7 @@ import HealthRow from './HealthRow';
 import StatCard from './StatCard';
 import { HOST_DASHBOARD_ME, HOST_DASHBOARD_PODS } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** Host Dashboard — figures only: earnings, pod stats, insights and profile
  * health. Split out from "Your Pods" (which is now just the pods list). B2-#5. */
@@ -58,7 +59,7 @@ export default function HostDashboardPage() {
   ];
 
   return (
-    <Stack data-testid="host-dashboard-screen" spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }}>
+    <Stack data-testid="host-dashboard-screen" spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%', ...RISE_CHILDREN_SX }}>
       <StudioPageHeader
         icon={<SpaceDashboardIcon fontSize="small" />}
         title={t('mweb.hostDashboard.dashboard')}

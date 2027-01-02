@@ -83,6 +83,13 @@ describe('PodBasicsCards', () => {
     expect(uploads.at(-1)).toMatchObject({ value: '' });
   });
 
+  it('shows no example text unless the form asks for it', () => {
+    renderWithProviders(<Harness />);
+
+    expect(screen.getByTestId('field-title').props.placeholder).toBeUndefined();
+    expect(screen.getByTestId('field-about').props.placeholder).toBeUndefined();
+  });
+
   it('counts the title against its limit as it is typed, trimmed, and caps it there', () => {
     renderWithProviders(<Harness />);
     const count = screen.getByTestId('pod-title-count');

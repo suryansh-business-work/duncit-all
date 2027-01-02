@@ -28,7 +28,7 @@ export default function PostTargets({ post }: Readonly<{ post: SocialScheduledPo
   const { t } = useTranslation();
   return (
     <>
-      <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap', mt: 1 }}>
+      <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', mt: 1 }}>
         {post.targets.map((target) => (
           <TargetChip key={target.account_id} target={target} label={`${target.account_name} · ${t(TARGET_STATUS_LABEL[target.status])}`} />
         ))}

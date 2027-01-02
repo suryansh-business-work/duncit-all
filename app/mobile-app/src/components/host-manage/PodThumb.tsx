@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { YStack } from 'tamagui';
 
+import { radii } from '@duncit/auth-tokens';
 import { AppImage } from '@/components/AppImage';
 import { useThemeColors } from '@/hooks/useThemeColors';
 
-const THUMB_STYLE = { width: 96, height: 54, borderRadius: 12 };
+const THUMB_STYLE = { width: 96, height: 54, borderRadius: radii.xs };
 
 /**
  * A pod's 16:9 cover thumbnail. A pod with no still — or one whose image fails

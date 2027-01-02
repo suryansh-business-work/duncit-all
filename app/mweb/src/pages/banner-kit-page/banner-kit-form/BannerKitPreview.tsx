@@ -1,5 +1,6 @@
 import { useWatch } from 'react-hook-form';
 import { Avatar, Box, Stack, Typography } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { normalizeInstagramHandle, previewBackground, type BannerKitControl, type BannerKitEntity } from './banner-kit.types';
 
@@ -33,8 +34,8 @@ export default function BannerKitPreview({ entity, name, control }: Readonly<Pro
         aria-hidden
         data-testid="banner-kit-preview-slide"
         data-fill={previewBackground(brandColor)}
-        spacing={1.25}
-        sx={{ bgcolor: previewBackground(brandColor), aspectRatio: '4 / 5', p: 1.75, borderRadius: 2, overflow: 'hidden', maxWidth: 360 }}
+        spacing={1}
+        sx={{ bgcolor: previewBackground(brandColor), aspectRatio: '4 / 5', p: 1.5, borderRadius: `${radii.xs}px`, overflow: 'hidden', maxWidth: 360 }}
       >
         <Stack direction="row" spacing={1} sx={{ ...PANEL_SX, alignItems: 'center' }}>
           {logoUrl && (
@@ -52,7 +53,7 @@ export default function BannerKitPreview({ entity, name, control }: Readonly<Pro
         <Box
           data-testid="banner-kit-preview-photo"
           data-photo={photo ?? ''}
-          sx={{ flex: 1, borderRadius: 1.5, bgcolor: 'action.hover', backgroundImage: photo ? `url("${photo}")` : 'none', backgroundSize: 'cover' }}
+          sx={{ flex: 1, borderRadius: `${radii.xs}px`, bgcolor: 'action.hover', backgroundImage: photo ? `url("${photo}")` : 'none', backgroundSize: 'cover' }}
         />
         {(tagline || handle) && (
           <Box sx={PANEL_SX}>

@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { formatMoney, shipToLines } from '@duncit/utils';
 
 import { AppImage } from '@/components/AppImage';
@@ -14,8 +15,8 @@ export function BrandOrderItems({ order }: Readonly<{ order: BrandOrder }>) {
   const money = (amount: number) => formatMoney(amount, { symbol: order.currency_symbol });
   const to = order.shipping_address;
   return (
-    <YStack gap={10}>
-      <Text role="heading" fontSize={14} fontWeight="700" color="$color">
+    <YStack gap={8}>
+      <Text role="heading" fontSize={18} fontWeight="700" color="$color">
         {t('mweb.brandOrders.items')}
       </Text>
       {order.line_items.map((line) => (
@@ -23,13 +24,13 @@ export function BrandOrderItems({ order }: Readonly<{ order: BrandOrder }>) {
           {line.image_url ? (
             <AppImage
               source={{ uri: line.image_url }}
-              style={{ width: 36, height: 36, borderRadius: 8 }}
+              style={{ width: 36, height: 36, borderRadius: radii.xs }}
             />
           ) : (
             <YStack
               width={36}
               height={36}
-              borderRadius={8}
+              borderRadius={radii.xs}
               backgroundColor="$soft"
               alignItems="center"
               justifyContent="center"
@@ -50,7 +51,7 @@ export function BrandOrderItems({ order }: Readonly<{ order: BrandOrder }>) {
         justifyContent="space-between"
         borderTopWidth={1}
         borderColor="$borderColor"
-        paddingTop={10}
+        paddingTop={8}
       >
         <Text fontSize={14} fontWeight="700" color="$color">
           {t('mweb.brandOrders.total')}

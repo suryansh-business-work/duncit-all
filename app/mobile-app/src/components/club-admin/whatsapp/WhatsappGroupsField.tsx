@@ -1,6 +1,6 @@
 import { useFieldArray, useFormState, type Control } from 'react-hook-form';
 import { MaterialIcons } from '@expo/vector-icons';
-import { XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 import {
   CLUB_WA_BLANK_DESTINATION,
   CLUB_WA_MAX_GROUPS,
@@ -14,7 +14,6 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { ClubWhatsappGroupChoice } from './clubWhatsapp.convert';
 import { WhatsappDestinationRow } from './WhatsappDestinationRow';
-import { WhatsappSubheading } from './WhatsappSection';
 
 interface Props {
   control: Control<ClubWaSettingsFormInput, unknown, ClubWaSettingsValues>;
@@ -39,11 +38,10 @@ export function WhatsappGroupsField({ control, choices }: Readonly<Props>) {
     });
 
   return (
-    <YStack gap={10}>
-      <WhatsappSubheading
-        title={t('directory.clubs.whatsapp.groupsTitle')}
-        hint={t('directory.clubs.whatsapp.groupsHint')}
-      />
+    <YStack gap={8}>
+      <Text fontSize={13} color="$muted">
+        {t('directory.clubs.whatsapp.groupsHint')}
+      </Text>
       {choices.length === 0 ? (
         <NoticeCard
           tone="warning"
@@ -65,16 +63,15 @@ export function WhatsappGroupsField({ control, choices }: Readonly<Props>) {
           <NoticeCard tone="warning" title={listError} testID="club-wa-groups-error" />
         </YStack>
       ) : null}
-      <XStack>
-        <DuncitButton
-          label={t('directory.clubs.whatsapp.addGroup')}
-          variant="outline"
-          icon={<MaterialIcons name="add" size={18} color={primary} />}
-          disabled={cannotAdd}
-          onPress={add}
-          testID="club-wa-add-group"
-        />
-      </XStack>
+      <DuncitButton
+        label={t('directory.clubs.whatsapp.addGroup')}
+        variant="soft"
+        fullWidth
+        icon={<MaterialIcons name="add" size={18} color={primary} />}
+        disabled={cannotAdd}
+        onPress={add}
+        testID="club-wa-add-group"
+      />
     </YStack>
   );
 }

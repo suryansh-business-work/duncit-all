@@ -1,13 +1,21 @@
 import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack, YStack } from 'tamagui';
+import { ScrollView } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { PAYMENT_FAILURE_KEYS, type PaymentFailure } from '@duncit/utils';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
-import { PRESS_STYLE } from '@duncit/buttons-native';
+
+import { DuncitButton } from '@/components/DuncitButton';
+import { DialogHeader } from '@/components/DuncitDialog';
 import { DeductedNotice } from './DeductedNotice';
 import { PaymentIdLine } from './PaymentIdLine';
 import { PaymentSupportSection } from './PaymentSupportSection';
+
+const BODY_STYLE = { flexShrink: 1 } as const;
+const BODY_CONTENT = { paddingHorizontal: 20, paddingTop: 4, paddingBottom: 4, gap: 12 } as const;
 
 /** The screen lets the buyer file a deduction claim against this Duncit payment. */
 export interface PaymentClaimCapability {
@@ -45,6 +53,7 @@ export function PaymentFailureDialog({
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const { danger } = useThemeColors();
+  const insets = useSafeAreaInsets();
   if (!failure) return null;
 
   const keys = PAYMENT_FAILURE_KEYS[failure.kind];
@@ -59,111 +68,95 @@ export function PaymentFailureDialog({
       bottom={0}
       zIndex={300}
       backgroundColor="rgba(0,0,0,0.55)"
-      alignItems="center"
-      justifyContent="center"
-      padding={24}
+      justifyContent="flex-end"
     >
+      {/* A bottom sheet, drawn in place rather than as a second Modal: it opens
+          as the gateway's own window is closing. */}
       <YStack
-        width="100%"
-        maxWidth={360}
-        gap={12}
-        padding={24}
-        borderRadius={28}
+        maxHeight="88%"
+        borderTopLeftRadius={28}
+        borderTopRightRadius={28}
+        overflow="hidden"
         backgroundColor="$surface"
       >
-        <YStack
-          width={64}
-          height={64}
-          borderRadius={32}
-          alignSelf="center"
-          alignItems="center"
-          justifyContent="center"
-          backgroundColor="$dangerSoft"
-        >
-          <MaterialIcons name="error-outline" size={32} color={danger} />
-        </YStack>
-        <Text role="heading" fontSize={20} fontWeight="600" color="$color" textAlign="center">
-          {t(keys.title)}
-        </Text>
-        <Text fontSize={14} color="$muted" textAlign="center">
-          {t(keys.body)}
-        </Text>
-
-        {failure.paymentId ? <PaymentIdLine paymentId={failure.paymentId} /> : null}
-
-        {/* The gateway's own words, never ours — a buyer ringing their bank
-            needs the reason the bank will recognise. */}
-        {failure.description ? (
-          <Text fontSize={11} color="$muted">
-            {t('mweb.payment.gatewaySaid', { vars: { reason: failure.description } })}
-          </Text>
-        ) : null}
-
-        <DeductedNotice />
-
-        {failure.raisesTicket ? (
-          <YStack gap={4} testID="payment-ticket-status">
-            {ticketPending ? (
-              <Text fontSize={11} color="$muted">
-                {t('mweb.payment.ticketPending')}
-              </Text>
-            ) : null}
-            {ticketNo ? (
-              <Text testID="payment-ticket-no" fontSize={13} color="$color">
-                {t('mweb.payment.ticketRaised', { vars: { ticket: ticketNo } })}
-              </Text>
-            ) : null}
-            {ticketFailed ? (
-              <Text fontSize={11} color="$muted">
-                {t('mweb.payment.ticketFailed')}
-              </Text>
-            ) : null}
+        <DialogHeader
+          testID="payment-failure-dialog"
+          title={t(keys.title)}
+          closeLabel={t('mweb.common.close')}
+          onClose={onClose}
+        />
+        <ScrollView style={BODY_STYLE} contentContainerStyle={BODY_CONTENT}>
+          <YStack
+            width={40}
+            height={40}
+            borderRadius={20}
+            alignItems="center"
+            justifyContent="center"
+            backgroundColor="$dangerSoft"
+          >
+            <MaterialIcons name="error-outline" size={24} color={danger} />
           </YStack>
-        ) : null}
+          <Text fontSize={14} color="$color">
+            {t(keys.body)}
+          </Text>
 
-        {claim?.paymentDocId ? <PaymentSupportSection paymentDocId={claim.paymentDocId} /> : null}
-
-        <XStack gap={8} marginTop={4}>
-          <XStack
-            pressStyle={PRESS_STYLE.control}
-            testID="payment-failure-close"
-            role="button"
-            tabIndex={0}
-            aria-label={t('mweb.payment.close')}
-            onPress={onClose}
-            flex={1}
-            height={48}
-            paddingHorizontal={18}
-            alignItems="center"
-            justifyContent="center"
-            borderRadius={999}
-            borderWidth={1}
-            borderColor="$borderColor"
-          >
-            <Text fontSize={14} fontWeight="600" color="$color">
-              {t('mweb.payment.close')}
+          {/* The gateway's own words, never ours — a buyer ringing their bank
+              needs the reason the bank will recognise. */}
+          {failure.description ? (
+            <Text fontSize={11} color="$muted">
+              {t('mweb.payment.gatewaySaid', { vars: { reason: failure.description } })}
             </Text>
-          </XStack>
-          <XStack
-            pressStyle={PRESS_STYLE.control}
+          ) : null}
+
+          <DeductedNotice />
+
+          {failure.paymentId ? <PaymentIdLine paymentId={failure.paymentId} /> : null}
+
+          {failure.raisesTicket ? (
+            <YStack gap={4} testID="payment-ticket-status">
+              {ticketPending ? (
+                <Text fontSize={11} color="$muted">
+                  {t('mweb.payment.ticketPending')}
+                </Text>
+              ) : null}
+              {ticketNo ? (
+                <Text testID="payment-ticket-no" fontSize={13} color="$color">
+                  {t('mweb.payment.ticketRaised', { vars: { ticket: ticketNo } })}
+                </Text>
+              ) : null}
+              {ticketFailed ? (
+                <Text fontSize={11} color="$muted">
+                  {t('mweb.payment.ticketFailed')}
+                </Text>
+              ) : null}
+            </YStack>
+          ) : null}
+
+          {claim?.paymentDocId ? <PaymentSupportSection paymentDocId={claim.paymentDocId} /> : null}
+        </ScrollView>
+        <YStack
+          gap={spacing.sm}
+          paddingHorizontal={20}
+          paddingTop={8}
+          paddingBottom={20 + insets.bottom}
+        >
+          <DuncitButton
             testID="payment-failure-retry"
-            role="button"
-            tabIndex={0}
-            aria-label={t('mweb.payment.retry')}
+            label={t('mweb.payment.retry')}
             onPress={onRetry}
-            flex={1}
-            height={48}
-            paddingHorizontal={18}
-            alignItems="center"
-            justifyContent="center"
-            borderRadius={999}
-            backgroundColor="$primary"
-          >
-            <Text fontSize={14} fontWeight="600" color="$onPrimary">
-              {t('mweb.payment.retry')}
-            </Text>
-          </XStack>
-        </XStack>
+            size="lg"
+            fullWidth
+          />
+          <DuncitButton
+            testID="payment-failure-close"
+            label={t('mweb.payment.close')}
+            onPress={onClose}
+            variant="soft"
+            tone="neutral"
+            size="lg"
+            fullWidth
+          />
+        </YStack>
       </YStack>
     </YStack>
   );

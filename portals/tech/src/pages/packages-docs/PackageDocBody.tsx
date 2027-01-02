@@ -13,8 +13,8 @@ import { fenceTag, monacoLanguage } from './editor/monaco-language';
  * README dropped into a card.
  */
 const CODE_SX = {
-  px: 0.75,
-  py: 0.25,
+  px: 1,
+  py: 0.5,
   borderRadius: 0.75,
   bgcolor: 'action.hover',
   fontFamily: 'monospace',
@@ -39,7 +39,7 @@ function fenceOf(children: ReactNode): FenceParts {
   return { code: String(props.children ?? ''), className: props.className ?? '' };
 }
 
-const CELL_SX = { border: 1, borderColor: 'divider', px: 1.25, py: 0.75, textAlign: 'left' };
+const CELL_SX = { border: 1, borderColor: 'divider', px: 1.5, py: 1, textAlign: 'left' };
 
 const COMPONENTS: Components = {
   // The page title is the h1 and the package name the h2, so a doc's own
@@ -77,7 +77,7 @@ const COMPONENTS: Components = {
       sx={{
         fontWeight: 700,
         mt: 2.5,
-        mb: 0.75
+        mb: 1
       }}>
       {children}
     </Typography>
@@ -95,7 +95,7 @@ const COMPONENTS: Components = {
     </Typography>
   ),
   p: ({ children }) => (
-    <Typography variant="body2" sx={{ my: 1.25, lineHeight: 1.7 }}>
+    <Typography variant="body2" sx={{ my: 1.5, lineHeight: 1.7 }}>
       {children}
     </Typography>
   ),

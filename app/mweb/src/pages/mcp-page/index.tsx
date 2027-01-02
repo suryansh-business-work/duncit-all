@@ -6,6 +6,7 @@ import { PartnerMcpConnections } from '@duncit/ui';
 import StudioPageHeader from '../../components/StudioPageHeader';
 import { useTranslation } from '../../i18n/useTranslation';
 import { MY_PARTNER_MCP_CONNECTORS } from './queries';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * /mcp: connect Claude or ChatGPT to the studios the partner runs — the Partner
@@ -16,7 +17,7 @@ export default function McpPage() {
   const { t } = useTranslation();
   const { data, error, refetch } = useQuery(MY_PARTNER_MCP_CONNECTORS);
   return (
-    <Stack spacing={2} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="mcp-page">
+    <Stack spacing={2} sx={{ maxWidth: 760, mx: 'auto', width: '100%', ...RISE_CHILDREN_SX }} data-testid="mcp-page">
       <StudioPageHeader title={t('partners.mcp.title')} info={t('studioMenu.info.mcp')} />
       <PartnerMcpConnections
         connectors={data?.myPartnerMcpConnectors}

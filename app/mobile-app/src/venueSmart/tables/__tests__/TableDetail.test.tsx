@@ -49,6 +49,7 @@ const DETAIL = {
   seats: 4,
   sort: 3,
   status: 'IN_USE',
+  status_changed_at: '2026-12-17T09:00:00.000Z',
   status_source: 'STAFF',
   qr_token: 'tok_aaaaaaaaaaaaaaaa',
   automations: { send_paid_to_kitchen: true, notify_staff: true, request_cleaning: false },
@@ -134,6 +135,26 @@ describe('Table page: the table', () => {
     expect(screen.getByText('Menu opened from the QR')).toBeTruthy();
     expect(screen.getByText(/^Guest · /)).toBeTruthy();
     expect(screen.queryByTestId('table-qr')).toBeNull();
+    // One dot for each step of the history, and the status beside the name.
+    expect(screen.getAllByTestId(/^table-history-dot-/)).toHaveLength(2);
+    expect(screen.getByTestId('table-summary-status')).toHaveTextContent('Occupied');
+  });
+
+  it('says how long it has been so, and that a camera said it while monitoring is on', async () => {
+    const clock = jest.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-17T09:08:00.000Z'));
+    mockFlags = on(VENUE_SMART_FLAGS.TABLES, VENUE_SMART_FLAGS.TABLE_MONITORING);
+    detail = { ...DETAIL, status_source: 'CAMERA' };
+    await render();
+    expect(screen.getByTestId('table-timing')).toHaveTextContent('8 min · Camera says occupied');
+    clock.mockRestore();
+  });
+
+  it('leaves the camera out of the timing line while monitoring is off', async () => {
+    const clock = jest.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-12-17T09:08:00.000Z'));
+    detail = { ...DETAIL, status_source: 'CAMERA' };
+    await render();
+    expect(screen.getByTestId('table-timing').props.children).toBe('8 min');
+    clock.mockRestore();
   });
 
   it('says nothing has happened yet for a table with no history or place', async () => {

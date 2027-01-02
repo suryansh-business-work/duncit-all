@@ -1,5 +1,6 @@
 import { CameraView } from 'expo-camera';
 import { Text, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 
 interface Props {
   granted: boolean;
@@ -25,7 +26,7 @@ export function ScannerFrame({ granted, scanning, onCode }: Readonly<Props>) {
         testID="ticket-scan-camera"
         width="100%"
         aspectRatio={1}
-        borderRadius={16}
+        borderRadius={radii.xs}
         overflow="hidden"
         backgroundColor="#000"
       >

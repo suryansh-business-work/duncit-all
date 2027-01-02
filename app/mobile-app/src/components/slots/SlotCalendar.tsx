@@ -67,7 +67,7 @@ export default function SlotCalendar({
 
   if (days.length === 0) {
     return (
-      <YStack gap={6}>
+      <YStack gap={8}>
         <Text testID="slot-calendar-empty" fontSize={13} color="$muted">
           {labels.empty}
         </Text>
@@ -77,7 +77,7 @@ export default function SlotCalendar({
   }
 
   return (
-    <YStack gap={10} testID="slot-calendar">
+    <YStack gap={8} testID="slot-calendar">
       <YStack gap={2}>
         <Text fontSize={14} fontWeight="600" color="$color">
           {labels.date}
@@ -102,7 +102,7 @@ export default function SlotCalendar({
         labels={labels}
       />
 
-      <YStack gap={6}>
+      <YStack gap={8}>
         <Text fontSize={14} fontWeight="600" color="$color">
           {labels.availableSlots}
         </Text>
@@ -123,8 +123,8 @@ export default function SlotCalendar({
                     if (!slot.disabled) onPick(slot);
                   }}
                   minWidth={96}
-                  paddingHorizontal={14}
-                  paddingVertical={10}
+                  paddingHorizontal={12}
+                  paddingVertical={8}
                   borderRadius={16}
                   borderWidth={1}
                   borderColor={selected ? '$primary' : '$borderColor'}

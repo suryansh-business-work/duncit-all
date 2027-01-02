@@ -48,6 +48,11 @@ describe('host identity documents', () => {
     for (const label of ['Collect Aadhaar', 'Collect PAN', 'Collect police verification']) {
       expect(toggle(label)).toBeChecked();
     }
+    expect(toggle('Collect Aadhaar')).toHaveAccessibleDescription('Off: Aadhaar is not asked of this host.');
+    expect(toggle('Collect PAN')).toHaveAccessibleDescription('Off: PAN is not asked of this host.');
+    expect(toggle('Collect police verification')).toHaveAccessibleDescription(
+      'Off: police verification is not asked of this host.',
+    );
     expect(screen.getByLabelText(/Aadhar number/)).toBeInTheDocument();
     expect(screen.getByLabelText(/PAN number/i)).toBeInTheDocument();
   });

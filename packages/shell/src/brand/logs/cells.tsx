@@ -16,7 +16,7 @@ export type ChangeLogValueRow = Pick<BrandChangeLogRow, 'field' | 'field_label' 
 
 /** The field's readable label, with the document path it maps to underneath. */
 export const renderField = (row: ChangeLogValueRow) => (
-  <Stack spacing={0.25} component="span">
+  <Stack spacing={0.5} component="span">
     <Typography variant="caption" component="span" sx={{ fontWeight: 'fontWeightBold' }}>
       {row.field_label || row.field}
     </Typography>
@@ -66,7 +66,7 @@ export const renderSource = (t: Translate) => (row: BrandChangeLogRow) => (
 
 /** Who did it: the name they are stored under, over the account id. */
 export const renderActorName = (row: BrandChangeLogRow) => (
-  <Stack spacing={0.25} component="span">
+  <Stack spacing={0.5} component="span">
     <Typography variant="caption" component="span">
       {row.actor_name || EMPTY}
     </Typography>

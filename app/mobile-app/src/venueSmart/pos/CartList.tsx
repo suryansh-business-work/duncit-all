@@ -21,7 +21,7 @@ export function CartList({ lines, onQty, sentCount }: Readonly<Props>) {
   const { t } = useTranslation();
   if (lines.length === 0 && sentCount === 0) return null;
   return (
-    <YStack gap={10} testID="pos-cart">
+    <SurfaceCard gap={12} padding={12} testID="pos-cart">
       <SectionTitle>{t('venueSmartPos.cart.title')}</SectionTitle>
       {sentCount > 0 ? (
         <Text testID="pos-cart-sent" fontSize={14} color="$muted">
@@ -35,31 +35,29 @@ export function CartList({ lines, onQty, sentCount }: Readonly<Props>) {
           note: line.note,
         });
         return (
-          <SurfaceCard key={line.key} testID={`pos-cart-${line.key}`} padding={12}>
-            <XStack alignItems="center" gap={10}>
-              <YStack flex={1} gap={2}>
-                <Text fontSize={15} fontWeight="700" color="$color">
-                  {line.name}
+          <XStack key={line.key} testID={`pos-cart-${line.key}`} alignItems="center" gap={8}>
+            <YStack flex={1} gap={2}>
+              <Text fontSize={15} fontWeight="700" color="$color">
+                {line.name}
+              </Text>
+              {detail ? (
+                <Text fontSize={13} color="$muted">
+                  {detail}
                 </Text>
-                {detail ? (
-                  <Text fontSize={13} color="$muted">
-                    {detail}
-                  </Text>
-                ) : null}
-                <Text fontSize={14} color="$color">
-                  {money(unitPaise(line) * line.qty)}
-                </Text>
-              </YStack>
-              <QtyStepper
-                testID={`pos-cart-${line.key}-qty`}
-                name={line.name}
-                value={line.qty}
-                onChange={(qty) => onQty(line.key, qty)}
-              />
-            </XStack>
-          </SurfaceCard>
+              ) : null}
+              <Text fontSize={14} color="$color">
+                {money(unitPaise(line) * line.qty)}
+              </Text>
+            </YStack>
+            <QtyStepper
+              testID={`pos-cart-${line.key}-qty`}
+              name={line.name}
+              value={line.qty}
+              onChange={(qty) => onQty(line.key, qty)}
+            />
+          </XStack>
         );
       })}
-    </YStack>
+    </SurfaceCard>
   );
 }

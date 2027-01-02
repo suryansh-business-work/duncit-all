@@ -22,11 +22,15 @@ export interface Field<I> {
   name: string;
   /** A translation key. */
   label: string;
+  /** A translation key for what the setting does, where its label does not say. */
+  hint?: string;
   control: Control;
   schema: (t: Translate) => z.ZodType;
   read: (item: I) => FieldValue;
   write: (value: FieldValue, item: I) => Partial<I>;
 }
+
+export const hinted = <I>(field: Field<I>, hint: string): Field<I> => ({ ...field, hint });
 
 /** An emptied number field is not a zero. */
 const typed = (value: unknown): unknown => (value === '' ? undefined : Number(value));

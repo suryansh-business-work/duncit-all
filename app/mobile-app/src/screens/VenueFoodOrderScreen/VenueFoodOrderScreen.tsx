@@ -3,6 +3,7 @@ import type { ScrollView } from 'react-native';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { FOOD_ORDER_STATUS_KEYS, buildFoodOrderTimeline, type VenueFoodOrder } from '@duncit/utils';
 
 import { RazorpayWebView } from '@/components/checkout/RazorpayWebView';
@@ -10,6 +11,7 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { EmptyState } from '@/components/EmptyState';
 import { OrderDetailTimeline } from '@/components/order-detail/OrderDetailTimeline';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { ScreenFooterProvider } from '@/components/ScreenFooter';
 import { SectionHeader } from '@/components/SectionHeader';
 import { useLoadingRegion } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
@@ -70,10 +72,13 @@ export function VenueFoodOrderScreen() {
   // The "rate your order" link (`?feedback=1`) lands on the rating form, once, when it is drawn.
   const scroll = useRef<ScrollView>(null);
   const landOnFeedback = useRef(!!route.params?.feedback);
+  const feedbackY = useRef(0);
+  const showFeedback = () => scroll.current?.scrollTo({ y: feedbackY.current, animated: true });
   const onFeedbackLayout = (y: number) => {
+    feedbackY.current = y;
     if (!landOnFeedback.current) return;
     landOnFeedback.current = false;
-    scroll.current?.scrollTo({ y, animated: true });
+    showFeedback();
   };
 
   const menuVenueId = order?.venue_id ?? venueId;
@@ -100,7 +105,12 @@ export function VenueFoodOrderScreen() {
       <RefreshScrollView
         ref={scroll}
         flex={1}
-        contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          gap: 16,
+          paddingBottom: 32,
+        }}
       >
         <SurfaceCard gap={4} testID="food-order-head">
           <Text role="heading" fontSize={18} fontWeight="700" color="$color">
@@ -147,6 +157,7 @@ export function VenueFoodOrderScreen() {
           paid={paid}
           onChanged={reload}
           onFeedbackLayout={onFeedbackLayout}
+          onFeedbackInvalid={showFeedback}
         />
         {backToMenu}
       </RefreshScrollView>
@@ -163,7 +174,7 @@ export function VenueFoodOrderScreen() {
     );
   } else {
     body = (
-      <YStack flex={1} padding={16} gap={16}>
+      <YStack flex={1} paddingVertical={16} paddingHorizontal={spacing.screen} gap={16}>
         <EmptyState
           testID="food-order-missing"
           icon="receipt-long"
@@ -176,7 +187,7 @@ export function VenueFoodOrderScreen() {
 
   return (
     <StackScreen title={t('mweb.venueFood.order.title')} testID="food-order-screen">
-      {body}
+      <ScreenFooterProvider>{body}</ScreenFooterProvider>
       <RazorpayWebView {...checkout.gateway} />
     </StackScreen>
   );

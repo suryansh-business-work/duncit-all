@@ -423,3 +423,52 @@ describe('deriveHome edge cases', () => {
     expect(result.current.activePods).toHaveLength(2);
   });
 });
+
+describe('sign-up interests', () => {
+  const mine = (id: string, date: string, marked: boolean, end: string | null = null) =>
+    ({
+      ...(pod(id, 'c1', date, end) as Record<string, unknown>),
+      matches_interests: marked,
+    }) as never;
+  const chip = (
+    id: string,
+    name: string,
+    level: string,
+    parent: string | null,
+    marked: boolean,
+  ) => ({
+    id,
+    name,
+    slug: id,
+    level,
+    parent_id: parent,
+    matches_interests: marked,
+  });
+  const ids = (list: { id: string }[]) => list.map((item) => item.id);
+
+  it('leads the rails and the category tiles with the picks, each half as before', () => {
+    mockHomeState.data = {
+      clubs: [{ id: 'c1', category_id: 'jazz', super_category_id: null }],
+      pods: [
+        mine('soon', hours(2), false),
+        mine('mine-later', hours(30), true),
+        mine('mine-soon', hours(20), true),
+        mine('running', hours(-2), false, hours(5)),
+        mine('mine-running', hours(-1), true, hours(5)),
+      ],
+      categories: [
+        chip('arts', 'Arts', 'CATEGORY', null, false),
+        chip('music', 'Music', 'CATEGORY', null, true),
+        chip('blues', 'Blues', 'SUB', 'music', false),
+        chip('jazz', 'Jazz', 'SUB', 'music', true),
+      ],
+    } as never;
+    const { result } = renderHook(() => useHomeFeed('', undefined, true));
+
+    expect(ids(result.current.nearbyPods)).toEqual(['mine-soon', 'mine-later', 'soon']);
+    expect(ids(result.current.featuredPods)).toEqual(['mine-soon', 'mine-later', 'soon']);
+    expect(ids(result.current.ongoingPods)).toEqual(['mine-running', 'running']);
+    expect(ids(result.current.vibeCategories)).toEqual(['music', 'arts']);
+    expect(ids(result.current.vibeCategories[0]!.subs)).toEqual(['jazz', 'blues']);
+  });
+});

@@ -63,7 +63,7 @@ describe('Badges', { testIsolation: false }, () => {
         cy.byTestIdPrefix('profile-badges-strip-badge-').should('have.length', achieved.length);
         achieved.forEach((row) => cy.byTestId(`profile-badges-strip-badge-${row.badge.id}`).should('exist'));
       }
-      cy.byTestId('profile-badges-strip-view-all').should('contain.text', 'View all badges').click();
+      cy.byTestId('profile-badges-strip-view-all').should('contain.text', 'View all').click();
       cy.location('pathname').should('eq', '/badges');
     });
   });

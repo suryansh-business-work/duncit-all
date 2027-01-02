@@ -114,6 +114,18 @@ describe('business step of a locked brand', () => {
   });
 });
 
+describe('business step TAN', () => {
+  it('shows the saved TAN with its hint and refuses a malformed one', async () => {
+    open('business', wizardBrand({ tan: 'PNEA12345B' }));
+    await screen.findByTestId('brand-wizard-tan');
+    await waitFor(() => expect(fieldInput('brand-wizard-tan').value).toBe('PNEA12345B'));
+
+    fireEvent.change(fieldInput('brand-wizard-tan'), { target: { value: 'PNE1' } });
+    fireEvent.blur(fieldInput('brand-wizard-tan'));
+    await waitFor(() => expect(fieldInput('brand-wizard-tan').getAttribute('aria-invalid')).toBe('true'));
+  });
+});
+
 describe('moving around the wizard', () => {
   it('previews a picked cover and lets it be removed', async () => {
     open('media');

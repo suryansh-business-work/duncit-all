@@ -30,6 +30,7 @@ exports:
   - 'NotifyHost'
   - 'NotifyProvider'
   - 'useNotify'
+  - 'useNoticeEvent'
 ---
 
 import Preview from '@docs/components/Preview.astro';
@@ -212,6 +213,7 @@ api === useNotify();        // true  ← stable identity, safe in a useEffect de
 | `cancelLabel` | `string` | no | `'Cancel'` | Cancel button label. |
 | `destructive` | `boolean` | no | `false` | Shorthand for `confirmColor="error"`; **ignored** when `confirmColor` is set. |
 | `confirmColor` | `'primary' \| 'error' \| 'warning' \| 'success' \| 'inherit'` | no | `'primary'` | Confirm button colour; wins over `destructive`. |
+| `outlined` | `boolean` | no | `false` | Draws the confirm button as an outline in its colour instead of filled — the red-outline destructive confirm some screens use. |
 | `busy` | `boolean` | no | `false` | Disables both buttons and removes `onClose`, so backdrop/escape cannot dismiss a live mutation. |
 | `loading` | `boolean` | no | `false` | Alias of `busy` (kept for the migrated call sites). |
 | `busyLabel` | `string` | no | — | While busy, replaces the label instead of showing the spinner. Exclusive with the spinner. |
@@ -246,7 +248,7 @@ The Cancel + Save footer of a form dialog. Save is `type="submit"`, so render it
 | --- | --- | --- |
 | `ConfirmProvider` | `({ children }: { children: ReactNode })` | Mount once at the portal root; renders the single `ConfirmDialog` under your tree. |
 | `useConfirm` | `() => (options: ConfirmOptions) => Promise<boolean>` | **Throws** `useConfirm must be used within <ConfirmProvider>` when no provider is above it. |
-| `ConfirmOptions` | `{ title: string; message?: ReactNode; confirmLabel?: string; cancelLabel?: string; destructive?: boolean; confirmColor?: ConfirmColor }` | Same defaults as the dialog: `'Confirm'` / `'Cancel'`. `busy` is deliberately absent — the provider owns the lifetime. |
+| `ConfirmOptions` | `{ title: string; message?: ReactNode; confirmLabel?: string; cancelLabel?: string; destructive?: boolean; confirmColor?: ConfirmColor; outlined?: boolean }` | Same defaults as the dialog: `'Confirm'` / `'Cancel'`. `busy` is deliberately absent — the provider owns the lifetime. |
 
 ### The notify API
 
@@ -258,6 +260,7 @@ The Cancel + Save footer of a form dialog. Save is `type="submit"`, so render it
 | `NotifyHost` | `() => JSX.Element` | Mount **once**; renders the bottom-centre `Snackbar` + filled `Alert`. Holds one item, not a queue. |
 | `NotifyProvider` | `({ children }: { children: ReactNode })` | `children` plus a `NotifyHost` — use whichever fits the root's shape. |
 | `useNotify` | `() => NotifyApi` | Frozen `{ notify, notifyError, notifySuccess }`, stable across renders. |
+| `useNoticeEvent` | `<T>(event: string) => { item, open, close }` | The state behind a host: the latest non-blank notice from a window event, kept while it fades out. |
 | `NotifySeverity` | `'info' \| 'success' \| 'warning' \| 'error'` | Maps straight to the MUI `Alert` severity. |
 
 ## Live preview

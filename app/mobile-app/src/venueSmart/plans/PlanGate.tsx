@@ -7,6 +7,7 @@ import {
   type StudioOptionItem,
   type VenueSmartFlagKey,
 } from '@duncit/utils';
+import { spacing } from '@duncit/auth-tokens';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { EmptyState } from '@/components/EmptyState';
@@ -95,7 +96,10 @@ export function withVenuePlan(Screen: ComponentType, option: StudioOptionItem): 
         flags={flags}
         renderFrame={(lock) => (
           <StackScreen title={t(option.labelKey)} testID={`venue-${option.key}-plan`}>
-            <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16 }}>
+            <RefreshScrollView
+              flex={1}
+              contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen }}
+            >
               {lock}
             </RefreshScrollView>
           </StackScreen>

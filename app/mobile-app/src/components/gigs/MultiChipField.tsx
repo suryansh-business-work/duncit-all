@@ -2,6 +2,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { FieldLabel } from '@/components/Field';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 export interface MultiChipOption {
   value: string;
@@ -38,7 +39,7 @@ export function MultiChipField({
     onChange(value.includes(option) ? value.filter((item) => item !== option) : [...value, option]);
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <FieldLabel label={label} required={required} testID={testID} />
       {hint ? (
         <Text testID={`${testID}-hint`} fontSize={12} color="$muted">
@@ -50,6 +51,7 @@ export function MultiChipField({
           const selected = value.includes(option.value);
           return (
             <XStack
+              hitSlop={hitSlopFor(36)}
               key={option.value}
               testID={`${testID}-${option.value}`}
               tabIndex={0}
@@ -60,7 +62,7 @@ export function MultiChipField({
               minHeight={36}
               maxWidth="100%"
               alignItems="center"
-              paddingHorizontal={14}
+              paddingHorizontal={12}
               borderRadius={999}
               backgroundColor={selected ? '$primary' : '$soft'}
               pressStyle={PRESS_STYLE.control}

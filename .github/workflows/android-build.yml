@@ -56,12 +56,19 @@ on:
         type: string
         default: ''
 
-# Never kill a running build. GitHub still keeps only the NEWEST queued run per
-# group, so a merge landing mid-build can be superseded — the reporter closes
-# that changelog gap by ranging from the last build the server recorded.
+# GitHub keeps only the NEWEST queued run per group, so a merge landing mid-build
+# can be superseded — the reporter closes that changelog gap by ranging from the
+# last build the server recorded.
+#
+# On STAGING a newer push replaces the build of an older one: its artifact is
+# already out of date, it holds a runner the newest commit is waiting for, and
+# the plan job diffs against the last GREEN run, so the change is still built.
+# main and hand-started builds are never cancelled; a hand-started one has a
+# group of its own so a push cannot reach it. A build cancelled this way leaves
+# its Tech portal row at RUNNING (nothing is left to report it).
 concurrency:
-  group: android-build-${{ github.ref }}
-  cancel-in-progress: false
+  group: android-build-${{ github.ref }}${{ github.event_name == 'workflow_dispatch' && '-dispatch' || '' }}
+  cancel-in-progress: ${{ github.event_name == 'push' && github.ref_name == 'staging' }}
 
 permissions:
   contents: read
@@ -273,6 +280,11 @@ jobs:
         # whether the module is linked at all (react-native.config.js). Blank leaves
         # Truecaller out of the build; the step never fails it.
         run: node scripts/truecaller-build-env.js >> "$GITHUB_ENV"
+
+      - name: Read the Firebase file this build carries
+        # Tech → Environment → Mobile push. Without it the app gets no push
+        # token; the step never fails the build (app.config.js reads the path).
+        run: node scripts/firebase-build-env.js >> "$GITHUB_ENV"
 
       - name: Generate the native android project
         # android/ is gitignored (CNG) — regenerated from app.json + config plugins.

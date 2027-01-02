@@ -39,7 +39,7 @@ export default function AdSummaryCard({ ad }: Readonly<{ ad: AdRequestDetail }>)
           }}>
           {t('ads.detail.title')}
         </Typography>
-        <Stack spacing={1.25}>
+        <Stack spacing={1.5}>
           <InfoRow
             variant="inline"
             labelWidth={140}

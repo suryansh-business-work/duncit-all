@@ -1,6 +1,8 @@
-import { Alert, Box, Card, CardContent, Chip, Divider, Stack, Typography } from '@mui/material';
+import { Alert, Card, CardContent, Divider, Typography } from '@mui/material';
 import { useTranslation } from '@duncit/shell';
-import { STATUS_COLOR, fmtDate, type WalletWithdrawal } from './helpers';
+import { WalletLedgerRow } from '@duncit/ui';
+import { walletWithdrawalView } from '@duncit/utils';
+import { useLedgerFormat, type WalletWithdrawal } from './helpers';
 
 interface Props {
   withdrawals: WalletWithdrawal[];
@@ -12,54 +14,34 @@ const PAYOUT_REF_SX = { color: 'text.secondary', display: 'block', wordBreak: 'b
 
 export default function WithdrawalsCard({ withdrawals, currency }: Readonly<Props>) {
   const { t } = useTranslation();
+  const format = useLedgerFormat(currency);
   return (
-    <Card variant="outlined" sx={{ borderRadius: 4 }}>
+    <Card variant="outlined">
       <CardContent>
-        <Typography variant="subtitle1" component="h2" sx={{ fontWeight: 950, mb: 1 }}>
-          Withdrawals
+        <Typography variant="subtitle1" component="h2" sx={{ fontWeight: 700, mb: 1 }}>
+          {t('withdraw.ledger.withdrawals')}
         </Typography>
-        <Divider sx={{ mb: 1.5 }} />
+        <Divider />
         {withdrawals.length === 0 ? (
-          <Alert severity="info" data-testid="wallet-withdrawals-empty">{t('partners.walletPage.noWithdrawalsYet')}</Alert>
+          <Alert severity="info" sx={{ mt: 1.5 }} data-testid="wallet-withdrawals-empty">
+            {t('partners.walletPage.noWithdrawalsYet')}
+          </Alert>
         ) : (
-          <Stack spacing={1}>
-            {withdrawals.map((w) => (
-              <Stack key={w.id} data-testid={`wallet-withdrawal-${w.id}`} direction="row" spacing={1} sx={{
-                alignItems: "center"
-              }}>
-                <Box sx={{ flex: 1, minWidth: 0 }}>
-                  <Typography variant="body2" sx={{
-                    fontWeight: 700
-                  }}>
-                    {currency}
-                    {w.amount.toFixed(2)} · {w.payout_method}
-                  </Typography>
-                  <Typography
-                    variant="caption"
-                    noWrap
-                    sx={{
-                      color: "text.secondary",
-                      display: "block"
-                    }}>
-                    Requested {fmtDate(w.created_at)}
-                    {w.reject_reason ? ` · ${w.reject_reason}` : ''}
-                  </Typography>
-                  {/* The payment's own ids, once Razorpay and the bank have them. */}
-                  {w.razorpay_payout_id ? (
-                    <Typography variant="caption" sx={PAYOUT_REF_SX} data-testid={`wallet-withdrawal-payout-${w.id}`}>
-                      {t('withdraw.history.paymentId', { vars: { id: w.razorpay_payout_id } })}
-                    </Typography>
-                  ) : null}
-                  {w.payout_utr ? (
-                    <Typography variant="caption" sx={PAYOUT_REF_SX} data-testid={`wallet-withdrawal-utr-${w.id}`}>
-                      {t('withdraw.history.utr', { vars: { utr: w.payout_utr } })}
-                    </Typography>
-                  ) : null}
-                </Box>
-                <Chip size="small" color={STATUS_COLOR[w.status] ?? 'default'} label={w.status} />
-              </Stack>
-            ))}
-          </Stack>
+          withdrawals.map((w) => (
+            <WalletLedgerRow key={w.id} testId={`wallet-withdrawal-${w.id}`} view={walletWithdrawalView(w, format)}>
+              {/* The payment's own ids, once Razorpay and the bank have them. */}
+              {w.razorpay_payout_id ? (
+                <Typography variant="caption" sx={PAYOUT_REF_SX} data-testid={`wallet-withdrawal-payout-${w.id}`}>
+                  {t('withdraw.history.paymentId', { vars: { id: w.razorpay_payout_id } })}
+                </Typography>
+              ) : null}
+              {w.payout_utr ? (
+                <Typography variant="caption" sx={PAYOUT_REF_SX} data-testid={`wallet-withdrawal-utr-${w.id}`}>
+                  {t('withdraw.history.utr', { vars: { utr: w.payout_utr } })}
+                </Typography>
+              ) : null}
+            </WalletLedgerRow>
+          ))
         )}
       </CardContent>
     </Card>

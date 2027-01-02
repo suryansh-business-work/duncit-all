@@ -2,11 +2,13 @@ import { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { AuthMessagesCard, OptOutReasonCard } from '@/components/comm-preference';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DetailSkeleton } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import {
   WhatsAppNoNumberNotice,
   WhatsAppPreferenceBulkButton,
@@ -58,13 +60,19 @@ export function WhatsAppPreferenceScreen() {
 
   const failed = state.loadFailed || !preference;
   const body = failed ? (
-    <YStack flex={1} alignItems="center" justifyContent="center" padding={24}>
+    <YStack
+      flex={1}
+      alignItems="center"
+      justifyContent="center"
+      padding={24}
+      paddingHorizontal={spacing.screen}
+    >
       <Text testID="whatsapp-preference-error" role="alert" color="$muted">
         {t('whatsappPreference.loadFailed')}
       </Text>
     </YStack>
   ) : (
-    <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}>
+    <RefreshScrollView flex={1} contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.lg }}>
       <Text fontSize={14} color="$muted">
         {t('whatsappPreference.subtitle', { vars: { destination: preference.destination } })}
       </Text>

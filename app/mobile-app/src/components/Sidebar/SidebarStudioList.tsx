@@ -67,7 +67,7 @@ function StudioRow({ mode, active, waiting, onPress }: Readonly<RowProps>) {
           testID={`sidebar-studio-${mode}-count`}
           minWidth={20}
           height={20}
-          paddingHorizontal={5}
+          paddingHorizontal={4}
           borderRadius={10}
           alignItems="center"
           justifyContent="center"
@@ -107,7 +107,7 @@ export function SidebarStudioList({
       <Text
         accessibilityRole="header"
         paddingHorizontal={20}
-        paddingTop={14}
+        paddingTop={12}
         paddingBottom={8}
         fontSize={13}
         fontWeight="700"

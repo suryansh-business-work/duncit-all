@@ -13,7 +13,7 @@ export function ToneChip({ label, color, testID }: Readonly<Props>) {
   return (
     <XStack
       testID={testID}
-      paddingHorizontal={10}
+      paddingHorizontal={8}
       paddingVertical={4}
       borderRadius={999}
       borderWidth={1}

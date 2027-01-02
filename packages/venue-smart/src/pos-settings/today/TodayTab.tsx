@@ -4,8 +4,10 @@ import { StatCard } from '@duncit/ui';
 import { useVenueSmartCopy, type VenueSmartT } from '../../pos/shared/copy';
 import LoadState from '../../pos/shared/LoadState';
 import { useReread } from '../../common/host';
+import { useIsPhone } from '../../common/phone';
 import { showPaise } from '../../pos/shared/money';
 import { TODAY_SUMMARY, type TodaySummary } from '../settings.documents';
+import TodayPhone from './TodayPhone';
 
 interface Props {
   venueId: string;
@@ -62,8 +64,12 @@ function Summary({ summary, symbol }: Readonly<{ summary: TodaySummary; symbol: 
 /** Today's sales so far — total, paid bills, average, by payment — with the bills still open or held and the refunds waiting. */
 export default function TodayTab({ venueId, symbol }: Readonly<Props>) {
   const reread = useReread();
+  const isPhone = useIsPhone();
   const { data, error, refetch } = useQuery(TODAY_SUMMARY, { variables: { venue_id: venueId }, fetchPolicy: 'cache-and-network' });
-  if (data) return <Summary summary={data.venueTodaySummary} symbol={symbol} />;
+  if (data) {
+    const View = isPhone ? TodayPhone : Summary;
+    return <View summary={data.venueTodaySummary} symbol={symbol} />;
+  }
   return (
     <LoadState loading error={error} onRetry={reread(refetch, 'pos.settings.today')} testId="settings-today">
       {null}

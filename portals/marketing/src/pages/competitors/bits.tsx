@@ -52,7 +52,7 @@ export function EvidenceList({ evidence }: Readonly<{ evidence: readonly Evidenc
   const { t } = useTranslation();
   if (evidence.length === 0) return null;
   return (
-    <Stack spacing={0.25}>
+    <Stack spacing={0.5}>
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         {t('marketing.competitors.evidence')}
       </Typography>
@@ -71,7 +71,7 @@ export function Bullets({ title, items }: Readonly<{ title: string; items: reado
   return (
     <Stack spacing={0.5}>
       <Typography variant="subtitle2">{title}</Typography>
-      <Stack component="ul" spacing={0.25} sx={{ m: 0, pl: 2.5 }}>
+      <Stack component="ul" spacing={0.5} sx={{ m: 0, pl: 2.5 }}>
         {[...new Set(items)].map((item) => (
           <Typography key={item} component="li" variant="body2">
             {item}
@@ -86,7 +86,7 @@ export function Bullets({ title, items }: Readonly<{ title: string; items: reado
 export function Line({ title, text }: Readonly<{ title: string; text: string }>) {
   if (!text) return null;
   return (
-    <Stack spacing={0.25}>
+    <Stack spacing={0.5}>
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         {title}
       </Typography>

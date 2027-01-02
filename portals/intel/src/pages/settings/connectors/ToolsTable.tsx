@@ -49,5 +49,12 @@ export default function ToolsTable({ connector, onClass }: Readonly<{ connector:
     [t, onClass]
   );
   const fetchRows = useMemo(() => clientTableFetch<IntelTool>(connector.tools, searchOf, columns), [connector.tools, columns]);
-  return <DuncitTable<IntelTool> ariaLabel={t('intel.settings.connectors.tools')} tableId={`intel-mcp-tools-${connector.id}`} columns={columns} fetchRows={fetchRows} getRowId={(r) => r.name} emptyText={t('intel.settings.connectors.noTools')} searchPlaceholder={t('intel.settings.connectors.searchTools')} defaultPageSize={10} />;
+  return (
+    <>
+      <Typography variant="caption" color="text.secondary" component="p" sx={{ mb: 1 }}>
+        {t('intel.settings.connectors.overrideHint')}
+      </Typography>
+      <DuncitTable<IntelTool> ariaLabel={t('intel.settings.connectors.tools')} tableId={`intel-mcp-tools-${connector.id}`} columns={columns} fetchRows={fetchRows} getRowId={(r) => r.name} emptyText={t('intel.settings.connectors.noTools')} searchPlaceholder={t('intel.settings.connectors.searchTools')} defaultPageSize={10} />
+    </>
+  );
 }

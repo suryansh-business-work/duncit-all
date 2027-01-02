@@ -40,6 +40,7 @@ export type ProfileIconKey =
   | 'rentals'
   | 'wallet'
   | 'coin'
+  | 'coupons'
   | 'leaderboard'
   | 'membership'
   | 'giftcards'
@@ -92,6 +93,7 @@ export const MENU_DESTINATIONS: Readonly<Record<ProfileMenuKey, Destination>> = 
   gigs: { to: GIG_JOBS_PATH, icon: 'gigs' },
   referral: { to: '/referral', icon: 'referral' },
   'duncit-coin': { to: '/duncit-coin', icon: 'coin' },
+  coupons: { to: '/coupons', icon: 'coupons' },
   membership: { to: '/membership', icon: 'membership' },
   shop: { to: '/shop', icon: 'shop' },
   cart: { to: '/cart', icon: 'cart' },

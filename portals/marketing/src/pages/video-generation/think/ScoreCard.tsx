@@ -23,7 +23,7 @@ export default function ScoreCard({ score }: Readonly<{ score: VideoScore | null
         {score?.parts.map((part) => {
           const label = t(MARK_LABEL[part.key] ?? part.key);
           return (
-            <Stack key={part.key} spacing={0.25}>
+            <Stack key={part.key} spacing={0.5}>
               <Stack direction="row" sx={{ justifyContent: 'space-between' }}>
                 <Typography variant="body2">{label}</Typography>
                 <Typography variant="body2">{part.score}</Typography>

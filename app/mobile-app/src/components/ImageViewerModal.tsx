@@ -91,7 +91,7 @@ export function ImageViewerModal({ images, index, onClose, action, caption }: Re
               edges={['bottom']}
               style={{ position: 'absolute', left: 0, right: 0, bottom: 0 }}
             >
-              <YStack padding={16} gap={10}>
+              <YStack padding={16} gap={8}>
                 {caption ? (
                   <Text testID="image-viewer-caption" fontSize={12} color="rgba(255,255,255,0.75)">
                     {caption}

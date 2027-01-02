@@ -1,6 +1,7 @@
 import { Text, XStack, YStack } from 'tamagui';
 import { formatFoodMoney, type FoodTaxLine } from '@duncit/utils';
 
+import { RollingNumber } from '@/animations/RollingNumber';
 import { useTranslation } from '@/hooks/useTranslation';
 
 interface Props {
@@ -24,18 +25,28 @@ function Row({
 }: Readonly<{ label: string; value: string; strong?: boolean; testID: string }>) {
   return (
     <XStack justifyContent="space-between" gap={8}>
-      <Text fontSize={14} fontWeight={strong ? '700' : '400'} color={strong ? '$color' : '$muted'}>
+      <Text
+        flexShrink={1}
+        fontSize={14}
+        fontWeight={strong ? '700' : '400'}
+        color={strong ? '$color' : '$muted'}
+      >
         {label}
       </Text>
-      <Text
-        testID={testID}
-        fontSize={14}
-        fontWeight={strong ? '700' : '600'}
-        color="$color"
-        textAlign="right"
-      >
-        {value}
-      </Text>
+      {strong ? (
+        <RollingNumber
+          testID={testID}
+          value={value}
+          fontSize={14}
+          lineHeight={20}
+          fontWeight="700"
+          color="$color"
+        />
+      ) : (
+        <Text testID={testID} fontSize={14} fontWeight="600" color="$color" textAlign="right">
+          {value}
+        </Text>
+      )}
     </XStack>
   );
 }
@@ -59,7 +70,7 @@ export function FoodTotals({
   const { t } = useTranslation();
   const money = (amount: number) => formatFoodMoney(amount, currency);
   return (
-    <YStack gap={6} aria-live="polite" testID={testID}>
+    <YStack gap={8} aria-live="polite" testID={testID}>
       <Row
         label={t('mweb.venueFood.cart.subtotal')}
         value={money(subtotal)}

@@ -32,7 +32,7 @@ export function HealthBreakdown({ score, onAppealed }: Readonly<Props>) {
             <Text fontSize={40} fontWeight="700" lineHeight={42} color="$color">
               {score.total_score}
             </Text>
-            <Text fontSize={12} fontWeight="500" color="$muted" marginBottom={6}>
+            <Text fontSize={12} fontWeight="500" color="$muted" marginBottom={8}>
               / 100
             </Text>
           </XStack>
@@ -40,8 +40,8 @@ export function HealthBreakdown({ score, onAppealed }: Readonly<Props>) {
             <XStack
               alignSelf="flex-start"
               borderRadius={999}
-              paddingHorizontal={10}
-              paddingVertical={3}
+              paddingHorizontal={8}
+              paddingVertical={4}
               backgroundColor={bandColor}
             >
               <Text fontSize={12} fontWeight="600" color="white">

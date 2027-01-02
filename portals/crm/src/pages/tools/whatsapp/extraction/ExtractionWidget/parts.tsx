@@ -72,7 +72,7 @@ export function StatRow({ job }: Readonly<{ job: WaExtraction }>) {
       direction="row"
       sx={{
         flexWrap: "wrap",
-        gap: 0.75
+        gap: 1
       }}>
       {stats.map(([label, color]) => (
         <Chip key={label} size="small" variant="outlined" label={label} sx={{ color, borderColor: color }} />

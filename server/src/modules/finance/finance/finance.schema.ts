@@ -58,6 +58,8 @@ export const financeTypeDefs = /* GraphQL */ `
     gst_pct: Float!
     default_host_share_pct: Float!
     default_host_commission_pct: Float!
+    "Duncit's commission on a pod at an external venue; null = external venues are not offered."
+    default_own_venue_commission_pct: Float
     default_venue_share_pct: Float!
     default_venue_commission_pct: Float!
     "Default for venue offers: true = an offered price already includes the venue's GST (extracted), false = GST is added on top. A venue's or host's own switch wins."
@@ -155,6 +157,114 @@ export const financeTypeDefs = /* GraphQL */ `
     gst_pct: Float
   }
 
+  "The kinds of payment Finance › GST & tax sets a GST rate for."
+  enum GstPaymentType {
+    POD_BOOKING
+    VENUE_RENT
+    RESTAURANT_ORDER
+    SHOP_PRODUCT
+    PLATFORM_COMMISSION
+    DELIVERY_FEE
+  }
+
+  "One kind of payment's GST rate and its switch. Off: that payment is billed as it was before this setup."
+  type GstTypeRate {
+    type: GstPaymentType!
+    enabled: Boolean!
+    rate: Float!
+    "False for a type whose rate is only recorded and not yet added to any bill."
+    applied: Boolean!
+  }
+
+  input GstTypeRateInput {
+    type: GstPaymentType!
+    enabled: Boolean!
+    rate: Float!
+  }
+
+  "One category's own GST rate."
+  type GstCategoryRate {
+    "The event category; empty on a shop row, which is matched by HSN."
+    category_id: String!
+    label: String!
+    "SAC for an event category, HSN for shop goods."
+    code: String!
+    rate: Float!
+  }
+
+  input GstCategoryRateInput {
+    category_id: String
+    label: String!
+    code: String
+    rate: Float!
+  }
+
+  "Duncit's tax identity and GST rates (Finance › GST & tax)."
+  type GstSetup {
+    legal_name: String!
+    gstin: String!
+    tan: String!
+    address: String!
+    "Duncit is GST-registered: while it is not, no booking or shop order is charged GST."
+    registered: Boolean!
+    types: [GstTypeRate!]!
+    event_rates: [GstCategoryRate!]!
+    shop_rates: [GstCategoryRate!]!
+    "The GST slabs a rate is checked against."
+    valid_slabs: [Float!]!
+    "The pod shop is held as view only until Duncit holds a GSTIN and a TAN."
+    shop_needs_tax_ids: Boolean!
+    "The pod shop takes orders now."
+    shop_open: Boolean!
+    "When a hotel venue's restaurant is billed at its own rate (specified premises)."
+    specified_premises: GstSpecifiedPremises!
+    "The SAC printed on Duncit's commission invoices to sellers; empty until entered, and none is issued until then."
+    commission_sac: String!
+    "True: GST on Duncit's commission is charged on top of it and taken from the seller's payout too. False: it is inside the commission."
+    commission_gst_on_top: Boolean!
+    updated_at: String!
+  }
+
+  type GstSpecifiedPremises {
+    "Rupees per room per day; a hotel above it is specified premises."
+    tariff_threshold: Float!
+    "GST percent on food at specified premises."
+    restaurant_rate: Int!
+  }
+
+  input GstSpecifiedPremisesInput {
+    tariff_threshold: Float!
+    restaurant_rate: Int!
+  }
+
+  "Only the fields sent change. A list sent replaces the stored list; a type sent replaces that type."
+  input GstSetupInput {
+    legal_name: String
+    "Duncit's 15-character GSTIN, or empty."
+    gstin: String
+    "Duncit's 10-character TAN, or empty."
+    tan: String
+    address: String
+    types: [GstTypeRateInput!]
+    event_rates: [GstCategoryRateInput!]
+    shop_rates: [GstCategoryRateInput!]
+    valid_slabs: [Float!]
+    "true: the pod shop is view only until GSTIN and TAN are on file."
+    shop_needs_tax_ids: Boolean
+    specified_premises: GstSpecifiedPremisesInput
+    "SAC for Duncit's commission invoices (6 digits starting 99), or empty."
+    commission_sac: String
+    "Charge the commission's GST on top of it; applies to payouts approved from now on."
+    commission_gst_on_top: Boolean
+  }
+
+  "What buyer apps read to show Coming soon in the pod shop."
+  type PodShopOrdering {
+    open: Boolean!
+    "Brands that are still view only while the shop is open."
+    closed_product_ids: [ID!]!
+  }
+
   type PublicFinanceSettings {
     platform_fee_pct: Float!
     "The GST percent new bills are charged at: 0 while Duncit is not GST-registered."
@@ -168,6 +278,8 @@ export const financeTypeDefs = /* GraphQL */ `
     currency_symbol: String!
     dummy_mode: Boolean!
     razorpay_enabled: Boolean!
+    "The GST percents a product listing can carry: Finance's slabs and shop category rates, lowest first."
+    product_gst_rates: [Float!]!
   }
 
   input UpdateFinanceSettingsInput {
@@ -175,6 +287,8 @@ export const financeTypeDefs = /* GraphQL */ `
     gst_pct: Float
     default_host_share_pct: Float
     default_host_commission_pct: Float
+    "Commission on a pod at an external venue. null stops offering external venues; omitted = unchanged."
+    default_own_venue_commission_pct: Float
     default_venue_share_pct: Float
     default_venue_commission_pct: Float
     "Venue-offer default: the offered price includes the venue's GST (true) or GST is added on top (false)."
@@ -572,8 +686,36 @@ export const financeTypeDefs = /* GraphQL */ `
     "Who funds this release's funding_shortfall, as the approving reviewer stated it. Empty when there was none."
     shortfall_funding_note: String!
     breakdown: PaymentReleaseBreakdown
+    "TDS and TCS withheld from this payout at approval. Null while neither applied."
+    tax: PayoutTax
+    "The number of Duncit's commission tax invoice on this seller payout. Null when none was issued."
+    commission_invoice_no: String
+    "GST on Duncit's commission taken from this payout on top of the commission; 0 when none was."
+    commission_gst_deducted: Float!
     created_at: String!
     updated_at: String!
+  }
+
+  "How GST on Duncit's commission reaches a seller, for the listing screens."
+  type CommissionGstTerms {
+    "False while Duncit issues no GST invoice on its commission."
+    charged: Boolean!
+    "True: taken from the payout on top of the commission. False: inside the commission."
+    on_top: Boolean!
+    rate_pct: Float!
+  }
+
+  "A commission invoice PDF, base64 encoded."
+  type CommissionInvoiceFile {
+    filename: String!
+    mime: String!
+    content_base64: String!
+  }
+
+  type PayoutTax {
+    tds_amount: Float!
+    tcs_amount: Float!
+    total_amount: Float!
   }
 
   "Server-side table page for the shared table engine (paymentReleaseRequestsTable)."
@@ -840,10 +982,14 @@ export const financeTypeDefs = /* GraphQL */ `
   extend type Query {
     financeSettings: FinanceSettings!
     publicFinanceSettings: PublicFinanceSettings!
+    "Public: whether the pod shop takes orders."
+    podShopOrdering: PodShopOrdering!
     "Finance roles: the default GST on venue food orders (Finance → Food Menu Defaults)."
     foodTaxDefaults: FoodTaxDefaults!
     "Finance roles: whether Duncit is GST-registered, its GSTIN and the GST rate bills are charged at."
     gstRegistration: GstRegistration!
+    "Finance roles: Duncit's tax identity and the GST rate of each kind of payment."
+    gstSetup: GstSetup!
     """
     Just the global default host commission % (Finance → Default Deductions).
     Split out of financeSettings because the Onboarding console's Review Host
@@ -852,6 +998,8 @@ export const financeTypeDefs = /* GraphQL */ `
     onboarding staff have no business reading.
     """
     defaultHostCommissionPct: Float!
+    "Finance's default commission on a pod at an external venue; null while external venues are not offered."
+    defaultOwnVenueCommissionPct: Float
     """
     The same, for venues — the Onboarding console's Review Venue dialog seeds
     its commission field from this so a reviewer sees the number settlement
@@ -881,6 +1029,12 @@ export const financeTypeDefs = /* GraphQL */ `
     defaultProductCommissionPct: Float!
     paymentReleaseRequests(filter: PaymentReleaseFilterInput): [PaymentReleaseRequest!]!
     paymentReleaseRequestsTable(query: TableQueryInput): PaymentReleaseRequestTablePage!
+    """
+    Duncit's commission tax invoice on a seller payout (see commission_invoice_no).
+    Finance roles, or the seller the payout belongs to.
+    """
+    commissionInvoiceFile(release_doc_id: ID!): CommissionInvoiceFile!
+    commissionGstTerms: CommissionGstTerms!
     "Payment Release, one row per pod request (finance roles only)."
     podPaymentReleasesTable(query: TableQueryInput): PodPaymentReleaseTablePage!
     "One pod request with every payout on it (finance roles only)."
@@ -944,6 +1098,8 @@ export const financeTypeDefs = /* GraphQL */ `
       venue_offer_model: VenueOfferModel
       "Hours the venue is booked for; a per-hour minimum business is multiplied by it."
       venue_hours: Float
+      "The pod is at an external venue: priced at the host's external-venue commission, with no venue charge."
+      own_venue: Boolean
     ): PodEarningsProjection!
     """
     The admin consoles' projection for a pod they are writing. Prices at the
@@ -981,7 +1137,13 @@ export const financeTypeDefs = /* GraphQL */ `
     positive: up to 5 rows, fewer near the ₹99,999 cap, empty when no candidate
     earns the host anything. A ₹0-or-negative payout is never suggested.
     """
-    suggestedTicketPrices(no_of_spots: Int!, venue_id: ID, venue_amount: Float): [SuggestedTicketPrice!]!
+    suggestedTicketPrices(
+      no_of_spots: Int!
+      venue_id: ID
+      venue_amount: Float
+      "Priced at the host's external-venue commission."
+      own_venue: Boolean
+    ): [SuggestedTicketPrice!]!
     # Host Studio dashboard earnings summary (signed-in host).
     myHostEarningsSummary: EarningsSummary!
     # Host Studio insights charts (signed-in host): status distribution
@@ -1003,6 +1165,8 @@ export const financeTypeDefs = /* GraphQL */ `
     updateFoodTaxDefaults(input: FoodTaxDefaultsInput!): FoodTaxDefaults!
     "Finance admins: switch GST registration on (needs a valid GSTIN) or off. Applies to new bills only."
     updateGstRegistration(input: GstRegistrationInput!): GstRegistration!
+    "Finance admins: change Duncit's tax identity or GST rates. Applies to new bills only."
+    updateGstSetup(input: GstSetupInput!): GstSetup!
     createPaymentReleaseRequest(input: CreatePaymentReleaseInput!): PaymentReleaseRequest!
     reviewPaymentReleaseRequest(request_id: ID!, input: ReviewPaymentReleaseInput!): PaymentReleaseRequest!
     """
@@ -1020,7 +1184,13 @@ export const financeTypeDefs = /* GraphQL */ `
     completePodSettlement(input: CompletePodInput!): PodSettlementResult!
     # Per-host commission override (0 = inherit the global default).
     "Commission % on one host. null puts them back on Finance's default. exact: true makes 0 a real 0%; without it 0 means the default."
-    setHostDeductions(user_id: ID!, host_commission_pct: Float, exact: Boolean): Boolean!
+    setHostDeductions(
+      user_id: ID!
+      host_commission_pct: Float
+      exact: Boolean
+      "Commission on this host's external-venue pods. A number (0 included) is theirs; null follows Finance's default; omitted = unchanged."
+      own_venue_commission_pct: Float
+    ): Boolean!
     """
     A host's venue-offer pricing switches, set by staff (Finance and the
     Onboarding / Hosts consoles, in their city). Each field sent is written —

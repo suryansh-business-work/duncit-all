@@ -1,5 +1,6 @@
 import { Text } from 'tamagui';
 
+import { radii } from '@duncit/auth-tokens';
 import { AppImage } from '@/components/AppImage';
 import type { LineInk } from '@/components/chat/ChatLineMeta';
 import { ChatMessageText } from '@/components/chat/ChatMessageText';
@@ -32,7 +33,7 @@ export function BubbleBody({
         <AppImage
           source={{ uri: message.image_url }}
           accessibilityLabel={imageLabel}
-          style={{ width: 180, height: 180, borderRadius: 12 }}
+          style={{ width: 180, height: 180, borderRadius: radii.xs }}
           resizeMode="cover"
         />
       ) : null}

@@ -10,6 +10,7 @@ import {
   addOptimisticQuestion,
   alertText,
   applyActionEvent,
+  applyRating,
   applyDelta,
   applyFailure,
   applyFinal,
@@ -147,10 +148,36 @@ describe('a turn alongside other messages', () => {
 
   it('appends a stored message it has not shown yet and keeps the other answer streaming', () => {
     const state = second(started());
-    const stored: AskDuncitMessageView = { ...state.messages[1], id: 'late', content: 'Late', status: 'COMPLETE' };
+    const stored: AskDuncitMessageView = { ...state.messages[1], id: 'late', conversation_id: 'c1', content: 'Late', status: 'COMPLETE' };
     const next = applyFinal(state, stored);
     expect(next.messages.at(-1)).toMatchObject({ id: 'late', content: 'Late' });
     expect(next.streamingId).toBe('a2');
+  });
+
+  it('never takes in a message of a conversation left behind, or one that names none', () => {
+    const state = second(started());
+    const stored: AskDuncitMessageView = { ...state.messages[1], id: 'late', content: 'Late', status: 'COMPLETE' };
+    expect(applyFinal(state, { ...stored, conversation_id: 'c2' })).toBe(state);
+    expect(applyFinal(state, stored)).toBe(state);
+    const fresh = emptyThread();
+    expect(applyFinal(fresh, { ...stored, conversation_id: 'c1' })).toBe(fresh);
+  });
+
+  it('ignores a turn accepted after another conversation, or a new chat, took the screen', () => {
+    const late = { conversation_id: 'c1', user_message_id: 'u9', message_id: 'a9', status: 'STREAMING' };
+    const fresh = emptyThread();
+    expect(acceptTurn(fresh, 'tmp', late)).toBe(fresh);
+    const other = { ...emptyThread('c2'), messages: started().messages };
+    expect(acceptTurn(other, 'tmp', late)).toBe(other);
+  });
+
+  it('shows nothing as still being written when the finished answer beat the accepted turn', () => {
+    const asked = addOptimisticQuestion({ ...started(), streamingId: null }, 'tmp2', 'And clubs?');
+    const done: AskDuncitMessageView = { ...started().messages[1], id: 'a2', conversation_id: 'c1', content: 'Two clubs', status: 'COMPLETE' };
+    const state = acceptTurn(applyFinal(asked, done), 'tmp2', { conversation_id: 'c1', user_message_id: 'u2', message_id: 'a2', status: 'STREAMING' });
+    expect(state.streamingId).toBeNull();
+    expect(state.messages.filter((m) => m.id === 'a2')).toHaveLength(1);
+    expect(state.messages.find((m) => m.id === 'a2')).toMatchObject({ content: 'Two clubs', status: 'COMPLETE' });
   });
 
   it('reports a failure without a code as INTERNAL and keeps the other answer streaming', () => {
@@ -201,6 +228,11 @@ describe('page context', () => {
     expect(pageContextFromPath('/club/yoga/pod/sunday%20flow?x=1')).toEqual({ route: '/club/yoga/pod/sunday%20flow', entity_type: 'POD', entity_id: 'yoga/sunday flow' });
     expect(pageContextFromPath('/venues/v1')).toMatchObject({ entity_type: 'VENUE', entity_id: 'v1' });
     expect(pageContextFromPath('/u/aarav')).toMatchObject({ entity_type: 'PROFILE', entity_id: 'aarav' });
+  });
+
+  it('keeps a segment with a broken percent escape as typed, instead of failing the screen', () => {
+    expect(pageContextFromPath('/pod/50%off')).toEqual({ route: '/pod/50%off', entity_type: 'POD', entity_id: '50%off' });
+    expect(pageContextFromPath('/club/%E0%A4/pod/sunday%20flow')).toMatchObject({ entity_id: '%E0%A4/sunday flow' });
   });
 
   it('knows the profile and wallet pages, and nothing elsewhere', () => {
@@ -285,5 +317,21 @@ describe('bytesToBase64', () => {
     const { bytesToBase64 } = await import('../src/ask-duncit');
     const bytes = Uint8Array.from([0, 255, 128, 1, 2, 254, 77]);
     expect(bytesToBase64(bytes)).toBe(Buffer.from(bytes).toString('base64'));
+  });
+});
+
+describe('a proposal from another conversation', () => {
+  it('is not put on the answer being written here', () => {
+    const state = started();
+    expect(applyActionEvent(state, action({ conversation_id: 'c9' }))).toBe(state);
+    expect(applyActionEvent(state, action({ conversation_id: 'c1' })).messages[1].actions).toHaveLength(1);
+  });
+});
+
+describe('a rating', () => {
+  it('is set and cleared on the one answer', () => {
+    const up = applyRating(started(), 'a1', 'UP');
+    expect(up.messages.map((m) => m.feedback_rating)).toEqual([undefined, 'UP']);
+    expect(applyRating(up, 'a1', null).messages[1].feedback_rating).toBeNull();
   });
 });

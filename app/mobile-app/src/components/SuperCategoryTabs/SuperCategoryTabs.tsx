@@ -16,7 +16,7 @@ export function SuperCategoryTabs() {
 
   if (isLoading && superCats.length === 0) {
     return (
-      <XStack paddingHorizontal={AIRY_SPACE.gutter} paddingBottom={8}>
+      <XStack paddingHorizontal={AIRY_SPACE.gutter}>
         <Skeleton width="100%" height={48} radius={8} />
       </XStack>
     );

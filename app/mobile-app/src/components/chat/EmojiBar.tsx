@@ -18,7 +18,7 @@ export function EmojiBar({ onSelect, testID = 'emoji-bar' }: Readonly<EmojiBarPr
       testID={testID}
       flexWrap="wrap"
       gap={4}
-      paddingHorizontal={10}
+      paddingHorizontal={8}
       paddingVertical={8}
       backgroundColor="$surface"
       borderTopWidth={1}
@@ -34,7 +34,7 @@ export function EmojiBar({ onSelect, testID = 'emoji-bar' }: Readonly<EmojiBarPr
           aria-label={`${t('mweb.chat.emoji')} ${emoji}`}
           onPress={() => onSelect(emoji)}
           fontSize={24}
-          padding={6}
+          padding={8}
           pressStyle={PRESS_STYLE.inline}
         >
           {emoji}

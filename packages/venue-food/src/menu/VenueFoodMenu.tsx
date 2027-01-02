@@ -30,6 +30,8 @@ export interface VenueFoodMenuProps {
    * (Food Settings) or both (the Venues console). Default both.
    */
   part?: FoodFormPart;
+  /** Food Settings only: fold licences, ordering and tables into rows that open on a tap. */
+  sectionRows?: boolean;
   /** On the Food Menu of a venue that serves no food: the way to Food Settings, where food is switched on. */
   settingsAction?: ReactNode;
   /** The server's copy after a save — a host whose venue list shows "serves food" refreshes it. */
@@ -51,6 +53,7 @@ export default function VenueFoodMenu({
   logger,
   notApprovedAction,
   part = 'all',
+  sectionRows,
   settingsAction,
   onSaved,
 }: Readonly<VenueFoodMenuProps>) {
@@ -123,6 +126,7 @@ export default function VenueFoodMenu({
           upload={{ venueId: venue.id, surface: uploadSurface }}
           idPrefix={idPrefix}
           part={drawn}
+          sectionRows={sectionRows}
           onSaved={onSaved}
         />
       </CardContent>

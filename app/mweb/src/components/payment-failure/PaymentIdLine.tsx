@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import { DuncitIconButton } from '@duncit/buttons';
 import { logs } from '@duncit/logs';
@@ -22,25 +22,31 @@ export default function PaymentIdLine({ paymentId }: Readonly<{ paymentId: strin
   };
 
   return (
-    <Stack spacing={0.25} sx={{ alignItems: 'center' }} data-testid="payment-transaction-id">
-      <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', maxWidth: '100%' }}>
+    <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }} data-testid="payment-transaction-id">
+      <DuncitIconButton
+        size="small"
+        color="primary"
+        aria-label={t('mweb.payment.copyTransactionId')}
+        onClick={() => {
+          copy().catch(() => undefined);
+        }}
+        data-testid="payment-transaction-id-copy"
+      >
+        <ContentCopyIcon fontSize="small" />
+      </DuncitIconButton>
+      <Box sx={{ minWidth: 0 }}>
         <Typography variant="body2" sx={{ fontWeight: 600, wordBreak: 'break-all' }}>
           {t('mweb.payment.transactionIdLabel', { vars: { id: paymentId } })}
         </Typography>
-        <DuncitIconButton
-          size="small"
-          aria-label={t('mweb.payment.copyTransactionId')}
-          onClick={() => {
-            copy().catch(() => undefined);
-          }}
-          data-testid="payment-transaction-id-copy"
+        <Typography
+          variant="caption"
+          aria-live="polite"
+          data-testid="payment-transaction-id-caption"
+          sx={{ display: 'block', color: copied ? 'success.main' : 'text.secondary' }}
         >
-          <ContentCopyIcon fontSize="small" />
-        </DuncitIconButton>
-      </Stack>
-      <Typography variant="caption" aria-live="polite" sx={{ color: 'success.main', minHeight: '1em' }}>
-        {copied ? t('mweb.payment.transactionIdCopied') : ''}
-      </Typography>
+          {copied ? t('mweb.payment.transactionIdCopied') : t('mweb.payment.copyTransactionId')}
+        </Typography>
+      </Box>
     </Stack>
   );
 }

@@ -101,7 +101,7 @@ export default defineDemos('brand', [
         },
         {
           name: 'google-analytics',
-          renders: 'loadGoogleAnalytics(graphqlUrl, site) — the same loader for the React sites (STATUS, ECOMM).',
+          renders: 'loadGoogleAnalytics(graphqlUrl, site) for the React sites (STATUS, ECOMM); loadGoogleTag(id) when the server already wrote the ID into the page.',
         },
       ],
     },

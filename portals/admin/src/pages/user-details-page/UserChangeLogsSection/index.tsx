@@ -60,7 +60,7 @@ export default function UserChangeLogsSection({
 
   return (
     <Stack spacing={2} data-testid={SCOPE_UI[scope].testId}>
-      <Stack spacing={0.25}>
+      <Stack spacing={0.5}>
         <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
           {copy.title}
         </Typography>

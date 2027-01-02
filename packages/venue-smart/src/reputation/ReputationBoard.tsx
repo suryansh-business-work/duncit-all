@@ -16,9 +16,9 @@ import type { SectionProps } from './section.types';
 import SettingsTab from './settings/SettingsTab';
 import { useGoogleReturn, type GoogleReturn } from './useGoogleReturn';
 
-type Section = 'overview' | 'reviews' | 'approvals' | 'feedback' | 'links' | 'settings';
+type Section = 'overview' | 'feedback' | 'reviews' | 'approvals' | 'links' | 'settings';
 
-const SECTIONS: readonly Section[] = ['overview', 'reviews', 'approvals', 'feedback', 'links', 'settings'];
+const SECTIONS: readonly Section[] = ['overview', 'feedback', 'reviews', 'approvals', 'links', 'settings'];
 
 const BODIES: Readonly<Record<Section, ComponentType<SectionProps>>> = {
   overview: OverviewTab,

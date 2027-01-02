@@ -34,7 +34,7 @@ export default function ClientGuides({ url }: Readonly<{ url: string }>) {
         <Stack spacing={1.5}>
           <Box component="ol" sx={{ m: 0, pl: 3 }}>
             {guide.stepKeys.map((key) => (
-              <Typography key={key} component="li" variant="body2" sx={{ mb: 0.75 }}>
+              <Typography key={key} component="li" variant="body2" sx={{ mb: 1 }}>
                 {t(key)}
               </Typography>
             ))}

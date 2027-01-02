@@ -30,8 +30,17 @@
   <body>
     <!-- Static cold-start loader: shown instantly (no JS) and replaced by React
          on mount, so the boot wait is never a blank white screen: the wordmark
-         breathing over the shape of the sheet that is coming. RN twin:
-         app/mobile-app/src/components/BootScreen. -->
+         breathing over the shape of the sheet that is coming. The native apps
+         need none: their SplashOverlay draws from the first frame. -->
+    <!-- The first load of a session opens on the splash's own red and white
+         wordmark, so React's splash takes over without a colour change. -->
+    <script>
+      try {
+        if (!sessionStorage.getItem('duncit_splash_shown')) document.documentElement.className = 'duncit-splash';
+      } catch (error) {
+        console.warn('boot splash: session storage unavailable', error);
+      }
+    </script>
     <div id="root">
       <output id="boot-loader" aria-label="Loading Duncit" style="position:fixed;inset:0;display:flex;flex-direction:column;background:#fff;font-family:Quicksand,system-ui,sans-serif">
         <span aria-hidden="true" style="flex:1;display:grid;place-items:center">
@@ -48,6 +57,9 @@
         .duncit-boot-wordmark,.duncit-boot-bar{animation:duncit-boot-pulse 1.6s ease-in-out infinite}
         .duncit-boot-bar{background:#f1f1f3}
         @media (prefers-reduced-motion:reduce){.duncit-boot-wordmark,.duncit-boot-bar{animation:none}}
+        .duncit-splash #boot-loader{background:#f82c2e!important}
+        .duncit-splash #boot-loader>span:last-of-type{display:none!important}
+        .duncit-splash .duncit-boot-wordmark{filter:brightness(0) invert(1);animation:none}
       </style>
     </div>
     <script type="module" src="/src/main.tsx"></script>

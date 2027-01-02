@@ -1,4 +1,5 @@
 export { ContactsAllowCard } from './ContactsAllowCard';
+export { ContactsClearButton } from './ContactsClearButton';
 export { ContactsEmpty } from './ContactsEmpty';
 export { ContactsFeed, type FeedRow } from './ContactsFeed';
 export { ContactsFilters } from './ContactsFilters';

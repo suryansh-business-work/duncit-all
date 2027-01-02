@@ -4,6 +4,7 @@ import { AppImage } from '@/components/AppImage';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { followButtonLabelKey, readFollowStatus } from '@duncit/utils';
 
 import { FeedList } from '@/components/FeedList';
@@ -14,6 +15,7 @@ import { useMe } from '@/hooks/useMe';
 import type { RootStackParamList } from '@/navigation/types';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 const TABS: FollowTab[] = ['followers', 'following'];
 const TAB_LABELS: Record<FollowTab, string> = { followers: 'Followers', following: 'Following' };
@@ -38,7 +40,7 @@ function FollowRow({ person, isSelf, busy, onToggle, onOpen }: Readonly<RowProps
       testID={`follow-row-${person.user_id}`}
       alignItems="center"
       gap={12}
-      paddingHorizontal={14}
+      paddingHorizontal={spacing.md}
       paddingVertical={12}
       borderRadius={16}
       backgroundColor="$surface"
@@ -111,7 +113,7 @@ export function FollowListScreen() {
         testID="follow-tabs"
         role="tablist"
         gap={8}
-        paddingHorizontal={16}
+        paddingHorizontal={spacing.screen}
         paddingTop={8}
         paddingBottom={4}
       >
@@ -119,6 +121,7 @@ export function FollowListScreen() {
           const selected = tab === value;
           return (
             <XStack
+              hitSlop={hitSlopFor(40)}
               key={value}
               testID={`follow-tab-${value}`}
               role="tab"

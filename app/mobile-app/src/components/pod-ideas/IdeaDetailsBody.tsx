@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { ScrollView, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import type { PodIdeaDetail } from '@/hooks/usePodIdeas';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -7,6 +8,7 @@ import { formatRelative } from '@/utils/date-format';
 import { IdeaCommentRow } from './IdeaCommentRow';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   idea: PodIdeaDetail;
@@ -27,8 +29,8 @@ export function IdeaDetailsBody({ idea, myId, onToggleLike, onDeleteComment }: R
   const initial = (author?.first_name?.[0] ?? author?.full_name?.[0] ?? 'U').toUpperCase();
 
   return (
-    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: 16 }}>
-      <XStack gap={10} alignItems="center" paddingBottom={12}>
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: spacing.screen }}>
+      <XStack gap={8} alignItems="center" paddingBottom={12}>
         <YStack
           width={40}
           height={40}
@@ -55,15 +57,16 @@ export function IdeaDetailsBody({ idea, myId, onToggleLike, onDeleteComment }: R
         {idea.description}
       </Text>
 
-      <XStack alignItems="center" gap={18} paddingVertical={14}>
+      <XStack alignItems="center" gap={16} paddingVertical={12}>
         <XStack
+          hitSlop={hitSlopFor(20)}
           testID="idea-details-like"
           role="button"
           tabIndex={0}
           aria-label={t('mweb.podIdeas.likeIdea')}
           onPress={onToggleLike}
           alignItems="center"
-          gap={6}
+          gap={8}
           pressStyle={PRESS_STYLE.inline}
         >
           <MaterialIcons

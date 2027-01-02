@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 
+import { spacing } from '@duncit/auth-tokens';
 import { ImageViewerModal } from '@/components/ImageViewerModal';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -76,7 +77,7 @@ export function PexelsTab({
     : undefined;
 
   return (
-    <YStack gap={10} testID="cover-pexels-tab">
+    <YStack gap={spacing.sm} testID="cover-pexels-tab">
       <PexelsSearchBar
         query={pexels.query}
         onQuery={pexels.setQuery}

@@ -614,7 +614,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
       {
         name: 'Edit the host and product payout invoice templates',
         description:
-          'updateFinanceSettings saves invoice_templates.host and invoice_templates.product independently; the host payout PDF uses the host template when a host release is approved, and each product seller gets an invoice from the product template when a pod completes.',
+          'updateFinanceSettings saves invoice_templates.host and invoice_templates.product independently; the host payout PDF uses the host template when a host release is approved, and each product seller gets an invoice from the product template when their product sales payout is approved and paid.',
         steps: [
           [
             'Open /invoices/host',
@@ -637,8 +637,8 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
             'The host payout PDF carries the new host heading',
           ],
           [
-            'Complete a pod that sold a seller\'s products',
-            'The seller\'s emailed invoice carries the new product terms',
+            'Complete a pod that sold a seller\'s products and, once the return window has closed, approve that seller\'s product sales payout',
+            'The seller\'s emailed invoice carries the new product terms; nothing is sent while the payout is still pending or held',
           ],
         ],
       },

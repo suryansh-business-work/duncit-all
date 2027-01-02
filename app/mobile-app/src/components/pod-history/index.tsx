@@ -1,4 +1,6 @@
-export { PodHistoryCard } from './PodHistoryCard';
+export { PodHistorySections } from './PodHistorySections';
+export { PodHistoryRow } from './PodHistoryRow';
+export { PodHistoryTabs } from './PodHistoryTabs';
 export { PodHistoryToolbar } from './PodHistoryToolbar';
 export { PodHistoryFilterSheet } from './PodHistoryFilterSheet';
 export { PodHistorySortSheet } from './PodHistorySortSheet';

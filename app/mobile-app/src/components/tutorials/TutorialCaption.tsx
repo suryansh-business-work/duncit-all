@@ -7,6 +7,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { TutorialItem } from '@/hooks/useTutorialFeed';
 import { TutorialGlass } from './TutorialGlass';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /** How tall an opened description may grow before it scrolls inside itself. */
 const OPEN_TEXT_MAX = 160;
@@ -20,7 +21,7 @@ function WatchedBadge() {
       aria-label={t('mweb.tutorials.watchedA11y')}
       alignItems="center"
       gap={4}
-      paddingHorizontal={10}
+      paddingHorizontal={8}
       paddingVertical={4}
       borderRadius={999}
       backgroundColor="$success"
@@ -35,7 +36,7 @@ function WatchedBadge() {
 
 function TopicChip({ label }: Readonly<{ label: string }>) {
   return (
-    <XStack paddingHorizontal={10} paddingVertical={4} borderRadius={999} backgroundColor="$soft">
+    <XStack paddingHorizontal={8} paddingVertical={4} borderRadius={999} backgroundColor="$soft">
       <Text fontSize={12} fontWeight="600" color="$color">
         {label}
       </Text>
@@ -68,6 +69,7 @@ export function TutorialCaption({ item, topicLabel, open, onOpenChange }: Readon
         </XStack>
       ) : null}
       <XStack
+        hitSlop={hitSlopFor(40)}
         testID={`tutorial-more-text-${item.id}`}
         role="button"
         tabIndex={0}

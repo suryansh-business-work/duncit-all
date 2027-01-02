@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
 import { GraphQLError } from 'graphql';
 import ProductDetailPage from './ProductDetailPage';
+import type { ProductDetailFrameProps } from './listings.types';
 import { MY_PRODUCT_LISTINGS } from './queries';
 import { PRODUCT_LISTING_ACCESS } from './productAccess';
 import { ECOMM_MANAGER, accessMock, listingRow, listingsMock } from '../../__tests__/product-fixtures';
@@ -104,5 +105,45 @@ describe('ProductDetailPage', () => {
     expect(await screen.findByText('Session expired')).toBeTruthy();
     expect(await screen.findByText('Listings are unavailable')).toBeTruthy();
     expect(screen.getByText(PRODUCT_ACCESS_MESSAGE)).toBeTruthy();
+  });
+});
+
+describe('ProductDetailPage in an app frame', () => {
+  const Frame = ({ onEdit, children }: ProductDetailFrameProps) => (
+    <div>
+      {onEdit && <button type="button" onClick={onEdit}>Own edit</button>}
+      {children}
+    </div>
+  );
+  const renderFramed = (roles: string[]) =>
+    renderWithProviders(<ProductDetailPage Frame={Frame} />, {
+      mocks: [accessMock(roles)],
+      path: VIEW_PATH,
+      route: { pathname: VIEW_URL, state: { product: listingRow() } },
+    });
+
+  it('hands the frame the edit action in place of the hero', async () => {
+    renderFramed([ECOMM_MANAGER]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Own edit' }));
+    expect(screen.getByTestId('location').textContent).toBe('/ecomm-brand/b1/products/p1');
+  });
+
+  it('opens analytics and reviews from their rows, and closes them again', async () => {
+    renderFramed([ECOMM_MANAGER]);
+    const row = await screen.findByRole('button', { name: /Analytics/ });
+    expect(screen.queryByText('Analytics for p1')).toBeNull();
+    fireEvent.click(row);
+    expect(screen.getByText('Analytics for p1')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(screen.queryByText('Analytics for p1')).toBeNull());
+    fireEvent.click(screen.getByRole('button', { name: /Ratings/ }));
+    expect(screen.getByRole('dialog')).toBeTruthy();
+  });
+
+  it('gives a partner without the role no edit action', async () => {
+    renderFramed(['VENUE_MANAGER']);
+    expect(await screen.findByText(PRODUCT_ACCESS_MESSAGE)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Own edit' })).toBeNull();
+    expect(screen.queryByRole('heading', { level: 1 })).toBeNull();
   });
 });

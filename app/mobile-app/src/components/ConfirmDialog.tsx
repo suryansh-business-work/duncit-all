@@ -11,6 +11,8 @@ interface Props {
   confirmLabel?: string;
   cancelLabel?: string;
   destructive?: boolean;
+  /** With `destructive`: Confirm is a red outline rather than a red fill. */
+  outline?: boolean;
   /** The confirmed action is still with the server: Confirm spins, and neither
    *  button nor the backdrop can dismiss the dialog until it answers. Twin of
    *  mWeb's ConfirmDialog `busy` (rule 27). */
@@ -34,6 +36,7 @@ export function ConfirmDialog({
   confirmLabel,
   cancelLabel,
   destructive = false,
+  outline = false,
   busy = false,
   onConfirm,
   onCancel,
@@ -51,6 +54,7 @@ export function ConfirmDialog({
       confirmLabel={confirmLabelText}
       busy={busy}
       destructive={destructive}
+      outline={outline}
       cancelTestID={`${testID}-cancel`}
       confirmTestID={`${testID}-confirm`}
       onCancel={onCancel}

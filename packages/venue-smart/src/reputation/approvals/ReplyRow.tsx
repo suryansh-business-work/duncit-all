@@ -5,6 +5,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import { useDateFormat } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import { notifySuccess, useConfirm } from '@duncit/dialogs';
+import { onPhone } from '../../common/phone';
 import { useSmartAction } from '../../common/useSmartAction';
 import { useReputationCopy } from '../copy';
 import { APPROVE_REPLY, REJECT_REPLY, type ReviewReply } from '../reputation.documents';
@@ -59,11 +60,11 @@ export default function ReplyRow({ venueId, reply }: Readonly<{ venueId: string;
             </Alert>
           ) : null}
           {reply.status === 'PENDING_APPROVAL' ? (
-            <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
+            <Stack direction="row" sx={[{ flexWrap: 'wrap', gap: 1 }, onPhone({ flexDirection: 'column' })]}>
               <DuncitButton size="small" variant="contained" startIcon={<CheckIcon />} disabled={busy} onClick={askApprove} data-testid="reputation-reply-approve">
                 {t('venueReputation.approvals.approve')}
               </DuncitButton>
-              <DuncitButton size="small" startIcon={<CloseIcon />} disabled={busy} onClick={discard} data-testid="reputation-reply-reject">
+              <DuncitButton size="small" variant="outlined" color="inherit" startIcon={<CloseIcon />} disabled={busy} onClick={discard} data-testid="reputation-reply-reject">
                 {t('venueReputation.approvals.reject')}
               </DuncitButton>
             </Stack>

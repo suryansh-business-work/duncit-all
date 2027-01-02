@@ -36,7 +36,7 @@ export default function FinanceWaterfallList({
   lines,
 }: Readonly<{ symbol: string; lines: WaterfallLine[] }>) {
   return (
-    <Stack spacing={0.75} data-testid="finance-waterfall-list">
+    <Stack spacing={1} data-testid="finance-waterfall-list">
       {lines.map((line) => (
         <WaterfallRow key={line.key} symbol={symbol} line={line} />
       ))}

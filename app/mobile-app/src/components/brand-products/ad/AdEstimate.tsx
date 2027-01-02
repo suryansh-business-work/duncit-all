@@ -53,7 +53,7 @@ export function AdEstimate({ pricing, error, onRetry, position, days }: Readonly
   return (
     <YStack
       gap={8}
-      padding={14}
+      padding={12}
       borderRadius={14}
       backgroundColor="$soft"
       role="status"

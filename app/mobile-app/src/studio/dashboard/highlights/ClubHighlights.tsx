@@ -1,5 +1,6 @@
 import { XStack } from 'tamagui';
 import { STUDIO_PENDING_VALUE } from '@duncit/utils';
+import { spacing } from '@duncit/auth-tokens';
 
 import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
 
@@ -14,7 +15,7 @@ export function ClubHighlights({ window }: Readonly<HighlightsProps>) {
   const fill = kpis ? `${Math.round(kpis.fill_rate * 100)}%` : STUDIO_PENDING_VALUE;
   return (
     <HighlightsSection>
-      <XStack gap={10}>
+      <XStack gap={spacing.cardGap}>
         <InsightTile
           testID="club-pods"
           label={t('studioApp.dashboard.club.pods')}
@@ -28,7 +29,7 @@ export function ClubHighlights({ window }: Readonly<HighlightsProps>) {
           hint={t('studioApp.dashboard.club.bookingsHint')}
         />
       </XStack>
-      <XStack gap={10}>
+      <XStack gap={spacing.cardGap}>
         <InsightTile
           testID="club-fill"
           label={t('studioApp.dashboard.club.fill')}

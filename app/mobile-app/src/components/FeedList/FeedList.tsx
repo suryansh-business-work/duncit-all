@@ -1,7 +1,9 @@
 import type { ReactElement } from 'react';
 import { FlatList } from 'react-native';
 import { Text } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { Reveal } from '@/animations/Reveal';
 import { useBarScroll } from '@/components/BottomNav';
 import { ListSkeleton } from '@/components/Skeleton';
@@ -50,11 +52,16 @@ export function FeedList<T>({
       data={data}
       showsVerticalScrollIndicator={false}
       keyExtractor={keyExtractor}
-      renderItem={({ item, index }) => renderItem(item, index)}
+      renderItem={({ item, index }) => <RiseItem index={index}>{renderItem(item, index)}</RiseItem>}
       refreshControl={refreshControl}
       onScroll={onScroll}
       scrollEventThrottle={32}
-      contentContainerStyle={{ padding: 16, gap: 14, paddingBottom: bottomSpace }}
+      contentContainerStyle={{
+        padding: spacing.lg,
+        paddingHorizontal: spacing.screen,
+        gap: spacing.cardGap,
+        paddingBottom: bottomSpace,
+      }}
       ListEmptyComponent={
         emptyComponent ?? (
           <Reveal scale>

@@ -4,11 +4,15 @@
  * and identical to the website (mWeb ↔ mobile parity, CLAUDE.md #27).
  */
 
+import type { PodSortBy } from '@duncit/utils';
+
 import { fallbackT } from '@/i18n/fallback';
+
+export { comparePods } from '@duncit/utils';
 
 export type PriceFilter = 'ALL' | 'FREE' | 'PAID';
 export type DateFilter = 'ALL' | 'TODAY' | 'TOMORROW' | 'WEEK' | 'MONTH';
-export type SortBy = 'DATE_ASC' | 'DATE_DESC' | 'PRICE_ASC' | 'PRICE_DESC';
+export type SortBy = PodSortBy;
 
 export interface HomeFilters {
   price: PriceFilter;
@@ -44,13 +48,18 @@ export const SORT_OPTIONS: readonly (readonly [SortBy, string])[] = [
   ['PRICE_DESC', 'Price · High to Low'],
 ];
 
-/** Count of non-default filters (category chip included) — drives the badge. */
-export function activeFilterCount(filters: HomeFilters, categoryId: string): number {
+/** Count of non-default filters (category chip included) — drives the badge.
+ * `defaultSort` is the order the screen opens in, which is not a filter. */
+export function activeFilterCount(
+  filters: HomeFilters,
+  categoryId: string,
+  defaultSort: SortBy = DEFAULT_HOME_FILTERS.sort,
+): number {
   let count = 0;
   if (categoryId) count += 1;
   if (filters.price !== 'ALL') count += 1;
   if (filters.date !== 'ALL') count += 1;
-  if (filters.sort !== DEFAULT_HOME_FILTERS.sort) count += 1;
+  if (filters.sort !== defaultSort) count += 1;
   return count;
 }
 
@@ -92,23 +101,4 @@ export function matchesDate(
   const monthEnd = new Date(today0);
   monthEnd.setMonth(today0.getMonth() + 1);
   return dt >= today0 && dt < monthEnd;
-}
-
-interface SortPod {
-  pod_date_time?: string | null;
-  pod_amount?: number | string | null;
-}
-
-/** Stable comparator for the four sort modes — matches mWeb's `cmp`. */
-export function comparePods(a: SortPod, b: SortPod, sort: SortBy): number {
-  switch (sort) {
-    case 'DATE_DESC':
-      return new Date(b.pod_date_time || 0).getTime() - new Date(a.pod_date_time || 0).getTime();
-    case 'PRICE_ASC':
-      return (Number(a.pod_amount) || 0) - (Number(b.pod_amount) || 0);
-    case 'PRICE_DESC':
-      return (Number(b.pod_amount) || 0) - (Number(a.pod_amount) || 0);
-    default:
-      return new Date(a.pod_date_time || 0).getTime() - new Date(b.pod_date_time || 0).getTime();
-  }
 }

@@ -31,6 +31,7 @@ export const HOME_STATIC = gql`
       }
       category_id
       super_category_id
+      matches_interests
       followers_count
       is_verified
       location_id
@@ -44,6 +45,7 @@ export const HOME_STATIC = gql`
       level
       parent_id
       is_active
+      matches_interests
       icon_layout_mweb {
         position
         width
@@ -62,6 +64,7 @@ export const HOME_LIVE = gql`
       pod_title
       pod_date_time
       pod_end_date_time
+      matches_interests
       pod_type
       pod_amount
       mandatory_charges_total

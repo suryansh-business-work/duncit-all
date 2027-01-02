@@ -1,10 +1,9 @@
-import { MaterialIcons } from '@expo/vector-icons';
 import { posFirstShare } from '@duncit/venue-food/pos';
-import { PRESS_STYLE } from '@duncit/buttons-native';
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 
 import { FormTextField } from '@/components/FormTextField';
-import { useThemeColors } from '@/hooks/useThemeColors';
+import { SurfaceCard } from '@/components/SurfaceCard';
+import { ToggleRow } from '@/components/ToggleRow';
 import { useTranslation } from '@/hooks/useTranslation';
 
 import { ChoiceChips, type Choice } from './ChoiceChips';
@@ -14,70 +13,58 @@ import type { Split, SplitBy } from './useSplit';
 
 type Item = Split['items'][number];
 
-/** One item to pick for this guest; one another payment covers says so and stays unpicked. */
+/** One item to switch on for this guest; one another payment covers says so and stays off. */
 function ItemRow({
   item: { line, taken },
   picked,
   onToggle,
 }: Readonly<{ item: Item; picked: boolean; onToggle: () => void }>) {
   const { t } = useTranslation();
-  const { primary, muted } = useThemeColors();
   const label = t('venueSmartPos.bill.line', { vars: { qty: line.qty, name: line.name } });
   const side = taken ? t('venueSmartPos.pay.itemTaken') : money(line.line_paise);
   return (
-    <XStack
+    <ToggleRow
       testID={`pos-pay-item-${line.id}`}
-      role="checkbox"
-      aria-checked={picked}
-      aria-disabled={taken}
-      aria-label={`${label}, ${side}`}
-      tabIndex={0}
-      onPress={taken ? undefined : onToggle}
-      pressStyle={PRESS_STYLE.control}
-      opacity={taken ? 0.5 : 1}
-      alignItems="center"
-      gap={12}
-      minHeight={52}
-      paddingHorizontal={14}
-      borderRadius={16}
-      borderWidth={1}
-      borderColor={picked ? '$primary' : '$cardBorder'}
-      backgroundColor="$surface"
-    >
-      <MaterialIcons
-        name={picked ? 'check-box' : 'check-box-outline-blank'}
-        size={24}
-        color={picked ? primary : muted}
-      />
-      <Text flex={1} fontSize={16} fontWeight="600" color="$color">
-        {label}
-      </Text>
-      <Text fontSize={15} color="$muted">
-        {side}
-      </Text>
-    </XStack>
+      label={label}
+      hint={side}
+      switchLabel={`${label}, ${side}`}
+      value={picked}
+      disabled={taken}
+      onChange={onToggle}
+    />
   );
 }
 
 function ItemPicker({ split }: Readonly<{ split: Split }>) {
   const { t } = useTranslation();
   return (
-    <YStack gap={8} role="group" aria-label={t('venueSmartPos.pay.items')} testID="pos-pay-items">
+    <SurfaceCard
+      gap={8}
+      role="group"
+      aria-label={t('venueSmartPos.pay.items')}
+      testID="pos-pay-items"
+    >
       <SectionTitle>{t('venueSmartPos.pay.items')}</SectionTitle>
-      {split.items.map((item) => (
-        <ItemRow
+      {split.items.map((item, index) => (
+        <YStack
           key={item.line.id}
-          item={item}
-          picked={split.picked.includes(item.line.id)}
-          onToggle={() => split.toggle(item.line.id)}
-        />
+          borderTopWidth={index === 0 ? 0 : 1}
+          borderTopColor="$cardBorder"
+          paddingTop={index === 0 ? 0 : 8}
+        >
+          <ItemRow
+            item={item}
+            picked={split.picked.includes(item.line.id)}
+            onToggle={() => split.toggle(item.line.id)}
+          />
+        </YStack>
       ))}
       {split.picked.length === 0 ? (
         <Text testID="pos-pay-items-none" fontSize={14} color="$muted">
           {t('venueSmartPos.pay.pickItem')}
         </Text>
       ) : null}
-    </YStack>
+    </SurfaceCard>
   );
 }
 
@@ -92,9 +79,9 @@ export function SplitChooser({ split, due }: Readonly<{ split: Split; due: numbe
         vars: { count, amount: money(posFirstShare(due, count)) },
       }),
     })),
-    { value: 'other', label: t('venueSmartPos.pay.other') },
   ];
   if (split.byItem) choices.push({ value: 'items', label: t('venueSmartPos.pay.byItem') });
+  choices.push({ value: 'other', label: t('venueSmartPos.pay.other') });
   return (
     <YStack gap={12}>
       <YStack gap={8}>

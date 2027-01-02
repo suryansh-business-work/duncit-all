@@ -6,7 +6,7 @@ import {
 } from '../../src/pages/inventory-page/inventory-product-page/packagingRules';
 
 const t = (key: string, options?: { vars?: Record<string, string | number> }) =>
-  options?.vars ? `${key}:${options.vars.min}-${options.vars.max}` : key;
+  options?.vars ? `${key}:${Object.values(options.vars).join('-')}` : key;
 
 const valid: CatalogueRuleValues = {
   brand_name: 'Acme',
@@ -19,6 +19,10 @@ const valid: CatalogueRuleValues = {
   length_cm: 10,
   breadth_cm: 10,
   height_cm: 10,
+  country_of_origin: '',
+  importer_details: '',
+  warranty_terms: '',
+  return_shipping: '',
 };
 
 /** Runs the refinement and returns { path: message } for every issue it raised. */
@@ -36,6 +40,19 @@ const issuesFor = (over: Partial<CatalogueRuleValues>): Record<string, string> =
 describe('catalogueRules', () => {
   it('accepts a complete ShipRocket product', () => {
     expect(issuesFor({})).toEqual({});
+  });
+
+  it('caps the country of origin and the importer details where the server does', () => {
+    expect(issuesFor({ country_of_origin: 'a'.repeat(80), importer_details: 'b'.repeat(500) })).toEqual({});
+    expect(issuesFor({ warranty_terms: 'w'.repeat(200), return_shipping: 'r'.repeat(200) })).toEqual({});
+    expect(issuesFor({ warranty_terms: 'w'.repeat(201), return_shipping: 'r'.repeat(201) })).toEqual({
+      warranty_terms: 'products.validation.maxLength:200',
+      return_shipping: 'products.validation.maxLength:200',
+    });
+    expect(issuesFor({ country_of_origin: 'a'.repeat(81), importer_details: 'b'.repeat(501) })).toEqual({
+      country_of_origin: 'products.validation.maxLength:80',
+      importer_details: 'products.validation.maxLength:500',
+    });
   });
 
   it('requires a brand', () => {

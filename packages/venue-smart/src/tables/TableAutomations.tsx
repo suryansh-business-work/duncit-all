@@ -1,5 +1,5 @@
 import { useMutation } from '@apollo/client/react';
-import { Alert, Card, CardContent, FormControlLabel, Stack, Switch, Typography } from '@mui/material';
+import { Alert, Card, CardContent, Divider, FormControlLabel, Stack, Switch, Typography } from '@mui/material';
 import { toVenueTableAutomationInput } from '@duncit/forms/schemas';
 import { fireAndForget } from '@duncit/logs';
 import { VENUE_TABLE_AUTOMATIONS, type VenueTableAutomationKey } from '@duncit/utils';
@@ -36,27 +36,31 @@ export default function TableAutomations({ table, onSaved }: Readonly<Props>) {
           <Typography variant="h6" component="h2">
             {t('venueSmartFloor.automations.heading')}
           </Typography>
-          {VENUE_TABLE_AUTOMATIONS.map(({ key, label, hint }) => (
-            <FormControlLabel
-              key={key}
-              control={
-                <Switch
-                  checked={table.automations[key]}
-                  disabled={action.busy}
-                  onChange={(event) => fireAndForget(save(key, event.target.checked), logger, 'venue-smart', 'tableAutomations')}
-                />
-              }
-              label={
-                <Stack>
-                  <Typography>{t(label)}</Typography>
-                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                    {t(hint)}
-                  </Typography>
-                </Stack>
-              }
-              data-testid={`table-automation-${key}`}
-            />
-          ))}
+          <Stack divider={<Divider />} spacing={1.5}>
+            {VENUE_TABLE_AUTOMATIONS.map(({ key, label, hint }) => (
+              <FormControlLabel
+                key={key}
+                labelPlacement="start"
+                sx={{ m: 0, gap: 1.5, justifyContent: 'space-between' }}
+                control={
+                  <Switch
+                    checked={table.automations[key]}
+                    disabled={action.busy}
+                    onChange={(event) => fireAndForget(save(key, event.target.checked), logger, 'venue-smart', 'tableAutomations')}
+                  />
+                }
+                label={
+                  <Stack>
+                    <Typography>{t(label)}</Typography>
+                    <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                      {t(hint)}
+                    </Typography>
+                  </Stack>
+                }
+                data-testid={`table-automation-${key}`}
+              />
+            ))}
+          </Stack>
           {action.error ? (
             <Alert severity="error" role="alert" data-testid="table-automations-error">
               {action.error}

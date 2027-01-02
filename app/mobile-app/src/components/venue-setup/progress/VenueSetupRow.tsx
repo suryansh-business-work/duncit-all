@@ -32,7 +32,7 @@ export function VenueSetupRow({ row, onPress }: Readonly<Props>) {
       alignItems="center"
       gap={12}
       minHeight={48}
-      paddingVertical={6}
+      paddingVertical={8}
       onPress={onPress}
       pressStyle={PRESS_STYLE.surface}
     >

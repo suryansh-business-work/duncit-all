@@ -6,6 +6,7 @@ import ChaptersField from '../../../../src/pages/uploads/upload-dialog/ChaptersF
 import DetailsFields from '../../../../src/pages/uploads/upload-dialog/DetailsFields';
 import FilingFields from '../../../../src/pages/uploads/upload-dialog/FilingFields';
 import { blankVideoValues, type VideoFormOutput, type VideoFormValues } from '../../../../src/pages/uploads/upload-dialog/video.types';
+import { cssFrom } from '../../helpers/css';
 
 type VideoControl = Control<VideoFormValues, unknown, VideoFormOutput>;
 
@@ -69,6 +70,12 @@ describe('FilingFields', () => {
     expect(screen.getByText('Pick a playlist, or type a new one.')).toBeInTheDocument();
   });
 
+  it('shows an empty playlist box when the form holds no playlist', () => {
+    render(<Harness values={{ playlist: undefined }}>{(control) => <FilingFields control={control} playlists={['Basics']} />}</Harness>);
+    expect(screen.getByRole('combobox', { name: 'Playlist' })).toHaveValue('');
+    expect(screen.getByText('Pick a playlist, or type a new one.')).toBeInTheDocument();
+  });
+
   it('starts from the console and playlist it was opened with, and takes the order', () => {
     render(<Harness values={{ portal: 'finance', playlist: 'Close' }}>{(control) => <FilingFields control={control} playlists={['Close']} />}</Harness>);
     expect(screen.getByRole('combobox', { name: /^Console/ })).toHaveTextContent('Finance');
@@ -113,6 +120,13 @@ describe('ChaptersField', () => {
     ]);
     fireEvent.click(screen.getByRole('button', { name: 'Remove chapter 1' }));
     expect(held().chapters).toEqual([{ start_sec: 10, title: 'Two' }]);
+  });
+
+  it('gives the start box its own width only from tablets up, where the row is side by side', () => {
+    mount([{ start_sec: 0, title: 'One' }]);
+    const box = screen.getByRole('spinbutton', { name: 'Starts at (seconds)' }).closest('.MuiFormControl-root') as Element;
+    expect(cssFrom(box, 600)).toContain('width:160px');
+    expect(cssFrom(box, 0)).not.toContain('width:160px');
   });
 
   it('stops adding at the limit', () => {

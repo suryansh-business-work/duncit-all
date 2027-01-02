@@ -120,6 +120,18 @@ describe('VenueLeavesScreen — leave dates', () => {
     expect(screen.getByTestId('venue-leaves-save')).toBeDisabled();
   });
 
+  it('asks for a date in one card and lists the saved dates in another', () => {
+    renderWithProviders(<VenueLeavesScreen />);
+    const asking = screen.getByTestId('venue-leaves-add-card');
+    expect(asking).toContainElement(screen.getByTestId('venue-leaves-date'));
+    expect(asking).toContainElement(screen.getByTestId('venue-leaves-add'));
+    expect(asking).not.toContainElement(screen.getByTestId('venue-leaves-date-2031-03-10'));
+    expect(screen.getByTestId('venue-leaves-list')).toContainElement(
+      screen.getByTestId('venue-leaves-date-2031-03-10'),
+    );
+    expect(screen.getByText(/^Mark the dates your venue stays closed/)).toBeOnTheScreen();
+  });
+
   it('shows the empty line for a venue without leave dates', () => {
     const bare = venue([]);
     mockedVenues.mockReturnValue(frame({ venues: [bare], venue: bare }));

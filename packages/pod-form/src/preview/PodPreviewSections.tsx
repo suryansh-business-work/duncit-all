@@ -16,7 +16,7 @@ export function PreviewSection({
         variant="subtitle2"
         sx={{
           fontWeight: 800,
-          mb: 0.75
+          mb: 1
         }}>
         {title}
       </Typography>
@@ -40,7 +40,7 @@ export function PreviewBullets({
   return (
     <Stack spacing={0.5}>
       {items.map((item) => (
-        <Stack key={item} direction="row" spacing={0.75} sx={{
+        <Stack key={item} direction="row" spacing={1} sx={{
           alignItems: "flex-start"
         }}>
           {icon}
@@ -57,7 +57,7 @@ export function PreviewBullets({
 
 export function PreviewChips({ items, prefix }: Readonly<{ items: string[]; prefix: string }>) {
   return (
-    <Stack direction="row" spacing={0.75} sx={{ flexWrap: 'wrap', gap: 0.75 }}>
+    <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', gap: 1 }}>
       {items.map((item) => (
         <Chip key={item} size="small" label={`${prefix}${item}`} variant="outlined" />
       ))}

@@ -1,4 +1,6 @@
+import { motion } from '@duncit/auth-tokens';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { Animated } from 'react-native';
 
 import { GiftCardCheckoutScreen } from '@/screens/GiftCardCheckoutScreen';
 import { useGiftCardCheckout } from '@/hooks/useGiftCardCheckout';
@@ -55,6 +57,7 @@ const order = {
 };
 const success = {
   id: 'pay1',
+  payment_id: 'pay_abc1',
   invoice_no: 'INV-1',
   total: 500,
   currency_symbol: '₹',
@@ -93,11 +96,16 @@ const hook = (overrides: Record<string, unknown> = {}) => ({
 });
 const liveHook = () => hook({ finance: { ...finance, dummy_mode: false, razorpay_enabled: true } });
 
+/** Types the billing address into its sheet; a printed order's delivery fields
+ * sit on the page under the same ids, so the sheet's are the last ones. */
 function fill() {
-  fireEvent.changeText(screen.getByTestId('field-line1'), '12 Main Street');
-  fireEvent.changeText(screen.getByTestId('field-city'), 'Pune');
-  fireEvent.changeText(screen.getByTestId('field-state'), 'Maharashtra');
-  fireEvent.changeText(screen.getByTestId('field-pincode'), '411001');
+  fireEvent.press(screen.getByTestId('checkout-row-billing'));
+  const last = (id: string) => screen.getAllByTestId(id).at(-1)!;
+  fireEvent.changeText(last('field-line1'), '12 Main Street');
+  fireEvent.changeText(last('field-city'), 'Pune');
+  fireEvent.changeText(last('field-state'), 'Maharashtra');
+  fireEvent.changeText(last('field-pincode'), '411001');
+  fireEvent.press(screen.getByTestId('checkout-sheet-billing-close'));
 }
 
 function submit() {
@@ -168,6 +176,12 @@ describe('GiftCardCheckoutScreen — summary', () => {
     expect(screen.getByTestId('gift-card-total-delivery-value')).toHaveTextContent('₹99.00');
     expect(screen.getByTestId('gift-card-total-value')).toHaveTextContent('₹1099.00');
     expect(screen.getByTestId('gift-card-delivery-address')).toBeOnTheScreen();
+    // Where the cards go is asked above what they cost.
+    const ids = screen.getAllByTestId(/^gift-card-(delivery-address|order-total)$/);
+    expect(ids.map((node) => node.props.testID)).toEqual([
+      'gift-card-delivery-address',
+      'gift-card-order-total',
+    ]);
   });
 
   it('will not take a printed order without a courier-ready address', async () => {
@@ -178,17 +192,29 @@ describe('GiftCardCheckoutScreen — summary', () => {
       gift: false,
     });
     renderWithProviders(<GiftCardCheckoutScreen />);
-    // Two address forms on a printed order: delivery first, billing last. Only
-    // the billing one is filled, so the delivery address is still missing.
-    const last = (id: string) => screen.getAllByTestId(id).at(-1)!;
-    fireEvent.changeText(last('field-line1'), '12 Main Street');
-    fireEvent.changeText(last('field-city'), 'Pune');
-    fireEvent.changeText(last('field-state'), 'Maharashtra');
-    fireEvent.changeText(last('field-pincode'), '411001');
+    // Only the billing address is filled, so the delivery one is still missing.
+    fill();
     fireEvent.press(screen.getByTestId('checkout-submit'));
     expect(
       await screen.findAllByText(fallbackT('mweb.giftCards.deliveryAddressHint')),
     ).not.toHaveLength(0);
+    expect(pay).not.toHaveBeenCalled();
+  });
+
+  it('keeps the buyer details behind rows that open sheets, and pins Pay', () => {
+    renderWithProviders(<GiftCardCheckoutScreen />);
+    expect(screen.getByTestId('checkout-row-contact-subtitle')).toHaveTextContent(/Riya Sharma/);
+    expect(screen.getByTestId('checkout-row-billing')).toBeOnTheScreen();
+    expect(screen.getByTestId('checkout-row-gst')).toBeOnTheScreen();
+    expect(screen.queryByTestId('field-line1')).toBeNull();
+    fireEvent.press(screen.getByTestId('checkout-row-billing'));
+    expect(screen.getByTestId('field-line1')).toBeOnTheScreen();
+  });
+
+  it('opens the billing sheet on Pay when the address is missing, charging nothing', async () => {
+    renderWithProviders(<GiftCardCheckoutScreen />);
+    fireEvent.press(screen.getByTestId('checkout-submit'));
+    await waitFor(() => expect(screen.getByTestId('line1-error')).toBeOnTheScreen());
     expect(pay).not.toHaveBeenCalled();
   });
 
@@ -199,11 +225,32 @@ describe('GiftCardCheckoutScreen — summary', () => {
   });
 });
 
+/** How many whole bodies have risen in (PageRise) since the spy was set or cleared. */
+const rises = (timing: jest.SpyInstance) =>
+  timing.mock.calls.filter(([, config]) => config.duration === motion.base && config.delay === 0)
+    .length;
+
 describe('GiftCardCheckoutScreen — dummy engine', () => {
   it('pays, then offers the cards, home and the invoice', async () => {
+    const timing = jest.spyOn(Animated, 'timing');
     submit();
     await waitFor(() => expect(screen.getByTestId('gift-card-purchase-success')).toBeOnTheScreen());
+    // The screen rose once as it opened, and the purchase once as it replaced the form.
+    expect(rises(timing)).toBe(2);
+    timing.mockRestore();
+    // A gift icon on its disc, not the booking's drawn tick, still announced as success.
+    expect(screen.queryByTestId('drawn-tick')).toBeNull();
+    expect(screen.getByTestId('gift-card-success-icon').props['aria-label']).toBe(
+      fallbackT('mweb.paymentLottie.paymentSuccessful'),
+    );
+    expect(screen.getByText(fallbackT('mweb.checkout.paymentId'))).toBeOnTheScreen();
+    expect(screen.getByText('pay_abc1')).toBeOnTheScreen();
+    // The amount paid is the rolling figure: equal-width digits.
+    expect(screen.getByText('₹500.00')).toHaveStyle({ fontVariant: ['tabular-nums'] });
     expect(pay).toHaveBeenCalledWith(expect.objectContaining({ line1: '12 Main Street' }), null);
+    const bar = screen.getByTestId('gift-card-success-bar');
+    expect(bar).toContainElement(screen.getByTestId('gift-card-success-my-cards'));
+    expect(bar).toContainElement(screen.getByTestId('gift-card-success-home'));
 
     fireEvent.press(screen.getByTestId('gift-card-success-my-cards'));
     expect(mockNavigate).toHaveBeenCalledWith('GiftCards');

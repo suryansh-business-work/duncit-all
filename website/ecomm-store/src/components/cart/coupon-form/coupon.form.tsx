@@ -9,6 +9,7 @@ import { RhfTextField } from '@duncit/forms';
 import { useCart } from '../../../app/providers/CartProvider';
 import type { StoreCart } from '../../../graphql/cart';
 import { useStoreT } from '../../../i18n';
+import { STORE_TOKENS as T } from '../../../theme/tokens';
 import { makeCouponSchema, type CouponValues } from './coupon.types';
 
 /** Apply a coupon to the cart, or show the one applied with a way to remove it. */
@@ -54,7 +55,7 @@ export function CouponForm({ cart }: Readonly<{ cart: StoreCart }>) {
         hint=""
         autoComplete="off"
       />
-      <DuncitButton type="submit" variant="outlined" size="large" loading={formState.isSubmitting} sx={{ mt: '31px', flexShrink: 0 }}>
+      <DuncitButton type="submit" size="large" loading={formState.isSubmitting} sx={{ mt: '31px', flexShrink: 0, bgcolor: T.soft, color: T.ctaInk, '&:hover': { bgcolor: T.softBar } }}>
         {t('ecommStore.coupon.apply')}
       </DuncitButton>
     </Stack>

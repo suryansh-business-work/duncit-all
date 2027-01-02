@@ -27,7 +27,7 @@ function ShiftCard({ shift }: Readonly<{ shift: VsPosShiftFragment }>) {
     when: (iso) => formatDateTime(iso),
   });
   return (
-    <SurfaceCard gap={6} testID={`pos-shift-${shift.id}`}>
+    <SurfaceCard gap={8} testID={`pos-shift-${shift.id}`}>
       {shift.status === VenueShiftStatus.Open ? (
         <Text fontSize={13} fontWeight="700" color="$success">
           {t('venueSmartPos.shifts.open')}

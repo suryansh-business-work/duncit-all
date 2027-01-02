@@ -23,7 +23,7 @@ export default function SpaceRow({ space, index, busy, onEdit, onRemove, onAi }:
   const table = space.kind === SPACE_TABLE;
   const vars = { name: space.label };
   return (
-    <Box component="li" sx={{ border: 1, borderColor: 'divider', borderRadius: 1, p: 1.5 }} data-testid={`space-${index}`}>
+    <Box component="li" sx={{ p: 1.5 }} data-testid={`space-${index}`}>
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
         <Avatar
           variant="rounded"
@@ -51,6 +51,7 @@ export default function SpaceRow({ space, index, busy, onEdit, onRemove, onAi }:
         </DuncitIconButton>
         {onRemove && (
           <DuncitIconButton
+            color="error"
             aria-label={t('partners.venueSpaces.remove', { vars })}
             onClick={onRemove}
             disabled={busy}

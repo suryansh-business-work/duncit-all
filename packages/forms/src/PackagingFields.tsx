@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import {
   Controller,
   useWatch,
@@ -7,8 +8,9 @@ import {
   type PathValue,
   type UseFormSetValue,
 } from 'react-hook-form';
-import { Alert, Box, Button, Checkbox, FormControlLabel, MenuItem, Stack, Typography } from '@mui/material';
-import { PACKAGE_TYPES, PACKAGING_PRESETS, parcelWeights, type PackagingPreset } from '@duncit/utils';
+import { Alert, Box, Checkbox, FormControlLabel, MenuItem, Stack, Typography } from '@mui/material';
+import { PACKAGE_TYPES, matchingPreset, parcelWeights, type PackagingPreset } from '@duncit/utils';
+import PackagingPresetPicker from './PackagingPresetPicker';
 import RhfTextField from './RhfTextField';
 
 /** The portal's `t` — keys live in `@duncit/i18n`'s PACKAGING_BUNDLE (rule 38). */
@@ -27,6 +29,10 @@ export interface PackagingFieldsProps<T extends FieldValues> {
   productFields?: boolean;
   /** Mark the four measurements required: the asterisk on each label. Whether blank is refused stays with the consumer schema. */
   required?: boolean;
+  /** An app layout's own package-type picker, drawn in place of the dropdown. */
+  packageTypeField?: ReactNode;
+  /** An app layout's presets: chips, with the one the measurements match filled. */
+  markPreset?: boolean;
 }
 
 const DIMS = [
@@ -42,10 +48,11 @@ interface ProductFieldsProps<T extends FieldValues> {
   control: AnyControl<T>;
   t: PackagingTranslate;
   path: PathOf;
+  packageTypeField?: ReactNode;
 }
 
 /** Package type, HSN code, fragile/liquid and shelf life — product-wide, so never per variant. */
-function ProductPackagingFields<T extends FieldValues>({ control, t, path }: Readonly<ProductFieldsProps<T>>) {
+function ProductPackagingFields<T extends FieldValues>({ control, t, path, packageTypeField }: Readonly<ProductFieldsProps<T>>) {
   const flag = (key: 'is_fragile' | 'is_liquid', label: string) => (
     <Controller
       control={control}
@@ -60,13 +67,15 @@ function ProductPackagingFields<T extends FieldValues>({ control, t, path }: Rea
   );
   return (
     <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
-      <RhfTextField control={control} name={path('package_type') as Path<T>} select label={t('packaging.packageType')}>
-        {PACKAGE_TYPES.map((type) => (
-          <MenuItem key={type} value={type}>
-            {t(`packaging.type.${type}`)}
-          </MenuItem>
-        ))}
-      </RhfTextField>
+      {packageTypeField ?? (
+        <RhfTextField control={control} name={path('package_type') as Path<T>} select label={t('packaging.packageType')}>
+          {PACKAGE_TYPES.map((type) => (
+            <MenuItem key={type} value={type}>
+              {t(`packaging.type.${type}`)}
+            </MenuItem>
+          ))}
+        </RhfTextField>
+      )}
       <RhfTextField
         control={control}
         name={path('hsn_code') as Path<T>}
@@ -103,15 +112,18 @@ export default function PackagingFields<T extends FieldValues>({
   prefix = '',
   productFields = true,
   required,
+  packageTypeField,
+  markPreset,
 }: Readonly<PackagingFieldsProps<T>>) {
   const path: PathOf = (key) => `${prefix}${key}`;
   const [weight, length, breadth, height] = useWatch({ control, name: DIMS.map((d) => path(d.key)) as Path<T>[] });
-  const weights = parcelWeights({
+  const dims = {
     weight_kg: Number(weight),
     length_cm: Number(length),
     breadth_cm: Number(breadth),
     height_cm: Number(height),
-  });
+  };
+  const weights = parcelWeights(dims);
   const set = (key: string, value: unknown) =>
     setValue(path(key) as Path<T>, value as PathValue<T, Path<T>>, { shouldDirty: true, shouldValidate: true });
   // Written as text, exactly what typing into the box gives — the forms keep numbers as text until submit.
@@ -122,18 +134,13 @@ export default function PackagingFields<T extends FieldValues>({
 
   return (
     <Stack spacing={2}>
-      <Box>
-        <Typography variant="subtitle2" component="p">
-          {t('packaging.presets')}
-        </Typography>
-        <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: 1, mt: 1 }}>
-          {PACKAGING_PRESETS.map((preset) => (
-            <Button key={preset.id} size="small" variant="outlined" onClick={() => applyPreset(preset)}>
-              {t(preset.labelKey)}
-            </Button>
-          ))}
-        </Stack>
-      </Box>
+      <PackagingPresetPicker
+        title={t('packaging.presets')}
+        labelOf={(preset) => t(preset.labelKey)}
+        onApply={applyPreset}
+        marked={markPreset}
+        picked={matchingPreset(dims)?.id}
+      />
       <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr 1fr', md: 'repeat(4, 1fr)' } }}>
         {DIMS.map((d) => (
           <RhfTextField
@@ -153,7 +160,7 @@ export default function PackagingFields<T extends FieldValues>({
       {weights.boxHeavier ? (
         <Alert severity="warning">{t('packaging.boxHeavier', { vars: { kg: weights.chargeable } })}</Alert>
       ) : null}
-      {productFields ? <ProductPackagingFields control={control} t={t} path={path} /> : null}
+      {productFields ? <ProductPackagingFields control={control} t={t} path={path} packageTypeField={packageTypeField} /> : null}
     </Stack>
   );
 }

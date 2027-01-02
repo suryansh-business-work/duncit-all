@@ -9,7 +9,7 @@ type Host = Pick<ClubHostRow, 'user_id' | 'name' | 'photo_url' | 'is_inactive'>;
 export default function HostIdentity({ host }: Readonly<{ host: Host }>) {
   const { t } = useTranslation();
   return (
-    <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center', minWidth: 0 }}>
+    <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', minWidth: 0 }}>
       <Avatar src={host.photo_url ?? undefined} alt="" sx={{ width: 32, height: 32 }}>
         <PersonIcon fontSize="small" />
       </Avatar>

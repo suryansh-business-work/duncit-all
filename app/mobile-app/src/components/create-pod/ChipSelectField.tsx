@@ -79,6 +79,8 @@ interface Props<Value extends string> {
    * not what went wrong (that is `error`). */
   hint?: string;
   required?: boolean;
+  /** Keep the label as the group's accessible name only, with no visible heading. */
+  hideLabel?: boolean;
   testID: string;
 }
 
@@ -93,13 +95,14 @@ export function ChipSelectField<Value extends string = string>({
   emptyHint,
   hint,
   required,
+  hideLabel = false,
   testID,
 }: Readonly<Props<Value>>) {
   const { t } = useTranslation();
   const { muted, onPrimary } = useThemeColors();
   return (
-    <YStack gap={6}>
-      <FieldLabel label={label} required={required} testID={testID} />
+    <YStack gap={8}>
+      {hideLabel ? null : <FieldLabel label={label} required={required} testID={testID} />}
       {hint ? (
         <Text testID={`${testID}-hint`} fontSize={12} color="$muted">
           {hint}
@@ -133,8 +136,8 @@ export function ChipSelectField<Value extends string = string>({
                 // field: name and place truncate, the slot note keeps its width.
                 maxWidth="100%"
                 alignItems="center"
-                gap={6}
-                paddingHorizontal={14}
+                gap={8}
+                paddingHorizontal={12}
                 borderRadius={999}
                 backgroundColor={selected ? '$primary' : '$soft'}
                 pressStyle={PRESS_STYLE.control}

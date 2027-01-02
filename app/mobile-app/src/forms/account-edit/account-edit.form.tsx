@@ -104,7 +104,7 @@ export function AccountEditForm({
   });
 
   return (
-    <YStack gap={14}>
+    <YStack gap={12}>
       {errorMessage ? (
         <Text fontSize={14} color="$danger" testID="account-edit-error" role="alert">
           {errorMessage}

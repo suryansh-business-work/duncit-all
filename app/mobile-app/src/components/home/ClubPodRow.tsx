@@ -1,4 +1,5 @@
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { DateBlock } from '@/components/ui-standard';
@@ -42,7 +43,7 @@ export function ClubPodRow({
       <YStack
         width={THUMB_BOX_WIDTH}
         height={podCoverHeight(THUMB_BOX_WIDTH)}
-        borderRadius={8}
+        borderRadius={radii.xs}
         overflow="hidden"
       >
         <WholePicture uri={image} />

@@ -66,7 +66,7 @@ export default function FoodOrderSummary({ order }: Readonly<{ order: VenueFoodO
       />
       <Divider />
       <SectionHeader testId="food-order-details-header" title={t('mweb.venueFood.order.details')} />
-      <Stack component="dl" spacing={0.75} sx={{ m: 0 }}>
+      <Stack component="dl" spacing={1} sx={{ m: 0 }}>
         <Detail
           label={t('mweb.venueFood.order.paymentStatus')}
           value={t(FOOD_PAYMENT_STATUS_KEYS[order.payment_status])}

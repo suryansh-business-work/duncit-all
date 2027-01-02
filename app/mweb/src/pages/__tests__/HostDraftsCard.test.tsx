@@ -5,6 +5,7 @@ import { MockedProvider } from '@apollo/client/testing/react';
 import { GraphQLError } from 'graphql';
 import { MemoryRouter } from 'react-router';
 import HostDraftsCard from '../HostDraftsCard';
+import { swipeAndDelete } from '../../components/motion/__tests__/swipe';
 import { PUBLIC_APP_SETTINGS } from '../../utils/dateFormat';
 
 const MY_POD_DRAFTS = gql`
@@ -99,8 +100,9 @@ describe('HostDraftsCard', () => {
     expect(screen.getByText('Untitled pod')).toBeInTheDocument();
 
     // step=0 => Step 1/4 · What, step=1 => Step 2/4 · Where & when
-    expect(screen.getByText(/Step 2\/4 · Where & when/)).toBeInTheDocument();
-    expect(screen.getByText(/Step 1\/4 · What/)).toBeInTheDocument();
+    // One line per draft: the step, then when it was saved, if it says.
+    expect(screen.getByText(/^Step 2\/4 · Where & when · .*2026/)).toBeInTheDocument();
+    expect(screen.getByText('Step 1/4 · What')).toBeInTheDocument();
 
     // continue links point at the draft route
     const links = screen.getAllByRole('link', { name: 'Continue' });
@@ -134,6 +136,17 @@ describe('HostDraftsCard', () => {
       expect(screen.queryByText('Sunday Football')).not.toBeInTheDocument(),
     );
     expect(screen.getByText('Untitled pod')).toBeInTheDocument();
+  });
+
+  it('asks before deleting a swiped draft', async () => {
+    renderCard([draftsMock(sampleDrafts), settingsMock]);
+
+    await screen.findByText('Sunday Football');
+    swipeAndDelete('draft-swipe-d1');
+
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByText('Delete draft?')).toBeInTheDocument();
+    expect(screen.getByText('Sunday Football')).toBeInTheDocument();
   });
 
   it('closes the confirm dialog on cancel without deleting', async () => {

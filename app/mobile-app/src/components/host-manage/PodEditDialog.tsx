@@ -73,7 +73,7 @@ export function PodEditDialog({ pod, onClose, onSaved }: Readonly<Props>) {
               maxHeight="86%"
               backgroundColor="$background"
               borderRadius={28}
-              padding={18}
+              padding={16}
             >
               {/* Header, scroller and footer are direct children of the capped
                   card on purpose. Any view in between (a SafeAreaView used to
@@ -86,12 +86,12 @@ export function PodEditDialog({ pod, onClose, onSaved }: Readonly<Props>) {
                 fontSize={17}
                 fontWeight="600"
                 color="$color"
-                paddingBottom={10}
+                paddingBottom={8}
               >
                 Edit pod
               </Text>
               <ScrollView showsVerticalScrollIndicator={false}>
-                <YStack gap={12} paddingBottom={6}>
+                <YStack gap={12} paddingBottom={8}>
                   <FormTextField
                     control={control}
                     name="pod_title"

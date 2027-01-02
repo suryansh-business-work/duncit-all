@@ -1,6 +1,8 @@
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import { Spinner, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { Reveal } from '@/animations/Reveal';
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
@@ -37,12 +39,14 @@ export function VenueRentalBookingDetailScreen() {
     );
   } else if (detail) {
     body = (
-      <YStack gap={16}>
-        <RentalDetailPeople detail={detail} />
-        <RentalDetailMoney detail={detail} />
-        <RentalDetailProofs detail={detail} onAddProof={addProof} />
-        <RentalDetailTimeline detail={detail} />
-      </YStack>
+      <Reveal enter={0}>
+        <YStack gap={spacing.cardGap}>
+          <RentalDetailPeople detail={detail} />
+          <RentalDetailMoney detail={detail} />
+          <RentalDetailProofs detail={detail} onAddProof={addProof} />
+          <RentalDetailTimeline detail={detail} />
+        </YStack>
+      </Reveal>
     );
   } else {
     // A failed load, or none at all: say so, never an empty page.
@@ -67,7 +71,11 @@ export function VenueRentalBookingDetailScreen() {
     >
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          paddingTop: spacing.sm,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48,
+        }}
       >
         {body}
       </RefreshScrollView>

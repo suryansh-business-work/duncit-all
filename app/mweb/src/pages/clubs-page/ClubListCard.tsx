@@ -1,6 +1,7 @@
 import { Box, Card, CardActionArea, CardMedia, Stack, Typography } from '@mui/material';
 import GroupsRoundedIcon from '@mui/icons-material/GroupsRounded';
 import VerifiedIcon from '@mui/icons-material/Verified';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
 import { isVideoMedia, POD_COVER_RATIO, videoSourceUrl } from '@duncit/utils';
 import CategoryPill from '../../components/CategoryPill';
@@ -43,7 +44,7 @@ export default function ClubListCard({
   const verified = club.is_verified ? t('mweb.explore.verifiedClub') : '';
 
   return (
-    <Card data-testid={`club-card-${club.id}`} sx={{ p: 0, border: 0, overflow: 'hidden' }}>
+    <Card data-testid={`club-card-${club.id}`} sx={{ p: 0, border: 0, overflow: 'hidden', borderRadius: `${radii.xs}px` }}>
       <CardActionArea
         data-testid={`club-card-${club.id}-open`}
         aria-label={[club.club_name, verified, meta].filter(Boolean).join(', ')}
@@ -65,7 +66,7 @@ export default function ClubListCard({
           {category && <CategoryPill label={category.name} icon={category.icon} />}
         </Box>
         <Stack spacing={0.5} sx={{ p: 2 }}>
-          <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+          <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
             <Typography noWrap sx={{ fontSize: '1.125rem', fontWeight: 700, lineHeight: '26px' }}>
               {club.club_name}
             </Typography>

@@ -72,6 +72,8 @@ export const hostTypeDefs = /* GraphQL */ `
     host_commission_pct: Float
     "The commission set on this host (0 = a real 0%), or null when they follow Finance's default. Admin/onboarding queries only."
     host_commission_override: Float
+    "The commission set on this host for pods at an external venue, or null when they follow Finance's default. Admin/onboarding queries only."
+    own_venue_commission_override: Float
     "This host's venue-offer pricing switch for the venue's GST: true = inside the offered price, false = on top, null = follow the venue's switch, then Finance's default. Admin/onboarding queries only (null on publicHosts)."
     venue_gst_inclusive: Boolean
     "This host's venue-offer pricing switch for Duncit's commission: true = inside the offered price, false = on top, null = follow the venue's switch, then Finance's default. Admin/onboarding queries only (null on publicHosts)."

@@ -1,7 +1,7 @@
-import { Modal } from 'react-native';
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { DuncitDialog } from '@/components/DuncitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
 
 interface Props {
@@ -10,54 +10,38 @@ interface Props {
   onHistory: () => void;
 }
 
-/** Native ALREADY_BOOKED dialog with the same copy and destination as mWeb. */
+/** Native ALREADY_BOOKED sheet with the same copy and destination as mWeb. */
 export function AlreadyBookedDialog({ open, onClose, onHistory }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <Modal
-      transparent
-      visible={open}
-      animationType="fade"
-      onRequestClose={onClose}
+    <DuncitDialog
+      open={open}
+      onClose={onClose}
       testID="already-booked-dialog"
-    >
-      <YStack
-        flex={1}
-        alignItems="center"
-        justifyContent="center"
-        padding={24}
-        backgroundColor="rgba(0,0,0,0.55)"
-      >
-        <YStack
-          width="100%"
-          maxWidth={360}
-          gap={12}
-          padding={20}
-          borderRadius={28}
-          backgroundColor="$surface"
-        >
-          <Text role="heading" fontSize={18} fontWeight="600" color="$color">
-            {t('mweb.checkout.alreadyBookedTitle')}
-          </Text>
-          <Text fontSize={14} color="$muted">
-            {t('mweb.checkout.alreadyBookedMessage')}
-          </Text>
-          <XStack gap={8} justifyContent="flex-end" flexWrap="wrap">
-            <DuncitButton
-              testID="already-booked-stay"
-              label={t('mweb.checkout.alreadyBookedStay')}
-              onPress={onClose}
-              variant="outline"
-              tone="neutral"
-            />
-            <DuncitButton
-              testID="already-booked-history"
-              label={t('mweb.checkout.alreadyBookedHistory')}
-              onPress={onHistory}
-            />
-          </XStack>
+      title={t('mweb.checkout.alreadyBookedTitle')}
+      closeLabel={t('mweb.common.close')}
+      footer={
+        <YStack gap={8}>
+          <DuncitButton
+            testID="already-booked-history"
+            label={t('mweb.checkout.alreadyBookedHistory')}
+            onPress={onHistory}
+            fullWidth
+          />
+          <DuncitButton
+            testID="already-booked-stay"
+            label={t('mweb.checkout.alreadyBookedStay')}
+            onPress={onClose}
+            variant="soft"
+            tone="neutral"
+            fullWidth
+          />
         </YStack>
-      </YStack>
-    </Modal>
+      }
+    >
+      <Text fontSize={14} color="$muted">
+        {t('mweb.checkout.alreadyBookedMessage')}
+      </Text>
+    </DuncitDialog>
   );
 }

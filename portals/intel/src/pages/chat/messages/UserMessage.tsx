@@ -35,7 +35,7 @@ export default function UserMessage({ content, edited, attachments = [], onEdit 
 
   return (
     <Stack sx={{ alignItems: 'flex-end', '&:hover .intel-msg-actions': { opacity: 1 } }}>
-      <Paper sx={(theme) => ({ px: 2, py: 1.25, maxWidth: { xs: '92%', md: '75%' }, ...bubble(theme), borderRadius: 3, borderTopRightRadius: 6 })}>
+      <Paper sx={(theme) => ({ px: 2, py: 1, maxWidth: { xs: '92%', md: '75%' }, ...bubble(theme), borderRadius: 3, borderTopRightRadius: 6 })}>
         {editing ? (
           <InputBase
             multiline
@@ -60,7 +60,7 @@ export default function UserMessage({ content, edited, attachments = [], onEdit 
         )}
       </Paper>
       <MessageAttachments attachments={attachments} />
-      <Box className="intel-msg-actions" sx={{ opacity: { xs: 1, md: 0 }, transition: 'opacity .2s', display: 'flex', alignItems: 'center', gap: 0.5, mt: 0.25 }}>
+      <Box className="intel-msg-actions" sx={{ opacity: { xs: 1, md: 0 }, transition: 'opacity .2s', display: 'flex', alignItems: 'center', gap: 0.5, mt: 0.5 }}>
         {edited && !editing && (
           <Typography variant="caption" color="text.secondary">
             {t('intel.chat.edited')}

@@ -29,7 +29,7 @@ export default function HostIdentitySection() {
 
   return (
     <>
-      <RhfSwitch control={control} name="step2.aadhar_required" label={t('onboarding.hostForm.collectAadhaar')} />
+      <RhfSwitch control={control} name="step2.aadhar_required" label={t('onboarding.hostForm.collectAadhaar')} hint={t('onboarding.hostForm.collectAadhaarHint')} />
       <AadhaarAlternativeWarning />
       {aadharOn && (
         <>
@@ -37,7 +37,7 @@ export default function HostIdentitySection() {
           <HostDocumentField name="step2.aadhar_image_url" label={t('onboarding.hostForm.aadharImage')} />
         </>
       )}
-      <RhfSwitch control={control} name="step2.pan_required" label={t('onboarding.hostForm.collectPan')} />
+      <RhfSwitch control={control} name="step2.pan_required" label={t('onboarding.hostForm.collectPan')} hint={t('onboarding.hostForm.collectPanHint')} />
       {panOn && (
         <>
           <TextField label={t('onboarding.hostForm.panNumber')} required {...tfProps('step2.pan_number', 'Format ABCDE1234F')} />

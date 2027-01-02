@@ -16,6 +16,8 @@ interface Props {
   min?: number;
   /** The highest it goes: a line's most, unless it counts something else. */
   max?: number;
+  /** In a sheet: − at one edge, + at the other, the count large between them. */
+  spread?: boolean;
 }
 
 function StepButton({
@@ -62,10 +64,16 @@ export function QtyStepper({
   testID,
   min = 0,
   max = POS_MAX_QTY,
+  spread = false,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <XStack alignItems="center" gap={10} testID={testID}>
+    <XStack
+      alignItems="center"
+      justifyContent={spread ? 'space-between' : 'flex-start'}
+      gap={8}
+      testID={testID}
+    >
       <StepButton
         icon="remove"
         testID={`${testID}-less`}
@@ -76,7 +84,7 @@ export function QtyStepper({
       <Text
         minWidth={28}
         textAlign="center"
-        fontSize={17}
+        fontSize={spread ? 28 : 17}
         fontWeight="700"
         color="$color"
         aria-live="polite"

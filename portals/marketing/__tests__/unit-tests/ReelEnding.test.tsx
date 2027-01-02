@@ -68,6 +68,8 @@ describe('EndingSection', () => {
     const { container } = renderWithProviders(<Harness initial={reelSpec()} />);
     fireEvent.click(screen.getByTestId('reel-strip-add'));
     const id = last().lower_thirds[0].id;
+    expect(screen.getByText('The second of the video at which the strip appears.')).toBeInTheDocument();
+    expect(screen.getByText('How long the strip stays on screen.')).toBeInTheDocument();
     fireEvent.change(screen.getByTestId(`reel-strip-title-${id}`), { target: { value: 'Asha, host' } });
     await waitFor(() => expect(last().lower_thirds[0].title).toBe('Asha, host'));
     pick(container, 'side', 'RIGHT');
@@ -91,6 +93,9 @@ describe('EndingSection', () => {
     expect(screen.queryByTestId('reel-ending-form')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('switch', { name: 'Show a closing card' }));
     expect(last().end_card).toMatchObject({ headline: 'Headline', logo_asset_id: '' });
+    expect(screen.getByText('How long the closing card stays on screen.')).toBeInTheDocument();
+    expect(screen.getByText('Drawn on the card as a button. A video cannot be clicked.')).toBeInTheDocument();
+    expect(screen.getByText('Card colour as a hex code.')).toBeInTheDocument();
     fireEvent.change(screen.getByTestId('reel-ending-headline'), { target: { value: 'Join a pod' } });
     await waitFor(() => expect(last().end_card?.headline).toBe('Join a pod'));
     pick(container, 'logo_asset_id', 'logo');

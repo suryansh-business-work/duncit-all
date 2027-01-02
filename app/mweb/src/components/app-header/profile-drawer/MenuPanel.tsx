@@ -1,6 +1,7 @@
 import { Box } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { DuncitRoundButton } from '@duncit/buttons';
+import { dock, spacing } from '@duncit/auth-tokens';
 import { useNavigate } from 'react-router';
 import { useStudioMode } from '../../../StudioModeContext';
 import { useAutoPodCounts } from '../../../hooks/useAutoPodCounts';
@@ -14,6 +15,9 @@ import MenuSkeleton from './MenuSkeleton';
 import UserModeContent from './UserModeContent';
 import { useMenuFlags } from './useMenuFlags';
 import { useChatUnreadTotal } from '../../chat-state/useChatUnreadTotal';
+
+/** The pinned logout block's height: a focused row scrolls clear of it. */
+const FOOTER_CLEARANCE = `${dock.height + spacing.xxl + spacing.sm}px`;
 
 interface Props {
   /** Closes the menu — the page hands back to the previous route. */
@@ -33,7 +37,8 @@ interface Props {
 
 /** Body of the account menu page (/menu): the profile card with the studios the
  * account can jump into, Quick Access, the Duncit Coin card, the five collapsible
- * section cards (policies in Support), Appearance and logout. It is a full page rather than a drawer so the
+ * section cards (policies in Support) and Appearance, with logout pinned under
+ * them as on native. It is a full page rather than a drawer so the
  * browser Back button and a refresh behave like any other route — the ✕ in the
  * header is what returns to where the user came from. */
 export default function MenuPanel({
@@ -76,7 +81,7 @@ export default function MenuPanel({
       data-testid="menu-panel"
       sx={{ display: 'flex', flexDirection: 'column', minHeight: '100%' }}
     >
-      <Box sx={{ px: 2, py: 1, display: 'flex', justifyContent: 'flex-end' }}>
+      <Box sx={{ px: `${spacing.screen}px`, py: 1, display: 'flex', justifyContent: 'flex-end' }}>
         <DuncitRoundButton
           data-testid="menu-close"
           tone="paper"
@@ -90,7 +95,7 @@ export default function MenuPanel({
 
       <MenuRefreshBar active={refreshing} />
 
-      <Box sx={{ flex: 1, pt: 0.5 }}>
+      <Box sx={{ flex: 1, pt: 0.5, '& :focus-visible': { scrollMarginBottom: FOOTER_CLEARANCE } }}>
         {loading ? (
           <MenuSkeleton />
         ) : (
@@ -114,10 +119,15 @@ export default function MenuPanel({
           policiesOpen={policiesOpen}
           setPoliciesOpen={setPoliciesOpen}
         />
+        <AppearanceCard />
       </Box>
 
-      <AppearanceCard />
-      <DrawerFooter onLogout={onLogout} />
+      <Box
+        data-testid="menu-footer"
+        sx={{ position: 'sticky', bottom: 0, zIndex: 1, bgcolor: 'background.default', pb: 'env(safe-area-inset-bottom)' }}
+      >
+        <DrawerFooter onLogout={onLogout} />
+      </Box>
     </Box>
   );
 }

@@ -176,6 +176,23 @@ describe('ClubDetailsScreen', () => {
     expect(mockGoBack).toHaveBeenCalled();
   });
 
+  it('keeps room under the last card for the floating join bar', () => {
+    mockedClub.mockReturnValue({
+      club,
+      pods: [],
+      members: [],
+      followingUserIds: [],
+      categoryCrumbs: [],
+      followingInitially: false,
+      isLoading: false,
+    });
+    renderWithProviders(<ClubDetailsScreen />);
+    fireEvent(screen.getByTestId('club-bottom-bar'), 'layout', {
+      nativeEvent: { layout: { height: 88 } },
+    });
+    expect(screen.getByTestId('club-bar-room')).toHaveStyle({ height: 112 });
+  });
+
   it('ends with the club’s chat: it opens the club room, and joining follows the club', () => {
     mockedClub.mockReturnValue({
       club,

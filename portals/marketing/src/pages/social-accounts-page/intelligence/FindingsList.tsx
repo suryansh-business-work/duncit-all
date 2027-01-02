@@ -35,7 +35,7 @@ export default function FindingsList({ findings }: Readonly<{ findings: SocialIn
       </Typography>
       <Stack component="ul" spacing={1} sx={{ m: 0, p: 0, listStyle: 'none' }}>
         {findings.map((finding) => (
-          <Stack component="li" key={finding.signal} spacing={0.25} data-testid={`social-intel-finding-${finding.signal}`}>
+          <Stack component="li" key={finding.signal} spacing={0.5} data-testid={`social-intel-finding-${finding.signal}`}>
             <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
               <Typography variant="body2" sx={{ fontWeight: 600 }}>
                 {t(SIGNAL_KEY[finding.signal] ?? 'marketing.socialIntel.signalProfile')}

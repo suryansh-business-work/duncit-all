@@ -13,6 +13,8 @@ type TextSetting =
   | 'announcement_link'
   | 'home_greeting'
   | 'razorpay_account'
+  | 'ga_measurement_id'
+  | 'meta_pixel_id'
   | 'seo_title'
   | 'seo_description'
   | 'og_image_url'
@@ -85,6 +87,8 @@ const SETTINGS_FIELDS = `
   announcement_text
   announcement_link
   home_greeting
+  ga_measurement_id
+  meta_pixel_id
   nav_links {
     label
     link

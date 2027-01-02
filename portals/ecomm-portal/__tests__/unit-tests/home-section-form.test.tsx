@@ -95,6 +95,24 @@ describe('a product spotlight', () => {
   });
 });
 
+describe('a pack chart', () => {
+  it('needs its one product, then saves only that product', async () => {
+    const onSubmit = openForm(saved('PACK_VALUE', { title: 'Buy the bigger bag', items: [item()] }));
+    expect(screen.getByText('ecommPortal.homePage.packValueTitleHint')).toBeTruthy();
+    save();
+    expect(await screen.findByText('ecommPortal.homePage.featureProductRequired')).toBeTruthy();
+    expect(onSubmit).not.toHaveBeenCalled();
+
+    fireEvent.change(screen.getByLabelText('ecommPortal.picker.search'), { target: { value: 'puppy' } });
+    const results = await screen.findByRole('list', { name: 'ecommPortal.picker.results' });
+    fireEvent.click(within(results).getByRole('button'));
+    expect(screen.queryByRole('button', { name: 'ecommPortal.homePage.addFact' })).toBeNull();
+    save();
+    await waitFor(() => expect(onSubmit).toHaveBeenCalled());
+    expect(onSubmit.mock.calls[0][0]).toMatchObject({ kind: 'PACK_VALUE', product_ids: ['puppy'], items: [] });
+  });
+});
+
 describe('a pet-pods band', () => {
   it('has only its words to set, and says where its pods come from', async () => {
     const onSubmit = openForm(saved('PET_PODS', { title: 'Pet pods', items: [item()], product_ids: ['left-over'] }));

@@ -25,8 +25,8 @@ export default function EmbeddingsForm({ values, saving, errorMessage, onSubmit 
           <Alert severity="info">{t('intel.settings.embeddings.rebuildNote')}</Alert>
           <RhfModelSelect control={control} name="model" kind="EMBEDDING" label={t('intel.settings.embeddings.model')} hint={t('intel.settings.embeddings.modelHint')} required />
           <RhfTextField control={control} name="dimensions" label={t('intel.settings.embeddings.dimensions')} hint={t('intel.settings.embeddings.dimensionsHint')} {...num} />
-          <RhfTextField control={control} name="chunk_chars" label={t('intel.settings.embeddings.chunkChars')} {...num} />
-          <RhfTextField control={control} name="chunk_overlap" label={t('intel.settings.embeddings.chunkOverlap')} {...num} />
+          <RhfTextField control={control} name="chunk_chars" label={t('intel.settings.embeddings.chunkChars')} hint={t('intel.settings.embeddings.chunkCharsHint')} {...num} />
+          <RhfTextField control={control} name="chunk_overlap" label={t('intel.settings.embeddings.chunkOverlap')} hint={t('intel.settings.embeddings.chunkOverlapHint')} {...num} />
           <RhfTextField control={control} name="top_k" label={t('intel.settings.embeddings.topK')} hint={t('intel.settings.embeddings.topKHint')} {...num} />
         </>
       )}

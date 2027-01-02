@@ -113,6 +113,7 @@ const PAGES: PageEntry[] = [
   ['/faqs', '/faqs', () => import('../pages/FaqsPage')],
   ['/policies/:slug', '/policies/smoke-id', () => import('../pages/PolicyPage')],
   ['/pod-ideas', '/pod-ideas', () => import('../pages/PodIdeasPage')],
+  ['/coupons', '/coupons', () => import('../pages/coupons-page')],
   ['/referral', '/referral', () => import('../pages/referral-page')],
   ['/duncit-coin', '/duncit-coin', () => import('../pages/duncit-coin-page')],
   ['/duncit-coin/:txnId', '/duncit-coin/smoke-id', () => import('../pages/duncit-coin-page/CoinTransactionPage')],

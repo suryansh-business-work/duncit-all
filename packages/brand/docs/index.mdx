@@ -476,7 +476,8 @@ with `gtag('event', …)`.
 ### `google-analytics`
 
 The same loader as a plain module, for the React websites that cannot render an
-`.astro` component (the status page and the pet store call it from their entry module).
+`.astro` component (the status page and the pet store call it from their entry module; a store page the server
+tagged calls `loadGoogleTag` instead).
 
 ```ts
 import { loadGoogleAnalytics } from '@duncit/brand/google-analytics';
@@ -487,6 +488,7 @@ loadGoogleAnalytics(`${SERVER_BASE}/graphql`, 'STATUS');
 | Export | Signature | Notes |
 | --- | --- | --- |
 | `loadGoogleAnalytics` | `(graphqlUrl: string, site: TrackedWebsite) => void` | Fire-and-forget: a page never waits on it, and a failure is logged, not shown. |
+| `loadGoogleTag` | `(measurementId: string) => void` | For a page that already has its ID (the pet store's HTML server writes it in): installs the tag once analytics is allowed, with no request to the API. |
 | `TrackedWebsite` | `'MAIN' \| 'PARTNERS' \| 'ADS' \| 'EARNWITH' \| 'STATUS' \| 'ECOMM'` | Mirrors the server's `TrackedWebsite` enum. |
 
 **GA waits for consent.** Nothing of gtag.js is requested until the visitor has allowed

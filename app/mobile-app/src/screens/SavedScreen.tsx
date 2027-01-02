@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { PodCardScroll } from '@/components/library/PodCardScroll';
 import { SearchPill } from '@/components/pod-list/SearchPill';
@@ -29,7 +30,7 @@ export function SavedScreen() {
   const [filterOpen, setFilterOpen] = useState(false);
   const [sortOpen, setSortOpen] = useState(false);
 
-  const { pods, isLoading, error } = useSavedPods({
+  const { pods, isLoading, error, unsave, busyId, unsaveFailed } = useSavedPods({
     search: searchText,
     categoryId: effectiveCategoryId(filters),
     sort: filters.sort,
@@ -38,24 +39,32 @@ export function SavedScreen() {
   return (
     <StackScreen title={t('mweb.saved.savedItems')} testID="saved-screen">
       <YStack flex={1}>
-        {/* Search pill + round green filter + round sort in one row — the same
-            row mWeb's SavedItemsToolbar draws (rule 27). */}
-        <XStack alignItems="center" gap={8} marginHorizontal={16} marginTop={4}>
-          <SearchPill
-            testID="saved-search"
-            ariaLabel={t('mweb.saved.searchSavedPods')}
-            value={searchText}
-            onChangeText={setSearchText}
-            placeholder={t('mweb.common.searchSavedPods')}
-          />
+        {/* Search on its own row, Filter + Sort under it, as mWeb's
+            SavedItemsToolbar draws them (rule 27). */}
+        <YStack gap={12} marginHorizontal={spacing.screen} marginTop={4}>
+          <XStack>
+            <SearchPill
+              testID="saved-search"
+              ariaLabel={t('mweb.saved.searchSavedPods')}
+              value={searchText}
+              onChangeText={setSearchText}
+              placeholder={t('mweb.common.searchSavedPods')}
+            />
+          </XStack>
           <SavedToolbar
             filterCount={activeSavedFilterCount(filters)}
             onFilter={() => setFilterOpen(true)}
             onSort={() => setSortOpen(true)}
           />
-        </XStack>
+        </YStack>
         {error ? (
-          <Text role="alert" testID="saved-error" padding={24} color="$danger">
+          <Text
+            role="alert"
+            testID="saved-error"
+            padding={24}
+            paddingHorizontal={spacing.screen}
+            color="$danger"
+          >
             {toErrorMessage(error)}
           </Text>
         ) : (
@@ -65,6 +74,9 @@ export function SavedScreen() {
             isLoading={isLoading}
             emptyText={t('mweb.saved.noSavedPodsYetTapThe')}
             onOpen={(pod) => openPod(pod.club_slug, pod.pod_id, pod.id)}
+            onUnsave={(pod) => unsave(pod.id)}
+            busyId={busyId}
+            unsaveFailed={unsaveFailed}
           />
         )}
       </YStack>

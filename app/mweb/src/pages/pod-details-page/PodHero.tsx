@@ -4,6 +4,7 @@ import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { Box, useMediaQuery } from '@mui/material';
 import EventIcon from '@mui/icons-material/Event';
+import { radii } from '@duncit/auth-tokens';
 import { isVideoMedia, POD_HERO_MAX_HEIGHT } from '@duncit/utils';
 import HeroOverlayActions from './HeroOverlayActions';
 import { NextArrow, PrevArrow, SlideCounter } from './HeroCarouselControls';
@@ -17,7 +18,7 @@ const HERO_SHAPE = { width: '100%', aspectRatio: '16 / 9', maxHeight: POD_HERO_M
 /** Edge to edge, with 24px corners at its foot. */
 const heroFrame = {
   position: 'relative' as const,
-  borderRadius: '0 0 24px 24px',
+  borderRadius: `0 0 ${radii.xs}px ${radii.xs}px`,
   overflow: 'hidden',
   bgcolor: 'action.hover',
 };

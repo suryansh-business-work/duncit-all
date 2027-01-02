@@ -24,7 +24,7 @@ export default function VenueBillSummary({
   viewBillLabel,
 }: Readonly<VenueBillSummaryProps>) {
   return (
-    <Stack spacing={0.75} data-testid="venue-bill-summary">
+    <Stack spacing={1} data-testid="venue-bill-summary">
       {title && (
         <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
           {title}

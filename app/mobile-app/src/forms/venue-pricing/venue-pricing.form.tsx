@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { Text, YStack } from 'tamagui';
 
+import { PinnedActions } from '@/components/PinnedActions';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { ChipSelectField } from '@/components/create-pod/ChipSelectField';
@@ -100,27 +101,29 @@ export function VenuePricingForm({
         <FeeFields control={control} />
         <OpeningHoursSection control={control} />
         <PriceRulesSection control={control} />
-        {error ? (
-          <Text testID="venue-pricing-error" role="alert" fontSize={13} color="$danger">
-            {error}
-          </Text>
-        ) : null}
-        {savedOk ? (
-          <Text testID="venue-pricing-saved" role="status" fontSize={13} color="$success">
-            {t('availability.pricingModule.saved')}
-          </Text>
-        ) : null}
-        <PrimaryButton
-          testID="venue-pricing-save"
-          label={
-            saving ? t('availability.pricingModule.saving') : t('availability.pricingModule.save')
-          }
-          onPress={() => {
-            submit().catch(() => undefined);
-          }}
-          disabled={saving}
-          loading={saving}
-        />
+        <PinnedActions>
+          {error ? (
+            <Text testID="venue-pricing-error" role="alert" fontSize={13} color="$danger">
+              {error}
+            </Text>
+          ) : null}
+          {savedOk ? (
+            <Text testID="venue-pricing-saved" role="status" fontSize={13} color="$success">
+              {t('availability.pricingModule.saved')}
+            </Text>
+          ) : null}
+          <PrimaryButton
+            testID="venue-pricing-save"
+            label={
+              saving ? t('availability.pricingModule.saving') : t('availability.pricingModule.save')
+            }
+            onPress={() => {
+              submit().catch(() => undefined);
+            }}
+            disabled={saving}
+            loading={saving}
+          />
+        </PinnedActions>
       </SurfaceCard>
       <PricePreviewCard
         values={values}

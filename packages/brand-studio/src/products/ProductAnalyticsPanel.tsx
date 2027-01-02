@@ -39,7 +39,7 @@ function Metric({ label, value }: Readonly<{ label: string; value: string | numb
 
 /** Brand-admin product analytics: orders/units/earnings + purchase locations +
  * per-variant purchases (from order data), and forward-tracked views/clicks. */
-export default function ProductAnalyticsPanel({ productId }: Readonly<{ productId: string }>) {
+export default function ProductAnalyticsPanel({ productId, inSheet }: Readonly<{ productId: string; inSheet?: boolean }>) {
   const { t } = useTranslation();
   const { data, loading, error } = useQuery<any>(MY_PRODUCT_ANALYTICS, {
     variables: { product_doc_id: productId },
@@ -66,11 +66,13 @@ export default function ProductAnalyticsPanel({ productId }: Readonly<{ productI
     <Card variant="outlined" sx={{ borderRadius: 2 }}>
       <CardContent>
         <Stack spacing={2}>
-          <Typography variant="h6" component="h2" sx={{
-            fontWeight: 950
-          }}>
-            {t('partners.listProductsPage.analytics')}
-          </Typography>
+          {!inSheet && (
+            <Typography variant="h6" component="h2" sx={{
+              fontWeight: 950
+            }}>
+              {t('partners.listProductsPage.analytics')}
+            </Typography>
+          )}
           <Stack direction="row" spacing={1.5} useFlexGap sx={{
             flexWrap: "wrap"
           }}>

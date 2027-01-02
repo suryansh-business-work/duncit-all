@@ -2,6 +2,7 @@ import type { LineInput } from '../desk/lines';
 import { DishPickForm, toLineInput, type DishPickValues } from '../forms/dish-pick';
 import type { PosDish } from '../pos.types';
 import { useVenueSmartCopy } from '../shared/copy';
+import { showPaise } from '../shared/money';
 import PosDialog from '../shared/PosDialog';
 
 interface Props {
@@ -19,7 +20,13 @@ export default function DishPickDialog({ dish, symbol, onAdd, onClose }: Readonl
     await onAdd(toLineInput(dish, values));
   };
   return (
-    <PosDialog open title={t('venueSmartWebPos.menu.pickTitle', { vars: { name: dish.name } })} onClose={onClose} testId="dish-pick-dialog">
+    <PosDialog
+      open
+      title={t('venueSmartWebPos.menu.pickTitle', { vars: { name: dish.name } })}
+      subtitle={showPaise(dish.price_paise, symbol)}
+      onClose={onClose}
+      testId="dish-pick-dialog"
+    >
       <DishPickForm dish={dish} symbol={symbol} onSubmit={submit} onCancel={onClose} />
     </PosDialog>
   );

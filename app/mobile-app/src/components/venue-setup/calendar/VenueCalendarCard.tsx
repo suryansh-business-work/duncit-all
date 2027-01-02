@@ -70,6 +70,7 @@ export function VenueCalendarCard({ venueId, holidays, onVenueChanged }: Readonl
   return (
     <>
       <PricingCalendarCard
+        flat
         title={t('partners.venueSetup.calendarTitle')}
         hint={t('partners.venueSetup.calendarHint')}
         anchor={anchor}

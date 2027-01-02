@@ -19,3 +19,5 @@ export const resolvePortalGraphqlUrl = () => 'https://staging.server.duncit.com/
 export const parseEnvRoles = (_value: unknown, fallback: string[]) => fallback;
 export const EmailValidateButton = () => null;
 export const ProfilePage = () => <p>profile</p>;
+/** The audit form is the page's own content, not chrome: the real one. */
+export { DarkPatternAuditForm } from '../../../../packages/shell/src/dark-pattern-audit';

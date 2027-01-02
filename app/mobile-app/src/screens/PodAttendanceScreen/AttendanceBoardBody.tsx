@@ -1,23 +1,19 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import {
   canDirectMark,
   canScanTickets,
-  earningsNoticeFor,
-  showsCompleteDeadline,
   type splitAttendance,
   type mwebAttendanceLabels,
 } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { AttendanceRosterSection } from '@/components/attendance/AttendanceRosterSection';
-import { PillButton } from '@/components/attendance/AttendanceOtpControls';
 import { NoticeCard } from '@/components/attendance/NoticeCard';
 import {
   AttendanceSummary,
   ClubAdminHelpCard,
-  DeadlineNotice,
-  EarningsNotice,
   LockedNotice,
 } from '@/components/attendance/AttendanceNotices';
 import type { useAttendanceBoard } from '@/hooks/useAttendanceBoard';
@@ -37,7 +33,7 @@ interface AttendanceBoardBodyProps {
   onScan: () => void;
 }
 
-/** The loaded board: summary and notices, the two rosters, the scanner button
+/** The loaded board: the summary card, the scanner button, the two rosters
  * and — for a host — the Club Admin help card. */
 export function AttendanceBoardBody({
   data,
@@ -51,18 +47,20 @@ export function AttendanceBoardBody({
   onScan,
 }: Readonly<AttendanceBoardBodyProps>) {
   return (
-    <YStack gap={16}>
-      <AttendanceSummary board={data} labels={labels} />
-      {data.can_mark ? (
-        <EarningsNotice {...earningsNoticeFor(data, labels)} />
-      ) : (
-        <LockedNotice lock={data.lock} labels={labels} />
-      )}
-      {showsCompleteDeadline(data) ? (
-        <DeadlineNotice
-          labels={labels}
-          when={formatDateTime(data.complete_deadline ?? '')}
-          hours={data.complete_timeout_hours}
+    <YStack gap={spacing.lg}>
+      <AttendanceSummary board={data} labels={labels} formatDateTime={formatDateTime} />
+      {data.can_mark ? null : <LockedNotice lock={data.lock} labels={labels} />}
+
+      {/* A virtual pod has no door: its members are marked when they open the
+        meeting link, so there is nothing to scan. */}
+      {canScanTickets(data) ? (
+        <DuncitButton
+          testID="attendance-scan-cta"
+          label={labels.scanCta}
+          onPress={onScan}
+          size="lg"
+          fullWidth
+          icon={<MaterialIcons name="qr-code-scanner" size={20} color={onPrimary} />}
         />
       ) : null}
 
@@ -72,12 +70,12 @@ export function AttendanceBoardBody({
         the admin's one-time-code setting, and a door that skipped it would
         quietly undo the setting. */}
       {canDirectMark(data) ? (
-        <PillButton
+        <DuncitButton
           testID="attendance-direct-cta"
           label={labels.directCta}
           onPress={board.openDirect}
           variant="ghost"
-          disabled={false}
+          fullWidth
         />
       ) : null}
 
@@ -101,9 +99,6 @@ export function AttendanceBoardBody({
       {unmarked.length === 0 && data.rows.length > 0 ? (
         <NoticeCard tone="success" title={labels.allMarked} />
       ) : null}
-      {marked.length > 0 && unmarked.length > 0 ? (
-        <YStack height={1} backgroundColor="$borderColor" />
-      ) : null}
       <AttendanceRosterSection
         testID="attendance-marked"
         heading={labels.markedHeading}
@@ -114,19 +109,6 @@ export function AttendanceBoardBody({
         busyId={board.busyId}
         formatDateTime={formatDateTime}
       />
-
-      {/* A virtual pod has no door: its members are marked when they open the
-        meeting link, so there is nothing to scan. */}
-      {canScanTickets(data) ? (
-        <DuncitButton
-          testID="attendance-scan-cta"
-          label={labels.scanCta}
-          onPress={onScan}
-          size="lg"
-          fullWidth
-          icon={<MaterialIcons name="qr-code-scanner" size={20} color={onPrimary} />}
-        />
-      ) : null}
 
       {/* Only useful to a host who has run out of options — a Club Admin
         reading their own section does not need their own phone number.

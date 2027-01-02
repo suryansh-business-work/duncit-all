@@ -1,4 +1,5 @@
 import { Box, ButtonBase } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { MEDIA_SCRIM } from '@duncit/utils';
 import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutlined';
 
@@ -26,7 +27,7 @@ export default function MomentTile({ url, type, size, aspect, index, total, onCl
         width: size ?? '100%',
         height: size,
         aspectRatio: aspect,
-        borderRadius: '18px',
+        borderRadius: `${radii.xs}px`,
         overflow: 'hidden',
         '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 2 },
       }}

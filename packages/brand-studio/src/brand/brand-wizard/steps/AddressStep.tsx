@@ -1,11 +1,18 @@
-import { Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 import { RhfTextField } from '@duncit/forms';
 import { useTranslation } from '@duncit/app-settings';
 import type { BrandStepProps } from './step.types';
 
 /** Step 3 — the registered business address. Warehouses live under Brand settings. */
-export default function AddressStep({ control, locked }: Readonly<BrandStepProps>) {
+export default function AddressStep({ control, locked, appLayout }: Readonly<BrandStepProps & { appLayout?: boolean }>) {
   const { t } = useTranslation();
+  // The member apps pair the short fields on a phone too; the portal stacks them there.
+  const pair = {
+    display: 'grid',
+    gap: 2,
+    alignItems: 'start',
+    gridTemplateColumns: { xs: appLayout ? '1fr 1fr' : '1fr', sm: '1fr 1fr' },
+  } as const;
   return (
     <Stack spacing={2}>
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
@@ -20,7 +27,7 @@ export default function AddressStep({ control, locked }: Readonly<BrandStepProps
         hint={t('partners.brandWizard.address.line1Hint')}
         data-testid="brand-wizard-address-line1"
       />
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+      <Box sx={pair}>
         <RhfTextField
           control={control}
           name="city"
@@ -37,8 +44,8 @@ export default function AddressStep({ control, locked }: Readonly<BrandStepProps
           disabled={locked}
           data-testid="brand-wizard-state"
         />
-      </Stack>
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+      </Box>
+      <Box sx={pair}>
         <RhfTextField
           control={control}
           name="postal_code"
@@ -56,7 +63,7 @@ export default function AddressStep({ control, locked }: Readonly<BrandStepProps
           disabled={locked}
           data-testid="brand-wizard-country"
         />
-      </Stack>
+      </Box>
     </Stack>
   );
 }

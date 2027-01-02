@@ -16,6 +16,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { usePublicFinance } from '@/hooks/usePublicFinance';
 import { usePodProductSelection } from '@/hooks/usePodProductSelection';
 import type { RootStackParamList } from '@/navigation/types';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useRefetchOnFocus } from '@/hooks/useRefetchOnFocus';
@@ -23,6 +24,7 @@ import { useCountPodView, useMirrorLikeToExplore } from './podDetailsEffects';
 import { PodDetailsContent } from './PodDetailsContent';
 import { PodDetailsOverlays } from './PodDetailsOverlays';
 import { usePodDetailActions } from './usePodDetailActions';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /** Pod details — hero gallery + overview card + schedule/map + social bar + pod
  * shop + the accordion stack. Mirrors mWeb's PodDetailsPage. */
@@ -122,11 +124,19 @@ export function PodDetailsScreen() {
     );
   } else {
     podBody = (
-      <YStack flex={1} alignItems="center" justifyContent="center" gap={12} padding={24}>
+      <YStack
+        flex={1}
+        alignItems="center"
+        justifyContent="center"
+        gap={12}
+        padding={24}
+        paddingHorizontal={spacing.screen}
+      >
         <Text color="$muted" testID="pod-details-error">
           {t('mweb.podDetails.notFound')}
         </Text>
         <XStack
+          hitSlop={hitSlopFor(20)}
           pressStyle={PRESS_STYLE.surface}
           role="button"
           tabIndex={0}
@@ -157,8 +167,8 @@ export function PodDetailsScreen() {
           fontSize={12.5}
           color="$danger"
           textAlign="center"
-          paddingHorizontal={16}
-          paddingBottom={6}
+          paddingHorizontal={spacing.screen}
+          paddingBottom={spacing.sm}
         >
           {actions.joinError}
         </Text>

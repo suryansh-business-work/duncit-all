@@ -2,6 +2,7 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Separator, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { isTourCompleted, toursForRoles, type TourDefinition } from '@duncit/tours';
 
 import { StackScreen } from '@/components/StackScreen';
@@ -14,6 +15,7 @@ import type { RootStackParamList } from '@/navigation/types';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { RiseItem } from '@/animations/RiseItem';
 
 /** One walkthrough: a play (or replay) disc, the title and what it covers, a
  * Completed pill once shown, and the chevron. mWeb twin: TourRow on the
@@ -40,7 +42,7 @@ function TourRow({
       alignItems="center"
       gap={12}
       paddingHorizontal={16}
-      paddingVertical={14}
+      paddingVertical={spacing.md}
       pressStyle={PRESS_STYLE.row}
     >
       <YStack
@@ -53,7 +55,7 @@ function TourRow({
       >
         <MaterialIcons name={done ? 'replay' : 'play-arrow'} size={20} color={accent} />
       </YStack>
-      <YStack flex={1} gap={2}>
+      <YStack flex={1} gap={spacing.xs}>
         <Text fontSize={15} fontWeight="500" color="$color">
           {name}
         </Text>
@@ -70,7 +72,7 @@ function TourRow({
           backgroundColor="$successSoft"
           borderRadius={999}
           paddingHorizontal={8}
-          paddingVertical={3}
+          paddingVertical={spacing.xs}
           overflow="hidden"
         >
           {t('mweb.tourGuide.completed')}
@@ -111,17 +113,21 @@ export function TourGuideScreen() {
   return (
     <StackScreen title={t('mweb.tourGuide.tourGuide')} testID="tour-guide-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack padding={16} paddingBottom={40}>
+        <YStack paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={40}>
           <SurfaceCard padding={0} overflow="hidden">
             {tours.map((tour, index) => (
-              <YStack key={tour.id}>
-                {index > 0 ? <Separator borderColor="$borderColor" marginHorizontal={16} /> : null}
-                <TourRow
-                  tour={tour}
-                  done={isTourCompleted(completed, tour.id)}
-                  onStart={() => run(tour)}
-                />
-              </YStack>
+              <RiseItem key={tour.id} index={index}>
+                <YStack>
+                  {index > 0 ? (
+                    <Separator borderColor="$borderColor" marginHorizontal={16} />
+                  ) : null}
+                  <TourRow
+                    tour={tour}
+                    done={isTourCompleted(completed, tour.id)}
+                    onStart={() => run(tour)}
+                  />
+                </YStack>
+              </RiseItem>
             ))}
           </SurfaceCard>
         </YStack>

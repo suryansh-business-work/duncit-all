@@ -40,7 +40,13 @@ vi.mock('../DeliveryAddressCard', () => ({
   default: () => null,
   useDeliveryAddressForm: () => ({ trigger: flow.deliveryValid, getValues: () => ({ name: 'Riya' }) }),
 }));
-vi.mock('../../checkout-page/CheckoutContactFields', () => ({ default: () => null }));
+vi.mock('../../checkout-page/CheckoutDetailRows', () => ({
+  default: (props: { addressRequired: boolean; contact: { fullName: string } | null }) => (
+    <div data-testid="checkout-detail-rows" data-required={String(props.addressRequired)}>
+      {props.contact?.fullName}
+    </div>
+  ),
+}));
 vi.mock('../../checkout-page/GatewayChip', () => ({ default: () => null }));
 vi.mock('../../gift-cards-page/GiftCardVisual', () => ({ default: () => null }));
 vi.mock('../../gift-cards-page/OrderTotalCard', () => ({ default: () => null }));
@@ -90,6 +96,13 @@ describe('GiftCardCheckoutPage', () => {
     mount();
     expect(screen.getByTestId('contact-gate')).toBeInTheDocument();
     expect(screen.getByTestId('gift-card-checkout-pay')).toBeEnabled();
+  });
+
+  it('keeps the buyer details in the checkout rows, billing address required', () => {
+    mount();
+    const rows = screen.getByTestId('checkout-detail-rows');
+    expect(rows).toHaveAttribute('data-required', 'true');
+    expect(rows).toHaveTextContent('Riya S');
   });
 
   it('keeps Pay shut while no contact is proved', () => {

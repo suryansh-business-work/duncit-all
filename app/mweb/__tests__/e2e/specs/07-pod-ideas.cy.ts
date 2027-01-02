@@ -53,7 +53,7 @@ describe('07 Pod ideas', { testIsolation: false }, () => {
     openFromMenu('sidebar-grid-ideas', '/pod-ideas');
     cy.wait('@PodIdeas');
     cy.byTestId('pod-ideas-page').should('be.visible');
-    cy.byTestId('pod-ideas-add').should('have.text', 'Share idea');
+    cy.byTestId('pod-ideas-add').should('have.text', 'Share an idea');
     cy.byTestId('pod-ideas-page-filter').within(() => {
       cy.byTestId('category-cascade').should('be.visible');
     });

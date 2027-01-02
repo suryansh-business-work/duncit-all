@@ -7,13 +7,14 @@ import PersonIcon from '@mui/icons-material/PersonOutlined';
 import PlaceIcon from '@mui/icons-material/PlaceOutlined';
 import PreviewMedia from './PreviewMedia';
 import type { PodPreviewModel } from './pod-preview-model';
+import { radii } from '@duncit/auth-tokens';
 
 /** One caption line inside the card's floating info panel. */
 function CardLine({ icon, text }: Readonly<{ icon: JSX.Element; text: string }>) {
   return (
     <Stack
       direction="row"
-      spacing={0.4}
+      spacing={0.5}
       sx={{
         alignItems: "center",
         minWidth: 0
@@ -55,7 +56,7 @@ export default function PodPreviewCard({ model }: Readonly<{ model: PodPreviewMo
         width: 268,
         height: 250,
         position: 'relative',
-        borderRadius: '20px',
+        borderRadius: `${radii.xs}px`,
         overflow: 'hidden',
         boxShadow: '0 18px 42px rgba(9,7,18,0.22)',
       }}
@@ -82,13 +83,13 @@ export default function PodPreviewCard({ model }: Readonly<{ model: PodPreviewMo
       )}
 
       <Stack
-        spacing={0.4}
+        spacing={0.5}
         sx={{
           position: 'absolute',
           left: 10,
           right: 10,
           bottom: 10,
-          p: 1.25,
+          p: 1.5,
           borderRadius: '14px',
           bgcolor: (theme) =>
             alpha(theme.palette.background.paper, theme.palette.mode === 'dark' ? 0.78 : 0.8),
@@ -114,7 +115,7 @@ export default function PodPreviewCard({ model }: Readonly<{ model: PodPreviewMo
         </Typography>
         <Stack
           direction="row"
-          spacing={0.75}
+          spacing={1}
           sx={{
             alignItems: "center",
             justifyContent: "space-between"

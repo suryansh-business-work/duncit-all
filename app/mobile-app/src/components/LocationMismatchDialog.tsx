@@ -77,7 +77,7 @@ export function LocationMismatchDialog({
 
   // The switch leads, full width; staying put sits under it.
   const footer = (
-    <YStack gap={10}>
+    <YStack gap={8}>
       <XStack
         testID="location-mismatch-switch"
         role="button"
@@ -128,7 +128,7 @@ export function LocationMismatchDialog({
       showCloseButton={false}
       footer={footer}
     >
-      <YStack gap={14}>
+      <YStack gap={12}>
         <Text fontSize={14} lineHeight={22} color="$color">
           {introText(t, kind, mismatch)}
         </Text>

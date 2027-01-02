@@ -2,25 +2,27 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useWatch } from 'react-hook-form';
 import { Box, Skeleton, Stack } from '@mui/material';
-import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import { useCart } from '../../components/cart/CartContext';
-import EmptyState from '../../components/EmptyState';
 import PageHeader from '../../components/PageHeader';
-import BookingTermsCard from '../../components/booking-terms/BookingTermsCard';
-import { buildBreakup } from '../checkout-page/checkoutMath';
+import { RISE_IN_SX } from '../../components/motion/riseChildren';
+import GrievanceContact from '../../components/booking-terms/GrievanceContact';
+import BeforeYouPay from '../checkout-page/BeforeYouPay';
+import PayAgreeLine from '../checkout-page/PayAgreeLine';
 import CheckoutSuccess from '../checkout-page/CheckoutSuccess';
 import GatewayChip from '../checkout-page/GatewayChip';
 import PaymentDetailsCard from '../checkout-page/PaymentDetailsCard';
 import ProcessingBackdrop from '../checkout-page/ProcessingBackdrop';
 import SavedAddressPicker from '../checkout-page/SavedAddressPicker';
+import ProductCheckoutEmpty from './ProductCheckoutEmpty';
 import ProductDetailDialog from '../pod-details-page/ProductDetailDialog';
 import { useCheckoutSession } from '../checkout-page/useCheckoutSession';
-import { useCoinRedemption } from '../checkout-page/useCoinRedemption';
-import { DELIVERY_QUOTE_BLOCK_KEYS, coinCheckoutSummary } from '@duncit/utils';
+import { DELIVERY_QUOTE_BLOCK_KEYS, canOrderAll, settleBill } from '@duncit/utils';
+import { useShopOrdering } from '../../hooks/useShopOrdering';
 import ProductOrderSummaryCard from './ProductOrderSummaryCard';
 import { mapLinesToItems, productSubtotal } from './productCheckoutInput';
 import { PaymentFailureDialog, usePaymentFailure } from '../../components/payment-failure';
 import { useTranslation } from '../../i18n/useTranslation';
+import { useProductCheckoutBreakup } from './useProductCheckoutBreakup';
 import { useProductPayment } from './useProductPayment';
 import { useProductShippingQuote } from './useProductShippingQuote';
 
@@ -53,20 +55,14 @@ export default function ProductCheckoutPage() {
 
   const shippingTotal = quote?.total ?? 0;
   const amount = subtotal + shippingTotal;
-  const breakup = useMemo(() => buildBreakup(amount, session.finance), [amount, session.finance]);
+  const breakup = useProductCheckoutBreakup({ amount, items, session, delivery });
   // The server discounts the PRODUCT SUBTOTAL only and adds shipping on top —
-  // preview against the subtotal and pay discounted subtotal + delivery. Coins
-  // then redeem against that bill.
+  // preview against the subtotal and pay discounted subtotal + delivery.
   const payableAfterCoupon = session.coupon?.ok ? session.coupon.final_total + shippingTotal : amount;
-  const coins = useCoinRedemption(session, payableAfterCoupon);
-  // A shop order earns at its OWN rate — a physical product carries a cost of
-  // goods a pod seat does not, so the two rates are configured separately.
-  const coinSummary = coinCheckoutSummary({
-    balance: session.coinBalance,
-    applied: coins.applied,
-    payable: coins.effectiveTotal,
-    earnPct: session.coinShopEarnPct,
-  });
+  // No Duncit Coins on the shop: the bill is only rounded up to the rupee.
+  const { payable, roundOff } = settleBill(payableAfterCoupon, 0);
+  const ordering = useShopOrdering();
+  const orderable = canOrderAll(ordering, lines.map((line) => line.product_id));
 
   // What an agent needs if a payment times out and a ticket has to be opened.
   const payment = usePaymentFailure(() => ({
@@ -74,7 +70,7 @@ export default function ProductCheckoutPage() {
     amount: breakup?.total ?? amount,
     currencySymbol: breakup?.currency,
   }));
-  const onCheckout = useProductPayment({ session, items, coins, onPaymentFailure: payment.report });
+  const onCheckout = useProductPayment({ session, items, payable, onPaymentFailure: payment.report });
   // The button is shut until the delivery charge is known; this is the same
   // rule on the handler, so no other route to submit pays an unquoted amount.
   const submit = session.handleSubmit((values) => {
@@ -95,15 +91,7 @@ export default function ProductCheckoutPage() {
   }
 
   if (lines.length === 0) {
-    return (
-      <EmptyState
-        testId="product-checkout-empty"
-        icon={<ShoppingBagOutlinedIcon />}
-        title={t('mweb.checkout.nothingToCheckout')}
-        actionLabel={t('mweb.checkout.backToCart')}
-        onAction={() => navigate('/cart')}
-      />
-    );
+    return <ProductCheckoutEmpty onBack={() => navigate(-1)} onCart={() => navigate('/cart')} />;
   }
   if (session.financeLoading || !breakup) return <ProductCheckoutSkeleton />;
 
@@ -122,7 +110,7 @@ export default function ProductCheckoutPage() {
             setPickedPincode(address.pincode);
           }}
         />
-        <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
+        <Box sx={RISE_IN_SX}>
           <ProductOrderSummaryCard
             lines={lines}
             breakup={breakup}
@@ -131,39 +119,44 @@ export default function ProductCheckoutPage() {
             shippingLoading={shippingLoading}
             pincodeValid={pincodeValid}
             onInfo={setInfoProductId}
-            coins={coinSummary}
-            roundOff={coins.roundOff}
-            payable={coins.effectiveTotal}
+            roundOff={roundOff}
+            payable={payable}
           />
-          <PaymentDetailsCard
-            control={session.control}
-            onSubmit={submit}
-            error={session.error}
-            submitting={session.submitting}
-            total={breakup.total}
-            effectiveTotal={coins.effectiveTotal}
-            currency={breakup.currency}
-            gstCharged={breakup.gstPct > 0}
-            dummyMode={!!session.finance?.dummy_mode && !session.finance?.razorpay_enabled}
-            mainAddress={session.mainAddress}
-            hasMainAddress={session.hasMainAddress}
-            contact={session.meContact}
-            contactLoading={session.meLoading && !session.me}
-            coupon={session.coupon}
-            couponCode={session.couponCode}
-            setCouponCode={session.setCouponCode}
-            couponError={session.couponError}
-            applyingCoupon={session.applyingCoupon}
-            availableCoupons={session.availableCoupons}
-            onApplyCoupon={(code) => session.applyCoupon(subtotal, code)}
-            onRemoveCoupon={session.removeCoupon}
-            coins={coins}
-            addressRequired
-            deliveryStatus={delivery.status}
-            onRetryDelivery={delivery.retry}
-            beforePay={<BookingTermsCard productIds={lines.map((line) => line.product_id)} currency={breakup.currency} atCheckout />}
-          />
-        </Stack>
+        </Box>
+        <PaymentDetailsCard
+          control={session.control}
+          onSubmit={submit}
+          error={session.error}
+          submitting={session.submitting}
+          total={breakup.total}
+          effectiveTotal={payable}
+          currency={breakup.currency}
+          gstCharged={breakup.gstPct > 0}
+          dummyMode={!!session.finance?.dummy_mode && !session.finance?.razorpay_enabled}
+          mainAddress={session.mainAddress}
+          hasMainAddress={session.hasMainAddress}
+          contact={session.meContact}
+          contactLoading={session.meLoading && !session.me}
+          coupon={session.coupon}
+          couponCode={session.couponCode}
+          setCouponCode={session.setCouponCode}
+          couponError={session.couponError}
+          applyingCoupon={session.applyingCoupon}
+          availableCoupons={session.availableCoupons}
+          onApplyCoupon={(code) => session.applyCoupon(subtotal, code)}
+          onRemoveCoupon={session.removeCoupon}
+          comingSoon={!orderable}
+          addressRequired
+          deliveryStatus={delivery.status}
+          onRetryDelivery={delivery.retry}
+          payNote={<PayAgreeLine productIds={lines.map((line) => line.product_id)} />}
+          beforePay={
+            <>
+              <BeforeYouPay productIds={lines.map((line) => line.product_id)} currency={breakup.currency} />
+              <GrievanceContact withLink />
+            </>
+          }
+        />
       </Stack>
       <ProductDetailDialog productId={infoProductId} onClose={() => setInfoProductId(null)} />
       <PaymentFailureDialog
@@ -188,10 +181,8 @@ function ProductCheckoutSkeleton() {
     <Box data-testid="product-checkout-page-loading" role="progressbar" aria-busy aria-label={t('mweb.a11y.loading')} sx={{ maxWidth: 720, mx: 'auto', py: 0.5 }}>
       <Stack spacing={2}>
         <Skeleton variant="text" width="40%" height={40} />
-        <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
-          <Skeleton variant="rounded" height={260} sx={{ flex: 1, borderRadius: '24px' }} />
-          <Skeleton variant="rounded" height={420} sx={{ flex: 1, borderRadius: '24px' }} />
-        </Stack>
+        <Skeleton variant="rounded" height={260} sx={{ borderRadius: '24px' }} />
+        <Skeleton variant="rounded" height={420} sx={{ borderRadius: '24px' }} />
       </Stack>
     </Box>
   );

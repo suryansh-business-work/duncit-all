@@ -11,7 +11,7 @@ import { AgentDockTab } from './AgentDockTab';
 import { AGENT_AVAILABILITY, type AgentAvailability } from './queries';
 
 export interface AgentLauncherProps {
-  /** False drops the edge tab: a narrow screen offers the Agent from its header menu instead. */
+  /** False drops the edge tab: a phone offers the Agent from its taskbar or header menu instead. */
   docked?: boolean;
   /** Opens the drawer from outside; `onClose` is told when it closes. */
   open?: boolean;

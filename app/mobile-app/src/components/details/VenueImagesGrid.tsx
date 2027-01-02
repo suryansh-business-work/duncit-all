@@ -4,6 +4,7 @@ import { XStack, YStack } from 'tamagui';
 
 import { SectionHeader } from '@/components/SectionHeader';
 import { useTranslation } from '@/hooks/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 /** How many photos the mosaic shows; "See all" opens every one in the viewer. */
@@ -38,7 +39,7 @@ export function VenueImagesGrid({ images, onOpen }: Readonly<Props>) {
       aria-label={t('mweb.podDetails.viewImage')}
       onPress={() => onOpen(index)}
       height={height}
-      borderRadius={16}
+      borderRadius={radii.xs}
       backgroundColor="$soft"
       overflow="hidden"
     >
@@ -51,7 +52,7 @@ export function VenueImagesGrid({ images, onOpen }: Readonly<Props>) {
   );
 
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       <SectionHeader
         title={t('mweb.venues.images')}
         actionLabel={t('mweb.venueDetailsPage.seeAllPhotos', { vars: { count: images.length } })}

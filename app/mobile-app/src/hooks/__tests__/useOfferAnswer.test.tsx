@@ -1,4 +1,5 @@
 import { act, renderHook } from '@testing-library/react-native';
+import { onVenueRequestsChanged } from '@duncit/utils';
 
 import { roundOf, useOfferAnswer } from '@/hooks/useOfferAnswer';
 import { ApiError } from '@/utils/errors';
@@ -22,6 +23,19 @@ const offerChanged = () =>
 beforeEach(() => mockWarn.mockReset());
 
 describe('useOfferAnswer', () => {
+  it("tells the venue's waiting-requests card to read again once answered", async () => {
+    const listener = jest.fn();
+    const leave = onVenueRequestsChanged(listener);
+    const { result } = renderHook(() =>
+      useOfferAnswer(jest.fn().mockResolvedValue(undefined), 'test'),
+    );
+    await act(async () => {
+      await result.current.run(jest.fn().mockResolvedValue({}), 'done');
+    });
+    expect(listener).toHaveBeenCalledTimes(1);
+    leave();
+  });
+
   it('says the answer went through, re-reads, and lets the sheet close', async () => {
     const reread = jest.fn().mockResolvedValue(undefined);
     const { result } = renderHook(() => useOfferAnswer(reread, 'test'));

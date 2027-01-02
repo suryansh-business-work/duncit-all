@@ -11,7 +11,8 @@ interface Props {
   testID: string;
   icon: IconName;
   label: string;
-  onPress: () => void;
+  /** What a tap does; a row with none is a plain line, with no chevron. */
+  onPress?: () => void;
   /** A line under the label — why the door is shut, say. */
   caption?: string;
   captionTestID?: string;
@@ -37,12 +38,12 @@ export function NavRow({
   return (
     <XStack
       testID={testID}
-      tabIndex={0}
-      role="button"
-      aria-label={label}
-      aria-disabled={disabled}
+      tabIndex={onPress ? 0 : undefined}
+      role={onPress ? 'button' : undefined}
+      aria-label={onPress ? label : undefined}
+      aria-disabled={onPress ? disabled : undefined}
       onPress={disabled ? undefined : onPress}
-      pressStyle={disabled ? undefined : PRESS_STYLE.row}
+      pressStyle={disabled || !onPress ? undefined : PRESS_STYLE.row}
       alignItems="center"
       gap={12}
       minHeight={60}
@@ -70,7 +71,7 @@ export function NavRow({
         ) : null}
       </YStack>
       {badge}
-      <MaterialIcons name="chevron-right" size={22} color={muted} />
+      {onPress ? <MaterialIcons name="chevron-right" size={22} color={muted} /> : null}
     </XStack>
   );
 }

@@ -60,7 +60,7 @@ export default function RecentThreads({ accountId }: Readonly<{ accountId: strin
     const renderSubject = (row: MailAutomationThread) => (
       <Stack
         direction="row"
-        spacing={0.75}
+        spacing={1}
         sx={{
           alignItems: "center",
           minWidth: 0

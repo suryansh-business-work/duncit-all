@@ -3,6 +3,7 @@ import { Linking } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import type { ResultOf } from '@graphql-typed-document-node/core';
+import { radii } from '@duncit/auth-tokens';
 import { logs } from '@duncit/logs';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
@@ -78,7 +79,7 @@ export function PodBannerRow({ pod }: Readonly<{ pod: BannerPod }>) {
         </Text>
       ) : null}
       {hasSlides ? (
-        <XStack gap={10} flexWrap="wrap">
+        <XStack gap={8} flexWrap="wrap">
           {slides.map((slide, index) => (
             <YStack key={slide.url} gap={4} width={SLIDE_WIDTH} alignItems="center">
               <AppImage
@@ -86,7 +87,11 @@ export function PodBannerRow({ pod }: Readonly<{ pod: BannerPod }>) {
                 accessibilityLabel={t('shell.podBanners.slideAlt', {
                   vars: { n: index + 1, title: pod.pod_title },
                 })}
-                style={{ width: SLIDE_WIDTH, height: (SLIDE_WIDTH * 5) / 4, borderRadius: 12 }}
+                style={{
+                  width: SLIDE_WIDTH,
+                  height: (SLIDE_WIDTH * 5) / 4,
+                  borderRadius: radii.xs,
+                }}
               />
               <XStack
                 testID={`pod-banners-download-${pod.id}-${index}`}

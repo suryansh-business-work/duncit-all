@@ -8,6 +8,7 @@ import { appStoreCategories, getStoreListing, updateStoreListing, pubStoreListin
 import { publishStoreListing } from '../../storeListing.publish';
 import { storeAssetPlan, syncStoreAssets } from '../../storeAssets.sync';
 import { getStoreReleaseSettings, pubSettings, storeReleases, submitLatestBuild, updateStoreReleaseSettings } from '../../storeRelease.service';
+import { iosWidgetSigning } from '../../iosSigning.widget';
 import { makeContext } from '@test/harness';
 
 jest.mock('../../appBuild.service', () => ({ appBuildService: { report: jest.fn(), pushToPlayStore: jest.fn(), pushToAppStore: jest.fn(), settings: jest.fn(), remove: jest.fn() } }));
@@ -18,6 +19,7 @@ jest.mock('../../iosSigning.crm', () => ({
   companionIosSigningBundle: jest.fn(),
   generateCompanionIosSigning: jest.fn(),
 }));
+jest.mock('../../iosSigning.widget', () => ({ iosWidgetSigning: jest.fn() }));
 jest.mock('../../storeListing.service', () => ({ appStoreCategories: jest.fn(), getStoreListing: jest.fn(), updateStoreListing: jest.fn(), pubStoreListing: jest.fn((doc) => ({ pub: doc })) }));
 jest.mock('../../storeListing.publish', () => ({ publishStoreListing: jest.fn() }));
 jest.mock('../../storeAssets.sync', () => ({ storeAssetPlan: jest.fn(), syncStoreAssets: jest.fn() }));
@@ -44,6 +46,14 @@ describe('the actor recorded by the build resolvers is the email, else the id', 
     await M.reportAppBuild({}, { input: { v: 2 } }, withoutEmail);
     expect(appBuildService.report).toHaveBeenLastCalledWith({ v: 2 }, withoutEmail.user?.id);
     expect(() => M.reportAppBuild({}, { input: {} }, outsider)).toThrow('Access Denied');
+  });
+
+  it('iosWidgetSigning', () => {
+    M.iosWidgetSigning({}, { app: 'VENUE' }, withEmail);
+    expect(iosWidgetSigning).toHaveBeenLastCalledWith('VENUE', 'ops@duncit.com');
+    M.iosWidgetSigning({}, { app: 'DUNCIT' }, withoutEmail);
+    expect(iosWidgetSigning).toHaveBeenLastCalledWith('DUNCIT', withoutEmail.user?.id);
+    expect(() => M.iosWidgetSigning({}, { app: 'DUNCIT' }, outsider)).toThrow('Access Denied');
   });
 
   it('generateIosSigning', () => {

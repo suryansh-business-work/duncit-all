@@ -1,7 +1,7 @@
 import { gql } from '@apollo/client';
 import { useMutation } from '@apollo/client/react';
 import { CircularProgress, Switch } from '@mui/material';
-import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
+import LockIcon from '@mui/icons-material/Lock';
 import SettingsRow from './SettingsRow';
 import { testIdProps } from '../../utils/testIdProps';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -39,7 +39,7 @@ export default function PrivacyToggleCard({ visibility, onChanged }: Readonly<Pr
   return (
     <SettingsRow
       testId="privacy-card"
-      icon={<LockOutlinedIcon />}
+      icon={<LockIcon />}
       title={t('mweb.account.privateProfile')}
       subtitle={t('mweb.account.privateProfileHint')}
       right={

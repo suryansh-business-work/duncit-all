@@ -34,7 +34,7 @@ const renderScope = (row: DnsRecord, t: Translate) => (
 );
 
 const renderHost = (row: DnsRecord, domain: string) => (
-  <Stack sx={{ gap: 0.25, py: 0.5 }}>
+  <Stack sx={{ gap: 0.5, py: 0.5 }}>
     <Typography variant="body2" sx={{ fontWeight: 600 }}>
       {row.name}
     </Typography>

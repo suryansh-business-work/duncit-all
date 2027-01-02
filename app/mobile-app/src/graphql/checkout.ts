@@ -13,6 +13,15 @@ export const MobilePublicFinanceDocument = gql(`
   }
 `);
 
+/** The GST rate the server bills a pod's booking at — mWeb's POD_CHECKOUT_GST. */
+export const MobilePodCheckoutGstDocument = gql(`
+  query MobilePodCheckoutGstRate($input: CheckoutQuoteInput!) {
+    checkoutQuote(input: $input) {
+      gst_pct
+    }
+  }
+`);
+
 /** How long a refund takes, for the payment failure dialog. Asked alone, so a checkout never waits on it. */
 export const MobileRefundDaysDocument = gql(`
   query MobileRefundDays {
@@ -75,6 +84,13 @@ export const MobileCheckoutPodDocument = gql(`
       pod_amount
       pod_mode
       venue_id
+      host_venue {
+        name
+        address
+        landmark
+        image_urls
+        maps_url
+      }
       # Whether to ask podSmartIncentive for the buyer's unlocked offer at all.
       smart_incentive_enabled
       place_charges {

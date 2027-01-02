@@ -9,11 +9,12 @@ interface ProductSliderProps {
   subtitle?: string;
   /** "View all" target; omitted hides the link. */
   viewAll?: string;
+  viewAllLabel?: string;
   tabs?: ReactNode;
   products: StoreProductCard[];
 }
 
 /** A titled rail of product cards. */
 export function ProductSlider({ products, ...rail }: Readonly<ProductSliderProps>) {
-  return <Rail {...rail} cardWidth={{ xs: 230, md: 296 }} items={products.map((product) => ({ key: product.id, node: <ProductCard product={product} /> }))} />;
+  return <Rail {...rail} cardWidth={{ xs: 174, md: 305 }} gap={{ xs: '10px', md: '20px' }} items={products.map((product) => ({ key: product.id, node: <ProductCard product={product} /> }))} />;
 }

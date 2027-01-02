@@ -66,7 +66,7 @@ export default function TimelineToolbar({ assets, actions, editor, zoom, onZoom 
   const musicOptions = songs.length > 0 ? [...songs, { id: 'none', label: t('ai.reels.editor.removeMusic'), asset: null }] : [];
 
   return (
-    <Stack direction="row" sx={{ alignItems: 'center', flexWrap: 'wrap', gap: 0.5, px: 1.5, py: 0.75, borderBottom: '1px solid', borderColor: 'divider' }} data-testid="reel-timeline-toolbar">
+    <Stack direction="row" sx={{ alignItems: 'center', flexWrap: 'wrap', gap: 0.5, px: 1.5, py: 1, borderBottom: '1px solid', borderColor: 'divider' }} data-testid="reel-timeline-toolbar">
       <AddMenu label={t('ai.reels.editor.addScene')} icon={<VideoLibraryOutlinedIcon />} options={sceneOptions} emptyText={t('ai.reels.editor.noFootage')} disabled={!can.addScene} onPick={actions.addSceneOf} testId="reel-add-scene" />
       <DuncitButton size="small" startIcon={<TextFieldsIcon />} disabled={!can.addText} onClick={actions.addTextHere} data-testid="reel-add-text">
         {t('ai.reels.editor.addText')}

@@ -71,6 +71,8 @@ export const ENV_CATEGORIES = [
   'SANDBOX_KYC',
   'CASHFREE_KYC',
   'SUREPASS_KYC',
+  // Firebase and APNs credentials for phone pushes, and the Firebase file the Android builds compile in.
+  'MOBILE_PUSH',
 ] as const;
 export type EnvCategory = (typeof ENV_CATEGORIES)[number];
 

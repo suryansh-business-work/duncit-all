@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { useWatch } from 'react-hook-form';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { LabeledInput } from '@/components/LabeledInput';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { BrandWizardFormApi } from './useBrandWizardForm';
 
@@ -32,36 +34,42 @@ export function CategoriesStep({
         {t('partners.brandWizard.categories.intro')}
       </Text>
       {locked ? null : (
-        <YStack gap={10}>
-          <LabeledInput
-            testID="brand-wizard-category-input"
-            label={t('partners.ecommBrandPage.addACategory')}
-            placeholder={t('partners.brandWizard.categories.addPlaceholder')}
-            value={draft}
-            onChangeText={setDraft}
-            onSubmitEditing={add}
-          />
-          <XStack>
-            <DuncitButton
-              label={t('partners.brandWizard.categories.add')}
-              variant="outline"
-              size="sm"
-              disabled={!draft.trim()}
-              testID="brand-wizard-category-add"
-              onPress={add}
+        <XStack gap={spacing.sm} alignItems="flex-end">
+          <YStack flex={1}>
+            <LabeledInput
+              testID="brand-wizard-category-input"
+              label={t('partners.ecommBrandPage.addACategory')}
+              placeholder={t('partners.brandWizard.categories.addPlaceholder')}
+              value={draft}
+              onChangeText={setDraft}
+              onSubmitEditing={add}
             />
-          </XStack>
-        </YStack>
+          </YStack>
+          <DuncitButton
+            label={t('partners.brandWizard.categories.add')}
+            variant="soft"
+            disabled={!draft.trim()}
+            testID="brand-wizard-category-add"
+            onPress={add}
+          />
+        </XStack>
       )}
       {categories.length === 0 ? (
         <Text fontSize={13} color="$muted" testID="brand-wizard-category-empty">
           {t('partners.brandWizard.categories.empty')}
         </Text>
       ) : (
-        <YStack gap={8} testID="brand-wizard-category-list">
-          {categories.map((category) => (
-            <XStack key={category} alignItems="center" gap={10} minHeight={44}>
-              <Text flex={1} fontSize={14} color="$color">
+        <SurfaceCard paddingVertical={spacing.xs} testID="brand-wizard-category-list">
+          {categories.map((category, index) => (
+            <XStack
+              key={category}
+              alignItems="center"
+              gap={spacing.md}
+              minHeight={52}
+              borderTopWidth={index === 0 ? 0 : 1}
+              borderColor="$borderColor"
+            >
+              <Text flex={1} fontSize={14} fontWeight="700" color="$color">
                 {category}
               </Text>
               {locked ? null : (
@@ -77,7 +85,7 @@ export function CategoriesStep({
               )}
             </XStack>
           ))}
-        </YStack>
+        </SurfaceCard>
       )}
     </>
   );

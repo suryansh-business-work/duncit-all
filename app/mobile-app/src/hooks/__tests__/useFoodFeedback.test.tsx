@@ -23,11 +23,16 @@ jest.mock('@/hooks/useUploadLimits', () => ({
   useUploadLimits: () => ({ tooLarge: mockTooLarge }),
 }));
 // The real form hook is covered by its own tests; here the values are seeded so a send can go out.
+let mockRefused = false;
 jest.mock('@/components/details/venue-food/food-feedback/useFoodFeedbackForm', () => ({
   useFoodFeedbackForm: () =>
     // eslint-disable-next-line @typescript-eslint/no-require-imports, react-hooks/rules-of-hooks
     require('react-hook-form').useForm({
       defaultValues: { rating: 4, comment: 'Lovely', images: [] },
+      resolver: (values: object) =>
+        mockRefused
+          ? { values: {}, errors: { rating: { type: 'required' } } }
+          : { values, errors: {} },
     }),
 }));
 jest.mock('@/services/food-order', () => ({
@@ -58,6 +63,7 @@ const onDone = jest.fn();
 const setup = () => renderHook(() => useFoodFeedback({ orderId: 'o1', accessKey: 'key', onDone }));
 
 beforeEach(() => {
+  mockRefused = false;
   jest.clearAllMocks();
   cameraPermission.mockResolvedValue(granted);
   libraryPermission.mockResolvedValue(granted);
@@ -205,6 +211,21 @@ describe('useFoodFeedback — adding a photo', () => {
 });
 
 describe('useFoodFeedback — sending', () => {
+  it('sends nothing for a refused rating and says so to the screen', async () => {
+    mockRefused = true;
+    const onInvalid = jest.fn();
+    const { result } = renderHook(() =>
+      useFoodFeedback({ orderId: 'o1', accessKey: 'key', onDone, onInvalid }),
+    );
+    await act(async () => result.current.submit());
+    expect(onInvalid).toHaveBeenCalledTimes(1);
+    expect(submitMock).not.toHaveBeenCalled();
+    // A screen that asks for no word back is refused just as quietly.
+    const silent = setup();
+    await act(async () => silent.result.current.submit());
+    expect(submitMock).not.toHaveBeenCalled();
+  });
+
   it('sends the rating with the order key and tells the screen it went in', async () => {
     submitMock.mockResolvedValue(undefined as never);
     const { result } = setup();

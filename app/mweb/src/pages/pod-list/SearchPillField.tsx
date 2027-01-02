@@ -16,6 +16,8 @@ interface Props {
   endAdornment?: ReactNode;
   enterKeyHint?: 'search';
   testId?: string;
+  /** Names the input itself; `<testId>-input` when left out. */
+  inputTestId?: string;
 }
 
 /**
@@ -34,6 +36,7 @@ export default function SearchPillField({
   endAdornment,
   enterKeyHint,
   testId,
+  inputTestId,
 }: Readonly<Props>) {
   return (
     <TextField
@@ -69,7 +72,7 @@ export default function SearchPillField({
         htmlInput: {
           'aria-label': ariaLabel,
           enterKeyHint,
-          'data-testid': testId ? `${testId}-input` : undefined,
+          'data-testid': inputTestId ?? (testId ? `${testId}-input` : undefined),
         },
       }}
     />

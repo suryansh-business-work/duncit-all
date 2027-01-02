@@ -11,6 +11,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { navigationRef } from '@/navigation/navigationRef';
 import { useChatAlertsStore } from '@/stores/chat-alerts.store';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /** How long the banner stays up. */
 const BANNER_MS = 5000;
@@ -60,9 +61,9 @@ export function ChatNewBanner() {
       right={12}
       zIndex={1000}
       alignItems="center"
-      gap={10}
-      paddingHorizontal={14}
-      paddingVertical={10}
+      gap={8}
+      paddingHorizontal={12}
+      paddingVertical={8}
       borderRadius={16}
       borderWidth={1}
       borderColor="$cardBorder"
@@ -84,6 +85,7 @@ export function ChatNewBanner() {
         </Text>
       </YStack>
       <XStack
+        hitSlop={hitSlopFor(36)}
         testID="chat-new-banner-close"
         role="button"
         tabIndex={0}

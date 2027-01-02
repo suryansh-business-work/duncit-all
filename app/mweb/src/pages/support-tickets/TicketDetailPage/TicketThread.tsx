@@ -54,7 +54,7 @@ const TicketThread = forwardRef<TicketThreadHandle, Props>(function TicketThread
   return (
     <Box data-testid="ticket-thread" sx={{ position: 'relative' }}>
       <Box ref={scrollRef} onScroll={onScroll} sx={{ maxHeight: '52vh', overflowY: 'auto', pr: 0.5 }}>
-        <Stack spacing={1.25}>
+        <Stack spacing={1}>
           {messages.map((m, i) => (
             <Box key={m.id}>
               {showDaySeparator(m.created_at, messages[i - 1]?.created_at, timeZone) && (
@@ -63,7 +63,7 @@ const TicketThread = forwardRef<TicketThreadHandle, Props>(function TicketThread
                     alignItems: "center",
                     my: 0.5
                   }}>
-                  <Typography data-testid={`ticket-day-${m.id}`} variant="caption" sx={{ bgcolor: 'action.hover', color: 'text.secondary', px: 1.25, py: 0.25, borderRadius: 99, fontWeight: 600 }}>
+                  <Typography data-testid={`ticket-day-${m.id}`} variant="caption" sx={{ bgcolor: 'action.hover', color: 'text.secondary', px: 1, py: 0.25, borderRadius: 99, fontWeight: 600 }}>
                     {dayLabel(m.created_at, timeZone)}
                   </Typography>
                 </Stack>

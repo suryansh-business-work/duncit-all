@@ -23,7 +23,7 @@ function AttachmentChip({ url, index, tint, onRemove }: Readonly<ChipProps>) {
     <XStack
       testID={`support-chat-attach-preview-${index}`}
       alignItems="center"
-      gap={6}
+      gap={8}
       paddingVertical={4}
       paddingLeft={8}
       paddingRight={4}

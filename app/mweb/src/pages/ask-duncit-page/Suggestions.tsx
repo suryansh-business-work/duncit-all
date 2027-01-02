@@ -3,8 +3,10 @@ import { Alert, Box, Chip, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { alertText, suggestionText, type AskOrbState } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_IN_SX } from '../../components/motion/riseChildren';
 import AskOrb from './AskOrb';
 import type { Bootstrap } from './queries';
+import { AIRY } from '../../components/ui-standard/layout';
 
 interface BubblesProps {
   suggestions: Bootstrap['suggestions'];
@@ -16,7 +18,7 @@ interface BubblesProps {
 
 const LAYOUT_SX = {
   wrap: { flexWrap: 'wrap', justifyContent: 'center' },
-  scroll: { flexWrap: 'nowrap', overflowX: 'auto', px: 2, scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' } },
+  scroll: { flexWrap: 'nowrap', overflowX: 'auto', px: AIRY.gutter, scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' } },
 } as const;
 
 /** "What can I do?", "Check my account health"… — server-chosen for this role and page. */
@@ -34,7 +36,7 @@ export function SuggestionBubbles({ suggestions, disabled, layout, onPick }: Rea
               label={text}
               disabled={disabled}
               onClick={() => onPick(text)}
-              sx={{ height: 'auto', minHeight: 40, maxWidth: '100%', borderRadius: '22px', bgcolor: 'background.paper', fontWeight: 600, '& .MuiChip-label': { whiteSpace: layout === 'wrap' ? 'normal' : 'nowrap', py: 0.75 } }}
+              sx={{ height: 'auto', minHeight: 40, maxWidth: '100%', borderRadius: '22px', bgcolor: 'background.paper', fontWeight: 600, '& .MuiChip-label': { whiteSpace: layout === 'wrap' ? 'normal' : 'nowrap', py: 1 } }}
             />
           </Box>
         );
@@ -55,7 +57,7 @@ export function AlertsBar({ alerts, onAsk }: Readonly<AlertsProps>) {
   const { t } = useTranslation();
   if (!alerts.length) return null;
   return (
-    <Stack sx={{ px: 2, pt: 1.5, gap: 1 }}>
+    <Stack sx={{ px: AIRY.gutter, pt: 1.5, gap: 1 }}>
       {alerts.map((alert) => (
         <Alert
           key={alert.id}
@@ -78,7 +80,7 @@ export function AlertsBar({ alerts, onAsk }: Readonly<AlertsProps>) {
 export function EmptyState({ name, orb, children }: Readonly<{ name?: string | null; orb?: AskOrbState; children?: ReactNode }>) {
   const { t } = useTranslation();
   return (
-    <Stack sx={{ alignItems: 'center', textAlign: 'center', gap: 2, py: 2, width: '100%', maxWidth: 480, mx: 'auto' }}>
+    <Stack sx={{ alignItems: 'center', textAlign: 'center', gap: 2, py: 2, width: '100%', maxWidth: 480, mx: 'auto', ...RISE_IN_SX }}>
       <AskOrb state={orb} />
       <Stack sx={{ alignItems: 'center', gap: 1, px: 1 }}>
         <Typography variant="h5" component="p" sx={{ fontWeight: 700 }}>

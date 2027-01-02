@@ -160,6 +160,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   podAuditTypeDefs: 'pods',
   podChangeRequestTypeDefs: 'pods',
   podHelpTypeDefs: 'pods',
+  liveRolesTypeDefs: 'pods',
   podPlanTypeDefs: 'pods',
   podDraftTypeDefs: 'pods',
   podSeriesTypeDefs: 'pods',
@@ -205,6 +206,10 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   venueSlotTypeDefs: 'venues',
   venuePricingTypeDefs: 'venues',
   venueOfferTypeDefs: 'venues',
+  // A pod at the host's own venue: the host's choice and search, and the Pods console's review.
+  hostVenueTypeDefs: 'pods',
+  // Places hosts use that are not onboarded, read in the Venues console.
+  externalVenueTypeDefs: 'venues',
   venueKitTypeDefs: 'venues',
   // Plans: prices, a venue's plan, its payments and its usage are tools; paying and recording
   // money are denied by name in denylist.ts.
@@ -223,6 +228,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   hostRequestTypeDefs: 'hosts',
 
   financeTypeDefs: 'finance',
+  taxDeductionTypeDefs: 'finance',
   paymentTypeDefs: 'finance',
   bookingTermsTypeDefs: 'finance',
   failedPaymentTypeDefs: 'finance',
@@ -259,6 +265,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   productOrderTypeDefs: 'partner-brand',
   productCartTypeDefs: 'partner-brand',
   podShopReturnTypeDefs: 'partner-brand',
+  podShopPolicyTypeDefs: 'partner-brand',
   catalogDeletionTypeDefs: 'partner-brand',
   brandPickupLocationTypeDefs: 'partner-brand',
   ecommBrandTypeDefs: 'partner-brand',
@@ -278,6 +285,8 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   smartIncentiveAdminTypeDefs: 'loyalty',
   commissionOfferTypeDefs: 'pods',
   commissionOfferAdminTypeDefs: 'loyalty',
+  // Loyalty's timed coupon offers, and the Coupons screen members read.
+  timedOfferTypeDefs: 'loyalty',
   leaderboardTypeDefs: 'engagement',
   membershipTypeDefs: 'engagement',
   badgeTypeDefs: 'engagement',

@@ -5,8 +5,6 @@ import {
   Box,
   CircularProgress,
   Stack,
-  ToggleButton,
-  ToggleButtonGroup,
   Typography,
 } from '@mui/material';
 import {
@@ -22,6 +20,7 @@ import YourPointsCard from './YourPointsCard';
 import LeaderboardList from './LeaderboardList';
 import HowToEarnCard from './HowToEarnCard';
 import RewardsCard from './RewardsCard';
+import SettingsGroup from '../account-page/SettingsGroup';
 import {
   LEADERBOARD_BOARD,
   LEADERBOARD_CONFIG,
@@ -30,19 +29,21 @@ import {
 } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
 
-/** The period toggle as a pill segmented control: a soft track, the chosen
- * window a green pill. Native twin: LeaderboardPeriodToggle. */
-const SEGMENTED_SX = {
-  bgcolor: 'action.hover',
-  borderRadius: 999,
-  p: 0.5,
-  gap: 0.5,
-  '& .MuiToggleButton-root': {
-    border: 0,
-    borderRadius: '999px !important',
+/** The five boards as soft pills that wrap, the picked one filled. Native twin:
+ * LeaderboardCategoryTabs. */
+const CHIPS_SX = {
+  minHeight: 0,
+  '& .MuiTabs-indicator': { display: 'none' },
+  '& .MuiTabs-list, & .MuiTabs-flexContainer': { flexWrap: 'wrap', gap: 1 },
+  '& .MuiTab-root': {
     minHeight: 36,
-    '&.Mui-selected': { bgcolor: 'primary.main', color: 'primary.contrastText' },
+    minWidth: 0,
+    px: 2,
+    borderRadius: 999,
+    bgcolor: 'var(--duncit-soft)',
+    color: 'text.primary',
   },
+  '& .MuiTab-root.Mui-selected': { bgcolor: 'primary.main', color: 'primary.contrastText' },
 } as const;
 
 /**
@@ -91,45 +92,36 @@ export default function LeaderboardPage() {
     configSection = spinner('leaderboard-config-loading');
   } else if (config) {
     configSection = (
-      <>
+      <SettingsGroup testId="leaderboard-info">
         <HowToEarnCard config={config} />
         <RewardsCard config={config} category={category} />
-      </>
+      </SettingsGroup>
     );
   }
 
   return (
-    <Box data-testid="leaderboard-page" sx={{ p: 2 }}>
+    <Box data-testid="leaderboard-page">
       <Stack spacing={2} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }}>
         <Typography component="h1" data-testid="leaderboard-page-title" sx={{ fontSize: 20, fontWeight: 600 }}>
           {t('mweb.leaderboard.title')}
         </Typography>
 
-        <DuncitTabs
-          {...tabs}
-          data-testid="leaderboard-category-tabs"
-          variant="scrollable"
-          allowScrollButtonsMobile
+        <DuncitTabs {...tabs} data-testid="leaderboard-category-tabs" sx={CHIPS_SX} />
+
+        <DuncitTabs<LeaderboardPeriodKey>
+          items={LEADERBOARD_PERIODS.map((p) => ({
+            value: p,
+            label: t(LEADERBOARD_PERIOD_KEY[p]),
+            testId: `leaderboard-period-${p}`,
+          }))}
+          value={period}
+          onChange={setPeriod}
+          data-testid="leaderboard-period-toggle"
+          aria-label={t('mweb.a11y.leaderboardPeriod')}
+          sx={{ borderBottom: 1, borderColor: 'divider' }}
         />
 
         <YourPointsCard board={board} loading={loading} />
-
-        <ToggleButtonGroup
-          exclusive
-          fullWidth
-          size="small"
-          value={period}
-          data-testid="leaderboard-period-toggle"
-          aria-label={t('mweb.a11y.leaderboardPeriod')}
-          onChange={(_e, next: LeaderboardPeriodKey | null) => next && setPeriod(next)}
-          sx={SEGMENTED_SX}
-        >
-          {LEADERBOARD_PERIODS.map((p) => (
-            <ToggleButton key={p} value={p} data-testid={`leaderboard-period-${p}`}>
-              {t(LEADERBOARD_PERIOD_KEY[p])}
-            </ToggleButton>
-          ))}
-        </ToggleButtonGroup>
 
         {error && (
           <Alert severity="error" data-testid="leaderboard-error">

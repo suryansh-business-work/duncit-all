@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Box, FormHelperText, Stack, Typography } from '@mui/material';
 import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternate';
 import DeleteIcon from '@mui/icons-material/Delete';
+import { radii } from '@duncit/auth-tokens';
 import { useTranslation } from '@duncit/app-settings';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import { MediaPickerDialog, type UploadSurface } from '@duncit/media-picker';
@@ -61,7 +62,7 @@ export default function FoodDishPhotos({ images, limit, dishName, error, onChang
                 component="img"
                 src={url}
                 alt={t('venueFoodOwner.menu.photoAlt', { vars: { name, n: index + 1 } })}
-                sx={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 1 }}
+                sx={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: `${radii.xs}px` }}
               />
               <DuncitIconButton
                 size="small"

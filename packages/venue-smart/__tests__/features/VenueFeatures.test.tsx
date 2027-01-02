@@ -48,6 +48,12 @@ describe('VenueFeatures', () => {
     expect(screen.getByRole('heading', { name: 'Food' })).toBeInTheDocument();
   });
 
+  it('titles the same groups and switches in the member look', async () => {
+    mount([stored('banners')], { appearance: 'member' });
+    expect((await row('banners')).getByRole('switch', { name: 'Banners' })).not.toBeChecked();
+    expect(screen.getByRole('heading', { level: 2, name: 'Food' })).toBeInTheDocument();
+  });
+
   it('keeps what a venue cannot run without on, and says so', async () => {
     mount([stored()]);
     const withdrawal = await row('withdrawal');

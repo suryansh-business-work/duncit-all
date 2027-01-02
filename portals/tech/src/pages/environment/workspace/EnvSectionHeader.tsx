@@ -40,13 +40,13 @@ export default function EnvSectionHeader({ title, subtitle, def, counts }: Reado
       {def?.docUrl || def?.apiDocsUrl ? (
         <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap' }}>
           {def.docUrl ? (
-            <Link href={def.docUrl} {...external} variant="body2" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.25 }}>
+            <Link href={def.docUrl} {...external} variant="body2" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
               {t('tech.environment.openDashboard', { vars: { name: def.label } })}
               <OpenInNewIcon fontSize="inherit" />
             </Link>
           ) : null}
           {def.apiDocsUrl ? (
-            <Link href={def.apiDocsUrl} {...external} variant="body2" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.25 }}>
+            <Link href={def.apiDocsUrl} {...external} variant="body2" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
               {t('tech.environment.apiDocs')}
               <OpenInNewIcon fontSize="inherit" />
             </Link>

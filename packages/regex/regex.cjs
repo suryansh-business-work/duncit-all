@@ -128,6 +128,15 @@ const verhoeffValid = (digits) => [...digits].reverse().reduce((c, d, i) => verh
 
 /** Indian PAN — 5 letters, 4 digits, 1 letter. See regex.mjs. */
 const PAN = /^[A-Z]{5}\d{4}[A-Z]$/;
+
+/** TAN — 4 letters, 5 digits, 1 letter. See regex.mjs. */
+const TAN = /^[A-Z]{4}\d{5}[A-Z]$/;
+
+/** GST SAC — 6 digits starting 99. See regex.mjs. */
+const SAC_CODE = /^99\d{4}$/;
+
+/** Characters of a tax invoice serial number. See regex.mjs. */
+const INVOICE_SERIAL_CHARS = /^[A-Za-z0-9/-]*$/;
 /** The name on a bank account. See regex.mjs. */
 const ACCOUNT_HOLDER_NAME = /^[A-Za-z]+(?: [A-Za-z]+)*$/;
 
@@ -178,6 +187,12 @@ const PHYSICAL_GIFT_CARD_PASSCODE = /^\d{16}$/;
  */
 const GA_MEASUREMENT_ID = /^G-[A-Z\d]{6,16}$/;
 
+/**
+ * A Meta Pixel (dataset) ID — the digits Meta Events Manager shows for it. The
+ * pet store's console and server check it before the store loads the pixel.
+ */
+const META_PIXEL_ID = /^\d{8,20}$/;
+
 /** One DNS label: letters, digits and inner hyphens, 1–63 characters. See regex.mjs for the full note. */
 const HOSTNAME_LABEL = /^(?!-)[a-z\d-]{1,63}(?<!-)$/i;
 
@@ -198,6 +213,8 @@ const URL_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
  * a combining mark or a digit. For `split`, so a slug keeps Hindi and accented words whole.
  */
 const WORD_SEPARATORS = /[^\p{L}\p{M}\p{N}]+/u;
+/** The weight written in a pack size's label — `400 g`, `1.5 kg`, `Maroon 3KG`. Group 1 is the number, group 2 the unit. Bounded — linear. */
+const PACK_WEIGHT = /(\d{1,5}(?:\.\d{1,3})?) ?(kg|g)\b/i;
 /** A Vobiz voice application's name. See regex.mjs for the full note. */
 const VOBIZ_APP_NAME = /^[A-Za-z0-9_-]{1,64}$/;
 const ISO_COUNTRY_CODE = /^[A-Z]{2}$/;
@@ -332,6 +349,9 @@ module.exports = {
   HSN_CODE,
   GSTIN,
   PAN,
+  TAN,
+  SAC_CODE,
+  INVOICE_SERIAL_CHARS,
   ACCOUNT_HOLDER_NAME,
   AADHAAR,
   DRIVING_LICENCE,
@@ -349,10 +369,12 @@ module.exports = {
   PHYSICAL_GIFT_CARD_NUMBER,
   PHYSICAL_GIFT_CARD_PASSCODE,
   GA_MEASUREMENT_ID,
+  META_PIXEL_ID,
   HOSTNAME_LABEL,
   USERNAME,
   URL_SLUG,
   WORD_SEPARATORS,
+  PACK_WEIGHT,
   VOBIZ_APP_NAME,
   ISO_COUNTRY_CODE,
   ISO_CURRENCY_CODE,
@@ -404,6 +426,7 @@ module.exports = {
   isBankAccountNumber: (v) => BANK_ACCOUNT_NUMBER.test(v),
   isGstin: (v) => GSTIN.test(v),
   isPan: (v) => PAN.test(v),
+  isTan: (v) => TAN.test(v),
   isAadhaar: (v) => AADHAAR.test(v) && verhoeffValid(v),
   isElectricityConsumerNumber: (v) => ELECTRICITY_CONSUMER_NUMBER.test(v),
   isPassportNumber: (v) => PASSPORT_NUMBER.test(v),

@@ -89,9 +89,9 @@ export function HomeFilterButton({
       {...a11y}
       alignItems="center"
       justifyContent="center"
-      gap={5}
+      gap={4}
       height={40}
-      paddingHorizontal={14}
+      paddingHorizontal={12}
       borderRadius={999}
       borderWidth={1}
       borderColor="$cardBorder"

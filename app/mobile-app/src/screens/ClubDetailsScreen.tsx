@@ -5,7 +5,6 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MaterialIcons } from '@expo/vector-icons';
 import { YStack } from 'tamagui';
 
-import { Reveal } from '@/animations/Reveal';
 import { EmptyState } from '@/components/EmptyState';
 import { useGoBack } from '@/hooks/useGoBack';
 import { AppBackground } from '@/components/AppBackground';
@@ -16,6 +15,7 @@ import { DetailSkeleton } from '@/components/Skeleton';
 import { useDetailNav } from '@/hooks/useDetailNav';
 import { useClubDetails, useResolvedClubId } from '@/hooks/useDetails';
 import { useLocationMismatch } from '@/hooks/useLocationMismatch';
+import { useMeasuredHeight } from '@/hooks/useMeasuredHeight';
 import { LocationMismatchDialog } from '@/components/LocationMismatchDialog';
 import { useClubFollow } from '@/hooks/useFollow';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -35,6 +35,7 @@ export function ClubDetailsScreen() {
   const { brand } = useThemeColors();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const goBack = useGoBack();
+  const barRoom = useMeasuredHeight();
   const route = useRoute<RouteProp<RootStackParamList, 'ClubDetails'>>();
   // Doc id from in-app nav, or resolved from a shared /club/:clubSlug link.
   const { clubId, resolving } = useResolvedClubId(route.params);
@@ -78,21 +79,20 @@ export function ClubDetailsScreen() {
           onPress={handleShare}
         />
       </DetailHero>
-      <Reveal>
-        <ClubBody
-          club={club}
-          pods={pods}
-          members={members}
-          followingUserIds={followingUserIds}
-          categoryCrumbs={categoryCrumbs}
-          onOpenPod={(pod) => openPod(pod.club_slug, pod.pod_id, pod.id)}
-          onOpenMember={(userId) => navigation.navigate('PublicProfile', { userId })}
-          onOpenVenue={(venueId) => navigation.navigate('VenueDetails', { venueId })}
-        />
-      </Reveal>
+      <ClubBody
+        club={club}
+        pods={pods}
+        members={members}
+        followingUserIds={followingUserIds}
+        categoryCrumbs={categoryCrumbs}
+        onOpenPod={(pod) => openPod(pod.club_slug, pod.pod_id, pod.id)}
+        onOpenMember={(userId) => navigation.navigate('PublicProfile', { userId })}
+        onOpenVenue={(venueId) => navigation.navigate('VenueDetails', { venueId })}
+      />
       <YStack height={20} />
       <ChatPreviewCard kind="CLUB" id={club.id} onOpen={openChat} onJoinClub={toggleFollow} />
-      <YStack height={24} />
+      {/* The join bar floats over the page's foot. */}
+      <YStack testID="club-bar-room" height={24 + barRoom.height} />
     </RefreshScrollView>
   ) : (
     <YStack flex={1} alignItems="center" justifyContent="center">
@@ -124,6 +124,7 @@ export function ClubDetailsScreen() {
             busy={followBusy}
             onToggleFollow={() => fireAndForget(toggleFollow())}
             onOpenChat={openChat}
+            onLayout={barRoom.onLayout}
           />
         ) : null}
       </SafeAreaView>

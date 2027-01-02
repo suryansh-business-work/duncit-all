@@ -167,7 +167,7 @@ export default function LocaleDialog({ open, editing, saving, onClose, onSubmit 
             onChange={(field, value) => setValue(field, value)}
           />
           {!editing && (
-            <Stack spacing={0.25}>
+            <Stack spacing={0.5}>
               <FormControlLabel
                 control={
                   <Switch

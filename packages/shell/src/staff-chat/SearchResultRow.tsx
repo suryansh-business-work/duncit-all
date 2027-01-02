@@ -46,7 +46,7 @@ export default function SearchResultRow({
           border: 0,
           borderRadius: 1,
           bgcolor: 'transparent',
-          p: 0.75,
+          p: 1,
           cursor: loaded ? 'pointer' : 'default',
           opacity: loaded ? 1 : 0.55,
           '&:hover': { bgcolor: loaded ? 'action.selected' : 'transparent' },

@@ -39,7 +39,7 @@ function RefLine({ text, value, copyLabel, testID }: Readonly<RefLineProps>) {
   };
 
   return (
-    <XStack alignItems="center" gap={6} testID={testID}>
+    <XStack alignItems="center" gap={8} testID={testID}>
       <Text selectable flexShrink={1} fontSize={12} color="$muted">
         {text}
       </Text>

@@ -44,7 +44,7 @@ export function ClaimContactFooter({ contact }: Readonly<{ contact: PaymentClaim
   const { t } = useTranslation();
   return (
     <YStack
-      gap={6}
+      gap={8}
       padding={12}
       borderRadius={16}
       backgroundColor="$soft"

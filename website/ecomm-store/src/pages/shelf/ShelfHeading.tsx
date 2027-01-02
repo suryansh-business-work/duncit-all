@@ -25,13 +25,13 @@ interface ShelfHeadingProps {
   homeCrumb?: boolean;
 }
 
-/** A shelf's title block: breadcrumbs, a banner when there is one, the name and blurb. */
+/** A shelf's title block: breadcrumbs, the name and blurb, and a banner where a collection has one. */
 export function ShelfHeading({ title, description, banner, crumbs = [], children, breadcrumbsOnly = false, homeCrumb = !breadcrumbsOnly }: Readonly<ShelfHeadingProps>) {
   const { t } = useStoreT();
   return (
     <Stack>
       {crumbs.length > 0 || homeCrumb ? (
-        <Breadcrumbs aria-label={t('ecommStore.shelf.breadcrumbs')} sx={{ fontSize: '0.9375rem', color: T.subtle, '& ol': { flexWrap: 'nowrap' }, '& li': { whiteSpace: 'nowrap' }, '& li:last-of-type': { minWidth: 0 } }}>
+        <Breadcrumbs aria-label={t('ecommStore.shelf.breadcrumbs')} sx={{ pt: breadcrumbsOnly ? 0 : { md: '12px' }, fontSize: '0.8125rem', color: T.subtle, '& ol': { flexWrap: 'nowrap' }, '& li': { whiteSpace: 'nowrap' }, '& li:last-of-type': { minWidth: 0 } }}>
           <Link component={RouterLink} to={paths.home} underline="hover">
             {t('ecommStore.nav.home')}
           </Link>
@@ -58,12 +58,12 @@ export function ShelfHeading({ title, description, banner, crumbs = [], children
 function ShelfTitle({ title, description, banner, children }: Readonly<Omit<ShelfHeadingProps, 'crumbs' | 'breadcrumbsOnly' | 'homeCrumb'>>) {
   const words = (
     <Stack sx={{ gap: '14px', minWidth: 0 }}>
-      <Typography variant="h1">{title}</Typography>
+      <Typography variant="h1" sx={{ fontSize: { md: '3.25rem' } }}>{title}</Typography>
       {description ? <Typography sx={{ color: T.muted, maxWidth: '44em', fontSize: { md: '1.125rem' } }}>{description}</Typography> : null}
     </Stack>
   );
   return (
-    <Stack sx={{ pt: '20px', gap: '18px' }}>
+    <Stack sx={{ pt: '12px', gap: '12px' }}>
       {banner ? (
         <Box
           sx={{

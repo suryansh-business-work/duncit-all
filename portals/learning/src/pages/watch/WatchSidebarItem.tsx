@@ -26,7 +26,7 @@ export default function WatchSidebarItem({ row, position, current, to }: Readonl
   return (
     <ListItem disablePadding data-current={current || undefined} sx={{ display: 'block' }}>
       <ListItemButton component={RouterLink} to={to} selected={current} aria-current={current ? 'true' : undefined} sx={{ gap: 1.5, alignItems: 'flex-start' }}>
-        <Typography variant="caption" sx={{ color: 'text.secondary', minWidth: (theme) => theme.spacing(2.5), pt: 0.25 }}>
+        <Typography variant="caption" sx={{ color: 'text.secondary', minWidth: (theme) => theme.spacing(2.5), pt: 0.5 }}>
           {position}
         </Typography>
         <Box component="img" src={row.thumbnail_url} alt="" loading="lazy" sx={{ width: (theme) => theme.spacing(12), aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: 1, bgcolor: 'action.hover', flexShrink: 0 }} />

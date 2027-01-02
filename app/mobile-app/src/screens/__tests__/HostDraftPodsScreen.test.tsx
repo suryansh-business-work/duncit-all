@@ -84,6 +84,9 @@ describe('HostDraftPodsScreen', () => {
     mockedDrafts.mockReturnValue(api());
     renderWithProviders(<HostDraftPodsScreen />);
     expect(screen.getByText('Untitled pod')).toBeOnTheScreen();
+    // One line per draft: the step, then when it was saved, if it says.
+    expect(screen.getByText(/^Step 1\/4 · What · .*2026/)).toBeOnTheScreen();
+    expect(screen.getByText(/^Step 3\/4 · [^·]+$/)).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('draft-continue-d1'));
     expect(mockNavigate).toHaveBeenCalledWith('CreatePod', { draftId: 'd1' });
   });

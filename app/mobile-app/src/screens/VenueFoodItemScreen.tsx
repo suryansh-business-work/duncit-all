@@ -2,12 +2,14 @@ import type { ReactNode } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { findFoodItem } from '@duncit/utils';
 
 import { FoodItemDetails } from '@/components/details/venue-food/FoodItemDetails';
 import { DuncitButton } from '@/components/DuncitButton';
 import { EmptyState } from '@/components/EmptyState';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { ScreenFooterProvider } from '@/components/ScreenFooter';
 import { useLoadingRegion } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
 import { useVenueDetails } from '@/hooks/useHostsVenues';
@@ -52,10 +54,14 @@ export function VenueFoodItemScreen() {
     body = (
       <RefreshScrollView
         flex={1}
-        contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}
+        contentContainerStyle={{
+          paddingTop: spacing.sm,
+          paddingHorizontal: spacing.screen,
+          gap: spacing.lg,
+          paddingBottom: spacing.xxl,
+        }}
       >
-        <FoodItemDetails venue={venue} item={item} />
-        {backToMenu}
+        <FoodItemDetails venue={venue} item={item} action={backToMenu} />
       </RefreshScrollView>
     );
   } else if (error && !venue) {
@@ -70,7 +76,7 @@ export function VenueFoodItemScreen() {
     );
   } else {
     body = (
-      <YStack flex={1} padding={16} gap={16}>
+      <YStack flex={1} paddingTop={spacing.sm} paddingHorizontal={spacing.screen} gap={spacing.lg}>
         <EmptyState
           testID="food-item-missing"
           icon="restaurant-menu"
@@ -83,7 +89,7 @@ export function VenueFoodItemScreen() {
 
   return (
     <StackScreen title={t('mweb.venueFood.item.title')} testID="food-item-screen">
-      {body}
+      <ScreenFooterProvider>{body}</ScreenFooterProvider>
     </StackScreen>
   );
 }

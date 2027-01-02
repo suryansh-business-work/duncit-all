@@ -264,6 +264,8 @@ export const VENUE_FOOD_OWNER_BUNDLE: NestedCatalogue = {
       orderingEnabled: 'Accept food orders from the venue QR',
       orderingEnabledHint: 'Guests scan your venue QR, order from the menu and pay online.',
       orderingIntro: 'Guests pay this Razorpay account directly. Duncit does not hold or settle this money.',
+      orderingOff: 'Orders from the venue QR are off',
+      orderingOn: 'Orders from the venue QR are on',
       orderingLockedHint: 'Pick a connected Razorpay account and keep at least one menu item available first.',
       orderingTitle: 'Online ordering & payments',
       photoAlt: 'Photo {n} of {name}',
@@ -309,6 +311,8 @@ export const VENUE_FOOD_OWNER_BUNDLE: NestedCatalogue = {
 
     // A cafe's tables and their per-table QR stickers.
     tables: {
+      countMany: '{count} tables',
+      countOne: '1 table',
       count: 'Number of tables',
       download: 'Download QR stickers',
       downloadFailed: 'We couldn’t make the stickers. Please try again.',

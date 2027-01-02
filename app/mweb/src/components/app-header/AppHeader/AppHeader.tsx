@@ -7,7 +7,7 @@ import HeaderHomeHero from '../HeaderHomeHero';
 import HeaderLeading from '../HeaderLeading';
 import HeaderQuickActions from '../HeaderQuickActions';
 import HeaderToast from '../HeaderToast';
-import HeaderVerifyEmail from '../HeaderVerifyEmail';
+import LocationAsk from '../LocationAsk';
 import LocationDialog from '../LocationDialog';
 import SuperCategoryTabs from '../SuperCategoryTabs';
 import { useComingSoonPage } from '../../city-launch/useComingSoonPage';
@@ -59,9 +59,6 @@ export default function AppHeader({
   const onHome = pathname === '/';
   // The cart holds products from every super category — nothing to narrow.
   const onCart = pathname === '/cart';
-  // The Pod Shop is platform-wide too, and it ships to an address rather than
-  // a city: its header shows "Deliver to" in place of the city pill.
-  const onShop = pathname === '/shop';
   const isUserStudio = effectiveStudio === 'USER';
   // A "Coming soon" city has nothing for the switch to narrow until it
   // launches, and its waitlist hero speaks for Home — no greeting either.
@@ -117,7 +114,10 @@ export default function AppHeader({
       sx={{ bgcolor: 'background.default', backgroundImage: 'none', border: 0 }}
     >
       {!minimal && (
-        <LocationDialog {...loc.dialog} locations={locations} activeLocationIds={staticData?.activePodLocationIds ?? []} />
+        <>
+          <LocationDialog {...loc.dialog} locations={locations} activeLocationIds={staticData?.activePodLocationIds ?? []} />
+          <LocationAsk {...loc.ask} />
+        </>
       )}
       {homeHero ? (
         <HeaderHomeHero
@@ -139,8 +139,6 @@ export default function AppHeader({
           selectedZoneName={selectedZoneName}
           placeReady={placeReady}
           onOpenLocation={loc.openLocationPicker}
-          deliveryAddress={onShop}
-          signedIn={!!me}
           hideLocation={isCreatePodRoute(pathname)}
         />
 
@@ -167,11 +165,7 @@ export default function AppHeader({
         />
       )}
 
-      {!minimal && me?.email && me.is_email_verified === false && (
-        <HeaderVerifyEmail onOpen={() => navigate('/profile?verifyEmail=1')} />
-      )}
-
-      {!minimal && !comingSoon && !onCart && !onShop && (
+      {!minimal && !comingSoon && !onCart && (
         <SuperCategoryTabs
           loading={staticLoading}
           superCats={superCats}

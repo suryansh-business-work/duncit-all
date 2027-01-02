@@ -32,7 +32,7 @@ function Fact({ label, value }: Readonly<{ label: string; value: string }>) {
       <Text fontSize={14} color="$muted">
         {label}
       </Text>
-      <Text fontSize={14} fontWeight="700" color="$color">
+      <Text flexShrink={1} textAlign="right" fontSize={14} fontWeight="700" color="$color">
         {value}
       </Text>
     </XStack>
@@ -68,12 +68,12 @@ export function AutoPodDetailsSheet({
       title={row.pod_title}
       subtitle={subtitle}
       closeLabel={labels.closeAria}
-      footer={<YStack gap={10}>{footer}</YStack>}
+      footer={<YStack gap={8}>{footer}</YStack>}
     >
-      <YStack gap={14}>
+      <YStack gap={12}>
         <ModeTag virtual={virtual} label={virtual ? labels.modeVirtual : labels.modePhysical} />
         <AutoPodTicksRow row={row} labels={labels} />
-        <YStack gap={6}>
+        <YStack gap={8}>
           <DetailLine
             icon="location-city"
             value={city ? labels.pinnedTo(city) : labels.unpinned}
@@ -89,7 +89,7 @@ export function AutoPodDetailsSheet({
         </YStack>
         {/* The template carries no price: until a host sets one the sheet says who will. */}
         {autoPodPriced(row) ? (
-          <YStack gap={6}>
+          <YStack gap={8}>
             <Fact label={labels.priceLabel} value={formatMoney(row.pod_amount)} />
             <Fact label={labels.spotsLabel} value={String(row.no_of_spots)} />
           </YStack>

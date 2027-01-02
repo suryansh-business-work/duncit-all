@@ -1,4 +1,5 @@
 import type { SxProps, Theme } from '@mui/material/styles';
+import { radii } from '@duncit/auth-tokens';
 
 /**
  * The reader's half of the rich-text editor: how authored HTML looks once it is
@@ -18,10 +19,10 @@ export const RICH_TEXT_BODY_SX: SxProps<Theme> = {
   // The editor inserts a picture as its OWN block, so the saved HTML has an
   // `<img>` as a direct child of the document rather than inside a paragraph.
   // Left inline it would sit on a text baseline with no space around it.
-  '& img': { borderRadius: 1, display: 'block', height: 'auto', maxWidth: '100%', my: 2 },
+  '& img': { borderRadius: `${radii.xs}px`, display: 'block', height: 'auto', maxWidth: '100%', my: 2 },
   '& a': { color: 'primary.main' },
   '& h1, & h2, & h3': { mt: 3, mb: 1.5, fontWeight: 700 },
-  '& p': { mb: 1.25, lineHeight: 1.7 },
+  '& p': { mb: 1.5, lineHeight: 1.7 },
   '& ul, & ol': { pl: 3, mb: 1.5 },
   '& blockquote': {
     borderLeft: 4,

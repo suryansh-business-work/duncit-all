@@ -64,7 +64,7 @@ export function NetworkFields({
   const { t } = useTranslation();
   const discovery = useLanCameraDiscovery();
   return (
-    <YStack gap={14}>
+    <YStack gap={12}>
       <CameraQrFill setValue={setValue} kind={kind} />
       {discovery.supported ? (
         <LanCameraSearch discovery={discovery} control={control} setValue={setValue} kind={kind} />

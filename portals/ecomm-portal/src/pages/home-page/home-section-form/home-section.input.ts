@@ -47,9 +47,9 @@ const itemsOf = (values: HomeSectionValues): HomeSectionValues['items'] => {
   return values.items.map((item) => ({ ...item, video_url: '', ...(phone ? {} : { mobile_image_url: '', dark_mobile_image_url: '' }) }));
 };
 
-/** A hand-picked slider sends its picks; a spotlight sends the one product it shows. */
+/** A hand-picked slider sends its picks; a spotlight or a pack chart sends the one product it shows. */
 const productsOf = (values: HomeSectionValues): string[] => {
-  if (values.kind === 'PRODUCT_FEATURE') return values.product_ids.slice(0, 1);
+  if (values.kind === 'PRODUCT_FEATURE' || values.kind === 'PACK_VALUE') return values.product_ids.slice(0, 1);
   return values.kind === 'PRODUCT_SLIDER' && values.product_source === 'MANUAL' ? values.product_ids : [];
 };
 

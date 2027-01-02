@@ -3,6 +3,7 @@ import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { Camera, type CameraViewProps } from 'react-native-vision-camera';
 import { MaterialIcons } from '@expo/vector-icons';
 import { YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import type { Track } from '@duncit/venue-vision';
 
@@ -48,7 +49,7 @@ export function CameraPreview({
       style={{
         width: '100%',
         aspectRatio: PREVIEW_ASPECT,
-        borderRadius: 16,
+        borderRadius: radii.xs,
         overflow: 'hidden',
         backgroundColor: soft,
       }}

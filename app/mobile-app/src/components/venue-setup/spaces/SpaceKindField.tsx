@@ -28,7 +28,7 @@ export function SpaceKindField({ control, kinds }: Readonly<Props>) {
   };
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <FieldLabel label={label} required testID="space-kind" />
       <SelectTrigger
         testID="space-kind"
@@ -45,7 +45,7 @@ export function SpaceKindField({ control, kinds }: Readonly<Props>) {
           testID="space-kind-options"
           role="radiogroup"
           aria-label={label}
-          paddingHorizontal={14}
+          paddingHorizontal={12}
           borderRadius={14}
           borderWidth={1}
           borderColor="$borderColor"

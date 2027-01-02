@@ -35,7 +35,7 @@ export const isCompanionApp = (app: AppBuildApp | null | undefined): app is Comp
   Boolean(app) && app !== 'DUNCIT';
 
 /** The app's bundle ID from the APP_STORE_CONNECT env entry, refused when missing or another app's. */
-async function companionBundleId(app: CompanionApp): Promise<string> {
+export async function companionBundleId(app: CompanionApp): Promise<string> {
   const { name } = MOBILE_APPS[app];
   const id = await configuredIdentifier(app, 'IOS');
   if (!id) {

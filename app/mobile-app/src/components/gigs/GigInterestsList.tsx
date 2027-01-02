@@ -15,7 +15,7 @@ function InterestCard({ row }: Readonly<{ row: GigInterest }>) {
   const { contact } = row;
   const testID = `gig-interest-${row.id}`;
   return (
-    <SurfaceCard gap={10} testID={testID}>
+    <SurfaceCard gap={8} testID={testID}>
       <XStack gap={12} alignItems="center">
         <XStack
           width={44}

@@ -24,7 +24,7 @@ export function StartCategoryGrid({ categories, categoryIcons, onPick }: Readonl
         const key = hostCategoryKeyOf(category);
         const name = categoryTileName(category);
         return (
-          <YStack key={key} width="33.33%" padding={5}>
+          <YStack key={key} width="33.33%" padding={4}>
             <YStack
               testID={`create-pod-start-category-${key}`}
               role="button"
@@ -32,10 +32,10 @@ export function StartCategoryGrid({ categories, categoryIcons, onPick }: Readonl
               aria-label={name}
               onPress={() => onPick(key)}
               alignItems="center"
-              gap={8}
-              minHeight={104}
-              paddingHorizontal={8}
-              paddingVertical={12}
+              gap={4}
+              minHeight={88}
+              paddingHorizontal={4}
+              paddingVertical={8}
               borderRadius={20}
               borderWidth={1}
               borderColor="$cardBorder"

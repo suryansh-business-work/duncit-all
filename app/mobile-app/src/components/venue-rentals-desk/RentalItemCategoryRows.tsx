@@ -32,7 +32,7 @@ export function RentalItemCategoryRows({ control, index, max }: Readonly<Props>)
   const rowError = (row: number) => errors.items?.[index]?.categories?.[row]?.sub_id?.message;
 
   return (
-    <YStack gap={10} testID={`rental-item-${index}-categories`}>
+    <YStack gap={8} testID={`rental-item-${index}-categories`}>
       <YStack gap={2}>
         <Text fontSize={13.5} fontWeight="700" color="$color">
           {t('venueRentals.items.categories')}
@@ -45,7 +45,7 @@ export function RentalItemCategoryRows({ control, index, max }: Readonly<Props>)
         return (
           <YStack
             key={field.id}
-            gap={6}
+            gap={8}
             role="group"
             aria-label={t('venueRentals.items.categoryRow', { vars: { n: row + 1 } })}
           >

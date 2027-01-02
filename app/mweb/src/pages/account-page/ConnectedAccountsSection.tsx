@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
 import { Alert, Card, CardContent, Divider, Snackbar, Stack, Typography } from '@mui/material';
+import { useHeldValue } from '@duncit/ui';
 import ConfirmDialog from '../../components/ConfirmDialog';
 import GoogleSignInButton from '../../components/GoogleSignInButton';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -37,6 +38,7 @@ export default function ConnectedAccountsSection() {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const shownToast = useHeldValue(toast);
 
   const accounts = data?.myConnectedAccounts;
   const google = accounts?.google ?? null;
@@ -143,7 +145,7 @@ export default function ConnectedAccountsSection() {
         anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
       >
         <Alert data-testid="connected-toast-alert" severity="success" variant="filled" onClose={() => setToast(null)}>
-          {toast}
+          {shownToast}
         </Alert>
       </Snackbar>
     </Card>

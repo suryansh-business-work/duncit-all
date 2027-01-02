@@ -52,7 +52,7 @@ export function OptOutReasonCard({ state }: Readonly<{ state: OptOutReasonState 
             aria-disabled={state.busy}
             tabIndex={0}
             height={44}
-            paddingHorizontal={14}
+            paddingHorizontal={12}
             alignItems="center"
             borderRadius={999}
             backgroundColor="$soft"

@@ -1,5 +1,8 @@
+import { Animated } from 'react-native';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react-native';
+import { motion, radii } from '@duncit/auth-tokens';
 
+import { AppImage } from '@/components/AppImage';
 import { PartnerAvatar } from '@/components/pod-requests/PartnerAvatar';
 import { PodRequestRow } from '@/components/pod-requests/PodRequestRow';
 import { PodRequestStatusChip } from '@/components/pod-requests/PodRequestStatusChip';
@@ -9,6 +12,7 @@ import { PartnerSide } from '@/generated/graphql/graphql';
 import { RespondPodPartnerRequestDocument } from '@/graphql/pod-requests';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { graphqlRequest } from '@/services/graphql.client';
+import { formatDate } from '@/utils/date-format';
 import { renderWithProviders } from '@/utils/test-utils';
 
 const mockNavigate = jest.fn();
@@ -79,6 +83,19 @@ describe('PartnerAvatar', () => {
     expect(JSON.stringify(toJSON())).toContain('https://cdn/a.jpg');
   });
 
+  it('cuts a venue photo at the photo corner and keeps a host’s photo round', () => {
+    const corner = (kind: 'HOST' | 'VENUE') => {
+      const view = renderWithProviders(
+        <PartnerAvatar kind={kind} imageUrl="https://cdn/a.jpg" size={48} />,
+      );
+      const radius = view.UNSAFE_getByType(AppImage).props.style.borderRadius as number;
+      view.unmount();
+      return radius;
+    };
+    expect(corner('VENUE')).toBe(radii.xs);
+    expect(corner('HOST')).toBe(24);
+  });
+
   it('falls back to a venue or a person glyph', () => {
     const venueTree = renderWithProviders(<PartnerAvatar kind="VENUE" imageUrl="" size={48} />);
     expect(JSON.stringify(venueTree.toJSON())).not.toContain('uri');
@@ -129,6 +146,9 @@ describe('PodRequestRow', () => {
     expect(within(row).getByText('Hall')).toBeOnTheScreen();
     expect(within(row).getByText('Sports · Bandra · Mumbai')).toBeOnTheScreen();
     expect(within(row).getByText('Sunday?')).toBeOnTheScreen();
+    expect(screen.getByTestId('pod-request-date-r1')).toHaveTextContent(
+      formatDate('2030-01-01T00:00:00.000Z'),
+    );
     expect(screen.getByTestId('pod-request-status-r1')).toHaveTextContent('Accepted');
     fireEvent.press(screen.getByLabelText('Hall'));
     expect(mockNavigate).toHaveBeenCalledWith('PodRequestDetail', { id: 'r1' });
@@ -167,6 +187,12 @@ describe('PodRequestsSection', () => {
     await waitFor(() => expect(screen.getByTestId('pod-requests-incoming')).toBeOnTheScreen());
 
     expect(screen.getByTestId('pod-requests-title')).toHaveTextContent('Pod Requests from Venues');
+    // The tabs come first, over the group of received requests.
+    const drawn = JSON.stringify(screen.toJSON());
+    expect(drawn.indexOf('pod-requests-tab-requests')).toBeLessThan(
+      drawn.indexOf('pod-requests-title'),
+    );
+    expect(screen.UNSAFE_getByProps({ name: 'search' })).toBeTruthy();
     expect(screen.getByTestId('pod-requests-tab-accepted')).toHaveTextContent(
       'Venue Accepted Requests',
     );
@@ -183,6 +209,23 @@ describe('PodRequestsSection', () => {
 
     fireEvent.press(screen.getByTestId('pod-requests-search'));
     expect(mockNavigate).toHaveBeenCalledWith('NearbyVenues');
+  });
+
+  it('draws one card per request, each rising in turn', async () => {
+    mockRequest.mockResolvedValue(
+      list([req('in1', 'VENUE_TO_HOST', 'REQUESTED'), req('in2', 'VENUE_TO_HOST', 'REQUESTED')]),
+    );
+    const timing = jest.spyOn(Animated, 'timing');
+    renderWithProviders(<PodRequestsSection side={PartnerSide.Host} />);
+    const card = await screen.findByTestId('pod-requests-incoming');
+    expect(within(card).getByTestId('pod-request-row-in1')).toBeOnTheScreen();
+    expect(within(card).getByTestId('pod-request-row-in2')).toBeOnTheScreen();
+    const delays = timing.mock.calls
+      .map(([, config]) => config)
+      .filter((config) => config.duration === motion.base && config.useNativeDriver)
+      .map((config) => config.delay);
+    expect(delays).toEqual([0, motion.stagger]);
+    timing.mockRestore();
   });
 
   it('accepting a request moves the viewer to the accepted tab', async () => {

@@ -3,7 +3,13 @@ import { clearShareLinkCache } from '@duncit/utils';
 
 import { graphqlRequest } from '@/services/graphql.client';
 import { POD_WEB_BASE } from '@/utils/pod-format';
-import { buildPostUrl, buildProfileUrl, sharePost, shareProfile } from '@/utils/share';
+import {
+  buildPostUrl,
+  buildProfileUrl,
+  sharePost,
+  shareProduct,
+  shareProfile,
+} from '@/utils/share';
 
 jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn() }));
 
@@ -84,5 +90,23 @@ describe('shareProfile', () => {
   it('swallows a cancelled share', async () => {
     shareSpy.mockRejectedValue(new Error('cancelled'));
     await expect(shareProfile('u2', 'X')).resolves.toBeUndefined();
+  });
+});
+
+describe('shareProduct', () => {
+  it("shares the product page's web address under its name", async () => {
+    shareSpy.mockResolvedValue({ action: 'sharedAction' } as never);
+    await shareProduct('p9', 'Yoga Mat');
+    const url = `${POD_WEB_BASE}/product/p9`;
+    expect(shareSpy).toHaveBeenCalledWith({
+      message: `Yoga Mat\n${url}`,
+      url,
+      title: 'Yoga Mat',
+    });
+  });
+
+  it('stays quiet when the share sheet is dismissed', async () => {
+    shareSpy.mockRejectedValue(new Error('dismissed'));
+    await expect(shareProduct('p9', 'Yoga Mat')).resolves.toBeUndefined();
   });
 });

@@ -5,6 +5,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { type Translate } from '@/i18n/fallback';
+import { radii } from '@duncit/auth-tokens';
 import {
   podProductBlurb,
   podProductImage,
@@ -40,7 +41,7 @@ function ProductThumb({ image, muted }: Readonly<{ image: string | null; muted: 
     <YStack
       width={64}
       height={64}
-      borderRadius={12}
+      borderRadius={radii.xs}
       overflow="hidden"
       backgroundColor="$soft"
       alignItems="center"

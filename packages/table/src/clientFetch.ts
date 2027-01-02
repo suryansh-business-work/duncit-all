@@ -1,4 +1,4 @@
-import { queryTableRows } from '@duncit/utils';
+import { queryTableRows, readTableField } from '@duncit/utils';
 import type { DuncitColumn, DuncitColumnType, TableFetch } from './types';
 
 /**
@@ -11,8 +11,8 @@ import type { DuncitColumn, DuncitColumnType, TableFetch } from './types';
  * semantics the server bridge has. Three portals had grown their own copy of
  * it (rule 40).
  *
- * Filters and sort read `row[field]` (a dotted path reaches nested values) and
- * compare it the way the column's `type` says: numbers numerically, dates
+ * Filters and sort read `row[field]` (a dotted path reaches nested values), or
+ * the column's `sortValue` when it declares one, and compare it the way the column's `type` says: numbers numerically, dates
  * chronologically, text case-insensitively. The comparing itself is
  * `queryTableRows` (@duncit/utils), shared with the Duncit CRM app.
  */
@@ -22,12 +22,19 @@ function typeOf<T>(columns: ReadonlyArray<DuncitColumn<T>>, field: string): Dunc
   return columns.find((column) => column.field === field)?.type ?? 'text';
 }
 
+/** What a row holds for a field: the column's `sortValue` when it has one, otherwise `row[field]`. */
+function valueOf<T>(columns: ReadonlyArray<DuncitColumn<T>>, row: T, field: string): unknown {
+  const read = columns.find((column) => column.field === field)?.sortValue;
+  return read ? read(row) : readTableField(row, field);
+}
+
 /**
  * A `TableFetch` over rows that are already here.
  *
  * @param rows      the full list, in the order it should appear unsorted
  * @param searchOf  the text one row is matched against, case-insensitively
- * @param columns   the table's columns — their types decide how filters and sort compare
+ * @param columns   the table's columns — their types decide how filters and sort compare,
+ *                  and their `sortValue` what a computed column compares
  */
 export function clientTableFetch<T>(
   rows: readonly T[],
@@ -35,7 +42,13 @@ export function clientTableFetch<T>(
   columns: ReadonlyArray<DuncitColumn<T>>,
 ): TableFetch<T> {
   return (q) => {
-    const ordered = queryTableRows(rows, q, searchOf, (field) => typeOf(columns, field));
+    const ordered = queryTableRows(
+      rows,
+      q,
+      searchOf,
+      (field) => typeOf(columns, field),
+      (row, field) => valueOf(columns, row, field),
+    );
     const start = (q.page - 1) * q.pageSize;
     return Promise.resolve({
       rows: ordered.slice(start, start + q.pageSize),

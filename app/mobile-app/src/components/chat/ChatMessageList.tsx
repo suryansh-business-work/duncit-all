@@ -3,6 +3,7 @@ import type { ScrollView } from 'react-native';
 import { Text, YStack } from 'tamagui';
 import { chatGroupEdges, type ChatGroupEdges } from '@duncit/utils';
 
+import { PageRise } from '@/animations/PageRise';
 import { ChatDayPill } from '@/components/chat/ChatDayPill';
 import { ChatEntrance } from '@/components/chat/ChatEntrance';
 import { ChatHistoryTop } from '@/components/chat/ChatHistoryTop';
@@ -73,63 +74,72 @@ export function ChatMessageList<M extends ChatMessage>({
   if (isLoading && messages.length === 0) {
     return <ListSkeleton testID="chat-room-loading" count={5} />;
   }
+  // The log arrives once; a new line never replays it. The composer under it stays still.
   return (
-    <RefreshScrollView
-      ref={listRef}
-      testID="chat-room-list"
-      style={{ flex: 1 }}
-      contentContainerStyle={{ paddingVertical: 12, gap: 3 }}
-      onScroll={history.onScroll}
-      scrollEventThrottle={64}
-      maintainVisibleContentPosition={KEEP_POSITION}
-    >
-      <ChatHistoryTop
-        testIDPrefix="chat-room"
-        loading={history.loadingOlder}
-        failed={history.olderFailed}
-        hasOlder={history.hasOlder}
-        onLoadOlder={() => fireAndForget(history.loadOlder())}
-      />
-      {messages.length === 0 ? (
-        <Text
-          testID="chat-room-empty"
-          role="status"
-          textAlign="center"
-          color="$muted"
-          paddingVertical={40}
-        >
-          {emptyText ?? t('mweb.chat.noMessagesYet')}
-        </Text>
-      ) : (
-        messages.map((message, index) => {
-          const edges = chatGroupEdges(messages, index, startsDay);
-          const line = renderMessage?.(message, edges) ?? (
-            <ChatMessageBubble
-              message={message}
-              mine={message.user_id === meId}
-              edges={edges}
-              onReact={message.deleted || !onOpenActions ? undefined : () => onOpenActions(message)}
-              onReply={onReply}
-              onJumpTo={jumpTo}
-              onOpenProfile={onOpenProfile}
-            />
-          );
-          return (
-            <YStack
-              key={message.id}
-              testID={`chat-line-${message.id}`}
-              // A new run stands a little apart from the one before it.
-              paddingTop={edges.first ? 6 : 0}
-              onLayout={(e) => positions.current.set(message.id, e.nativeEvent.layout.y)}
-            >
-              {startsDay(index) ? (
-                <ChatDayPill iso={message.createdAt} timeZone={timeZone} />
-              ) : null}
-              {isFresh(message.createdAt) ? <ChatEntrance kind="rise">{line}</ChatEntrance> : line}
-            </YStack>
-          );
-        })
-      )}
-    </RefreshScrollView>
+    <PageRise>
+      <RefreshScrollView
+        ref={listRef}
+        testID="chat-room-list"
+        style={{ flex: 1 }}
+        contentContainerStyle={{ paddingVertical: 12, gap: 4 }}
+        onScroll={history.onScroll}
+        scrollEventThrottle={64}
+        maintainVisibleContentPosition={KEEP_POSITION}
+      >
+        <ChatHistoryTop
+          testIDPrefix="chat-room"
+          loading={history.loadingOlder}
+          failed={history.olderFailed}
+          hasOlder={history.hasOlder}
+          onLoadOlder={() => fireAndForget(history.loadOlder())}
+        />
+        {messages.length === 0 ? (
+          <Text
+            testID="chat-room-empty"
+            role="status"
+            textAlign="center"
+            color="$muted"
+            paddingVertical={40}
+          >
+            {emptyText ?? t('mweb.chat.noMessagesYet')}
+          </Text>
+        ) : (
+          messages.map((message, index) => {
+            const edges = chatGroupEdges(messages, index, startsDay);
+            const line = renderMessage?.(message, edges) ?? (
+              <ChatMessageBubble
+                message={message}
+                mine={message.user_id === meId}
+                edges={edges}
+                onReact={
+                  message.deleted || !onOpenActions ? undefined : () => onOpenActions(message)
+                }
+                onReply={onReply}
+                onJumpTo={jumpTo}
+                onOpenProfile={onOpenProfile}
+              />
+            );
+            return (
+              <YStack
+                key={message.id}
+                testID={`chat-line-${message.id}`}
+                // A new run stands a little apart from the one before it.
+                paddingTop={edges.first ? 6 : 0}
+                onLayout={(e) => positions.current.set(message.id, e.nativeEvent.layout.y)}
+              >
+                {startsDay(index) ? (
+                  <ChatDayPill iso={message.createdAt} timeZone={timeZone} />
+                ) : null}
+                {isFresh(message.createdAt) ? (
+                  <ChatEntrance kind="rise">{line}</ChatEntrance>
+                ) : (
+                  line
+                )}
+              </YStack>
+            );
+          })
+        )}
+      </RefreshScrollView>
+    </PageRise>
   );
 }

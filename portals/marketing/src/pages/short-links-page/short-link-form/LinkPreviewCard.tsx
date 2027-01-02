@@ -30,7 +30,7 @@ function PreviewState({ card, ready, loading, error }: Readonly<Props>) {
           sx={{ width: 88, height: 88, objectFit: 'cover', borderRadius: 1, flexShrink: 0 }}
         />
       )}
-      <Stack spacing={0.25} sx={{ minWidth: 0 }}>
+      <Stack spacing={0.5} sx={{ minWidth: 0 }}>
         {card.site_name && (
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             {card.site_name}

@@ -78,7 +78,7 @@ export default function BrandDetailsRoute() {
   }
 
   return (
-    <Stack spacing={2.25} sx={{ width: '100%' }} data-testid="brand-details-page">
+    <Stack spacing={2} sx={{ width: '100%' }} data-testid="brand-details-page">
       {back}
       <BrandDetailsHeader brand={brand} />
       <DuncitTabs {...tabs} idPrefix={TAB_PREFIX} aria-label={t('partners.brandDetails.tabsLabel')} searchable={false} />

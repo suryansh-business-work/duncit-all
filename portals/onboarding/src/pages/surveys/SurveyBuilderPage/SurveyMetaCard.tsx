@@ -32,7 +32,7 @@ export default function SurveyMetaCard({
   const { t } = useTranslation();
   return (
     <Card variant="outlined"><CardContent>
-      <Stack spacing={1.75}>
+      <Stack spacing={2}>
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{
           alignItems: { sm: 'center' }
         }}>

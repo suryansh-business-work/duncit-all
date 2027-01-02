@@ -92,6 +92,12 @@ describe('AlertDialog - editing', () => {
     expect(input('analytics-alert-threshold').value).toBe('15');
   });
 
+  it('says what each of its two switches does', async () => {
+    await open(alert());
+    expect(shown(COPY['analytics.alerts.slackHint'])).toBe(true);
+    expect(shown(COPY['analytics.alerts.activeHint'])).toBe(true);
+  });
+
   it('sends the changed alert to the one being edited, says so, and closes', async () => {
     let sent: unknown = null;
     const updated: MockedResponse = {

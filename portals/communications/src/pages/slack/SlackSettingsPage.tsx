@@ -65,7 +65,8 @@ export default function SlackSettingsPage() {
   return (
     <Stack spacing={2} sx={{ height: '100%' }}>
       <Stack
-        direction="row"
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={1}
         sx={{
           alignItems: "flex-start",
           justifyContent: "space-between"

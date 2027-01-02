@@ -23,7 +23,7 @@ function SuggestedPriceRow({ price, payout, description, testId }: Readonly<RowP
         justifyContent: "space-between",
         alignItems: "flex-start",
         px: 1.5,
-        py: 1.125,
+        py: 1,
         borderTop: 1,
         borderColor: 'divider'
       }}>
@@ -79,7 +79,7 @@ export default function SuggestedPricesTable({ prices, symbol }: Readonly<Props>
         sx={{
           justifyContent: "space-between",
           px: 1.5,
-          py: 1.125,
+          py: 1,
           bgcolor: 'action.hover'
         }}>
         <Typography

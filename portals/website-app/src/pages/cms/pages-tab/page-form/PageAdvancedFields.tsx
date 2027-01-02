@@ -20,11 +20,12 @@ export default function PageAdvancedFields({ control, tokens }: Readonly<{ contr
       </AccordionSummary>
       <AccordionDetails>
         <Stack spacing={2}>
-          <RhfTextField control={control} name="seo_title" label={t('websiteApp.cms.pageForm.seoTitle')} slotProps={{ htmlInput: { maxLength: 160 } }} />
+          <RhfTextField control={control} name="seo_title" label={t('websiteApp.cms.pageForm.seoTitle')} hint={t('websiteApp.cms.pageForm.seoTitleHint')} slotProps={{ htmlInput: { maxLength: 160 } }} />
           <RhfTextField
             control={control}
             name="seo_description"
             label={t('websiteApp.cms.pageForm.seoDescription')}
+            hint={t('websiteApp.cms.pageForm.seoDescriptionHint')}
             multiline
             minRows={2}
             slotProps={{ htmlInput: { maxLength: 320 } }}
@@ -39,16 +40,16 @@ export default function PageAdvancedFields({ control, tokens }: Readonly<{ contr
                 folder="/website/cms"
                 label={t('websiteApp.cms.pageForm.seoImage')}
                 error={Boolean(fieldState.error)}
-                helperText={fieldState.error?.message}
+                helperText={fieldState.error?.message ?? t('websiteApp.cms.pageForm.seoImageHint')}
               />
             )}
           />
-          <RhfTextField control={control} name="canonical_url" label={t('websiteApp.cms.pageForm.canonical')} />
-          <RhfSwitch control={control} name="noindex" label={t('websiteApp.cms.pageForm.noindex')} />
+          <RhfTextField control={control} name="canonical_url" label={t('websiteApp.cms.pageForm.canonical')} hint={t('websiteApp.cms.pageForm.canonicalHint')} />
+          <RhfSwitch control={control} name="noindex" label={t('websiteApp.cms.pageForm.noindex')} hint={t('websiteApp.cms.pageForm.noindexHint')} />
           <SeoSharingFields control={control} />
-          <CodeField control={control} name="head_html" label={t('websiteApp.cms.pageForm.headHtml')} language="html" />
-          <CodeField control={control} name="custom_css" label={t('websiteApp.cms.pageForm.customCss')} language="scss" tokens={tokens} />
-          <CodeField control={control} name="custom_js" label={t('websiteApp.cms.pageForm.customJs')} language="javascript" />
+          <CodeField control={control} name="head_html" label={t('websiteApp.cms.pageForm.headHtml')} hint={t('websiteApp.cms.pageForm.headHtmlHint')} language="html" />
+          <CodeField control={control} name="custom_css" label={t('websiteApp.cms.pageForm.customCss')} hint={t('websiteApp.cms.pageForm.customCssHint')} language="scss" tokens={tokens} />
+          <CodeField control={control} name="custom_js" label={t('websiteApp.cms.pageForm.customJs')} hint={t('websiteApp.cms.pageForm.customJsHint')} language="javascript" />
         </Stack>
       </AccordionDetails>
     </Accordion>

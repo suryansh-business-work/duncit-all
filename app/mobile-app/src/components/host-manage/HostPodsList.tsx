@@ -1,5 +1,5 @@
 import { Spinner, YStack } from 'tamagui';
-import { coverImageUrl } from '@duncit/utils';
+import { coverImageUrl, ownVenueRowCopy } from '@duncit/utils';
 
 import { HostPodRow } from '@/components/host-manage/HostPodRow';
 import { EmptyLine } from '@/components/host-manage/HostRowParts';
@@ -56,27 +56,34 @@ export function HostPodsList({ pods, visible, isLoading, onOpen, onActions }: Re
       />
     );
   } else {
-    body = visible.map((pod) => (
-      <HostPodRow
-        key={pod.id}
-        id={pod.id}
-        title={pod.pod_title}
-        when={formatWhen(pod.pod_date_time)}
-        zoneName={pod.zone_name}
-        typeLabel={podTypeLabel(pod.pod_type)}
-        free={pod.pod_type === 'FREE'}
-        cover={coverImageUrl(pod.pod_images_and_videos)}
-        approval={venueOfferChip(
-          pod.venue_approval_status,
-          pod.venue_offer_status,
-          t('mweb.venueOffer.status.countered'),
-        )}
-        rejectedNote={isVenueRejected(pod.venue_approval_status) ? VENUE_REJECTED_NOTE : null}
-        onOpen={() => onOpen(pod)}
-        onActions={() => onActions(pod)}
-      />
-    ));
+    body = visible.map((pod) => {
+      // A pod at the host's own venue waits on Duncit, not on a venue.
+      const own = ownVenueRowCopy(pod, t);
+      const chip = venueOfferChip(
+        pod.venue_approval_status,
+        pod.venue_offer_status,
+        t('mweb.venueOffer.status.countered'),
+      );
+      return (
+        <HostPodRow
+          key={pod.id}
+          id={pod.id}
+          title={pod.pod_title}
+          when={formatWhen(pod.pod_date_time)}
+          zoneName={pod.zone_name}
+          typeLabel={podTypeLabel(pod.pod_type)}
+          free={pod.pod_type === 'FREE'}
+          cover={coverImageUrl(pod.pod_images_and_videos)}
+          approval={own && chip ? { ...chip, label: own.status } : chip}
+          rejectedNote={
+            isVenueRejected(pod.venue_approval_status) ? (own?.note ?? VENUE_REJECTED_NOTE) : null
+          }
+          onOpen={() => onOpen(pod)}
+          onActions={() => onActions(pod)}
+        />
+      );
+    });
   }
 
-  return <RowGroup>{body}</RowGroup>;
+  return <RowGroup rise>{body}</RowGroup>;
 }

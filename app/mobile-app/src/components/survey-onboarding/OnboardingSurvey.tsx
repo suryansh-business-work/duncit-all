@@ -5,6 +5,7 @@ import { Text, XStack, YStack } from 'tamagui';
 
 import { AppBackground } from '@/components/AppBackground';
 import { KeyboardScreen } from '@/components/KeyboardScreen';
+import { ScreenFooterProvider } from '@/components/ScreenFooter';
 import { useGoBack } from '@/hooks/useGoBack';
 import { PlaceholderScreen } from '@/components/PlaceholderScreen';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -109,58 +110,62 @@ export function OnboardingSurvey({ kind, title, subtitle, icon }: Readonly<Props
         {(flow.phase === 'survey' || flow.phase === 'meeting') && (
           <CategorySummaryBanner labels={flow.labels} onChange={flow.goToCategory} />
         )}
-        <KeyboardScreen flush>
-          {flow.phase === 'intro' && (
-            <IntroPhase
-              html={flow.introHtml}
-              loading={flow.introLoading}
-              onContinue={flow.startCategory}
-              footer={footer}
-            />
-          )}
-          {flow.phase === 'category' && (
-            <CategoryPhase
-              busy={flow.busy}
-              error={flow.error}
-              onContinue={flow.chooseCategory}
-              initialScope={flow.scope}
-              footer={footer}
-            />
-          )}
-          {flow.phase === 'survey' && flow.survey && (
-            <SurveyPhase
-              survey={flow.survey}
-              answer={flow.answer}
-              busy={flow.busy}
-              error={flow.error}
-              onSubmit={flow.submitSurvey}
-              footer={footer}
-            />
-          )}
-          {flow.phase === 'meeting' && (
-            <MeetingPhase
-              survey={flow.survey}
-              answer={flow.answer}
-              slots={flow.slots}
-              slotsLoading={flow.slotsLoading}
-              selectedSlot={flow.selectedSlot}
-              setSelectedSlot={flow.setSelectedSlot}
-              name={flow.name}
-              setName={flow.setName}
-              lockName={flow.lockName}
-              ext={flow.ext}
-              setExt={flow.setExt}
-              phone={flow.phone}
-              setPhone={flow.setPhone}
-              lockPhone={flow.lockPhone}
-              notes={flow.notes}
-              setNotes={flow.setNotes}
-              busy={flow.busy}
-              error={flow.error}
-              onSubmit={flow.submitMeeting}
-              footer={footer}
-            />
-          )}
+        <KeyboardScreen flush rise>
+          {/* Each step pins its actions under its own scroll. */}
+          <ScreenFooterProvider>
+            {flow.phase === 'intro' && (
+              <IntroPhase
+                html={flow.introHtml}
+                loading={flow.introLoading}
+                onContinue={flow.startCategory}
+                footer={footer}
+              />
+            )}
+            {flow.phase === 'category' && (
+              <CategoryPhase
+                busy={flow.busy}
+                error={flow.error}
+                onContinue={flow.chooseCategory}
+                initialScope={flow.scope}
+                footer={footer}
+              />
+            )}
+            {flow.phase === 'survey' && flow.survey && (
+              <SurveyPhase
+                survey={flow.survey}
+                answer={flow.answer}
+                busy={flow.busy}
+                error={flow.error}
+                onSubmit={flow.submitSurvey}
+                footer={footer}
+              />
+            )}
+            {flow.phase === 'meeting' && (
+              <MeetingPhase
+                survey={flow.survey}
+                answer={flow.answer}
+                slots={flow.slots}
+                slotsLoading={flow.slotsLoading}
+                selectedSlot={flow.selectedSlot}
+                setSelectedSlot={flow.setSelectedSlot}
+                name={flow.name}
+                setName={flow.setName}
+                lockName={flow.lockName}
+                ext={flow.ext}
+                setExt={flow.setExt}
+                phone={flow.phone}
+                setPhone={flow.setPhone}
+                lockPhone={flow.lockPhone}
+                notes={flow.notes}
+                setNotes={flow.setNotes}
+                busy={flow.busy}
+                error={flow.error}
+                onSubmit={flow.submitMeeting}
+                onBack={flow.stepBack}
+                footer={footer}
+              />
+            )}
+          </ScreenFooterProvider>
         </KeyboardScreen>
       </SafeAreaView>
     </YStack>

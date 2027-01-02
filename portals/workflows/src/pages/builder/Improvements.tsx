@@ -36,8 +36,8 @@ export default function Improvements({ workflowId, rows, onChanged }: Readonly<P
       </Stack>
       {rows.length ? null : <Typography variant="body2">{t('workflows.insights.noImprovements')}</Typography>}
       {rows.map((row) => (
-        <Paper key={row.id} variant="outlined" sx={{ p: 1.25 }} data-testid="workflow-improvement">
-          <Stack spacing={0.75}>
+        <Paper key={row.id} variant="outlined" sx={{ p: 1 }} data-testid="workflow-improvement">
+          <Stack spacing={1}>
             <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
               <Typography variant="body2" sx={{ fontWeight: 600 }}>
                 {row.title}

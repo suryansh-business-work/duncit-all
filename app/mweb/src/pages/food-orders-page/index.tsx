@@ -35,7 +35,7 @@ export default function FoodOrdersPage() {
   useEntityPageMeta(t('mweb.venueFood.myOrders.title'));
 
   return (
-    <Stack spacing={2.5} sx={{ py: 0.5, pb: 4 }} data-testid="food-orders-screen">
+    <Stack spacing={3} sx={{ pb: 4 }} data-testid="food-orders-screen">
       <PageHeader testId="food-orders-header" title={t('mweb.venueFood.myOrders.title')} />
       {!signedIn && (
         <Alert severity="info" data-testid="food-orders-sign-in">

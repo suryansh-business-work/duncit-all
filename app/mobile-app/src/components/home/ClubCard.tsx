@@ -2,6 +2,7 @@ import { useWindowDimensions } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { coverImageUrl, POD_COVER_RATIO } from '@duncit/utils';
 
@@ -14,6 +15,7 @@ import type { HomeClub, HomePod } from '@/hooks/useHomeFeed';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { clubMetaText } from '@/utils/club-format';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   club: HomeClub;
@@ -45,7 +47,7 @@ export function ClubCard({
   const verified = club.is_verified ? t('mweb.explore.verifiedClub') : '';
 
   return (
-    <SurfaceCard padding={0} borderWidth={0} overflow="hidden">
+    <SurfaceCard borderRadius={radii.xs} padding={0} borderWidth={0} overflow="hidden">
       <PressScale
         testID={`club-card-${club.club_id}`}
         accessibilityLabel={[club.club_name, verified, meta].filter(Boolean).join(', ')}
@@ -71,7 +73,7 @@ export function ClubCard({
           ) : null}
         </YStack>
         <YStack gap={4} padding={16}>
-          <XStack gap={6} alignItems="center">
+          <XStack gap={8} alignItems="center">
             <Text
               flexShrink={1}
               fontSize={18}
@@ -107,6 +109,7 @@ export function ClubCard({
             <ClubPodRow pod={nextPod} hideThumb onPress={() => onOpenPod?.(nextPod)} />
           </YStack>
           <XStack
+            hitSlop={hitSlopFor(20)}
             testID={`club-card-${club.club_id}-pods`}
             role="button"
             aria-label={`${club.club_name}, ${count}`}

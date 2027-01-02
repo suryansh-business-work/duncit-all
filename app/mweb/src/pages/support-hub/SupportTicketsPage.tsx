@@ -8,6 +8,7 @@ import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import { useUserInfo } from '../../user-info/useUserInfo';
 import SupportForm, { type SupportFormValues } from '../../forms/support.form';
 import SupportShell from './SupportShell';
+import { PINNED_BAR_ROOM } from '../../components/PinnedBottomBar';
 import MyTicketsList from '../support-tickets/MyTicketsList';
 import { CREATE_TICKET } from '../support-tickets/queries';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -93,7 +94,7 @@ export default function SupportTicketsPage() {
 
   return (
     <SupportShell title={t('mweb.common.createSupportTickets')} backTo="/support">
-      <Stack data-testid="support-tickets-page" spacing={2}>
+      <Stack data-testid="support-tickets-page" spacing={2} sx={{ pb: ticketOpenOn ? PINNED_BAR_ROOM : 0 }}>
         <Paper data-testid="tickets-help-banner" sx={{ ...SURFACE_SX, p: 2 }}>
           <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
             <Box sx={ICON_DISC_SX}>

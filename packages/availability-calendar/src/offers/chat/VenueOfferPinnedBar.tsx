@@ -42,7 +42,7 @@ export default function VenueOfferPinnedBar({ offer, side }: Readonly<Props>) {
       role="status"
       aria-label={t('availability.offers.pin.title')}
       data-testid="venue-offer-pin"
-      sx={{ position: 'sticky', top: 0, zIndex: 1, px: { xs: 1.25, sm: 2 }, py: 1, borderBottom: 1, borderColor: 'divider' }}
+      sx={{ position: 'sticky', top: 0, zIndex: 1, px: { xs: 1.5, sm: 2 }, py: 1, borderBottom: 1, borderColor: 'divider' }}
     >
       <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
         <PushPinOutlinedIcon fontSize="small" color="primary" aria-hidden />
@@ -59,7 +59,7 @@ export default function VenueOfferPinnedBar({ offer, side }: Readonly<Props>) {
         )}
       </Stack>
       {pin.open && countersLine && (
-        <Typography variant="caption" component="p" sx={{ color: 'text.secondary', fontWeight: 700, m: 0, mt: 0.25 }} data-testid="venue-offer-pin-counters">
+        <Typography variant="caption" component="p" sx={{ color: 'text.secondary', fontWeight: 700, m: 0, mt: 0.5 }} data-testid="venue-offer-pin-counters">
           {countersLine}
         </Typography>
       )}

@@ -46,13 +46,15 @@ export default function HeaderLocationRow({
       sx={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: 0.75,
+        gap: 1,
         flex: '0 1 auto',
         height: 40,
         minHeight: 40,
         minWidth: 0,
         maxWidth: '100%',
         px: flat ? 0 : 1.5,
+        // The pin glyph has air inside its box: pull it back so its ink sits on the gutter.
+        ml: flat ? -0.5 : 0,
         boxSizing: 'border-box',
         borderRadius: 999,
         cursor: 'pointer',

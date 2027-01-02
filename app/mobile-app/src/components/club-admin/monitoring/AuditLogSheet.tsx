@@ -65,7 +65,7 @@ export function AuditLogSheet({ log, when, onClose }: Readonly<Props>) {
       footer={footer}
     >
       {log ? (
-        <YStack gap={10}>
+        <YStack gap={8}>
           <DetailLine label={t('clubAdmin.monitoring.when')} value={when} />
           <DetailLine
             label={t('clubAdmin.monitoring.actor')}

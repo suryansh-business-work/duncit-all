@@ -24,7 +24,9 @@ vi.mock('@apollo/client/react', async (io) => {
   };
 });
 vi.mock('@duncit/table', () => ({ useApolloTableFetch: () => vi.fn() }));
-vi.mock('@duncit/ui', () => ({
+vi.mock('@duncit/ui', async (importOriginal) => ({
+  // The page headers are the real PageHeader: its title and actions are this page's own.
+  ...(await importOriginal<typeof import('@duncit/ui')>()),
   StatCard: (p: { label: string; value: string }) => (
     <div>
       {p.label}:{p.value}

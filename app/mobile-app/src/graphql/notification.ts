@@ -43,10 +43,22 @@ export const MobileMarkAllNotificationsReadDocument = gql(`
   }
 `);
 
-/** Register/rebind this device's Expo push token to the signed-in user (BUG-C). */
+/** Register/rebind this device's push tokens to the signed-in user (BUG-C). */
 export const MobileSaveExpoPushTokenDocument = gql(`
-  mutation MobileSaveExpoPushToken($token: String!, $platform: String) {
-    saveExpoPushToken(token: $token, platform: $platform)
+  mutation MobileSaveExpoPushToken(
+    $token: String!
+    $platform: String
+    $countdown: Boolean
+    $deviceToken: String
+    $liveStartToken: String
+  ) {
+    saveExpoPushToken(
+      token: $token
+      platform: $platform
+      countdown: $countdown
+      deviceToken: $deviceToken
+      liveStartToken: $liveStartToken
+    )
   }
 `);
 

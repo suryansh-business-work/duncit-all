@@ -1,6 +1,8 @@
-import { Text, YStack } from 'tamagui';
+import { Text, XStack, YStack } from 'tamagui';
 import { venueTableStatusKey } from '@duncit/utils';
 
+import { SurfaceCard } from '@/components/SurfaceCard';
+import { TimelineDot } from '@/components/TimelineDot';
 import { VenueTableHistoryKind } from '@/generated/graphql/graphql';
 import { useDateFormat } from '@/hooks/useDateFormat';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -26,7 +28,7 @@ export function TableHistory({ history }: Readonly<{ history: TableDetail['histo
   const { formatDateTime } = useDateFormat();
   const text = useEntryText();
   return (
-    <YStack gap={10} testID="table-history">
+    <SurfaceCard gap={12} testID="table-history">
       <Text role="heading" fontSize={16} fontWeight="700" color="$color">
         {t('venueSmartFloor.history.heading')}
       </Text>
@@ -36,18 +38,21 @@ export function TableHistory({ history }: Readonly<{ history: TableDetail['histo
         </Text>
       ) : (
         history.map((entry, index) => (
-          <YStack key={`${entry.at}-${index}`} testID={`table-history-${index}`} gap={2}>
-            <Text fontSize={15} color="$color">
-              {text(entry)}
-            </Text>
-            <Text fontSize={13} color="$muted">
-              {t('venueSmartFloor.history.by', {
-                vars: { who: entry.actor_label, when: formatDateTime(entry.at) },
-              })}
-            </Text>
-          </YStack>
+          <XStack key={`${entry.at}-${index}`} testID={`table-history-${index}`} gap={12}>
+            <TimelineDot testID={`table-history-dot-${index}`} />
+            <YStack flex={1} gap={2}>
+              <Text fontSize={14} fontWeight="600" color="$color">
+                {text(entry)}
+              </Text>
+              <Text fontSize={12} color="$muted">
+                {t('venueSmartFloor.history.by', {
+                  vars: { who: entry.actor_label, when: formatDateTime(entry.at) },
+                })}
+              </Text>
+            </YStack>
+          </XStack>
         ))
       )}
-    </YStack>
+    </SurfaceCard>
   );
 }

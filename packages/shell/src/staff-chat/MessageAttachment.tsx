@@ -158,7 +158,7 @@ export default function MessageAttachment({ message }: Readonly<Props>) {
       sx={{
         alignItems: "center",
         mb: message.text ? 0.5 : 0,
-        p: 0.75,
+        p: 1,
         borderRadius: 1.5,
         border: 1,
         borderColor: 'divider',

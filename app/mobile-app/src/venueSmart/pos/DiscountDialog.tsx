@@ -82,7 +82,7 @@ export function DiscountDialog({ open, bill, write, onClose, onDone }: Readonly<
       busy={write.busy !== null}
       error={write.error}
     >
-      <YStack gap={14}>
+      <YStack gap={12}>
         <ChoiceChips
           testID="pos-discount-kind"
           label={t('venueSmartPos.discount.kind')}

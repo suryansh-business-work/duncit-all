@@ -1,4 +1,5 @@
 import { Box, Typography } from '@mui/material';
+import { spacing } from '@duncit/auth-tokens';
 import LogoutIcon from '@mui/icons-material/Logout';
 import { SURFACE_SX } from '../../../theme';
 import { useTranslation } from '../../../i18n/useTranslation';
@@ -12,7 +13,7 @@ interface DrawerFooterProps {
 export default function DrawerFooter({ onLogout }: Readonly<DrawerFooterProps>) {
   const { t } = useTranslation();
   return (
-    <Box sx={{ px: 2, pt: 0.5, pb: 1.5 }}>
+    <Box sx={{ px: `${spacing.screen}px`, pt: 0.5, pb: 1.5 }}>
       <Box sx={{ ...SURFACE_SX, overflow: 'hidden' }}>
         <MenuRow
           testId="sidebar-logout"

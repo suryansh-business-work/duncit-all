@@ -1186,6 +1186,8 @@ export const PORTAL_PAGES: readonly NavigationPage[] = [
     description: 'Create and run campaigns that lower or remove Duncit\'s charges on the next pods of chosen hosts and venues: name, description, discount, which charges, pods per member, start and end dates. Add hosts and venues by name, by group (all, new or existing hosts, all venues) or from a saved audience list, also while it runs; publish it (which emails and WhatsApps everyone on it), pause, resume or end it, see who was told, and send a message again.' },
   { surface: 'loyalty', path: '/commission-offers/pods', label: 'Pods on Offer', group: 'Commission Offers',
     description: 'Every pod created with a commission offer: the host or venue it came from, the discount, whether the pod is still to settle, settled or gave the offer back, the ticket money, what the host and venue earned and what Duncit did not.' },
+  { surface: 'loyalty', path: '/offer-notifications', label: 'Offer Notifications',
+    description: 'Send a timed coupon offer to members as a push notification with a countdown, and see the offers already sent: code, discount, audience, when each ends and how often it was used.' },
   { surface: 'loyalty', path: '/coupons', label: 'Coupons',
     description: 'Create, edit and delete global discount codes and per-pod offer codes that apply at the payment step; the codes of a single pod are also managed from that pod in Admin.' },
   { surface: 'loyalty', path: '/duncit-coin/settings', label: 'Coin Settings', group: 'Duncit Coin',

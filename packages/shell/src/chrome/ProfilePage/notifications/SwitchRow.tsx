@@ -29,9 +29,9 @@ export function SwitchRow({
 }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <Stack direction="row" spacing={1.5} data-testid={testId} sx={{ alignItems: 'center', py: 1.25 }}>
-      <Stack spacing={0.25} sx={{ flex: 1, minWidth: 0 }}>
-        <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
+    <Stack direction="row" spacing={1.5} data-testid={testId} sx={{ alignItems: 'center', py: 1.5 }}>
+      <Stack spacing={0.5} sx={{ flex: 1, minWidth: 0 }}>
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
           <Typography sx={{ fontWeight: 600 }}>{label}</Typography>
           {locked && lockedLabel && (
             <Chip size="small" icon={<LockOutlinedIcon fontSize="small" />} label={lockedLabel} />

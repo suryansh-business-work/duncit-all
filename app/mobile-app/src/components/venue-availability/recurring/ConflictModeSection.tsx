@@ -27,7 +27,7 @@ function ConflictOption({ mode, title, hint, selected, tint, onPress }: Readonly
       aria-checked={selected}
       onPress={() => onPress(mode)}
       alignItems="flex-start"
-      gap={10}
+      gap={8}
       pressStyle={PRESS_STYLE.control}
     >
       <MaterialIcons

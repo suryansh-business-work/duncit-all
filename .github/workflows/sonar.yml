@@ -101,11 +101,16 @@ jobs:
           - { name: server-6, filters: './server', shard: '6/16 14/16' }
           - { name: server-7, filters: './server', shard: '7/16 15/16' }
           - { name: server-8, filters: './server', shard: '8/16 16/16' }
-          - { name: mweb, filters: './app/mweb' }
+          # mWeb (18 minutes), CRM (21) and tech (21) took as long as the
+          # longest server runner, so each runs as two vitest shards.
+          - { name: mweb-1, filters: './app/mweb', shard: 1/2 }
+          - { name: mweb-2, filters: './app/mweb', shard: 2/2 }
           - { name: admin, filters: './portals/admin' }
-          - { name: crm, filters: './portals/crm' }
+          - { name: crm-1, filters: './portals/crm', shard: 1/2 }
+          - { name: crm-2, filters: './portals/crm', shard: 2/2 }
           - { name: partners-app, filters: './portals/partners-app' }
-          - { name: tech, filters: './portals/tech' }
+          - { name: tech-1, filters: './portals/tech', shard: 1/2 }
+          - { name: tech-2, filters: './portals/tech', shard: 2/2 }
           - { name: tests, filters: './portals/tests' }
           - { name: finance, filters: './portals/finance' }
           # 36 minutes in one run, so its test files run as two vitest shards.
@@ -115,24 +120,34 @@ jobs:
           - { name: products, filters: './portals/products' }
           # Everything else, grouped. Listed explicitly (not "./portals/**")
           # so a big portal is never accidentally run twice or squeezed in here.
-          # The small portals took 39-49 minutes as one group, so they are three
-          # groups; a new small portal goes into whichever group is shortest.
-          # The shared packages. `split` divides them between four runners by
-          # test-file count (50 minutes on one); every package is in exactly one
-          # part. `strict` makes a package's own suite and coverage thresholds
-          # fail the job: this is the ONLY place CI runs them (they were Shared
-          # Gates' `Package suites` jobs, which ran them a second time).
-          - { name: packages-1, filters: './packages/**', split: 1/4, strict: true }
-          - { name: packages-2, filters: './packages/**', split: 2/4, strict: true }
-          - { name: packages-3, filters: './packages/**', split: 3/4, strict: true }
-          - { name: packages-4, filters: './packages/**', split: 4/4, strict: true }
-          - { name: small-portals-1, filters: './portals/support ./portals/ads-portal ./portals/ai ./portals/challenge-portal ./portals/developers ./portals/employee ./portals/hr ./portals/legal ./portals/website-app ./portals/regional-club-admin' }
-          - { name: small-portals-2, filters: './portals/venues ./portals/clubs ./portals/club-admins ./portals/hosts ./portals/pods ./portals/communications ./portals/logs ./portals/analytics ./portals/ecomm-portal' }
-          - { name: small-portals-3, filters: './portals/localization ./portals/targets ./portals/mcp ./portals/loyalty ./portals/intel ./portals/uploads ./portals/workflows ./portals/agents ./portals/engagement ./portals/learning' }
+          # The small portals are balanced by measured suite time (about 13
+          # minutes a group; one of three groups took 34); a new small portal
+          # goes into whichever group is shortest.
+          # The shared packages. `split` divides them between five runners by
+          # test-file count (18 minutes was the longest of four); every package
+          # is in exactly one part. `strict` makes a package's own suite and
+          # coverage thresholds fail the job: this is the ONLY place CI runs
+          # them (they were Shared Gates' `Package suites` jobs, which ran them
+          # a second time).
+          - { name: packages-1, filters: './packages/**', split: 1/5, strict: true }
+          - { name: packages-2, filters: './packages/**', split: 2/5, strict: true }
+          - { name: packages-3, filters: './packages/**', split: 3/5, strict: true }
+          - { name: packages-4, filters: './packages/**', split: 4/5, strict: true }
+          - { name: packages-5, filters: './packages/**', split: 5/5, strict: true }
+          - { name: small-portals-1, filters: './portals/website-app ./portals/employee ./portals/ecomm-portal ./portals/developers ./portals/targets ./portals/agents ./portals/logs' }
+          - { name: small-portals-2, filters: './portals/ai ./portals/analytics ./portals/challenge-portal ./portals/ads-portal ./portals/workflows ./portals/clubs ./portals/club-admins ./portals/hosts ./portals/pods ./portals/localization' }
+          - { name: small-portals-3, filters: './portals/support ./portals/legal ./portals/learning ./portals/loyalty ./portals/regional-club-admin ./portals/venues' }
+          - { name: small-portals-4, filters: './portals/communications ./portals/hr ./portals/mcp ./portals/intel ./portals/uploads ./portals/engagement' }
           - { name: websites, filters: './website/**' }
           - { name: lite, filters: './lite' }
     steps:
+      # Everything but videos/: hundreds of MB of recordings no test reads.
       - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            /*
+            !/videos/
+          sparse-checkout-cone-mode: false
       # REUSE, don't re-run. The key is the git tree of the group's workspaces,
       # every @duncit/* package they reach, the root config and this pipeline
       # (scripts/ci-affected.mjs hash). Same key ⇒ byte-identical code ⇒ the same
@@ -261,7 +276,13 @@ jobs:
       cancel-in-progress: true
     runs-on: ubuntu-latest
     steps:
+      # Everything but videos/: hundreds of MB of recordings no test reads.
       - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            /*
+            !/videos/
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v5
         with:
           node-version: 24
@@ -290,7 +311,13 @@ jobs:
       group: coverage-${{ github.ref }}-mobile
       cancel-in-progress: true
     steps:
+      # Everything but videos/: hundreds of MB of recordings no test reads.
       - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            /*
+            !/videos/
+          sparse-checkout-cone-mode: false
       # Same reuse as the workspace groups. The app links @duncit/* packages and
       # its codegen reads the server's schema, so both trees are in the key.
       - name: Coverage key
@@ -420,7 +447,13 @@ jobs:
       group: coverage-${{ github.ref }}-crm-app
       cancel-in-progress: true
     steps:
+      # Everything but videos/: hundreds of MB of recordings no test reads.
       - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            /*
+            !/videos/
+          sparse-checkout-cone-mode: false
       # Its tests read the linked packages, the server's schema (codegen) and the
       # shared localization bundles.
       - name: Coverage key
@@ -488,7 +521,13 @@ jobs:
       group: coverage-${{ github.ref }}-studio-app
       cancel-in-progress: true
     steps:
+      # Everything but videos/: hundreds of MB of recordings no test reads.
       - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            /*
+            !/videos/
+          sparse-checkout-cone-mode: false
       - name: Coverage key
         id: key
         run: echo "hash=$(node scripts/ci-affected.mjs hash app/studio-app app/mobile-app/src app/mobile-app/jest.setup.js app/mobile-app/tamagui.config.ts packages server scripts .github/workflows/sonar.yml)" >> "$GITHUB_OUTPUT"

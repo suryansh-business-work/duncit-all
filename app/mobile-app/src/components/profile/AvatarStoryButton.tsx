@@ -45,8 +45,8 @@ export function AvatarStoryButton({
   testID = 'avatar-story-button',
 }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { onPrimary, color } = useThemeColors();
-  const badge = Math.round(size * 0.34);
+  const { onPrimary, primary } = useThemeColors();
+  const badge = Math.round(size * 0.32);
   const label = hasStory
     ? t('mweb.profileAvatar.viewYourStory')
     : t('mweb.profileAvatar.profilePhoto');
@@ -101,8 +101,8 @@ export function AvatarStoryButton({
         hitSlop={8}
         onPress={saving ? undefined : onEditPhoto}
         position="absolute"
-        bottom={-2}
-        right={-2}
+        bottom={0}
+        right={0}
         width={badge}
         height={badge}
         borderRadius={badge / 2}
@@ -115,7 +115,7 @@ export function AvatarStoryButton({
         {saving ? (
           <Spinner size="small" color="$primary" />
         ) : (
-          <MaterialIcons name="photo-camera" size={badge * 0.5} color={color} />
+          <MaterialIcons name="photo-camera" size={badge * 0.5} color={primary} />
         )}
       </YStack>
     </YStack>

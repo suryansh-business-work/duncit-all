@@ -3,9 +3,10 @@ import type { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, YStack } from 'tamagui';
 import { foodOrderKeyFor, type MyVenueFoodOrder } from '@duncit/utils';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { DuncitButton } from '@/components/DuncitButton';
 import { EmptyState } from '@/components/EmptyState';
-import { SectionHeader } from '@/components/SectionHeader';
+import { GroupLabel } from '@/components/GroupLabel';
 import { useLoadingRegion } from '@/components/Skeleton';
 import type { MyFoodOrders } from '@/hooks/useMyFoodOrders';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -56,13 +57,14 @@ export function FoodOrdersSection({
     body = <EmptyState testID={`${testID}-empty`} icon={emptyIcon} title={emptyTitle} />;
   } else {
     body = (
-      <YStack gap={10} testID={`${testID}-list`}>
-        {orders.rows.map((order) => (
-          <FoodOrderRow
-            key={order.id}
-            order={order}
-            onOpen={() => onOpen(order, foodOrderKeyFor(orders.keys, order.id))}
-          />
+      <YStack gap={8} testID={`${testID}-list`}>
+        {orders.rows.map((order, index) => (
+          <RiseItem key={order.id} index={index}>
+            <FoodOrderRow
+              order={order}
+              onOpen={() => onOpen(order, foodOrderKeyFor(orders.keys, order.id))}
+            />
+          </RiseItem>
         ))}
       </YStack>
     );
@@ -70,7 +72,7 @@ export function FoodOrdersSection({
 
   return (
     <YStack gap={12} testID={testID}>
-      <SectionHeader testID={`${testID}-header`} title={title} />
+      <GroupLabel testID={`${testID}-header`} title={title} />
       {body}
       {orders.moreFailed ? (
         <Text role="alert" testID={`${testID}-more-failed`} fontSize={13} color="$danger">

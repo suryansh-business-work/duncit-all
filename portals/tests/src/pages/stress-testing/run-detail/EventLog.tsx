@@ -32,7 +32,7 @@ export default function EventLog({ events }: Readonly<Props>) {
         </Typography>
       ) : (
         <Box sx={{ maxHeight: 420, overflowY: 'auto', fontFamily: 'monospace' }} role="log" aria-live="polite">
-          <Stack spacing={0.75}>
+          <Stack spacing={1}>
             {ordered.map((event) => (
               <Stack
                 key={`${event.at}|${event.source}|${event.message}`}

@@ -36,7 +36,7 @@ export default function LeadDuplicateCheck({ entityType, leadId }: Readonly<Prop
           <Typography variant="body2" sx={{ mb: 1 }}>
             {leadId ? t('crm.duplicates.introEdit') : t('crm.duplicates.intro')}
           </Typography>
-          <Stack component="ul" spacing={0.5} sx={{ m: 0, pl: 2.25 }}>
+          <Stack component="ul" spacing={0.5} sx={{ m: 0, pl: 2 }}>
             {matches.map((match) => (
               <DuplicateMatchItem key={`${match.field}:${match.value}:${match.entity_type}:${match.lead_id}`} match={match} />
             ))}

@@ -47,10 +47,13 @@ export async function handOver(
   }
   const team: HandoverTeam = isHandoverTeam(teamInput) ? teamInput : 'SUPPORT';
   const summary = typeof summaryInput === 'string' ? summaryInput.trim().slice(0, 600) : '';
-  const conv = await AskDuncitConversationModel.findOne({ _id: conversationId, user_id: ctx.user.id }).lean<IAskDuncitConversation>();
+  const conv = Types.ObjectId.isValid(conversationId)
+    ? await AskDuncitConversationModel.findOne({ _id: conversationId, user_id: ctx.user.id, deleted_at: null }).lean<IAskDuncitConversation>()
+    : null;
   if (!conv) throw new GraphQLError('Conversation not found', { extensions: { code: 'NOT_FOUND' } });
   if (conv.handover_ticket_id) {
-    return { ticket_id: conv.handover_ticket_id, ticket_no: '', team: conv.handover_team ?? team, already: true };
+    const raised = await ticketService.statusOf(conv.handover_ticket_id);
+    return { ticket_id: conv.handover_ticket_id, ticket_no: raised?.ticket_no ?? '', team: conv.handover_team ?? team, already: true };
   }
   // Claim the handover first, so two parallel requests cannot open two tickets.
   const claim = await AskDuncitConversationModel.updateOne(

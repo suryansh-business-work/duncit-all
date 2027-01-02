@@ -91,11 +91,11 @@ export default function CanvasToolbar({
         aria-label={t('partners.regional.layout')}
       >
         <ToggleButton value="LR" aria-label={t('partners.regional.layoutHorizontal')}>
-          <SwapHorizIcon fontSize="small" sx={{ mr: 0.75 }} />
+          <SwapHorizIcon fontSize="small" sx={{ mr: 1 }} />
           {t('partners.regional.layoutHorizontal')}
         </ToggleButton>
         <ToggleButton value="TB" aria-label={t('partners.regional.layoutVertical')}>
-          <SwapVertIcon fontSize="small" sx={{ mr: 0.75 }} />
+          <SwapVertIcon fontSize="small" sx={{ mr: 1 }} />
           {t('partners.regional.layoutVertical')}
         </ToggleButton>
       </ToggleButtonGroup>

@@ -38,7 +38,7 @@ const menuOf = (row: Schedule, t: Translate, actions: ScheduleActions): RowMenuI
 function EnabledCell({ row, t }: Readonly<{ row: Schedule; t: Translate }>) {
   const idle = row.enabled && row.workflow_status !== 'ACTIVE';
   return (
-    <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', height: '100%' }}>
+    <Stack direction="row" spacing={1} sx={{ alignItems: 'center', height: '100%' }}>
       <StatusChip status={row.enabled ? 'ON' : 'OFF'} colorMap={{ ON: idle ? 'warning' : 'success', OFF: 'default' }} label={t(row.enabled ? 'workflows.schedule.on' : 'workflows.schedule.off')} />
       {idle ? (
         <Typography variant="caption" noWrap title={t('workflows.schedule.notActive')}>

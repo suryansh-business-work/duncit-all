@@ -29,7 +29,7 @@ export default function StudioRoleSwitcher({ modes, value, onChange }: Readonly<
   }));
 
   return (
-    <Box sx={{ px: 2 }}>
+    <Box>
       <DuncitTabs
         items={items}
         value={value}

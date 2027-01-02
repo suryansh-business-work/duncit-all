@@ -30,6 +30,10 @@ vi.mock('@duncit/ui', () => ({
   StatusChip: ({ status }: { status: string }) => <span>{status}</span>,
 }));
 
+vi.mock('../../src/pages/catalog-brands/pod-shop-policy/PodShopGapsAlert', () => ({
+  default: ({ brandId }: { brandId?: string }) => <div data-testid="gaps">{brandId ?? 'duncit'}</div>,
+}));
+
 const seedRow = makeInventoryProductRow({ created_at: null });
 
 describe('InventoryPage', () => {
@@ -37,6 +41,7 @@ describe('InventoryPage', () => {
     __setTableRows([]);
     renderWithProviders(<InventoryPage />);
     expect(screen.getByText('Duncit Products')).toBeInTheDocument();
+    expect(screen.getByTestId('gaps')).toHaveTextContent('duncit');
     fireEvent.click(screen.getByRole('button', { name: /Add product/i }));
     expect(nav.fn).toHaveBeenCalledWith('/inventory/new');
   });

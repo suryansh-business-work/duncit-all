@@ -1,7 +1,8 @@
 import { createTheme, alpha } from '@mui/material/styles';
 import type { PaletteMode } from '@mui/material';
-import { brand, neutral, semantic, light, dark, layout, radii, typography, type ModeColors } from '@duncit/auth-tokens';
+import { brand, neutral, semantic, light, dark, layout, motion, radii, typography, type ModeColors } from '@duncit/auth-tokens';
 import { focusVisibleGlobalCss, reducedMotionGlobalCss, withPress } from '@duncit/buttons';
+import { EASE_STANDARD } from './theme/motion';
 
 // Design-system tokens now come from the shared @duncit/auth-tokens package so
 // the mobile app (NativeWind) and mWeb (MUI) draw from one source. Re-exported
@@ -47,6 +48,20 @@ export const RADIUS = {
   tooltip: radii.md, // 10
   pill: radii.pill, // 999 — Button/IconButton/Chip/LinearProgress
   hairline: radii.sm, // 8 — scrollbar thumb
+} as const;
+/** A 44px touch area round a control drawn smaller, without changing how it looks. */
+const HIT_AREA = {
+  '&::after': {
+    content: '""',
+    position: 'absolute',
+    top: '50%',
+    left: '50%',
+    width: '100%',
+    height: '100%',
+    minWidth: layout.touchTargetIos,
+    minHeight: layout.touchTargetIos,
+    transform: 'translate(-50%, -50%)',
+  },
 } as const;
 const SCROLLBAR_SIZE = 8;
 // Outlined field block padding — medium (~52px, native FIELD_HEIGHT) and small.
@@ -151,6 +166,8 @@ export const buildTheme = (mode: PaletteMode = 'light', palette?: ModeColors) =>
             '--duncit-app-bg': APP_BG,
             '--duncit-card-border': CARD_BORDER_COLOR,
             '--duncit-card-shadow': CARD_SHADOW,
+            // The native app's `$soft`: discs, tracks and thumbnail grounds.
+            '--duncit-soft': SOFT,
             backgroundColor: BG,
             backgroundImage: 'var(--duncit-app-bg)',
             backgroundAttachment: 'fixed',
@@ -174,12 +191,16 @@ export const buildTheme = (mode: PaletteMode = 'light', palette?: ModeColors) =>
             transitionDuration: '180ms',
             transitionTimingFunction: 'ease',
           },
-          '*::-webkit-scrollbar': { width: SCROLLBAR_SIZE, height: SCROLLBAR_SIZE },
-          '*::-webkit-scrollbar-thumb': {
-            background: alpha(INK, 0.18),
-            borderRadius: RADIUS.hairline,
+          // Only under a mouse: on a phone a drawn scrollbar takes 8px of width from
+          // the page, and its right edge no longer lines up with the header's.
+          '@media (pointer: fine)': {
+            '*::-webkit-scrollbar': { width: SCROLLBAR_SIZE, height: SCROLLBAR_SIZE },
+            '*::-webkit-scrollbar-thumb': {
+              background: alpha(INK, 0.18),
+              borderRadius: RADIUS.hairline,
+            },
+            '*::-webkit-scrollbar-thumb:hover': { background: alpha(INK, 0.28) },
           },
-          '*::-webkit-scrollbar-thumb:hover': { background: alpha(INK, 0.28) },
           // Accessibility: a visible 2px focus ring for keyboard users, in the
           // red TEXT colour (4.5:1 on every ground of both modes), and
           // prefers-reduced-motion honoured once for the whole page.
@@ -222,6 +243,9 @@ export const buildTheme = (mode: PaletteMode = 'light', palette?: ModeColors) =>
             border: CARD_BORDER,
             backgroundColor: SURFACE,
             boxShadow: CARD_SHADOW,
+            // A card that is tapped as a whole gives a little under the finger.
+            '&:has(> .MuiCardActionArea-root)': { transition: ['transform', `${motion.press}ms`, EASE_STANDARD].join(' ') },
+            '&:has(> .MuiCardActionArea-root:active)': { transform: `scale(${motion.pressScale})` },
           },
         },
       },
@@ -261,6 +285,7 @@ export const buildTheme = (mode: PaletteMode = 'light', palette?: ModeColors) =>
         ],
         styleOverrides: {
           root: {
+            ...HIT_AREA,
             borderRadius: RADIUS.pill,
             paddingInline: 20,
             paddingBlock: 10,
@@ -272,6 +297,9 @@ export const buildTheme = (mode: PaletteMode = 'light', palette?: ModeColors) =>
               flexShrink: 0,
             },
           },
+          // One line, until a full-width button has less room than its label
+          // needs (a 320px screen, a large font): then it wraps, never spills.
+          fullWidth: { whiteSpace: 'normal', textAlign: 'center' },
           sizeLarge: { paddingInline: 24, paddingBlock: 15, fontSize: '0.95rem' },
           sizeSmall: { paddingInline: 12, paddingBlock: 6, fontSize: '0.78rem' },
           outlined: {
@@ -284,6 +312,7 @@ export const buildTheme = (mode: PaletteMode = 'light', palette?: ModeColors) =>
       MuiIconButton: {
         styleOverrides: {
           root: {
+            ...HIT_AREA,
             borderRadius: RADIUS.pill,
             '&.Mui-focusVisible': { outline: `2px solid ${ACCENT}` },
           },
@@ -309,6 +338,7 @@ export const buildTheme = (mode: PaletteMode = 'light', palette?: ModeColors) =>
             fontSize: '0.8125rem',
           },
           outlined: { borderColor: BORDER, backgroundColor: SURFACE },
+          clickable: HIT_AREA,
         },
       },
       // Medium fields, trimmed to the calm design's ~52px (native FIELD_HEIGHT)
@@ -408,7 +438,9 @@ export const buildTheme = (mode: PaletteMode = 'light', palette?: ModeColors) =>
           root: { borderRadius: RADIUS.input, border: `1px solid ${BORDER}` },
         },
       },
-      MuiAvatar: { styleOverrides: { root: { fontWeight: 700 } } },
+      // A rounded avatar is a picture (a logo, a cover): it takes a photo's corners.
+      // Circular avatars are untouched.
+      MuiAvatar: { styleOverrides: { root: { fontWeight: 700 }, rounded: { borderRadius: `${radii.xs}px` } } },
       MuiDivider: { styleOverrides: { root: { borderColor: BORDER } } },
       MuiAccordion: {
         styleOverrides: {
@@ -534,6 +566,9 @@ export const buildTheme = (mode: PaletteMode = 'light', palette?: ModeColors) =>
       // `color="primary"` on text means red TEXT, so it renders in the AA accent
       // (the CTA fill #d92d2d reads 4.32:1 on the page ground, 3.59:1 on a dark card).
       MuiLink: {
+        // A link that acts as a button ("Resend", "Change") is drawn as small
+        // text; the touch area round it is still a full target.
+        styleOverrides: { button: HIT_AREA },
         variants: [{ props: { color: 'primary' }, style: { color: ACCENT } }],
       },
       MuiTypography: {

@@ -45,6 +45,13 @@ export const dialogTitle = (c: ThemeCtx): Components<Theme>['MuiDialogTitle'] =>
       fontWeight: c.t.font.weight.semibold,
       letterSpacing: '-0.01em',
       padding: theme.spacing(2, 2.5, 1),
+      overflowWrap: 'anywhere',
+      // On a phone a title laid out as a row (title, chips, close) takes more
+      // lines instead of overlapping or running off the sheet.
+      [theme.breakpoints.down('sm')]: {
+        padding: theme.spacing(2, 2, 1),
+        '& > .MuiStack-root': { flexWrap: 'wrap', rowGap: theme.spacing(1), minWidth: 0 },
+      },
     }),
   },
 });

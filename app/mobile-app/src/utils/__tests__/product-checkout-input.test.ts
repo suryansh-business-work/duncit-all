@@ -120,6 +120,8 @@ describe('buildProductCheckoutInput', () => {
       checkout_url: 'duncit-mobile://product-checkout',
       coupon_code: null,
     });
+    // The shop takes no Duncit Coins: none are asked for.
+    expect('redeem_coins' in input).toBe(false);
     // Shipping delivers to the entered billing fields + contact.
     expect(input.shipping_address).toMatchObject({
       name: 'Riya Sharma',

@@ -1,6 +1,7 @@
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { clubAdminVenueOptions } from '@duncit/utils';
 
 import { StackScreen } from '@/components/StackScreen';
@@ -68,12 +69,18 @@ export function ClubPodEditorScreen() {
         </YStack>
       ) : null}
       {editor.hasError ? (
-        <YStack padding={16}>
+        <YStack paddingVertical={16} paddingHorizontal={spacing.screen}>
           <LoadErrorNotice testID="club-pod-editor-error" onRetry={editor.refetch} />
         </YStack>
       ) : null}
       {editor.notFound ? (
-        <Text testID="club-pod-editor-not-found" padding={16} fontSize={14} color="$muted">
+        <Text
+          testID="club-pod-editor-not-found"
+          padding={16}
+          paddingHorizontal={spacing.screen}
+          fontSize={14}
+          color="$muted"
+        >
           {t('clubAdmin.editor.notFound')}
         </Text>
       ) : null}

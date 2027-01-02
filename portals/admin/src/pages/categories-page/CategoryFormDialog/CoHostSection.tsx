@@ -1,4 +1,4 @@
-import { FormControlLabel, MenuItem, Stack, Switch, TextField } from '@mui/material';
+import { Box, FormControlLabel, FormHelperText, MenuItem, Stack, Switch, TextField } from '@mui/material';
 import { useTranslation } from '@duncit/shell';
 import { CO_HOST_LIMITS, MIN_PAX_CEILING, MIN_PAX_FLOOR, clampMinPax, type DialogState } from './constants';
 import type { CategoryFieldErrors } from '../category/category.validation';
@@ -32,23 +32,26 @@ export default function CoHostSection({ dialog, setDialog, errors = {} }: Readon
           htmlInput: { min: MIN_PAX_FLOOR, max: MIN_PAX_CEILING, 'aria-label': 'Min number of pax allowed' }
         }}
       />
-      <FormControlLabel
-        control={
-          <Switch
-            checked={dialog.form.allow_co_hosts}
-            onChange={(e) =>
-              setDialog({
-                ...dialog,
-                form: { ...dialog.form, allow_co_hosts: e.target.checked },
-              })
-            }
-            slotProps={{
-              input: { 'aria-label': 'Allow Co-Hosts', 'data-testid': 'category-form-allow-co-hosts' } as Record<string, string>
-            }}
-          />
-        }
-        label={t('admin.categories.allowCoHosts')}
-      />
+      <Box>
+        <FormControlLabel
+          control={
+            <Switch
+              checked={dialog.form.allow_co_hosts}
+              onChange={(e) =>
+                setDialog({
+                  ...dialog,
+                  form: { ...dialog.form, allow_co_hosts: e.target.checked },
+                })
+              }
+              slotProps={{
+                input: { 'aria-label': 'Allow Co-Hosts', 'aria-describedby': 'category-co-hosts-hint', 'data-testid': 'category-form-allow-co-hosts' } as Record<string, string>
+              }}
+            />
+          }
+          label={t('admin.categories.allowCoHosts')}
+        />
+        <FormHelperText id="category-co-hosts-hint">{t('admin.categories.allowCoHostsHint')}</FormHelperText>
+      </Box>
       {dialog.form.allow_co_hosts && (
         <TextField
           label={t('admin.categories.maxCoHosts')}

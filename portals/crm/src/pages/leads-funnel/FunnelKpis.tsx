@@ -37,7 +37,7 @@ const tilesOf = (t: Translate, totals: FunnelTotals): Tile[] => {
 export function TileHint({ text }: Readonly<{ text: string }>) {
   return (
     <Tooltip title={text}>
-      <DuncitIconButton size="small" aria-label={text} sx={{ color: 'text.secondary', p: 0.25 }}>
+      <DuncitIconButton size="small" aria-label={text} sx={{ color: 'text.secondary', p: 0.5 }}>
         <InfoOutlinedIcon fontSize="small" aria-hidden />
       </DuncitIconButton>
     </Tooltip>

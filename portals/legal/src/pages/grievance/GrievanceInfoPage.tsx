@@ -14,6 +14,7 @@ import {
   SAVE_LEGAL_INFO,
   type PublishedLegalDetails,
 } from '../../graphql/grievance';
+import AuditSection from './AuditSection';
 
 interface DetailsSectionProps {
   kind: LegalDetailsKind;
@@ -77,6 +78,7 @@ export default function GrievanceInfoPage() {
                 document={SAVE_GRIEVANCE_OFFICER}
                 saved={data.grievanceOfficer}
               />
+              <AuditSection saved={data.legalInfo.dark_pattern_audit} />
             </Stack>
           )
         }

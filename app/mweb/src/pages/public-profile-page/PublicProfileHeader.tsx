@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Avatar, Box, ButtonBase, Stack, Typography } from '@mui/material';
 import PlaceIcon from '@mui/icons-material/PlaceOutlined';
 import FollowListDialog from '../../components/FollowListDialog';
 import { SURFACE_SX } from '../../theme';
+import { useTranslation } from '../../i18n/useTranslation';
 
 interface Props {
   user: {
@@ -15,37 +16,52 @@ interface Props {
     zone?: string;
     followers_count?: number;
     following_count?: number;
+    posts_count?: number | null;
   };
   viewerId?: string;
+  /** What the viewer can do here (follow, or the owner's shortcuts). */
+  children?: ReactNode;
 }
 
+const STAT_SX = { flex: 1, flexDirection: 'column', alignItems: 'flex-start', display: 'flex', px: 1.5, py: 1 } as const;
+
+/** One count. It is a button only when it opens a list (Posts does not). */
 function CountStat({
   value,
   label,
   onClick,
   testId,
-}: Readonly<{ value: number; label: string; onClick: () => void; testId: string }>) {
-  return (
-    <ButtonBase
-      data-testid={testId}
-      onClick={onClick}
-      sx={{ flex: 1, flexDirection: 'column', textAlign: 'center', py: 1.5 }}
-    >
-      <Typography sx={{ display: 'block', fontSize: 18, fontWeight: 700, lineHeight: 1.2 }}>
-        {value}
-      </Typography>
-      <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 500 }}>
+}: Readonly<{ value: number; label: string; onClick?: () => void; testId: string }>) {
+  const words = (
+    <>
+      <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600 }}>
         {label}
       </Typography>
+      <Typography sx={{ display: 'block', fontSize: 22, fontWeight: 700, lineHeight: 1.2 }}>
+        {value}
+      </Typography>
+    </>
+  );
+  if (!onClick) {
+    return (
+      <Box data-testid={testId} sx={STAT_SX}>
+        {words}
+      </Box>
+    );
+  }
+  return (
+    <ButtonBase data-testid={testId} onClick={onClick} sx={STAT_SX}>
+      {words}
     </ButtonBase>
   );
 }
 
-export default function PublicProfileHeader({ user, viewerId }: Readonly<Props>) {
+export default function PublicProfileHeader({ user, viewerId, children }: Readonly<Props>) {
+  const { t } = useTranslation();
   const [followTab, setFollowTab] = useState<'followers' | 'following' | null>(null);
 
   return (
-    <Stack data-testid="public-profile-header" spacing={2} sx={{ alignItems: 'center' }}>
+    <Stack data-testid="public-profile-header" spacing={2} sx={{ ...SURFACE_SX, alignItems: 'center', p: 2 }}>
       <Avatar
         data-testid="public-profile-header-avatar"
         alt=""
@@ -79,23 +95,26 @@ export default function PublicProfileHeader({ user, viewerId }: Readonly<Props>)
           </Typography>
         )}
       </Box>
-      <Stack
-        direction="row"
-        sx={{ ...SURFACE_SX, width: '100%', '& > * + *': { borderLeft: 1, borderColor: 'divider' } }}
-      >
+      <Stack direction="row" sx={{ width: '100%' }}>
+        {typeof user.posts_count === 'number' && (
+          <CountStat testId="public-profile-header-stat-posts" value={user.posts_count} label={t('mweb.profile.tabPosts')} />
+        )}
         <CountStat
           testId="public-profile-header-stat-followers"
           value={user.followers_count ?? 0}
-          label="followers"
+          label={t('mweb.followList.followers')}
           onClick={() => setFollowTab('followers')}
         />
         <CountStat
           testId="public-profile-header-stat-following"
           value={user.following_count ?? 0}
-          label="following"
+          label={t('mweb.follow.following')}
           onClick={() => setFollowTab('following')}
         />
       </Stack>
+      <Box data-testid="public-profile-header-actions" sx={{ width: '100%', '&:empty': { display: 'none' } }}>
+        {children}
+      </Box>
       <FollowListDialog
         open={followTab !== null}
         onClose={() => setFollowTab(null)}

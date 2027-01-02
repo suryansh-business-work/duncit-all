@@ -1,4 +1,6 @@
+import { motion } from '@duncit/auth-tokens';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { Animated } from 'react-native';
 
 import { ProductCheckoutScreen } from '@/screens/ProductCheckoutScreen';
 import { useProductCheckout } from '@/hooks/useProductCheckout';
@@ -7,8 +9,14 @@ import { graphqlRequest } from '@/services/graphql.client';
 import { useCartStore, type CartLine } from '@/stores/cart.store';
 import { renderWithProviders } from '@/utils/test-utils';
 
+const mockOrdering = { open: true, closed_product_ids: [] as string[] };
+jest.mock('@/hooks/useShopOrdering', () => ({ useShopOrdering: () => mockOrdering }));
 jest.mock('@/hooks/useProductCheckout', () => ({ useProductCheckout: jest.fn() }));
 jest.mock('@/hooks/useProductShippingQuote', () => ({ useProductShippingQuote: jest.fn() }));
+const mockProductGst = jest.fn();
+jest.mock('@/hooks/useCheckoutGst', () => ({
+  useProductCheckoutGst: (...args: unknown[]) => mockProductGst(...args),
+}));
 // The address picker + product-detail sheet both read via graphqlRequest.
 jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn() }));
 jest.mock('@/services/cart', () => ({
@@ -91,11 +99,17 @@ const line = (over: Partial<CartLine> = {}): CartLine => ({
   ...over,
 });
 
+const openBilling = () => fireEvent.press(screen.getByTestId('checkout-row-billing'));
+/** The coupon box lives in the sheet its row opens. */
+const openCoupon = () => fireEvent.press(screen.getByTestId('checkout-row-coupon'));
+
 function fill() {
+  openBilling();
   fireEvent.changeText(screen.getByTestId('field-line1'), '12 Main Street');
   fireEvent.changeText(screen.getByTestId('field-city'), 'Pune');
   fireEvent.changeText(screen.getByTestId('field-state'), 'Maharashtra');
   fireEvent.changeText(screen.getByTestId('field-pincode'), '411001');
+  fireEvent.press(screen.getByTestId('checkout-sheet-billing-close'));
 }
 
 const baseHook = (overrides: Record<string, unknown> = {}) => ({
@@ -149,9 +163,15 @@ beforeEach(() => {
     retry: jest.fn(),
   });
   mockedCheckout.mockReturnValue(baseHook());
+  mockProductGst.mockReturnValue(null);
   // Empty address book by default → the picker stays hidden.
   (graphqlRequest as jest.Mock).mockResolvedValue({ myAddresses: [] });
 });
+
+/** How many whole bodies have risen in (PageRise) since the spy was set or cleared. */
+const rises = (timing: jest.SpyInstance) =>
+  timing.mock.calls.filter(([, config]) => config.duration === motion.base && config.delay === 0)
+    .length;
 
 describe('ProductCheckoutScreen', () => {
   it('shows the empty state and routes back to the cart when no lines remain', () => {
@@ -182,11 +202,37 @@ describe('ProductCheckoutScreen', () => {
     // No pod sub-headers — products and pods are separate entities.
     expect(screen.queryByTestId('summary-pod-p1')).toBeNull();
     expect(screen.queryByTestId('summary-pod-p2')).toBeNull();
-    expect(screen.getByText('Alpha Tee × 2')).toBeOnTheScreen();
-    expect(screen.getByText('Beta Mug × 1')).toBeOnTheScreen();
+    expect(screen.getByText('Alpha Tee')).toBeOnTheScreen();
+    expect(screen.getByText('Beta Mug')).toBeOnTheScreen();
     // Each line has an info button that opens the product details.
     expect(screen.getByTestId('summary-info-p1:a')).toBeOnTheScreen();
     expect(screen.getByTestId('summary-info-p2:b')).toBeOnTheScreen();
+  });
+
+  it('names the Grievance Officer, with a way to complain, before Pay', async () => {
+    (graphqlRequest as jest.Mock).mockResolvedValue({
+      myAddresses: [],
+      grievanceOfficer: { name: 'Officer A', designation: '', email: 'o@example.test', phone: '' },
+    });
+    renderWithProviders(<ProductCheckoutScreen />);
+    expect(await screen.findByText('Officer A, o@example.test')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('pay-grievance-link'));
+    expect(mockNavigate).toHaveBeenCalledWith('Grievance');
+  });
+
+  it('offers no Duncit Coins on the shop bill', () => {
+    renderWithProviders(<ProductCheckoutScreen />);
+    expect(screen.queryByText(/Duncit Coin/i)).toBeNull();
+    expect(screen.queryByTestId('coin-summary')).toBeNull();
+  });
+
+  it('shuts Pay with "Coming soon" while the shop is view only', () => {
+    mockOrdering.open = false;
+    renderWithProviders(<ProductCheckoutScreen />);
+    expect(screen.getByTestId('checkout-submit')).toHaveTextContent('Coming soon');
+    fireEvent.press(screen.getByTestId('checkout-submit'));
+    expect(payProduct).not.toHaveBeenCalled();
+    mockOrdering.open = true;
   });
 
   it('opens a product detail from the summary info button and closes it', async () => {
@@ -203,6 +249,7 @@ describe('ProductCheckoutScreen', () => {
     // The address picker appears with the default pre-selected …
     await waitFor(() => expect(screen.getByTestId('checkout-address-field')).toBeOnTheScreen());
     // … and its address prefills the billing/delivery form (incl. pincode).
+    openBilling();
     await waitFor(() => expect(screen.getByTestId('field-line1').props.value).toBe('12 MG Road'));
     expect(screen.getByTestId('field-pincode').props.value).toBe('411001');
   });
@@ -213,6 +260,7 @@ describe('ProductCheckoutScreen', () => {
     });
     renderWithProviders(<ProductCheckoutScreen />);
     // Prefill still runs (line1 filled) while name/country take their fallbacks.
+    openBilling();
     await waitFor(() => expect(screen.getByTestId('field-line1').props.value).toBe('12 MG Road'));
   });
 
@@ -220,12 +268,14 @@ describe('ProductCheckoutScreen', () => {
     mockedCheckout.mockReturnValue(baseHook({ initialValues: undefined }));
     (graphqlRequest as jest.Mock).mockResolvedValue({ myAddresses: [savedAddress] });
     renderWithProviders(<ProductCheckoutScreen />);
+    openBilling();
     await waitFor(() => expect(screen.getByTestId('field-line1').props.value).toBe('12 MG Road'));
   });
 
   it('shows a spinner in the contact card while the profile is still loading', () => {
     mockedCheckout.mockReturnValue(baseHook({ isLoading: true, me: null }));
     renderWithProviders(<ProductCheckoutScreen />);
+    fireEvent.press(screen.getByTestId('checkout-row-contact'));
     expect(screen.getByTestId('checkout-contact-loading')).toBeOnTheScreen();
   });
 
@@ -244,8 +294,20 @@ describe('ProductCheckoutScreen', () => {
   it('renders the product-only summary (no pod ticket line)', () => {
     renderWithProviders(<ProductCheckoutScreen />);
     expect(screen.getByTestId('product-order-summary')).toBeOnTheScreen();
-    expect(screen.getByText('Alpha Tee × 2')).toBeOnTheScreen();
+    expect(screen.getByText('Alpha Tee')).toBeOnTheScreen();
     expect(screen.queryByText('Ticket price')).toBeNull();
+  });
+
+  it("shows the server's GST on the bill once Finance has shop rates on", () => {
+    mockProductGst.mockReturnValue({ gst_pct: 9.5, gst_amount: 17.35 });
+    renderWithProviders(<ProductCheckoutScreen />);
+    expect(mockProductGst).toHaveBeenCalledWith(
+      [expect.objectContaining({ product_id: 'a', quantity: 2 })],
+      0,
+      null,
+    );
+    expect(screen.getByText('GST (9.5%)')).toBeOnTheScreen();
+    expect(screen.getByText('₹17.35')).toBeOnTheScreen();
   });
 
   it('pays via the dummy engine, clears the whole cart and opens the orders history', async () => {
@@ -253,11 +315,16 @@ describe('ProductCheckoutScreen', () => {
       lines: [line(), line({ pod_id: 'p2', product_id: 'b', product_name: 'Beta Mug' })],
       hydrated: true,
     });
+    const timing = jest.spyOn(Animated, 'timing');
     renderWithProviders(<ProductCheckoutScreen />);
     fill();
+    timing.mockClear();
     fireEvent.press(screen.getByTestId('checkout-submit'));
     await waitFor(() => expect(payProduct).toHaveBeenCalled());
     await waitFor(() => expect(screen.getByTestId('checkout-success')).toBeOnTheScreen());
+    // The success view rises in as it replaces the form.
+    expect(rises(timing)).toBe(1);
+    timing.mockRestore();
     // EVERY cart line (all pods) is cleared on success — one combined payment.
     expect(useCartStore.getState().lines).toEqual([]);
     expect(screen.getByText('My orders')).toBeOnTheScreen();
@@ -399,6 +466,7 @@ describe('ProductCheckoutScreen', () => {
             charge: 60,
             quoted: true,
             free: false,
+            etd: '',
           },
         ],
       },
@@ -418,6 +486,7 @@ describe('ProductCheckoutScreen', () => {
       currency_symbol: '₹',
     });
     renderWithProviders(<ProductCheckoutScreen />);
+    openCoupon();
     fireEvent.changeText(screen.getByTestId('coupon-input'), 'TEN');
     fireEvent.press(screen.getByTestId('coupon-apply'));
     // Preview base = product subtotal (200), never subtotal + shipping (260).
@@ -447,6 +516,7 @@ describe('ProductCheckoutScreen', () => {
       currency_symbol: '₹',
     });
     renderWithProviders(<ProductCheckoutScreen />);
+    openCoupon();
     fireEvent.changeText(screen.getByTestId('coupon-input'), 'FREESHIP');
     fireEvent.press(screen.getByTestId('coupon-apply'));
     await waitFor(() => expect(screen.getByTestId('coupon-total')).toBeOnTheScreen());
@@ -462,6 +532,7 @@ describe('ProductCheckoutScreen', () => {
 
   it('ignores an empty coupon code', () => {
     renderWithProviders(<ProductCheckoutScreen />);
+    openCoupon();
     fireEvent.press(screen.getByTestId('coupon-apply'));
     expect(previewCoupon).not.toHaveBeenCalled();
   });
@@ -481,6 +552,7 @@ describe('ProductCheckoutScreen', () => {
         currency_symbol: '₹',
       });
     renderWithProviders(<ProductCheckoutScreen />);
+    openCoupon();
     fireEvent.changeText(screen.getByTestId('coupon-input'), 'BAD');
     fireEvent.press(screen.getByTestId('coupon-apply'));
     await waitFor(() =>

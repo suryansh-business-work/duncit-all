@@ -24,7 +24,7 @@ export default function HeaderHomeHero({ tagline, location, actions }: Readonly<
       data-testid="header-home-hero"
       sx={{ width: '100%', maxWidth: APP_SHELL_MAX_WIDTH, mx: 'auto', boxSizing: 'border-box', px: AIRY.gutter, pt: 1 }}
     >
-      <Stack direction="row" spacing={2} sx={{ height: 48, alignItems: 'center', justifyContent: 'space-between' }}>
+      <Stack direction="row" spacing={2} sx={{ height: 40, alignItems: 'center', justifyContent: 'space-between' }}>
         <Box sx={{ flex: '1 1 auto', minWidth: 0 }}>
           <HeaderLocationRow flat {...location} />
         </Box>

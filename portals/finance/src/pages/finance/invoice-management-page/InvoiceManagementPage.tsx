@@ -7,6 +7,7 @@ import {
   CardContent,
   CircularProgress,
   FormControlLabel,
+  FormHelperText,
   Stack,
   Switch,
   Typography,
@@ -19,6 +20,7 @@ import { EMPTY_INVOICE_SETTINGS, type InvoiceField, type InvoiceSettingsForm } f
 import InvoiceBrandingForm from './InvoiceBrandingForm';
 import InvoicePreview from './InvoicePreview';
 import { useTranslation } from '@duncit/app-settings';
+import { PageHeader } from '@duncit/ui';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -83,28 +85,18 @@ export default function InvoiceManagementPage() {
 
   return (
     <Box>
-      <Stack
-        direction="row"
-        spacing={1.5}
-        sx={{
-          alignItems: "center",
-          mb: 3
-        }}>
-        <DescriptionIcon color="primary" sx={{ fontSize: 28 }} />
-        <Box sx={{ flex: 1 }}>
-          <Typography component="h1" variant="h5" sx={{
-            fontWeight: 700
-          }}>{t('finance.invoiceManagement.invoiceManagement')}</Typography>
-          <Typography variant="body2" sx={{
-            color: "text.secondary"
-          }}>
-            Control the branding and text rendered on every tax invoice and event ticket.
-          </Typography>
-        </Box>
-        <DuncitButton variant="contained" size="large" onClick={save} disabled={saving}>
-          {saving ? 'Saving…' : 'Save changes'}
-        </DuncitButton>
-      </Stack>
+      <PageHeader
+        icon={<DescriptionIcon color="primary" sx={{ fontSize: 28 }} />}
+        title={t('finance.invoiceManagement.invoiceManagement')}
+        titleWeight={700}
+        subtitle="Control the branding and text rendered on every tax invoice and event ticket."
+        actions={
+          <DuncitButton variant="contained" size="large" onClick={save} disabled={saving}>
+            {saving ? 'Saving…' : 'Save changes'}
+          </DuncitButton>
+        }
+        sx={{ mb: 3 }}
+      />
 
       {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
 
@@ -125,6 +117,7 @@ export default function InvoiceManagementPage() {
                   control={<Switch checked={dummyMode} onChange={(e) => setDummyMode(e.target.checked)} />}
                   label={dummyMode ? 'Dummy payment mode (no live charges)' : 'Live payment mode (Razorpay)'}
                 />
+                <FormHelperText>{t('finance.invoiceHints.paymentMode')}</FormHelperText>
               </CardContent>
             </Card>
           </Stack>

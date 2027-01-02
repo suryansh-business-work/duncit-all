@@ -24,7 +24,8 @@ const addr = (over: Record<string, unknown> = {}) => ({
   ...over,
 });
 
-const fieldLabel = () => screen.getByTestId('checkout-address-field-label').props.children;
+/** The selected card: the address's line, under its label. */
+const selectedLine = () => screen.getByTestId('checkout-address-current-line').props.children;
 
 beforeEach(() => mockRequest.mockReset());
 
@@ -55,13 +56,14 @@ describe('SavedAddressPicker', () => {
 
     await waitFor(() => expect(onPick).toHaveBeenCalled());
     expect(onPick.mock.calls[0]![0].id).toBe('a1');
-    expect(fieldLabel()).toBe('Home (default) — 12 MG Road, Pune');
+    expect(screen.getByText('Home (default)')).toBeOnTheScreen();
+    expect(selectedLine()).toBe('12 MG Road, Pune 411001');
 
     // Open the sheet and pick the non-default address.
     fireEvent.press(screen.getByTestId('checkout-address-field'));
     fireEvent.press(screen.getByTestId('checkout-address-option-a2'));
     expect(onPick.mock.calls.at(-1)![0].id).toBe('a2');
-    expect(fieldLabel()).toBe('Work — 99 Tech Park, Mumbai');
+    expect(selectedLine()).toBe('99 Tech Park, Mumbai 411001');
   });
 
   it('falls back to the first address when none is marked default, and closes via the backdrop', async () => {
@@ -77,12 +79,14 @@ describe('SavedAddressPicker', () => {
     await waitFor(() => expect(onPick).toHaveBeenCalled());
     // No default → the first address is selected (no "(default)" suffix).
     expect(onPick.mock.calls[0]![0].id).toBe('a1');
-    expect(fieldLabel()).toBe('Home — 12 MG Road, Pune');
+    expect(screen.getByText('Home')).toBeOnTheScreen();
+    expect(selectedLine()).toBe('12 MG Road, Pune 411001');
 
-    fireEvent.press(screen.getByTestId('checkout-address-field'));
+    // The selected card opens the book too.
+    fireEvent.press(screen.getByTestId('checkout-address-current'));
     fireEvent.press(screen.getByTestId('checkout-address-backdrop'));
     // Dismissing keeps the current selection.
-    expect(fieldLabel()).toBe('Home — 12 MG Road, Pune');
+    expect(onPick).toHaveBeenCalledTimes(1);
   });
 
   it('ignores a late addresses response after unmount', async () => {

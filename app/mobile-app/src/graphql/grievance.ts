@@ -1,7 +1,7 @@
 import gql from 'graphql-tag';
 import {
   GRIEVANCE_OFFICER_SDL,
-  LEGAL_INFO_SDL,
+  LEGAL_INFO_AUDIT_SDL,
   MY_GRIEVANCES_SDL,
   SUBMIT_GRIEVANCE_SDL,
 } from '@duncit/utils';
@@ -12,5 +12,5 @@ import {
  */
 export const SubmitGrievanceDocument = gql(SUBMIT_GRIEVANCE_SDL);
 export const GrievanceOfficerDocument = gql(GRIEVANCE_OFFICER_SDL);
-export const LegalInfoDocument = gql(LEGAL_INFO_SDL);
+export const LegalInfoDocument = gql(LEGAL_INFO_AUDIT_SDL);
 export const MyGrievancesDocument = gql(MY_GRIEVANCES_SDL);

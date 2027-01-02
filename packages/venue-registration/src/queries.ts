@@ -91,6 +91,12 @@ export const MY_VENUE = gql`
       gallery
       videos
       gstin
+      tax_profile {
+        registration
+        category
+        room_tariff
+        specified_premises_opted_in
+      }
       pan
       documents { type url }
       owner_name
@@ -158,6 +164,11 @@ export const REGISTRATION_CONFIG = gql`
       doc_types
       gstin_doc_type
       pan_doc_type
+      tax_rates {
+        standard_food_gst_pct
+        specified_premises_gst_pct
+        tariff_threshold
+      }
       capacity_item_limit
       category_limit
       amenities

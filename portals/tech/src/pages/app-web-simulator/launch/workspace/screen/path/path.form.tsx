@@ -27,7 +27,7 @@ export default function PathFormBody({ busy, onSubmit }: Readonly<Props>) {
   const { control, handleSubmit } = useForm<PathValues>({ resolver: zodResolver(schema), defaultValues: { path: '' } });
   return (
     <Stack component="form" noValidate direction="row" spacing={1} sx={{ flex: 1, minWidth: 220, alignItems: 'flex-start' }} onSubmit={handleSubmit(({ path }) => onSubmit(path))} aria-label={t('simulator.browse.goTo')}>
-      <RhfTextField control={control} name="path" size="small" label={t('simulator.browse.path')} />
+      <RhfTextField control={control} name="path" size="small" label={t('simulator.browse.path')} hint={t('simulator.browse.pathHint')} />
       <DuncitButton type="submit" variant="outlined" loading={busy}>
         {t('simulator.browse.go')}
       </DuncitButton>

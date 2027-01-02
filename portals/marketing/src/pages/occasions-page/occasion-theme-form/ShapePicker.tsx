@@ -30,7 +30,7 @@ export default function ShapePicker<T extends FieldValues>({ control, name, labe
       control={control}
       name={name}
       render={({ field: { value, onChange }, fieldState }) => (
-        <Stack spacing={0.75}>
+        <Stack spacing={1}>
           <Typography id={labelId} variant="body2" sx={{ fontWeight: 600 }}>
             {label}
           </Typography>
@@ -42,7 +42,7 @@ export default function ShapePicker<T extends FieldValues>({ control, name, labe
             sx={{
               display: 'grid',
               gridTemplateColumns: (th) => `repeat(auto-fill, minmax(${th.spacing(5.5)}, 1fr))`,
-              gap: 0.75,
+              gap: 1,
               '& .MuiToggleButtonGroup-grouped': {
                 m: 0,
                 border: 1,

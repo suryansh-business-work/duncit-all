@@ -23,7 +23,7 @@ function Legend() {
     { key: 'active', label: t('workflows.builder.legendActive'), color: theme.palette.success.main, dashed: false },
   ];
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       <Typography variant="overline">{t('workflows.builder.connection')}</Typography>
       {rows.map((row) => (
         <Stack key={row.key} direction="row" spacing={1.5} sx={{ alignItems: 'center', px: 1, py: 0.5, borderRadius: 1, bgcolor: 'action.hover' }}>
@@ -54,7 +54,7 @@ export default function Palette({ kinds, onAdd }: Readonly<Props>) {
     event.dataTransfer.effectAllowed = 'move';
   };
   return (
-    <Stack spacing={1.25} sx={{ p: 1.5 }} data-testid="workflow-palette">
+    <Stack spacing={1} sx={{ p: 1.5 }} data-testid="workflow-palette">
       <Box>
         <Typography variant="subtitle2" component="h2" sx={{ fontWeight: 700 }}>
           {t('workflows.builder.palette')}
@@ -82,7 +82,7 @@ export default function Palette({ kinds, onAdd }: Readonly<Props>) {
                 onClick={() => onAdd(kind)}
                 aria-label={t('workflows.builder.addStep', { vars: { name: label } })}
                 data-testid={`workflow-palette-${kind}`}
-                sx={{ justifyContent: 'flex-start', textAlign: 'left', gap: 1.25, p: 1.25, borderRadius: 2, border: '2px solid', borderColor: color, background: cardFill(theme, color), cursor: 'grab' }}
+                sx={{ justifyContent: 'flex-start', textAlign: 'left', gap: 1, p: 1, borderRadius: 2, border: '2px solid', borderColor: color, background: cardFill(theme, color), cursor: 'grab' }}
               >
                 <IconTile icon={look.icon} color={color} />
                 <Box sx={{ minWidth: 0 }}>

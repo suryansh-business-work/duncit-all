@@ -2,6 +2,8 @@ import { Text, XStack } from 'tamagui';
 
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
+import { hitSlopFor } from '@/utils/hit-slop';
+
 /** One selectable delivery channel — the RN stand-in for a checkbox row. */
 export function MediumToggle({
   label,
@@ -10,6 +12,7 @@ export function MediumToggle({
 }: Readonly<{ label: string; selected: boolean; onPress: () => void }>) {
   return (
     <XStack
+      hitSlop={hitSlopFor(38)}
       testID={`attendance-otp-medium-${label}`}
       tabIndex={0}
       role="checkbox"

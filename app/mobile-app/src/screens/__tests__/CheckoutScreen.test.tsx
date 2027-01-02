@@ -1,13 +1,24 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { motion } from '@duncit/auth-tokens';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react-native';
+import { Animated } from 'react-native';
 
 import { CheckoutScreen } from '@/screens/CheckoutScreen';
 import { useCheckout } from '@/hooks/useCheckout';
+import { useCheckoutRentals } from '@/hooks/useCheckoutRentals';
 import { renderWithProviders } from '@/utils/test-utils';
 
 jest.mock('@/hooks/useCheckout', () => ({
   ...jest.requireActual('@/hooks/useCheckout'),
   useCheckout: jest.fn(),
 }));
+const mockPodGstPct = jest.fn();
+jest.mock('@/hooks/useCheckoutGst', () => ({
+  usePodGstPct: (...args: unknown[]) => mockPodGstPct(...args),
+}));
+jest.mock('@/hooks/useCheckoutRentals', () => {
+  const actual = jest.requireActual('@/hooks/useCheckoutRentals');
+  return { ...actual, useCheckoutRentals: jest.fn(actual.useCheckoutRentals) };
+});
 const mockDownloadTicket = jest.fn().mockResolvedValue(undefined);
 jest.mock('@/hooks/usePodHistory', () => ({
   usePodTicket: () => ({ download: mockDownloadTicket }),
@@ -27,6 +38,10 @@ jest.mock('@react-navigation/native', () => ({
 }));
 
 const mockedCheckout = useCheckout as jest.Mock;
+const mockedRentals = useCheckoutRentals as jest.Mock;
+const actualRentals = jest.requireActual<typeof import('@/hooks/useCheckoutRentals')>(
+  '@/hooks/useCheckoutRentals',
+).useCheckoutRentals;
 const pay = jest.fn();
 const createRazorpayOrder = jest.fn();
 const verifyRazorpay = jest.fn();
@@ -51,11 +66,16 @@ const order = {
 // Contact is read-only — it arrives prefilled via initialValues; the test only
 // fills the editable billing address fields.
 function fill() {
+  fireEvent.press(screen.getByTestId('checkout-row-billing'));
   fireEvent.changeText(screen.getByTestId('field-line1'), '12 Main Street');
   fireEvent.changeText(screen.getByTestId('field-city'), 'Pune');
   fireEvent.changeText(screen.getByTestId('field-state'), 'Maharashtra');
   fireEvent.changeText(screen.getByTestId('field-pincode'), '411001');
+  fireEvent.press(screen.getByTestId('checkout-sheet-billing-close'));
 }
+
+/** The coupon box lives in the sheet its row opens. */
+const openCoupon = () => fireEvent.press(screen.getByTestId('checkout-row-coupon'));
 
 const contactValues = {
   full_name: 'Riya Sharma',
@@ -90,6 +110,8 @@ beforeEach(() => {
     status: 'SUCCESS',
   });
   mockedCheckout.mockReturnValue(baseHook());
+  mockedRentals.mockImplementation(actualRentals);
+  mockPodGstPct.mockReturnValue(undefined);
 });
 
 const liveHook = () =>
@@ -108,6 +130,11 @@ async function fireRazorpaySuccess() {
     },
   });
 }
+
+/** How many whole bodies have risen in (PageRise) since the spy was set or cleared. */
+const rises = (timing: jest.SpyInstance) =>
+  timing.mock.calls.filter(([, config]) => config.duration === motion.base && config.delay === 0)
+    .length;
 
 describe('CheckoutScreen', () => {
   it('shows the loader and the unavailable state', () => {
@@ -147,14 +174,28 @@ describe('CheckoutScreen', () => {
       }),
     );
     renderWithProviders(<CheckoutScreen />);
+    // The row says what will be sent; the sheet lays it out.
+    expect(screen.getByTestId('checkout-row-contact-subtitle')).toHaveTextContent(
+      'Neha Verma · neha@d.com · +91 9000000000',
+    );
+    fireEvent.press(screen.getByTestId('checkout-row-contact'));
     expect(screen.getByText('Neha Verma')).toBeOnTheScreen();
     expect(screen.getByText('neha@d.com')).toBeOnTheScreen();
     expect(screen.getByText('+91 9000000000')).toBeOnTheScreen();
   });
 
+  it('warns before payment that the pod is at an external venue', () => {
+    const host_venue = { name: 'Chai Courtyard', image_urls: ['https://img/a.jpg'] };
+    mockedCheckout.mockReturnValue(baseHook({ pod: { ...pod, host_venue } }));
+    renderWithProviders(<CheckoutScreen />);
+    expect(screen.getByTestId('external-venue-notice')).toBeOnTheScreen();
+    expect(screen.queryByLabelText('Photo of Chai Courtyard')).toBeNull();
+  });
+
   it('shows a spinner in the contact card while the profile is still loading', () => {
     mockedCheckout.mockReturnValue(baseHook({ me: null, isLoading: true }));
     renderWithProviders(<CheckoutScreen />);
+    fireEvent.press(screen.getByTestId('checkout-row-contact'));
     expect(screen.getByTestId('checkout-contact-loading')).toBeOnTheScreen();
   });
 
@@ -168,15 +209,46 @@ describe('CheckoutScreen', () => {
     await waitFor(() => expect(pay).toHaveBeenCalledWith(expect.anything(), 500, null, 0, [], 500));
   });
 
-  it('pays and shows the success view', async () => {
+  it('pays and shows the success view, which rises in as it replaces the form', async () => {
+    const timing = jest.spyOn(Animated, 'timing');
     renderWithProviders(<CheckoutScreen />);
     expect(screen.getByTestId('order-summary')).toBeOnTheScreen();
     fill();
+    timing.mockClear();
     fireEvent.press(screen.getByTestId('checkout-submit'));
     await waitFor(() => expect(pay).toHaveBeenCalled());
     await waitFor(() => expect(screen.getByTestId('checkout-success')).toBeOnTheScreen());
+    expect(rises(timing)).toBe(1);
+    timing.mockRestore();
     fireEvent.press(screen.getByTestId('success-home'));
     expect(mockNavigate).toHaveBeenCalledWith('Home');
+  });
+
+  it("bills at the pod's own GST rate once the server answers it", () => {
+    mockPodGstPct.mockReturnValue(5);
+    renderWithProviders(<CheckoutScreen />);
+    expect(mockPodGstPct).toHaveBeenCalledWith('p1', 500);
+    fireEvent.press(screen.getByTestId('checkout-row-price'));
+    expect(screen.getByTestId('order-summary-gst')).toHaveTextContent('GST (5%)₹23.81');
+    expect(screen.getByTestId('order-summary-amount')).toHaveTextContent('₹500.00');
+  });
+
+  it('lists the rented items inside the order summary and adds them to its total', () => {
+    mockedRentals.mockReturnValue({
+      selections: [{ item_id: 'racket', quantity: 2 }],
+      totals: { rent: 300, deposit: 400, total: 700, count: 2 },
+      lines: [{ id: 'racket', name: 'Racket', quantity: 2, rent: 300, deposit: 400 }],
+      currency: '₹',
+      venueTerms: '',
+      settings: null,
+      agreed: false,
+      setAgreed: jest.fn(),
+      blocked: true,
+    });
+    renderWithProviders(<CheckoutScreen />);
+    const summary = screen.getByTestId('order-summary');
+    expect(within(summary).getByTestId('checkout-rentals')).toBeOnTheScreen();
+    expect(within(summary).getByTestId('order-summary-amount')).toHaveTextContent('₹1200.00');
   });
 
   it('surfaces a failed payment', async () => {
@@ -289,6 +361,7 @@ describe('CheckoutScreen', () => {
       currency_symbol: '₹',
     });
     renderWithProviders(<CheckoutScreen />);
+    openCoupon();
     fireEvent.changeText(screen.getByTestId('coupon-input'), 'TEN');
     fireEvent.press(screen.getByTestId('coupon-apply'));
     await waitFor(() => expect(screen.getByTestId('coupon-applied')).toBeOnTheScreen());
@@ -303,6 +376,7 @@ describe('CheckoutScreen', () => {
   it('surfaces an invalid coupon', async () => {
     previewCoupon.mockResolvedValueOnce({ ok: false, message: 'Coupon has expired' });
     renderWithProviders(<CheckoutScreen />);
+    openCoupon();
     fireEvent.changeText(screen.getByTestId('coupon-input'), 'BAD');
     fireEvent.press(screen.getByTestId('coupon-apply'));
     await waitFor(() => expect(screen.getByTestId('coupon-error')).toHaveTextContent(/expired/i));
@@ -334,6 +408,7 @@ describe('CheckoutScreen', () => {
       }),
     );
     renderWithProviders(<CheckoutScreen />);
+    openCoupon();
     fireEvent.press(screen.getByTestId('coupon-view-available'));
     fireEvent.press(screen.getByTestId('coupon-pick-SAVE20'));
     await waitFor(() => expect(previewCoupon).toHaveBeenCalledWith('SAVE20', 500));
@@ -372,6 +447,7 @@ describe('CheckoutScreen', () => {
 
   it('ignores an empty coupon code', () => {
     renderWithProviders(<CheckoutScreen />);
+    openCoupon();
     fireEvent.press(screen.getByTestId('coupon-apply'));
     expect(previewCoupon).not.toHaveBeenCalled();
   });
@@ -379,6 +455,7 @@ describe('CheckoutScreen', () => {
   it('surfaces a coupon apply error', async () => {
     previewCoupon.mockRejectedValueOnce(new Error('coupon service down'));
     renderWithProviders(<CheckoutScreen />);
+    openCoupon();
     fireEvent.changeText(screen.getByTestId('coupon-input'), 'TEN');
     fireEvent.press(screen.getByTestId('coupon-apply'));
     await waitFor(() =>
@@ -389,6 +466,7 @@ describe('CheckoutScreen', () => {
   it('uses a generic message for an invalid coupon with no message', async () => {
     previewCoupon.mockResolvedValueOnce({ ok: false, message: null });
     renderWithProviders(<CheckoutScreen />);
+    openCoupon();
     fireEvent.changeText(screen.getByTestId('coupon-input'), 'BAD');
     fireEvent.press(screen.getByTestId('coupon-apply'));
     await waitFor(() =>
@@ -408,6 +486,7 @@ describe('CheckoutScreen', () => {
       currency_symbol: '₹',
     });
     renderWithProviders(<CheckoutScreen />);
+    openCoupon();
     fireEvent.changeText(screen.getByTestId('coupon-input'), 'TEN');
     fireEvent.press(screen.getByTestId('coupon-apply'));
     await waitFor(() => expect(screen.getByTestId('coupon-applied')).toBeOnTheScreen());

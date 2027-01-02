@@ -25,6 +25,7 @@ import { fireAndForget } from '@/utils/fire-and-forget';
 import { formResolver } from '@/utils/form-resolver';
 import { AdEstimate } from './AdEstimate';
 import { AdMediaField } from './AdMediaField';
+import { AdOptionalFields } from './AdOptionalFields';
 import { AdScheduleFields } from './AdScheduleFields';
 
 const DESCRIPTION_MAX = 1000;
@@ -127,21 +128,7 @@ export function RunAdSheet({ product, kind, onClose, onSubmitted }: Readonly<Pro
           error={formState.errors.media_url?.message}
           onChange={(url) => setValue('media_url', url, { shouldValidate: true })}
         />
-        <FormTextField
-          control={control}
-          name="redirect_url"
-          label={t('adRequest.form.redirectUrl')}
-          hint={t('adRequest.form.redirectUrlHint')}
-          keyboardType="url"
-          autoCapitalize="none"
-        />
-        <FormTextField
-          control={control}
-          name="target_audience"
-          label={t('adRequest.form.targetAudience')}
-          hint={t('adRequest.form.targetAudienceHint')}
-          multiline
-        />
+        <AdOptionalFields control={control} />
         <AdEstimate
           pricing={ad.pricing}
           error={ad.pricingError}

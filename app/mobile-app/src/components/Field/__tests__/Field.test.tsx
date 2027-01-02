@@ -36,6 +36,18 @@ describe('Field', () => {
     expect(screen.getByTestId('amount-hint')).toHaveTextContent('Max 1999.');
   });
 
+  it('puts a hint above the control where asked, and keeps it beside an error', () => {
+    renderWithProviders(
+      <Field label="Amount" hint="Max 1999." hintAbove error="Too high" testID="amount">
+        <Text testID="control">child</Text>
+      </Field>,
+    );
+    const order = JSON.stringify(screen.toJSON());
+    expect(order.indexOf('Max 1999.')).toBeLessThan(order.indexOf('"child"'));
+    expect(screen.getByTestId('amount-error')).toHaveTextContent('Too high');
+    expect(screen.getByTestId('amount-hint')).toHaveTextContent('Max 1999.');
+  });
+
   it('shows the error and hides the hint when both are set', () => {
     renderWithProviders(
       <Field label="Email" hint="We never share it." error="Invalid email" testID="email">

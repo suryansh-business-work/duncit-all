@@ -2,11 +2,13 @@ import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Alert, Box, Fab, Stack } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
+import { spacing } from '@duncit/auth-tokens';
 import { PriceFilter, DateFilter, SortBy } from './queries';
 import HomeSearchRow from './HomeSearchRow';
 import HomeSkeleton from './HomeSkeleton';
 import HomeStatusRail from './HomeStatusRail';
 import MarketingAskBanner from './MarketingAskBanner';
+import VerifyEmailBanner from './VerifyEmailBanner';
 import Entrance from '../../components/motion/Entrance';
 import HomeNearbySection from './HomeNearbySection';
 import HomeClubsSection from './HomeClubsSection';
@@ -17,7 +19,9 @@ import OngoingPodsRail from './OngoingPodsRail';
 import ClubRecommendationRow from './ClubRecommendationRow';
 import PreviousPodsRail from './PreviousPodsRail';
 import SomethingForYouRail from './SomethingForYouRail';
+import HomeRandomPods from './HomeRandomPods';
 import AdSlot from '../../components/ads/AdSlot';
+import { LIVE_DOCK_HEIGHT_VAR, LIVE_DOCK_SHIFT } from '../../components/live-roles/dockOffsets';
 import { useHomeData } from './useHomeData';
 import { AIRY } from '../../components/ui-standard';
 import { useCategoryDarkIcons } from '../../hooks/useCategoryDarkIcons';
@@ -59,6 +63,7 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
     followedUsers,
     totalPods,
     previousPods,
+    activePods,
     categoryLabelOf,
     categoryOf,
   } = useHomeData({
@@ -90,16 +95,16 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
   // the See-all cards drop their count + jump-to-index while one is active.
   const railsFiltered = Boolean(categoryId) || priceFilter !== 'ALL' || dateFilter !== 'ALL';
 
-  // One 24px gutter for the whole page; the rails bleed out of it to the screen
-  // edges. The top group (search, stories, tiles) sits 24px apart, sections
-  // 40px — all on the 8px grid, the same as native.
+  // One page gutter (`spacing.screen`); the rails bleed out of it to the screen
+  // edges. The top group (search, stories, tiles) sits 16px apart, sections
+  // `spacing.sectionGap` — the same as native.
   return (
     <Stack
       data-testid="home-screen"
       spacing={AIRY.section}
-      sx={{ mt: -1, mx: -2, px: AIRY.gutter, minHeight: '100%' }}
+      sx={{ mx: -AIRY.gutter, px: AIRY.gutter, minHeight: '100%' }}
     >
-      <Stack spacing={AIRY.cluster}>
+      <Stack spacing={AIRY.title}>
       <Entrance enter={0}>
         <HomeSearchRow
           locationId={locationId}
@@ -116,6 +121,7 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
         clubStories={clubStories}
         followedUsers={followedUsers}
       />
+      {me?.email && me.is_email_verified === false && <VerifyEmailBanner onOpen={() => navigate('/profile?verifyEmail=1')} />}
       <MarketingAskBanner userId={me?.user_id} />
       <Entrance enter={1}>
         <Box ref={tilesRef} data-tour="home-categories">
@@ -148,6 +154,7 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
       <HomeClubsSection
         clubs={clubs}
         podsByClub={podsByClub}
+        hasFeaturedPods={featuredPods.length > 0}
         categoryLabelOf={categoryLabelOf}
         categoryIconOf={categoryIconOf}
       />
@@ -155,6 +162,7 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
       <HomePromoCards isHost={isHost} />
       <PreviousPodsRail pods={previousPods} filtered={railsFiltered} />
       <SomethingForYouRail />
+      <HomeRandomPods pods={activePods} categoryLabelOf={categoryLabelOf} categoryIconOf={categoryIconOf} />
       <AdSlot position="HOME_BOTTOM" variant="banner" />
       {isHost && (
         <Fab
@@ -164,11 +172,12 @@ export default function HomePage({ superCategorySlug, locationId, zoneName }: Re
           onClick={() => navigate('/create-pod')}
           sx={{
             position: 'fixed',
-            bottom: 'calc(var(--duncit-bottom-nav-overlay-offset, 88px) + 16px)',
-            right: 16,
+            // Above the live bar (and the app-install bar) while they are there.
+            bottom: `calc(var(--duncit-bottom-nav-overlay-offset, 88px) + var(--duncit-app-banner-offset, 0px) + var(${LIVE_DOCK_HEIGHT_VAR}, 0px) + 16px)`,
+            right: spacing.screen,
             zIndex: 5,
             // Slides with the bottom menu as the page is scrolled.
-            transform: 'translateY(var(--duncit-bottom-nav-shift, 0px))',
+            transform: LIVE_DOCK_SHIFT,
             transition: (theme) => theme.transitions.create('transform', { duration: theme.transitions.duration.short }),
           }}
         >

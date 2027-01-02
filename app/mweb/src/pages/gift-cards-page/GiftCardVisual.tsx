@@ -1,9 +1,13 @@
 import { useState } from 'react';
-import { Box } from '@mui/material';
-import FlipIcon from '@mui/icons-material/Flip';
-import { DuncitIconButton } from '@duncit/buttons';
-import { canFlipGiftCard, giftCardArtwork, MEDIA_SCRIM } from '@duncit/utils';
+import { Box, Stack } from '@mui/material';
+import ReplayIcon from '@mui/icons-material/Replay';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import { motion, radii } from '@duncit/auth-tokens';
+import { DuncitButton } from '@duncit/buttons';
+import { formatMoney, GIFT_CARD_RATIO, giftCardArtwork, MEDIA_SCRIM } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
+import { REDUCED_MOTION, transformEase } from '../../theme/motion';
+import GiftCardBack from './GiftCardBack';
 import GiftCardFace from './GiftCardFace';
 import type { GiftCardScopeType } from './queries';
 
@@ -15,108 +19,113 @@ interface GiftCardVisualProps {
   /** The catalogue design's name — the card's title when set. */
   designName?: string;
   scopeImageUrl: string;
-  /** Admin-uploaded card faces; empty on both keeps the gradient card flat. */
+  /** Admin-uploaded card faces; empty on both keeps the gradient card. */
   artworkFrontUrl?: string;
   artworkBackUrl?: string;
   amount: number;
   currencySymbol: string;
-  /** Shown on owned cards only — a shared preview never prints a code. */
+  /** Owned cards only — it sits on the back, under the foil. */
   code?: string;
-  /** Dense variant for the theme picker's option tiles. Never flips: the tile
-   * is itself a button, so a second control inside it would fight the tap. */
+  /** What the foil says on a card with no code to scratch for. */
+  sealedLabel?: string;
+  /** How long the card lasts, named on the back when known. */
+  validityMonths?: number;
+  /** Dense variant for option tiles. Never flips: the tile is itself a button,
+   * so a second control inside it would fight the tap. */
   compact?: boolean;
   testId?: string;
 }
 
 const COMPACT_HEIGHT = 118;
-const FULL_HEIGHT = 172;
-/** Long enough to read as a card turning over, short enough not to be in the way. */
-const FLIP_MS = 600;
+/** Room for the back's words at 360px; wider cards keep the artwork's 16:10. */
+const CARD_MIN_HEIGHT = 216;
+const HALF_FLIP = motion.slide / 2;
+
+/** One side in the shared grid cell; the side turned away leaves the tab order
+ * and the accessibility tree once it is edge-on. */
+const faceSx = (shown: boolean) => ({
+  gridArea: '1 / 1',
+  position: 'relative',
+  // A stated width: without it the minimum height would widen the 16:10 front past a narrow column.
+  width: '100%',
+  minWidth: 0,
+  minHeight: CARD_MIN_HEIGHT,
+  backfaceVisibility: 'hidden',
+  borderRadius: `${radii.xs}px`,
+  boxShadow: `0 14px 30px ${MEDIA_SCRIM.control}`,
+  visibility: shown ? 'visible' : 'hidden',
+  transition: `visibility 0s linear ${HALF_FLIP}ms`,
+  [REDUCED_MOTION]: { transition: 'none' },
+});
 
 /**
- * THE gift card — the one visual every surface of the feature renders. Without
- * artwork it is the gradient card it has always been; once a category ships a
- * front or a back image, the same card gains a real flip between its two faces.
+ * THE gift card — the one visual every surface of the feature renders. It has
+ * two sides: the value on the front; on the back what a pod is and, on an owned
+ * card, the code under a scratch foil. Native twin: GiftCardVisual.
  */
 export default function GiftCardVisual({
-  scopeType,
-  scopeCategoryId,
-  scopeName,
-  designName,
-  scopeImageUrl,
   artworkFrontUrl,
   artworkBackUrl,
-  amount,
-  currencySymbol,
   code,
+  sealedLabel,
+  validityMonths,
   compact = false,
   testId,
+  ...face
 }: Readonly<GiftCardVisualProps>) {
   const { t } = useTranslation();
   const [flipped, setFlipped] = useState(false);
+  const [revealed, setRevealed] = useState(false);
   const artwork = giftCardArtwork(artworkFrontUrl, artworkBackUrl);
-  const canFlip = !compact && canFlipGiftCard(artwork);
-  const height = compact ? COMPACT_HEIGHT : FULL_HEIGHT;
+  const front = <GiftCardFace {...face} artworkUrl={artwork.front} compact={compact} testId={testId} />;
 
-  const faceProps = {
-    scopeType,
-    scopeCategoryId,
-    scopeName,
-    designName,
-    scopeImageUrl,
-    amount,
-    currencySymbol,
-    code,
-    compact,
-  };
+  if (compact) {
+    return <Box sx={{ position: 'relative', width: '100%', height: COMPACT_HEIGHT }}>{front}</Box>;
+  }
+
+  const flip = () => setFlipped((was) => !was);
 
   return (
-    <Box sx={{ position: 'relative', width: '100%', height, perspective: '1200px' }}>
-      <Box
-        sx={{
-          position: 'relative',
-          width: '100%',
-          height: '100%',
-          transformStyle: 'preserve-3d',
-          transition: `transform ${FLIP_MS}ms`,
-          transform: flipped ? 'rotateY(180deg)' : 'none',
-        }}
-      >
-        <Box sx={{ position: 'absolute', inset: 0, backfaceVisibility: 'hidden' }}>
-          <GiftCardFace side="FRONT" artworkUrl={artwork.front} testId={testId} {...faceProps} />
-        </Box>
-        {canFlip && (
-          <Box
-            sx={{
-              position: 'absolute',
-              inset: 0,
-              backfaceVisibility: 'hidden',
-              transform: 'rotateY(180deg)',
-            }}
-          >
-            <GiftCardFace side="BACK" artworkUrl={artwork.back} {...faceProps} />
-          </Box>
-        )}
-      </Box>
-      {canFlip && (
-        <DuncitIconButton
-          data-testid="gift-card-flip"
-          size="small"
-          onClick={() => setFlipped((was) => !was)}
-          aria-label={t('mweb.giftCards.flipCard')}
+    <Stack spacing={0.5} sx={{ width: '100%', maxWidth: 420, mx: 'auto' }}>
+      {/* A tap anywhere on the card turns it; the button below does the same for a keyboard. */}
+      <Box data-testid="gift-card-turner" role="presentation" onClick={flip} sx={{ perspective: '1200px', cursor: 'pointer' }}>
+        <Box
           sx={{
-            position: 'absolute',
-            right: 8,
-            bottom: 8,
-            zIndex: 2,
-            color: '#fff',
-            bgcolor: MEDIA_SCRIM.control,
-            '&:hover': { bgcolor: MEDIA_SCRIM.text },
+            display: 'grid',
+            gridTemplateColumns: 'minmax(0, 1fr)',
+            transformStyle: 'preserve-3d',
+            transition: transformEase(motion.slide),
+            transform: flipped ? 'rotateY(180deg)' : 'none',
+            [REDUCED_MOTION]: { transition: 'none' },
           }}
         >
-          <FlipIcon fontSize="small" />
-        </DuncitIconButton>
-      )}
-    </Box>
+          <Box data-testid="gift-card-front-side" sx={{ ...faceSx(!flipped), aspectRatio: GIFT_CARD_RATIO }}>
+            {front}
+          </Box>
+          <Box data-testid="gift-card-back-side" sx={{ ...faceSx(flipped), transform: 'rotateY(180deg)' }}>
+            <GiftCardBack
+              seed={face.scopeCategoryId || face.scopeName || face.scopeType}
+              artworkUrl={artwork.back || artwork.front}
+              amountLabel={formatMoney(face.amount, { symbol: face.currencySymbol })}
+              code={code}
+              sealedLabel={sealedLabel}
+              validityMonths={validityMonths}
+              revealed={revealed}
+              onReveal={() => setRevealed(true)}
+            />
+          </Box>
+        </Box>
+      </Box>
+      <Stack direction="row" spacing={1} sx={{ justifyContent: 'center', flexWrap: 'wrap' }}>
+        <DuncitButton data-testid="gift-card-flip" variant="text" startIcon={<ReplayIcon />} onClick={flip} sx={{ minHeight: 44 }}>
+          {flipped ? t('mweb.giftCards.seeFront') : t('mweb.giftCards.seeBack')}
+        </DuncitButton>
+        {flipped && code && !revealed && (
+          <DuncitButton data-testid="gift-card-reveal" variant="text" startIcon={<VisibilityIcon />} onClick={() => setRevealed(true)} sx={{ minHeight: 44 }}>
+            {t('mweb.giftCards.revealCode')}
+          </DuncitButton>
+        )}
+      </Stack>
+    </Stack>
   );
 }

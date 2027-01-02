@@ -9,6 +9,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { type HostPerson } from './AttendeesSection';
 import { PlaceChargeTag } from './PlaceChargeTag';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { TEXT_TARGET } from '@/utils/hit-slop';
 
 export { AttendeesSection, buildAttendeePeople, buildHostPeople } from './AttendeesSection';
 
@@ -71,6 +72,7 @@ export function AboutSection({ pod }: Readonly<{ pod: PodDetail }>) {
           lineHeight={24}
           fontWeight="600"
           color="$accent"
+          paddingVertical={TEXT_TARGET.paddingVertical}
         >
           {open ? t('mweb.podDetails.showLess') : t('mweb.podDetails.readMore')}
         </Text>

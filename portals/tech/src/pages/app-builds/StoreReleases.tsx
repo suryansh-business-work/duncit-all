@@ -35,7 +35,7 @@ export default function StoreReleases<R>({ title, empty, releases, keyOf, render
       )}
       <Stack spacing={1}>
         {releases.map((r) => (
-          <Stack key={keyOf(r)} spacing={0.25}>
+          <Stack key={keyOf(r)} spacing={0.5}>
             {renderRow(r)}
           </Stack>
         ))}

@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Box, Stack } from '@mui/material';
 import GroupsOutlinedIcon from '@mui/icons-material/GroupsOutlined';
+import { spacing } from '@duncit/auth-tokens';
 import {
   clubCityName,
   type ClubCardFacts,
@@ -57,7 +58,8 @@ export default function ClubsGroupedBody({
   const isEmpty = cities.length === 0 && localities.length === 0;
 
   return (
-    <Stack spacing={2}>
+    // With the page's own gap above: one section gap down from the chips.
+    <Stack spacing={2} sx={{ pt: 1 }} data-testid="clubs-grouped-body">
       {openCity && (
         <SectionHeader
           testId="clubs-city-heading"
@@ -76,12 +78,16 @@ export default function ClubsGroupedBody({
           ))}
         </Box>
       )}
-      {localities.map(({ locality, clubs: grouped }) => (
-        <Stack key={locality || 'other-areas'} spacing={1.25}>
-          <SectionHeader testId="clubs-locality-heading" title={locality || t('mweb.clubsPage.otherAreas')} />
-          <ClubsGrid clubs={grouped} facts={facts} onOpen={onOpenClub} onOpenPod={onOpenPod} />
+      {localities.length > 0 && (
+        <Stack data-testid="clubs-localities" spacing={spacing.sectionGap / 8}>
+          {localities.map(({ locality, clubs: grouped }) => (
+            <Stack key={locality || 'other-areas'} spacing={1.5}>
+              <SectionHeader testId="clubs-locality-heading" title={locality || t('mweb.clubsPage.otherAreas')} />
+              <ClubsGrid clubs={grouped} facts={facts} onOpen={onOpenClub} onOpenPod={onOpenPod} />
+            </Stack>
+          ))}
         </Stack>
-      ))}
+      )}
     </Stack>
   );
 }

@@ -1,10 +1,6 @@
 import type { ReactNode } from 'react';
-import { Box, keyframes } from '@mui/material';
-
-const rise = keyframes`
-  0% { opacity: 0; transform: translateY(12px); }
-  100% { opacity: 1; transform: translateY(0); }
-`;
+import { Box } from '@mui/material';
+import { RISE_IN_SX } from './motion/riseChildren';
 
 interface Props {
   children: ReactNode;
@@ -27,8 +23,7 @@ export default function AuthScreenFrame({ children, center }: Readonly<Props>) {
         zIndex: 1,
         width: '100%',
         maxWidth: 420,
-        px: 1,
-        animation: `${rise} 0.4s cubic-bezier(.2,.7,.2,1) both`,
+        ...RISE_IN_SX,
         flex: '1 0 auto',
         display: 'flex',
         flexDirection: 'column',

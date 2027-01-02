@@ -31,6 +31,12 @@ import {
 import { DesignEditorPage, DesignsPage } from './pages/gift-cards/designs';
 import { GiftCardOrderDetailPage, GiftCardOrdersPage } from './pages/gift-cards/orders';
 import GiftCardSettingsPage from './pages/gift-cards/settings/GiftCardSettingsPage';
+import {
+  NEW_OFFER_NOTIFICATION_PATH,
+  NewOfferNotificationPage,
+  OFFER_NOTIFICATIONS_PATH,
+  OfferNotificationsPage,
+} from './pages/offer-notifications';
 import { runtime } from './runtime';
 
 const { LoginPage, session } = runtime;
@@ -68,6 +74,9 @@ export default function App() {
       <Route path="/commission-offers/all" element={authed(<OffersPage />)} />
       <Route path="/commission-offers/pods" element={authed(<OfferPodsPage />)} />
       <Route path="/commission-offers/:id" element={authed(<OfferPage />)} />
+
+      <Route path={OFFER_NOTIFICATIONS_PATH} element={authed(<OfferNotificationsPage />)} />
+      <Route path={NEW_OFFER_NOTIFICATION_PATH} element={authed(<NewOfferNotificationPage />)} />
 
       <Route path="/coupons" element={authed(<CouponsPage />)} />
       <Route path="/coupons/:couponId" element={authed(<CouponDetailPage />)} />

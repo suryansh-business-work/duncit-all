@@ -37,6 +37,7 @@ export function buildPodsColumns(deps: Readonly<PodsColumnDeps>): DuncitColumn<P
   const placeValue = (p: PodRow) => {
     if (p.pod_mode === 'VIRTUAL') return p.meeting_platform ?? 'Virtual';
     if (p.venue_id) return venueName(p.venue_id);
+    if (p.host_venue) return p.host_venue.name;
     return locName(p.location_id ?? '');
   };
   const renderActions = (p: PodRow) => (

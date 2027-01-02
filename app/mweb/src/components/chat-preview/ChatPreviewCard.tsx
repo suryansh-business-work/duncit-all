@@ -111,14 +111,14 @@ export default function ChatPreviewCard({ kind, id, onJoinClub, isExpired = fals
   }
 
   return (
-    <Stack spacing={1.25} component="section" aria-labelledby={titleId} data-testid={`chat-preview-${kind.toLowerCase()}`}>
+    <Stack spacing={1.5} component="section" aria-labelledby={titleId} data-testid={`chat-preview-${kind.toLowerCase()}`}>
       <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
         <Box>
           <Typography id={titleId} variant="h6" component="h2">
             {kind === 'POD' ? t('mweb.chat.podChat') : t('mweb.chat.clubChat')}
           </Typography>
           {chat.preview && (
-            <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }} data-testid="chat-preview-status">
+            <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }} data-testid="chat-preview-status">
               <Box aria-hidden sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: chat.preview.closed ? 'text.disabled' : 'primary.main' }} />
               <Typography variant="body2" color={chat.preview.closed ? 'text.secondary' : 'primary'}>
                 {chat.preview.closed ? t('mweb.chatRoom.ended') : t('mweb.chat.liveNow')}

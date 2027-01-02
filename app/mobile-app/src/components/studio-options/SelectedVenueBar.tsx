@@ -45,7 +45,7 @@ export function SelectedVenueBar({ venues, venue, onSelect, isLoading, error }: 
   }
   if (canSwitchVenues(venues)) {
     return (
-      <YStack gap={6}>
+      <YStack gap={8}>
         <VenueSwitcher venues={venues} venueId={venue.id} onSelect={onSelect} />
         <Text testID="selected-venue-hint" fontSize={12} color="$muted">
           {t('mweb.studioOptions.selectVenueHint')}

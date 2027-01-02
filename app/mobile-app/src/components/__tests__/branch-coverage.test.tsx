@@ -83,6 +83,9 @@ describe('component branch variants', () => {
     } as never;
     renderWithProviders(<ChatRoomCard room={room} onPress={jest.fn()} />);
     expect(screen.getByText('1 member')).toBeOnTheScreen();
+    expect(screen.getByTestId('chat-room-last-r1')).toHaveTextContent(
+      'No messages yet. Say hello!',
+    );
   });
 
   it('ExploreActionButton active + loading variants', () => {

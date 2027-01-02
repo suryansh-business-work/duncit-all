@@ -1,14 +1,11 @@
-import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 
-import { useThemeColors } from '@/hooks/useThemeColors';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { useTranslation } from '@/hooks/useTranslation';
 import { cartLineKey, type CartLine } from '@/stores/cart.store';
 import type { ProductShippingQuote } from '@/hooks/useProductShippingQuote';
 import type { CheckoutBreakup } from '@/utils/checkout-math';
 import { formatMoney } from '@/utils/checkout-math';
-import type { CoinCheckoutSummary } from '@duncit/utils';
-import { CoinSummaryRows } from '@/components/checkout/CoinSummaryRows';
 
 import { DeliveryRows } from './DeliveryRows';
 import { ProductLineRow } from './ProductLineRow';
@@ -17,8 +14,6 @@ import { Row } from './SummaryRow';
 interface Props {
   lines: CartLine[];
   breakup: CheckoutBreakup;
-  /** Coins spent, left and earned on this bill. Absent hides the coin block. */
-  coins?: CoinCheckoutSummary | null;
   subtotal: number;
   quote: ProductShippingQuote | null;
   shippingLoading: boolean;
@@ -28,7 +23,7 @@ interface Props {
   onInfo: (productId: string) => void;
   /** What rounding the charge up to a whole rupee adds. Zero hides the row. */
   roundOff?: number;
-  /** What is actually charged — after the coupon, the round-off and the coins.
+  /** What is actually charged — after the coupon and the round-off.
    * Absent falls back to the undiscounted bill. */
   payable?: number;
 }
@@ -46,38 +41,19 @@ export function ProductOrderSummary({
   shippingLoading,
   pincodeValid,
   onInfo,
-  coins = null,
   roundOff = 0,
   payable,
 }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { accent } = useThemeColors();
   const fmt = (value: number) => formatMoney(breakup.currency, value);
   const estimated = !!quote && !quote.all_quoted;
 
   return (
-    <YStack
-      testID="product-order-summary"
-      borderRadius={24}
-      borderWidth={1}
-      borderColor="$cardBorder"
-      backgroundColor="$surface"
-      padding={16}
-      gap={8}
-    >
-      <XStack gap={8} alignItems="center">
-        <MaterialIcons name="shopping-bag" size={20} color={accent} />
-        <YStack flex={1} minWidth={0}>
-          <Text fontSize={11} fontWeight="600" textTransform="uppercase" color="$muted">
-            {t('mweb.checkout.orderSummary')}
-          </Text>
-          <Text fontSize={16} fontWeight="700" color="$color" numberOfLines={1}>
-            {t('mweb.checkout.yourOrder')}
-          </Text>
-        </YStack>
-      </XStack>
-      <YStack height={1} backgroundColor="$borderColor" marginVertical={4} />
-      <YStack gap={6}>
+    <SurfaceCard testID="product-order-summary" gap={8}>
+      <Text role="heading" fontSize={17} fontWeight="600" color="$color">
+        {t('mweb.checkout.yourOrder')}
+      </Text>
+      <YStack gap={12} marginTop={4}>
         {lines.map((line) => (
           <ProductLineRow
             key={`${line.pod_id}:${cartLineKey(line)}`}
@@ -95,11 +71,6 @@ export function ProductOrderSummary({
         pincodeValid={pincodeValid}
         currency={breakup.currency}
       />
-      {estimated ? (
-        <Text testID="product-shipping-estimated" fontSize={11.5} color="$muted">
-          {t('mweb.checkout.deliveryEstimatedNote')}
-        </Text>
-      ) : null}
       {/* No GST is charged while Duncit is not GST-registered: no tax line then. */}
       {breakup.gstPct > 0 ? (
         <Row
@@ -111,8 +82,17 @@ export function ProductOrderSummary({
         <Row label={t('mweb.checkout.roundOff')} value={`+ ${fmt(roundOff)}`} />
       ) : null}
       <YStack height={1} backgroundColor="$borderColor" marginVertical={4} />
-      <Row label={t('mweb.checkout.totalPayable')} value={fmt(payable ?? breakup.total)} bold />
-      <CoinSummaryRows coins={coins} />
-    </YStack>
+      <Row
+        label={t('mweb.checkout.totalPayable')}
+        value={fmt(payable ?? breakup.total)}
+        bold
+        rolls
+      />
+      {estimated ? (
+        <Text testID="product-shipping-estimated" fontSize={11.5} color="$muted">
+          {t('mweb.checkout.deliveryEstimatedNote')}
+        </Text>
+      ) : null}
+    </SurfaceCard>
   );
 }

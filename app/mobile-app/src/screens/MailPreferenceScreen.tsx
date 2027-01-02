@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { AuthMessagesCard, OptOutReasonCard } from '@/components/comm-preference';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { AddContactButton } from '@/components/contact-change/AddContactButton';
 import { DetailSkeleton } from '@/components/Skeleton';
 import { StackScreen } from '@/components/StackScreen';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { MailPreferenceBulkButton, MailPreferenceSection } from '@/components/mail-preference';
 import { useMailPreferences } from '@/hooks/useMailPreferences';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -62,13 +64,19 @@ export function MailPreferenceScreen() {
 
   const failed = state.loadFailed || !preference;
   const loaded = failed ? (
-    <YStack flex={1} alignItems="center" justifyContent="center" padding={24}>
+    <YStack
+      flex={1}
+      alignItems="center"
+      justifyContent="center"
+      padding={24}
+      paddingHorizontal={spacing.screen}
+    >
       <Text testID="mail-preference-error" role="alert" color="$muted">
         {t('mailPreference.loadFailed')}
       </Text>
     </YStack>
   ) : (
-    <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 32 }}>
+    <RefreshScrollView flex={1} contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.lg }}>
       <Text fontSize={14} color="$muted">
         {t('mailPreference.subtitle', { vars: { email: preference.email } })}
       </Text>
@@ -107,7 +115,12 @@ export function MailPreferenceScreen() {
   );
 
   const addEmail = (
-    <YStack testID="mail-preference-no-email" padding={16} gap={12}>
+    <YStack
+      testID="mail-preference-no-email"
+      paddingVertical={16}
+      paddingHorizontal={spacing.screen}
+      gap={12}
+    >
       <Text fontSize={14} color="$muted">
         {t('mweb.profile.addEmailHint')}
       </Text>

@@ -51,14 +51,17 @@ export interface HostOfferAnswers extends OfferAnswerState {
 export function usePodVenueOffer(podId: string, onAnswered?: () => unknown) {
   const { t } = useTranslation();
   const [offer, setOffer] = useState<PodVenueOffer | null>(null);
+  const [failed, setFailed] = useState(false);
 
   const refresh = useCallback(async () => {
     if (!podId) return;
     try {
       const res = await graphqlRequest(PodVenueOfferDocument, { pod_id: podId }, { auth: true });
       setOffer(res.podVenueOffer ?? null);
+      setFailed(false);
     } catch (err: unknown) {
       // The card keeps what it showed; the next refresh tries again.
+      setFailed(true);
       logs.mobileApp.warn('usePodVenueOffer', 'load', { error: err, pod_id: podId });
     }
   }, [podId]);
@@ -113,5 +116,5 @@ export function usePodVenueOffer(podId: string, onAnswered?: () => unknown) {
       ),
   };
 
-  return { offer, refresh, host };
+  return { offer, failed, refresh, host };
 }

@@ -9,7 +9,6 @@ import {
 } from '@duncit/forms/schemas';
 import { isVenueNetworkCameraKind } from '@duncit/utils';
 
-import { DuncitButton } from '@/components/DuncitButton';
 import { DuncitDialog } from '@/components/DuncitDialog';
 import { ConfirmFooter } from '@/components/DuncitDialog/ConfirmFooter';
 import type { VenueCameraKind, VenueCameraPurpose } from '@/generated/graphql/graphql';
@@ -21,6 +20,7 @@ import { ActionError } from '../devices/LoadStates';
 import { useVenueSmartAction } from '../devices/useVenueSmartAction';
 import type { AddCameraValues } from './cameraCopy';
 import { CAMERA_SIGN_IN_DEFAULTS, cameraSignInSchema } from './cameraSignIn.types';
+import { ManageRow } from './ManageRow';
 import { NetworkFields } from './NetworkFields';
 import { SaveVenueSmartCameraDocument } from './queries';
 import type { CameraDetail } from './useCameras';
@@ -78,11 +78,11 @@ export function CameraAddressEdit({ camera, onSaved }: Readonly<Props>) {
 
   return (
     <>
-      <DuncitButton
+      <ManageRow
         testID="venue-smart-camera-address"
-        label={t('venueSmartCameras.cameras.detail.changeAddress')}
-        variant="outline"
-        fullWidth
+        icon="lan"
+        title={t('venueSmartCameras.cameras.detail.changeAddress')}
+        subtitle={t('venueSmartCameras.cameras.detail.changeAddressHint')}
         onPress={() => setOpen(true)}
       />
       <DuncitDialog

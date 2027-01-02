@@ -54,7 +54,7 @@ export function AgentChat({ isAvailable, canAct, onRegisterRestart }: Readonly<P
   return (
     <Stack sx={{ flex: 1, minHeight: 0 }}>
       <Stack
-        spacing={1.25}
+        spacing={1.5}
         role="log"
         aria-live="polite"
         data-testid="shell-agent-thread"
@@ -77,7 +77,7 @@ export function AgentChat({ isAvailable, canAct, onRegisterRestart }: Readonly<P
             </Typography>
             <Stack
               direction="row"
-              spacing={0.75}
+              spacing={1}
               useFlexGap
               sx={{
                 flexWrap: "wrap",

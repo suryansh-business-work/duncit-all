@@ -1,7 +1,7 @@
 import { act, fireEvent, screen } from '@testing-library/react-native';
 
 import { SignInLocation } from '@/components/SignInLocation';
-import { setLocationAfterSignIn } from '@/services/sign-in-location';
+import { hasNoSavedLocation, setLocationAfterSignIn } from '@/services/sign-in-location';
 import { useAuthStore } from '@/stores/auth.store';
 import { renderWithProviders } from '@/utils/test-utils';
 
@@ -31,6 +31,8 @@ const signIn = (surveyCompleted = true, referralPromptPending = false) =>
 beforeEach(() => {
   jest.clearAllMocks();
   setLocation.mockResolvedValue(false);
+  // These accounts already hold a city, so no full-screen ask comes first.
+  jest.mocked(hasNoSavedLocation).mockResolvedValue(false);
   useAuthStore.setState({
     token: null,
     surveyCompleted: true,
@@ -45,7 +47,7 @@ describe('SignInLocation', () => {
     expect(setLocation).not.toHaveBeenCalled();
     await signIn();
     expect(setLocation).toHaveBeenCalledTimes(1);
-    expect(setLocation).toHaveBeenCalledWith('jwt');
+    expect(setLocation).toHaveBeenCalledWith('jwt', expect.any(Function));
     expect(useAuthStore.getState().locationPending).toBe(false);
     expect(screen.queryByTestId('city-picker')).toBeNull();
   });

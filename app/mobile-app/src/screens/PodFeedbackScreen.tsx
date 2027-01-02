@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import {
   buildPodFeedbackInput,
   canSubmitPodFeedback,
@@ -85,11 +86,13 @@ export function PodFeedbackScreen() {
     }
   };
 
+  // The rating form owns its scroll and pinned buttons; the other states scroll here.
+  let card;
   let body;
   if (loading) {
     body = <Spinner {...loadingRegion} testID="pod-feedback-loading" color="$primary" />;
   } else if (form?.can_rate) {
-    body = (
+    card = (
       <PodFeedbackCard
         podTitle={form.pod.title}
         // Saved this visit counts too: the answers are stored, so the screen
@@ -129,9 +132,18 @@ export function PodFeedbackScreen() {
 
   return (
     <StackScreen title={t('mweb.podFeedback.pageTitle')} testID="pod-feedback-screen">
-      <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16, paddingBottom: 32 }}>
-        <YStack gap={12}>{body}</YStack>
-      </RefreshScrollView>
+      {card ?? (
+        <RefreshScrollView
+          flex={1}
+          contentContainerStyle={{
+            padding: 16,
+            paddingHorizontal: spacing.screen,
+            paddingBottom: 32,
+          }}
+        >
+          <YStack gap={12}>{body}</YStack>
+        </RefreshScrollView>
+      )}
     </StackScreen>
   );
 }

@@ -182,7 +182,7 @@ describe('profileMenuSections', () => {
     expect(sectionKeys(ALL_ON)).toEqual([
       { id: 'explore', items: ['ask-duncit', 'ideas', 'leaderboard', 'badges'] },
       { id: 'work', items: ['gigs', 'membership'] },
-      { id: 'loyalty', items: ['duncit-coin', 'gift-cards-buy', 'gift-cards-redeem', 'referral'] },
+      { id: 'loyalty', items: ['duncit-coin', 'coupons', 'gift-cards-buy', 'gift-cards-redeem', 'referral'] },
       { id: 'shopping', items: ['shop', 'cart', 'food-orders', 'orders', 'addresses', 'rentals'] },
       { id: 'account', items: ['account', 'saved', 'contacts', 'verification', 'ai-usage', 'tour', 'plans'] },
       { id: 'support', items: ['help', 'faqs', 'tutorials'] },
@@ -193,7 +193,7 @@ describe('profileMenuSections', () => {
     expect(sectionKeys(ALL_OFF)).toEqual([
       { id: 'explore', items: ['ideas', 'badges'] },
       { id: 'work', items: ['gigs'] },
-      { id: 'loyalty', items: ['duncit-coin', 'referral'] },
+      { id: 'loyalty', items: ['duncit-coin', 'coupons', 'referral'] },
       { id: 'shopping', items: ['food-orders', 'rentals'] },
       { id: 'account', items: ['account', 'saved', 'contacts', 'verification', 'ai-usage'] },
       { id: 'support', items: ['help', 'faqs', 'tutorials'] },
@@ -223,6 +223,7 @@ describe('profileSectionSubtitleKeys', () => {
     const loyalty = profileMenuSections(ALL_ON).find((s) => s.id === 'loyalty');
     expect(profileSectionSubtitleKeys(loyalty?.items ?? [])).toEqual([
       'mweb.coin.title',
+      'mweb.coupons.title',
       'mweb.giftCards.title',
       'mweb.referral.title',
     ]);

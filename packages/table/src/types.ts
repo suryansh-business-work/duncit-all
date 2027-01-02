@@ -110,5 +110,11 @@ interface DuncitColumnBase<T> {
   /** Keeps the column in view at that edge while the rest scroll sideways. */
   pinned?: 'left' | 'right';
   valueGetter?: (row: T) => unknown; // plain fn, wrapped into AG Grid internally
+  /**
+   * What `clientTableFetch` sorts and filters this column on, when `row[field]`
+   * is not what the cell shows: the displayed word for a computed text column,
+   * the amount in rupees for money held in paise. A server table ignores it.
+   */
+  sortValue?: (row: T) => unknown;
   cellRenderer?: (row: T) => React.ReactNode; // custom cells (avatars, chips, actions)
 }

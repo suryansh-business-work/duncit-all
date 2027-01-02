@@ -5,6 +5,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useLogout } from '@/hooks/useLogout';
@@ -34,7 +35,7 @@ export const ACCOUNT_ROWS: readonly { route: AccountRoute; labelKey: string; ico
  */
 export function AccountTab() {
   const { t } = useStudioCopy();
-  const { muted } = useThemeColors();
+  const { muted, danger } = useThemeColors();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const me = useMe().data?.me;
   const logout = useLogout();
@@ -55,27 +56,28 @@ export function AccountTab() {
       <SurfaceCard paddingVertical={8}>
         <YStack>
           {ACCOUNT_ROWS.map((row, index) => (
-            <XStack
-              key={row.route}
-              testID={`studio-account-${row.route}`}
-              role="button"
-              aria-label={t(row.labelKey)}
-              tabIndex={0}
-              onPress={() => navigation.navigate(row.route)}
-              pressStyle={PRESS_STYLE.row}
-              alignItems="center"
-              gap={16}
-              minHeight={68}
-              paddingVertical={12}
-              borderTopWidth={index === 0 ? 0 : 1}
-              borderColor="$borderColor"
-            >
-              <IconDisc name={row.icon} />
-              <Text flex={1} fontSize={15} fontWeight="600" color="$color">
-                {t(row.labelKey)}
-              </Text>
-              <MaterialIcons name="chevron-right" size={20} color={muted} />
-            </XStack>
+            <RiseItem key={row.route} index={index}>
+              <XStack
+                testID={`studio-account-${row.route}`}
+                role="button"
+                aria-label={t(row.labelKey)}
+                tabIndex={0}
+                onPress={() => navigation.navigate(row.route)}
+                pressStyle={PRESS_STYLE.row}
+                alignItems="center"
+                gap={16}
+                minHeight={68}
+                paddingVertical={12}
+                borderTopWidth={index === 0 ? 0 : 1}
+                borderColor="$borderColor"
+              >
+                <IconDisc name={row.icon} />
+                <Text flex={1} fontSize={15} fontWeight="600" color="$color">
+                  {t(row.labelKey)}
+                </Text>
+                <MaterialIcons name="chevron-right" size={20} color={muted} />
+              </XStack>
+            </RiseItem>
           ))}
         </YStack>
       </SurfaceCard>
@@ -84,6 +86,7 @@ export function AccountTab() {
         label={t('studioApp.account.signOut')}
         variant="outline"
         tone="danger"
+        icon={<MaterialIcons name="logout" size={20} color={danger} />}
         onPress={() => fireAndForget(logout())}
       />
       <Text testID="studio-account-version" fontSize={12} color="$muted" textAlign="center">

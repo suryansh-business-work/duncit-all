@@ -13,6 +13,7 @@ import { useTranslation } from '../../i18n/useTranslation';
 import { openPod } from '../../lib/open-pod';
 import SearchPillField from './SearchPillField';
 import VirtualPodRows, { LIST_GAP } from './VirtualPodRows';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 const CARD_WIDTH = 304;
 const AD_EVERY = 4;
@@ -151,7 +152,7 @@ export default function PodListPage(props: Readonly<PodListPageProps>) {
   }
 
   return (
-    <Stack data-testid="pod-list-page" spacing={2} sx={{ p: { xs: 1.5, sm: 2 }, minHeight: '100%' }}>
+    <Stack data-testid="pod-list-page" spacing={2} sx={{ minHeight: '100%', ...RISE_CHILDREN_SX }}>
       <PageHeader
         testId="pod-list-page-header"
         title={title}

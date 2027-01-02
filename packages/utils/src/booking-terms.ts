@@ -54,6 +54,33 @@ export const BOOKING_TERMS_SDL = `
   }
 `;
 
+/** Who a food guest is buying from, read before paying. Blank fields were never filled in. */
+export interface FoodSellerTerms {
+  venue_name: string;
+  venue_address: string;
+  venue_gstin: string;
+  venue_fssai: string;
+  booked_through: string;
+  booked_through_address: string;
+  support_email: string;
+  support_phone: string;
+}
+
+export const FOOD_SELLER_TERMS_SDL = `
+  query FoodSellerTerms($venueId: ID!) {
+    foodSellerTerms(venue_id: $venueId) {
+      venue_name
+      venue_address
+      venue_gstin
+      venue_fssai
+      booked_through
+      booked_through_address
+      support_email
+      support_phone
+    }
+  }
+`;
+
 /** The policy the terms card links to. */
 export const REFUND_POLICY_SLUG = 'refund-cancellation-policy';
 

@@ -1,5 +1,5 @@
 import { Spinner, YStack } from 'tamagui';
-import { coverImageUrl, hasVenueChat } from '@duncit/utils';
+import { coverImageUrl, hasVenueChat, ownVenueRowCopy } from '@duncit/utils';
 
 import type { HostPod } from '@/hooks/useHostPods';
 import { EmptyLine } from '@/components/host-manage/HostRowParts';
@@ -68,34 +68,41 @@ export function VenueRequestsSection({
   } else if (pods.length === 0) {
     body = <EmptyLine testID={`${testID}-empty`} text={emptyText ?? ''} />;
   } else {
-    body = pods.map((pod) => (
-      <VenueRequestRow
-        key={pod.id}
-        id={pod.id}
-        title={pod.pod_title}
-        typeLabel={podTypeLabel(pod.pod_type)}
-        free={pod.pod_type === 'FREE'}
-        cover={coverImageUrl(pod.pod_images_and_videos)}
-        venueName={pod.place_label ?? pod.zone_name ?? '—'}
-        requestedOn={formatWhen(pod.created_at)}
-        eventDate={formatWhen(pod.pod_date_time)}
-        approval={venueOfferChip(
-          pod.venue_approval_status,
-          pod.venue_offer_status,
-          t('mweb.venueOffer.status.countered'),
-        )}
-        rejectedNote={isVenueRejected(pod.venue_approval_status) ? VENUE_REJECTED_NOTE : null}
-        footer={hasVenueChat(pod) ? <VenueRequestReach podId={pod.id} /> : null}
-        onOpen={() => onOpen(pod)}
-        onActions={() => onActions(pod)}
-      />
-    ));
+    body = pods.map((pod) => {
+      // A pod at the host's own venue waits on Duncit, not on a venue.
+      const own = ownVenueRowCopy(pod, t);
+      const chip = venueOfferChip(
+        pod.venue_approval_status,
+        pod.venue_offer_status,
+        t('mweb.venueOffer.status.countered'),
+      );
+      return (
+        <VenueRequestRow
+          key={pod.id}
+          id={pod.id}
+          title={pod.pod_title}
+          typeLabel={podTypeLabel(pod.pod_type)}
+          free={pod.pod_type === 'FREE'}
+          cover={coverImageUrl(pod.pod_images_and_videos)}
+          venueName={own?.venueName ?? pod.place_label ?? pod.zone_name ?? '—'}
+          requestedOn={formatWhen(pod.created_at)}
+          eventDate={formatWhen(pod.pod_date_time)}
+          approval={own && chip ? { ...chip, label: own.status } : chip}
+          rejectedNote={
+            isVenueRejected(pod.venue_approval_status) ? (own?.note ?? VENUE_REJECTED_NOTE) : null
+          }
+          footer={hasVenueChat(pod) ? <VenueRequestReach podId={pod.id} /> : null}
+          onOpen={() => onOpen(pod)}
+          onActions={() => onActions(pod)}
+        />
+      );
+    });
   }
 
   return (
     <YStack gap={12} testID={testID}>
       <HostSectionHeader title={title} count={pods.length} />
-      <RowGroup>{body}</RowGroup>
+      <RowGroup rise>{body}</RowGroup>
     </YStack>
   );
 }

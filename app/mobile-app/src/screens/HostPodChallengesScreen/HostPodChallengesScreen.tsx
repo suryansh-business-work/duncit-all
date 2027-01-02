@@ -4,12 +4,14 @@ import type { RouteProp } from '@react-navigation/native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { FormTextField } from '@/components/FormTextField';
 import { LoadingIndicator } from '@/components/LoadingIndicator';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { MediumToggle } from '@/components/attendance/AttendanceOtpControls';
 import { NoticeCard } from '@/components/attendance/NoticeCard';
 import { HostChallengeCard } from '@/components/challenge/host/HostChallengeCard';
@@ -90,7 +92,13 @@ export function HostPodChallengesScreen() {
 
   return (
     <StackScreen title={t('mweb.challenge.hostTitle')} testID="host-pod-challenges-screen">
-      <RefreshScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+      <RefreshScrollView
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 40,
+        }}
+      >
         <YStack gap={16}>
           {setupQuery.isLoading ? <LoadingIndicator /> : null}
           {error ? <NoticeCard tone="danger" title={error} /> : null}
@@ -100,18 +108,24 @@ export function HostPodChallengesScreen() {
           {setup?.enabled && setup.templates.length === 0 ? (
             <NoticeCard tone="info" title={t('mweb.challenge.noTemplates')} />
           ) : null}
+          {setup?.enabled &&
+          setup.templates.length > 0 &&
+          setup.require_challenge &&
+          list.challenges.length === 0 ? (
+            <NoticeCard tone="warning" title={t('mweb.challenge.required')} />
+          ) : null}
           {setup?.enabled && setup.templates.length > 0 ? (
-            <YStack gap={10}>
-              <Text fontSize={16} fontWeight="700" color="$color" role="heading">
+            <SurfaceCard gap={spacing.md}>
+              <Text fontSize={19} fontWeight="700" color="$color" role="heading">
                 {t('mweb.challenge.newChallenge')}
               </Text>
               <Controller
                 control={control}
                 name="template_id"
                 render={({ field, fieldState }) => (
-                  <YStack gap={6}>
+                  <YStack gap={8}>
                     <XStack
-                      gap={6}
+                      gap={8}
                       flexWrap="wrap"
                       role="radiogroup"
                       aria-label={t('mweb.challenge.fields.template')}
@@ -148,17 +162,16 @@ export function HostPodChallengesScreen() {
                   create().catch(() => undefined);
                 }}
                 testID="host-challenge-add"
+                size="lg"
+                fullWidth
               />
-              {setup.require_challenge && list.challenges.length === 0 ? (
-                <NoticeCard tone="warning" title={t('mweb.challenge.required')} />
-              ) : null}
-            </YStack>
+            </SurfaceCard>
           ) : null}
           {list.challenges.map((c) => (
             <HostChallengeCard key={c.id} challengeId={c.id} onOpenArena={openArena} />
           ))}
           {setup && !list.isLoading && list.challenges.length === 0 ? (
-            <Text fontSize={14} color="$muted">
+            <Text fontSize={14} color="$muted" textAlign="center">
               {t('mweb.challenge.noChallengesYet')}
             </Text>
           ) : null}

@@ -123,7 +123,7 @@ describe('PublishPageCard on a phone', () => {
     card();
 
     expect(screen.getByTestId('public-page-tracking')).toHaveTextContent(
-      'publicPage.stats.clicks 214 · publicPage.stats.paid 9',
+      'publicPage.stats.summary',
     );
     expect(screen.queryByTestId('public-page-stats')).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId('public-page-tracking'));

@@ -32,6 +32,7 @@ import { PodModel } from '@modules/pods/pod/pod.model';
 import { TicketModel } from '@modules/pods/ticket/ticket.model';
 import { VenueModel } from '@modules/venues/venue/venue.model';
 import { RentalBookingModel } from '@modules/venues/venueRental/rentalBooking.model';
+import { rentalLifecycleService } from '@modules/venues/venueRental/rentalLifecycle.service';
 import { ProductOrderModel } from '@modules/commerce/productOrder/productOrder.model';
 import { CoinTransactionModel } from '@modules/finance/coin/coin.model';
 import { PaymentModel } from '@modules/finance/payment/payment.model';
@@ -337,6 +338,30 @@ describe('answering', () => {
     expect(await PaymentGatewayRefundModel.countDocuments({ payment_doc_id: b.payment._id })).toBe(1);
     expect((await stateOf(b)).payment.metadata).toMatchObject({ refunded_amount: 500 });
     expect(mailed).toHaveBeenCalledTimes(1);
+  });
+
+  it('moves nothing for a press that finds the booking already given up under it', async () => {
+    const pod = await podAt();
+    const b = await book(pod._id);
+    await move(pod._id, { pod_date_time: soon(5) });
+    const change = await ask(pod._id, b.user);
+    // The other press saves between this one reading the booking and writing it.
+    jest.spyOn(rentalLifecycleService, 'cancellableMoney').mockImplementationOnce(async () => {
+      await PodMemberModel.updateOne(
+        { user_id: b.payment.user_id, pod_id: pod._id },
+        { $set: { status: 'BACKED_OUT', 'schedule_change.decision': 'CANCELLED' } }
+      );
+      return 0;
+    });
+
+    await expect(
+      decideScheduleChange({ podId: String(pod._id), changeId: change!.id, accept: false, userId: b.user })
+    ).rejects.toThrow('has just changed');
+    const { payment } = await stateOf(b);
+    expect(payment.status).toBe('SUCCESS');
+    expect(payment.metadata).not.toHaveProperty('schedule_change_refund_amount');
+    expect(await PaymentGatewayRefundModel.countDocuments({ payment_doc_id: b.payment._id })).toBe(0);
+    expect(mailed).not.toHaveBeenCalled();
   });
 
   it('returns only what is left after a part refund, and leaves out rentals settled on their own', async () => {

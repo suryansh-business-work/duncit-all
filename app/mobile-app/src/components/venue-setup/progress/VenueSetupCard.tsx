@@ -26,7 +26,7 @@ export function VenueSetupCard({ venueId }: Readonly<{ venueId: string }>) {
       <Text role="heading" fontSize={17} fontWeight="700" color="$color">
         {t('venueSettings.progress.title')}
       </Text>
-      <YStack gap={6}>
+      <YStack gap={8}>
         <YStack
           testID="venue-setup-bar"
           role="progressbar"

@@ -62,8 +62,8 @@ export default function TerminalSuggestionRow({
         sx={{
           display: 'block',
           mt: 0.5,
-          px: 0.75,
-          py: 0.25,
+          px: 1,
+          py: 0.5,
           borderRadius: 1,
           bgcolor: 'action.hover',
           fontFamily: 'monospace',

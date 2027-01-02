@@ -38,7 +38,7 @@ export function AutoPodDependencyTimeline({
 }: Readonly<AutoPodDependencyTimelineProps>) {
   const ticks = autoPodTicks(row);
   return (
-    <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }} data-testid="auto-pod-dependency">
+    <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }} data-testid="auto-pod-dependency">
       {ticks.map((tick, index) => {
         const name = enrolledName(row, tick.role);
         const detail = tick.done ? name || labels.tickDone : labels.tickPending;
@@ -64,14 +64,14 @@ export function AutoPodDependencyTimeline({
           </>
         );
         return (
-          <Stack key={tick.role} direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+          <Stack key={tick.role} direction="row" spacing={1} sx={{ alignItems: 'center' }}>
             {index > 0 && <ArrowForwardIcon sx={{ fontSize: 14, color: 'text.disabled' }} />}
             {opens ? (
               <ButtonBase
                 onClick={() => onEnrolledClick(tick.role)}
                 aria-label={stateLabel}
                 data-testid={`auto-pod-dependency-${tick.role}`}
-                sx={{ display: 'flex', alignItems: 'center', gap: 0.75, borderRadius: 1, px: 0.5 }}
+                sx={{ display: 'flex', alignItems: 'center', gap: 1, borderRadius: 1, px: 0.5 }}
               >
                 {stop}
               </ButtonBase>

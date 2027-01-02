@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { YStack } from 'tamagui';
 import type { StudioEarnings } from '@duncit/utils';
 
+import { Reveal } from '@/animations/Reveal';
 import { SectionHeader } from '@/components/SectionHeader';
 import type { DashboardVenue } from '@/hooks/useStudioDashboards';
 import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
@@ -20,9 +21,11 @@ export interface HighlightsProps {
 export function HighlightsSection({ children }: Readonly<{ children: ReactNode }>) {
   const { t } = useStudioCopy();
   return (
-    <YStack gap={12} testID="studio-highlights">
-      <SectionHeader title={t('studioApp.dashboard.keyNumbers')} />
-      {children}
-    </YStack>
+    <Reveal enter={4}>
+      <YStack gap={12} testID="studio-highlights">
+        <SectionHeader title={t('studioApp.dashboard.keyNumbers')} />
+        {children}
+      </YStack>
+    </Reveal>
   );
 }

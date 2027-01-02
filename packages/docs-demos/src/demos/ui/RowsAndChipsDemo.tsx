@@ -1,4 +1,6 @@
 import { Paper, Stack } from '@mui/material';
+import EventSeatOutlinedIcon from '@mui/icons-material/EventSeatOutlined';
+import { DuncitButton } from '@duncit/buttons';
 import { ChipList, InfoRow, PageHeader, StatusChip } from '@duncit/ui';
 import { formatMoney } from '@duncit/utils';
 
@@ -15,7 +17,13 @@ export interface RowsMock {
 export function RowsAndChipsDemo({ mock }: Readonly<{ mock: RowsMock }>) {
   return (
     <Stack spacing={2}>
-      <PageHeader title="Pod detail" subtitle={mock.pod_id} />
+      {/* On a phone-wide preview the action drops below the title; the icon stays beside it. */}
+      <PageHeader
+        icon={<EventSeatOutlinedIcon color="primary" />}
+        title="Pod detail"
+        subtitle={mock.pod_id}
+        actions={<DuncitButton variant="outlined">Share</DuncitButton>}
+      />
       <Paper variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
         <InfoRow label="Venue" value={mock.venue} />
         <InfoRow label="Spots" value={mock.spots} />

@@ -1,12 +1,14 @@
 import '@testing-library/jest-dom/vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import PodHistoryDetails from '../PodHistoryDetails';
 import { PUBLIC_APP_SETTINGS } from '../../../utils/dateFormat';
 import {
+  POD_HISTORY_BOOKING_TICKET,
   POD_HISTORY_INVOICE_PDF,
+  POD_HISTORY_PAYMENT,
   POD_HISTORY_TICKET_FOR_POD,
   POD_HISTORY_TICKET_PDF,
   type PodHistoryItem,
@@ -64,6 +66,38 @@ const financeMock = {
 const ordersMock = (podId: string) => ({
   request: { query: MY_PRODUCT_ORDERS_FOR_POD, variables: { podId } },
   result: { data: { myProductOrdersForPod: [] } },
+});
+
+const bookingTicketMock = (podId: string, ticket: Record<string, unknown> | null = null) => ({
+  request: { query: POD_HISTORY_BOOKING_TICKET, variables: { podId } },
+  result: {
+    data: {
+      myEventTicketForPod: ticket && {
+        id: 'tk-1',
+        seats: 1,
+        venue_name: 'Green Hall',
+        venue_address: '12 Park Road',
+        qr_token_image: 'data:image/png;base64,UVI=',
+        ...ticket,
+      },
+    },
+  },
+});
+
+const paymentMock = (id: string, payment: Record<string, unknown> | null = null) => ({
+  request: { query: POD_HISTORY_PAYMENT, variables: { id } },
+  result: {
+    data: {
+      myPayment: payment && {
+        id,
+        total: 450,
+        coupon_discount: 0,
+        coins_redeemed: 0,
+        currency_symbol: '₹',
+        ...payment,
+      },
+    },
+  },
 });
 
 const basePod = (over: Record<string, unknown> = {}) => ({
@@ -136,11 +170,18 @@ const renderIt = (
     cancellingSpot?: boolean;
     cancelSpotMaxed?: boolean;
   } = {},
+  facts: { ticket?: Record<string, unknown>; payment?: Record<string, unknown> } = {},
 ) => {
   const onBackout = handlers.onBackout ?? vi.fn();
   const onRejoin = handlers.onRejoin ?? vi.fn();
   const onCancelSpot = handlers.onCancelSpot ?? vi.fn();
-  const mocks = [appSettingsMock, financeMock, ...(item.pod?.id ? [ordersMock(item.pod.id)] : []), ...extraMocks];
+  const mocks = [
+    appSettingsMock,
+    financeMock,
+    ...(item.pod?.id ? [ordersMock(item.pod.id), bookingTicketMock(item.pod.id, facts.ticket ?? null)] : []),
+    ...(item.payment_id ? [paymentMock(item.payment_id, facts.payment ?? null)] : []),
+    ...extraMocks,
+  ];
   render(
     <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={mocks as never}>
       <MemoryRouter>
@@ -172,18 +213,39 @@ describe('PodHistoryDetails', () => {
     // Nobody asked for a refund on this booking, so it has none to report.
     expect(screen.queryByText('Refund: Not started')).not.toBeInTheDocument();
     expect(screen.getByText(/Paid pod/)).toBeInTheDocument();
-    // Go to Pod Details points at the SEO url
-    const podLink = screen.getByText('Go to Pod Details').closest('a');
-    expect(podLink).toHaveAttribute('href', '/club/club-x/pod/pod-1');
-    // Ticket button shows for JOINED
-    expect(screen.getByText('Ticket & invoice')).toBeInTheDocument();
+    // The pod page tile points at the SEO url
+    expect(screen.getByTestId('ph-pod-details')).toHaveTextContent('Pod page');
+    expect(screen.getByTestId('ph-pod-details')).toHaveAttribute('href', '/club/club-x/pod/pod-1');
+    // Ticket tile shows for JOINED; a screen reader hears what the file holds
+    expect(screen.getByTestId('ph-ticket')).toHaveAccessibleName('Ticket & invoice');
+    expect(screen.getByTestId('ph-ticket')).toHaveTextContent(/^Ticket$/);
     // Timeline + terms
     expect(screen.getByText('Timeline')).toBeInTheDocument();
     expect(screen.getByText(/Backout Terms/)).toBeInTheDocument();
     // Support link carries the payment category + membership id
-    const supportLink = screen.getByText('Contact Support').closest('a');
-    expect(supportLink?.getAttribute('href')).toContain('category=PAYMENT');
-    expect(supportLink?.getAttribute('href')).toContain('podId=pod-doc-1');
+    const supportLink = screen.getByTestId('ph-support');
+    expect(supportLink).toHaveTextContent('Support');
+    expect(supportLink.getAttribute('href')).toContain('category=PAYMENT');
+    expect(supportLink.getAttribute('href')).toContain('podId=pod-doc-1');
+  });
+
+  it('leads with the cover and its status, then how many seats were booked', () => {
+    renderIt(baseItem({ seats: 3 }));
+    const cover = screen.getByTestId('ph-cover');
+    expect(cover.querySelector('img[src*="x.jpg"]')).not.toBeNull();
+    expect(cover).toHaveTextContent('Joined');
+    expect(screen.getByText('Seats').parentElement).toHaveTextContent('Seats3');
+  });
+
+  it('says how many coins came back on a backout that spent them', () => {
+    renderIt(baseItem({ participation: participationWith({ coins_refunded: 40, status: 'SPOT_FILLED' }) } as never));
+    expect(screen.getByTestId('ph-coins-chip')).toHaveTextContent('40');
+  });
+
+  it('adds no chip row when there is nothing to report', () => {
+    renderIt(baseItem({ seats: 1 }));
+    expect(screen.queryByTestId('ph-coins-chip')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('ph-refund-chip')).not.toBeInTheDocument();
   });
 
   it('shows the free-pod label and event icon fallback when no image', () => {
@@ -194,11 +256,12 @@ describe('PodHistoryDetails', () => {
   it('renders removed-pod alert and hides pod-detail/backout actions when deleted', () => {
     renderIt(baseItem({ pod: basePod({ is_deleted: true }) }));
     expect(screen.getByText(/This pod was removed/)).toBeInTheDocument();
-    expect(screen.queryByText('Go to Pod Details')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('ph-pod-details')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('ph-ticket')).not.toBeInTheDocument();
     expect(screen.queryByText('Backout Pod')).not.toBeInTheDocument();
     // Invoice + support still available
-    expect(screen.getByText('Invoice')).toBeInTheDocument();
-    expect(screen.getByText('Contact Support')).toBeInTheDocument();
+    expect(screen.getByTestId('ph-invoice')).toHaveTextContent('Invoice');
+    expect(screen.getByTestId('ph-support')).toBeInTheDocument();
   });
 
   it('fires onBackout from the Backout button for a JOINED booking', () => {
@@ -258,7 +321,7 @@ describe('PodHistoryDetails', () => {
         participation: { ...participationWith({}), attended: true, attendance_recorded: true, backouts: [] },
       })
     );
-    expect(screen.getByText('Visited')).toBeInTheDocument();
+    expect(screen.getByTestId('ph-status-chip')).toHaveTextContent('Visited');
     expect(screen.queryByText('Rejoin Pod')).not.toBeInTheDocument();
     expect(screen.queryByText('Backout Pod')).not.toBeInTheDocument();
     expect(screen.queryByTestId('ph-refund')).not.toBeInTheDocument();
@@ -274,7 +337,7 @@ describe('PodHistoryDetails', () => {
         }),
       })
     );
-    expect(screen.getByText('Joined')).toBeInTheDocument();
+    expect(screen.getByTestId('ph-status-chip')).toHaveTextContent('Joined');
     expect(screen.queryByText('Visited')).not.toBeInTheDocument();
   });
 
@@ -335,7 +398,7 @@ describe('PodHistoryDetails', () => {
       result: { data: { eventTicketPdfBase64: 'VElDS0VU' } },
     };
     renderIt(baseItem(), [ticketForPodMock, ticketPdfMock]);
-    fireEvent.click(screen.getByText('Ticket & invoice'));
+    fireEvent.click(screen.getByTestId('ph-ticket'));
     await waitFor(() => expect(clickSpy).toHaveBeenCalled());
     expect(downloadName).toBe('ticket-and-invoice-ABC123.pdf');
     clickSpy.mockRestore();
@@ -347,19 +410,19 @@ describe('PodHistoryDetails', () => {
       result: { data: { myEventTicketForPod: null } },
     };
     renderIt(baseItem(), [ticketForPodMock]);
-    fireEvent.click(screen.getByText('Ticket & invoice'));
+    fireEvent.click(screen.getByTestId('ph-ticket'));
     await waitFor(() =>
       expect(notifyMock).toHaveBeenCalledWith('Ticket not available for this booking', 'error'),
     );
   });
 
-  it('falls back to "Pod details" and a home link when pod metadata is missing', () => {
+  it('falls back to "Pod details" and a dead pod page tile when pod metadata is missing', () => {
     renderIt(baseItem({ pod: null, payment_id: null }));
     expect(screen.getByText('Pod details')).toBeInTheDocument();
     expect(screen.getByText('Date not available')).toBeInTheDocument();
-    // Go to Pod Details is disabled (no slug/id)
-    const podBtn = screen.getByText('Go to Pod Details').closest('a') ?? screen.getByText('Go to Pod Details').closest('button');
-    expect(podBtn).toBeTruthy();
+    // The pod page tile is disabled (no slug/id)
+    expect(screen.getByTestId('ph-pod-details')).toHaveAttribute('aria-disabled', 'true');
+    expect(screen.getByText('Time').parentElement).toHaveTextContent('Time—');
   });
   describe('free pod', () => {
     const freePod = () => basePod({ pod_type: 'FREE', pod_amount: 0 });
@@ -375,7 +438,7 @@ describe('PodHistoryDetails', () => {
     it('labels the download "Ticket", since a booking with no payment has no invoice', () => {
       renderIt(baseItem({ pod: freePod(), payment_id: null }));
       expect(screen.getByTestId('ph-ticket')).toHaveTextContent(/^Ticket$/);
-      expect(screen.queryByText('Ticket & invoice')).not.toBeInTheDocument();
+      expect(screen.getByTestId('ph-ticket')).toHaveAccessibleName('Ticket');
     });
 
     it('shows the cancelling label and disables Cancel Spot while it runs', () => {
@@ -413,6 +476,105 @@ describe('PodHistoryDetails', () => {
       renderIt(baseItem());
       expect(screen.getByTestId('ph-backout')).toBeInTheDocument();
       expect(screen.queryByTestId('ph-cancel-spot')).not.toBeInTheDocument();
+    });
+  });
+
+  describe('a booking still to come', () => {
+    it('shows what was paid, where to go with a map, and the code for the door', async () => {
+      renderIt(baseItem({ seats: 2, pod: basePod({ locality: 'Gomti Nagar' }) }), [], {}, {
+        ticket: {},
+        payment: {},
+      });
+      expect(await screen.findByTestId('ph-ticket-stub')).toHaveTextContent('Show this at the venue');
+      expect(screen.getByTestId('ph-ticket-stub')).toHaveTextContent('Ticket for 2 seats');
+      expect(screen.getByRole('img', { name: 'Show this at the venue' })).toHaveAttribute(
+        'src',
+        'data:image/png;base64,UVI=',
+      );
+      await waitFor(() => expect(screen.getByTestId('ph-summary-price')).toHaveTextContent(/Paid.*450/));
+      expect(screen.getByTestId('ph-summary-date')).toHaveTextContent(/1 Aug/);
+      expect(screen.getByTestId('ph-venue')).toHaveTextContent('Green Hall, Gomti Nagar');
+      expect(screen.getByTestId('ph-map')).toHaveAttribute(
+        'href',
+        'https://www.google.com/maps/dir/?api=1&destination=Green%20Hall%2C%2012%20Park%20Road',
+      );
+      // The breakdown belongs to a pod that has happened.
+      expect(screen.queryByTestId('ph-payment')).not.toBeInTheDocument();
+      expect(screen.queryByTestId('ph-rate')).not.toBeInTheDocument();
+      expect(screen.queryByTestId('ph-photos')).not.toBeInTheDocument();
+    });
+
+    it('admits one on a one-seat ticket and draws no map without a venue', async () => {
+      renderIt(baseItem({ pod: basePod({ zone_name: 'North' }) }), [], {}, {
+        ticket: { venue_name: null, venue_address: null },
+      });
+      expect(await screen.findByTestId('ph-ticket-stub')).toHaveTextContent('Ticket for 1 seat');
+      expect(screen.getByTestId('ph-venue')).toHaveTextContent('North');
+      expect(screen.queryByTestId('ph-map')).not.toBeInTheDocument();
+      expect(screen.getByTestId('ph-summary-price')).toHaveTextContent('Price');
+    });
+
+    it('shows no door code for a booking that was backed out of', async () => {
+      renderIt(baseItem({ status: 'BACKED_OUT' }), [], {}, { ticket: {} });
+      expect(await screen.findByTestId('ph-venue')).toHaveTextContent('Green Hall');
+      expect(screen.queryByTestId('ph-ticket-stub')).not.toBeInTheDocument();
+    });
+  });
+
+  describe('a pod the member went to', () => {
+    const gone = (over: Record<string, unknown> = {}) =>
+      basePod({
+        pod_date_time: '2000-01-01T10:00:00.000Z',
+        pod_end_date_time: '2000-01-01T11:00:00.000Z',
+        ...over,
+      });
+
+    it('can be rated, shows its photos and breaks the payment down', async () => {
+      renderIt(baseItem({ seats: 2, pod: gone({ locality: 'Gomti Nagar' }) }), [], {}, {
+        ticket: {},
+        payment: { total: 400, coupon_discount: 50, coins_redeemed: 20 },
+      });
+      const payment = await screen.findByTestId('ph-payment');
+      expect(payment).toHaveTextContent(/Discount.*50/);
+      expect(payment).toHaveTextContent('Coins used20');
+      expect(payment).toHaveTextContent(/Paid.*400/);
+      const stars = within(screen.getByTestId('ph-rate')).getAllByRole('link');
+      expect(stars).toHaveLength(5);
+      expect(stars[4]).toHaveAccessibleName('Rate 5 out of 5');
+      expect(stars[4]).toHaveAttribute('href', '/pod/pod-doc-1/feedback');
+      expect(screen.getByTestId('ph-photos')).toHaveAttribute('href', '/pod/pod-doc-1/media');
+      await waitFor(() => expect(screen.getByTestId('ph-summary-date')).toHaveTextContent(/Green Hall, Gomti Nagar · 2 seats/));
+      // The payment card says the money, so the line does not.
+      expect(screen.getByTestId('ph-summary-date')).not.toHaveTextContent('Paid pod');
+      expect(screen.queryByTestId('ph-ticket-stub')).not.toBeInTheDocument();
+      expect(screen.getAllByTestId('ph-backout-terms')).toHaveLength(1);
+    });
+
+    it('leaves out the discount and coins lines when neither was used', async () => {
+      renderIt(baseItem({ pod: gone() }), [], {}, { payment: {} });
+      const payment = await screen.findByTestId('ph-payment');
+      expect(payment).not.toHaveTextContent('Discount');
+      expect(payment).not.toHaveTextContent('Coins used');
+    });
+
+    it('says the price in the line when no payment was recorded', () => {
+      renderIt(baseItem({ payment_id: null, pod: gone() }));
+      expect(screen.getByTestId('ph-summary-date')).toHaveTextContent(/Paid pod/);
+      expect(screen.queryByTestId('ph-payment')).not.toBeInTheDocument();
+      expect(screen.queryByTestId('ph-summary-price')).not.toBeInTheDocument();
+    });
+
+    it('keeps only the refund status of a backout, with no way out offered', () => {
+      renderIt(
+        baseItem({
+          status: 'BACKED_OUT',
+          pod: gone(),
+          participation: participationWith({ status: 'SPOT_FILLED', refund_status: 'PROCESSED' }),
+        }),
+      );
+      expect(screen.getByTestId('ph-refund')).toBeInTheDocument();
+      expect(screen.queryByText('Can’t make it?')).not.toBeInTheDocument();
+      expect(screen.queryByTestId('ph-rate')).not.toBeInTheDocument();
     });
   });
 });

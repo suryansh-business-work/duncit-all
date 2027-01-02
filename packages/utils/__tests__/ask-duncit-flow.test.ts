@@ -4,7 +4,16 @@
  */
 import { describe, expect, it, vi } from 'vitest';
 import { emptyThread, type AskDuncitMessageView, type AskDuncitThreadState } from '../src/ask-duncit';
-import { endAskDuncitDictation, loadOlderAskDuncit, openAskDuncitThread, startAskDuncitDictation, type AskDuncitPage } from '../src/ask-duncit-flow';
+import {
+  endAskDuncitDictation,
+  loadOlderAskDuncit,
+  openAskDuncitThread,
+  rateAskDuncitAnswer,
+  refreshAskDuncitAction,
+  restoreUnsentAskDuncit,
+  startAskDuncitDictation,
+  type AskDuncitPage,
+} from '../src/ask-duncit-flow';
 
 const msg = (id: string): AskDuncitMessageView => ({
   id,
@@ -74,6 +83,15 @@ describe('openAskDuncitThread', () => {
     expect(h.thread()).toBe(shown);
   });
 
+  it('empties the conversation left behind before the next one has loaded, and leaves it empty when that fails', async () => {
+    const h = harness({ ...emptyThread('c1'), messages: [msg('m1')], streamingId: 'm1', hasMore: true });
+    openAskDuncitThread('c2', h.thread(), () => Promise.reject(new Error('offline')), h.io);
+    expect(h.thread()).toEqual(emptyThread('c2'));
+    await settle();
+    expect(h.thread()).toEqual(emptyThread('c2'));
+    expect(h.loadError).toEqual([false, true]);
+  });
+
   it('reports a failed load and flags the error', async () => {
     const h = harness(emptyThread(null));
     const boom = new Error('offline');
@@ -90,7 +108,8 @@ describe('openAskDuncitThread', () => {
     const bad = harness(emptyThread(null));
     openAskDuncitThread('c2', bad.thread(), () => Promise.reject(new Error('x')), bad.io)();
     await settle();
-    expect(ok.thread()).toEqual(emptyThread(null));
+    // Emptied for the conversation being opened, and left so: the late page is dropped.
+    expect(ok.thread()).toEqual(emptyThread('c1'));
     expect(ok.loading).toEqual([true]);
     expect(bad.loadError).toEqual([false]);
     expect(bad.onError).toHaveBeenCalled();
@@ -107,6 +126,16 @@ describe('loadOlderAskDuncit', () => {
     expect(fetchPage).toHaveBeenCalledWith('c1', 'm5');
     expect(h.thread().messages.map((m) => m.id)).toEqual(['m3', 'm4', 'temp-1', 'm5', 'm6']);
     expect(h.thread().hasMore).toBe(false);
+    expect(h.loading).toEqual([true, false]);
+  });
+
+  it('drops the page when another conversation was opened while it was on its way', async () => {
+    const h = harness(shown());
+    const loading = loadOlderAskDuncit(h.thread(), false, async () => ({ items: [msg('m3')], hasMore: false }), h.io);
+    h.io.setThread({ ...emptyThread('c2'), messages: [msg('z1')], hasMore: true });
+    await loading;
+    expect(h.thread().messages.map((m) => m.id)).toEqual(['z1']);
+    expect(h.thread().hasMore).toBe(true);
     expect(h.loading).toEqual([true, false]);
   });
 
@@ -128,6 +157,101 @@ describe('loadOlderAskDuncit', () => {
     expect(fetchPage).toHaveBeenCalledWith('c1', undefined);
     expect(h.onError).toHaveBeenCalledWith(boom);
     expect(h.loading).toEqual([true, false]);
+  });
+});
+
+const proposal = (status: string) => ({
+  id: 'x1',
+  tool: 'pods_follow_pod',
+  tool_title: 'Follow pod',
+  risk: 'WRITE',
+  args_preview: '{}',
+  status,
+  error_message: '',
+  can_rollback: false,
+  expires_at: '2026-11-22T10:10:00.000Z',
+});
+
+describe('refreshAskDuncitAction', () => {
+  const carrying = (status: string): AskDuncitMessageView => ({ ...msg('a1'), role: 'assistant', actions: [proposal(status)] });
+  const shown = (): AskDuncitThreadState => ({ ...emptyThread('c1'), messages: [msg('u1'), carrying('PENDING')] });
+
+  it('reads the answer carrying the proposal again and shows where it stands', async () => {
+    const h = harness(shown());
+    const fetchMessage = vi.fn(async () => carrying('EXECUTED'));
+    await expect(refreshAskDuncitAction(h.thread(), 'x1', fetchMessage, h.io)).resolves.toBe('EXECUTED');
+    expect(fetchMessage).toHaveBeenCalledWith('a1');
+    expect(h.thread().messages[1].actions[0].status).toBe('EXECUTED');
+  });
+
+  it('leaves a conversation opened meanwhile alone', async () => {
+    const h = harness({ ...emptyThread('c2'), messages: [msg('z1')], streamingId: 'z1' });
+    await refreshAskDuncitAction(shown(), 'x1', async () => carrying('EXECUTED'), h.io);
+    expect(h.thread().messages).toEqual([msg('z1')]);
+  });
+
+  it('answers null for a proposal not on screen, an answer without it, and a failed read', async () => {
+    const h = harness(shown());
+    const fetchMessage = vi.fn(async () => null);
+    await expect(refreshAskDuncitAction(h.thread(), 'nope', fetchMessage, h.io)).resolves.toBeNull();
+    expect(fetchMessage).not.toHaveBeenCalled();
+    await expect(refreshAskDuncitAction(h.thread(), 'x1', fetchMessage, h.io)).resolves.toBeNull();
+    const boom = new Error('offline');
+    await expect(refreshAskDuncitAction(h.thread(), 'x1', () => Promise.reject(boom), h.io)).resolves.toBeNull();
+    expect(h.onError).toHaveBeenCalledWith(boom);
+    expect(h.thread().messages[1].actions[0].status).toBe('PENDING');
+  });
+});
+
+describe('rateAskDuncitAnswer', () => {
+  const shown = (rating: string | null): AskDuncitThreadState => ({ ...emptyThread('c1'), messages: [{ ...msg('a1'), feedback_rating: rating }] });
+  const ratingOf = (state: AskDuncitThreadState) => state.messages[0].feedback_rating;
+
+  it('lights the thumb and keeps it once saved', async () => {
+    const h = harness(shown(null));
+    const save = vi.fn(async () => undefined);
+    await rateAskDuncitAnswer('a1', 'UP', save, h.io);
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(ratingOf(h.thread())).toBe('UP');
+  });
+
+  it('leaves the thread alone for an answer no longer on screen', async () => {
+    const h = harness(shown(null));
+    const save = vi.fn(async () => undefined);
+    await rateAskDuncitAnswer('gone', 'UP', save, h.io);
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(h.thread()).toEqual(shown(null));
+  });
+
+  it.each([null, 'DOWN'])('goes back to %s when it could not be saved', async (before) => {
+    const h = harness(shown(before));
+    const boom = new Error('offline');
+    await rateAskDuncitAnswer('a1', 'UP', () => Promise.reject(boom), h.io);
+    expect(ratingOf(h.thread())).toBe(before);
+    expect(h.onError).toHaveBeenCalledWith(boom);
+  });
+
+  it('keeps a later tap on the other thumb when the earlier one fails', async () => {
+    const h = harness(shown(null));
+    await rateAskDuncitAnswer('a1', 'UP', async () => {
+      await rateAskDuncitAnswer('a1', 'DOWN', async () => undefined, h.io);
+      throw new Error('offline');
+    }, h.io);
+    expect(ratingOf(h.thread())).toBe('DOWN');
+  });
+});
+
+describe('restoreUnsentAskDuncit', () => {
+  it.each([
+    ['refused', () => Promise.resolve(false), 1],
+    ['broken', () => Promise.reject(new Error('x')), 1],
+    ['taken', () => Promise.resolve(true), 0],
+    ['not reported', () => undefined, 0],
+  ] as const)('a %s send', async (_, send, restores) => {
+    const restore = vi.fn();
+    restoreUnsentAskDuncit(send(), restore);
+    await settle();
+    expect(restore).toHaveBeenCalledTimes(restores);
   });
 });
 

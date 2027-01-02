@@ -24,7 +24,7 @@ interface Props {
 /** An open till: New bill (the one main action), the bills still open, and Close shift; offline, cash sales only. */
 export function ShiftPanel({ venueId, register, shiftId }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { success } = useThemeColors();
+  const { success, onPrimary } = useThemeColors();
   const navigation = usePosNav();
   const [starting, setStarting] = useState(false);
   const mode = useOfflineMode();
@@ -32,7 +32,7 @@ export function ShiftPanel({ venueId, register, shiftId }: Readonly<Props>) {
   if (mode.offline) return <OfflineCounter venueId={venueId} registerId={register.id} />;
   return (
     <YStack gap={16}>
-      <SurfaceCard testID="pos-shift" gap={14}>
+      <SurfaceCard testID="pos-shift" gap={12}>
         <XStack alignItems="center" gap={8}>
           <MaterialIcons name="check-circle" size={20} color={success} />
           <Text flex={1} fontSize={16} fontWeight="700" color="$color">
@@ -45,6 +45,7 @@ export function ShiftPanel({ venueId, register, shiftId }: Readonly<Props>) {
           size="lg"
           fullWidth
           elevated
+          icon={<MaterialIcons name="add" size={22} color={onPrimary} />}
           onPress={() => setStarting(true)}
         />
       </SurfaceCard>

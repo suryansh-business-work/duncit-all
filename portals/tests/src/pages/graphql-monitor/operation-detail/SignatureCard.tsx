@@ -58,7 +58,7 @@ export default function SignatureCard({ operation }: Readonly<Props>) {
       <Typography variant="subtitle2" sx={{ mt: 2, mb: 1 }}>
         {t('tech.graphqlMonitor.fieldsUsed', { vars: { total: operation.fields.length } })}
       </Typography>
-      <Stack direction="row" useFlexGap spacing={0.75} sx={{ flexWrap: 'wrap' }} data-testid="graphql-monitor-fields-used">
+      <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: 'wrap' }} data-testid="graphql-monitor-fields-used">
         {operation.fields.map((coordinate) => (
           <Chip key={coordinate} size="small" variant="outlined" label={coordinate} sx={{ fontFamily: 'monospace' }} />
         ))}

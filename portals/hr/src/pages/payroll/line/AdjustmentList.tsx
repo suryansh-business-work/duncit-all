@@ -17,7 +17,7 @@ interface Props {
 export default function AdjustmentList({ line, onRemove }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <Stack spacing={0.75} data-testid="hr-line-adjustments">
+    <Stack spacing={1} data-testid="hr-line-adjustments">
       <Typography variant="subtitle2" component="h3">
         {t('hrOps.payroll.line.adjustments')}
       </Typography>

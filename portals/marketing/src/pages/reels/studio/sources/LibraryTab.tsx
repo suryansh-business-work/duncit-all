@@ -49,7 +49,7 @@ export default function LibraryTab({ project, actions }: Readonly<Props>) {
         <List dense disablePadding aria-label={t('ai.reels.library.foldersLabel')} sx={{ flexShrink: 0, maxHeight: '40%', overflowY: 'auto' }}>
           {browse?.folders.map((child) => (
             <ListItem key={child.id} disablePadding data-testid={`reel-library-folder-${child.id}`}>
-              <ListItemButton onClick={() => setFolderId(child.id)} sx={{ gap: 1.5, py: 0.75 }}>
+              <ListItemButton onClick={() => setFolderId(child.id)} sx={{ gap: 1.5, py: 1 }}>
                 <MediaThumb kind="FOLDER" src="" />
                 <ListItemText primary={child.name} secondary={child.source === 'DRIVE' ? t('ai.reels.library.driveFolder') : undefined} slotProps={TEXT_SLOTS} />
                 <ChevronRightIcon fontSize="small" sx={{ color: 'text.secondary' }} />

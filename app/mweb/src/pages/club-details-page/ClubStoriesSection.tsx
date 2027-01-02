@@ -95,7 +95,7 @@ export default function ClubStoriesSection({ clubId, canPost }: Readonly<Props>)
   return (
     <Box data-testid="club-stories">
       <SectionHeader testId="club-stories-header" title={t('mweb.clubDetailsPage.stories')} />
-      <ScrollRail testId="club-stories-scroll" gap={1.5} sx={{ pt: 1.25 }}>
+      <ScrollRail testId="club-stories-scroll" gap={1.5} sx={{ pt: 1 }}>
         <ClubStoryTiles clubId={clubId} canPost={canPost} stories={stories} onOpen={showStory} />
       </ScrollRail>
       <MomentLightbox

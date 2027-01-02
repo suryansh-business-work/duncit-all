@@ -72,6 +72,13 @@ describe('storeStorefrontService.settings', () => {
     expect(s).not.toHaveProperty('updated_by_id');
   });
 
+  it('hands the storefront the saved Meta pixel, and a blank one when none is stored', async () => {
+    await setSettings({ meta_pixel_id: '123456789012345' });
+    expect((await storeStorefrontService.settings()).meta_pixel_id).toBe('123456789012345');
+    await setSettings({ meta_pixel_id: null });
+    expect((await storeStorefrontService.settings()).meta_pixel_id).toBe('');
+  });
+
   it('turns dummy mode off once a Razorpay account can open a sheet', async () => {
     mockRazorpay.mockResolvedValue(true);
     await setSettings({ razorpay_account: 'petstore' });

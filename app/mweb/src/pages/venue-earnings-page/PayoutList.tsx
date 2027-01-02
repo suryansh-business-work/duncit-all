@@ -4,6 +4,7 @@ import ExpandMoreRoundedIcon from '@mui/icons-material/ExpandMoreRounded';
 import { DuncitIconButton } from '@duncit/buttons';
 import { useDateFormat } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface PayoutBreakdown {
   version: number;
@@ -102,7 +103,7 @@ function PayoutRow({ payout, symbol }: Readonly<{ payout: VenuePayout; symbol: s
  * split by hairlines inside the history card. */
 export default function PayoutList({ payouts, symbol }: Readonly<{ payouts: VenuePayout[]; symbol: string }>) {
   return (
-    <Stack divider={<Divider sx={{ mx: 2 }} />} data-testid="venue-payout-list">
+    <Stack divider={<Divider sx={{ mx: 2 }} />} data-testid="venue-payout-list" sx={RISE_CHILDREN_SX}>
       {payouts.map((payout) => (
         <PayoutRow key={payout.id} payout={payout} symbol={symbol} />
       ))}

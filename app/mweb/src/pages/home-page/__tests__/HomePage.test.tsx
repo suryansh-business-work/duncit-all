@@ -87,6 +87,7 @@ const baseReturn = () => ({
   totalPods: 3,
   ongoingPods: [{ id: 'og1' }],
   previousPods: [{ id: 'pp1' }],
+  activePods: [],
   categoryLabelOf: () => 'Art',
   categoryOf: ({ id }: any) => (id === 'p1' ? { id: 'art', icon: 'art.png' } : null),
 });
@@ -154,11 +155,21 @@ describe('HomePage', () => {
     expect(useHomeDataMock).toHaveBeenLastCalledWith(expect.objectContaining({ categoryId: 'chip-1' }));
   });
 
+  it('does not call the feed empty while Happening Nearby has pods but no club does', () => {
+    // As native: the club rail just leaves, the empty line stays for an empty feed.
+    useHomeDataMock.mockReturnValue({ ...baseReturn(), clubs: [] });
+    renderPage();
+    expect(screen.queryByTestId('home-empty')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('home-clubs')).not.toBeInTheDocument();
+    expect(screen.getByText(/^featured:2/)).toBeInTheDocument();
+  });
+
   it('shows the empty-clubs info alert and disables search/filter when no content', () => {
     useHomeDataMock.mockReturnValue({
       ...baseReturn(),
       data: { pods: [], clubs: [] },
       clubs: [],
+      featuredPods: [],
       totalPods: 0,
     });
     renderPage();
@@ -206,6 +217,21 @@ describe('HomePage', () => {
     renderPage();
     fireEvent.click(screen.getByTestId('home-earn-card'));
     expect(navigateMock).toHaveBeenCalledWith('/earn');
+  });
+
+  it.each([
+    ['an unverified email', { email: 'a@x.com', is_email_verified: false }, true],
+    ['a verified email', { email: 'a@x.com', is_email_verified: true }, false],
+    ['no email at all', { email: '', is_email_verified: false }, false],
+  ])('asks to verify only for %s', (_case, account, asked) => {
+    useHomeDataMock.mockReturnValue({ ...baseReturn(), me: { user_id: 'u1', ...account } });
+    renderPage();
+    const banner = screen.queryByTestId('verify-email-banner');
+    expect(banner !== null).toBe(asked);
+    if (banner) {
+      fireEvent.click(banner);
+      expect(navigateMock).toHaveBeenCalledWith('/profile?verifyEmail=1');
+    }
   });
 
   it('uses the dark icon of a category that has one', () => {

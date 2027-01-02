@@ -29,7 +29,7 @@ function VerifiedBadge({ channel, label }: Readonly<{ channel: ContactChannel; l
     <XStack
       testID={`contact-change-${channel}-verified`}
       alignItems="center"
-      gap={3}
+      gap={4}
       flexShrink={0}
     >
       <MaterialIcons
@@ -63,12 +63,12 @@ function ContactRow({ channel, labels, value, verified, onChange }: Readonly<Row
   const copy = labels.channel(channel);
   const action = value ? labels.changeAction : labels.addAction;
   return (
-    <XStack gap={12} alignItems="center" paddingVertical={10}>
+    <XStack gap={12} alignItems="center" paddingVertical={8}>
       <YStack flex={1} gap={2}>
         <Text fontSize={12} color="$muted">
           {copy.name}
         </Text>
-        <XStack alignItems="center" gap={6}>
+        <XStack alignItems="center" gap={8}>
           <Text fontSize={15} color={value ? '$color' : '$muted'} numberOfLines={1} flexShrink={1}>
             {value || copy.emptyValue}
           </Text>

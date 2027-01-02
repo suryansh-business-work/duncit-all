@@ -47,7 +47,7 @@ interface RowProps {
  * OptionalSettingsCards. */
 function SettingRow({ panel, title, summary, filled, onOpen }: Readonly<RowProps>) {
   return (
-    <CardActionArea data-testid={`optional-${panel.key}`} onClick={onOpen} sx={{ px: 2, py: 1.75, borderRadius: 0 }} aria-label={title}>
+    <CardActionArea data-testid={`optional-${panel.key}`} onClick={onOpen} sx={{ px: 2, py: 1.5, borderRadius: 0 }} aria-label={title}>
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
         <Box
           sx={{

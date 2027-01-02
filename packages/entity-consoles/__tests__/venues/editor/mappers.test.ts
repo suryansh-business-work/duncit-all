@@ -458,3 +458,19 @@ describe('the venue videos, food licences and tables', () => {
     });
   });
 });
+
+describe('the GST declaration', () => {
+  const tax_profile = { registration: 'REGISTERED', category: 'HOTEL', room_tariff: 9000, specified_premises_opted_in: false };
+
+  it('carries the stored declaration onto the form and back with step 2', () => {
+    const values = venueToValues({ ...venueRecord, tax_profile });
+    expect(values).toMatchObject({ tax_scheme: 'REGISTERED', tax_category: 'HOTEL', room_tariff: 9000 });
+    expect(valuesToStep2(values)).toMatchObject({ tax_profile });
+  });
+
+  it('sends none while nothing is declared, and unregistered once the GSTIN is cleared', () => {
+    expect(valuesToStep2(venueToValues(venueRecord))).not.toHaveProperty('tax_profile');
+    const values = venueToValues({ ...venueRecord, tax_profile });
+    expect(valuesToStep2({ ...values, gstin: '  ' })).toMatchObject({ tax_profile: { registration: 'UNREGISTERED' } });
+  });
+});

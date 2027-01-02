@@ -8,6 +8,7 @@ import HealthBreakdown from '../../components/health/HealthBreakdown';
 import TwoToneHeading from '../../components/TwoToneHeading';
 import { MY_VENUE_HEALTH, type HealthScore } from '../../components/health/queries';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * Venue Health detail for an owned venue: the round back button and the
@@ -25,7 +26,7 @@ export default function VenueHealthPage() {
   });
 
   return (
-    <Stack spacing={3} sx={{ mx: { xs: -0.25, sm: 0 } }} data-testid="venue-health-page">
+    <Stack spacing={3} data-testid="venue-health-page">
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
         <DuncitRoundButton tone="paper" size="large" onClick={() => navigate(-1)} aria-label={t('mweb.common.back')} data-testid="venue-health-page-back">
           <ArrowBackRoundedIcon />
@@ -54,7 +55,7 @@ export default function VenueHealthPage() {
       {error && <Alert severity="error" data-testid="venue-health-page-error">{error.message}</Alert>}
 
       {data?.myVenueHealth && (
-        <Stack spacing={3}>
+        <Stack spacing={3} sx={RISE_CHILDREN_SX}>
           <Card data-testid="venue-health-page-meter">
             <CardContent sx={{ p: 3, display: 'flex', justifyContent: 'center', '&:last-child': { pb: 3 } }}>
               <HealthMeter

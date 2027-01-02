@@ -75,9 +75,9 @@ describe('Reviews & ratings', () => {
     const tabs = REPUTATION_TABS.map((tab) => screen.getByTestId(`reputation-tab-${tab}`));
     expect(tabs.map((tab) => tab.props['aria-label'])).toEqual([
       'Overview',
+      'Duncit feedback',
       'Google reviews',
       'Approvals',
-      'Duncit feedback',
       'Review QR',
       'Settings',
     ]);

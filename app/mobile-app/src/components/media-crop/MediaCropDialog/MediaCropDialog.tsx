@@ -126,7 +126,7 @@ export function MediaCropDialog({
               flex={1}
               alignItems="center"
               justifyContent="center"
-              gap={14}
+              gap={12}
               paddingHorizontal={16}
             >
               <MediaPreview media={media} aspect={aspect} zoom={zoom} />
@@ -161,7 +161,7 @@ export function MediaCropDialog({
               ) : null}
             </YStack>
 
-            <YStack paddingHorizontal={16} gap={10}>
+            <YStack paddingHorizontal={16} gap={8}>
               {/* Every status, story, profile post and review photo lands here
                   before it is sent, so this is the one screen that can carry the
                   notice for all of them. */}

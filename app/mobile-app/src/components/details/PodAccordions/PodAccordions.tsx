@@ -9,6 +9,7 @@ import { SectionHeader } from '@/components/SectionHeader';
 import { AIRY_SPACE } from '@/components/ui-standard';
 
 import { buildPodSections, type Section } from './buildPodSections';
+import { RiseItem } from '@/animations/RiseItem';
 
 /** One section, always open: its title over its content. */
 function OpenSection({ section }: Readonly<{ section: Section }>) {
@@ -96,8 +97,10 @@ export function PodAccordions({
     <>
       {shown
         .filter((s) => s.id !== 'club')
-        .map((s) => (
-          <OpenSection key={s.id} section={s} />
+        .map((s, index) => (
+          <RiseItem key={s.id} index={index}>
+            <OpenSection section={s} />
+          </RiseItem>
         ))}
       {children}
       {shown

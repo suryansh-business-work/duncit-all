@@ -21,11 +21,11 @@ const FACTS = { display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', sm: '
 /** A row of chips under a heading, or what it says when there are none. */
 function Chips({ title, labels, none }: Readonly<{ title: string; labels: readonly string[]; none: string }>) {
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       <Typography variant="subtitle2" component="h3">
         {title}
       </Typography>
-      <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap' }}>
+      <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
         {labels.length === 0 && (
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {none}

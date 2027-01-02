@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
-import { radii } from '@duncit/auth-tokens';
+import { radii, spacing } from '@duncit/auth-tokens';
 
 import { AppImage } from '@/components/AppImage';
 import type { AuthPicture } from '@/components/AuthBackground/types';
@@ -33,7 +33,7 @@ function Picture({
   width,
   height,
 }: Readonly<{ source?: AuthPicture; width: number; height: number }>) {
-  return <AppImage source={source} style={{ width, height, borderRadius: radii.lg }} />;
+  return <AppImage source={source} style={{ width, height, borderRadius: radii.xs }} />;
 }
 
 /** Three wide cards, stepped left and right. */
@@ -43,7 +43,7 @@ function CardStack({
 }: Readonly<{ pictures: readonly AuthPicture[]; width: number }>) {
   const cardWidth = Math.round(width * 0.66);
   return (
-    <YStack width="100%" paddingHorizontal={24} gap={16}>
+    <YStack width="100%" paddingHorizontal={spacing.screen} gap={16}>
       {[0, 1, 2].map((index) => (
         <YStack key={index} alignSelf={index === 1 ? 'flex-end' : 'flex-start'}>
           <Picture source={pick(pictures, index)} width={cardWidth} height={88} />
@@ -115,7 +115,7 @@ function Ticket({
       <YStack alignSelf="flex-start" marginLeft={-24} marginBottom={-16} zIndex={1}>
         <Chip icon="chat" label={t('mweb.podPending.whatsapp')} fill="$success" ink="onSuccess" />
       </YStack>
-      <YStack borderRadius={radii.lg} backgroundColor="$surface" overflow="hidden">
+      <YStack borderRadius={radii.xs} backgroundColor="$surface" overflow="hidden">
         <Picture source={pick(pictures, 0)} width={cardWidth} height={132} />
         <YStack padding={16} borderTopWidth={1} borderStyle="dashed" borderColor="$borderColor">
           <XStack height={48} gap={4} justifyContent="center" overflow="hidden">

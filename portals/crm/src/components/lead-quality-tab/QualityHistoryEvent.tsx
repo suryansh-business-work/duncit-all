@@ -32,7 +32,7 @@ export default function QualityHistoryEvent({ event, itemNames }: Readonly<Props
   return (
     <Box
       component="li"
-      sx={{ py: 1.25, '&:not(:last-of-type)': { borderBottom: 1, borderColor: 'divider' } }}
+      sx={{ py: 1, '&:not(:last-of-type)': { borderBottom: 1, borderColor: 'divider' } }}
       data-testid={`lead-quality-event-${event.id}`}
     >
       <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>

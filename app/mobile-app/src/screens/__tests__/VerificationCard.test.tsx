@@ -1,7 +1,7 @@
 import { act, fireEvent, screen } from '@testing-library/react-native';
 import { Text } from 'tamagui';
 
-import { VerificationCard } from '@/screens/VerificationScreen/VerificationCard';
+import { CardAction, VerificationCard } from '@/screens/VerificationScreen/VerificationCard';
 import type { Verification } from '@/hooks/useVerifications';
 import { renderWithProviders } from '@/utils/test-utils';
 
@@ -53,5 +53,24 @@ describe('VerificationCard accordion (native)', () => {
     renderCard(row({ status: 'REJECTED', reject_reason: 'Blurry photo' }));
     expect(screen.getByLabelText('PAN, Rejected')).toBeOnTheScreen();
     expect(screen.getByText('Blurry photo')).toBeOnTheScreen();
+  });
+});
+
+describe('CardAction', () => {
+  it('pins its button while the card is open, and hides it with a closed card', async () => {
+    renderWithProviders(
+      <VerificationCard item={row()}>
+        <CardAction testID="card-action">
+          <Text testID="card-submit">send</Text>
+        </CardAction>
+      </VerificationCard>,
+    );
+    expect(screen.getByTestId('card-action')).toBeVisible();
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('verification-PAN-toggle'));
+    });
+    expect(screen.queryByTestId('card-action')).toBeNull();
+    // Still in the hidden body, as the rest of the card is.
+    expect(screen.getByTestId('card-submit', { includeHiddenElements: true })).toBeTruthy();
   });
 });

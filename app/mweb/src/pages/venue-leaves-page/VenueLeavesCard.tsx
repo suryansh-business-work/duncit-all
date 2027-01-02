@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
 import { useMutation } from '@apollo/client/react';
 import { startOfDay } from 'date-fns';
-import { Alert, Card, CardContent, Chip, Stack, Typography } from '@mui/material';
+import { Alert, Card, CardContent, Divider, Stack, Typography } from '@mui/material';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
-import CancelRoundedIcon from '@mui/icons-material/CancelRounded';
+import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import EventBusyRoundedIcon from '@mui/icons-material/EventBusyRounded';
 import SaveRoundedIcon from '@mui/icons-material/SaveRounded';
 import { formatDay } from '@duncit/app-settings';
-import { DuncitButton } from '@duncit/buttons';
+import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import { fireAndForget, logs } from '@duncit/logs';
+import { PinnedAction } from '@duncit/ui/pinned-action';
 import { parseApiError, toggleDayKey } from '@duncit/utils';
 import DateField from '../../components/DateField';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -21,6 +22,9 @@ interface Props {
   /** Re-reads the venue once the dates are saved. */
   onSaved: () => Promise<unknown>;
 }
+
+/** The app's soft fill: a quiet full-width action under its field. */
+const SOFT_SX = { bgcolor: 'action.hover', color: 'text.primary', '&:hover': { bgcolor: 'action.selected' } } as const;
 
 /**
  * Leaves & Holidays — the dates the venue stays closed, added one at a time
@@ -58,18 +62,10 @@ export default function VenueLeavesCard({ venueId, holidays, onSaved }: Readonly
   };
 
   return (
-    <Card variant="outlined" data-testid="venue-leaves-card">
-      <CardContent>
-        <Stack spacing={2}>
-          <Stack spacing={0.5}>
-            <Typography variant="subtitle1" component="h2" sx={{ fontWeight: 800 }}>
-              {t('partners.registerVenuePage.leavesAndHolidays')}
-            </Typography>
-            <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-              {t('partners.venueSetup.leavesIntro')}
-            </Typography>
-          </Stack>
-          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ alignItems: { sm: 'flex-start' } }}>
+    <Stack spacing={2} data-testid="venue-leaves-card">
+      <Card variant="outlined" data-testid="venue-leaves-add-card">
+        <CardContent>
+          <Stack spacing={1.5}>
             <DateField
               label={t('partners.registerVenuePage.addALeaveDate')}
               helperText={t('partners.registerVenuePage.pickADateThenPressAdd')}
@@ -79,63 +75,66 @@ export default function VenueLeavesCard({ venueId, holidays, onSaved }: Readonly
               size="small"
             />
             <DuncitButton
-              variant="outlined"
-              size="small"
+              fullWidth
+              sx={SOFT_SX}
               startIcon={<AddRoundedIcon />}
               disabled={!picked}
               onClick={add}
               data-testid="venue-leaves-add"
-              sx={{ flexShrink: 0, mt: { sm: 0.5 } }}
             >
               {t('partners.venueSetup.addLeave')}
             </DuncitButton>
+            {dates.length === 0 && (
+              <Typography variant="body2" sx={{ color: 'text.secondary' }} data-testid="venue-leaves-empty">
+                {t('partners.registerVenuePage.noLeaveDatesYet')}
+              </Typography>
+            )}
           </Stack>
-          {dates.length === 0 ? (
-            <Typography variant="body2" sx={{ color: 'text.secondary' }} data-testid="venue-leaves-empty">
-              {t('partners.registerVenuePage.noLeaveDatesYet')}
-            </Typography>
-          ) : (
-            <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }} data-testid="venue-leaves-list">
+        </CardContent>
+      </Card>
+      {dates.length > 0 && (
+        <Card variant="outlined">
+          <CardContent>
+            <Stack divider={<Divider flexItem />} data-testid="venue-leaves-list">
               {dates.map((date) => (
-                <Chip
-                  key={date}
-                  icon={<EventBusyRoundedIcon />}
-                  label={formatDay(date)}
-                  color="error"
-                  variant="outlined"
-                  data-testid={`venue-leaves-date-${date}`}
-                  onDelete={() => setDates((current) => toggleDayKey(current, date))}
-                  deleteIcon={
-                    <CancelRoundedIcon
-                      role="button"
-                      aria-hidden={false}
-                      aria-label={t('partners.venueSetup.removeDate', { vars: { date: formatDay(date) } })}
-                      data-testid={`venue-leaves-remove-${date}`}
-                    />
-                  }
-                />
+                <Stack key={date} direction="row" spacing={1.5} sx={{ alignItems: 'center' }} data-testid={`venue-leaves-date-${date}`}>
+                  <EventBusyRoundedIcon color="primary" fontSize="small" />
+                  <Typography variant="body2" sx={{ flex: 1, fontWeight: 600 }}>
+                    {formatDay(date)}
+                  </Typography>
+                  <DuncitIconButton
+                    color="error"
+                    aria-label={t('partners.venueSetup.removeDate', { vars: { date: formatDay(date) } })}
+                    onClick={() => setDates((current) => toggleDayKey(current, date))}
+                    data-testid={`venue-leaves-remove-${date}`}
+                  >
+                    <CloseRoundedIcon fontSize="small" />
+                  </DuncitIconButton>
+                </Stack>
               ))}
             </Stack>
-          )}
-          {feedback && (
-            <Alert severity={feedback.ok ? 'success' : 'error'} role={feedback.ok ? 'status' : 'alert'} data-testid="venue-leaves-feedback">
-              {feedback.text}
-            </Alert>
-          )}
-          <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
-            <DuncitButton
-              variant="contained"
-              startIcon={<SaveRoundedIcon />}
-              loading={saving}
-              disabled={!dirty || saving}
-              onClick={() => fireAndForget(save(), logs.mWeb, 'venueLeaves', 'save')}
-              data-testid="venue-leaves-save"
-            >
-              {saving ? t('shell.common.saving') : t('partners.venueSetup.saveLeaves')}
-            </DuncitButton>
-          </Stack>
+          </CardContent>
+        </Card>
+      )}
+      <PinnedAction testId="venue-leaves-bar">
+        {feedback && (
+          <Alert severity={feedback.ok ? 'success' : 'error'} role={feedback.ok ? 'status' : 'alert'} data-testid="venue-leaves-feedback">
+            {feedback.text}
+          </Alert>
+        )}
+        <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
+          <DuncitButton
+            variant="contained"
+            startIcon={<SaveRoundedIcon />}
+            loading={saving}
+            disabled={!dirty || saving}
+            onClick={() => fireAndForget(save(), logs.mWeb, 'venueLeaves', 'save')}
+            data-testid="venue-leaves-save"
+          >
+            {saving ? t('shell.common.saving') : t('partners.venueSetup.saveLeaves')}
+          </DuncitButton>
         </Stack>
-      </CardContent>
-    </Card>
+      </PinnedAction>
+    </Stack>
   );
 }

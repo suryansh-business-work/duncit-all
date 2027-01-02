@@ -4,6 +4,7 @@ import { activateOnKey } from '../activateOnKey';
 import { Box, LinearProgress, Stack, Typography } from '@mui/material';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
 import FileDetails, { useMediaDimensions } from '../FileDetails';
 import ImageCropStep from '../ImageCropStep';
@@ -91,7 +92,7 @@ export default function DeviceUploadTab({
         </Stack>
       )}
       {previewUrl && kind === 'video' && (
-        <Box sx={{ width: '100%', maxWidth: 480, borderRadius: 2, overflow: 'hidden', bgcolor: 'action.hover' }}>
+        <Box sx={{ width: '100%', maxWidth: 480, borderRadius: `${radii.xs}px`, overflow: 'hidden', bgcolor: 'action.hover' }}>
           <video
             src={previewUrl}
             controls

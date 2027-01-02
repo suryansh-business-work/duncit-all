@@ -13,7 +13,7 @@ interface Props {
   setDateFilter: (v: DateFilter) => void;
   sortBy: SortBy;
   setSortBy: (v: SortBy) => void;
-  /** Off where the page fixes the order itself — the full pod lists keep a
+  /** Off where the page fixes the order itself — Happening nearby keeps a
    * stable order so the "See all" `?from=N` jump lands on the right pod, which
    * would make a sort control here do nothing. */
   showSort?: boolean;
@@ -48,7 +48,7 @@ export default function FilterBar({
 }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <Stack data-testid="filter-bar" spacing={1.25}>
+    <Stack data-testid="filter-bar" spacing={1}>
       {/* ── Category row ── */}
       {categoryChips.length > 0 && (
         <Box sx={scrollRow}>
@@ -87,7 +87,7 @@ export default function FilterBar({
       )}
 
       {/* ── Price row ── */}
-      <Stack spacing={0.75}>
+      <Stack spacing={1}>
         <Typography variant="caption" sx={LABEL_SX}>
           Price
         </Typography>
@@ -114,7 +114,7 @@ export default function FilterBar({
       </Stack>
 
       {/* ── Date row ── */}
-      <Stack spacing={0.75}>
+      <Stack spacing={1}>
         <Typography variant="caption" sx={LABEL_SX}>
           When
         </Typography>
@@ -144,7 +144,7 @@ export default function FilterBar({
 
       {/* ── Sort row ── */}
       {showSort && (
-        <Box sx={{ pt: 1.25, width: '100%' }}>
+        <Box sx={{ pt: 1, width: '100%' }}>
           <TextField
             select
             size="small"

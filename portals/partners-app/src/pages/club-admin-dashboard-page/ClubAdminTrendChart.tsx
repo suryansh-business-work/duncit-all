@@ -77,7 +77,7 @@ export default function ClubAdminTrendChart({ trend }: Readonly<Props>) {
               flexWrap: "wrap"
             }}>
               {clubAdminTrendSeries.map((series) => (
-                <Stack key={series.key} direction="row" spacing={0.75} sx={{
+                <Stack key={series.key} direction="row" spacing={1} sx={{
                   alignItems: "center"
                 }}>
                   <Box sx={{ width: 12, height: 3, borderRadius: 1, bgcolor: theme.palette[series.palette].main }} />

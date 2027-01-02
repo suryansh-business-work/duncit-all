@@ -32,7 +32,7 @@ export function FoodFeedbackForm({ feedback, disabled }: Readonly<Props>) {
 
   return (
     <YStack gap={12} testID="food-feedback-form">
-      <YStack gap={6}>
+      <YStack gap={8}>
         <Text fontSize={14} fontWeight="600" color="$color">
           {t('mweb.venueFood.feedback.rating')}
         </Text>
@@ -65,7 +65,7 @@ export function FoodFeedbackForm({ feedback, disabled }: Readonly<Props>) {
         maxLength={FOOD_FEEDBACK_LIMITS.commentMax}
         editable={!disabled}
       />
-      <YStack gap={6}>
+      <YStack gap={8}>
         <Text fontSize={14} fontWeight="600" color="$color">
           {t('mweb.venueFood.feedback.photos')}
         </Text>

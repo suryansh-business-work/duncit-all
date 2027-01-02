@@ -1,10 +1,14 @@
 import { useId, useState } from 'react';
 import { Checkbox, FormControlLabel, FormGroup, Stack, TextField, Typography } from '@mui/material';
 
+import { DuncitButton } from '@duncit/buttons';
+
 import { useStoreT } from '../../../i18n';
 
 /** A list longer than this (breeds) can be searched. */
 const SEARCHABLE = 12;
+/** A longer list than this starts folded, so one group does not bury the ones under it. */
+const FOLD = 6;
 
 export interface FacetOption {
   value: string;
@@ -24,9 +28,13 @@ export function FacetGroup({ title, options, onToggle }: Readonly<FacetGroupProp
   const { t } = useStoreT();
   const headingId = useId();
   const [sought, setSought] = useState('');
+  const [open, setOpen] = useState(false);
   const long = options.length > SEARCHABLE;
   const wanted = sought.trim().toLowerCase();
-  const shown = long ? options.filter((option) => option.label.toLowerCase().includes(wanted)) : options;
+  const matched = long ? options.filter((option) => option.label.toLowerCase().includes(wanted)) : options;
+  // A search shows every match; a folded list still shows what is ticked.
+  const foldable = wanted === '' && options.some((option, index) => index >= FOLD && !option.selected);
+  const shown = foldable && !open ? matched.filter((option, index) => index < FOLD || option.selected) : matched;
   return (
     <Stack spacing={0.5} component="fieldset" sx={{ border: 0, p: 0, m: 0 }} aria-labelledby={headingId}>
       <Typography id={headingId} component="legend" variant="subtitle1" sx={{ fontWeight: 800 }}>
@@ -51,6 +59,11 @@ export function FacetGroup({ title, options, onToggle }: Readonly<FacetGroupProp
           />
         ))}
       </FormGroup>
+      {foldable ? (
+        <DuncitButton variant="text" color="primary" aria-expanded={open} onClick={() => setOpen(!open)} sx={{ alignSelf: 'flex-start', minHeight: 40 }}>
+          {open ? t('ecommStore.filters.showFewer') : t('ecommStore.filters.showAll', { vars: { count: options.length } })}
+        </DuncitButton>
+      ) : null}
     </Stack>
   );
 }

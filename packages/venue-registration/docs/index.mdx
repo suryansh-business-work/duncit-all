@@ -56,6 +56,7 @@ import { VenueRegistration } from '@duncit/venue-registration';
 | `current` | `boolean` | no | Open the owner's latest venue whatever its status. |
 | `header` | `(info: VenueRegistrationHeader) => ReactNode` | yes | `{ title, status? }`; each app draws its own header. |
 | `onSubmitted` | `(venueId: string) => void` | yes | Called after the server accepted the application. |
+| `intro` | `ReactNode` | no | A line under the section tabs, such as what to complete before submitting. |
 
 ## What each status allows
 
@@ -83,3 +84,14 @@ registerVenueSchema(t).safeParse(blankRegisterVenueValues).success; // false, on
 
 `npx vitest run --coverage` in the package: the form spec (`register-venue.form.cy.tsx`) and
 `__tests__/`. The shared rules are tested in `@duncit/forms`.
+
+## Layout
+
+Documents lists the document rows first, then GSTIN (with the GST questions) and PAN. Payout shows its hint as plain text above the method. On a narrow screen the open section sits on the page without a panel, and only Review keeps a card around the answers; from `md` up the form stays in its panel beside the section rail.
+
+## GST declaration
+
+The Documents step draws `VenueTaxFields` (`@duncit/forms`) under the GSTIN: the GST scheme once
+there is a GSTIN, the business type and, for a hotel, the highest room rate of last financial year or
+the specified premises opt-in. The rates its hints state come from
+`venueRegistrationConfig.tax_rates`. The native app asks the same questions.

@@ -4,6 +4,7 @@ import { loadClubStats, primeClubStats } from './club.loaders';
 import { throwIfClientGone } from '@utils/clientPresence';
 import { venueService } from '@modules/venues/venue/venue.service';
 import { countOpenSlotsForClub } from './club.slots';
+import { matchedFirst, viewerInterests, type InterestClub } from '@modules/pods/category/category.interests';
 import type { GraphQLContext } from '@context';
 import { requireAuth, requireRole } from '@middleware/rbac';
 import { canSeeHidden } from '@utils/hidden';
@@ -35,6 +36,8 @@ export const clubResolvers = {
     // Resolved here rather than trusted to the mapper: `Club` is built by more
     // than one of them, and this is non-null.
     is_hidden: (parent: { is_hidden?: boolean }) => !!parent.is_hidden,
+    matches_interests: async (parent: InterestClub, _a: unknown, ctx: GraphQLContext) =>
+      !!(await viewerInterests(ctx))?.matchesClub(parent),
     hidden_reason: (parent: { hidden_reason?: string | null }, _a: unknown, ctx: GraphQLContext) =>
       canSeeHidden(ctx) ? parent.hidden_reason || null : null,
     hosts: (parent: { id: string; host_ids?: string[] }) =>
@@ -64,7 +67,9 @@ export const clubResolvers = {
       const rows = await clubService.list(args.filter, { includeHidden: canSeeHidden(ctx) });
       throwIfClientGone(ctx);
       await primeClubStats(ctx, rows.map((c: any) => String(c?.id ?? '')));
-      return rows;
+      // A member's picks lead the list; the response cache keys on them.
+      const interests = await viewerInterests(ctx);
+      return interests ? matchedFirst(rows, (club) => interests.matchesClub(club)) : rows;
     },
     clubsTable: async (_p: unknown, args: { query?: any }, ctx: GraphQLContext) => {
       const page = await clubService.table(args.query, { includeHidden: canSeeHidden(ctx) });

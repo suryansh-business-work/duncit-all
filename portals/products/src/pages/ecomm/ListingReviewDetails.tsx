@@ -57,7 +57,7 @@ export default function ListingReviewDetails({ row }: Readonly<Props>) {
       )}
 
       {(row.options ?? []).length > 0 && (
-        <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', gap: 0.75 }}>
+        <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', gap: 1 }}>
           {row.options.map((option) => (
             <Chip
               key={option.name}

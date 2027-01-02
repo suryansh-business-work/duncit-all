@@ -49,7 +49,7 @@ function OwnEntryForm({
       tabIndex={0}
       hitSlop={8}
       marginTop={28}
-      padding={6}
+      padding={8}
       pressStyle={PRESS_STYLE.inline}
       onPress={onPress}
     >
@@ -80,6 +80,7 @@ function OwnEntryForm({
 /** The "+" at the end of a chip list; pressed, it opens the input that adds an entry of the venue's own. */
 export function OwnEntry(props: Readonly<Props>) {
   const { t } = useTranslation();
+  const { color } = useThemeColors();
   const [open, setOpen] = useState(false);
   if (open) {
     const add = (entry: string) => {
@@ -102,6 +103,7 @@ export function OwnEntry(props: Readonly<Props>) {
       accessibilityLabel={t('partners.registerVenuePage.addOwnEntryTo', {
         vars: { group: props.groupLabel },
       })}
+      icon={<MaterialIcons name="add" size={18} color={color} />}
       onPress={() => setOpen(true)}
       variant="outline"
       tone="neutral"

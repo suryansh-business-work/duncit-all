@@ -35,7 +35,7 @@ export default function ContactCard({ contact, index, onCall, onEmail }: Readonl
         sx={{
           alignItems: "center",
           justifyContent: "space-between",
-          mb: 0.75
+          mb: 1
         }}>
         <Box sx={{ minWidth: 0 }}>
           <Typography component="p" variant="subtitle2" noWrap sx={{

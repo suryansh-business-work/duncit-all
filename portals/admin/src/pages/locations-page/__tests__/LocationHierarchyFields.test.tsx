@@ -37,6 +37,13 @@ const lastForm = (onForm: ReturnType<typeof vi.fn>) => onForm.mock.lastCall?.[0]
 const field = (label: RegExp) => screen.getByRole('combobox', { name: label });
 
 describe('LocationHierarchyFields — country', () => {
+  it('says what each of the three fields does', () => {
+    renderFields();
+    expect(screen.getByText('Choosing another country clears the state and city.')).toBeInTheDocument();
+    expect(screen.getByText('Pick from the list, or type one that is missing.')).toBeInTheDocument();
+    expect(screen.getByText('Pick or type it. It is also used as the location name.')).toBeInTheDocument();
+  });
+
   it('shows no country, and offers no states, for a location with none stored', () => {
     renderFields(seed({ country: '', country_code: '', state: '', state_code: '' }));
 

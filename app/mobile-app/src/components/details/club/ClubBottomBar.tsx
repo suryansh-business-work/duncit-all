@@ -1,3 +1,4 @@
+import type { LayoutChangeEvent } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { YStack } from 'tamagui';
 
@@ -12,16 +13,24 @@ interface Props {
   busy: boolean;
   onToggleFollow: () => void;
   onOpenChat: () => void;
+  /** The room the bar takes over the page. */
+  onLayout?: (event: LayoutChangeEvent) => void;
 }
 
 /** Join the club — and, once joined, its chat — pinned under the page. mWeb
  * twin: ClubBottomBar. */
-export function ClubBottomBar({ following, busy, onToggleFollow, onOpenChat }: Readonly<Props>) {
+export function ClubBottomBar({
+  following,
+  busy,
+  onToggleFollow,
+  onOpenChat,
+  onLayout,
+}: Readonly<Props>) {
   const { t } = useTranslation();
   const { color: ink, onPrimary } = useThemeColors();
 
   return (
-    <PinnedBottomBar testID="club-bottom-bar">
+    <PinnedBottomBar testID="club-bottom-bar" onLayout={onLayout}>
       {following ? (
         <DuncitButton
           testID="club-hero-chat"

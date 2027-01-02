@@ -225,6 +225,23 @@ export {
   type FoodCouponFormValues,
   type FoodCouponInput,
 } from './food-coupon';
+// A venue's GST declaration: one set of values and rules for every venue form.
+export {
+  blankVenueTaxValues,
+  makeVenueTaxRefinement,
+  toVenueTaxInput,
+  toVenueTaxValues,
+  VENUE_TAX_CATEGORIES,
+  VENUE_TAX_SCHEMES,
+  venueTaxNotes,
+  venueTaxShape,
+  type VenueTaxCategory,
+  type VenueTaxNote,
+  type VenueTaxProfileRecord,
+  type VenueTaxRates,
+  type VenueTaxScheme,
+  type VenueTaxValues,
+} from './venue-tax';
 export {
   makeFoodGstinRule,
   makeFoodTaxDefaultsSchema,
@@ -240,6 +257,53 @@ export {
   type GstRegistrationOutput,
   type GstRegistrationValues,
 } from './gst-registration';
+// Warnings for a tax value that is accepted but risky under its rule.
+export {
+  INVOICE_NUMBER_MAX,
+  INVOICE_PREFIX_MAX,
+  SPECIFIED_PREMISES_TARIFF,
+  foodGstAdvice,
+  invoiceGstinAdvice,
+  invoicePrefixAdvice,
+  specifiedPremisesAdvice,
+  ticketGstAdvice,
+} from './tax-advice';
+// Finance › GST & tax › TDS & TCS: what is held back from partner payouts.
+export {
+  TAX_CONFIRMATION_MAX,
+  TAX_CONFIRMATION_MIN,
+  TAX_HOST_BASE_OPTIONS,
+  TAX_PAYOUT_KIND_OPTIONS,
+  TCS_RATE_MAX,
+  TDS_NO_PAN_RATE_MAX,
+  TDS_RATE_MAX,
+  TDS_THRESHOLD_MAX,
+  makeTaxDeductionSchema,
+  tcsAdvice,
+  tdsAdvice,
+  type TaxDeductionOutput,
+  type TaxDeductionValues,
+} from './tax-deductions';
+// Finance › GST & tax: Duncit's tax identity and the GST rate per kind of payment.
+export {
+  GST_SETUP_MAX_ROWS,
+  GST_SETUP_RATE_MAX,
+  GST_SETUP_RESTAURANT_MAX,
+  makeGstBusinessSchema,
+  makeShopOrderingSchema,
+  type ShopOrderingValues,
+  makeGstCategoriesSchema,
+  makeGstRatesSchema,
+  makeSpecifiedPremisesSchema,
+  type SpecifiedPremisesOutput,
+  type SpecifiedPremisesValues,
+  type GstBusinessOutput,
+  type GstBusinessValues,
+  type GstCategoriesOutput,
+  type GstCategoriesValues,
+  type GstRatesOutput,
+  type GstRatesValues,
+} from './gst-setup';
 export { makeRentalItemsSchema, type RentalItemsOutput } from './rental-items';
 export { makeMarkRentalSchema, type MarkRentalOutput, type MarkRentalValues } from './mark-rental';
 export { makeRentalProofSchema, type RentalProofFormValues, type RentalProofOutput } from './rental-proof';
@@ -711,6 +775,18 @@ export {
   type ClubWaSettingsSource,
   type ClubWaSettingsValues,
   type ClubWaTrigger,
+  CLUB_WA_SETTINGS_VIEWS,
+  CLUB_WA_VIEW_TITLE_KEY,
+  CLUB_WA_VIEWS,
+  clubWaGroupsCaption,
+  clubWaLogCaption,
+  clubWaStatusCaption,
+  clubWaTriggersCaption,
+  clubWaViewOf,
+  clubWaViewOfErrors,
+  isClubWaFormView,
+  type ClubWaSettingsView,
+  type ClubWaView,
 } from './club-whatsapp';
 // WhatsApp leads: messages, bulk sends, sending limits, lists, lead edits (CRM portal + Duncit CRM app).
 export {
@@ -927,6 +1003,7 @@ export {
   EMPTY_LISTING_CATEGORY,
   GST_RATE_OPTIONS,
   DEFAULT_GST_RATE,
+  gstRateOptions,
   emptyVariant,
   emptyListingValues,
   PRODUCT_LISTING_STEP_FIELDS,
@@ -1270,3 +1347,13 @@ export {
   type AdTranslate,
   type SubmitAdRequestInput,
 } from './ad-request';
+
+export {
+  hostVenueFixDefaults,
+  hostVenueFixInput,
+  makeHostVenueFixSchema,
+  type HostVenueFixValues,
+  type HostVenueStored,
+} from './host-venue-fix';
+
+export { makeOrderItemIssueSchema } from './order-item-issue';

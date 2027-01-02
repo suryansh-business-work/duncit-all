@@ -116,6 +116,15 @@ export const GSTIN = /^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z0-9]Z[A-Z0-9]$/;
 /** Indian PAN (Permanent Account Number) — 5 letters, 4 digits, 1 letter, uppercase. */
 export const PAN = /^[A-Z]{5}\d{4}[A-Z]$/;
 
+/** TAN (Tax Deduction Account Number) — 4 letters, 5 digits, 1 letter, uppercase. */
+export const TAN = /^[A-Z]{4}\d{5}[A-Z]$/;
+
+/** A GST SAC (Services Accounting Code): 6 digits starting 99 (restaurant 996331). */
+export const SAC_CODE = /^99\d{4}$/;
+
+/** What a tax invoice serial number may hold: letters, numerals, hyphens and slashes (CGST Rules, rule 46(b)). */
+export const INVOICE_SERIAL_CHARS = /^[A-Za-z0-9/-]*$/;
+
 /**
  * The name on a bank account, as a payout form takes it: words of letters, one space
  * apart. Stricter than PERSON_NAME on purpose: no dots, digits or apostrophes.
@@ -233,6 +242,12 @@ export const PHYSICAL_GIFT_CARD_PASSCODE = /^\d{16}$/;
 export const GA_MEASUREMENT_ID = /^G-[A-Z\d]{6,16}$/;
 
 /**
+ * A Meta Pixel (dataset) ID — the digits Meta Events Manager shows for it. The
+ * pet store's console and server check it before the store loads the pixel.
+ */
+export const META_PIXEL_ID = /^\d{8,20}$/;
+
+/**
  * One DNS label — letters, digits and inner hyphens, 1–63 characters, never
  * starting or ending on a hyphen. The hyphen rules sit in a lookahead and a
  * lookbehind so the body is one character class and the pattern can never
@@ -281,6 +296,8 @@ export const isBankAccountNumber = (v) => BANK_ACCOUNT_NUMBER.test(v);
 export const isGstin = (v) => GSTIN.test(v);
 /** PAN shape check — uppercase, 10 characters. */
 export const isPan = (v) => PAN.test(v);
+/** TAN shape check — uppercase, 10 characters. */
+export const isTan = (v) => TAN.test(v);
 /**
  * Verhoeff check, the digit UIDAI puts last in an Aadhaar number. d is the
  * dihedral group D5's multiplication; p applies the base permutation i times.
@@ -720,3 +737,6 @@ export const isDatabaseCopyName = (v) => DATABASE_COPY_NAME.test(v);
  * a combining mark or a digit. For `split`, so a slug keeps Hindi and accented words whole.
  */
 export const WORD_SEPARATORS = /[^\p{L}\p{M}\p{N}]+/u;
+
+/** The weight written in a pack size's label — `400 g`, `1.5 kg`, `Maroon 3KG`. Group 1 is the number, group 2 the unit. Bounded — linear. */
+export const PACK_WEIGHT = /(\d{1,5}(?:\.\d{1,3})?) ?(kg|g)\b/i;

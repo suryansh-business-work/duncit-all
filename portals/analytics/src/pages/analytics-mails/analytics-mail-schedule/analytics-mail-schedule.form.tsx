@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Box, FormControlLabel, MenuItem, Stack, Switch, TextField } from '@mui/material';
+import { Box, FormControlLabel, FormHelperText, MenuItem, Stack, Switch, TextField } from '@mui/material';
 import { TimePicker } from '@mui/x-date-pickers/TimePicker';
 import { dateToTimeOfDay, timeOfDayToDate, useTranslation } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
@@ -42,16 +42,20 @@ export default function AnalyticsMailScheduleForm({ settings, busy, onSubmit }: 
           name="enabled"
           control={control}
           render={({ field }) => (
-            <FormControlLabel
-              control={
-                <Switch
-                  checked={field.value}
-                  onChange={(event) => field.onChange(event.target.checked)}
-                  data-testid="analytics-mail-enabled"
-                />
-              }
-              label={t('analytics.mails.enabled')}
-            />
+            <Box>
+              <FormControlLabel
+                control={
+                  <Switch
+                    checked={field.value}
+                    onChange={(event) => field.onChange(event.target.checked)}
+                    data-testid="analytics-mail-enabled"
+                    slotProps={{ input: { 'aria-describedby': 'analytics-mail-enabled-hint' } }}
+                  />
+                }
+                label={t('analytics.mails.enabled')}
+              />
+              <FormHelperText id="analytics-mail-enabled-hint">{t('analytics.mails.enabledHint')}</FormHelperText>
+            </Box>
           )}
         />
         <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>

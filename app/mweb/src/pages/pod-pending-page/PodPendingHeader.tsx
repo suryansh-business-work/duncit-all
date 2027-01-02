@@ -5,6 +5,9 @@ import { useTranslation } from '../../i18n/useTranslation';
 import PageBackHeader, { ROUND_HEADER_BUTTON_SX } from './PageBackHeader';
 
 interface Props {
+  /** At an external venue no slot is requested: the pod is with Duncit for review.
+   * Undefined until the pod is loaded, and the header has no title till then. */
+  external?: boolean;
   refreshing: boolean;
   onRefresh: () => void;
 }
@@ -12,12 +15,13 @@ interface Props {
 /** Back · title · refresh. The venue decides elsewhere, so the refresh button is
  * the host's way to ask again without leaving the page. Native twin: the same
  * three controls on the PodPending stack screen's back bar (rule 27). */
-export default function PodPendingHeader({ refreshing, onRefresh }: Readonly<Props>) {
+export default function PodPendingHeader({ external, refreshing, onRefresh }: Readonly<Props>) {
   const { t } = useTranslation();
+  const titleKey = external ? 'mweb.hostVenue.pendingHeader' : 'mweb.podPending.title';
 
   return (
     <PageBackHeader
-      title={t('mweb.podPending.title')}
+      title={external === undefined ? '' : t(titleKey)}
       backLabel={t('mweb.common.goBack')}
       action={
         <Tooltip title={t('mweb.podPending.refresh')}>

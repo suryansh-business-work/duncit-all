@@ -65,12 +65,12 @@ export default function StepBlockedNotice({ message, actionLabel, onAction, sign
       data-testid={testId}
       sx={(theme) => ({ animation: signal > 1 ? `${nudge} ${theme.transitions.duration.complex}ms ease-out` : 'none' })}
     >
-      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', minHeight: 44 }}>
+      <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap', minHeight: 44 }}>
         <ErrorOutlineRoundedIcon aria-hidden sx={{ color: 'error.main', fontSize: 20, flexShrink: 0 }} />
-        <Typography role="alert" variant="body2" sx={{ flex: 1, minWidth: 0, fontWeight: 600, color: 'error.main' }}>
+        <Typography role="alert" variant="body2" sx={{ flex: '1 1 160px', minWidth: 0, fontWeight: 600, color: 'error.main' }}>
           {message}
         </Typography>
-        <Button data-testid={`${testId}-action`} size="small" onClick={onAction} sx={{ flexShrink: 0, minHeight: 44, fontWeight: 700 }}>
+        <Button data-testid={`${testId}-action`} size="small" onClick={onAction} sx={{ flexShrink: 0, ml: 'auto', minHeight: 44, fontWeight: 700 }}>
           {actionLabel}
         </Button>
       </Stack>

@@ -85,7 +85,7 @@ function AppealDialog({ adjustment, onClose, onAppealed }: Readonly<Props>) {
       fullWidth
     />
   ) : (
-    <XStack gap={10}>
+    <XStack gap={8}>
       <YStack flex={1}>
         <DuncitButton
           testID="appeal-health-cancel"

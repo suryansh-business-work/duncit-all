@@ -80,9 +80,17 @@ export function StepBlockedNotice({
   const { danger } = useThemeColors();
   return (
     <Nudge signal={signal > 1 ? signal : 0}>
-      <XStack testID={testID} alignItems="center" gap={8} minHeight={TOUCH_TARGET}>
+      <XStack testID={testID} alignItems="center" flexWrap="wrap" gap={8} minHeight={TOUCH_TARGET}>
         <MaterialIcons name="error-outline" size={20} color={danger} />
-        <Text role="alert" flex={1} fontSize={13} fontWeight="600" color="$danger">
+        <Text
+          role="alert"
+          flexGrow={1}
+          flexShrink={1}
+          flexBasis={160}
+          fontSize={13}
+          fontWeight="600"
+          color="$danger"
+        >
           {message}
         </Text>
         <DuncitButton

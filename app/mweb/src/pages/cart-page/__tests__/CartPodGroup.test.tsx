@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 
 import CartPodGroup from '../CartPodGroup';
+import { swipeAndDelete } from '../../../components/motion/__tests__/swipe';
 import type { CartLine } from '../../../components/cart/CartContext';
 
 const line = (over: Partial<CartLine> = {}): CartLine => ({
@@ -40,6 +41,13 @@ describe('CartPodGroup', () => {
     expect(within(card).getByText('Rs 350')).toBeInTheDocument();
     expect(within(card).getByText('Rs 100 each')).toBeInTheDocument();
     expect(within(card).getByText('Rs 50 each')).toBeInTheDocument();
+  });
+
+  it('shows each line total, the unit price times its quantity', () => {
+    renderGroup([line(), line({ product_id: 'b', product_name: 'Beta Cap', unit_cost: 50, quantity: 3 })]);
+
+    expect(screen.getByTestId('cart-line-total-a')).toHaveTextContent('Rs 200');
+    expect(screen.getByTestId('cart-line-total-b')).toHaveTextContent('Rs 150');
   });
 
   it('shows the product image, name, variant and quantity', () => {
@@ -107,6 +115,14 @@ describe('CartPodGroup', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Move to wishlist: Alpha Tee' }));
     expect(onMoveToWishlist).toHaveBeenCalledWith(alpha);
     expect(onRemove).toHaveBeenCalledTimes(1);
+  });
+
+  it('removes the swiped line through the same handler as its own button', () => {
+    const alpha = line();
+    const { onRemove } = renderGroup([alpha]);
+    swipeAndDelete('cart-swipe-a');
+    expect(onRemove).toHaveBeenCalledTimes(1);
+    expect(onRemove).toHaveBeenCalledWith(alpha);
   });
 
   it('totals an empty group as zero', () => {

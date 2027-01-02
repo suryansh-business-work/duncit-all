@@ -1,6 +1,6 @@
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 
-import { IconDisc } from '@/components/account/IconDisc';
+import { RollingNumber } from '@/animations/RollingNumber';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { LeaderboardBoardShape } from './types';
@@ -26,28 +26,29 @@ export function LeaderboardYourPoints({
 
   return (
     <SurfaceCard testID="leaderboard-your-points" marginHorizontal={16} padding={20}>
-      <XStack alignItems="center" justifyContent="space-between" gap={16}>
-        <YStack gap={2} flex={1}>
-          <Text fontSize={12} fontWeight="600" color="$muted">
-            {t('mweb.leaderboard.yourPoints')}
+      <YStack alignItems="center" gap={4}>
+        <Text fontSize={12} fontWeight="600" color="$muted">
+          {t('mweb.leaderboard.yourPoints')}
+        </Text>
+        <RollingNumber
+          value={pointsLabel}
+          fontSize={34}
+          fontWeight="700"
+          lineHeight={40}
+          color="$color"
+        />
+        <Text fontSize={14} fontWeight="500" color="$color">
+          {rankLine}
+        </Text>
+        <Text fontSize={12} color="$muted">
+          {participantsLine}
+        </Text>
+        {!board?.my_rank && (
+          <Text fontSize={12} color="$muted" textAlign="center">
+            {t('mweb.leaderboard.notRankedHint')}
           </Text>
-          <Text fontSize={34} fontWeight="700" lineHeight={40} color="$color">
-            {pointsLabel}
-          </Text>
-          <Text fontSize={14} fontWeight="500" color="$color">
-            {rankLine}
-          </Text>
-          <Text fontSize={12} color="$muted">
-            {participantsLine}
-          </Text>
-          {!board?.my_rank && (
-            <Text fontSize={12} color="$muted">
-              {t('mweb.leaderboard.notRankedHint')}
-            </Text>
-          )}
-        </YStack>
-        <IconDisc icon="emoji-events" size={64} />
-      </XStack>
+        )}
+      </YStack>
     </SurfaceCard>
   );
 }

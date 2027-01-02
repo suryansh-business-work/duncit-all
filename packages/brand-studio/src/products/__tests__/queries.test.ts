@@ -226,6 +226,10 @@ describe('UPDATE_PRODUCT_SETTINGS', () => {
       low_stock_alert: 'Int!',
       notify_low_stock: 'Boolean!',
       return_window_days: 'Int',
+      country_of_origin: 'String',
+      importer_details: 'String',
+      warranty_terms: 'String',
+      return_shipping: 'String',
     });
   });
 

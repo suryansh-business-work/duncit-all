@@ -46,7 +46,7 @@ export function PlatformIcons({ platforms, variant = 'used', testId = 'platform-
   return (
     <Stack
       direction="row"
-      spacing={0.75}
+      spacing={1}
       role="group"
       aria-label={t('ui.platforms.label')}
       data-testid={testId}

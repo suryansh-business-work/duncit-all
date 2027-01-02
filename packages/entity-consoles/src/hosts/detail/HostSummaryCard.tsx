@@ -62,6 +62,10 @@ export default function HostSummaryCard({ host }: Readonly<{ host: HostDetail }>
             label={t('directory.hostEditor.colCommission')}
             value={commissionLabel(host.host_commission_override, t('directory.hostEditor.commissionDefault'))}
           />
+          <Fact
+            label={t('directory.hostEditor.colOwnVenueRate')}
+            value={commissionLabel(host.own_venue_commission_override, t('directory.hostEditor.commissionDefault'))}
+          />
           {PRICING_INCLUSION_SWITCHES.map((sw) => (
             <Fact key={sw.key} label={t(sw.shortKey)} value={t(pricingInclusionValueKey(host[sw.key], 'HOST'))} />
           ))}

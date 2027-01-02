@@ -32,9 +32,9 @@ function Message({ id, text, tone }: Readonly<CardMessage>) {
       id={id}
       data-testid={id}
       direction="row"
-      spacing={0.75}
+      spacing={1}
       role={tone === 'error' ? 'alert' : 'status'}
-      sx={{ alignItems: 'flex-start', color: TONE_COLOR[tone], px: 0.75 }}
+      sx={{ alignItems: 'flex-start', color: TONE_COLOR[tone], px: 1 }}
     >
       {tone === 'error' && <ErrorOutlineRoundedIcon aria-hidden fontSize="small" />}
       {tone === 'success' && <CheckRoundedIcon aria-hidden fontSize="small" />}

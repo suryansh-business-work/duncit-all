@@ -43,9 +43,9 @@ export default function PageForm({ page, preset = null, tokens = [], collections
     <form onSubmit={handleSubmit(onSubmit)} noValidate data-testid="cms-page-form">
       <Stack spacing={2} sx={{ mt: 1 }}>
         {errorMessage && <Alert severity="error">{errorMessage}</Alert>}
-        <RhfTextField control={control} name="title" label={t('websiteApp.cms.pageForm.title')} required />
+        <RhfTextField control={control} name="title" label={t('websiteApp.cms.pageForm.title')} hint={t('websiteApp.cms.pageForm.titleHint')} required />
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-          <RhfTextField control={control} name="kind" select label={t('websiteApp.cms.pageForm.kind')} disabled={Boolean(page)}>
+          <RhfTextField control={control} name="kind" select label={t('websiteApp.cms.pageForm.kind')} hint={t('websiteApp.cms.pageForm.kindHint')} disabled={Boolean(page)}>
             <MenuItem value="PAGE">{labels.pageKind.PAGE}</MenuItem>
             <MenuItem value="COLLECTION_LIST" disabled={collections.length === 0}>
               {labels.pageKind.COLLECTION_LIST}
@@ -63,7 +63,7 @@ export default function PageForm({ page, preset = null, tokens = [], collections
               required
             />
           ) : (
-            <RhfTextField control={control} name="collection_type" select label={t('websiteApp.cms.pageForm.collection')} disabled={Boolean(page)}>
+            <RhfTextField control={control} name="collection_type" select label={t('websiteApp.cms.pageForm.collection')} hint={t('websiteApp.cms.pageForm.collectionHint')} disabled={Boolean(page)}>
               {collections.map((collection) => (
                 <MenuItem key={collection} value={collection}>
                   {labels.collection[collection]}
@@ -73,9 +73,9 @@ export default function PageForm({ page, preset = null, tokens = [], collections
           )}
         </Stack>
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ alignItems: { sm: 'center' } }}>
-          <RhfSwitch control={control} name="show_header" label={t('websiteApp.cms.pageForm.showHeader')} />
-          <RhfSwitch control={control} name="show_footer" label={t('websiteApp.cms.pageForm.showFooter')} />
-          <RhfTextField control={control} name="sort_order" type="number" size="small" label={t('websiteApp.cms.pageForm.sortOrder')} sx={{ maxWidth: 140 }} />
+          <RhfSwitch control={control} name="show_header" label={t('websiteApp.cms.pageForm.showHeader')} hint={t('websiteApp.cms.pageForm.showHeaderHint')} />
+          <RhfSwitch control={control} name="show_footer" label={t('websiteApp.cms.pageForm.showFooter')} hint={t('websiteApp.cms.pageForm.showFooterHint')} />
+          <RhfTextField control={control} name="sort_order" type="number" size="small" label={t('websiteApp.cms.pageForm.sortOrder')} hint={t('websiteApp.cms.pageForm.sortOrderHint')} sx={{ maxWidth: 200 }} />
         </Stack>
         <PageAdvancedFields control={control} tokens={tokens} />
       </Stack>

@@ -106,5 +106,10 @@ export const GRIEVANCE_BUNDLE: NestedCatalogue = {
     raisedOn: '{number} · raised on {date}',
     decideBy: 'You will have an answer by {date}.',
     helpline: 'You can also contact the National Consumer Helpline on 1915 or at consumerhelpline.gov.in, whatever we decide.',
+    audit: {
+      title: 'Dark-pattern self-audit certificate',
+      body: '{name} was audited for dark patterns on {date}, under the consumer protection guidelines, and was found free of them.',
+      signedBy: 'Certified by {person}',
+    },
   },
 };

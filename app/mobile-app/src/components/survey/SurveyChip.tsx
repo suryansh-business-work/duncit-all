@@ -34,7 +34,7 @@ export function SurveyChip({
       onPress={() => onToggle(id)}
       alignItems="center"
       justifyContent="center"
-      gap={6}
+      gap={8}
       height={large ? 52 : 46}
       paddingHorizontal={large ? 18 : 14}
       borderRadius={999}

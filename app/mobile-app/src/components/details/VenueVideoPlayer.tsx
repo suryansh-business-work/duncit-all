@@ -2,10 +2,12 @@ import { Linking } from 'react-native';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { WebView } from 'react-native-webview';
 import { Text, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import type { FileVideo, VenueVideo, YoutubeVideo } from '@duncit/forms/schemas';
 
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
+import { TEXT_TARGET } from '@/utils/hit-slop';
 
 interface Props {
   video: VenueVideo;
@@ -24,10 +26,10 @@ function YoutubePlayer({
 }: Readonly<{ video: YoutubeVideo; title: string; testID: string }>) {
   const { t } = useTranslation();
   return (
-    <YStack gap={6} testID={testID}>
+    <YStack gap={8} testID={testID}>
       <YStack
         style={FRAME}
-        borderRadius={12}
+        borderRadius={radii.xs}
         overflow="hidden"
         backgroundColor="$color"
         aria-label={title}
@@ -47,6 +49,7 @@ function YoutubePlayer({
         color="$primary"
         onPress={() => fireAndForget(Linking.openURL(video.watchUrl))}
         testID={`${testID}-open`}
+        {...TEXT_TARGET}
       >
         {t('mweb.venueFood.watchOnYoutube')}
       </Text>
@@ -64,7 +67,7 @@ function FilePlayer({
   return (
     <YStack
       style={FRAME}
-      borderRadius={12}
+      borderRadius={radii.xs}
       overflow="hidden"
       backgroundColor="$color"
       aria-label={title}

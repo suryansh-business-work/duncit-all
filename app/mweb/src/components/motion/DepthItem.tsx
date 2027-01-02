@@ -21,6 +21,8 @@ export default function DepthItem({ children }: Readonly<{ children: ReactNode }
       data-depth
       sx={{
         flexShrink: 0,
+        // The card keeps the row's height.
+        display: 'flex',
         '@supports (animation-timeline: view())': {
           animation: `${depth} linear both`,
           animationTimeline: 'view(inline)',

@@ -45,7 +45,7 @@ export default function UpcomingBookings({ venueId, limit = 5, showVenue = false
         <Box
           component="li"
           key={row.slot_id}
-          sx={{ display: 'flex', gap: 2, justifyContent: 'space-between', alignItems: 'center', p: 1.25, border: 1, borderColor: 'divider', borderRadius: 1 }}
+          sx={{ display: 'flex', gap: 2, justifyContent: 'space-between', alignItems: 'center', p: 1.5, border: 1, borderColor: 'divider', borderRadius: 1 }}
         >
           <Box sx={{ minWidth: 0 }}>
             <Typography variant="body2" noWrap sx={{ fontWeight: 800 }}>

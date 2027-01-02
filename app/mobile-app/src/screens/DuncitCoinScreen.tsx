@@ -1,8 +1,10 @@
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { StackScreen } from '@/components/StackScreen';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { useLoadingRegion } from '@/components/Skeleton';
 import { CoinBalanceCard, CoinHistoryList } from '@/components/duncit-coin';
 import { CoinTerms } from '@/components/duncit-coin/CoinTerms';
@@ -26,7 +28,7 @@ export function DuncitCoinScreen() {
   return (
     <StackScreen title={t('mweb.coin.title')} testID="duncit-coin-screen">
       <RefreshScrollView flex={1} showsVerticalScrollIndicator={false}>
-        <YStack gap={20} padding={16} paddingBottom={48}>
+        <YStack {...PAGE_CONTENT} gap={spacing.sectionGap}>
           {error ? (
             <Text testID="coin-error" role="alert" fontSize={13} color="$danger">
               {t('mweb.coin.loadError')}

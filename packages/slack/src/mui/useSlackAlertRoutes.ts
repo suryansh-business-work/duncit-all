@@ -42,7 +42,13 @@ export function useSlackAlertRoutes(portal: SlackAlertPortal, events: readonly S
   });
   const [update, updateState] = useMutation<UpdateData>(UPDATE_SLACK_ALERT_ROUTES);
   const [sendTest, testState] = useMutation<TestData>(SEND_SLACK_ALERT_TEST);
+  // The text is kept after closing: the Snackbar still draws it while it fades out.
   const [notice, setNotice] = useState('');
+  const [noticeOpen, setNoticeOpen] = useState(false);
+  const say = (text: string) => {
+    setNotice(text);
+    setNoticeOpen(true);
+  };
 
   const settings = query.data?.slackAlertSettings;
   const routes = useMemo(() => settings?.routes ?? [], [settings]);
@@ -73,7 +79,7 @@ export function useSlackAlertRoutes(portal: SlackAlertPortal, events: readonly S
       () => true,
       () => false
     );
-    if (ok) setNotice(t('slackAlerts.saved'));
+    if (ok) say(t('slackAlerts.saved'));
   });
 
   const test = async (event: SlackAlertEvent) => {
@@ -83,7 +89,7 @@ export function useSlackAlertRoutes(portal: SlackAlertPortal, events: readonly S
     // The server posts to the channel it has saved; when this tab's copy is
     // stale (another manager just changed it), name the channel it reported.
     const channel = routes.find((r) => r.event === event)?.channel_name || sent.channel;
-    setNotice(t('slackAlerts.testSent', { vars: { channel } }));
+    say(t('slackAlerts.testSent', { vars: { channel } }));
   };
 
   return {
@@ -99,6 +105,7 @@ export function useSlackAlertRoutes(portal: SlackAlertPortal, events: readonly S
     testing: testState.loading,
     testError: testState.error,
     notice,
-    clearNotice: () => setNotice(''),
+    noticeOpen,
+    clearNotice: () => setNoticeOpen(false),
   };
 }

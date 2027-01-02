@@ -39,11 +39,11 @@ export default function MonthGrid({ month, start, events, weeklyOffs }: Readonly
         />
       </CalendarMarksContext.Provider>
       <Stack direction="row" spacing={2} sx={{ justifyContent: 'center' }}>
-        <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           <Box sx={legendDot} aria-hidden />
           <Typography variant="caption">{t('employeeSelf.calendar.legendEvent')}</Typography>
         </Stack>
-        <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           <Box sx={legendOff} aria-hidden />
           <Typography variant="caption">{t('employeeSelf.calendar.legendOff')}</Typography>
         </Stack>

@@ -52,6 +52,15 @@ export function podLifecycleFilter(bucket: PodLifecycle, now: Date): Record<stri
 }
 
 /**
+ * Pods not over yet that start by `startBy`: the ones running now plus, when
+ * `startBy` is ahead of `now`, the ones about to. The soft-delete hook drops
+ * cancelled pods.
+ */
+export function liveOrStartingBy(startBy: Date, now: Date) {
+  return { completed_at: null, pod_date_time: { $lte: startBy }, $expr: { $gte: [LIVE_END, now] } };
+}
+
+/**
  * COMPLETED as an AGGREGATION EXPRESSION — the same rule as
  * `podLifecycleFilter('COMPLETED')`, for a `$group` that counts completed pods
  * beside other buckets in one pass (a `$match` could only keep one bucket).

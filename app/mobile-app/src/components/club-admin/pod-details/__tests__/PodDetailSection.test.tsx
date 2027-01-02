@@ -67,4 +67,10 @@ describe('PodDetailSection', () => {
     mount({ emptyText });
     expect(screen.queryByTestId('sec-empty')).toBeNull();
   });
+
+  it('draws the heading alone when there is nothing to put under it', () => {
+    renderWithProviders(<PodDetailSection title="Club" testID="bare" />);
+    expect(screen.getByRole('heading', { name: 'Club' })).toBeOnTheScreen();
+    expect(screen.queryByText('body')).toBeNull();
+  });
 });

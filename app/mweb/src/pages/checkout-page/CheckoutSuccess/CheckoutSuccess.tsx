@@ -8,7 +8,9 @@ import { alpha } from '@mui/material/styles';
 import { DuncitButton } from '@duncit/buttons';
 import PaymentLottie from '../../../components/PaymentLottie';
 import ConfettiOverlay from '../../../components/ConfettiOverlay';
+import { RISE_IN_SX } from '../../../components/motion/riseChildren';
 import TwoToneHeading from '../../../components/TwoToneHeading';
+import PinnedBottomBar, { PINNED_BAR_ROOM } from '../../../components/PinnedBottomBar';
 import { SuccessPodCard, SuccessReceiptCard } from '../SuccessDetails';
 import { formatMoney } from '../checkoutMath';
 import { parseApiError } from '../../../utils/parseApiError';
@@ -29,6 +31,9 @@ interface Props {
   /** Finance's rental rule, for the rented-items card: false = the venue keeps deposits. */
   rentalDepositRefundable?: boolean;
 }
+
+/** A soft, ink-coloured action: the downloads and the way home. */
+const SOFT_SX = { bgcolor: 'action.hover' } as const;
 
 /** The confirmation after a paid checkout — or a free pod's instant join: a
  * calm success mark, the receipt (paid only), the booked pod, the ticket, and
@@ -85,11 +90,12 @@ export default function CheckoutSuccess({ payment, pod, onHome, onProfile, profi
 
   return (
     <Box
-      sx={{ maxWidth: 540, mx: 'auto', minHeight: '100%', display: 'grid', alignItems: 'center', py: 2 }}
+      sx={{ maxWidth: 540, mx: 'auto', minHeight: '100%', display: 'grid', alignItems: 'center', pt: 2, pb: PINNED_BAR_ROOM }}
       data-testid="checkout-success"
     >
       <ConfettiOverlay open={confetti} onClose={() => setConfetti(false)} />
-      <Stack spacing={2} sx={{ textAlign: 'center' }}>
+      {/* On the column, not the page: a transform up there would move the confetti. */}
+      <Stack spacing={2} sx={{ textAlign: 'center', ...RISE_IN_SX }}>
         <Box
           sx={(theme) => ({
             width: 96,
@@ -102,35 +108,40 @@ export default function CheckoutSuccess({ payment, pod, onHome, onProfile, profi
             placeItems: 'center',
           })}
         >
-          <PaymentLottie variant="success" size={64} />
+          <PaymentLottie variant="success" size={64} brand />
         </Box>
-        <TwoToneHeading
-          lead={payment ? t('mweb.checkout.successTitle') : t('mweb.checkout.freeJoinTitle')}
-          trail={t('mweb.checkout.successOverline')}
-          stacked
-          align="center"
-        />
+        <Box>
+          <Typography variant="body2" data-testid="success-overline" sx={{ color: 'text.secondary' }}>
+            {t('mweb.checkout.successOverline')}
+          </Typography>
+          <TwoToneHeading lead={payment ? t('mweb.checkout.successTitle') : t('mweb.checkout.freeJoinTitle')} align="center" />
+        </Box>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
           {payment ? t('mweb.checkout.successSubtitle') : t('mweb.checkout.freeJoinSubtitle')}
         </Typography>
         {payment && <SuccessReceiptCard payment={payment} />}
         {payment && <RentalSuccessCard lines={payment.rental_lines} currency={payment.currency_symbol} depositRefundable={rentalDepositRefundable} />}
+        {venueNote && (
+          <Alert severity="info" data-testid="success-venue-note" sx={{ textAlign: 'left' }}>
+            {venueNote}
+          </Alert>
+        )}
         {pod && (
           <SuccessPodCard
             title={pod.pod_title}
             when={formatDateTime(pod.pod_date_time)}
-            venueNote={venueNote}
             appleWalletUrl={wallet.apple_pass_url}
             googleWalletUrl={wallet.google_save_url}
           />
         )}
         {invoiceError && <Alert severity="error" data-testid="invoice-error">{invoiceError}</Alert>}
-        <Stack spacing={1.25}>
+        <Stack spacing={1}>
           {pod?.id && (
             <DuncitButton
               fullWidth
               size="large"
-              variant="contained"
+              color="inherit"
+              sx={SOFT_SX}
               startIcon={<DownloadIcon />}
               onClick={downloadTicket}
               disabled={ticketLoading}
@@ -144,7 +155,8 @@ export default function CheckoutSuccess({ payment, pod, onHome, onProfile, profi
             <DuncitButton
               fullWidth
               size="large"
-              variant="outlined"
+              color="inherit"
+              sx={SOFT_SX}
               startIcon={<DownloadIcon />}
               onClick={downloadInvoice}
               disabled={!payment.invoice_no || invoiceLoading}
@@ -153,12 +165,11 @@ export default function CheckoutSuccess({ payment, pod, onHome, onProfile, profi
               {t('mweb.checkout.downloadInvoice')}
             </DuncitButton>
           )}
-          <Stack direction="row" spacing={1.25}>
+          <PinnedBottomBar testId="success-nav">
             <DuncitButton
-              fullWidth
-              variant="outlined"
+              color="inherit"
               onClick={onHome}
-              sx={{ minHeight: 48 }}
+              sx={{ ...SOFT_SX, minHeight: 48, flexShrink: 0 }}
               data-testid="success-home"
             >
               {t('mweb.checkout.home')}
@@ -172,7 +183,7 @@ export default function CheckoutSuccess({ payment, pod, onHome, onProfile, profi
             >
               {profileAction}
             </DuncitButton>
-          </Stack>
+          </PinnedBottomBar>
         </Stack>
       </Stack>
     </Box>

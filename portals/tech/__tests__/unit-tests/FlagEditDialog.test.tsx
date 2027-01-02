@@ -17,6 +17,9 @@ describe('FlagEditDialog', () => {
     );
     expect(screen.getByText('New Feature Flag')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+    expect(screen.getByLabelText(/^Name/)).toHaveAccessibleDescription('The title shown in the list of flags.');
+    expect(screen.getByLabelText('Description')).toHaveAccessibleDescription('What this flag controls. The flag search matches it too.');
+    expect(screen.getByRole('switch', { name: 'Enabled' })).toHaveAccessibleDescription('When off, the feature is off wherever the platform checks this flag.');
 
     fireEvent.change(screen.getByLabelText(/^Key/), { target: { value: 'k' } });
     fireEvent.change(screen.getByLabelText(/^Name/), { target: { value: 'n' } });

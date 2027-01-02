@@ -30,6 +30,7 @@ const venue = (id: string, over: Record<string, unknown> = {}) => ({
   cover_image_url: null,
   gallery: [],
   city: 'Pune',
+  state: null,
   locality: 'Baner',
   amenities: ['Parking'],
   pod_count: 3,

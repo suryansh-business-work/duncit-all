@@ -1,9 +1,30 @@
 import PDFDocument from 'pdfkit';
-import fs from 'node:fs';
-import path from 'node:path';
 import { appDate } from '@utils/app-time';
-import { PDF_PALETTE, pdfCurrency, pdfCurrencyNote, pdfRowHeight } from '@services/pdf/document';
-import { drawPdfThumb, loadPdfThumbs, PDF_THUMB_GAP, PDF_THUMB_SIZE } from '@services/pdf/thumbnail';
+import { roundAmount as round2 } from '@utils/money';
+import { PDF_PALETTE, loadPdfImage, pdfCurrencyNote } from '@services/pdf/document';
+import { gstState, isTaxInvoice, pctLabel, plainTitle, stateLabel, taxSplit } from '@services/pdf/gst';
+import {
+  A4_PAGE,
+  drawBand,
+  drawCard,
+  drawDocFooters,
+  drawNote,
+  drawNoteBlock,
+  drawParties,
+  drawTable,
+  drawTerms,
+  drawTotals,
+  ensureRoom,
+  moneyFormat,
+  sheetOf,
+  supportLine,
+  type CardLine,
+  type Column,
+  type Note,
+  type Sheet,
+  type TotalRow,
+} from '@services/pdf/money-layout';
+import { loadPdfThumbs } from '@services/pdf/thumbnail';
 
 export interface InvoiceLineItem {
   description: string;
@@ -12,6 +33,8 @@ export interface InvoiceLineItem {
   amount: number;
   /** The pod's cover or the product's photo, drawn beside the line. Optional: an invoice with no photos keeps its plain table. */
   image_url?: string;
+  /** The product's HSN code, printed on a tax invoice. */
+  hsn?: string;
   /** RENTAL: a rented item, printed in its own block under the main table. Absent: the main table. */
   section?: 'RENTAL';
 }
@@ -47,6 +70,14 @@ export interface InvoiceData {
   // block. Both optional — the block collapses to name + contact when absent.
   customer_gstin?: string;
   customer_address_lines?: string[];
+  /** The buyer's state as stored; a tax invoice states it (rule 46, online services). */
+  customer_state?: string;
+  /** Where the goods went, when that is not the billing address. */
+  deliver_to_lines?: string[];
+  /** The state the supply is made in, as stored. Decides CGST + SGST or IGST. */
+  place_of_supply?: string;
+  /** Money inside `subtotal` that carries no tax, such as an untaxed refundable deposit. */
+  non_taxable?: number;
   business_name: string;
   business_address: string;
   business_gstin: string;
@@ -91,356 +122,134 @@ export interface InvoiceData {
   invoice_logo_url?: string;
 }
 
-// Duncit brand palette — kept in lock-step with the ticket PDF + app theme.
-const ACCENT = '#F82D2F';
-const ACCENT_SOFT = '#fff1f1';
-const INK = '#111827';
-const MUTED = '#6b7280';
-const LINE = '#e5e7eb';
-/** Every other row of the rented-items block: a warm tint, so the block reads apart from the main table. */
-const RENTAL_STRIPE = '#fff7f7';
-// Inner padding of a table cell, and where the money column (and the totals
-// under it) starts.
-const CELL_PAD = 8;
-const VALUE_X = 456;
-const DESC_WIDTH = 252;
-/** Below this a row would run off the page, so the table continues on a new one. */
-const PAGE_BOTTOM = 790;
-/** Room the totals, the coins and the footer need below the last item. */
-const TOTALS_HEIGHT = 250;
-/** And the block that takes the ticket price apart, when the bill has one. */
-const TICKET_PARTS_HEIGHT = 90;
-
-// Bundled white brand mark embedded on the header band (loaded once).
-const BRAND_MARK_PATH = path.resolve(__dirname, '../_assets/duncit-mark-white.png');
-const BRAND_MARK: Buffer | null = (() => {
-  try {
-    return fs.readFileSync(BRAND_MARK_PATH);
-  } catch {
-    return null;
-  }
-})();
-
-/** Best-effort fetch of a remote logo into a Buffer pdfkit can embed. Returns
- * null when no URL is set or the fetch/format fails — the wordmark is used then. */
-async function loadLogo(url?: string): Promise<Buffer | null> {
-  if (!url) return null;
-  try {
-    const res = await fetch(url);
-    if (!res.ok) return null;
-    return Buffer.from(await res.arrayBuffer());
-  } catch {
-    return null;
-  }
-}
-
 /** The issuing company and every supplier print at this one size: the law asks for the seller's name as large as the platform's. */
 const ENTITY_NAME_SIZE = 16;
 
-/** The suppliers' names under the company block. Returns the cursor below them. */
-function drawSuppliers(doc: PDFKit.PDFDocument, data: InvoiceData, L: number, R: number, top: number): number {
-  let y = top;
-  for (const supplier of data.suppliers ?? []) {
-    doc.fillColor(MUTED).fontSize(9).font('Helvetica').text(supplier.label, L, y);
-    doc.fillColor(INK).fontSize(ENTITY_NAME_SIZE).font('Helvetica-Bold').text(supplier.name, L, doc.y + 1, { width: R - L });
-    if (supplier.detail) doc.fillColor(MUTED).fontSize(9).font('Helvetica').text(supplier.detail, L, doc.y + 1, { width: R - L });
-    y = doc.y + 8;
-  }
-  return y;
-}
-
-/** Bill-To card (name · GSTIN · contact + billing email · address) drawn at `y`.
- * Returns the card height so the caller can advance its cursor. */
-function drawBillToCard(doc: PDFKit.PDFDocument, data: InvoiceData, L: number, R: number, y: number): number {
-  const contact = [data.customer_email, data.customer_phone].filter(Boolean).join('  ·  ');
-  const addressLines = (data.customer_address_lines ?? []).map((s) => s.trim()).filter(Boolean);
-  const billingEmailRow = data.customer_billing_email ? 1 : 0;
-  // Height grows with the optional GSTIN + billing email + address lines.
-  const extraRows = (data.customer_gstin ? 1 : 0) + billingEmailRow + addressLines.length;
-  const cardH = 52 + extraRows * 13;
-  doc.roundedRect(L, y, R - L, cardH, 10).fill(ACCENT_SOFT);
-  doc.fillColor(ACCENT).fontSize(8.5).font('Helvetica-Bold').text('BILL TO', L + 14, y + 12);
-  doc.fillColor(INK).fontSize(11).font('Helvetica-Bold').text(data.customer_name, L + 14, y + 24);
-  let by = y + 40;
-  doc.fillColor(MUTED).fontSize(9).font('Helvetica');
-  if (contact) {
-    doc.text(contact, L + 14, by, { width: R - L - 28 });
-    by += 13;
-  }
-  if (data.customer_billing_email) {
-    doc.text(`Billing email: ${data.customer_billing_email}`, L + 14, by, { width: R - L - 28 });
-    by += 13;
-  }
-  if (data.customer_gstin) {
-    doc.fillColor(INK).fontSize(9).font('Helvetica-Bold').text(`GSTIN: ${data.customer_gstin}`, L + 14, by);
-    doc.fillColor(MUTED).font('Helvetica');
-    by += 13;
-  }
-  for (const line of addressLines) {
-    doc.text(line, L + 14, by, { width: R - L - 28 });
-    by += 13;
-  }
-  return cardH;
-}
-
-/** The Smart Incentive's totals row, or null when the payment had none. */
-function smartIncentiveRow(
-  data: InvoiceData,
-  fmt: (n: number) => string
-): { label: string; value: string } | null {
-  const amount = Math.max(0, Number(data.smart_incentive_amount) || 0);
-  if (amount <= 0) return null;
-  const pct = Number(data.smart_incentive_pct) || 0;
-  return { label: `Smart Incentive (${pct}% off)`, value: `- ${fmt(amount)}` };
-}
-
-/** The brand header band across the top of the page: logo mark, business name and the invoice label. */
-function drawBrandHeader(doc: PDFKit.PDFDocument, data: InvoiceData, logo: Buffer | null, L: number, R: number): void {
-  doc.rect(0, 0, doc.page.width, 96).fill(ACCENT);
-  let brandX = L;
-  // Prefer the admin-configured logo; otherwise fall back to the bundled
-  // white brand mark so the invoice always carries the Duncit logo.
-  const headerLogo = logo ?? BRAND_MARK;
-  if (headerLogo) {
-    try {
-      doc.image(headerLogo, L, 26, { fit: [44, 44], valign: 'center' });
-      brandX = L + 54;
-    } catch {
-      brandX = L;
-    }
-  }
-  doc.fillColor('#ffffff').fontSize(ENTITY_NAME_SIZE).font('Helvetica-Bold').text(data.business_name, brandX, 40);
-  doc
-    .fillColor('#ffffff')
-    .fontSize(20)
-    .font('Helvetica-Bold')
-    .text(data.invoice_label || 'TAX INVOICE', L, 36, { width: R - L, align: 'right' });
-}
-
 /** The invoice page. Exported so a combined document can add a page of the
  * right size before the invoice is drawn onto it. */
-export const INVOICE_PAGE = { size: 'A4' as const, margin: 0 };
+export const INVOICE_PAGE = A4_PAGE;
 
 /** The logo fetch is asynchronous; resolve it before drawing. */
-export const invoiceLogo = (url?: string) => loadLogo(url);
+export const invoiceLogo = (url?: string) => loadPdfImage(url);
 
 /** So are the line photos. */
 export const invoicePhotos = (items: readonly InvoiceLineItem[]): Promise<InvoicePhotos> =>
   loadPdfThumbs(items.map((item) => item.image_url));
 
-/**
- * Draw the invoice onto the CURRENT page of a document.
- *
- * Split out from the single-file export so an event ticket can carry this
- * exact invoice as its second page. One renderer, so the emailed invoice and
- * the one stapled to a ticket can never say different things.
- */
-export function drawInvoice(
- doc: PDFKit.PDFDocument,
- data: InvoiceData,
- logo: Buffer | null,
- photos: InvoicePhotos = new Map()
-): void {
-  const W = doc.page.width;
-  const L = 48; // left margin
-  const R = W - 48; // right edge
-  // Helvetica has no ₹ glyph (it printed as a stray "¹"); pdfCurrency swaps
-  // it for the ISO code, and the note under the totals says so in words.
-  const cur = pdfCurrency(data.currency_symbol);
-  const fmt = (n: number) => `${cur}${n.toFixed(2)}`;
-
-  drawBrandHeader(doc, data, logo, L, R);
-
-  // ---- Business + invoice meta row ----
-  let y = 116;
-  doc.fillColor(INK).fontSize(11).font('Helvetica-Bold').text(data.business_name, L, y);
-  doc.fillColor(MUTED).fontSize(9).font('Helvetica');
-  if (data.business_address) doc.text(data.business_address, L, doc.y + 2, { width: 260 });
-  if (data.business_gstin) doc.text(`GSTIN: ${data.business_gstin}`, L, doc.y + 2);
-
-  doc
-    .fillColor(MUTED)
-    .fontSize(9)
-    .font('Helvetica')
-    .text(`Invoice No`, 360, y, { width: R - 360, align: 'right' });
-  doc.fillColor(INK).fontSize(11).font('Helvetica-Bold').text(data.invoice_no, 360, doc.y, { width: R - 360, align: 'right' });
-  doc
-    .fillColor(MUTED)
-    .fontSize(9)
-    .font('Helvetica')
-    .text(`Date: ${appDate(data.invoice_date)}`, 360, doc.y + 4, { width: R - 360, align: 'right' })
-    .text(`Payment ID: ${data.payment_id}`, 360, doc.y + 2, { width: R - 360, align: 'right' });
-
-  // ---- Bill To card (name · GSTIN · contact + billing email · address) ----
-  y = drawSuppliers(doc, data, L, R, Math.max(doc.y, y + 64) + 14);
-  const cardH = drawBillToCard(doc, data, L, R, y);
-
-  // ---- Items table ----
-  // Rented items get their own block under the main table: the same columns,
-  // so the amounts still line up with the totals, but drawn apart because they
-  // are collected at the venue and their deposit is settled there.
-  const thumbs = data.items.some((it) => it.image_url);
-  const mainItems = data.items.filter((it) => it.section !== 'RENTAL');
-  const rentalItems = data.items.filter((it) => it.section === 'RENTAL');
-  y = drawItemsTable(doc, { items: mainItems, photos, fmt, L, R, thumbs, tone: 'main' }, y + cardH + 22);
-  if (rentalItems.length > 0) {
-    y = drawRentalSection(doc, { items: rentalItems, photos, fmt, L, R, thumbs, tone: 'rental' }, y + 14);
-  }
-
-  // ---- Totals ----
-  // The totals, the coins and the footer stay together on one page.
-  const parts = data.ticket_parts;
-  if (y > PAGE_BOTTOM - TOTALS_HEIGHT - (parts ? TICKET_PARTS_HEIGHT : 0)) {
-    doc.addPage(INVOICE_PAGE);
-    y = L;
-  }
-  y += 10;
-  const totalsRow = (label: string, value: string, bold = false) => {
-    // The label box starts at the left margin but still ends at 450, right
-    // aligned, so short labels sit where they always did and a long one fits on
-    // one line instead of wrapping into the next.
-    doc
-      .font(bold ? 'Helvetica-Bold' : 'Helvetica')
-      .fontSize(bold ? 12 : 10)
-      .fillColor(bold ? INK : MUTED)
-      .text(label, L, y, { width: 450 - L, align: 'right' })
-      .fillColor(bold ? ACCENT : INK)
-      // Same right edge as the AMOUNT column, so totals line up under it.
-      .text(value, VALUE_X, y, { width: R - CELL_PAD - VALUE_X, align: 'right' });
-    y += bold ? 22 : 17;
-  };
-  // Above the tax lines on purpose: the Smart Incentive came off the ticket price
-  // before GST was worked out, so the block reads discount → taxable → GST → paid.
-  const incentiveRow = smartIncentiveRow(data, fmt);
-  if (incentiveRow) totalsRow(incentiveRow.label, incentiveRow.value);
-  // A bill charged no GST (Duncit not GST-registered) has no tax lines to show.
-  if (data.gst_pct > 0) {
-    totalsRow('Taxable value', fmt(data.subtotal));
-    totalsRow(`GST (${data.gst_pct}%)`, fmt(data.gst_amount));
-  } else {
-    totalsRow('Subtotal', fmt(data.subtotal));
-  }
-  // After the taxes, before the total: taxable + GST + round off = total paid.
-  const roundOff = Math.max(0, Number(data.round_off) || 0);
-  if (roundOff > 0) totalsRow('Round off', `+ ${fmt(roundOff)}`);
-  if (data.gst_pct <= 0) totalsRow('No GST charged on this bill', fmt(0));
-  doc.moveTo(300, y).lineTo(R, y).strokeColor('#cbd5e1').stroke();
-  y += 8;
-  // The figure the reader is looking for sits on its own soft band.
-  doc.roundedRect(300, y - 6, R - 300, 28, 8).fill(ACCENT_SOFT);
-  totalsRow('Total Paid', fmt(data.total), true);
-  y += 6;
-
-  // ---- What the ticket price includes ----
-  // Under the paid total, so nobody reads the platform fee as an extra charge.
-  if (parts) {
-    doc.fillColor(INK).fontSize(9.5).font('Helvetica-Bold');
-    doc.text(`Your ticket price of ${fmt(parts.total)} includes`, L, y, { width: R - CELL_PAD - L, align: 'right' });
-    y += 16;
-    totalsRow('Pod price', fmt(parts.pod_price));
-    totalsRow(`Platform fee (${parts.platform_fee_pct}%)`, fmt(parts.platform_fee));
-    if (data.gst_pct > 0) totalsRow(`GST (${data.gst_pct}%)`, fmt(parts.gst));
-    y += 4;
-  }
-
-  // ---- Duncit Coins ----
-  // Below the paid total on purpose: coins are not money the tax lines
-  // describe. The redeemed row explains a total smaller than the items, and
-  // the earned row records a reward that otherwise lives only in the app.
-  const coinsSpent = Math.max(0, Math.floor(Number(data.coins_redeemed) || 0));
-  const coinsEarned = Math.max(0, Math.floor(Number(data.coins_earned) || 0));
-  if (coinsSpent > 0 || coinsEarned > 0) {
-    y += 2;
-    if (coinsSpent > 0) totalsRow('Duncit Coins used', `- ${coinsSpent}`);
-    if (coinsEarned > 0) totalsRow('Duncit Coins earned', `+ ${coinsEarned}`);
-  }
-
-  drawFooter(doc, data, L, R, y + 18);
-}
-
-/**
- * The line items: a header band, then one row per item. Returns the cursor
- * below the last row.
- *
- * Every column keeps CELL_PAD inside the header band on both sides — AMOUNT
- * used to end flush on the band's right edge and read as clipped. Each row is
- * as tall as its tallest cell, so a description that wraps pushes the divider
- * and the next row down instead of running into them.
- *
- * When any line has a photo, every line gets a thumbnail (an initial tile for
- * the ones without), the row grows to fit it and the text is centred on it.
- * Every other row is tinted, and a long cart continues on a new page under the
- * table's own head.
- */
-interface ItemsTable {
-  items: readonly InvoiceLineItem[];
-  photos: InvoicePhotos;
+/** What is drawn: the data, whether it is a tax invoice, and the lines as that document prices them. */
+interface Bill {
+  data: InvoiceData;
+  taxed: boolean;
+  items: InvoiceLineItem[];
+  subtotal: number;
   fmt: (n: number) => string;
-  L: number;
-  R: number;
-  /** Whether ANY line on the invoice has a photo: both tables then share the thumbnail column. */
-  thumbs: boolean;
-  /** main: the accent header band. rental: the soft, outlined band of the rented-items block. */
-  tone: 'main' | 'rental';
 }
 
-function itemColumns(t: ItemsTable) {
-  const shift = t.thumbs ? PDF_THUMB_SIZE + PDF_THUMB_GAP : 0;
+/**
+ * Lines with the charged tax back inside them, for a document that may not name
+ * tax (no GSTIN): the prices then read as the buyer paid them and still add up.
+ * The last line takes the rounding residue.
+ */
+function withTaxInside(items: InvoiceLineItem[], tax: number): InvoiceLineItem[] {
+  const gross = items.reduce((sum, item) => sum + item.amount, 0);
+  if (gross <= 0) return items;
+  let left = tax;
+  return items.map((item, index) => {
+    const share = index === items.length - 1 ? round2(left) : round2((tax * item.amount) / gross);
+    left -= share;
+    const amount = round2(item.amount + share);
+    return { ...item, amount, unit_price: round2(amount / item.qty) };
+  });
+}
+
+function billOf(data: InvoiceData): Bill {
+  const taxed = isTaxInvoice(data.gst_pct, data.business_gstin);
+  const folded = !taxed && data.gst_pct > 0;
   return {
-    shift,
-    desc: { x: t.L + CELL_PAD + shift, w: DESC_WIDTH - shift },
-    qty: { x: 312, w: 40 },
-    price: { x: 360, w: 88 },
-    amount: { x: VALUE_X, w: t.R - CELL_PAD - VALUE_X },
+    data,
+    taxed,
+    items: folded ? withTaxInside(data.items, data.gst_amount) : data.items,
+    subtotal: folded ? round2(data.subtotal + data.gst_amount) : data.subtotal,
+    fmt: moneyFormat(data.currency_symbol),
   };
 }
 
-function drawItemsHead(doc: PDFKit.PDFDocument, t: ItemsTable, y: number): number {
-  const cols = itemColumns(t);
-  if (t.tone === 'rental') {
-    doc.roundedRect(t.L, y - 6, t.R - t.L, 24, 6).fillAndStroke(ACCENT_SOFT, ACCENT);
-    doc.fillColor(ACCENT).fontSize(9.5).font('Helvetica-Bold');
-  } else {
-    doc.roundedRect(t.L, y - 6, t.R - t.L, 24, 6).fill(ACCENT);
-    doc.fillColor('#ffffff').fontSize(9.5).font('Helvetica-Bold');
-  }
-  doc
-    .text('DESCRIPTION', t.L + CELL_PAD, y, { width: DESC_WIDTH })
-    .text('QTY', cols.qty.x, y, { width: cols.qty.w, align: 'right' })
-    .text('PRICE', cols.price.x, y, { width: cols.price.w, align: 'right' })
-    .text('AMOUNT', cols.amount.x, y, { width: cols.amount.w, align: 'right' });
-  return y + 26;
+function metaRows({ data, taxed }: Bill): [string, string][] {
+  const rows: [string, string][] = [
+    ['Invoice No', data.invoice_no],
+    ['Date', appDate(data.invoice_date)],
+    ['Payment ID', data.payment_id],
+  ];
+  if (!taxed) return rows;
+  const { place } = taxSplit({
+    amount: data.gst_amount,
+    pct: data.gst_pct,
+    supplierGstin: data.business_gstin,
+    placeOfSupply: data.place_of_supply,
+  });
+  if (place) rows.push(['Place of supply', stateLabel(place)]);
+  rows.push(['Reverse charge', 'No']);
+  return rows;
 }
 
-function drawItemsTable(doc: PDFKit.PDFDocument, t: ItemsTable, top: number): number {
-  const cols = itemColumns(t);
-  let y = drawItemsHead(doc, t, top);
-  t.items.forEach((it, index) => {
-    const cells = [
-      { text: it.description, ...cols.desc, align: 'left' as const },
-      { text: String(it.qty), ...cols.qty, align: 'right' as const },
-      { text: t.fmt(it.unit_price), ...cols.price, align: 'right' as const },
-      { text: t.fmt(it.amount), ...cols.amount, align: 'right' as const },
-    ];
-    doc.fontSize(10).font('Helvetica');
-    const textH = pdfRowHeight(doc, cells.map((cell) => ({ text: cell.text, width: cell.w })));
-    const rowH = cols.shift ? Math.max(textH, PDF_THUMB_SIZE) : textH;
-    if (y + rowH > PAGE_BOTTOM) {
-      doc.addPage(INVOICE_PAGE);
-      y = drawItemsHead(doc, t, t.L + 6);
-    }
-    if (index % 2 === 1) doc.rect(t.L, y - 2, t.R - t.L, rowH + 8).fill(t.tone === 'rental' ? RENTAL_STRIPE : PDF_PALETTE.stripe);
-    if (cols.shift) {
-      const photo = it.image_url ? t.photos.get(it.image_url) : undefined;
-      drawPdfThumb(doc, photo, it.description, t.L + CELL_PAD, y + (rowH - PDF_THUMB_SIZE) / 2);
-    }
-    const textY = y + (rowH - textH) / 2;
-    doc.fillColor(INK).fontSize(10).font('Helvetica');
-    for (const cell of cells) doc.text(cell.text, cell.x, textY, { width: cell.w, align: cell.align });
-    y += rowH + 8;
-    doc.moveTo(t.L, y - 2).lineTo(t.R, y - 2).lineWidth(1).strokeColor(LINE).stroke();
-  });
+/** The suppliers' names under the company block. Returns the cursor below them. */
+function drawSuppliers(sheet: Sheet, data: InvoiceData, top: number): number {
+  let y = top;
+  for (const supplier of data.suppliers ?? []) {
+    y = drawNote(sheet, supplier.label, y + 4, { size: 8, bold: true, gap: 2 });
+    y = drawNote(sheet, supplier.name, y, { size: ENTITY_NAME_SIZE, bold: true, color: PDF_PALETTE.ink, gap: 2 });
+    if (supplier.detail) y = drawNote(sheet, supplier.detail, y, { gap: 2 });
+  }
   return y;
+}
+
+/** Bill-To: name, contact, billing email, GSTIN, address, and on a tax invoice the state. */
+function billToLines({ data, taxed }: Bill): CardLine[] {
+  const contact = [data.customer_email, data.customer_phone].filter(Boolean).join('  ·  ');
+  const address = (data.customer_address_lines ?? []).map((s) => s.trim());
+  const state = taxed ? gstState(data.customer_state) : null;
+  const deliverTo = (data.deliver_to_lines ?? []).join(', ');
+  return [
+    { text: contact },
+    { text: data.customer_billing_email ? `Billing email: ${data.customer_billing_email}` : '' },
+    { text: taxed && data.customer_gstin ? `GSTIN: ${data.customer_gstin}` : '', bold: true },
+    ...address.map((text) => ({ text })),
+    { text: state ? `State: ${stateLabel(state)}` : '' },
+    { text: deliverTo ? `Delivery address: ${deliverTo}` : '' },
+  ];
+}
+
+/** One table of lines. Any photo on the invoice gives both tables the thumbnail column. */
+function drawLines(
+  sheet: Sheet,
+  bill: Bill,
+  items: readonly InvoiceLineItem[],
+  photos: InvoicePhotos,
+  tone: 'solid' | 'soft',
+  top: number
+): number {
+  const thumbs = bill.data.items.some((item) => item.image_url);
+  const hsn = bill.taxed && bill.data.items.some((item) => item.hsn);
+  const columns: Column[] = [
+    { head: 'DESCRIPTION' },
+    ...(hsn ? [{ head: 'HSN', width: 54 }] : []),
+    { head: 'QTY', width: 32, align: 'right' },
+    { head: 'PRICE', width: 82, align: 'right' },
+    { head: 'AMOUNT', width: 90, align: 'right' },
+  ];
+  const rows = items.map((item) => ({
+    cells: [
+      item.description,
+      ...(hsn ? [item.hsn ?? ''] : []),
+      String(item.qty),
+      bill.fmt(item.unit_price),
+      bill.fmt(item.amount),
+    ],
+    thumb: thumbs
+      ? { label: item.description, photo: item.image_url ? photos.get(item.image_url) : undefined }
+      : undefined,
+  }));
+  return drawTable(sheet, { columns, rows, tone }, top);
 }
 
 /** Room the rented-items title, its head and first row need, so the title never sits alone at a page foot. */
@@ -451,63 +260,170 @@ const RENTAL_SECTION_MIN = 96;
  * soft outlined head, and the note that says where the items and their
  * deposits are handled. Returns the cursor below the note.
  */
-function drawRentalSection(doc: PDFKit.PDFDocument, t: ItemsTable, top: number): number {
-  let y = top;
-  if (y + RENTAL_SECTION_MIN > PAGE_BOTTOM) {
-    doc.addPage(INVOICE_PAGE);
-    y = t.L;
-  }
-  doc.fillColor(ACCENT).fontSize(8.5).font('Helvetica-Bold').text('RENTED ITEMS', t.L, y);
+function drawRentals(sheet: Sheet, bill: Bill, items: InvoiceLineItem[], photos: InvoicePhotos, top: number): number {
+  const { doc, left, right } = sheet;
+  const y = ensureRoom(sheet, top, RENTAL_SECTION_MIN);
+  doc.fillColor(PDF_PALETTE.accent).font('Helvetica-Bold').fontSize(8.5).text('RENTED ITEMS', left, y);
   doc
-    .fillColor(MUTED)
-    .fontSize(8.5)
+    .fillColor(PDF_PALETTE.muted)
     .font('Helvetica')
-    .text('Collected at the venue', t.L, y, { width: t.R - t.L, align: 'right' });
-  y = drawItemsTable(doc, t, y + 20);
-  doc
-    .fillColor(MUTED)
-    .fontSize(8.5)
-    .font('Helvetica')
-    .text(
-      'Collect these items at the venue. The venue hands the refundable deposit back when the item is returned; it is not refunded online.',
-      t.L,
-      y + 2,
-      { width: t.R - t.L }
-    );
-  return doc.y + 4;
+    .text('Collected at the venue', left, y, { width: right - left, align: 'right' });
+  const end = drawLines(sheet, bill, items, photos, 'soft', y + 18);
+  return drawNote(
+    sheet,
+    'Collect these items at the venue. The venue hands the refundable deposit back when the item is returned; it is not refunded online.',
+    end + 2,
+    { size: 8.5 }
+  );
+}
+
+/** The Smart Incentive's totals row, or null when the payment had none. */
+function smartIncentiveRow({ data, fmt }: Bill): TotalRow | null {
+  const amount = Math.max(0, Number(data.smart_incentive_amount) || 0);
+  if (amount <= 0) return null;
+  const pct = Number(data.smart_incentive_pct) || 0;
+  return { label: `Smart Incentive (${pct}% off)`, value: `- ${fmt(amount)}` };
+}
+
+/** Taxable value and the tax lines on a tax invoice; a plain subtotal on anything else. */
+function subtotalRows({ data, taxed, subtotal, fmt }: Bill): TotalRow[] {
+  if (!taxed) return [{ label: 'Subtotal', value: fmt(subtotal) }];
+  const untaxed = Math.max(0, Number(data.non_taxable) || 0);
+  const { lines } = taxSplit({
+    amount: data.gst_amount,
+    pct: data.gst_pct,
+    supplierGstin: data.business_gstin,
+    placeOfSupply: data.place_of_supply,
+  });
+  return [
+    // Left as it is without a deposit, so a missing subtotal fails loudly instead of printing NaN.
+    { label: 'Taxable value', value: fmt(untaxed > 0 ? round2(subtotal - untaxed) : subtotal) },
+    ...(untaxed > 0 ? [{ label: 'Not taxed (refundable deposit)', value: fmt(untaxed) }] : []),
+    ...lines.map((tax) => ({ label: tax.label, value: fmt(tax.amount) })),
+  ];
+}
+
+function totalRows(bill: Bill): TotalRow[] {
+  const { data, fmt } = bill;
+  // Above the tax lines on purpose: the Smart Incentive came off the ticket price
+  // before GST was worked out, so the block reads discount → taxable → GST → paid.
+  const incentive = smartIncentiveRow(bill);
+  // After the taxes, before the total: taxable + GST + round off = total paid.
+  const roundOff = Math.max(0, Number(data.round_off) || 0);
+  return [
+    ...(incentive ? [incentive] : []),
+    ...subtotalRows(bill),
+    ...(roundOff > 0 ? [{ label: 'Round off', value: `+ ${fmt(roundOff)}` }] : []),
+    // The figure the reader is looking for sits on its own soft band.
+    { label: 'Total Paid', value: fmt(data.total), strong: true },
+  ];
+}
+
+/** What the ticket price includes, under the paid total so nobody reads the platform fee as an extra charge. */
+function drawTicketParts(sheet: Sheet, { data, taxed, fmt }: Bill, top: number): number {
+  const parts = data.ticket_parts;
+  // A plain invoice cannot take tax out of a price, so the split is left off it.
+  if (!parts || (!taxed && data.gst_pct > 0)) return top;
+  const y = drawNote(sheet, `Your ticket price of ${fmt(parts.total)} includes`, ensureRoom(sheet, top + 8, 80), {
+    size: 9.5,
+    bold: true,
+    color: PDF_PALETTE.ink,
+    align: 'right',
+  });
+  return drawTotals(
+    sheet,
+    [
+      { label: 'Pod price', value: fmt(parts.pod_price) },
+      { label: `Platform fee (${parts.platform_fee_pct}%)`, value: fmt(parts.platform_fee) },
+      ...(taxed ? [{ label: `GST (${pctLabel(data.gst_pct)})`, value: fmt(parts.gst) }] : []),
+    ],
+    y
+  );
+}
+
+/**
+ * Duncit Coins, below the paid total on purpose: coins are not money the tax
+ * lines describe. The redeemed row explains a total smaller than the items, and
+ * the earned row records a reward that otherwise lives only in the app.
+ */
+function drawCoins(sheet: Sheet, data: InvoiceData, top: number): number {
+  const spent = Math.max(0, Math.floor(Number(data.coins_redeemed) || 0));
+  const earned = Math.max(0, Math.floor(Number(data.coins_earned) || 0));
+  const rows = [
+    ...(spent > 0 ? [{ label: 'Duncit Coins used', value: `- ${spent}` }] : []),
+    ...(earned > 0 ? [{ label: 'Duncit Coins earned', value: `+ ${earned}` }] : []),
+  ];
+  return rows.length > 0 ? drawTotals(sheet, rows, top + 2) : top;
 }
 
 /** Currency note, payment method, support contacts, terms and the closing line. */
-function drawFooter(doc: PDFKit.PDFDocument, data: InvoiceData, L: number, R: number, top: number): void {
-  let y = top;
+function drawClosing(sheet: Sheet, { data }: Bill, top: number): void {
   const currencyNote = pdfCurrencyNote(data.currency_symbol);
-  if (currencyNote) {
-    doc.fillColor(INK).fontSize(9).font('Helvetica-Bold').text(currencyNote, L, y);
-    y = doc.y + 4;
-  }
-  doc.fillColor(MUTED).fontSize(9).font('Helvetica').text(`Payment method: ${data.payment_method}`, L, y);
-  const support = [
-    data.invoice_support_email ? `Email: ${data.invoice_support_email}` : '',
-    data.invoice_support_phone ? `Phone: ${data.invoice_support_phone}` : '',
-  ]
-    .filter(Boolean)
-    .join('   ·   ');
-  if (support) doc.fillColor(MUTED).fontSize(9).text(support, L, doc.y + 4);
+  const support = supportLine(data.invoice_support_email, data.invoice_support_phone);
   const officer = data.grievance_contact ? `Grievance Officer: ${data.grievance_contact}   ·   ` : '';
-  doc.fillColor(MUTED).fontSize(9).text(`${officer}National Consumer Helpline: 1915`, L, doc.y + 4, { width: R - L });
-  if (data.invoice_terms) {
-    doc.fillColor(INK).fontSize(8.5).font('Helvetica-Bold').text('Terms', L, doc.y + 12);
-    doc.fillColor(MUTED).fontSize(8).font('Helvetica').text(data.invoice_terms, L, doc.y + 2, { width: R - L });
-  }
-  doc
-    .fontSize(8)
-    .fillColor('#9ca3af')
-    .text(
-      data.invoice_footer_note || 'This is a computer-generated invoice and does not require a signature.',
-      L,
-      doc.y + 14,
-      { align: 'center', width: R - L }
-    );
+  const notes: Note[] = [
+    ...(data.gst_pct <= 0 ? [{ text: 'No GST charged on this bill' }] : []),
+    ...(currencyNote ? [{ text: currencyNote, style: { bold: true, color: PDF_PALETTE.ink } }] : []),
+    { text: `Payment method: ${data.payment_method}` },
+    ...(support ? [{ text: support }] : []),
+    { text: `${officer}National Consumer Helpline: 1915` },
+  ];
+  const y = drawTerms(sheet, data.invoice_terms, drawNoteBlock(sheet, notes, top));
+  drawNote(
+    sheet,
+    data.invoice_footer_note || 'This is a computer-generated invoice and does not require a signature.',
+    y + 10,
+    { size: 8, align: 'center' }
+  );
+}
+
+/**
+ * Draw the invoice onto the CURRENT page of a document.
+ *
+ * Split out from the single-file export so an event ticket can carry this
+ * exact invoice as its second page. One renderer, so the emailed invoice and
+ * the one stapled to a ticket can never say different things. The document
+ * must buffer its pages (INVOICE_PAGE does) for the page footers.
+ */
+export function drawInvoice(
+  doc: PDFKit.PDFDocument,
+  data: InvoiceData,
+  logo: Buffer | null,
+  photos: InvoicePhotos = new Map()
+): void {
+  const range = doc.bufferedPageRange();
+  const from = range.count - 1;
+  const sheet = sheetOf(doc);
+  const bill = billOf(data);
+  const label = data.invoice_label || (bill.taxed ? 'TAX INVOICE' : 'INVOICE');
+  const top = drawBand(sheet, { title: bill.taxed ? label : plainTitle(label), brandName: data.business_name, logo });
+  let y = drawParties(
+    sheet,
+    {
+      label: 'FROM',
+      name: data.business_name,
+      nameSize: ENTITY_NAME_SIZE,
+      lines: [data.business_address, bill.taxed ? `GSTIN: ${data.business_gstin}` : ''],
+    },
+    metaRows(bill),
+    top
+  );
+  y = drawSuppliers(sheet, data, y);
+  y = drawCard(sheet, { label: 'BILL TO', name: data.customer_name, lines: billToLines(bill) }, y + 12);
+
+  // Rented items get their own block under the main table: the same columns,
+  // so the amounts still line up with the totals, but drawn apart because they
+  // are collected at the venue and their deposit is settled there.
+  const mainItems = bill.items.filter((item) => item.section !== 'RENTAL');
+  const rentalItems = bill.items.filter((item) => item.section === 'RENTAL');
+  y = drawLines(sheet, bill, mainItems, photos, 'solid', y + 16);
+  if (rentalItems.length > 0) y = drawRentals(sheet, bill, rentalItems, photos, y + 14);
+
+  y = drawTotals(sheet, totalRows(bill), y + 10);
+  y = drawTicketParts(sheet, bill, y);
+  y = drawCoins(sheet, data, y);
+  drawClosing(sheet, bill, y + 16);
+  drawDocFooters(sheet, `${data.business_name} · ${data.invoice_no}`, { from });
 }
 
 /** Renders a standalone invoice PDF. */

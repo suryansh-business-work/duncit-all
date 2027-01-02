@@ -1,11 +1,19 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import type { MockedResponse } from '@apollo/client/testing';
+import { logs } from '@duncit/logs';
 import { StepBody } from './list-products.form-ui';
 import { ProductFormHarness, type ProductFormApi } from './__tests__/formHarness';
 import { productToValues } from './list-products.map';
 import type { ProductListingValues } from './list-products.types';
-import { categoriesMock, listingRow, warehouseRow, warehousesMock } from '../../../__tests__/product-fixtures';
+import {
+  categoriesMock,
+  commissionGstTermsMock,
+  productGstRatesMock,
+  listingRow,
+  warehouseRow,
+  warehousesMock,
+} from '../../../__tests__/product-fixtures';
 import { renderWithProviders } from '../../../__tests__/render';
 
 afterEach(cleanup);
@@ -57,7 +65,41 @@ describe('StepBody — early steps', () => {
   });
 });
 
+describe('StepBody — GST rate', () => {
+  const openRates = async () => {
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: /GST/ }));
+    return within(await screen.findByRole('listbox'));
+  };
+  const textOf = (options: HTMLElement[]) => options.map((option) => option.textContent);
+
+  it('offers the rates Finance has set, keeping the listing’s own', async () => {
+    const apiRef = renderStep({ step: 1, mocks: [productGstRatesMock([0, 5, 18, 40])], defaultValues: { tax_percent: 12 } });
+    const list = await openRates();
+
+    const highest = await list.findByRole('option', { name: '40%' });
+
+    expect(textOf(list.getAllByRole('option'))).toEqual(['0%', '5%', '12%', '18%', '40%']);
+    fireEvent.click(highest);
+    expect(apiRef.current?.getValues('tax_percent')).toBe(40);
+  });
+
+  it('offers the built-in rates and logs why when Finance’s cannot be read', async () => {
+    const warn = vi.spyOn(logs.portal['partners-app'], 'warn');
+    renderStep({ step: 1, mocks: [{ request: productGstRatesMock([]).request, error: new Error('network down') }] });
+
+    await waitFor(() => expect(warn).toHaveBeenCalledWith('GstRateField', 'load', { error: expect.any(Error) }));
+
+    expect(textOf((await openRates()).getAllByRole('option'))).toEqual(['0%', '5%', '12%', '18%', '28%']);
+    warn.mockRestore();
+  });
+});
+
 describe('StepBody — commission', () => {
+  it('says how GST on the commission is billed, under the field', async () => {
+    renderStep({ step: 3, mocks: [commissionGstTermsMock({ on_top: true })] });
+    expect((await screen.findByTestId('commission-gst-note')).textContent).toContain('on top of Duncit’s commission');
+  });
+
   it('shows the commission and moves it with the slider', async () => {
     const apiRef = renderStep({ step: 3 });
 
@@ -140,5 +182,37 @@ describe('StepBody — preview', () => {
     renderStep({ step: 5, mocks: [warehousesMock([warehouseRow()])], defaultValues: { product_name: 'Alpha Tee' } });
     expect(screen.getByRole('heading', { name: 'Alpha Tee' })).toBeTruthy();
     expect(screen.getByText('No free-delivery offer')).toBeTruthy();
+  });
+});
+
+describe('StepBody on a phone', () => {
+  it('reads the commission out large above its slider', () => {
+    renderWithProviders(
+      <ProductFormHarness
+        defaultValues={{ commission_pct: 15 }}
+        renderFields={({ control, watch, setValue }) => (
+          <StepBody step={3} brandId="b1" control={control} watch={watch} setValue={setValue} onPickImage={vi.fn()} phone />
+        )}
+      />,
+      { mocks: [commissionGstTermsMock()] },
+    );
+    expect(screen.getByText('15%')).toBeTruthy();
+    expect(screen.getByRole('slider')).toBeTruthy();
+  });
+
+  it('reads each delivery field’s label and hint before its box, and keeps them named', async () => {
+    renderWithProviders(
+      <ProductFormHarness
+        renderFields={({ control, watch, setValue }) => (
+          <StepBody step={4} brandId="b1" control={control} watch={watch} setValue={setValue} onPickImage={vi.fn()} phone />
+        )}
+      />,
+      { mocks: [warehousesMock([warehouseRow()])] },
+    );
+
+    const hint = screen.getByText(/Order value of this product/);
+    const box = screen.getByRole('spinbutton', { name: 'Free delivery above (₹)' });
+    expect(hint.compareDocumentPosition(box) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole('combobox', { name: /Pickup address/ })).toBeTruthy();
   });
 });

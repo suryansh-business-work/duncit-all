@@ -57,7 +57,7 @@ export default function VenueOverviewTab({ lead, t, followUpLabel }: Readonly<Pr
               spacing={1}
               sx={{
                 alignItems: "center",
-                mb: 1.25
+                mb: 1
               }}>
               <StickyNote2Icon color="primary" />
               <Typography component="h2" variant="subtitle1" sx={{

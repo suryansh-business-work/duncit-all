@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { VENUE_SMART_FLAGS, type VenueSmartFlagKey } from '@duncit/utils';
 import { VenueSmartHome } from '../../src/home';
 import { HOME_REFRESH_MS } from '../../src/home/LiveNow';
@@ -51,6 +51,7 @@ describe('Venue Smart home', () => {
     expect(screen.getByTestId('venue-smart-home-sales-orders')).toHaveTextContent('Paid orders12');
     expect(screen.getByTestId('venue-smart-home-sales-average')).toHaveTextContent('₹375');
     expect(screen.getByTestId('venue-smart-home-sales-trend')).toHaveTextContent('Up 12% on yesterday');
+    expect(within(screen.getByTestId('venue-smart-home-sales-trend')).getByTestId('TrendingUpIcon')).toBeInTheDocument();
     expect(sentAs(sent, 'VenueSmartHome')).toEqual([{ venue_id: VENUE, sales: true, orders: true, tables: true, cameras: true }]);
   });
 

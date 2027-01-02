@@ -86,7 +86,7 @@ export default function InvoicePreview({ value }: Readonly<{ value: InvoiceSetti
           }}>riya@example.com · +91 90000 00000</Typography>
         </Box>
 
-        <Box sx={{ mt: 2, bgcolor: ACCENT, color: '#fff', px: 1.5, py: 0.75, borderRadius: 1, display: 'flex', justifyContent: 'space-between', fontSize: 12, fontWeight: 800 }}>
+        <Box sx={{ mt: 2, bgcolor: ACCENT, color: '#fff', px: 1.5, py: 1, borderRadius: 1, display: 'flex', justifyContent: 'space-between', fontSize: 12, fontWeight: 800 }}>
           <span>DESCRIPTION</span><span>AMOUNT</span>
         </Box>
         <Stack
@@ -101,7 +101,7 @@ export default function InvoicePreview({ value }: Readonly<{ value: InvoiceSetti
           <Typography variant="body2">{money(SAMPLE.subtotal)}</Typography>
         </Stack>
 
-        <Stack spacing={0.4} sx={{ mt: 1.5, ml: 'auto', maxWidth: 240 }}>
+        <Stack spacing={0.5} sx={{ mt: 1.5, ml: 'auto', maxWidth: 240 }}>
           <InfoRow variant="split" label={t('finance.invoiceManagement.taxableValue')} value={money(SAMPLE.subtotal)} labelWeight={500} valueWeight={500} />
           <InfoRow variant="split" label={t('finance.invoiceManagement.gst18')} value={money(SAMPLE.gst)} labelWeight={500} valueWeight={500} />
           <Divider />

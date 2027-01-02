@@ -275,11 +275,18 @@ function describe(doc: LedgerDoc, w: WithdrawalFacts | undefined, release: Relea
   return describeEarning(doc, release);
 }
 
-function statusOf(doc: LedgerDoc, w: WithdrawalFacts | undefined): WalletStatementRowStatus {
+export function statementStatusOf(
+  doc: Pick<LedgerDoc, 'source'>,
+  w: Pick<WithdrawalFacts, 'status'> | undefined
+): WalletStatementRowStatus {
   if (doc.source === 'WITHDRAWAL_REVERSAL') return 'REVERSED';
   if (doc.source === 'WITHDRAWAL') return w?.status ?? 'PENDING';
   return 'CREDITED';
 }
+
+/** The id a person quotes for a ledger entry. */
+export const statementReferenceOf = (doc: { _id: unknown; withdrawal_id?: string | null; release_id?: string | null }) =>
+  doc.withdrawal_id || doc.release_id || String(doc._id);
 
 interface Tally {
   credits: number;
@@ -351,7 +358,7 @@ function buildRows(
     const withdrawal = withdrawals.get(String(doc.withdrawal_id ?? ''));
     const release = releases.get(String(doc.release_id ?? ''));
     const paise = toPaise(doc.amount);
-    const status = statusOf(doc, withdrawal);
+    const status = statementStatusOf(doc, withdrawal);
     const credit = doc.type === 'CREDIT';
     running += credit ? paise : -paise;
     tallyRow(tally, doc, status, paise);
@@ -359,7 +366,7 @@ function buildRows(
       id: String(doc._id),
       occurred_at: doc.created_at.toISOString(),
       kind: doc.source,
-      reference: doc.withdrawal_id || doc.release_id || String(doc._id),
+      reference: statementReferenceOf(doc),
       description: describe(doc, withdrawal, release),
       debit: credit ? 0 : fromPaise(paise),
       credit: credit ? fromPaise(paise) : 0,

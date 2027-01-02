@@ -158,6 +158,14 @@ describe('MenuPanel', () => {
     expect(colorState.setPreference).toHaveBeenCalledWith('system');
   });
 
+  it('pins Log out under the menu, as native does, with Appearance scrolling above it', () => {
+    renderPanel();
+    const footer = screen.getByTestId('menu-footer');
+    expect(footer).toHaveStyle({ position: 'sticky', bottom: '0px' });
+    expect(footer).toContainElement(screen.getByTestId('sidebar-logout'));
+    expect(footer).not.toContainElement(screen.getByTestId('sidebar-appearance'));
+  });
+
   it('lists the offered colour themes and switches to the one tapped', () => {
     renderPanel();
     expect(screen.getByRole('radio', { name: 'Violet' })).toHaveAttribute('aria-checked', 'true');
@@ -215,7 +223,7 @@ describe('MenuPanel', () => {
       'Pod Shop, Cart, Food, My Product Order History, Address Book, My Rented Items'
     );
     expect(screen.getByTestId('sidebar-section-loyalty-subtitle')).toHaveTextContent(
-      'Duncit Coin, Gift Cards, Refer & Earn'
+      'Duncit Coin, Coupons, Gift Cards, Refer & Earn'
     );
     expand('loyalty');
     fireEvent.click(screen.getByTestId('sidebar-item-duncit-coin'));

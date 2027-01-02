@@ -63,7 +63,7 @@ export default function MeetingSection() {
         <Stack sx={{ width: '100%' }}>
           <DateTimeField control={control} name="pod_end_date_time" label={t('podForm.common.endDateAndTime')} minDateTime={endMin} required />
           {!errors.pod_end_date_time && (
-            <FormHelperText sx={{ mx: 1.75 }}>{t('podForm.meetingSection.endRequired')}</FormHelperText>
+            <FormHelperText sx={{ mx: 2 }}>{t('podForm.meetingSection.endRequired')}</FormHelperText>
           )}
         </Stack>
       </Stack>

@@ -116,6 +116,16 @@ describe('HostPodActionsMenu as a sheet', () => {
     expect(handlers[handler]).toHaveBeenCalledTimes(1);
   });
 
+  it('tints every open action the brand colour, keeping red for cancel', async () => {
+    await openSheet();
+    unfold('more');
+    const icon = (key: string) => action(key)?.querySelector('svg')?.getAttribute('class');
+    for (const key of ['challenges', 'slot-request', 'complete', 'request-change']) {
+      expect(icon(key)).toContain('MuiSvgIcon-colorPrimary');
+    }
+    expect(icon('cancel')).toContain('MuiSvgIcon-colorError');
+  });
+
   it("keeps the pod's links in their own fold", async () => {
     const handlers = await openSheet();
     expect(action('feedback-link')).toBeNull();

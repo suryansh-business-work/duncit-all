@@ -60,7 +60,7 @@ export function SmartIncentiveInfoDialog({
             key={point.id}
             testID={`smart-incentive-info-${point.id}`}
             role="listitem"
-            gap={10}
+            gap={8}
             alignItems="flex-start"
           >
             <MaterialIcons name="check-circle-outline" size={18} color={success} aria-hidden />

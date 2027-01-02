@@ -15,7 +15,7 @@ export function ReelEngagementNotice() {
   return (
     <XStack
       testID="create-pod-reel-engagement"
-      gap={10}
+      gap={8}
       alignItems="flex-start"
       backgroundColor="$primarySoft"
       borderRadius={16}

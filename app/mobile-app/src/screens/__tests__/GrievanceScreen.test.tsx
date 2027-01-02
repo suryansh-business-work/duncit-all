@@ -67,6 +67,20 @@ describe('GrievanceScreen', () => {
     expect(screen.getByText('We decide it within 15 days')).toBeOnTheScreen();
     expect(screen.getByTestId('grievance-helpline')).toHaveTextContent(/1915/);
     expect(screen.queryByTestId('my-grievances')).toBeNull();
+    expect(screen.queryByTestId('grievance-audit')).toBeNull();
+  });
+
+  it('publishes the dark-pattern certificate while the audit is current', async () => {
+    answers.LegalInfo = {
+      legalInfo: {
+        legal_name: 'Duncit Co',
+        dark_pattern_audit: { audited_on: '2026-12-31', certified_by: 'Asha Rao', current: true },
+      },
+    };
+    renderWithProviders(<GrievanceScreen />);
+    const certificate = await screen.findByTestId('grievance-audit');
+    expect(certificate).toHaveTextContent(/Duncit Co was audited for dark patterns on/);
+    expect(certificate).toHaveTextContent(/Certified by Asha Rao/);
   });
 
   it('gives an open grievance its deadline and a closed one its answer', async () => {
@@ -107,6 +121,13 @@ describe('GrievanceScreen', () => {
     await Promise.resolve();
     expect(errors).not.toHaveBeenCalled();
     errors.mockRestore();
+  });
+
+  it('pins Submit to the foot of the screen, outside the form card', async () => {
+    renderWithProviders(<GrievanceScreen />);
+    const submit = await screen.findByTestId('grievance-submit');
+    expect(screen.getByTestId('grievance-send-bar')).toContainElement(submit);
+    expect(screen.getByTestId('grievance-form')).not.toContainElement(submit);
   });
 
   it('files a grievance with no support ticket, and reads the list again', async () => {

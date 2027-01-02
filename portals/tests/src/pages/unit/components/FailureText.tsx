@@ -14,7 +14,7 @@ interface Props {
  */
 export default function FailureText({ text, label }: Readonly<Props>) {
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       <Typography variant="subtitle2" component="h3">
         {label}
       </Typography>

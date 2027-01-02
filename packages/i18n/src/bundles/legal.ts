@@ -150,6 +150,21 @@ export const LEGAL_BUNDLE: NestedCatalogue = {
         'Every signing method is switched off for this platform. An admin can turn one back on from the feature flags.',
     },
 
+    audit: {
+      title: 'Dark-pattern self-audit',
+      hint: 'The law asks for one every year. Record it only after someone has really checked the website and apps for dark patterns: they then show the certificate for a year.',
+      auditedOn: 'Audited on',
+      certifiedBy: 'Certified by',
+      certifiedByHint: 'Name and designation of the person who signs for the audit',
+      save: 'Publish certificate',
+      saved: 'Certificate published',
+      current: 'The apps are showing this certificate.',
+      expired: 'This audit is more than a year old, so the apps no longer show it.',
+      neededDate: 'Choose the day of the audit',
+      future: 'The audit date cannot be in the future',
+      neededName: 'Enter who certifies it',
+    },
+
     grievance: {
       infoTitle: 'Company & Officer',
       infoSubtitle:
@@ -229,6 +244,8 @@ export const LEGAL_BUNDLE: NestedCatalogue = {
       colSort: 'Sort',
       slug: 'Slug',
       slugHint: 'lowercase letters, numbers and dashes',
+      titleHint: 'The name members see for this policy.',
+      sortOrderHint: 'Lower numbers show first.',
       sortOrder: 'Sort order',
       content: 'Content',
       colVersions: 'Wordings',

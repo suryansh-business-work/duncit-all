@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Box, ButtonBase, Dialog, IconButton, Stack } from '@mui/material';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
+import { radii } from '@duncit/auth-tokens';
 import { useTranslation } from '@duncit/app-settings';
 
 /**
@@ -24,7 +25,7 @@ export default function OfferImages({ images }: Readonly<{ images: readonly stri
             key={url}
             aria-label={t('availability.offers.images.open', { vars: { n: index + 1 } })}
             onClick={() => setOpen(index)}
-            sx={{ borderRadius: 1, overflow: 'hidden', cursor: 'zoom-in' }}
+            sx={{ borderRadius: `${radii.xs}px`, overflow: 'hidden', cursor: 'zoom-in' }}
           >
             <Box
               component="img"

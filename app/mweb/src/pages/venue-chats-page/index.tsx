@@ -11,6 +11,7 @@ import { useDateFormat } from '../../utils/dateFormat';
 import VenuePageFrame from '../venue-manage-page/VenuePageFrame';
 import { MY_VENUES_SWITCHER } from '../venue-manage-page/queries';
 import { MY_VENUE_CHAT_THREADS } from './queries';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** One venue's conversations with its pods' hosts, newest activity first. */
 function VenueChatInbox({ venueId }: Readonly<{ venueId: string }>) {
@@ -41,8 +42,9 @@ function VenueChatInbox({ venueId }: Readonly<{ venueId: string }>) {
 
   return (
     <Stack spacing={1.5}>
-      <Card data-testid="venue-chats">
+      <Card data-testid="venue-chats" sx={{ '& ul': RISE_CHILDREN_SX }}>
         <VenueChatThreadList
+          titleBy="host"
           rows={rows}
           onOpen={(podId) => navigate(venueChatPath(podId))}
           formatWhen={formatDateTime}

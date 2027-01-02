@@ -37,7 +37,7 @@ function QrState({
     );
   }
   return (
-    <YStack alignItems="center" gap={10}>
+    <YStack alignItems="center" gap={8}>
       {payment.qr_image_url ? (
         <AppImage
           testID="pos-upi-qr"
@@ -79,6 +79,7 @@ export function UpiDialog({ bill, amount, lineIds, paymentId, onClose, onBill }:
       open
       onClose={onClose}
       testID="pos-upi"
+      close="below"
       title={t('venueSmartPos.upi.title')}
       subtitle={t('venueSmartPos.upi.body')}
       confirmLabel={t(checkNow ? 'venueSmartPos.upi.checkNow' : 'venueSmartPos.upi.retry')}
@@ -87,10 +88,10 @@ export function UpiDialog({ bill, amount, lineIds, paymentId, onClose, onBill }:
       error={upi.startError}
     >
       <YStack alignItems="center" gap={12}>
+        {body}
         <Text testID="pos-upi-amount" fontSize={34} fontWeight="800" color="$color">
           {money(amount)}
         </Text>
-        {body}
       </YStack>
     </ActionDialog>
   );

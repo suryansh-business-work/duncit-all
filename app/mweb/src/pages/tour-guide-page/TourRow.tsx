@@ -30,7 +30,7 @@ export default function TourRow({
         alignItems: 'center',
         gap: 1.5,
         px: 2,
-        py: 1.75,
+        py: 1.5,
         textAlign: 'left',
         '&:hover': { bgcolor: 'action.hover' },
       }}

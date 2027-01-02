@@ -49,7 +49,7 @@ export default function AudienceListForm({
         onSubmit={handleSubmit(onSubmit)}
         noValidate
       >
-        <Stack spacing={0.25}>
+        <Stack spacing={0.5}>
           <Typography component="h2" variant="subtitle1" sx={{
             fontWeight: 800
           }}>

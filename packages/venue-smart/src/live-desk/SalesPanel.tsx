@@ -19,7 +19,7 @@ function Methods({ sales }: Readonly<{ sales: SalesReport }>) {
     );
   }
   return (
-    <Stack spacing={1.25} aria-label={t('venueSmartWebFloor.liveDesk.sales.byMethod')} role="list">
+    <Stack spacing={1} aria-label={t('venueSmartWebFloor.liveDesk.sales.byMethod')} role="list">
       {paid.map((row) => (
         <Box key={row.method} role="listitem" data-testid={`sales-method-${row.method}`}>
           <Stack direction="row" sx={{ justifyContent: 'space-between' }}>

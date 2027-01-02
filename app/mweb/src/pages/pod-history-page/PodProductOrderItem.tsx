@@ -4,10 +4,12 @@ import LocalShippingIcon from '@mui/icons-material/LocalShipping';
 import StorefrontIcon from '@mui/icons-material/Storefront';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { DuncitButton } from '@duncit/buttons';
+import BrandLineGroups from './BrandLineGroups';
 import OrderTrackingTimeline from './OrderTrackingTimeline';
 import OrderStatusNotes from '../orders-history-page/OrderStatusNotes';
 import {
   buildOrderTimeline,
+  deliveryEstimate,
   formatMoney,
   fulfilmentLabel,
   statusLabel,
@@ -16,19 +18,20 @@ import {
 import type { ProductOrder } from './productOrders';
 import { useTranslation } from '../../i18n/useTranslation';
 
-/** One product order: fulfilment/status chips, line items, the ship/pickup
+/** One product order: fulfilment/status chips, line items by brand, the ship/pickup
  * tracking block, then the fulfilment timeline. */
 export default function PodProductOrderItem({ order }: Readonly<{ order: ProductOrder }>) {
   const { t } = useTranslation();
   const isShip = order.fulfilment_method === 'SHIP';
   const track = trackingUrl(order.shiprocket.awb);
   const steps = buildOrderTimeline(order, t);
+  const estimate = deliveryEstimate(order);
 
   return (
     <Box data-testid={`po-item-${order.id}`} sx={{ bgcolor: 'action.hover', borderRadius: '16px', p: 1.5 }}>
       <Stack
         direction="row"
-        spacing={0.75}
+        spacing={1}
         sx={{
           alignItems: "center",
           flexWrap: "wrap",
@@ -54,11 +57,18 @@ export default function PodProductOrderItem({ order }: Readonly<{ order: Product
       </Stack>
 
       <OrderStatusNotes order={order} />
+      {estimate && (
+        <Typography variant="caption" data-testid={`po-estimate-${order.id}`} sx={{ color: 'text.secondary', display: 'block', mb: 1 }}>
+          {t('mweb.podShopOrders.courierEstimate', { vars: { date: estimate } })}
+        </Typography>
+      )}
 
-      <Stack spacing={0.75}>
-        {order.line_items.map((li) => (
+      <BrandLineGroups
+        lines={order.line_items}
+        renderLine={(li) => (
           <Stack
             key={`${li.product_id}-${li.variant_id || 'base'}`}
+            component="li"
             direction="row"
             spacing={1}
             sx={{
@@ -76,8 +86,8 @@ export default function PodProductOrderItem({ order }: Readonly<{ order: Product
               {formatMoney(li.gross, { symbol: order.currency_symbol })}
             </Typography>
           </Stack>
-        ))}
-      </Stack>
+        )}
+      />
 
       <Divider sx={{ my: 1 }} />
 

@@ -10,8 +10,9 @@ export interface AppImageProps {
   /** Stable key for list recycling — clears the previous image on view reuse
    * so a recycled row never flashes the outgoing image. */
   recyclingKey?: string;
-  /** Which part a crop keeps: the middle, or the top (faces, over a faded foot). */
-  cropFrom?: 'center' | 'top';
+  /** Which part a crop keeps: the middle, the top (faces, over a faded foot),
+   * or a point given as percentages. */
+  cropFrom?: ImageProps['contentPosition'];
   testID?: string;
   /** Paints a one-colour picture in this colour. */
   tintColor?: string;

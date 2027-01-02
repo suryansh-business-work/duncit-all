@@ -2,6 +2,7 @@ import { useRef, type ChangeEvent } from 'react';
 import { Box, FormHelperText, Stack, Typography } from '@mui/material';
 import AddPhotoIcon from '@mui/icons-material/AddAPhotoOutlined';
 import CloseIcon from '@mui/icons-material/CloseRounded';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import { FOOD_FEEDBACK_LIMITS } from '@duncit/utils';
 import { useTranslation } from '../../../i18n/useTranslation';
@@ -56,7 +57,7 @@ export default function FoodFeedbackPhotos({ images, onChange, onUpload, uploadi
                 component="img"
                 src={url}
                 alt={t('mweb.venueFood.feedback.photoAlt', { vars: { number: String(index + 1) } })}
-                sx={{ width: 1, height: 1, objectFit: 'cover', borderRadius: 1, border: 1, borderColor: 'divider' }}
+                sx={{ width: 1, height: 1, objectFit: 'cover', borderRadius: `${radii.xs}px`, border: 1, borderColor: 'divider' }}
               />
               <DuncitIconButton
                 size="small"

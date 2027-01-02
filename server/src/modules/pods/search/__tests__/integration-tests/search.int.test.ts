@@ -1,5 +1,5 @@
 import { Types } from 'mongoose';
-import { searchService } from '../../search.service';
+import { BROWSE_LIMIT, searchService } from '../../search.service';
 import { clubService } from '@modules/clubs/club/club.service';
 import { CategoryModel } from '@modules/pods/category/category.model';
 import { PodModel } from '@modules/pods/pod/pod.model';
@@ -92,6 +92,26 @@ describe('searchService integration', () => {
     const empty = await searchService.discovery({}, null);
     expect(empty.happening).toEqual([]);
     expect(empty.more_clubs).toEqual([]);
+  });
+
+  it('browses what is on with no query: hosting clubs first, the rest capped', async () => {
+    const hosting = await clubService.create({ club_name: 'Yoga Circle' });
+    await seedPod(hosting!.id, DAY_MS);
+    const quiet = [];
+    for (let i = 0; i <= BROWSE_LIMIT; i += 1) {
+      quiet.push(await clubService.create({ club_name: `Quiet Club ${i}` }));
+    }
+
+    const res = await searchService.discovery({ browse: true }, null);
+    expect(res.happening.map((r) => r.club!.id)).toEqual([hosting!.id]);
+    expect(res.more_clubs).toHaveLength(BROWSE_LIMIT);
+    expect(res.more_clubs.map((r) => r.club!.id)).not.toContain(hosting!.id);
+    expect(res.more_clubs.every((r) => r.upcoming_pods.length === 0)).toBe(true);
+
+    // A query still narrows as before; browse never widens it.
+    const narrowed = await searchService.discovery({ query: 'yoga', browse: true }, null);
+    expect(narrowed.happening.map((r) => r.club!.id)).toEqual([hosting!.id]);
+    expect(narrowed.more_clubs).toEqual([]);
   });
 
   it('returns ranked, de-duplicated suggestions and nothing for a blank query', async () => {

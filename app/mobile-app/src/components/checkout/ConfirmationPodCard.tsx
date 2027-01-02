@@ -18,14 +18,14 @@ export function ConfirmationPodCard({ pod }: Readonly<{ pod: CheckoutPod }>) {
   const image = coverImageUrl(pod.pod_images_and_videos);
 
   return (
-    <SurfaceCard testID="confirmation-pod" alignSelf="stretch" gap={10}>
+    <SurfaceCard testID="confirmation-pod" alignSelf="stretch" gap={8}>
       {image ? <PodCoverBox uri={image} /> : null}
       <YStack gap={4}>
         <Text fontSize={16} fontWeight="600" color="$color">
           {pod.pod_title}
         </Text>
         {pod.pod_date_time ? (
-          <XStack alignItems="center" gap={6}>
+          <XStack alignItems="center" gap={8}>
             <MaterialIcons name="event" size={15} color={accent} />
             <Text fontSize={13} color="$muted">
               {formatDateTime(pod.pod_date_time)}
@@ -33,7 +33,7 @@ export function ConfirmationPodCard({ pod }: Readonly<{ pod: CheckoutPod }>) {
           </XStack>
         ) : null}
         {pod.zone_name ? (
-          <XStack alignItems="center" gap={6}>
+          <XStack alignItems="center" gap={8}>
             <MaterialIcons name="place" size={15} color={muted} />
             <Text fontSize={13} color="$muted">
               {pod.zone_name}

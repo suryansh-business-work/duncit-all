@@ -27,7 +27,7 @@ function Facts({ log }: Readonly<{ log: OpenAiLogDetail }>) {
     ['When', formatDateTime(log.created_at)],
   ];
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       {rows.map(([label, value]) => (
         <Stack key={label} direction="row" spacing={2} sx={{
           justifyContent: "space-between"

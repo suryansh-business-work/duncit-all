@@ -87,6 +87,10 @@ export const settingsTypeDefs = gql`
     venue_offer_response_hours_default: Int!
     "Counter offers one venue booking may carry in all (2-20, even), split equally: the host and the venue may each counter half of it."
     venue_offer_max_counters: Int!
+    "Minutes between the phone reminders a venue gets while a booking request waits for its answer (15-1440, default 60; 0 sends no reminders). Email and WhatsApp go once, with the request."
+    venue_request_reminder_minutes: Int!
+    "Minutes left at which a booking request's notification countdown turns from yellow to red (1-1440, default 60)."
+    venue_request_urgent_minutes: Int!
     "Minimum Advance Days for Pod Creation: a host's new pod must start at least this many calendar days after today (1-30). A host's own override wins over it."
     pod_min_advance_days: Int!
     "Booking cutoff: hours before a venue-booked pod starts when its paid guests are counted against the host's minimum paid guests. Fewer, and the pod is cancelled with a full refund to every guest and the venue's time freed (1-168, default 24)."
@@ -189,6 +193,8 @@ export const settingsTypeDefs = gql`
     crm_demo_server_url: String!
     "This environment's Partner app origin (partners-app.duncit.com on production), no trailing slash. mWeb and the native app open Partner-only pages here, so staging never sends a partner to production."
     partners_url: String!
+    "The Android apps' google-services.json (Tech → Environment → Mobile push), client values only; blank when unset. The Android builds compile it in."
+    firebase_google_services_json: String!
   }
 
   """
@@ -287,6 +293,10 @@ export const settingsTypeDefs = gql`
     venue_offer_response_hours_default: Int
     "Counter offers per venue booking in all (2-20; an odd number rounds down), split equally between the host and the venue."
     venue_offer_max_counters: Int
+    "Minutes between booking request phone reminders, 15-1440; 0 sends none (an out-of-range number is held to the nearest end)."
+    venue_request_reminder_minutes: Int
+    "Minutes left at which the booking request countdown turns red, 1-1440 (held to the nearest end)."
+    venue_request_urgent_minutes: Int
     "Minimum Advance Days for Pod Creation, 1-30 (an out-of-range number is held to the nearest end)."
     pod_min_advance_days: Int
     "Booking cutoff in hours before the pod starts, 1-168 (an out-of-range number is held to the nearest end)."
@@ -702,6 +712,13 @@ export const settingsTypeDefs = gql`
     """
     studioLoginBackground(app: AppBuildApp!): StudioLoginBackground!
     """
+    A studio app's own boot splash (Admin > Branding). Public: it is drawn
+    before anyone signs in. Blank addresses mean the app shows its own mark on
+    the brand colour. Only the studio apps (VENUE, HOST, CLUB, BRAND, GIG) have
+    one.
+    """
+    studioSplash(app: AppBuildApp!): StudioSplash!
+    """
     The pictures behind the member app's intro slides (Admin > Login Pages >
     Duncit), in slide order: https:// addresses, at most 3. Public: the intro is
     shown before anyone signs in. An empty list means the slides have no picture.
@@ -728,6 +745,29 @@ export const settingsTypeDefs = gql`
     login_background_video_enabled: Boolean!
     "An https:// address, or empty."
     login_background_video_url: String!
+  }
+
+  "One studio app's boot splash."
+  type StudioSplash {
+    app: AppBuildApp!
+    "An https:// address, or empty."
+    splash_url: String!
+    "IMAGE or VIDEO."
+    splash_type: String!
+    "The splash on a wide screen (an unfolded phone, a tablet); empty keeps splash_url."
+    splash_fold_url: String!
+    splash_fold_type: String!
+  }
+
+  input StudioSplashInput {
+    "An https:// address, or empty."
+    splash_url: String!
+    "IMAGE or VIDEO."
+    splash_type: String!
+    "An https:// address, or empty."
+    splash_fold_url: String!
+    "IMAGE or VIDEO."
+    splash_fold_type: String!
   }
 
   "One studio app's Getting started pictures."
@@ -774,6 +814,8 @@ export const settingsTypeDefs = gql`
     updateStudioLoginSlides(app: AppBuildApp!, image_urls: [String!]!): StudioLoginSlides!
     "Replace a studio app's login image and video (Admin > Login Pages)."
     updateStudioLoginBackground(app: AppBuildApp!, input: StudioLoginBackgroundInput!): StudioLoginBackground!
+    "Replace a studio app's boot splash (Admin > Branding)."
+    updateStudioSplash(app: AppBuildApp!, input: StudioSplashInput!): StudioSplash!
     """
     Replace the member app's intro slide pictures (Admin > Login Pages >
     Duncit), in slide order: at most 3, each an https:// address. An empty list

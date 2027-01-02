@@ -5,6 +5,7 @@ import { RICH_TEXT_BODY_SX, mergeSx } from '@duncit/ui';
 import 'react-quill/dist/quill.snow.css';
 import PolicyPdfButton from './PolicyPdfButton';
 import { formatDate } from '../utils/dateFormat';
+import { RISE_CHILDREN_SX } from './motion/riseChildren';
 
 const POLICY_BY_SLUG = gql`
   query PolicyBySlug($slug: String!) {
@@ -71,7 +72,7 @@ export default function PolicyRenderer({ slug, hideTitle, hideUpdated }: Readonl
   }
 
   return (
-    <Box data-testid="policy-renderer" sx={{ maxWidth: 880, mx: 'auto' }}>
+    <Box data-testid="policy-renderer" sx={{ maxWidth: 880, mx: 'auto', ...RISE_CHILDREN_SX }}>
       {!hideTitle && (
         <Typography
           data-testid="policy-renderer-title"

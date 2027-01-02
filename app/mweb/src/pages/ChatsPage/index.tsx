@@ -31,7 +31,7 @@ export default function ChatsPage({ superCategorySlug }: Readonly<ChatsPageProps
 
   return (
     <SupportShell title={t('mweb.nav.chats')}>
-      <Stack spacing={2} data-testid="chats-screen">
+      <Stack spacing={1.5} data-testid="chats-screen">
         <DuncitTabs {...tabs} variant="fullWidth" />
         {tabs.value === 'PODS' ? (
           <PodChatsPanel superCategorySlug={superCategorySlug} />

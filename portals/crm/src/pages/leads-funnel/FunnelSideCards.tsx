@@ -39,7 +39,7 @@ export function FunnelByTypeCard({ rows }: Readonly<{ rows: readonly FunnelTypeS
   const { t } = useTranslation();
   return (
     <SectionCard title={t('crmFunnel.funnel.byType.title')}>
-      <Stack component="ul" spacing={1.25} sx={{ listStyle: 'none', m: 0, p: 0 }} data-testid="funnel-by-type">
+      <Stack component="ul" spacing={1} sx={{ listStyle: 'none', m: 0, p: 0 }} data-testid="funnel-by-type">
         {rows.map((row) => (
           <Box component="li" key={row.entity_type}>
             <Typography variant="body2" sx={{ fontWeight: 700 }}>

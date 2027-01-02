@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The light theme's warning and error tokens (packages/theme/src/tokens.ts). -->
+<resources>
+  <color name="countdown_timer">#a14e06</color>
+  <color name="countdown_timer_urgent">#c62828</color>
+</resources>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Alert, Box, Stack, TextField, Typography } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
 import { useHostPodActionsConfig } from '../HostPodActionsProvider';
 import { useQrScanner } from './useQrScanner';
@@ -18,7 +19,7 @@ export default function ScannerViewport({ active, onCode, onManualCode }: Readon
   const [manual, setManual] = useState('');
 
   return (
-    <Stack spacing={1.25} data-testid="ticket-scan-viewport">
+    <Stack spacing={1.5} data-testid="ticket-scan-viewport">
       {!error && (
         <Box
           data-testid="ticket-scan-camera"
@@ -26,7 +27,7 @@ export default function ScannerViewport({ active, onCode, onManualCode }: Readon
             position: 'relative',
             width: '100%',
             aspectRatio: '1 / 1',
-            borderRadius: '16px',
+            borderRadius: `${radii.xs}px`,
             overflow: 'hidden',
             bgcolor: 'common.black',
           }}

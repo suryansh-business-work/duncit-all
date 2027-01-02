@@ -2,6 +2,7 @@ import { useQuery } from '@apollo/client/react';
 import {
   Avatar, Box, Chip, Divider, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography,
 } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { formatINR } from '@duncit/utils';
 import {
   MY_BRAND_WAREHOUSES,
@@ -38,10 +39,12 @@ function VariantRow({ variant, product }: Readonly<{ variant: ProductVariantValu
 interface Props {
   values: ProductListingValues;
   brandId: string;
+  /** The app layout: a card led by a large product image. */
+  phone?: boolean;
 }
 
 /** Final review step: everything the listing will submit, at a glance. */
-export default function ListProductsPreview({ values, brandId }: Readonly<Props>) {
+export default function ListProductsPreview({ values, brandId, phone }: Readonly<Props>) {
   const { t } = useTranslation();
   const { data } = useQuery<any>(MY_BRAND_WAREHOUSES, {
     variables: { brand_doc_id: brandId },
@@ -59,8 +62,13 @@ export default function ListProductsPreview({ values, brandId }: Readonly<Props>
       ? t('partners.listProductsPage.noFreeDelivery')
       : t('partners.listProductsPage.freeDeliveryFrom', { vars: { amount: formatINR(Number(values.free_delivery_above)) } });
 
+  const hero = values.variants.find((variant) => variant.image_urls[0])?.image_urls[0];
+
   return (
-    <Stack spacing={2}>
+    <Stack spacing={2} sx={phone ? { bgcolor: 'background.paper', borderRadius: 3, p: 2 } : undefined}>
+      {phone && hero && (
+        <Box component="img" src={hero} alt="" data-testid="preview-hero" sx={{ width: '100%', height: 200, objectFit: 'cover', borderRadius: `${radii.xs}px` }} />
+      )}
       <Box>
         <Typography variant="h6" component="h2" sx={{
           fontWeight: 950
@@ -69,11 +77,11 @@ export default function ListProductsPreview({ values, brandId }: Readonly<Props>
         </Typography>
         <Stack
           direction="row"
-          spacing={0.75}
+          spacing={1}
           useFlexGap
           sx={{
             flexWrap: "wrap",
-            mt: 0.75
+            mt: 1
           }}>
           {values.categories.map((category) => (
             <Chip

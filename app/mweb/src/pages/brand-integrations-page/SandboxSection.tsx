@@ -14,7 +14,7 @@ export default function SandboxSection({ control, children }: Readonly<{ control
       control={control}
       name="sandbox"
       render={({ field }) => (
-        <Stack spacing={1.25}>
+        <Stack spacing={1}>
           <FormControlLabel
             control={
               <Switch

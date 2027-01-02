@@ -36,7 +36,7 @@ export default function QuickAccessOption({ entry, index, picked, pickedCount, f
           />
         }
         label={
-          <Box component="span" sx={{ display: 'flex', alignItems: 'center', gap: 1.25, minWidth: 0 }}>
+          <Box component="span" sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 0 }}>
             <Box component="span" aria-hidden sx={{ display: 'flex', color: 'secondary.main', '& svg': { fontSize: 20 } }}>
               {profileIcon(entry.icon)}
             </Box>

@@ -5,7 +5,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { TICKET_CATEGORIES, categoryLabel } from './ticketCategories';
 import { useTranslation } from '@/hooks/useTranslation';
-import { PRESS_STYLE } from '@duncit/buttons-native';
+import { PRESS_STYLE, TOUCH_TARGET } from '@duncit/buttons-native';
 
 interface Props {
   value: string;
@@ -23,7 +23,7 @@ export function CategorySelect({ value, onChange }: Readonly<Props>) {
   const { color: ink, muted } = useThemeColors();
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <XStack
         pressStyle={PRESS_STYLE.surface}
         testID="ticket-category"
@@ -71,7 +71,9 @@ export function CategorySelect({ value, onChange }: Readonly<Props>) {
                   setOpen(false);
                 }}
                 paddingHorizontal={12}
-                paddingVertical={11}
+                paddingVertical={12}
+                minHeight={TOUCH_TARGET}
+                alignItems="center"
                 backgroundColor={selected ? '$primary' : 'transparent'}
                 pressStyle={PRESS_STYLE.control}
               >

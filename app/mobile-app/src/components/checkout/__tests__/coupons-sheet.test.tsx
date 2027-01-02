@@ -45,7 +45,7 @@ describe('CouponsSheet', () => {
       <CouponsSheet open coupons={[]} currency="₹" onClose={onClose} onPick={jest.fn()} />,
     );
     expect(screen.getByTestId('coupons-empty')).toBeOnTheScreen();
-    fireEvent.press(screen.getByLabelText('Close'));
+    fireEvent.press(screen.getByTestId('coupons-sheet-backdrop'));
     expect(onClose).toHaveBeenCalled();
   });
 });

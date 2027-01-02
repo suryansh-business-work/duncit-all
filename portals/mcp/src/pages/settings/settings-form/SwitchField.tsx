@@ -17,7 +17,7 @@ export default function SwitchField<T extends FieldValues, TOut>({ control, name
       control={control}
       name={name}
       render={({ field: { ref, value, onChange, onBlur } }) => (
-        <Stack spacing={0.25}>
+        <Stack spacing={0.5}>
           <FormControlLabel
             label={label}
             control={

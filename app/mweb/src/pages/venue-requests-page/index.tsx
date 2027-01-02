@@ -6,6 +6,7 @@ import { DuncitTabs, tabPanelProps, useTabParam } from '@duncit/tabs';
 import StudioPageHeader from '../../components/StudioPageHeader';
 import { useTranslation } from '../../i18n/useTranslation';
 import BookingRequests from '../venue-slot-requests-page';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 const TABS_ID = 'venue-requests';
 
@@ -27,11 +28,13 @@ export default function VenueRequestsPage() {
   const tabs = useTabParam({ items, fallback: 'bookings' });
 
   return (
-    <Stack spacing={2} sx={{ p: 2 }} data-testid="venue-requests-page">
-      <StudioPageHeader icon={<EventAvailableRoundedIcon fontSize="small" />} title={t('venuePricing.requests.title')} />
-      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-        {t('venuePricing.requests.subtitle')}
-      </Typography>
+    <Stack spacing={3} data-testid="venue-requests-page">
+      <Stack spacing={1}>
+        <StudioPageHeader icon={<EventAvailableRoundedIcon fontSize="small" />} title={t('venuePricing.requests.title')} />
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          {t('venuePricing.requests.subtitle')}
+        </Typography>
+      </Stack>
       <DuncitTabs
         items={items}
         value={tabs.value}
@@ -39,7 +42,7 @@ export default function VenueRequestsPage() {
         idPrefix={TABS_ID}
         aria-label={t('venuePricing.requests.title')}
       />
-      <Box {...tabPanelProps(TABS_ID, tabs.value)}>
+      <Box {...tabPanelProps(TABS_ID, tabs.value)} sx={RISE_CHILDREN_SX}>
         {tabs.value === 'bookings' && <BookingRequests />}
         {tabs.value === 'requests' && <VenueEventRequestList />}
         {tabs.value === 'history' && <SlotRequestHistory venueId={null} hidePending />}

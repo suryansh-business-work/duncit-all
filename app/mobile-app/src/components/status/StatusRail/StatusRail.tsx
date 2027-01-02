@@ -1,3 +1,4 @@
+import { spacing } from '@duncit/auth-tokens';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { ScrollRail } from '@/components/ScrollRail';
 import { AdCard } from '@/components/ads/AdCard';
@@ -33,8 +34,10 @@ export function StatusRail({ userPhoto }: Readonly<StatusRailProps>) {
     <>
       <ScrollRail
         testID="status-rail-scroll"
-        gap={16}
-        paddingHorizontal={20}
+        gap={spacing.lg}
+        // A tile is 8px wider than its ring: this puts the first ring, not its
+        // box, on the page gutter (mWeb HomeStatusRail does the same).
+        paddingHorizontal={spacing.screen - spacing.xs}
         arrows={false}
         alignItems="flex-start"
       >

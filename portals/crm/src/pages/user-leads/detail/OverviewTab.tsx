@@ -37,7 +37,7 @@ function SourceList({ title, refs }: Readonly<{ title: string; refs: readonly So
           {t('crmWaLeads.detail.none')}
         </Typography>
       ) : (
-        <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap' }}>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
           {refs.map((ref) => (
             <Chip key={ref.jid} size="small" variant="outlined" label={sourceName(ref, t)} />
           ))}
@@ -114,7 +114,7 @@ export default function OverviewTab({ lead }: Readonly<{ lead: LeadDetail }>) {
             <NumberCheck lead={lead} />
           </SectionCard>
           <SectionCard title={t('crmWa.field.tags')}>
-            <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap' }} data-testid="wa-lead-tags">
+            <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }} data-testid="wa-lead-tags">
               {tags.length === 0 && <Typography variant="body2">{t('crmWaLeads.detail.none')}</Typography>}
               {tags.map((tag) => (
                 <Chip

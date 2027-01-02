@@ -1,7 +1,7 @@
-import { Fragment } from 'react';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { leaderboardMedal, type LeaderboardMedal } from '@duncit/utils';
+import { RiseItem } from '@/animations/RiseItem';
 import { AppImage } from '@/components/AppImage';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -92,7 +92,7 @@ function BoardRow({ entry }: Readonly<{ entry: LeaderboardEntryShape }>) {
       alignItems="center"
       gap={12}
       paddingHorizontal={16}
-      paddingVertical={10}
+      paddingVertical={8}
       backgroundColor={entry.is_me ? '$primarySoft' : 'transparent'}
     >
       <RankPill rank={entry.rank} />
@@ -149,11 +149,11 @@ export function LeaderboardBoardList({ rows }: Readonly<{ rows: LeaderboardEntry
           <PodiumSpot key={entry.user_id} entry={entry} />
         ))}
       </XStack>
-      {rest.map((entry) => (
-        <Fragment key={entry.user_id}>
+      {rest.map((entry, index) => (
+        <RiseItem key={entry.user_id} index={index}>
           <YStack height={1} backgroundColor="$borderColor" />
           <BoardRow entry={entry} />
-        </Fragment>
+        </RiseItem>
       ))}
     </SurfaceCard>
   );

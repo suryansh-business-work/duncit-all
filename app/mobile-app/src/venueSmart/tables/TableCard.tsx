@@ -22,7 +22,7 @@ interface Props {
 /** One table on the floor: its name, seats, area, status and for how long; a tap opens it. */
 export function TableCard({ table, now, cameraSaysOccupied, onOpen }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { muted } = useThemeColors();
+  const { muted, primary } = useThemeColors();
   const status = t(venueTableStatusKey(table.status));
   const since = venueTableTimeInStatus(table.status_changed_at, now);
   const time = t(since.key, { vars: since.vars });
@@ -56,8 +56,8 @@ export function TableCard({ table, now, cameraSaysOccupied, onOpen }: Readonly<P
       </Text>
       {cameraSaysOccupied ? (
         <XStack testID={`table-card-camera-${table.id}`} alignItems="center" gap={4}>
-          <MaterialIcons name="videocam" size={14} color={muted} />
-          <Text fontSize={12} color="$muted">
+          <MaterialIcons name="videocam" size={14} color={primary} />
+          <Text flexShrink={1} fontSize={12} fontWeight="600" color="$primary">
             {t('venueSmartFloor.tables.cameraSays')}
           </Text>
         </XStack>

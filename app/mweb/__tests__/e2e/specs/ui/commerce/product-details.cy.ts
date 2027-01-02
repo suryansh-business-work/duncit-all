@@ -9,7 +9,6 @@ import {
   stockedProduct,
   variantName,
   visitAndWait,
-  waitCartMirrorEmpty,
   type ProductDetail,
 } from '../../../support/ui-apps-3';
 
@@ -17,7 +16,7 @@ import {
  * Product details, live (scenario map › Product details).
  *
  * /product/:productId reads `publicInventoryProduct` and `podsForProduct`
- * (ProductDetailPage): the first variant is selected, a variant pill swaps the
+ * (ProductDetailPage): the first variant is selected, a variant chip swaps the
  * price, and the buy bar adds from the cheapest live pod that stocks the
  * product, never past that pod's stock. The cart is this browser's
  * localStorage — nothing is bought. Products are read from the shop's own
@@ -52,13 +51,16 @@ describe('Product details', () => {
       cy.byTestId('product-detail-screen').should('be.visible');
       cy.byTestId('product-detail-name').should('have.text', detail.product_name);
       cy.byTestId('product-detail-price').should('have.text', shownPrice(detail, 0));
-      cy.byTestId('product-buy-bar-price').should('have.text', shownPrice(detail, 0));
-      cy.byTestId('product-detail-add').should('be.enabled');
+      cy.byTestId('product-add-to-cart')
+        .should('be.enabled')
+        .and('have.text', `Add to cart · ${shownPrice(detail, 0)}`);
       cy.byTestId('product-detail-no-pod').should('not.exist');
       if (detail.brand_name) {
-        cy.byTestId('product-detail-brand').should('have.text', `by ${detail.brand_name}`);
+        cy.byTestId('product-detail-brand-name').should('have.text', detail.brand_name);
+        cy.byTestId('product-fact-seller').should('contain.text', `Sold by ${detail.brand_name}`);
       } else {
-        cy.byTestId('product-detail-brand').should('not.exist');
+        cy.byTestId('product-detail-brand-name').should('not.exist');
+        cy.byTestId('product-fact-seller').should('not.exist');
       }
     });
   });
@@ -80,22 +82,18 @@ describe('Product details', () => {
     );
   });
 
-  it('PD-03 the buy bar adds one, steps up and down, and removes the line', () => {
+  it('PD-03 the buy bar steps the quantity up and down, then adds that many to the cart', () => {
     stockedProduct(2).then(({ detail }) => {
       openProduct(detail.id);
-      cy.byTestId('product-detail-add').click();
-      cy.byTestId('product-detail-qty').should('have.text', '1');
-      cy.byTestId('product-detail-inc').should('be.enabled').click();
-      cy.byTestId('product-detail-qty').should('have.text', '2');
-      cy.byTestId('product-detail-dec').click();
-      cy.byTestId('product-detail-qty').should('have.text', '1');
-      // At one, the minus is the bin: the line leaves the cart and the "+" comes back.
-      cy.interceptOperation('SyncMyProductCart');
-      cy.byTestId('product-detail-dec').click();
-      cy.byTestId('product-detail-qty').should('not.exist');
-      cy.byTestId('product-detail-add').should('be.enabled');
-      // The emptied cart reaches the server's mirror at once (useCartServerSync).
-      waitCartMirrorEmpty();
+      cy.byTestId('product-qty').should('have.text', '1');
+      cy.byTestId('product-qty-less').should('be.disabled');
+      cy.byTestId('product-qty-more').should('be.enabled').click();
+      cy.byTestId('product-qty').should('have.text', '2');
+      cy.byTestId('product-qty-less').click();
+      cy.byTestId('product-qty').should('have.text', '1');
+      cy.byTestId('product-add-to-cart').click();
+      cy.byTestId('product-detail-cart').should('have.attr', 'aria-label', 'Open cart, 1 items');
+      clearCart();
     });
   });
 
@@ -107,13 +105,11 @@ describe('Product details', () => {
       `product whose cheapest pod holds between 2 and ${MAX_STEPS} units`,
     ).then(({ detail, pod }) => {
       openProduct(detail.id);
-      cy.byTestId('product-detail-add').click();
       for (let quantity = 2; quantity <= pod.available_count; quantity += 1) {
-        cy.byTestId('product-detail-inc').click();
-        cy.byTestId('product-detail-qty').should('have.text', String(quantity));
+        cy.byTestId('product-qty-more').click();
+        cy.byTestId('product-qty').should('have.text', String(quantity));
       }
-      cy.byTestId('product-detail-inc').should('be.disabled');
-      clearCart();
+      cy.byTestId('product-qty-more').should('be.disabled');
     });
   });
 

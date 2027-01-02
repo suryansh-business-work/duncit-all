@@ -70,7 +70,7 @@ function SuperCategorySection({ group, tileWidth, tint, onSelect }: Readonly<Gro
   const { superCategory, categories } = group;
   const testID = `search-cat-group-${superCategory.id}`;
   return (
-    <YStack gap={10} testID={testID}>
+    <YStack gap={8} testID={testID}>
       <XStack alignItems="center" gap={8}>
         {superCategory.icon ? (
           <CategoryMark testID={testID} icon={superCategory.icon} size={18} tint={tint} />

@@ -1,6 +1,7 @@
 import { Text, XStack, YStack } from 'tamagui';
 import { placeChargesTotal, type PodPlaceCharge } from '@duncit/utils';
 
+import { spacing } from '@duncit/auth-tokens';
 import { PlaceChargeTag } from '@/components/details/PlaceChargeTag';
 import { formatMoney } from '@/utils/checkout-math';
 
@@ -41,8 +42,8 @@ export function VenueChargesList({ charges, currency, totalLabel }: Readonly<Pro
         </XStack>
       ))}
       <YStack height={1} backgroundColor="$borderColor" marginVertical={2} />
-      <XStack justifyContent="space-between">
-        <Text fontSize={13} fontWeight="700" color="$color">
+      <XStack gap={spacing.sm} justifyContent="space-between">
+        <Text flexShrink={1} fontSize={13} fontWeight="700" color="$color">
           {totalLabel}
         </Text>
         <Text testID="venue-charges-total" fontSize={13} fontWeight="700" color="$color">

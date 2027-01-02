@@ -36,7 +36,7 @@ export function VenueChatEditForm({ text, busy, error, onClose, onSave }: Readon
   const save = handleSubmit((values) => onSave(values.text.trim()));
 
   const footer = (
-    <XStack gap={10}>
+    <XStack gap={8}>
       <YStack flex={1}>
         <DuncitButton
           testID="venue-chat-edit-cancel"

@@ -1,21 +1,32 @@
+import { Types } from 'mongoose';
 import { commissionOverride } from '@modules/finance/finance/commissionOverride';
 import { InventoryProductModel } from '@modules/venues/inventory/inventory.model';
 import { EcommBrandModel } from '@modules/venues/ecommBrand/ecommBrand.model';
 import { ProductOrderModel } from '@modules/commerce/productOrder/productOrder.model';
+import { PodShopReturnModel } from '@modules/commerce/podShopReturn/podShopReturn.model';
 import { UserModel } from '@modules/access/user/user.model';
 import { sendEmail } from '@services/email/email.service';
 import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
 import { generateProductInvoicePdf, type ProductInvoiceLine } from '@services/payout/product-invoice.pdf';
 import { nextInvoiceNumber } from './finance.model';
-import { logs } from '@observability/log';
+import { commissionChargeOf } from './commissionInvoice.service';
 import { appDate } from '@utils/app-time';
-import { round2 } from '@utils/money';
+import { round2, toPaise } from '@utils/money';
 
 const clampPct = (n: number) => Math.min(100, Math.max(0, Number(n) || 0));
 
 export interface SellerBucket {
   name: string;
   lines: ProductInvoiceLine[];
+}
+
+/** What one seller's approved release actually credited to their wallet. */
+export interface SellerPayment {
+  sellerId: string;
+  paid: number;
+  approvalType: 'FULL' | 'PARTIAL';
+  /** Why less than the request was paid; blank on a full approval. */
+  reason: string;
 }
 
 /**
@@ -42,9 +53,10 @@ interface SoldTotals {
 // paid: the pod's product orders carry the exact line items (variant pricing
 // included). The request's own quantity/total_cost is the STOCKED snapshot —
 // billing it paid sellers for units that never sold and went straight back
-// into their own sellable inventory.
+// into their own sellable inventory. A cancelled order and a refunded return
+// went back to the buyer, so neither is a sale.
 async function collectSoldByProduct(podId: any) {
-  const orders = await ProductOrderModel.find({ pod_id: podId }).select('line_items').lean();
+  const orders = await ProductOrderModel.find({ pod_id: podId, cancelled_at: null }).select('line_items').lean();
   const soldByProduct = new Map<string, SoldTotals>();
   for (const order of orders) {
     for (const item of order.line_items ?? []) {
@@ -54,6 +66,15 @@ async function collectSoldByProduct(podId: any) {
       prev.gross += Number(item.gross) || 0;
       soldByProduct.set(key, prev);
     }
+  }
+  const returns = await PodShopReturnModel.find({ order_id: { $in: orders.map((order) => order._id) }, status: 'REFUNDED' })
+    .select('items')
+    .lean();
+  for (const item of returns.flatMap((ret) => ret.items)) {
+    const sold = soldByProduct.get(String(item.product_id));
+    if (!sold) continue;
+    sold.qty -= item.qty;
+    sold.gross -= item.unit_cost * item.qty;
   }
   return soldByProduct;
 }
@@ -99,7 +120,10 @@ function buildSellerBuckets(
   return bySeller;
 }
 
-async function sendSellerInvoice(sellerId: string, bucket: SellerBucket, pod: any, fs: any, tmpl: any, cur: string) {
+async function sendSellerInvoice(payment: SellerPayment, bucket: SellerBucket, pod: any, fs: any) {
+  const { sellerId } = payment;
+  const tmpl = fs.invoice_templates.product;
+  const cur = fs.currency_symbol;
   // The phone fields are selected because this seller now also gets a
   // WhatsApp: the funnel reads the number off this document, so a narrower
   // projection skips every send silently.
@@ -110,6 +134,20 @@ async function sendSellerInvoice(sellerId: string, bucket: SellerBucket, pod: an
   if (!email) return;
   const name = [seller?.profile?.first_name, seller?.profile?.last_name].filter(Boolean).join(' ').trim() || bucket.name;
   const { gross_total, commission_total, net_total } = sellerTotals(bucket);
+  // GST charged on top of the commission comes out of this payout too, when it is approved.
+  const charge = await commissionChargeOf(
+    {
+      pod_id: pod._id,
+      host_user_id: new Types.ObjectId(sellerId),
+      beneficiary_name: name,
+      amount_requested: net_total,
+      sale_gross_amount: gross_total,
+      sale_commission_amount: commission_total,
+    },
+    fs
+  );
+  const commission_gst = (charge?.onTop ?? 0) / 100;
+  const payable = (toPaise(net_total) - toPaise(commission_gst)) / 100;
   const invoice_no = await nextInvoiceNumber();
   // One instant for both the PDF and the WhatsApp, so the seller cannot read
   // two different invoice dates for the same payout.
@@ -128,7 +166,8 @@ async function sendSellerInvoice(sellerId: string, bucket: SellerBucket, pod: an
     items: bucket.lines,
     gross_total,
     commission_total,
-    net_total,
+    commission_gst,
+    net_total: payable,
     invoice_logo_url: fs.invoice_logo_url,
     invoice_terms: tmpl.terms,
     invoice_footer_note: tmpl.footer,
@@ -143,13 +182,13 @@ async function sendSellerInvoice(sellerId: string, bucket: SellerBucket, pod: an
       pod_title: pod.pod_title,
       statement_type: 'product invoice',
       venue_bill: `${cur}${gross_total.toFixed(2)}`,
-      gst_amount: `${cur}0.00`,
+      gst_amount: `${cur}${commission_gst.toFixed(2)}`,
       duncit_label: 'Duncit Commission',
       duncit_amount: `${cur}${commission_total.toFixed(2)}`,
       payout_label: 'Your Payout',
-      payout_amount: `${cur}${net_total.toFixed(2)}`,
-      approval_type: 'FULL',
-      reason: tmpl.note ?? '',
+      payout_amount: `${cur}${payment.paid.toFixed(2)}`,
+      approval_type: payment.approvalType,
+      reason: payment.reason || (tmpl.note ?? ''),
     },
     attachments: [
       {
@@ -170,7 +209,7 @@ async function sendSellerInvoice(sellerId: string, bucket: SellerBucket, pod: an
       invoice_no,
       appDate(invoice_date),
       // The money template prints the rupee sign itself.
-      net_total.toFixed(2),
+      payment.paid.toFixed(2),
     ],
   });
 }
@@ -205,23 +244,11 @@ export async function computeSellerPayoutsForPod(pod: any, fs: any): Promise<Map
   return buildSellerBuckets(requests, byId, brandPctById, soldByProduct, fs);
 }
 
-/** On pod completion, email each product seller an invoice for their products
- * sold on the pod (gross − Duncit commission = net payout). Best-effort. */
-export async function sendProductInvoicesForPod(pod: any, fs: any) {
-  const bySeller = await computeSellerPayoutsForPod(pod, fs);
-  if (bySeller.size === 0) return;
-
-  const tmpl = fs.invoice_templates.product;
-  const cur = fs.currency_symbol;
-  for (const [sellerId, bucket] of bySeller) {
-    try {
-      await sendSellerInvoice(sellerId, bucket, pod, fs, tmpl, cur);
-    } catch (e) {
-      logs.server.warn('productInvoice', 'sendProductInvoicesForPod', {
-        error: e,
-        msg: 'failed',
-        sellerId,
-      });
-    }
-  }
+/**
+ * One seller's product invoice (gross − Duncit commission = net payout) and the
+ * "payment sent" message, raised once their payout has really been paid.
+ */
+export async function sendSellerPayoutInvoice(pod: any, fs: any, payment: SellerPayment) {
+  const bucket = (await computeSellerPayoutsForPod(pod, fs)).get(payment.sellerId);
+  if (bucket) await sendSellerInvoice(payment, bucket, pod, fs);
 }

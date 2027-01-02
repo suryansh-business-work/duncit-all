@@ -19,14 +19,14 @@ export function DeliverToPill() {
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-label={t('ecommStore.deliverTo.change', { vars: { place } })}
-        sx={{ minWidth: 44, minHeight: 44, maxWidth: '100%', gap: '10px', borderRadius: T.radius.pill, textAlign: 'left', color: T.ink, fontFamily: 'inherit', fontSize: '0.9375rem', '&:hover': { textDecoration: 'underline' } }}
+        sx={{ minWidth: 44, minHeight: 44, maxWidth: '100%', gap: '6px', borderRadius: T.radius.pill, justifyContent: 'center', color: 'inherit', fontFamily: 'inherit', fontSize: '0.8125rem', '&:hover': { textDecoration: 'underline' } }}
       >
         <Badge variant="dot" invisible={pincode !== ''} sx={{ '& .MuiBadge-badge': { bgcolor: T.brand, display: { md: 'none' } } }}>
-          <FmdGoodOutlinedIcon aria-hidden sx={{ fontSize: { xs: '1.5rem', md: '1.375rem' } }} />
+          <FmdGoodOutlinedIcon aria-hidden sx={{ display: 'block', fontSize: { xs: '1.25rem', md: '1rem' } }} />
         </Badge>
         <Typography component="span" noWrap aria-hidden sx={{ font: 'inherit', display: { xs: 'none', md: 'block' } }}>
           {t('ecommStore.deliverTo.caption')}{' '}
-          <Box component="span" sx={{ fontWeight: 600 }}>
+          <Box component="span" sx={{ fontWeight: 700 }}>
             {place}
           </Box>
         </Typography>

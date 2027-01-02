@@ -40,6 +40,7 @@ import { PostDetailScreen } from '@/screens/PostDetailScreen';
 import { PreviousPodsScreen } from '@/screens/PreviousPodsScreen';
 import { PublicProfileScreen } from '@/screens/PublicProfileScreen';
 import { ReferralScreen } from '@/screens/ReferralScreen';
+import { CouponsScreen } from '@/screens/CouponsScreen';
 import { SupportTicketsScreen } from '@/screens/SupportTicketsScreen';
 import { TourGuideScreen } from '@/screens/TourGuideScreen';
 import { VenueDetailsScreen } from '@/screens/VenueDetailsScreen';
@@ -76,6 +77,7 @@ export function renderDiscoveryScreens() {
     <>
       <Stack.Screen name="PodIdeas" component={PodIdeasScreen} />
       <Stack.Screen name="Referral" component={ReferralScreen} />
+      <Stack.Screen name="Coupons" component={CouponsScreen} />
       <Stack.Screen name="DuncitCoin" component={DuncitCoinScreen} />
       <Stack.Screen name="DuncitCoinTransaction" component={DuncitCoinTransactionScreen} />
       <Stack.Screen name="PreviousPods" component={PreviousPodsScreen} />

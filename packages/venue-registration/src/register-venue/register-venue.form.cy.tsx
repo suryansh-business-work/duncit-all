@@ -122,6 +122,7 @@ interface MountOptions {
   failOn?: string;
   /** `venueRegistrationConfig.category_limit`; left out, the config has not said yet. */
   categoryLimit?: number;
+  intro?: string;
 }
 
 const COFFEE = {
@@ -143,7 +144,7 @@ const BADMINTON = {
 /** The stored venue once the server answers its whole category list. */
 const twoCategoryVenue = { ...savedVenue, venue_category: COFFEE, venue_categories: [COFFEE, BADMINTON] };
 
-const mount = ({ venue = null, mode = 'register', failOn, categoryLimit }: MountOptions = {}) => {
+const mount = ({ venue = null, mode = 'register', failOn, categoryLimit, intro }: MountOptions = {}) => {
   const sent: Sent[] = [];
   const onSubmitted = vi.fn();
   const onPersisted = vi.fn().mockResolvedValue(undefined);
@@ -161,6 +162,7 @@ const mount = ({ venue = null, mode = 'register', failOn, categoryLimit }: Mount
               mode={mode}
               onPersisted={onPersisted}
               onSubmitted={onSubmitted}
+              intro={intro}
             />
           </MemoryRouter>
         </LocalizationProvider>
@@ -205,6 +207,25 @@ describe('RegisterVenueForm — navigation', () => {
 
     expect(await screen.findByRole('button', { name: 'Submit for review' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Save & continue' })).toBeNull();
+    // The answers are gathered in their own card; the other sections sit on the page.
+    expect(within(screen.getByTestId('register-venue-review-card')).getByText('Cafe Mocha')).toBeTruthy();
+  });
+});
+
+describe('RegisterVenueForm — intro line', () => {
+  it('draws the line it is given under the section tabs, above the fields', () => {
+    mount({ intro: 'Complete each section.' });
+
+    const line = screen.getByTestId('register-venue-intro');
+    expect(line.textContent).toBe('Complete each section.');
+    const below = Node.DOCUMENT_POSITION_FOLLOWING;
+    expect(screen.getByRole('tablist').compareDocumentPosition(line) & below).toBeTruthy();
+    expect(line.compareDocumentPosition(screen.getByLabelText(/Venue name/)) & below).toBeTruthy();
+  });
+
+  it('draws no line when given none', () => {
+    mount();
+    expect(screen.queryByTestId('register-venue-intro')).toBeNull();
   });
 });
 

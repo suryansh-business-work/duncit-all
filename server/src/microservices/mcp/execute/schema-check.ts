@@ -7,7 +7,8 @@ import { META_PARAMS } from '../mcp.constants';
  * before anything runs — the checks a console form makes before its Save
  * button works:
  *
- *   • a required field is present and not blank ("   " is not a name),
+ *   • a required field is present and not blank ("   " is not a name) — unless
+ *     its schema says `minLength: 0`, where an empty value is what clears it,
  *   • every value has its declared type, enum member, length and range,
  *   • nested inputs carry no field their type does not declare,
  *   • on a tool that writes, a field named for a format (email, phone, IFSC,
@@ -134,7 +135,7 @@ function checkObject(
     const field = value[key];
     if (field === undefined || field === null) {
       add(walk, fieldPath, 'missing', `${fieldPath} is required.`);
-    } else if (walk.writes && isBlank(field)) {
+    } else if (walk.writes && isBlank(field) && properties[key]?.minLength !== 0) {
       add(walk, fieldPath, 'blank', `${fieldPath} is required and cannot be blank.`);
       reported.add(key);
     }

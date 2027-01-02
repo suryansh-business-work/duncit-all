@@ -14,7 +14,7 @@ interface Props {
 function FieldInfoBody({ field, readers, readersAreField }: Readonly<{ field: EnvFieldDef; readers: string[]; readersAreField: boolean }>) {
   const { t } = useTranslation();
   return (
-    <Stack spacing={0.75} sx={{ py: 0.5 }}>
+    <Stack spacing={1} sx={{ py: 0.5 }}>
       {field.description ? <Typography variant="body2">{field.description}</Typography> : null}
       {field.envKey ? (
         <Typography variant="caption">

@@ -24,7 +24,7 @@ export default function FoodRecentFeedback({ feedback }: Readonly<Props>) {
         ) : (
           <Stack component="ul" spacing={1.5} divider={<Divider flexItem component="li" aria-hidden />} sx={{ listStyle: 'none', m: 0, p: 0 }}>
             {feedback.map((row) => (
-              <Stack key={row.order_no} component="li" spacing={0.75}>
+              <Stack key={row.order_no} component="li" spacing={1}>
                 <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', justifyContent: 'space-between' }}>
                   <Typography variant="body2" sx={{ fontWeight: 700, overflowWrap: 'anywhere' }}>
                     {foodFeedbackByLine(t, row)}

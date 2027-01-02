@@ -67,6 +67,19 @@ describe('Host StatusSection', () => {
     expect(form().getValues('venue_requests_limit_override')).toBe('4');
   });
 
+  it.each([
+    [true, false],
+    [false, true],
+  ])('offers the own-venue commission to a governing admin only (canGovern %s)', (canGovern, disabled) => {
+    const { form } = renderStatus(canGovern);
+    const own = screen.getByTestId('host-editor-own-commission').querySelector('input') as HTMLInputElement;
+    expect(own.disabled).toBe(disabled);
+    if (canGovern) {
+      fireEvent.change(own, { target: { value: '18' } });
+      expect(form().getValues('own_venue_commission_pct')).toBe('18');
+    }
+  });
+
   it('shows a console-role editor the commission and limit but will not let them move it', () => {
     renderStatus(false, { host_commission_pct: 15, venue_requests_limit_override: '6' });
     const commission = screen.getByRole('spinbutton', { name: /Commission/ });

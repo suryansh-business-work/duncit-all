@@ -1,4 +1,5 @@
 import { notificationService } from './notification.service';
+import { registerLiveActivity } from './push.liveActivity';
 import type { GraphQLContext } from '@context';
 import { requireAuth, requireRole } from '@middleware/rbac';
 import { deviceOf } from '@modules/crm/marketing/campaigns/app/app.viewer';
@@ -150,12 +151,33 @@ export const notificationResolvers = {
       const u = requireAuth(ctx);
       return notificationService.deletePushSubscription(u.id, args.endpoint);
     },
-    saveExpoPushToken: async (_p: unknown, args: { token: string; platform?: string | null }, ctx: GraphQLContext) => {
+    saveExpoPushToken: async (
+      _p: unknown,
+      args: {
+        token: string;
+        platform?: string | null;
+        countdown?: boolean | null;
+        deviceToken?: string | null;
+        liveStartToken?: string | null;
+      },
+      ctx: GraphQLContext
+    ) => {
       const u = requireAuth(ctx);
       // Which app the token is for, from the build's own headers: a push about one app never lands in another.
       const install = await installIdentity(ctx.req);
-      return notificationService.saveExpoPushToken(u.id, args.token, args.platform ?? null, install?.app ?? null);
+      return notificationService.saveExpoPushToken(
+        u.id,
+        args.token,
+        args.platform ?? null,
+        install?.app ?? null,
+        args.countdown ?? false,
+        args.deviceToken ?? null,
+        args.liveStartToken ?? null
+      );
     },
+    // No sign-in: a phone woken by a push has only the ticket that push carried.
+    registerLiveActivity: async (_p: unknown, args: { ticket: string; activityToken: string }) =>
+      registerLiveActivity(args.ticket, args.activityToken),
     deleteExpoPushToken: async (_p: unknown, args: { token: string }, ctx: GraphQLContext) => {
       const u = requireAuth(ctx);
       return notificationService.deleteExpoPushToken(u.id, args.token);

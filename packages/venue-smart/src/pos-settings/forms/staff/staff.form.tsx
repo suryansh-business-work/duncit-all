@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
@@ -13,10 +13,12 @@ interface Props {
   staff: PosStaff | null;
   onSubmit: (values: StaffValues) => Promise<void>;
   onCancel: () => void;
+  /** More things to do with this person, drawn above the buttons. */
+  extra?: ReactNode;
 }
 
 /** Add or change a staff member. Their PIN is set on its own, never here. */
-export default function StaffForm({ staff, onSubmit, onCancel }: Readonly<Props>) {
+export default function StaffForm({ staff, onSubmit, onCancel, extra }: Readonly<Props>) {
   const { t } = useVenueSmartCopy();
   const schema = useMemo(() => makeStaffSchema(t), [t]);
   const { control, handleSubmit, formState } = useForm<StaffValues>({ resolver: zodResolver(schema), defaultValues: staffDefaults(staff) });
@@ -26,6 +28,7 @@ export default function StaffForm({ staff, onSubmit, onCancel }: Readonly<Props>
       <RhfTextField control={control} name="name" label={t('venueSmartWebPos.settings.staff.name')} slotProps={{ htmlInput: { maxLength: STAFF_NAME_MAX } }} />
       <RhfSelect control={control} name="role" label={t('venueSmartWebPos.settings.staff.role')} options={roles} />
       {staff ? <RhfSwitch control={control} name="active" label={t('venueSmartWebPos.settings.staff.activeLabel')} /> : null}
+      {extra}
       <FormButtons submitLabel={t('venueSmartWebPos.common.save')} busy={formState.isSubmitting} onCancel={onCancel} testId="staff" />
     </Stack>
   );

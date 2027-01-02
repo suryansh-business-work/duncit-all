@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { Text, YStack } from 'tamagui';
+import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { brandStepLabels, brandStepProblems } from '@duncit/forms/schemas';
 import { BRAND_WIZARD_STEPS, type BrandWizardStepKey } from '@duncit/utils';
 
 import { DeskNotice } from '@/components/brand-studio/DeskNotice';
+import { DuncitDialog } from '@/components/DuncitDialog';
+import { PinnedActions } from '@/components/PinnedActions';
 import { useScrollTopOnChange } from '@/components/ScreenScroll';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import { EcommBrandStatus } from '@/generated/graphql/graphql';
 import type { BrandWizardRecord, WizardBrand } from '@/hooks/useBrandWizard';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -13,6 +15,7 @@ import { fireAndForget } from '@/utils/fire-and-forget';
 import { BrandDangerZone } from './BrandDangerZone';
 import { useBrandWizardForm } from './useBrandWizardForm';
 import { WizardActions } from './WizardActions';
+import { WizardProgressCard } from './WizardProgressCard';
 import { WizardStatus } from './WizardStatus';
 import { WizardStepBody } from './WizardStepBody';
 import { WizardStepList } from './WizardStepList';
@@ -26,6 +29,8 @@ const REVIEW_STEPS = new Set(
 );
 
 interface Props extends BrandWizardRecord {
+  /** The screen's title, which heads the sheet of steps too. */
+  title: string;
   /** The step a link asked for; the brand's next unfinished one otherwise. */
   openOn: string | undefined;
   onSaved: (brand: WizardBrand) => void;
@@ -36,8 +41,8 @@ interface Props extends BrandWizardRecord {
 }
 
 /**
- * The brand wizard: the open step on top, then every step with where it
- * stands. Web twin: BrandWizardPage in `@duncit/brand-studio`.
+ * The brand wizard: the open step under a progress card, every step in a
+ * sheet. Web twin: mWeb's brand-wizard-page over `@duncit/brand-studio`.
  */
 export function BrandWizardForm(props: Readonly<Props>) {
   const { brand, openOn, onChanged } = props;
@@ -49,6 +54,7 @@ export function BrandWizardForm(props: Readonly<Props>) {
     requested >= 0 ? requested : (brand?.completion?.next_step ?? 0),
   );
   useScrollTopOnChange(active);
+  const [sheetOpen, setSheetOpen] = useState(false);
 
   const { key } = BRAND_WIZARD_STEPS[active]!;
   const locked =
@@ -63,6 +69,10 @@ export function BrandWizardForm(props: Readonly<Props>) {
     state.say(null);
     setActive(index);
   };
+  const labels = brandStepLabels(t);
+  const messages = BRAND_WIZARD_STEPS.flatMap((step) =>
+    problems[step.key].map((message) => `${labels[step.key]}: ${message}`),
+  );
   const goNext = async () => {
     if (locked || (await state.next(key))) setActive(active + 1);
   };
@@ -71,12 +81,15 @@ export function BrandWizardForm(props: Readonly<Props>) {
   };
 
   return (
-    <YStack gap={16}>
-      <WizardStatus brand={brand} percent={state.percent} busy={busy} onWithdraw={state.withdraw} />
-      <SurfaceCard gap={18} testID={`brand-wizard-panel-${key}`}>
-        <Text role="heading" fontSize={18} fontWeight="700" color="$color">
-          {active + 1}. {brandStepLabels(t)[key]}
-        </Text>
+    <YStack gap={spacing.lg}>
+      <WizardStatus brand={brand} busy={busy} onWithdraw={state.withdraw} />
+      <WizardProgressCard
+        title={`${active + 1}. ${labels[key]}`}
+        percent={state.percent}
+        messages={messages}
+        onOpen={() => setSheetOpen(true)}
+      />
+      <YStack gap={spacing.fieldField} testID={`brand-wizard-panel-${key}`}>
         <WizardStepBody
           step={key}
           brand={brand}
@@ -86,25 +99,40 @@ export function BrandWizardForm(props: Readonly<Props>) {
           onChanged={onChanged}
         />
         <DeskNotice notice={state.notice} testID="brand-wizard-notice" />
-        <WizardActions
-          index={active}
+        <PinnedActions testID="brand-wizard-footer">
+          <WizardActions
+            index={active}
+            locked={locked}
+            busy={busy}
+            canSubmit={states.every((step) => !REVIEW_STEPS.has(step.key) || step.complete)}
+            onBack={() => open(active - 1)}
+            onSaveDraft={() => fireAndForget(state.saveDraft())}
+            onNext={() => fireAndForget(goNext())}
+            onSubmit={() => fireAndForget(submit())}
+            onFinish={() => props.onFinish(brand?.id)}
+          />
+        </PinnedActions>
+      </YStack>
+      <DuncitDialog
+        open={sheetOpen}
+        onClose={() => setSheetOpen(false)}
+        testID="brand-wizard-step-sheet"
+        title={props.title}
+        subtitle={t('partners.brandWizard.intro')}
+        closeLabel={t('shell.common.close')}
+        variant="sheet"
+      >
+        <WizardStepList
+          active={active}
+          states={states}
+          problems={problems}
           locked={locked}
-          busy={busy}
-          canSubmit={states.every((step) => !REVIEW_STEPS.has(step.key) || step.complete)}
-          onBack={() => open(active - 1)}
-          onSaveDraft={() => fireAndForget(state.saveDraft())}
-          onNext={() => fireAndForget(goNext())}
-          onSubmit={() => fireAndForget(submit())}
-          onFinish={() => props.onFinish(brand?.id)}
+          onOpen={(index) => {
+            setSheetOpen(false);
+            open(index);
+          }}
         />
-      </SurfaceCard>
-      <WizardStepList
-        active={active}
-        states={states}
-        problems={problems}
-        locked={locked}
-        onOpen={open}
-      />
+      </DuncitDialog>
       {brand ? (
         <BrandDangerZone
           brand={brand}

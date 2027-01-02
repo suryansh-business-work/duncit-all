@@ -3,10 +3,11 @@ import { Alert, Skeleton, Stack } from '@mui/material';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutlineRounded';
 import { DuncitButton } from '@duncit/buttons';
 import EmptyState from '../../components/EmptyState';
-import SectionHeader from '../../components/SectionHeader';
+import GroupLabel from '../../components/GroupLabel';
 import { useTranslation } from '../../i18n/useTranslation';
 import FoodOrderRow from './FoodOrderRow';
 import type { useMyFoodOrders } from './useMyFoodOrders';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface Props {
   title: string;
@@ -41,7 +42,7 @@ export default function FoodOrdersSection({ title, emptyTitle, emptyIcon, orders
     body = <EmptyState testId={`${testId}-empty`} icon={emptyIcon} title={emptyTitle} />;
   } else {
     body = (
-      <Stack component="ul" spacing={1.25} sx={{ listStyle: 'none', m: 0, p: 0 }} data-testid={`${testId}-list`}>
+      <Stack component="ul" spacing={1.5} sx={{ listStyle: 'none', m: 0, p: 0, ...RISE_CHILDREN_SX }} data-testid={`${testId}-list`}>
         {orders.rows.map((order) => (
           <FoodOrderRow key={order.id} order={order} keys={orders.keys} />
         ))}
@@ -51,7 +52,7 @@ export default function FoodOrdersSection({ title, emptyTitle, emptyIcon, orders
 
   return (
     <Stack component="section" spacing={1.5} aria-label={title} data-testid={testId}>
-      <SectionHeader testId={`${testId}-header`} title={title} />
+      <GroupLabel testId={`${testId}-header`} title={title} />
       {body}
       {orders.moreFailed && (
         <Alert severity="error" data-testid={`${testId}-more-failed`}>

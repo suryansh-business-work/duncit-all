@@ -8,6 +8,7 @@ import {
   deductionSettingsLoadingMock,
   deductionSettingsMock,
   gstRegistrationMock,
+  makeDeductionSettings,
   nullDeductionSettings,
   updateDeductionsMock,
   updatePricingDefaultsMock,
@@ -148,5 +149,60 @@ describe('Default Deductions › Venue offer pricing', () => {
     await screen.findByText('Default Deductions');
     expect(card().getByText('Could not load the pricing settings. Please try again.')).toBeInTheDocument();
     expect(card().queryByRole('switch', { name: GST })).not.toBeInTheDocument();
+  });
+});
+
+describe('Default Deductions › Own venue commission', () => {
+  const card = () => within(screen.getByTestId('own-venue-commission-card'));
+  const offer = () => card().getByRole<HTMLInputElement>('switch');
+  const slider = () => card().getByRole<HTMLInputElement>('slider');
+  const warning = () => card().queryByRole('alert');
+
+  const open = async (stored: number | null) => {
+    const saved: Record<string, unknown>[] = [];
+    const update = updateDeductionsMock();
+    update.request.variables = (variables: Record<string, unknown>) => {
+      saved.push(variables);
+      return true;
+    };
+    renderWithProviders(<DefaultDeductionsPage />, {
+      mocks: [
+        gstRegistrationMock(),
+        deductionSettingsMock(makeDeductionSettings({ default_own_venue_commission_pct: stored })),
+        update,
+      ],
+    });
+    await screen.findByText('Default Deductions');
+    await waitFor(() => expect(offer().checked).toBe(stored !== null));
+    return saved;
+  };
+
+  const save = async (saved: Record<string, unknown>[]) => {
+    fireEvent.click(screen.getByRole('button', { name: /save deductions/i }));
+    await waitFor(() => expect(saved).toHaveLength(1));
+    return (saved[0].input as { default_own_venue_commission_pct: number | null }).default_own_venue_commission_pct;
+  };
+
+  it('is off until Finance offers own-venue pods, and starts at the Duncit venue rate with a warning', async () => {
+    const saved = await open(null);
+    expect(card().queryByRole('slider')).not.toBeInTheDocument();
+
+    fireEvent.click(offer());
+    expect(slider().value).toBe('10');
+    expect(warning()).toBeInTheDocument();
+
+    fireEvent.change(slider(), { target: { value: '18' } });
+    expect(warning()).not.toBeInTheDocument();
+    expect(await save(saved)).toBe(18);
+  });
+
+  it('saves null when a configured rate is switched off', async () => {
+    const saved = await open(18);
+    expect(slider().value).toBe('18');
+    expect(warning()).not.toBeInTheDocument();
+
+    fireEvent.click(offer());
+    expect(card().queryByRole('slider')).not.toBeInTheDocument();
+    expect(await save(saved)).toBeNull();
   });
 });

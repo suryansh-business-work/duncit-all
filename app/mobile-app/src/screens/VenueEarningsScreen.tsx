@@ -1,10 +1,10 @@
-import { Fragment } from 'react';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { SectionHeader } from '@/components/SectionHeader';
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
-import { RowDivider } from '@/components/club-admin/NavRow';
+import { RowGroup } from '@/components/host-manage/RowGroup';
 import { EarningsSummaryTiles } from '@/components/earnings/EarningsSummaryTiles';
 import { useVenueEarnings, type VenuePayout } from '@/hooks/useVenueEarnings';
 import { formatDate } from '@/utils/date-format';
@@ -45,13 +45,13 @@ function PayoutRow({ payout, symbol }: Readonly<{ payout: VenuePayout; symbol: s
   const payable =
     payout.approved_amount ?? payout.breakdown?.payout_amount ?? payout.amount_requested;
   return (
-    <YStack gap={6} paddingHorizontal={16} paddingVertical={14}>
+    <YStack gap={spacing.sm} paddingHorizontal={16} paddingVertical={spacing.md}>
       <XStack alignItems="center" gap={8}>
         <Text flex={1} fontSize={15} fontWeight="600" color="$color" numberOfLines={1}>
           {payout.pod_title}
         </Text>
         <XStack
-          paddingHorizontal={10}
+          paddingHorizontal={spacing.sm}
           paddingVertical={4}
           borderRadius={999}
           backgroundColor={STATUS_TONE[payout.status] ?? '$muted'}
@@ -90,7 +90,12 @@ export function VenueEarningsScreen() {
   return (
     <StackScreen header title={t('mweb.venueEarnings.earnings')} testID="venue-earnings-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={24} padding={16} paddingBottom={48}>
+        <YStack
+          gap={spacing.sectionGap}
+          paddingVertical={16}
+          paddingHorizontal={spacing.screen}
+          paddingBottom={48}
+        >
           {isLoading ? (
             <Spinner
               role="progressbar"
@@ -102,20 +107,19 @@ export function VenueEarningsScreen() {
           {summary ? <EarningsSummaryTiles summary={summary} /> : null}
           <YStack gap={12}>
             <SectionHeader title="Payout history" />
-            {showHistory ? (
-              <SurfaceCard padding={0} overflow="hidden">
-                {payouts.length === 0 ? (
-                  <Text testID="venue-earnings-empty" padding={16} fontSize={14} color="$muted">
-                    {t('mweb.venueEarnings.payoutsAppearHereAfterAPod')}
-                  </Text>
-                ) : null}
-                {payouts.map((payout, index) => (
-                  <Fragment key={payout.id}>
-                    {index > 0 ? <RowDivider /> : null}
-                    <PayoutRow payout={payout} symbol={symbol} />
-                  </Fragment>
-                ))}
+            {showHistory && payouts.length === 0 ? (
+              <SurfaceCard>
+                <Text testID="venue-earnings-empty" fontSize={14} color="$muted">
+                  {t('mweb.venueEarnings.payoutsAppearHereAfterAPod')}
+                </Text>
               </SurfaceCard>
+            ) : null}
+            {payouts.length > 0 ? (
+              <RowGroup testID="venue-earnings-payouts" rise>
+                {payouts.map((payout) => (
+                  <PayoutRow key={payout.id} payout={payout} symbol={symbol} />
+                ))}
+              </RowGroup>
             ) : null}
           </YStack>
         </YStack>

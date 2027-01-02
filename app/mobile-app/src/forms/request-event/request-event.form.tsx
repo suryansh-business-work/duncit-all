@@ -59,7 +59,7 @@ export function RequestEventSheet({
         />
       }
     >
-      <YStack gap={14} testID="request-event-form">
+      <YStack gap={12} testID="request-event-form">
         <Text fontSize={14} color="$muted">
           {body}
         </Text>

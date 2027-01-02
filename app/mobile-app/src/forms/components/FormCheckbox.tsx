@@ -39,7 +39,7 @@ export function FormCheckbox<T extends FieldValues>({
         tabIndex={0}
         onPress={() => field.onChange(!checked)}
         alignItems="center"
-        gap={10}
+        gap={8}
         minHeight={44}
         pressStyle={PRESS_STYLE.control}
       >

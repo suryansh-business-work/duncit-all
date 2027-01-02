@@ -1,9 +1,12 @@
 import { useState } from 'react';
-import { YStack } from 'tamagui';
-import { publicPageTiles, type PublicPageInsights } from '@duncit/utils';
+import { Modal } from 'react-native';
+import { ScrollView } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
+import { publicPageSummary, type PublicPageInsights } from '@duncit/utils';
 
-import { DuncitDialog } from '@/components/DuncitDialog';
 import { ActionRow } from '@/components/host-manage/ActionRow';
+import { ModalThemeScope } from '@/components/ModalThemeScope';
+import { StackScreen } from '@/components/StackScreen';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PublicPageStatsPanel } from './PublicPageStatsPanel';
@@ -15,21 +18,15 @@ interface Props {
   refreshing: boolean;
 }
 
-/** The two numbers the row shows before it is opened. */
-const SUMMARY_KEYS = ['clicks', 'paid'];
-
 /**
- * "Page tracking" as one row: the numbers open in their own sheet. mWeb twin:
- * @duncit/public-page PageTrackingRow (same testIDs).
+ * "Page tracking" as one row: the numbers open on their own full screen. mWeb
+ * twin: @duncit/public-page PageTrackingRow (same testIDs).
  */
 export function PageTrackingRow({ insights, days, onDaysChange, refreshing }: Readonly<Props>) {
   const { t } = useTranslation();
   const { accent } = useThemeColors();
   const [open, setOpen] = useState(false);
-  const summary = publicPageTiles(insights)
-    .filter((tile) => SUMMARY_KEYS.includes(tile.key))
-    .map((tile) => `${t(tile.labelKey)} ${tile.value}`)
-    .join(' · ');
+  const close = () => setOpen(false);
 
   return (
     <>
@@ -37,26 +34,28 @@ export function PageTrackingRow({ insights, days, onDaysChange, refreshing }: Re
         testID="public-page-tracking"
         icon="insights"
         label={t('publicPage.stats.title')}
-        detail={summary}
+        detail={t('publicPage.stats.summary', { vars: publicPageSummary(insights) })}
         tint={accent}
         onPress={() => setOpen(true)}
       />
-      <DuncitDialog
-        testID="public-page-tracking-sheet"
-        open={open}
-        onClose={() => setOpen(false)}
-        closeLabel={t('mweb.common.close')}
-        title={t('publicPage.stats.title')}
-      >
-        <YStack padding={16}>
-          <PublicPageStatsPanel
-            insights={insights}
-            days={days}
-            onDaysChange={onDaysChange}
-            refreshing={refreshing}
-          />
-        </YStack>
-      </DuncitDialog>
+      <Modal visible={open} animationType="slide" onRequestClose={close}>
+        <ModalThemeScope>
+          <StackScreen
+            title={t('publicPage.stats.title')}
+            testID="public-page-tracking-sheet"
+            onBack={close}
+          >
+            <ScrollView contentContainerStyle={{ padding: spacing.screen, paddingTop: 8 }}>
+              <PublicPageStatsPanel
+                insights={insights}
+                days={days}
+                onDaysChange={onDaysChange}
+                refreshing={refreshing}
+              />
+            </ScrollView>
+          </StackScreen>
+        </ModalThemeScope>
+      </Modal>
     </>
   );
 }

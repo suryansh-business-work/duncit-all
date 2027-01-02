@@ -1,9 +1,11 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { XStack } from 'tamagui';
 
+import { spacing } from '@duncit/auth-tokens';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   /** Show the resolve action (ticket is OPEN/PENDING). */
@@ -25,13 +27,14 @@ interface IconButtonProps {
 function IconButton({ testID, label, icon, color, onPress }: Readonly<IconButtonProps>) {
   return (
     <XStack
+      hitSlop={hitSlopFor(32)}
       pressStyle={PRESS_STYLE.surface}
       testID={testID}
       role="button"
       tabIndex={0}
       aria-label={label}
       onPress={onPress}
-      padding={6}
+      padding={spacing.sm}
     >
       <MaterialIcons name={icon} size={20} color={color} />
     </XStack>
@@ -49,7 +52,7 @@ export function TicketHeaderActions({
   const { t } = useTranslation();
   const { color: ink } = useThemeColors();
   return (
-    <XStack gap={6} alignItems="center">
+    <XStack gap={spacing.sm} alignItems="center">
       {canResolve ? (
         <IconButton
           testID="ticket-action-resolve"

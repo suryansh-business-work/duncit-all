@@ -16,11 +16,11 @@ export default function ChipGroup({ id, label, hint, error, options, value, disa
   const toggle = (key: string) => onChange(value.includes(key) ? value.filter((k) => k !== key) : [...value, key]);
   const help = error ?? hint;
   return (
-    <Stack sx={{ gap: 0.75 }}>
+    <Stack sx={{ gap: 1 }}>
       <Typography id={id} variant="subtitle2" sx={{ color: 'text.secondary' }}>
         {label}
       </Typography>
-      <Stack direction="row" role="group" aria-labelledby={id} aria-describedby={help ? `${id}-help` : undefined} sx={{ flexWrap: 'wrap', gap: 0.75 }}>
+      <Stack direction="row" role="group" aria-labelledby={id} aria-describedby={help ? `${id}-help` : undefined} sx={{ flexWrap: 'wrap', gap: 1 }}>
         {options.map((option) => {
           const on = value.includes(option.key);
           return <Chip key={option.key} label={option.label} color={on ? 'primary' : 'default'} aria-pressed={on} disabled={disabled} onClick={() => toggle(option.key)} />;

@@ -3,9 +3,11 @@ import { AppImage } from '@/components/AppImage';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { AppBackground } from '@/components/AppBackground';
 import { KeyboardScreen } from '@/components/KeyboardScreen';
+import { ScreenFooterProvider } from '@/components/ScreenFooter';
 import { CategoryPhase } from '@/components/survey-onboarding/CategoryPhase';
 import { SurveyPhase } from '@/components/survey-onboarding/SurveyPhase';
 import { HostRequestSuccess } from '@/components/survey-onboarding/HostRequestSuccess';
@@ -15,6 +17,7 @@ import { useGoBack } from '@/hooks/useGoBack';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /** Host applies to host in a new category: category → survey → request submitted. */
 export function HostApplyScreen() {
@@ -45,8 +48,9 @@ export function HostApplyScreen() {
             />
           </XStack>
         ) : null}
-        <XStack alignItems="center" gap={12} paddingHorizontal={16} paddingVertical={8}>
+        <XStack alignItems="center" gap={12} paddingHorizontal={spacing.screen} paddingVertical={8}>
           <XStack
+            hitSlop={hitSlopFor(40)}
             testID="host-apply-back"
             tabIndex={0}
             role="button"
@@ -77,24 +81,27 @@ export function HostApplyScreen() {
           </Text>
         </XStack>
 
-        <KeyboardScreen flush>
-          {flow.phase === 'category' && (
-            <CategoryPhase
-              busy={flow.busy}
-              error={flow.error}
-              onContinue={flow.chooseCategory}
-              disabledIds={flow.takenIds}
-            />
-          )}
-          {flow.phase === 'survey' && flow.survey && (
-            <SurveyPhase
-              survey={flow.survey}
-              answer={flow.answer}
-              busy={flow.busy}
-              error={flow.error}
-              onSubmit={flow.submitSurvey}
-            />
-          )}
+        <KeyboardScreen flush rise>
+          {/* Each step pins its actions under its own scroll. */}
+          <ScreenFooterProvider>
+            {flow.phase === 'category' && (
+              <CategoryPhase
+                busy={flow.busy}
+                error={flow.error}
+                onContinue={flow.chooseCategory}
+                disabledIds={flow.takenIds}
+              />
+            )}
+            {flow.phase === 'survey' && flow.survey && (
+              <SurveyPhase
+                survey={flow.survey}
+                answer={flow.answer}
+                busy={flow.busy}
+                error={flow.error}
+                onSubmit={flow.submitSurvey}
+              />
+            )}
+          </ScreenFooterProvider>
         </KeyboardScreen>
       </SafeAreaView>
     </YStack>

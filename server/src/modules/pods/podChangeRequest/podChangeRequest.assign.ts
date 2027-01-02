@@ -129,6 +129,8 @@ async function replaceVenue(
   pod.location_id = place.location_id;
   pod.zone_name = place.zone_name;
   pod.venue_slot_id = slot._id;
+  // A Duncit venue took it over: it is no longer at the host's own.
+  pod.host_venue = null;
   pod.pod_date_time = slot.start_at;
   pod.pod_end_date_time = slot.end_at ?? null;
   // The venue accepted this pod itself, in its own studio. That acceptance IS

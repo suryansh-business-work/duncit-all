@@ -5,9 +5,11 @@ import {
   type PodFeedbackScores,
 } from '@duncit/utils';
 
+import { PinnedScroll } from '@/components/PinnedScroll';
 import { PodFeedbackFields } from '@/components/support/PodFeedbackFields';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   podTitle: string;
@@ -26,7 +28,8 @@ interface Props {
 }
 
 /** The rating form as a screen — the Tamagui twin of mWeb's PodFeedbackCard
- * (rule 27), for a guest who arrived on the link their host shared. */
+ * (rule 27), for a guest who arrived on the link their host shared. Close and
+ * Submit are pinned, so the card owns the scroll that keeps room for them. */
 export function PodFeedbackCard({
   podTitle,
   rated,
@@ -48,79 +51,89 @@ export function PodFeedbackCard({
   const leaveLabel = saved ? t('mweb.podFeedback.done') : t('mweb.podFeedback.close');
 
   return (
-    <YStack gap={12} padding={16} borderRadius={24} backgroundColor="$surface">
-      <Text fontSize={16} fontWeight="600" color="$color">
-        {t('mweb.podFeedback.title', { vars: { title: podTitle } })}
-      </Text>
-      <Text fontSize={12} color="$muted">
-        {t('mweb.podFeedback.subtitle')}
-      </Text>
-      {rated ? (
-        <Text testID="pod-feedback-already-rated" fontSize={12} color="$accent">
-          {t('mweb.podFeedback.alreadyRated')}
+    <PinnedScroll
+      barTestID="pod-feedback-bar"
+      bar={
+        <>
+          {failed ? (
+            <Text role="alert" testID="pod-feedback-error" fontSize={12} color="$danger">
+              {t('mweb.podFeedback.failed')}
+            </Text>
+          ) : null}
+          {saved ? (
+            <Text testID="pod-feedback-saved" fontSize={12} color="$success">
+              {t('mweb.podFeedback.saved')}
+            </Text>
+          ) : null}
+          <XStack gap={8}>
+            <XStack
+              hitSlop={hitSlopFor(42)}
+              pressStyle={PRESS_STYLE.control}
+              testID="pod-feedback-skip"
+              role="button"
+              tabIndex={0}
+              aria-label={leaveLabel}
+              onPress={onLeave}
+              flex={1}
+              height={42}
+              paddingHorizontal={16}
+              alignItems="center"
+              justifyContent="center"
+              borderRadius={999}
+              borderWidth={1}
+              borderColor="$borderColor"
+            >
+              <Text fontSize={14} fontWeight="600" color="$color">
+                {leaveLabel}
+              </Text>
+            </XStack>
+            <XStack
+              hitSlop={hitSlopFor(42)}
+              pressStyle={PRESS_STYLE.control}
+              testID="pod-feedback-submit"
+              role="button"
+              tabIndex={0}
+              aria-label={submitLabel}
+              aria-disabled={!ready}
+              onPress={ready ? onSubmit : undefined}
+              flex={1}
+              height={42}
+              paddingHorizontal={16}
+              alignItems="center"
+              justifyContent="center"
+              borderRadius={999}
+              backgroundColor="$primary"
+              opacity={ready ? 1 : 0.5}
+            >
+              <Text fontSize={14} fontWeight="600" color="$onPrimary">
+                {saving ? busyLabel : submitLabel}
+              </Text>
+            </XStack>
+          </XStack>
+        </>
+      }
+    >
+      <YStack gap={12} padding={16} borderRadius={24} backgroundColor="$surface">
+        <Text fontSize={16} fontWeight="600" color="$color">
+          {t('mweb.podFeedback.title', { vars: { title: podTitle } })}
         </Text>
-      ) : null}
-
-      <PodFeedbackFields
-        aspects={aspects}
-        scores={scores}
-        onScore={onScore}
-        message={message}
-        onMessage={onMessage}
-      />
-
-      {failed ? (
-        <Text role="alert" testID="pod-feedback-error" fontSize={12} color="$danger">
-          {t('mweb.podFeedback.failed')}
+        <Text fontSize={12} color="$muted">
+          {t('mweb.podFeedback.subtitle')}
         </Text>
-      ) : null}
-      {saved ? (
-        <Text testID="pod-feedback-saved" fontSize={12} color="$success">
-          {t('mweb.podFeedback.saved')}
-        </Text>
-      ) : null}
-
-      <XStack gap={8} justifyContent="flex-end">
-        <XStack
-          pressStyle={PRESS_STYLE.control}
-          testID="pod-feedback-skip"
-          role="button"
-          tabIndex={0}
-          aria-label={leaveLabel}
-          onPress={onLeave}
-          height={42}
-          paddingHorizontal={18}
-          alignItems="center"
-          justifyContent="center"
-          borderRadius={999}
-          borderWidth={1}
-          borderColor="$borderColor"
-        >
-          <Text fontSize={14} fontWeight="600" color="$color">
-            {leaveLabel}
+        {rated ? (
+          <Text testID="pod-feedback-already-rated" fontSize={12} color="$accent">
+            {t('mweb.podFeedback.alreadyRated')}
           </Text>
-        </XStack>
-        <XStack
-          pressStyle={PRESS_STYLE.control}
-          testID="pod-feedback-submit"
-          role="button"
-          tabIndex={0}
-          aria-label={submitLabel}
-          aria-disabled={!ready}
-          onPress={ready ? onSubmit : undefined}
-          height={42}
-          paddingHorizontal={18}
-          alignItems="center"
-          justifyContent="center"
-          borderRadius={999}
-          backgroundColor="$primary"
-          opacity={ready ? 1 : 0.5}
-        >
-          <Text fontSize={14} fontWeight="600" color="$onPrimary">
-            {saving ? busyLabel : submitLabel}
-          </Text>
-        </XStack>
-      </XStack>
-    </YStack>
+        ) : null}
+
+        <PodFeedbackFields
+          aspects={aspects}
+          scores={scores}
+          onScore={onScore}
+          message={message}
+          onMessage={onMessage}
+        />
+      </YStack>
+    </PinnedScroll>
   );
 }

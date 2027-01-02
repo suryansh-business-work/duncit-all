@@ -26,6 +26,7 @@ import { semantic } from '@duncit/auth-tokens';
 
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 const INFO = semantic.info;
 
@@ -71,6 +72,7 @@ export function HostInsightsSection({ pods, currency }: Readonly<Props>) {
         empty={allZero(overTime)}
         action={
           <XStack
+            hitSlop={hitSlopFor(36)}
             testID="insights-filter-open"
             tabIndex={0}
             role="button"

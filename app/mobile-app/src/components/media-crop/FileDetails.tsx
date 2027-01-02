@@ -24,13 +24,13 @@ export function FileDetails({ media }: Readonly<Props>) {
         >
           {media.fileName}
         </Text>
-        <XStack gap={6} flexWrap="wrap">
+        <XStack gap={8} flexWrap="wrap">
           {chips.map((chip) => (
             <XStack
               key={chip}
               alignItems="center"
               height={28}
-              paddingHorizontal={10}
+              paddingHorizontal={8}
               borderRadius={999}
               backgroundColor="$soft"
             >

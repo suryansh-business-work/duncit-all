@@ -6,6 +6,7 @@ import { useBarSlide } from '@/components/BottomNav';
 import { BOTTOM_NAV_BASE_HEIGHT } from '@/hooks/useBottomNavSpace';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 /** The host-only floating Create Pod button — extracted from HomeFeed for the
@@ -19,7 +20,7 @@ export function CreatePodFab({
   const { t } = useTranslation();
   const slide = useBarSlide(BOTTOM_NAV_BASE_HEIGHT);
   return (
-    <Animated.View style={[{ position: 'absolute', right: 16, bottom }, slide.style]}>
+    <Animated.View style={[{ position: 'absolute', right: spacing.screen, bottom }, slide.style]}>
       <XStack
         testID="home-create-pod-fab"
         role="button"

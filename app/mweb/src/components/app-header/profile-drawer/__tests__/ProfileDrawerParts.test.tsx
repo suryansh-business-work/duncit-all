@@ -6,6 +6,7 @@ import MenuRefreshBar from '../MenuRefreshBar';
 import MenuSkeleton from '../MenuSkeleton';
 import MenuRow from '../MenuRow';
 import { fallbackT } from '../../../../i18n/fallback';
+import { isAnimated } from '../../../motion/__tests__/isAnimated';
 
 describe('MenuGroup', () => {
   it('draws a titled card with a hairline between rows only', () => {
@@ -17,6 +18,22 @@ describe('MenuGroup', () => {
     );
     expect(screen.getByTestId('grp-header')).toHaveTextContent('Account');
     expect(screen.getByTestId('grp').querySelectorAll('hr')).toHaveLength(1);
+  });
+
+  it('rises its rows in turn only where the page asks for it', () => {
+    const { rerender } = render(
+      <MenuGroup testId="grp">
+        <div key="a" data-testid="row-a" />
+      </MenuGroup>
+    );
+    expect(isAnimated(screen.getByTestId('row-a'))).toBe(false);
+
+    rerender(
+      <MenuGroup testId="grp" rise>
+        <div key="a" data-testid="row-a" />
+      </MenuGroup>
+    );
+    expect(isAnimated(screen.getByTestId('row-a'))).toBe(true);
   });
 
   it('drops absent children, divider and all, and omits the header without a title', () => {

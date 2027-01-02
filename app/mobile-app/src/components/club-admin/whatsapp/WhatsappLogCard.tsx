@@ -1,18 +1,14 @@
-import { Fragment } from 'react';
-import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 import type { StatusTone } from '@duncit/utils';
 
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
 import { LoadMoreButton } from '@/components/club-admin/LoadMoreButton';
-import { RowDivider } from '@/components/club-admin/NavRow';
 import { ToneChip } from '@/components/club-admin/ToneChip';
 import { useToneColors } from '@/components/club-admin/tone';
 import { useClubWhatsappLog, type ClubWhatsappLogRow } from '@/hooks/useClubWhatsappLog';
 import { useDateFormat } from '@/hooks/useDateFormat';
-import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
-import { WhatsappSection } from './WhatsappSection';
+import { SurfaceCard } from '@/components/SurfaceCard';
 
 /** How a log status reads: delivered is good news, a failure is not, the rest is in between. */
 function statusTone(status: string): StatusTone {
@@ -29,7 +25,7 @@ function LogRow({ row, when }: Readonly<{ row: ClubWhatsappLogRow; when: string 
   const { t } = useTranslation();
   const tones = useToneColors();
   return (
-    <YStack gap={4} paddingVertical={10} testID={`club-wa-log-${row.id}`}>
+    <SurfaceCard gap={4} testID={`club-wa-log-${row.id}`}>
       <XStack alignItems="center" gap={8}>
         <Text flex={1} fontSize={14} fontWeight="600" color="$color" numberOfLines={1}>
           {row.destination_name}
@@ -47,7 +43,7 @@ function LogRow({ row, when }: Readonly<{ row: ClubWhatsappLogRow; when: string 
       <Text fontSize={12} color="$muted">
         {`${when} · ${t('directory.clubs.whatsapp.col.by')}: ${row.initiated_by_name} · ${t('directory.clubs.whatsapp.col.events')}: ${row.event_count}`}
       </Text>
-    </YStack>
+    </SurfaceCard>
   );
 }
 
@@ -55,16 +51,11 @@ function LogRow({ row, when }: Readonly<{ row: ClubWhatsappLogRow; when: string 
 export function WhatsappLogCard({ clubId }: Readonly<{ clubId: string }>) {
   const { t } = useTranslation();
   const { formatDateTime } = useDateFormat();
-  const { primary } = useThemeColors();
   const log = useClubWhatsappLog(clubId);
   const empty = !log.isLoading && !log.hasError && log.rows.length === 0;
 
   return (
-    <WhatsappSection
-      icon={<MaterialIcons name="history" size={22} color={primary} />}
-      title={t('directory.clubs.whatsapp.logTitle')}
-      testID="club-wa-log-card"
-    >
+    <YStack gap={12} testID="club-wa-log-card">
       {log.isLoading ? (
         <Spinner
           role="progressbar"
@@ -79,15 +70,12 @@ export function WhatsappLogCard({ clubId }: Readonly<{ clubId: string }>) {
           {t('directory.clubs.whatsapp.logEmpty')}
         </Text>
       ) : null}
-      {log.rows.map((row, index) => (
-        <Fragment key={row.id}>
-          {index > 0 ? <RowDivider /> : null}
-          <LogRow row={row} when={formatDateTime(row.created_at)} />
-        </Fragment>
+      {log.rows.map((row) => (
+        <LogRow key={row.id} row={row} when={formatDateTime(row.created_at)} />
       ))}
       {log.hasMore ? (
         <LoadMoreButton testID="club-wa-log-more" busy={log.isLoadingMore} onPress={log.loadMore} />
       ) : null}
-    </WhatsappSection>
+    </YStack>
   );
 }

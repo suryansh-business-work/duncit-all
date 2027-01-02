@@ -71,9 +71,9 @@ from — so it lives here rather than four times over (rule 40).
 
 | Export | What it is |
 | --- | --- |
-| `ChangeRequestBoard` | The studio section: "waiting on you" over "your requests". Pass `role` to scope it to one studio, and `testId` (default `change-requests`) — a studio passes `change-requests-${role}`, as the native twin does. |
-| `ChangeRequestCard` | One request, rendered the same whichever end you read it from. Takes a required `testId`; the board passes `${listId}-${row.id}`, and `-role`, `-state`, `-approve`, `-pass`, `-withdraw` hang off it. The answers share the card's width: Pass outlined, Approve filled, Withdraw outlined in the error colour. |
-| `RequestChangeDialog` | The confirm that states the health cost and the seats already sold before anything is filed. |
+| `ChangeRequestBoard` | The studio section: "waiting on you" over "your requests". Pass `role` to scope it to one studio, and `testId` (default `change-requests`) — a studio passes `change-requests-${role}`, as the native twin does. Pass `onOpenPod(row)` to give each waiting request an "Open" link (the package has no router of its own). |
+| `ChangeRequestCard` | One request, rendered the same whichever end you read it from. Takes a required `testId`; the board passes `${listId}-${row.id}`, and `-role`, `-state`, `-approve`, `-pass`, `-withdraw` hang off it. The answers share the card's width: Pass outlined, Approve filled, Withdraw outlined in the error colour. With `member` (mWeb) the facts are label-and-value lines and your own requests also say who holds the offer; `onOpen` draws the "Open" link. |
+| `RequestChangeDialog` | The confirm that states the health cost and the seats already sold before anything is filed. Its two answers are stacked across the width: confirm (outlined, error) over Not now (outlined), as the app's sheet draws them. |
 | `useRequestPodChange` | The pod-row action. Returns `{ open, dialog, busy }`; render `dialog` once per screen. |
 | `useTranslation` / `fallbackT` | `changeRequest.*`, layered over the host surface's bundle. |
 | `MY_POD_CHANGE_BOARD` | The one partner-facing read: both lists plus the three current penalties. |

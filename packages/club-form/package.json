@@ -9,6 +9,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
+    "@duncit/auth-tokens": "workspace:*",
     "@duncit/buttons": "workspace:*",
     "@duncit/category": "workspace:*",
     "@duncit/location": "workspace:*",

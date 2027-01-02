@@ -1,6 +1,7 @@
 import { Share } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { MaterialIcons } from '@expo/vector-icons';
+import { giftCardValidityMonths } from '@duncit/utils';
 import { Text, XStack } from 'tamagui';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -103,11 +104,12 @@ export function GiftCardRow({
         artworkBackUrl={card.scope_image_back_url}
         amountLabel={formatMoney(currency, card.initial_amount)}
         code={card.code}
+        validityMonths={giftCardValidityMonths(card.created_at, card.expires_at)}
       />
       <XStack alignItems="center" gap={8} paddingHorizontal={4}>
         <XStack
           height={24}
-          paddingHorizontal={10}
+          paddingHorizontal={8}
           alignItems="center"
           borderRadius={999}
           backgroundColor="$soft"

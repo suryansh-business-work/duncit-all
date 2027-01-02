@@ -1,6 +1,8 @@
 import { Text, XStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
+import { hitSlopFor } from '@/utils/hit-slop';
+
 export interface SegmentOption<T> {
   value: T;
   label: string;
@@ -30,6 +32,7 @@ export function GiftCardSegmented<T extends string | boolean>({
         const isActive = option.value === value;
         return (
           <XStack
+            hitSlop={hitSlopFor(40)}
             key={option.testID}
             testID={option.testID}
             role="tab"

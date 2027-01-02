@@ -7,6 +7,7 @@ import { useCartControlLabels } from '../../../components/cart/useCartControlLab
 import ResponsiveDialog from '../../../components/ResponsiveDialog';
 import { useTranslation } from '../../../i18n/useTranslation';
 import DietMark from './DietMark';
+import FoodBeforePay from './FoodBeforePay';
 import { FoodCheckoutForm, type FoodCheckoutValues } from './food-checkout';
 import { FoodCouponForm } from './food-coupon';
 import FoodCouponOffers from './FoodCouponOffers';
@@ -137,6 +138,7 @@ export default function FoodCartSheet({
           </Alert>
         )}
         <Divider />
+        <FoodBeforePay venueId={venueId} gstCharged={price.gstPct > 0} />
         <FoodCheckoutForm formId={FORM_ID} venueName={venueName} initial={guest} disabled={submitting} onSubmit={onPay} />
         {error && (
           <Alert severity="error" onClose={onDismissError} data-testid="food-cart-error">

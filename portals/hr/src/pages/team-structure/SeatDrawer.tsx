@@ -98,7 +98,7 @@ export default function SeatDrawer({ open, node, parentId, currency, nextOrder, 
         </Typography>
         <RhfTextField control={control} name="title" label={t('hr.teamStructure.seat.title')} required />
         <RhfTextField control={control} name="person_name" label={t('hr.teamStructure.seat.person')} />
-        <Stack direction="row" spacing={1}>
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
           <RhfTextField select control={control} name="kind" label={t('hr.teamStructure.seat.kind')}>
             {NODE_KINDS.map((k) => <MenuItem key={k} value={k}>{t(`hr.teamStructure.kind.${k}`)}</MenuItem>)}
           </RhfTextField>
@@ -106,7 +106,7 @@ export default function SeatDrawer({ open, node, parentId, currency, nextOrder, 
             {NODE_STATUSES.map((s) => <MenuItem key={s} value={s}>{t(`hr.teamStructure.status.${s}`)}</MenuItem>)}
           </RhfTextField>
         </Stack>
-        <Stack direction="row" spacing={1}>
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
           <RhfTextField select control={control} name="employment_type" label={t('hr.teamStructure.seat.employment')}>
             {EMPLOYMENT_TYPES.map((e) => <MenuItem key={e} value={e}>{t(`hr.teamStructure.employment.${e}`)}</MenuItem>)}
           </RhfTextField>

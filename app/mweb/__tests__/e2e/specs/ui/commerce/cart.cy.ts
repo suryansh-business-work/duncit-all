@@ -30,14 +30,14 @@ describe('Cart', { testIsolation: false }, () => {
   let key = '';
   let unitCost = 0;
 
-  /** The product page's "+" — one more unit from the cheapest pod. */
-  const addFromProductPage = (taps: number) => {
+  /** The product page's buy bar — pick how many, then add them from the cheapest pod. */
+  const addFromProductPage = (units: number) => {
     visitAndWait(`/product/${stocked.product.id}`, 'PodsForProduct');
-    cy.byTestId('product-detail-add').click();
-    for (let quantity = 2; quantity <= taps; quantity += 1) {
-      cy.byTestId('product-detail-inc').click();
+    for (let quantity = 2; quantity <= units; quantity += 1) {
+      cy.byTestId('product-qty-more').click();
     }
-    cy.byTestId('product-detail-qty').should('have.text', String(taps));
+    cy.byTestId('product-qty').should('have.text', String(units));
+    cy.byTestId('product-add-to-cart').click();
   };
 
   const openCart = () => {

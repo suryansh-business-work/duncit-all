@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 import { VENUE_SMART_FLAGS } from '@duncit/utils';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DuncitButton } from '@/components/DuncitButton';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import type { VenueTableStatus } from '@/generated/graphql/graphql';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { fireAndForget } from '@/utils/fire-and-forget';
@@ -18,6 +17,7 @@ import { TableFormDialog } from './TableFormDialog';
 import { TableHistory } from './TableHistory';
 import { TableOpenOrder } from './TableOpenOrder';
 import { TableQrSection } from './TableQrSection';
+import { TableSummary } from './TableSummary';
 import type { TableDetail } from './useTableDetail';
 
 export interface TableActions {
@@ -29,42 +29,6 @@ export interface TableActions {
   remove: () => Promise<void>;
 }
 
-/** The table's name, seats, area and floor, with Edit. */
-function TableSummary({ table, onEdit }: Readonly<{ table: TableDetail; onEdit: () => void }>) {
-  const { t } = useTranslation();
-  const { color } = useThemeColors();
-  const place = [table.area, table.floor].filter(Boolean).join(' · ');
-  return (
-    <SurfaceCard gap={6}>
-      <XStack alignItems="center" gap={12}>
-        <Text
-          testID="table-label"
-          flex={1}
-          fontSize={28}
-          fontWeight="700"
-          color="$color"
-          numberOfLines={1}
-        >
-          {table.label}
-        </Text>
-        <DuncitButton
-          testID="table-edit"
-          label={t('venueSmartFloor.detail.edit')}
-          variant="outline"
-          tone="neutral"
-          size="sm"
-          icon={<MaterialIcons name="edit" size={16} color={color} />}
-          onPress={onEdit}
-        />
-      </XStack>
-      <Text fontSize={14} color="$muted">
-        {t('venueSmartFloor.tables.seats', { vars: { count: table.seats } })}
-        {place ? ` · ${place}` : ''}
-      </Text>
-    </SurfaceCard>
-  );
-}
-
 /** One table's page: status (one tap), its open order, name and seats, QR, what it does on its own, history and delete. */
 export function TableDetailBody({
   table,
@@ -72,12 +36,17 @@ export function TableDetailBody({
 }: Readonly<{ table: TableDetail; actions: TableActions }>) {
   const { t } = useTranslation();
   const isOn = useVenueSmartFlags();
+  const { accent } = useThemeColors();
   const [editing, setEditing] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const vars = { vars: { name: table.label } };
   return (
     <YStack gap={20}>
-      <TableSummary table={table} onEdit={() => setEditing(true)} />
+      <TableSummary
+        table={table}
+        monitoringOn={isOn(VENUE_SMART_FLAGS.TABLE_MONITORING)}
+        onEdit={() => setEditing(true)}
+      />
       {actions.actionError ? (
         <Text role="alert" testID="table-action-error" fontSize={13} color="$danger">
           {actions.actionError}
@@ -107,8 +76,8 @@ export function TableDetailBody({
         testID="table-delete"
         label={t('venueSmartFloor.detail.delete')}
         accessibilityLabel={t('venueSmartFloor.detail.deleteLabel', vars)}
-        variant="outline"
-        tone="danger"
+        variant="ghost"
+        icon={<MaterialIcons name="delete-outline" size={18} color={accent} />}
         fullWidth
         onPress={() => setDeleting(true)}
       />

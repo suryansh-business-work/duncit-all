@@ -39,6 +39,9 @@ export const HostPodsPageDocument = gql(`
         venue_approval_status
         venue_offer_status
         venue_decline_reason
+        host_venue {
+          name
+        }
         is_active
         completed_at
         created_at

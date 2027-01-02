@@ -1,5 +1,5 @@
 import { Controller, type Control } from 'react-hook-form';
-import { XStack, YStack } from 'tamagui';
+import { YStack } from 'tamagui';
 
 import { FormTextField } from '@/components/FormTextField';
 import { SectionHeader } from '@/components/SectionHeader';
@@ -17,25 +17,19 @@ export function FeeFields({ control }: Readonly<{ control: Control<VenuePricingV
   return (
     <YStack gap={12} testID="venue-pricing-fees">
       <SectionHeader title={t('availability.pricingModule.feesTitle')} />
-      <XStack gap={8}>
-        <YStack flex={1}>
-          <FormTextField
-            control={control}
-            name="cleaning_fee"
-            label={t('availability.pricingModule.cleaningFee')}
-            keyboardType="decimal-pad"
-          />
-        </YStack>
-        <YStack flex={1}>
-          <FormTextField
-            control={control}
-            name="pet_fee"
-            label={t('availability.pricingModule.petFee')}
-            hint={t('availability.pricingModule.petFeeHint')}
-            keyboardType="decimal-pad"
-          />
-        </YStack>
-      </XStack>
+      <FormTextField
+        control={control}
+        name="cleaning_fee"
+        label={t('availability.pricingModule.cleaningFee')}
+        keyboardType="decimal-pad"
+      />
+      <FormTextField
+        control={control}
+        name="pet_fee"
+        label={t('availability.pricingModule.petFee')}
+        hint={t('availability.pricingModule.petFeeHint')}
+        keyboardType="decimal-pad"
+      />
       <FormTextField
         control={control}
         name="deposit"

@@ -38,6 +38,9 @@ const pod = (over: Partial<ClubAdminPodRow> = {}): ClubAdminPodRow => ({
   pod_date_time: '2026-07-01T06:00:00.000Z',
   pod_attendees: ['a', 'b'],
   no_of_spots: 10,
+  // Two people, four seats: a booking with guests.
+  seats_taken: 4,
+  host_names: ['Asha', '', 'Ravi'],
   place_label: 'Cubbon Park',
   pod_type: 'PAID',
   pod_amount: 250,
@@ -65,10 +68,13 @@ beforeEach(() => {
   vi.clearAllMocks();
 });
 
+const openActions = () => fireEvent.click(screen.getByTestId('club-pod-actions-open-p1'));
+
 describe('ClubPodActions', () => {
   const actions = (p: ClubAdminPodRow) => {
     const handlers = { onActivity: vi.fn(), onRequestChange: vi.fn(), onDelete: vi.fn() };
     inRouter(<ClubPodActions pod={p} podsPath="/clubs/c1/pods" {...handlers} />);
+    openActions();
     return handlers;
   };
 
@@ -77,12 +83,20 @@ describe('ClubPodActions', () => {
     expect(screen.getByTestId('club-pod-actions-details-p1')).toHaveAttribute('href', '/clubs/c1/pods/p1');
     expect(screen.getByTestId('club-pod-actions-attendance-p1')).toHaveAttribute('href', '/host/pod/p1/attendance');
     expect(screen.getByTestId('club-pod-actions-edit-p1')).toHaveAttribute('href', '/clubs/c1/pods/p1/edit');
-    fireEvent.click(screen.getByTestId('club-pod-actions-activity-p1'));
-    fireEvent.click(screen.getByTestId('club-pod-actions-change-p1'));
-    fireEvent.click(screen.getByTestId('club-pod-actions-delete-p1'));
+    // The sheet closes on every pick, so each one is opened afresh.
+    for (const key of ['activity', 'change', 'delete']) {
+      openActions();
+      fireEvent.click(screen.getByTestId(`club-pod-actions-${key}-p1`));
+    }
     expect(handlers.onActivity).toHaveBeenCalledTimes(1);
     expect(handlers.onRequestChange).toHaveBeenCalledTimes(1);
     expect(handlers.onDelete).toHaveBeenCalledTimes(1);
+  });
+
+  it('follows a link row to its page', () => {
+    actions(pod());
+    fireEvent.click(screen.getByTestId('club-pod-actions-edit-p1'));
+    expect(screen.getByTestId('where')).toHaveTextContent('/clubs/c1/pods/p1/edit');
   });
 
   it('hides attendance for a draft pod', () => {
@@ -107,6 +121,23 @@ describe('ClubPodRow', () => {
     return handlers;
   };
 
+  it('draws the first photo as the cover, never a video', () => {
+    row(
+      pod({
+        pod_images_and_videos: [
+          { url: 'https://cdn/run.mp4', type: 'VIDEO' },
+          { url: 'https://cdn/run.jpg', type: 'IMAGE' },
+        ],
+      }),
+    );
+    expect(screen.getByTestId('club-pod-row-p1-thumb').querySelector('img')).toHaveAttribute('src', 'https://cdn/run.jpg');
+  });
+
+  it('holds the cover space with a glyph when the pod has no photo', () => {
+    row(pod({ pod_images_and_videos: [] }));
+    expect(screen.getByTestId('club-pod-row-p1-thumb').querySelector('img')).toBeNull();
+  });
+
   it('shows title, status, time, place, counts, attendance and price', () => {
     row(pod());
     const el = screen.getByTestId('club-pod-row-p1');
@@ -116,7 +147,10 @@ describe('ClubPodRow', () => {
     expect(el).toHaveTextContent('3 / 4');
     expect(el).toHaveTextContent('250');
     expect(screen.getByTestId('club-pod-row-p1-status')).toBeInTheDocument();
-    expect(screen.getAllByTestId('fact-line')).toHaveLength(4);
+    expect(screen.getByTestId('club-pod-row-p1-spots')).toHaveTextContent(`4 / 10${fallbackT('mweb.studioPods.spots')}`);
+    expect(screen.getByTestId('club-pod-row-p1-hosts')).toHaveTextContent(`${fallbackT('mweb.studioPods.hosts')}: Asha, Ravi`);
+    expect(screen.getByTestId('club-pod-row-p1-attended')).toHaveTextContent(`3 / 4${fallbackT('mweb.studioPods.attended')}`);
+    expect(screen.getByTestId('club-pod-row-p1-ticket')).toHaveTextContent(fallbackT('mweb.studioPods.ticket'));
   });
 
   it('says nobody scanned instead of a confident zero, and shows Free with no place', () => {
@@ -127,12 +161,18 @@ describe('ClubPodRow', () => {
     expect(el).not.toHaveTextContent('Cubbon Park');
   });
 
+  it('says no host is assigned when the pod has none', () => {
+    row(pod({ host_names: [] }));
+    expect(screen.getByTestId('club-pod-row-p1-hosts')).toHaveTextContent(fallbackT('mweb.studioPods.hostsNone'));
+  });
+
   it('passes its own pod to the action handlers', () => {
     const p = pod();
     const handlers = row(p);
-    fireEvent.click(screen.getByTestId('club-pod-actions-activity-p1'));
-    fireEvent.click(screen.getByTestId('club-pod-actions-change-p1'));
-    fireEvent.click(screen.getByTestId('club-pod-actions-delete-p1'));
+    for (const key of ['activity', 'change', 'delete']) {
+      openActions();
+      fireEvent.click(screen.getByTestId(`club-pod-actions-${key}-p1`));
+    }
     expect(handlers.onActivity).toHaveBeenCalledWith(p);
     expect(handlers.onRequestChange).toHaveBeenCalledWith(p);
     expect(handlers.onDelete).toHaveBeenCalledWith(p);
@@ -149,8 +189,24 @@ describe('ClubPodsFilters', () => {
     expect(input).toHaveValue('run');
     fireEvent.change(input, { target: { value: 'yoga' } });
     expect(onSearch).toHaveBeenCalledWith('yoga');
-    fireEvent.click(screen.getByTestId('pill-chips-CANCELLED'));
+    const pill = screen.getByTestId('club-pods-status');
+    expect(pill).toHaveTextContent(`${fallbackT('clubAdmin.pods.statusFilter')}: `);
+    // A shut bottom sheet stays mounted (MUI), so its choices are there but out of sight.
+    expect(screen.getByTestId('club-pods-status-CANCELLED')).not.toBeVisible();
+    fireEvent.click(pill);
+    expect(screen.getByTestId('club-pods-status-CANCELLED')).toBeVisible();
+    expect(screen.getByTestId('club-pods-status-')).toHaveAttribute('aria-current', 'true');
+    fireEvent.click(screen.getByTestId('club-pods-status-CANCELLED'));
     expect(onStatus).toHaveBeenCalledWith('CANCELLED');
+  });
+
+  it('closes the status sheet without picking anything', async () => {
+    const onStatus = vi.fn();
+    render(<ClubPodsFilters search="" onSearch={vi.fn()} status="DRAFT" onStatus={onStatus} />);
+    fireEvent.click(screen.getByTestId('club-pods-status'));
+    fireEvent.click(screen.getByTestId('club-pods-status-sheet-close'));
+    await waitFor(() => expect(screen.getByTestId('club-pods-status-DRAFT')).not.toBeVisible());
+    expect(onStatus).not.toHaveBeenCalled();
   });
 });
 
@@ -160,7 +216,18 @@ describe('CreatePodLauncher', () => {
   it('opens the ordinary editor straight away when auto pods are off', () => {
     h.flag.mockReturnValue(false);
     launcher();
-    fireEvent.click(screen.getByTestId('club-pods-page-new'));
+    const button = screen.getByRole('button', { name: fallbackT('mweb.podKind.newPodCta') });
+    expect(button).toBe(screen.getByTestId('club-pods-page-new'));
+    fireEvent.click(button);
+    expect(screen.getByTestId('where')).toHaveTextContent('/clubs/c1/pods/new');
+  });
+
+  it('draws the empty card with the same door when the list has nothing', () => {
+    h.flag.mockReturnValue(false);
+    inRouter(<CreatePodLauncher clubId="c1" normalTo="/clubs/c1/pods/new" emptyText="No pods here" />);
+    expect(screen.getByTestId('club-pods-empty')).toHaveTextContent('No pods here');
+    expect(screen.queryByTestId('club-pods-page-new')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('club-pods-empty-action'));
     expect(screen.getByTestId('where')).toHaveTextContent('/clubs/c1/pods/new');
   });
 
@@ -230,6 +297,8 @@ describe('ClubPodActivityDialog', () => {
 
     fireEvent.click(screen.getByTestId('club-pod-activity-dialog-close'));
     expect(onClose).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByTestId('club-pod-activity-dialog-dismiss'));
+    expect(onClose).toHaveBeenCalledTimes(2);
   });
 });
 

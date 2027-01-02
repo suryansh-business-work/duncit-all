@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ExpoSpeechRecognitionModule, useSpeechRecognitionEvent } from 'expo-speech-recognition';
 import {
   DICTATION_TICK_MS,
@@ -71,6 +71,18 @@ export function useLiveDictation(
   const [levels, setLevels] = useState<number[]>(silentLevels);
   const [heard, setHeard] = useState('');
   const session = useRef<Session | null>(null);
+  const mounted = useRef(true);
+
+  // Leaving the screen lets the microphone go: a continuous recognizer would keep listening.
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      if (!session.current) return;
+      session.current = null;
+      ExpoSpeechRecognitionModule.abort();
+    };
+  }, []);
 
   const begin = useCallback(
     (now: Session) => {
@@ -133,10 +145,14 @@ export function useLiveDictation(
   });
 
   const start = useCallback(async (): Promise<string | null> => {
-    const permission = await ExpoSpeechRecognitionModule.requestPermissionsAsync();
-    if (!permission.granted) return 'PERMISSION';
-    const now = fresh(mode === 'LIVE_ACCURATE' && ExpoSpeechRecognitionModule.supportsRecording());
     try {
+      const permission = await ExpoSpeechRecognitionModule.requestPermissionsAsync();
+      if (!permission.granted) return 'PERMISSION';
+      // The screen was left while the permission question was up.
+      if (!mounted.current) return null;
+      const now = fresh(
+        mode === 'LIVE_ACCURATE' && ExpoSpeechRecognitionModule.supportsRecording(),
+      );
       session.current = now;
       begin(now);
     } catch (error) {

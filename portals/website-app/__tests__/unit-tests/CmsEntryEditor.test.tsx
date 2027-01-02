@@ -21,11 +21,14 @@ vi.mock('@duncit/rich-text', () => ({
 vi.mock('@duncit/media-picker', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@duncit/media-picker')>()),
   SingleImageUploadField: ({ label: text, value, onChange, helperText }: { label: string; value: string; onChange: (v: string) => void; helperText?: string }) => (
-    <label>
-      {text}
-      <input value={value} onChange={(event) => onChange(event.target.value)} />
+    <div>
+      <label>
+        {text}
+        <input value={value} onChange={(event) => onChange(event.target.value)} />
+      </label>
+      {/* Beside the label, not in it: a hint is not part of the field's name. */}
       {helperText && <span>{helperText}</span>}
-    </label>
+    </div>
   ),
 }));
 vi.mock('../../src/components/DateTimeField', () => ({

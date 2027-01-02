@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { clubCardFacts, clubCityName } from '@duncit/utils';
 
-import { Reveal } from '@/animations/Reveal';
 import { FeedList } from '@/components/FeedList';
 import { ClubsFeedRow } from '@/components/home/ClubsFeedRow';
 import { ClubsLocationEmpty } from '@/components/home/ClubsLocationEmpty';
@@ -84,7 +84,7 @@ export function ClubsScreen() {
         onCategoryChange={setCategoryId}
       />
       {openCity ? (
-        <YStack paddingHorizontal={16} paddingTop={12}>
+        <YStack paddingHorizontal={spacing.screen} paddingTop={spacing.lg}>
           <SectionHeader
             testID="clubs-city-heading"
             title={clubCityName(openCity)}
@@ -103,15 +103,14 @@ export function ClubsScreen() {
         data={feed}
         keyExtractor={(entry) => entry.key}
         renderItem={(entry, index) => (
-          <Reveal index={index} scale>
-            <ClubsFeedRow
-              entry={entry}
-              facts={facts}
-              onOpenCity={setOpenCityId}
-              onOpenClub={openClub}
-              onOpenPod={(pod) => openPod(pod.club_slug, pod.pod_id, pod.id)}
-            />
-          </Reveal>
+          <ClubsFeedRow
+            entry={entry}
+            first={index === 0}
+            facts={facts}
+            onOpenCity={setOpenCityId}
+            onOpenClub={openClub}
+            onOpenPod={(pod) => openPod(pod.club_slug, pod.pod_id, pod.id)}
+          />
         )}
       />
     </TabScreen>

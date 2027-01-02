@@ -2,6 +2,7 @@ import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { Box, Stack, Typography } from '@mui/material';
 import { useNavigate } from 'react-router';
+import { radii } from '@duncit/auth-tokens';
 import {
   clampSomethingForYouTitle,
   resolveSomethingForYouTarget,
@@ -40,7 +41,7 @@ const CARD_HEIGHT = 200;
  * 48px and looked like lozenges. A string with a unit means what it says, and
  * the native twin uses the same number so the two rails match.
  */
-const CARD_RADIUS = '24px';
+const CARD_RADIUS = `${radii.xs}px`;
 
 /**
  * The row that scrolls sideways at the bottom of Home.
@@ -79,7 +80,7 @@ export default function SomethingForYouRail() {
     <HomeSection testId="something-for-you-rail" title={t('mweb.home.somethingForYou')}>
       {/* Bleeds to the screen edge so the last card is visibly cut off — the
           only honest signal that a row scrolls when there is no scrollbar. */}
-      <HomeRail testId="something-for-you-rail-list">
+      <HomeRail testId="something-for-you-rail-list" depth>
         {items.map((item) => {
           const target = resolveSomethingForYouTarget(item);
           const opens = target.kind !== 'none';

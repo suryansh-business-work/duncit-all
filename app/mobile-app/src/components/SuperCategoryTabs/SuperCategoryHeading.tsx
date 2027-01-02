@@ -23,7 +23,7 @@ export function SuperCategoryHeading({ items, selectedSlug, onSelect }: Readonly
       style={{ flexGrow: 0 }}
       contentContainerStyle={{ paddingHorizontal: AIRY_SPACE.gutter }}
     >
-      <XStack testID="super-cat-tabs" role="tablist" gap={24} paddingBottom={8}>
+      <XStack testID="super-cat-tabs" role="tablist" gap={24}>
         {items.map((item) => {
           const selected = item.slug === selectedSlug;
           return (

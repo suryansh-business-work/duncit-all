@@ -84,12 +84,12 @@ describe('HERO_SLIDER', () => {
     const products = [card('harness', { price: 799, mrp: 999, has_variants: true }), card('bowl', { price: 249, mrp: 0 })];
     await openHome([section('HERO_SLIDER', { products, items: [sectionItem('a', { title: 'Pulls?', link: '/p/harness', cta_label: 'See it' }), sectionItem('b', { title: 'Hungry?', link: '/p/bowl' }), sectionItem('c', { title: 'Breeds', link: '/breeds' })] })]);
     const first = await screen.findByRole('group', { name: '1 of 3' });
-    expect(within(first).getByText('From ₹799')).toBeTruthy();
-    expect(within(first).getByText(/₹999/)).toBeTruthy();
+    expect(within(first).getByRole('link', { name: 'See it · from ₹799' }).getAttribute('href')).toBe('/p/harness');
     expect(within(first).getAllByRole('link')).toHaveLength(1);
     expect(first.querySelector('img')?.closest('a')?.getAttribute('href')).toBe('/p/harness');
     const second = screen.getByRole('group', { name: '2 of 3', hidden: true });
-    expect(within(second).getByText('₹249')).toBeTruthy();
+    // No words of its own: the button is worded for it, so the price is still said.
+    expect(within(second).getByRole('link', { name: 'Shop now · ₹249', hidden: true }).getAttribute('href')).toBe('/p/bowl');
     expect(screen.getByRole('group', { name: '3 of 3', hidden: true }).textContent).toBe('Breeds');
   });
 
@@ -114,9 +114,12 @@ describe('HERO_SLIDER', () => {
   it('gives a phone the slide’s own picture, or the wide one when it has none', async () => {
     await openHome([section('HERO_SLIDER', { items: slides })]);
     const first = await screen.findByRole('group', { name: '1 of 2' });
-    expect([...first.querySelectorAll('img')].map((img) => img.getAttribute('src'))).toEqual(['https://img.test/1.jpg', 'https://img.test/1m.jpg']);
+    // One picture is fetched: the phone's own is offered to a narrow window, the wide one to the rest.
+    expect(first.querySelector('source')?.getAttribute('srcset')).toBe('https://img.test/1m.jpg');
+    expect([...first.querySelectorAll('img')].map((img) => img.getAttribute('src'))).toEqual(['https://img.test/1.jpg']);
     const second = screen.getByRole('group', { name: '2 of 2', hidden: true });
-    expect([...second.querySelectorAll('img')].map((img) => img.getAttribute('src'))).toEqual(['https://img.test/2.jpg', 'https://img.test/2.jpg']);
+    expect(second.querySelector('source')).toBeNull();
+    expect([...second.querySelectorAll('img')].map((img) => img.getAttribute('src'))).toEqual(['https://img.test/2.jpg']);
   });
 
   it('keeps dark words on a light picture in the dark look, and light ones where there is no picture', async () => {
@@ -343,6 +346,17 @@ describe('PROMO_BANNERS', () => {
     expect(filled.querySelector('img')?.getAttribute('src')).toBe('https://img.test/raincoat.jpg');
     expect(own.textContent).toBe('Stay dryFrom today');
     expect(own.querySelector('img')?.getAttribute('src')).toBe('https://img.test/own.jpg');
+  });
+
+  it('prints the product’s price today where the operator’s line asks for it', async () => {
+    await openHome([
+      section('PROMO_BANNERS', {
+        title: 'Cosy days',
+        products: [card('raincoat', { price: 649 })],
+        items: [sectionItem('a', { title: 'For the walk', subtitle: 'Raincoat {price}', link: '/p/raincoat' })],
+      }),
+    ]);
+    expect(within(await region('Cosy days')).getByRole('link').textContent).toBe('For the walkRaincoat ₹649');
   });
 
   it('may stand without a title', async () => {

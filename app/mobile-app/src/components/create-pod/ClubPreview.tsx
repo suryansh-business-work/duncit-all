@@ -6,6 +6,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { CreatePodClub } from './create-pod.types';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { ClubDetailsSheet } from './ClubDetailsSheet';
 
@@ -40,14 +41,17 @@ export function ClubPreview({ club }: Readonly<Props>) {
       backgroundColor="$soft"
     >
       {cover ? (
-        <AppImage source={{ uri: cover }} style={{ width: 56, height: 56, borderRadius: 12 }} />
+        <AppImage
+          source={{ uri: cover }}
+          style={{ width: 56, height: 56, borderRadius: radii.xs }}
+        />
       ) : (
         <YStack
           width={56}
           height={56}
           alignItems="center"
           justifyContent="center"
-          borderRadius={12}
+          borderRadius={radii.xs}
           backgroundColor="$surface"
         >
           <MaterialIcons name="groups" size={26} color={accent} />

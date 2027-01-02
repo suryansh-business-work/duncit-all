@@ -66,7 +66,7 @@ export default function PodRequestDetailPage({ side }: Readonly<{ side: PodReque
 
   const slot = request.slot;
   return (
-    <Stack spacing={2.25} sx={{ width: '100%' }} data-testid="pod-request-detail">
+    <Stack spacing={2} sx={{ width: '100%' }} data-testid="pod-request-detail">
       {back}
       {actions.notice && (
         <Alert severity={actions.notice.severity} onClose={actions.clearNotice}>

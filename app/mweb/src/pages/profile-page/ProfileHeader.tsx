@@ -25,14 +25,16 @@ export default function ProfileHeader({ me, postsCount, onEdit, onChanged }: Rea
   const { t } = useTranslation();
   const { labelFor } = useRoleLabels();
   const displayName = me.full_name || `${me.first_name} ${me.last_name}`;
-  const roles: string[] = me.roles ?? [];
+  // Every member is a USER; only what they are besides that is worth a line.
+  const roles: string[] = (me.roles ?? []).filter((role: string) => role !== 'USER');
   const [followTab, setFollowTab] = useState<'followers' | 'following' | null>(null);
 
   return (
-    <Box data-testid="profile-header" sx={{ px: 1, pt: 1 }}>
-      <Stack direction="row" spacing={3} sx={{ alignItems: 'center' }}>
+    <Box data-testid="profile-header" sx={{ pt: 1 }}>
+      <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
         <ProfileAvatar photo={me.profile_photo} name={displayName} size={88} onChanged={onChanged} />
-        <Stack direction="row" sx={{ flex: 1, minWidth: 0 }}>
+        {/* Centred on the photo itself: its box is 8px taller, for the story ring. */}
+        <Stack direction="row" sx={{ flex: 1, minWidth: 0, alignSelf: 'flex-start', height: 88, alignItems: 'center' }}>
           <ProfileStat testId="profile-header-stat-posts" label={t('mweb.profile.tabPosts')} value={postsCount} />
           <ProfileStat
             testId="profile-header-stat-followers"
@@ -51,8 +53,8 @@ export default function ProfileHeader({ me, postsCount, onEdit, onChanged }: Rea
 
       {/* The tick beside the NAME is the only thing that says the email is
           verified. Native shows the same mark in the same place (rule 27). */}
-      <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', mt: 2 }}>
-        <Typography data-testid="profile-header-name" component="h1" sx={{ fontSize: 18, fontWeight: 700 }} noWrap>
+      <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', mt: 1 }}>
+        <Typography data-testid="profile-header-name" component="h1" sx={{ fontSize: 18, fontWeight: 700, lineHeight: 1.3 }} noWrap>
           {displayName}
         </Typography>
         {me.is_email_verified && (
@@ -60,7 +62,7 @@ export default function ProfileHeader({ me, postsCount, onEdit, onChanged }: Rea
         )}
       </Stack>
       {roles.length > 0 && (
-        <Typography data-testid="profile-header-roles" sx={{ fontSize: 12.5, color: 'text.secondary' }}>
+        <Typography data-testid="profile-header-roles" sx={{ fontSize: 12.5, lineHeight: '18px', color: 'text.secondary' }}>
           {roles.map((role) => labelFor(role)).join(' · ')}
         </Typography>
       )}

@@ -69,6 +69,13 @@ export function makeCreatePodSchema(
       pod_mode: z.enum(['PHYSICAL', 'VIRTUAL']),
       venue_id: z.string(),
       venue_slot_id: z.string(),
+      // The host's own venue — shape only, checked in refineVenueOrMeeting.
+      venue_source: z.enum(['DUNCIT', 'OWN']),
+      own_venue_name: z.string(),
+      own_venue_address: z.string(),
+      own_venue_landmark: z.string(),
+      own_venue_place_id: z.string(),
+      own_venue_images: z.string(),
       // Hidden; '' when the pod answers no Pod Request (old drafts hydrate over the blank form).
       partner_request_id: z.string(),
       meeting_platform: z.string().trim().max(80),

@@ -13,17 +13,20 @@ import { useTranslation } from '@duncit/app-settings';
 import type { ProductListingValues } from './list-products.types';
 import { emptyVariant } from './list-products.map';
 import VariantFields from './VariantFields';
+import VariantPicker from './VariantPicker';
 
 interface Props {
   control: Control<ProductListingValues>;
   watch: UseFormWatch<ProductListingValues>;
   setValue: UseFormSetValue<ProductListingValues>;
   onPickImage: (index: number) => void;
+  /** The member apps' phone layout: chips in place of tabs, as on native. */
+  phone?: boolean;
 }
 
 /** Step 3 of the wizard: the product's variants as tabs. Every variant (including
  * the first) carries its own media, description, size, dimensions, price & stock. */
-export default function VariantTabs({ control, watch, setValue, onPickImage }: Readonly<Props>) {
+export default function VariantTabs({ control, watch, setValue, onPickImage, phone = false }: Readonly<Props>) {
   const { t } = useTranslation();
   const { fields, append, remove } = useFieldArray({ control, name: 'variants' });
   // Own key — the wizard step this sits in is not itself a tab strip, but a
@@ -65,9 +68,24 @@ export default function VariantTabs({ control, watch, setValue, onPickImage }: R
       }}>
         {t('partners.listProductsPage.variantsHint')}
       </Typography>
-      <DuncitTabs {...tabs} idPrefix="product-variant" variant="scrollable" scrollButtons="auto" />
+      {phone ? (
+        <VariantPicker
+          items={fields.map((field, index) => ({
+            value: index,
+            key: field.id,
+            label:
+              (watch(`variants.${index}.option_label` as Path<ProductListingValues>) as string) ||
+              t('partners.listProductsPage.variantNumber', { vars: { number: index + 1 } }),
+          }))}
+          value={current}
+          onChange={setActive}
+          onAdd={addVariant}
+        />
+      ) : (
+        <DuncitTabs {...tabs} idPrefix="product-variant" variant="scrollable" scrollButtons="auto" />
+      )}
       {fields.map((field, index) => (
-        <Box key={field.id} hidden={current !== index} {...tabPanelProps('product-variant', index)}>
+        <Box key={field.id} hidden={current !== index} {...(phone ? {} : tabPanelProps('product-variant', index))}>
           <VariantFields
             control={control}
             index={index}
@@ -76,12 +94,15 @@ export default function VariantTabs({ control, watch, setValue, onPickImage }: R
             onPickImage={onPickImage}
             onRemove={() => removeVariant(index)}
             canRemove={fields.length > 1}
+            phone={phone}
           />
         </Box>
       ))}
-      <DuncitButton variant="outlined" startIcon={<AddIcon />} onClick={addVariant} sx={{ alignSelf: 'flex-start' }}>
-        {t('partners.listProductsPage.addVariant')}
-      </DuncitButton>
+      {!phone && (
+        <DuncitButton variant="outlined" startIcon={<AddIcon />} onClick={addVariant} sx={{ alignSelf: 'flex-start' }}>
+          {t('partners.listProductsPage.addVariant')}
+        </DuncitButton>
+      )}
     </Stack>
   );
 }

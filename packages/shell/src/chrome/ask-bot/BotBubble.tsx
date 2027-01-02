@@ -10,7 +10,7 @@ type MarkdownChildren = Readonly<{ children?: ReactNode }>;
  * the text came back from a language model. */
 const MARKDOWN_COMPONENTS = {
   p: ({ children }: MarkdownChildren) => (
-    <Typography variant="body2" sx={{ '& + &': { mt: 0.75 } }}>
+    <Typography variant="body2" sx={{ '& + &': { mt: 1 } }}>
       {children}
     </Typography>
   ),

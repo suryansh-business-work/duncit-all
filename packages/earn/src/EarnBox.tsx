@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Box, Card, CardActionArea, CardContent, CardMedia, Chip, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
+import { radii } from '@duncit/auth-tokens';
 
 /** Contextual next-step action shown beside the "Already enabled" chip for a
  * role the user already holds (e.g. host more, register another venue). */
@@ -51,7 +52,8 @@ export default function EarnBox({
       data-testid={testId}
       variant="outlined"
       sx={{
-        borderRadius: '16px',
+        // A photo across the top takes a photo's corners.
+        borderRadius: showImage ? `${radii.xs}px` : '16px',
         opacity: disabled && !cta ? 0.55 : 1,
         boxShadow: 'none',
         '&:hover': { boxShadow: 'none' },
@@ -71,7 +73,7 @@ export default function EarnBox({
           />
         )}
         <CardContent sx={{ p: 3 }}>
-          <Stack spacing={1.25} sx={{
+          <Stack spacing={1.5} sx={{
             alignItems: "flex-start"
           }}>
             <Box

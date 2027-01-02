@@ -1,3 +1,4 @@
+import { motion } from '@duncit/auth-tokens';
 import { act, fireEvent, renderHook, screen } from '@testing-library/react-native';
 import { createRef } from 'react';
 import { AccessibilityInfo, Animated, Text, type ScrollView } from 'react-native';
@@ -54,6 +55,11 @@ const list = (messages: ChatMessage[], isLoading = false, listRef = createRef<Sc
 const reduceMotion = (on: boolean) =>
   jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(on);
 
+/** How many whole bodies have risen in (PageRise) since the spy was set or cleared. */
+const rises = (timing: jest.SpyInstance) =>
+  timing.mock.calls.filter(([, config]) => config.duration === motion.base && config.delay === 0)
+    .length;
+
 afterEach(() => jest.restoreAllMocks());
 
 describe('what animates', () => {
@@ -74,12 +80,14 @@ describe('what animates', () => {
     expect(result.current('2026-08-29T10:00:00.000Z')).toBe(true);
   });
 
-  it('brings a newly sent line in, leaving the older ones still', () => {
+  it('brings the log in once, then only a newly sent line, never the log again', () => {
     const timing = jest.spyOn(Animated, 'timing');
     const view = renderWithProviders(list([message('a')]));
-    expect(timing).not.toHaveBeenCalled();
+    expect(rises(timing)).toBe(1);
+    timing.mockClear();
     view.rerender(list([message('a'), message('b', { createdAt: '2026-08-29T10:05:00.000Z' })]));
     expect(timing).toHaveBeenCalled();
+    expect(rises(timing)).toBe(0);
     expect(screen.getByText('text b')).toBeOnTheScreen();
   });
 

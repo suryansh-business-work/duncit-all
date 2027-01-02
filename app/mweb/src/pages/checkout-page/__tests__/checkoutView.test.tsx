@@ -117,19 +117,20 @@ describe('OrderSummaryCard totals', () => {
   it('says one seat in the singular and shows the plain ticket price', () => {
     render(<OrderSummaryCard pod={null} breakup={breakup} seats={1} unitAmount={500} />);
     expect(screen.getByTestId('order-summary-seats')).toHaveTextContent(fallbackT('mweb.checkout.seatsOne'));
-    expect(screen.getByText(fallbackT('mweb.checkout.ticketPrice'))).toBeInTheDocument();
+    // The card's line, and the same line heading the price details.
+    expect(screen.getAllByText(fallbackT('mweb.checkout.ticketPrice'))).toHaveLength(2);
   });
 
   it('shows the per-seat multiplier when several seats are bought at a known unit price', () => {
     render(<OrderSummaryCard pod={null} breakup={breakup} seats={3} unitAmount={400} />);
     expect(screen.getByTestId('order-summary-seats')).toHaveTextContent(fallbackT('mweb.checkout.seatsMany', { count: 3 }));
-    expect(screen.getByText(fallbackT('mweb.checkout.ticketMultiplier', { vars: { price: '₹400.00', seats: 3 } }))).toBeInTheDocument();
-    expect(screen.getByText('₹1200.00')).toBeInTheDocument();
+    expect(screen.getAllByText(fallbackT('mweb.checkout.ticketMultiplier', { vars: { price: '₹400.00', seats: 3 } }))).toHaveLength(2);
+    expect(screen.getAllByText('₹1200.00')).toHaveLength(2);
   });
 
   it('shows the plain ticket line for several seats when the unit price is unknown', () => {
     render(<OrderSummaryCard pod={null} breakup={breakup} seats={3} unitAmount={0} />);
-    expect(screen.getByText(fallbackT('mweb.checkout.ticketPrice'))).toBeInTheDocument();
+    expect(screen.getAllByText(fallbackT('mweb.checkout.ticketPrice'))).toHaveLength(2);
   });
 
   it('adds the round-off and rented items into the total payable, and shows the round-off row', () => {
@@ -311,6 +312,14 @@ describe('CheckoutView', () => {
     expect(screen.queryByTestId('issue')).not.toBeInTheDocument();
   });
 
+  it('warns before payment that the pod is at an external venue', () => {
+    const { props } = baseProps();
+    const pod = { ...(props as { pod?: object }).pod, host_venue: { name: 'Chai Courtyard', image_urls: ['https://img/a.jpg'] } };
+    inRouter(<CheckoutView {...props} pod={pod as never} />);
+    expect(screen.getByTestId('external-venue-notice')).toHaveTextContent('Duncit does not own or manage it.');
+    expect(screen.queryByRole('img', { name: 'Photo of Chai Courtyard' })).not.toBeInTheDocument();
+  });
+
   it('shows a pod load error and a server issue the buyer can dismiss', () => {
     const { props } = baseProps();
     const clear = vi.fn();
@@ -424,6 +433,26 @@ describe('usePodCheckoutBill', () => {
     expect(result.current.amount).toBe(500);
     expect(result.current.breakup?.total).toBe(500);
     expect(result.current.discounts.every((row) => row.key !== 'coupon' && row.key !== 'coins')).toBe(true);
+  });
+
+  it("bills at the pod's own GST rate once the server answers it", () => {
+    const before = h.podQuery;
+    h.podQuery = { data: { checkoutQuote: { gst_pct: 5 } }, loading: false, error: undefined };
+    const { result } = run({}, { id: 'p1', pod_amount: 500 });
+    expect(result.current.breakup?.gstPct).toBe(5);
+    expect(result.current.breakup?.gst).toBe(23.81);
+    expect(result.current.breakup?.total).toBe(500);
+    expect(h.podQueryOpts).toMatchObject({ skip: false, variables: { input: { pod_id: 'p1', amount: 500 } } });
+    h.podQuery = before;
+  });
+
+  it('keeps the general GST rate, and does not ask, when there is no pod or the rate cannot be read', () => {
+    const before = h.podQuery;
+    h.podQuery = { data: undefined, loading: false, error: new Error('offline') };
+    const { result } = run({}, null, 1, 500);
+    expect(result.current.breakup?.gstPct).toBe(18);
+    expect(h.podQueryOpts).toMatchObject({ skip: true });
+    h.podQuery = before;
   });
 
   it('recovers the unit price from the link total when the pod could not be read', () => {

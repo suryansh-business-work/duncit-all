@@ -27,6 +27,7 @@ import type {
   VenueFoodSavingDisplay,
   VenueFoodSpiceLevel,
 } from './venue.model';
+import type { IVenueTaxProfile } from './venue.tax';
 
 /**
  * The venue's food side: "does this venue serve food", its menu, and whether
@@ -71,6 +72,8 @@ export interface VenueFoodState {
   food_tables?: string[] | null;
   /** The venue's GSTIN: without one its food carries no GST. */
   gstin?: string | null;
+  /** The venue's GST declaration (venue.tax). */
+  tax_profile?: Partial<IVenueTaxProfile> | null;
 }
 
 export const VENUE_FOOD_INPUT_KEYS = ['offers_food', 'food_menu', 'food_ordering', 'food_licences', 'food_tables'] as const;
@@ -332,8 +335,9 @@ export const toVenueFoodPub = (venue: Omit<VenueFoodState, 'owner_user_id'>) => 
     tax_override: venue.food_ordering?.tax_override === true,
     tax_mode: venue.food_ordering?.tax_mode ?? null,
     gst_pct: venue.food_ordering?.gst_pct ?? null,
-    // For the resolver only (not a GraphQL field): no GSTIN, no GST.
+    // For the resolver only (not GraphQL fields): no GSTIN, no GST, and the declaration it is billed by.
     venue_gstin: venue.gstin ?? '',
+    venue_tax_profile: venue.tax_profile ?? undefined,
   },
   food_licences: storedFoodLicences(venue.food_licences),
   food_tables: venue.food_tables ?? [],

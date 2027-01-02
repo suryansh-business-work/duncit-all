@@ -491,6 +491,7 @@ describe('the settings', () => {
     const changed = makeFollowerSettings({ bulk_max: 10 });
     open([followersSetupMock(), updateFollowerSettingsMock(changed), followersSetupMock([IG], { ...changed, bulk_gap_seconds: 45 })]);
     await change();
+    expect(screen.getByText('Bulk messages go out at any hour, or only between the two times you set.')).toBeInTheDocument();
     await waitFor(() => expect(dialogsMock.notify).toHaveBeenCalledWith('Followers settings saved.', 'success'));
     await waitFor(() => expect(screen.getByRole('spinbutton', { name: /Seconds between two messages/ })).toHaveValue(45));
     expect(screen.getByTestId('follower-settings-save')).toBeDisabled();

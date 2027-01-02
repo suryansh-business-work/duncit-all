@@ -1,5 +1,6 @@
 import { Text, XStack } from 'tamagui';
 import { STUDIO_PENDING_VALUE, formatMoney } from '@duncit/utils';
+import { spacing } from '@duncit/auth-tokens';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { UpcomingBookingsCard } from '@/components/venue-pricing/UpcomingBookingsCard';
@@ -32,7 +33,7 @@ export function VenueHighlights({ earnings, venue }: Readonly<HighlightsProps>) 
           </Text>
         </SurfaceCard>
       )}
-      <XStack gap={10}>
+      <XStack gap={spacing.cardGap}>
         <InsightTile
           testID="venue-events-conducted"
           label={t('mweb.studioPods.eventsConducted')}
@@ -46,7 +47,7 @@ export function VenueHighlights({ earnings, venue }: Readonly<HighlightsProps>) 
           hint={t('mweb.studioPods.eventsUpcomingHint')}
         />
       </XStack>
-      <XStack gap={10}>
+      <XStack gap={spacing.cardGap}>
         <InsightTile
           testID="venue-events-live"
           label={t('mweb.studioPods.bucketLive')}
@@ -60,7 +61,7 @@ export function VenueHighlights({ earnings, venue }: Readonly<HighlightsProps>) 
           hint={t('studioApp.dashboard.venue.requestsHint')}
         />
       </XStack>
-      <XStack gap={10}>
+      <XStack gap={spacing.cardGap}>
         <InsightTile
           testID="venue-booked"
           label={t('studioApp.dashboard.venue.booked')}

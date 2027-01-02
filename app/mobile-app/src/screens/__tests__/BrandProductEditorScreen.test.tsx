@@ -13,6 +13,8 @@ import { PackageType, ProductListingDeliveryTarget } from '@/generated/graphql/g
 import {
   BrandProductReviewsDocument,
   BrandProductsDocument,
+  MobileCommissionGstTermsDocument,
+  MobileProductGstRatesDocument,
   ModerateProductContentDocument,
   SubmitProductListingDocument,
   UpdateProductListingDocument,
@@ -118,6 +120,13 @@ const next = async (step: number) => {
   expect(await screen.findByTestId(`listing-step-${step}`)).toBeTruthy();
 };
 const DESCRIPTION = 'A soft cotton collar for small dogs.';
+const gstTerms = (onTop: boolean) => () => ({
+  commissionGstTerms: { charged: true, on_top: onTop, rate_pct: 18 },
+});
+
+const financeRates = (rates: number[]) => () => ({
+  publicFinanceSettings: { product_gst_rates: rates },
+});
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -138,6 +147,8 @@ beforeEach(() => {
     ],
     [SubmitProductListingDocument, () => ({ submitProductListing: PRODUCT })],
     [UpdateProductListingDocument, () => ({ updateMyProductListing: PRODUCT })],
+    [MobileCommissionGstTermsDocument, gstTerms(true)],
+    [MobileProductGstRatesDocument, financeRates([0, 5, 18, 40])],
   ]);
   mockRequest.mockImplementation((doc: unknown, vars: Vars) => {
     const handler = handlers.get(doc);
@@ -155,6 +166,46 @@ const edit = async (step = 0) => {
   for (let at = 1; at <= step; at += 1) await next(at);
 };
 
+describe('the product’s GST rate', () => {
+  it('is picked from the rates Finance has set', async () => {
+    await edit(1);
+    expect(await screen.findByTestId('listing-gst-40')).toBeTruthy();
+    expect(screen.queryByTestId('listing-gst-28')).toBeNull();
+  });
+
+  it('keeps a saved rate Finance no longer lists', async () => {
+    product = { ...PRODUCT, tax_percent: 12 };
+    await edit(1);
+    expect(await screen.findByTestId('listing-gst-40')).toBeTruthy();
+    expect(screen.getByTestId('listing-gst-12')).toBeTruthy();
+  });
+
+  it('is picked from the built-in rates when Finance’s cannot be read', async () => {
+    handlers.set(MobileProductGstRatesDocument, fail('Server down'));
+    await edit(1);
+    await waitFor(() => expect(calls(MobileProductGstRatesDocument)).toHaveLength(1));
+    expect(screen.getByTestId('listing-gst-28')).toBeTruthy();
+    expect(screen.queryByTestId('listing-gst-40')).toBeNull();
+  });
+});
+
+describe('GST on the commission', () => {
+  it('is said to be inside the commission when Finance keeps it there', async () => {
+    handlers.set(MobileCommissionGstTermsDocument, gstTerms(false));
+    await edit(3);
+    expect(await screen.findByTestId('listing-commission-gst')).toHaveTextContent(
+      /18% is included in Duncit’s commission/,
+    );
+  });
+
+  it('is not claimed at all when the terms cannot be read', async () => {
+    handlers.set(MobileCommissionGstTermsDocument, fail('Server down'));
+    await edit(3);
+    await waitFor(() => expect(calls(MobileCommissionGstTermsDocument)).toHaveLength(1));
+    expect(screen.queryByTestId('listing-commission-gst')).toBeNull();
+  });
+});
+
 describe('a new product', () => {
   it('is walked step by step, refused where something is missing, and sent', async () => {
     renderWithProviders(<BrandProductEditorScreen />);
@@ -162,6 +213,7 @@ describe('a new product', () => {
       'New product',
     );
     expect(calls(BrandProductsDocument)).toHaveLength(0);
+    expect(screen.getByTestId('listing-bar')).toBeTruthy();
     expect(screen.getByTestId('listing-back')).toBeDisabled();
 
     // Category: a blank row is refused, then every pick re-checks it.
@@ -183,10 +235,12 @@ describe('a new product', () => {
     type('product_name', 'Cotton collar');
     press('listing-parcel-preset-treat-box');
     expect(Number(screen.getByTestId('field-weight_kg').props.value)).toBeGreaterThan(0);
+    expect(screen.getByTestId('listing-parcel-preset-treat-box').props['aria-checked']).toBe(true);
+    expect(screen.getByTestId('listing-parcel-preset-toy-box').props['aria-checked']).toBe(false);
     press('listing-package-type-POLYBAG');
     type('hsn_code', '42a01');
     expect(screen.getByTestId('field-hsn_code').props.value).toBe('4201');
-    press('listing-gst-12');
+    press('listing-gst-5');
     await next(2);
 
     // Variants: the open one says what it still needs.
@@ -210,6 +264,9 @@ describe('a new product', () => {
     await next(3);
 
     // Commission.
+    expect(await screen.findByTestId('listing-commission-gst')).toHaveTextContent(
+      /18% is charged on top of Duncit’s commission/,
+    );
     press('listing-commission');
     expect(screen.getByTestId('listing-commission-label')).toHaveTextContent(/22%/);
     press('listing-commission-untouched');
@@ -223,10 +280,14 @@ describe('a new product', () => {
     press('listing-pickup-trigger');
     press('listing-pickup-option-w1');
     expect(screen.getByTestId('listing-pickup-trigger')).toHaveTextContent(/Main store — Pune/);
+    expect(screen.getByTestId('listing-pickup-hint')).toBeOnTheScreen();
     await next(5);
 
     // Preview, then the AI check and the save.
     const preview = screen.getByTestId('listing-preview');
+    expect(screen.getByTestId('listing-step-count')).toHaveTextContent('Step 6 of 6');
+    // A photo's corner is 4px at most.
+    expect(screen.getByTestId('listing-preview-image')).toHaveStyle({ borderRadius: 4 });
     expect(preview).toHaveTextContent(/Pets › Supplies › Dogs/);
     expect(preview).toHaveTextContent(/Default/);
     expect(preview).toHaveTextContent(/₹499/);
@@ -245,7 +306,7 @@ describe('a new product', () => {
       product_name: 'Cotton collar',
       package_type: PackageType.Polybag,
       hsn_code: '4201',
-      tax_percent: 12,
+      tax_percent: 5,
       commission_pct: 22,
       delivery_target: ProductListingDeliveryTarget.Shiprocket,
       pickup_location_id: 'w1',
@@ -280,6 +341,7 @@ describe('options and variants', () => {
       await edit(2);
       expect(screen.getByTestId('field-variants.0.option_label').props.value).toBe('One');
       expect(screen.getByTestId('listing-variant-0-remove')).toBeDisabled();
+      press('listing-options-header');
       press('listing-option-add');
       // Still without a name and a value: the variants are left alone.
       act(() => jest.advanceTimersByTime(400));
@@ -327,6 +389,7 @@ describe('options and variants', () => {
 
   it('lets a variant pack in a parcel of its own, and warns when the box bills heavier', async () => {
     await edit(2);
+    press('listing-variant-0-parcel-fold-header');
     type('variants.0.weight_kg', '0.1');
     type('variants.0.length_cm', '60');
     type('variants.0.breadth_cm', '50');
@@ -388,7 +451,10 @@ describe('a saved product', () => {
     expect(screen.getByTestId('brand-product-editor-screen-title')).toHaveTextContent(
       'Cotton collar',
     );
-    expect(screen.getByTestId('product-reviews')).toBeTruthy();
+    // Under the editor there is no sheet title, so the card keeps its heading.
+    expect(
+      within(screen.getByTestId('product-reviews')).getByText('Ratings & reviews'),
+    ).toBeTruthy();
     expect(screen.getByTestId('listing-preview')).toHaveTextContent(/orders of ₹999 or more/);
     expect(screen.getByTestId('listing-submit')).toHaveTextContent('Update listing');
     press('listing-submit');

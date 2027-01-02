@@ -11,7 +11,13 @@ jest.mock('@/services/graphql.client', () => ({ graphqlRequest: jest.fn() }));
 const mockRequest = graphqlRequest as jest.Mock;
 const mockWarn = jest.fn();
 jest.mock('@duncit/logs', () => ({
-  logs: { mobileApp: { warn: (...args: unknown[]) => mockWarn(...args), error: jest.fn() } },
+  logs: {
+    mobileApp: {
+      info: jest.fn(),
+      warn: (...args: unknown[]) => mockWarn(...args),
+      error: jest.fn(),
+    },
+  },
 }));
 // The resubmit sheet is its own suite's subject; here only what it is handed matters.
 jest.mock('@/components/host-manage/PodResubmitDialog', () => {

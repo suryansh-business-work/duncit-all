@@ -32,7 +32,7 @@ export function AutoAcceptToggle({ control, disabled }: Readonly<Props>) {
       render={({ field }) => (
         <SurfaceCard
           testID="venue-offer-settings-auto-accept-box"
-          gap={6}
+          gap={8}
           borderWidth={1}
           borderColor="$warning"
         >

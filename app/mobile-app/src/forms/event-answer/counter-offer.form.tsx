@@ -66,7 +66,7 @@ export function CounterOfferForm({ venueId, busy, onClose, onSend }: Readonly<Pr
   });
 
   const footer = (
-    <XStack gap={10}>
+    <XStack gap={8}>
       <YStack flex={1}>
         <DuncitButton
           testID="counter-offer-cancel"

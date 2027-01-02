@@ -1,3 +1,4 @@
+import { ScrollView } from 'react-native';
 import { fireEvent, screen } from '@testing-library/react-native';
 
 import { VenueDetailsContent } from '@/components/details/VenueDetailsContent';
@@ -97,6 +98,21 @@ describe('VenueDetailsContent', () => {
     expect(screen.queryByTestId('venue-food-menu')).toBeNull();
     expect(screen.getByText('1 pod coming up')).toBeOnTheScreen();
     expect(screen.getByTestId('venue-summary-rating')).toHaveTextContent(/4/);
+  });
+
+  it('pads the scroll by the height of the floating order bar', () => {
+    renderContent();
+    // The page's own scroll is the one that reserves room at its foot.
+    const room = () =>
+      screen
+        .UNSAFE_getAllByType(ScrollView)
+        .map((view) => view.props.contentContainerStyle?.paddingBottom)
+        .find((padding) => padding !== undefined);
+    expect(room()).toBe(32);
+    fireEvent(screen.getByTestId('venue-bottom-bar'), 'layout', {
+      nativeEvent: { layout: { height: 90 } },
+    });
+    expect(room()).toBe(122);
   });
 
   it.each(['venue-order-food', 'venue-food-full-menu', 'venue-food-preview-a'])(

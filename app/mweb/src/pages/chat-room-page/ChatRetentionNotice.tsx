@@ -25,10 +25,10 @@ export default function ChatRetentionNotice({ deletesAt, retentionDays }: Readon
   return (
     <Stack
       direction="row"
-      spacing={0.75}
+      spacing={1}
       data-testid="chat-retention-notice"
       role="note"
-      sx={{ alignItems: 'center', justifyContent: 'center', px: 2, pb: 1 }}
+      sx={{ alignItems: 'center', justifyContent: 'center', px: { xs: 1.25, sm: 2 }, pb: 1 }}
     >
       <ScheduleRoundedIcon fontSize="inherit" sx={{ color: 'text.secondary' }} aria-hidden />
       <Typography variant="caption" sx={{ color: 'text.secondary', textAlign: 'center' }}>

@@ -64,9 +64,9 @@ function DirectMarkResult({
         textAlign: 'left',
         justifyContent: 'flex-start',
         alignItems: 'center',
-        gap: 1.25,
+        gap: 1.5,
         px: 1.5,
-        py: 1.25,
+        py: 1.5,
       }}
     >
       <Stack sx={{ flex: 1, minWidth: 0 }}>

@@ -124,6 +124,33 @@ describe('an answer still being written', () => {
   });
 });
 
+describe('a proposal after a failed approval', () => {
+  const proposal = (status: string) => ({
+    id: 'x1',
+    tool: 'pods_follow_pod',
+    tool_title: 'Follow pod',
+    risk: 'WRITE',
+    args_preview: '{}',
+    status,
+    error_message: '',
+    can_rollback: false,
+    expires_at: new Date().toISOString(),
+  });
+
+  it('is read again, and the card shows where it stands', async () => {
+    const { result } = await open(message({ status: 'COMPLETE', actions: [proposal('PENDING')] }));
+    request.mockResolvedValueOnce(one({ status: 'COMPLETE', actions: [proposal('EXPIRED')] }));
+    await act(async () => {
+      await expect(result.current.refreshAction('x1')).resolves.toBe('EXPIRED');
+    });
+    expect(result.current.thread.messages[0]?.actions[0]?.status).toBe('EXPIRED');
+    request.mockRejectedValueOnce(new Error('offline'));
+    await act(async () => {
+      await expect(result.current.refreshAction('x1')).resolves.toBeNull();
+    });
+  });
+});
+
 describe('a conversation with nothing being written', () => {
   it('asks the server nothing more, and stops listening when it closes', async () => {
     const { unmount } = await open(message({ status: 'COMPLETE', content: 'Done' }));

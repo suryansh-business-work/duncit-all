@@ -72,9 +72,10 @@ export function StepPage({ props, state, scope }: Readonly<Props>) {
         <DetailsStep
           form={form}
           hostCategories={hostCategories}
+          clubs={props.clubs}
           venues={venues}
           currencySymbol={finance.currency_symbol}
-          onEditWhen={() => state.goTo(CREATE_POD_WHERE_STEP)}
+          onEdit={state.flow.goTo}
           showTerms={!clubAdmin}
           payout={scope.venueQuote.payout}
           assignHosts={

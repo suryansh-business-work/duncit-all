@@ -14,6 +14,7 @@ export {
   type FoodTaxTranslate,
 } from './FoodTaxFields';
 export { default as VenueUsageFields, type VenueUsageFieldsProps } from './VenueUsageFields';
+export { default as VenueTaxFields, type VenueTaxFieldsProps } from './VenueTaxFields';
 export {
   default as VenueOfferAskFields,
   type VenueOfferAskFieldsProps,

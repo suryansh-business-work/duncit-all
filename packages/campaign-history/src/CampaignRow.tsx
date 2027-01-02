@@ -76,7 +76,7 @@ export function CampaignRow({ row, renderStory }: Readonly<Props>) {
                 {campaignRowLine(row.recipient, row.channel, words)}
               </Typography>
             </Box>
-            <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap', justifyContent: { sm: 'flex-end' } }}>
+            <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', justifyContent: { sm: 'flex-end' } }}>
               <OutcomeChip recipient={row.recipient} channel={row.channel} />
               <RecipientStatusChip status={row.recipient.status} />
             </Stack>

@@ -6,6 +6,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { useThemeColors } from '@/hooks/useThemeColors';
 
 import { SectionLabel } from './SectionLabel';
+import { radii } from '@duncit/auth-tokens';
 
 interface Props {
   city?: string | null;
@@ -36,7 +37,7 @@ export function LocationMap({ city, zoneName, pincode, country }: Readonly<Props
           width: '100%',
           height: 200,
           border: 0,
-          borderRadius: 18,
+          borderRadius: radii.xs,
           display: 'block',
           backgroundColor: soft,
         }}

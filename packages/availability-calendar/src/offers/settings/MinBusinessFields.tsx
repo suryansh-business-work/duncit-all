@@ -32,7 +32,7 @@ export default function MinBusinessFields({ control, idPrefix, disabled = false 
   const listError = errors.min_business?.message;
 
   return (
-    <Stack spacing={1.25} data-testid={`${idPrefix}-min-business`}>
+    <Stack spacing={1.5} data-testid={`${idPrefix}-min-business`}>
       <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
         <Typography variant="subtitle2" component="h3" sx={{ fontWeight: 700 }}>
           {t('availability.offers.minBusiness.title')}

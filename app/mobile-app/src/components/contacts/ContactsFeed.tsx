@@ -1,6 +1,7 @@
 import { useCallback, useMemo, type ReactElement } from 'react';
 import { FlatList, Platform, type ListRenderItemInfo } from 'react-native';
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import type { InvitableContact } from '@duncit/utils';
 
 import { ContactRow } from '@/components/contacts/ContactRow';
@@ -13,14 +14,13 @@ export type FeedRow = ContactRowData | InvitableContact;
 
 const keyOf = (row: FeedRow): string => ('profile' in row ? row.profile.user_id : row.phone_key);
 
-const CONTENT_STYLE = { paddingBottom: 32 };
 /** The rows read as one card: surface cells, the first and last rounded. */
 const CARD_RADIUS = 24;
 
 /** A hairline between two rows, inset past the avatar, on the card's fill. */
 function Separator() {
   return (
-    <YStack marginHorizontal={16} backgroundColor="$surface">
+    <YStack marginHorizontal={spacing.screen} backgroundColor="$surface">
       <YStack height={1} marginLeft={72} backgroundColor="$borderColor" />
     </YStack>
   );
@@ -39,6 +39,8 @@ interface Props {
   busyKey: string | null;
   onToggleSelect: (key: string) => void;
   onInvite: (key: string) => void;
+  /** Room kept under the last row, for a pinned bar when there is one. */
+  bottomRoom: number;
 }
 
 /**
@@ -61,6 +63,7 @@ export function ContactsFeed({
   busyKey,
   onToggleSelect,
   onInvite,
+  bottomRoom,
 }: Readonly<Props>) {
   const refreshControl = useScreenRefreshControl();
   const selectedKeys = useMemo(() => new Set(selected), [selected]);
@@ -69,7 +72,7 @@ export function ContactsFeed({
   const renderItem = useCallback(
     ({ item, index }: ListRenderItemInfo<FeedRow>) => (
       <YStack
-        marginHorizontal={16}
+        marginHorizontal={spacing.screen}
         backgroundColor="$surface"
         overflow="hidden"
         borderTopLeftRadius={index === 0 ? CARD_RADIUS : 0}
@@ -110,7 +113,7 @@ export function ContactsFeed({
       ListEmptyComponent={empty}
       ListFooterComponent={footer}
       ItemSeparatorComponent={Separator}
-      contentContainerStyle={CONTENT_STYLE}
+      contentContainerStyle={{ paddingBottom: bottomRoom }}
       refreshControl={refreshControl}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"

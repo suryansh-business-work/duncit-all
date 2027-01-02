@@ -5,8 +5,9 @@ import { layout } from '@duncit/auth-tokens';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { RiseItem } from '@/animations/RiseItem';
 
-/** A fold the parent owns and remembers (Recent), shown as a word, not a chevron. */
+/** A fold the parent owns and remembers (Recent), shown as a word and a chevron. */
 export interface StudioGroupFold {
   open: boolean;
   onToggle: () => void;
@@ -37,9 +38,11 @@ export function StudioMenuGroup({ id, title, rows, fold }: Readonly<Props>) {
   const card = (
     <SurfaceCard testID={`studio-group-${id}`} padding={0} overflow="hidden">
       {rows.map((row, index) => (
-        <YStack key={row.key} borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
-          {row.node}
-        </YStack>
+        <RiseItem key={row.key} index={index}>
+          <YStack borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
+            {row.node}
+          </YStack>
+        </RiseItem>
       ))}
     </SurfaceCard>
   );
@@ -68,13 +71,14 @@ export function StudioMenuGroup({ id, title, rows, fold }: Readonly<Props>) {
         >
           {title}
         </Text>
-        {fold ? (
-          <Text fontSize={14} fontWeight="600" color="$primary">
-            {fold.text}
-          </Text>
-        ) : (
+        <XStack alignItems="center" gap={4}>
+          {fold ? (
+            <Text fontSize={14} fontWeight="600" color="$primary">
+              {fold.text}
+            </Text>
+          ) : null}
           <MaterialIcons name={open ? 'expand-less' : 'expand-more'} size={20} color={muted} />
-        )}
+        </XStack>
       </XStack>
       {open ? card : null}
     </YStack>

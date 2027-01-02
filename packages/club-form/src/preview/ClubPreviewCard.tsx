@@ -4,6 +4,7 @@ import VerifiedIcon from '@mui/icons-material/Verified';
 import { DuncitButton } from '@duncit/buttons';
 import PreviewMedia from './PreviewMedia';
 import type { ClubPreviewModel } from './club-preview-model';
+import { radii } from '@duncit/auth-tokens';
 
 /**
  * The club exactly as it lands in the clubs grid — the card mWeb and the native
@@ -18,23 +19,23 @@ export default function ClubPreviewCard({ model }: Readonly<{ model: ClubPreview
       variant="outlined"
       sx={{
         width: 300,
-        borderRadius: '16px',
+        borderRadius: `${radii.xs}px`,
         overflow: 'hidden',
         boxShadow: '0 18px 42px rgba(9,7,18,0.18)',
       }}
     >
       <Box sx={{ p: 1 }}>
-        <Box sx={{ borderRadius: '16px', overflow: 'hidden' }}>
+        <Box sx={{ borderRadius: `${radii.xs}px`, overflow: 'hidden' }}>
           <PreviewMedia media={model.media[0]} title={model.name} height={154} />
         </Box>
       </Box>
-      <CardContent sx={{ pt: 0.75, '&:last-child': { pb: 1.5 } }}>
+      <CardContent sx={{ pt: 1, '&:last-child': { pb: 1.5 } }}>
         <Stack
           direction="row"
-          spacing={0.75}
+          spacing={1}
           sx={{
             alignItems: "center",
-            mb: 0.75
+            mb: 1
           }}>
           <Typography variant="subtitle1" sx={{ flex: 1, fontWeight: 700, lineHeight: 1.15 }} noWrap>
             {model.name}
@@ -42,7 +43,7 @@ export default function ClubPreviewCard({ model }: Readonly<{ model: ClubPreview
           {model.isVerified && <VerifiedIcon color="primary" sx={{ fontSize: 18 }} />}
         </Stack>
         {model.categoryText && (
-          <Chip size="small" label={model.categoryText} sx={{ mb: 0.75, fontWeight: 700 }} />
+          <Chip size="small" label={model.categoryText} sx={{ mb: 1, fontWeight: 700 }} />
         )}
         {model.description && (
           <Typography

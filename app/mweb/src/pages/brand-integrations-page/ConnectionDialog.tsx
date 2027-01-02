@@ -1,8 +1,7 @@
 import { useState } from 'react';
-import { Dialog, DialogContent, DialogTitle, IconButton } from '@mui/material';
-import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import { fireAndForget, logs } from '@duncit/logs';
 import { connectionToValues, integrationTitle, type ConnectionFormValues, type IntegrationProvider } from '@duncit/forms/schemas';
+import ResponsiveDialog from '../../components/ResponsiveDialog';
 import { useTranslation } from '../../i18n/useTranslation';
 import { ConnectionForm } from './connection-form';
 import type { PartnerIntegration } from './queries';
@@ -32,25 +31,22 @@ export default function ConnectionDialog({ provider, connection, saving, onSave,
   };
 
   return (
-    <Dialog open fullWidth maxWidth="sm" onClose={saving ? undefined : onClose} aria-labelledby="connection-dialog-title" data-testid="connection-dialog">
-      <DialogTitle id="connection-dialog-title" sx={{ fontWeight: 700, pr: 6 }}>
-        {t(connection ? 'partners.integrations.editTitle' : 'partners.integrations.addTitle', { vars: { provider: providerName } })}
-        <IconButton aria-label={t('shell.common.close')} onClick={onClose} disabled={saving} sx={{ position: 'absolute', right: 8, top: 8 }}>
-          <CloseRoundedIcon />
-        </IconButton>
-      </DialogTitle>
-      <DialogContent>
-        <ConnectionForm
-          provider={provider}
-          defaultValues={connectionToValues(connection)}
-          hasSecret={connection?.status.has_secret === true}
-          hasSandboxSecret={connection?.status.has_sandbox_secret === true}
-          busy={saving}
-          apiError={apiError}
-          onSave={submit}
-          onCancel={onClose}
-        />
-      </DialogContent>
-    </Dialog>
+    <ResponsiveDialog
+      open
+      onClose={saving ? () => undefined : onClose}
+      title={t(connection ? 'partners.integrations.editTitle' : 'partners.integrations.addTitle', { vars: { provider: providerName } })}
+      testId="connection-dialog"
+    >
+      <ConnectionForm
+        provider={provider}
+        defaultValues={connectionToValues(connection)}
+        hasSecret={connection?.status.has_secret === true}
+        hasSandboxSecret={connection?.status.has_sandbox_secret === true}
+        busy={saving}
+        apiError={apiError}
+        onSave={submit}
+        onCancel={onClose}
+      />
+    </ResponsiveDialog>
   );
 }

@@ -70,7 +70,7 @@ export function StudioOptionRow({
             testID={`${testID}-count`}
             minWidth={22}
             height={22}
-            paddingHorizontal={6}
+            paddingHorizontal={8}
             borderRadius={11}
             alignItems="center"
             justifyContent="center"

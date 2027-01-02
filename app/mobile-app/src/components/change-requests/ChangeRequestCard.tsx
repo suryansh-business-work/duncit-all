@@ -14,17 +14,17 @@ import { ToneChip } from '@/components/club-admin/ToneChip';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 
-/** One `Label / Value` fact on a card. Hoisted, never redefined per render. */
+/** One `Label … Value` line on a card. Hoisted, never redefined per render. */
 function Fact({ label, value }: Readonly<{ label: string; value: string }>) {
   return (
-    <YStack flexBasis="45%" flexGrow={1} gap={2}>
-      <Text fontSize={12} fontWeight="500" color="$muted" numberOfLines={1}>
+    <XStack gap={12} justifyContent="space-between">
+      <Text fontSize={14} color="$muted">
         {label}
       </Text>
-      <Text fontSize={14} fontWeight="600" color="$color" numberOfLines={1}>
+      <Text flexShrink={1} fontSize={14} fontWeight="600" color="$color" textAlign="right">
         {value}
       </Text>
-    </YStack>
+    </XStack>
   );
 }
 
@@ -33,6 +33,8 @@ interface Props {
   /** Already formatted in the admin's date/time settings by the section. */
   when: string;
   filedOn: string;
+  /** The slot a venue was offered, already formatted. */
+  slot?: string;
   testID: string;
   busy: boolean;
   /** Set on the "waiting on you" list. */
@@ -40,6 +42,8 @@ interface Props {
   onPass?: () => void;
   /** Set on the requester's own list, while it is still theirs to pull. */
   onWithdraw?: () => void;
+  /** Draws the "Open" link under the answers, to the pod itself. */
+  onOpen?: () => void;
 }
 
 /**
@@ -54,11 +58,13 @@ export function ChangeRequestCard({
   row,
   when,
   filedOn,
+  slot,
   testID,
   busy,
   onApprove,
   onPass,
   onWithdraw,
+  onOpen,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const colors = useThemeColors();
@@ -103,22 +109,22 @@ export function ChangeRequestCard({
 
       <YStack height={1} backgroundColor="$borderColor" />
 
-      <XStack gap={12} flexWrap="wrap">
+      <YStack gap={8}>
         <Fact label={t('changeRequest.requestNo')} value={row.change_request_no} />
         <Fact label={t('changeRequest.filedOn')} value={filedOn} />
         <Fact label={t('changeRequest.attendees')} value={String(row.pod.attendee_count)} />
         {row.health_penalty > 0 ? (
           <Fact label={t('changeRequest.pointsDeducted')} value={`-${row.health_penalty}`} />
         ) : null}
-      </XStack>
-
-      <YStack gap={2}>
-        <Text fontSize={12} fontWeight="500" color="$muted">
-          {t('changeRequest.reason')}
-        </Text>
-        <Text fontSize={14} color="$color">
-          {row.reason || t('changeRequest.noReason')}
-        </Text>
+        {/* Only the requester's own list says who holds the offer. */}
+        {onWithdraw ? (
+          <Fact
+            label={t('changeRequest.offeredTo')}
+            value={row.offer?.display_name || t('changeRequest.nobodyYet')}
+          />
+        ) : null}
+        {slot ? <Fact label={t('changeRequest.slot')} value={slot} /> : null}
+        <Fact label={t('changeRequest.reason')} value={row.reason || t('changeRequest.noReason')} />
       </YStack>
 
       {onApprove || onPass || withdraw ? (
@@ -160,6 +166,17 @@ export function ChangeRequestCard({
               />
             </YStack>
           ) : null}
+        </XStack>
+      ) : null}
+
+      {onOpen ? (
+        <XStack justifyContent="center">
+          <DuncitButton
+            testID={`${testID}-open`}
+            label={t('changeRequest.open')}
+            onPress={onOpen}
+            variant="ghost"
+          />
         </XStack>
       ) : null}
     </SurfaceCard>

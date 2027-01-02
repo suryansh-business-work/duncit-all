@@ -97,6 +97,13 @@ describe('ReviewSection', () => {
     expect(screen.getByText('123456789 · HDFC0001234')).toBeTruthy();
   });
 
+  it('names the business type the venue declared for GST', async () => {
+    mountSection((form) => <ReviewSection form={form} />, { ...complete, tax_category: 'HOTEL' }, { mocks: categoryMocks });
+
+    expect(await screen.findByText('Business type for GST')).toBeTruthy();
+    expect(screen.getByText('Hotel')).toBeTruthy();
+  });
+
   it('lists every category of a venue in several, primary first, under a plural label', async () => {
     mountSection(
       (form) => <ReviewSection form={form} />,
@@ -206,8 +213,8 @@ describe('ReviewSection', () => {
   it('marks every unanswered row with a dash and skips the category lookups it cannot make', () => {
     mountSection((form) => <ReviewSection form={form} />, {}, { mocks: categoryMocks });
 
-    // Name, type, category, address, capacity, documents, GSTIN, PAN, owner,
-    // email, phone, payout method, holder and payout details are all empty.
-    expect(screen.getAllByText('—')).toHaveLength(14);
+    // Name, type, category, address, capacity, documents, GSTIN, tax category,
+    // PAN, owner, email, phone, payout method, holder and payout details are all empty.
+    expect(screen.getAllByText('—')).toHaveLength(15);
   });
 });

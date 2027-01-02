@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii, spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import type { VenueChatCounterpart } from '@duncit/utils';
 
@@ -33,9 +34,9 @@ export function VenueChatHeaderBar({ counterpart, venueSide, onBack, onContact }
     <XStack
       testID="venue-chat-header"
       alignItems="center"
-      gap={12}
-      paddingHorizontal={16}
-      paddingVertical={8}
+      gap={spacing.md}
+      paddingHorizontal={spacing.screen}
+      paddingVertical={spacing.sm}
       borderBottomWidth={1}
       borderColor="$borderColor"
     >
@@ -88,10 +89,10 @@ export function VenueChatHeaderBar({ counterpart, venueSide, onBack, onContact }
           aria-label={t('availability.offers.chat.contact')}
           onPress={onContact}
           alignItems="center"
-          gap={6}
+          gap={8}
           minHeight={40}
           paddingHorizontal={12}
-          borderRadius={999}
+          borderRadius={radii.pill}
           backgroundColor="$soft"
           pressStyle={PRESS_STYLE.control}
         >

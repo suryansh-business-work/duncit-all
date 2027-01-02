@@ -1,7 +1,8 @@
 import { gql } from '@apollo/client';
 
 /** Club-centric discovery search — clubs grouped by whether they host a pod in
- * the next 7 days, with follower counts and the viewer's follow state. */
+ * the next 7 days, with follower counts and the viewer's follow state. With
+ * `browse` and nothing to search it returns what is on. */
 export const SEARCH_DISCOVERY = gql`
   query SearchDiscovery($input: SearchDiscoveryInput) {
     searchDiscovery(input: $input) {

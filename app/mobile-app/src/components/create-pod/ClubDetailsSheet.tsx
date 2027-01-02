@@ -9,6 +9,7 @@ import { SHEET_SAFE_AREA } from '@/components/DuncitDialog/sheet-body';
 import { ClubSocialLinks } from '@/components/details/club/ClubSocialLinks';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { ClubAdminContactRow } from './ClubAdminContactRow';
 import type { CreatePodClub } from './create-pod.types';
@@ -25,7 +26,7 @@ function ClubExtras({ details }: Readonly<{ details: CreatePodClubDetails }>) {
   const { t } = useTranslation();
   const { warning } = useThemeColors();
   return (
-    <YStack gap={14}>
+    <YStack gap={12}>
       <XStack testID="club-preview-rating" alignItems="center" gap={4}>
         <MaterialIcons name="star" size={16} color={warning} />
         {details.ratings_count > 0 ? (
@@ -41,7 +42,7 @@ function ClubExtras({ details }: Readonly<{ details: CreatePodClubDetails }>) {
         )}
       </XStack>
       <ClubSocialLinks club={details} />
-      <YStack gap={10}>
+      <YStack gap={8}>
         <Text fontSize={14} fontWeight="600" color="$color" role="heading">
           {t('mweb.createPod.clubAdmins')}
         </Text>
@@ -145,7 +146,7 @@ export function ClubDetailsSheet({ club, open, onClose }: Readonly<Props>) {
                 </XStack>
               </XStack>
               <ScrollView showsVerticalScrollIndicator={false}>
-                <YStack gap={14}>
+                <YStack gap={12}>
                   {images.length > 0 ? (
                     <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                       <XStack gap={8}>
@@ -153,7 +154,7 @@ export function ClubDetailsSheet({ club, open, onClose }: Readonly<Props>) {
                           <AppImage
                             key={item.url}
                             source={{ uri: item.url }}
-                            style={{ width: 88, height: 66, borderRadius: 16 }}
+                            style={{ width: 88, height: 66, borderRadius: radii.xs }}
                           />
                         ))}
                       </XStack>

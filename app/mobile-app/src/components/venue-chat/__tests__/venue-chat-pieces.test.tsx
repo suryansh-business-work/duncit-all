@@ -98,6 +98,12 @@ describe('VenueChatContactSheet', () => {
     expect(openURL).toHaveBeenCalledWith('tel:+91 9000000002');
     fireEvent.press(screen.getByTestId('venue-chat-host-email'));
     expect(openURL).toHaveBeenCalledWith('mailto:ravi@example.com');
+    openURL.mockClear();
+    fireEvent.press(screen.getByTestId('venue-chat-host-call'));
+    expect(openURL).toHaveBeenCalledWith('tel:+91 9000000002');
+    fireEvent.press(screen.getByTestId('venue-chat-host-mail'));
+    expect(openURL).toHaveBeenCalledWith('mailto:ravi@example.com');
+    expect(screen.getByTestId('venue-chat-host-call').props['aria-label']).toBe('Call Ravi Kumar');
     fireEvent.press(screen.getByTestId('venue-chat-host-profile'));
     // The sheet closes; the chat stays underneath.
     expect(props.onClose).toHaveBeenCalled();
@@ -112,6 +118,8 @@ describe('VenueChatContactSheet', () => {
     expect(within(card).getByText('Ask for Asha Rao')).toBeOnTheScreen();
     expect(screen.getByTestId('venue-chat-venue-phone')).toBeOnTheScreen();
     expect(screen.queryByTestId('venue-chat-venue-email')).toBeNull();
+    expect(screen.getByTestId('venue-chat-venue-call')).toBeOnTheScreen();
+    expect(screen.queryByTestId('venue-chat-venue-mail')).toBeNull();
     fireEvent.press(screen.getByTestId('venue-chat-venue-page'));
     expect(props.onViewVenue).toHaveBeenCalledWith('venue-1');
   });

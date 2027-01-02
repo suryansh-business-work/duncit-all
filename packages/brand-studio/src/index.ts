@@ -1,6 +1,12 @@
 export { BrandStudioHost, type BrandStudioHostValue } from './host';
 export { BrandWizardRoute } from './brand/brand-wizard';
 export { default as BrandSettingsPage } from './brand/brand-settings/BrandSettingsPage';
+export { usePickupActions, type PickupNotice } from './brand/brand-settings/BrandSettingsPage/usePickupActions';
+export { default as DeleteWarehouseDialog } from './brand/brand-settings/BrandSettingsPage/DeleteWarehouseDialog';
+export { useWarehouseEditor } from './brand/brand-settings/useWarehouseEditor';
+export type { WarehouseCardProps } from './brand/brand-settings/WarehouseCard';
+export { WarehouseForm } from './brand/brand-settings/warehouse-form';
+export { MY_BRAND_WAREHOUSES, SYNC_MY_WAREHOUSES, type BrandWarehouse, type WarehouseSyncResult } from './brand/brand-settings/warehouse.queries';
 export { default as BrandDeleteButton } from './brand/BrandDeleteButton';
 export { default as BrandPauseDialog } from './brand/BrandPauseDialog';
 export * from './brand/deletion-request';
@@ -9,7 +15,7 @@ export { default as ConnectionDialog } from './brand/integrations/ConnectionDial
 export type { PartnerIntegration } from './brand/integrations/integrations.queries';
 export * from './brand/queries';
 export { default as ListProductsPage } from './products/ListProductsPage';
-export type { ListingNotice, ProductListingsComponent, ProductListingsProps } from './products/listings.types';
+export type { ListingNotice, ProductListFrameProps, ProductSettingsFrameProps, ProductDetailFrameProps, ProductListingsComponent, ProductListingsProps } from './products/listings.types';
 export { useListingManager } from './products/useListingManager';
 export { ListingProduct, ListingStatus, QuantityCell } from './products/ProductListingCells';
 export { default as ProductRowActions } from './products/ProductRowActions';

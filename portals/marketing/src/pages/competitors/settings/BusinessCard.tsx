@@ -1,6 +1,6 @@
-import { useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { useQuery } from '@apollo/client/react';
-import { Accordion, AccordionDetails, AccordionSummary, Alert, FormControlLabel, Skeleton, Stack, Switch, Typography } from '@mui/material';
+import { Accordion, AccordionDetails, AccordionSummary, Alert, Box, FormControlLabel, FormHelperText, Skeleton, Stack, Switch, Typography } from '@mui/material';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { DuncitButton } from '@duncit/buttons';
@@ -39,6 +39,7 @@ interface WeightsProps {
 function BusinessWeights({ business, readOnly, busy, defaults, onSave }: Readonly<WeightsProps>) {
   const { t } = useTranslation();
   const [own, setOwn] = useState(business.weights !== null);
+  const hintId = useId();
   const toggle = (next: boolean) => {
     setOwn(next);
     if (next || !business.weights) return;
@@ -50,7 +51,15 @@ function BusinessWeights({ business, readOnly, busy, defaults, onSave }: Readonl
   };
   return (
     <Stack spacing={1.5}>
-      <FormControlLabel control={<Switch checked={own} disabled={readOnly || busy} onChange={(event) => toggle(event.target.checked)} />} label={t('marketing.competitors.settings.ownWeights')} />
+      <Box>
+        <FormControlLabel
+          control={<Switch checked={own} disabled={readOnly || busy} onChange={(event) => toggle(event.target.checked)} slotProps={{ input: { 'aria-describedby': hintId } }} />}
+          label={t('marketing.competitors.settings.ownWeights')}
+        />
+        <FormHelperText id={hintId} sx={{ mt: 0, ml: 0 }}>
+          {t('marketing.competitors.settings.ownWeightsHint')}
+        </FormHelperText>
+      </Box>
       {own ? (
         <WeightsForm weights={business.weights ?? defaults} readOnly={readOnly} busy={busy} onSubmit={onSave} />
       ) : (

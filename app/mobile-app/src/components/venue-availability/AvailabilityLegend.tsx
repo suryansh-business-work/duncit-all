@@ -13,9 +13,9 @@ function LegendItem({ tone, label }: Readonly<LegendItemProps>) {
   return (
     <XStack
       alignItems="center"
-      gap={6}
-      paddingHorizontal={10}
-      paddingVertical={5}
+      gap={8}
+      paddingHorizontal={8}
+      paddingVertical={4}
       borderRadius={999}
       backgroundColor="$soft"
     >
@@ -42,7 +42,7 @@ export function AvailabilityLegend() {
     { id: 'leave', tone: '$danger', label: t('availability.legend.leave') },
   ];
   return (
-    <XStack flexWrap="wrap" gap={6} testID="availability-legend">
+    <XStack flexWrap="wrap" gap={8} testID="availability-legend">
       {items.map((item) => (
         <LegendItem key={item.id} tone={item.tone} label={item.label} />
       ))}

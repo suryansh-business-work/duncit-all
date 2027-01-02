@@ -10,6 +10,9 @@ import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
 import { loadNotifyRecipients, recipientName } from '@services/notify/notify.recipients';
 import { getFinanceSettings } from '@modules/finance/finance/finance.model';
 import { effectiveGstPct } from '@modules/finance/finance/gstRegistration';
+import { cartGstPct } from '@modules/finance/finance/gstRates';
+import { podGstPct } from '@modules/finance/finance/gstSetup';
+import { assertPodShopOrderingOpen } from '@modules/finance/finance/podShopOrdering';
 import { bookingTermsService, type BookingTerms } from '@modules/finance/bookingTerms/bookingTerms.service';
 import { invoiceDataForPayment } from './payment.invoice';
 import { generateInvoicePdf } from '@services/invoice/invoice.pdf';
@@ -48,6 +51,7 @@ import { logs } from '@observability/log';
 import { sendEmail } from '@services/email/email.service';
 import { getUrlConfigs } from '@config/url-configs';
 import { assertPodOpenForBooking } from '@utils/hidden';
+import type { ProductCheckoutGstDTO } from './payment.validator';
 import { podBookingClosed } from '@modules/pods/pod/pod.lifecycle';
 import { EMPTY_RENTALS, resolveRentalLines, type RentalResolution } from '@modules/venues/venueRental/rentalCheckout';
 import { paymentRentalLines } from '@modules/venues/venueRental/rentalLines';
@@ -200,7 +204,7 @@ export interface QuoteBreakup {
 
 export async function computeQuote(
   amount: number,
-  opts?: { inclusive?: boolean; untaxed?: number }
+  opts?: { inclusive?: boolean; untaxed?: number; gstPct?: number }
 ): Promise<QuoteBreakup> {
   const fs = await getFinanceSettings();
   const f = fs.platform_fee_pct / 100;
@@ -214,7 +218,8 @@ export async function computeQuote(
   // Mirror the settlement engine (breakdown.math.ts): GST is extracted inclusive
   // from the total (P × g/(100+g)); the taxable value is the net-of-GST amount.
   // 0 while Duncit is not GST-registered: an unregistered business charges no GST.
-  const gstPct = effectiveGstPct(fs);
+  // A checkout whose payment type has its own rate (finance/gstRates) passes it.
+  const gstPct = opts?.gstPct ?? effectiveGstPct(fs);
   const gst_amount = inclusive
     ? round2((taxable * gstPct) / (100 + gstPct))
     : round2(taxable * (gstPct / 100));
@@ -261,6 +266,8 @@ interface ResolvedProductLine {
   unit_cost: number;
   gross: number;
   fulfilment_method?: string;
+  /** The product's HSN code, which picks its category's GST rate. */
+  hsn_code?: string;
 }
 
 interface ProductResolution {
@@ -337,6 +344,7 @@ function buildResolvedLine(row: MergedSelection, snapshot: any, product: any, po
     unit_cost: unitCost,
     gross: round2(unitCost * row.quantity),
     fulfilment_method: row.fulfilment_method,
+    ...(product?.hsn_code ? { hsn_code: String(product.hsn_code) } : {}),
   };
 }
 
@@ -395,9 +403,10 @@ async function resolveProductLines(pod: any, selectedProducts: any[] = []): Prom
     (id) => Types.ObjectId.isValid(id)
   );
   const products = await InventoryProductModel.find({ _id: { $in: productIds } })
-    .select('product_name variants delivery_target is_active brand_id')
+    .select('product_name variants delivery_target is_active brand_id hsn_code')
     .lean();
   await assertProductsActive(products);
+  await assertPodShopOrderingOpen(products);
   const productMap = new Map<string, any>(products.map((p: any) => [String(p._id), p]));
 
   const lines: ResolvedProductLine[] = [];
@@ -537,9 +546,10 @@ async function applyCoupon(
   userId: string,
   discountsOff: number,
   uncouponed = 0,
-  untaxed = 0
+  untaxed: number,
+  gstPct?: number
 ) {
-  const originalQuote = await computeQuote(payableAmount, { untaxed });
+  const originalQuote = await computeQuote(payableAmount, { untaxed, gstPct });
   const originalTotal = round2(originalQuote.total + discountsOff);
   const code = (input.coupon_code || '').trim();
   if (!code) {
@@ -558,7 +568,7 @@ async function applyCoupon(
     throw new GraphQLError(result.message ?? 'Invalid coupon', {
       extensions: { code: 'BAD_USER_INPUT' },
     });
-  const quote = await computeQuote(round2(result.final_total + uncouponed), { untaxed });
+  const quote = await computeQuote(round2(result.final_total + uncouponed), { untaxed, gstPct });
   return {
     quote,
     originalTotal,
@@ -617,11 +627,27 @@ export async function applyCoins(
   const coinsRedeemed = await redeemableCoins(requested, userId, Math.max(0, Math.floor(bill.rounded - uncoined)));
   // Coins that also cover the round-off take the taxable value to zero, never below.
   const priced =
-    coinsRedeemed > 0 ? await computeQuote(Math.max(0, round2(quote.total - coinsRedeemed)), { untaxed }) : quote;
+    coinsRedeemed > 0
+      ? await computeQuote(Math.max(0, round2(quote.total - coinsRedeemed)), { untaxed, gstPct: quote.gst_pct })
+      : quote;
   return {
     quote: { ...priced, total: bill.rounded - coinsRedeemed, round_off: bill.round_off },
     coinsRedeemed,
   };
+}
+
+export const SHOP_COINS_MESSAGE = "Duncit Coins can't be used on shop orders. Turn coins off and try again.";
+
+/**
+ * A pod shop order takes no Duncit Coins. An older app that still sends some is
+ * told why, rather than charged more than the total it showed.
+ */
+async function priceShopOrder(requestedCoins: unknown, userId: string, couponedQuote: QuoteBreakup): Promise<QuoteBreakup> {
+  if (Number(requestedCoins) >= 1) {
+    throw new GraphQLError(SHOP_COINS_MESSAGE, { extensions: { code: 'BAD_USER_INPUT' } });
+  }
+  // The checkout's one settlement rule, with no coins: the bill rounds up to a whole rupee.
+  return (await applyCoins(0, userId, couponedQuote)).quote;
 }
 
 /** How a zero-charge order was settled. It skips the gateway either way, but the
@@ -744,7 +770,8 @@ async function priceCheckout(input: Parameters<typeof resolvePayable>[0], userId
   const uncharged = payable.rentals.total;
   const untaxed = payable.rentals.untaxed;
   const discountsOff = round2(payable.smartIncentive.amount);
-  const couponed = await applyCoupon(input, payable.payableAmount, userId, discountsOff, uncharged, untaxed);
+  const gstPct = payable.pod ? await podGstPct(payable.pod) : undefined;
+  const couponed = await applyCoupon(input, payable.payableAmount, userId, discountsOff, uncharged, untaxed, gstPct);
   const { quote, coinsRedeemed } = await applyCoins(input.redeem_coins, userId, couponed.quote, uncharged, untaxed);
   assertTotalAsShown(quote.total, input.expected_total);
   const booking_terms = await bookingTermsService.get(input.pod_id, payable.products.lines.map((line) => line.product_id));
@@ -782,14 +809,8 @@ interface ProductPayableResolution {
   bookingTerms: BookingTerms;
 }
 
-/**
- * Resolve a standalone product cart (possibly spanning multiple pods) into
- * priced, invoice-ready lines + the live ShipRocket delivery charge. Reuses the
- * per-pod resolver so every gate (variant/stock/sold_count) still applies, and
- * requires a delivery address whenever any line ships.
- */
-async function resolveProductPayable(input: any): Promise<ProductPayableResolution> {
-  const items: any[] = Array.isArray(input.items) ? input.items : [];
+/** Price a product cart's lines, each pod's through its own resolver so every gate (variant/stock/sold_count) applies. */
+async function resolveCartLines(items: Parameters<typeof groupItemsByPod>[0]) {
   if (items.length === 0) {
     throw new GraphQLError('Your cart is empty', { extensions: { code: 'BAD_USER_INPUT' } });
   }
@@ -805,6 +826,17 @@ async function resolveProductPayable(input: any): Promise<ProductPayableResoluti
     productsTotal = round2(productsTotal + resolution.total);
     if (resolution.needs_shipping) needsShipping = true;
   }
+  return { lines, productsTotal, needsShipping };
+}
+
+/**
+ * Resolve a standalone product cart (possibly spanning multiple pods) into
+ * priced, invoice-ready lines + the live ShipRocket delivery charge, requiring
+ * a delivery address whenever any line ships.
+ */
+async function resolveProductPayable(input: any): Promise<ProductPayableResolution> {
+  const items: any[] = Array.isArray(input.items) ? input.items : [];
+  const { lines, productsTotal, needsShipping } = await resolveCartLines(items);
   if (needsShipping && !hasShipTo(input.shipping_address)) {
     throw new GraphQLError('A delivery address is required for shipped products', {
       extensions: { code: 'BAD_USER_INPUT' },
@@ -830,9 +862,18 @@ async function resolveProductPayable(input: any): Promise<ProductPayableResoluti
 
 /** Coupon + GST for a product cart: the discount applies to the product subtotal
  * only; shipping is added after, and GST is extracted inclusive from the whole. */
-async function applyProductCoupon(input: any, productsTotal: number, shippingCharge: number, userId: string) {
+async function applyProductCoupon(
+  input: any,
+  resolution: Pick<ProductPayableResolution, 'lines' | 'productsTotal' | 'shipping'>,
+  userId: string
+) {
+  const { productsTotal } = resolution;
+  const shippingCharge = resolution.shipping.total;
+  const fs = await getFinanceSettings();
+  const goods = resolution.lines.map((l) => ({ amount: l.gross, hsn: l.hsn_code ?? '' }));
+  const gstPctFor = (goodsPaid: number) => cartGstPct(fs, goods, goodsPaid, shippingCharge);
   const gross = round2(productsTotal + shippingCharge);
-  const originalQuote = await computeQuote(gross);
+  const originalQuote = await computeQuote(gross, { gstPct: gstPctFor(productsTotal) });
   const code = (input.coupon_code || '').trim();
   if (!code) {
     return { quote: originalQuote, originalTotal: originalQuote.total, couponCode: null as string | null, couponDiscount: 0 };
@@ -842,7 +883,8 @@ async function applyProductCoupon(input: any, productsTotal: number, shippingCha
   if (!result.ok) {
     throw new GraphQLError(result.message ?? 'Invalid coupon', { extensions: { code: 'BAD_USER_INPUT' } });
   }
-  const quote = await computeQuote(round2((Number(result.final_total) || 0) + shippingCharge));
+  const goodsPaid = Number(result.final_total) || 0;
+  const quote = await computeQuote(round2(goodsPaid + shippingCharge), { gstPct: gstPctFor(goodsPaid) });
   return {
     quote,
     originalTotal: originalQuote.total,
@@ -1320,26 +1362,27 @@ export const paymentService = {
     // server to re-price, and only the ticket multiplies.
     // Settled like a charge with no coins, so the preview carries the same
     // whole-rupee total and round-off a checkout of this amount would.
-    const settled = async (amount: number) =>
-      (await applyCoins(0, null, await computeQuote(amount))).quote;
+    const settled = async (amount: number, gstPct?: number) =>
+      (await applyCoins(0, null, await computeQuote(amount, { gstPct }))).quote;
     if (!input.pod_id) {
       return { ...(await settled(input.amount)), ...quoteDiscounts(NO_SMART_INCENTIVE) };
     }
     const pod = await PodModel.findById(input.pod_id).select(
-      'pod_type pod_amount no_of_spots pod_attendees extra_seats smart_incentive_enabled smart_incentive_pct'
+      'club_id pod_type pod_amount no_of_spots pod_attendees extra_seats smart_incentive_enabled smart_incentive_pct'
     );
     if (!pod) throw new GraphQLError('Pod not found', { extensions: { code: 'NOT_FOUND' } });
     const incentivePct = await smartIncentiveService.pctForCheckout(pod, userId);
+    const gstPct = await podGstPct(pod);
     if (seats <= 1) {
       const smartIncentive = smartIncentiveFor(Number(pod.pod_amount || 0), incentivePct);
       const amount = round2((Number(input.amount) || 0) - smartIncentive.amount);
-      return { ...(await settled(amount)), ...quoteDiscounts(smartIncentive) };
+      return { ...(await settled(amount, gstPct)), ...quoteDiscounts(smartIncentive) };
     }
     clampSeatsForPod(pod, seats);
     const ticket = Number(pod.pod_amount || 0);
     const extras = Math.max(round2(Number(input.amount) || 0) - ticket, 0);
     const priced = pricePodBooking(pod, seats, extras, incentivePct);
-    return { ...(await settled(priced.payableAmount)), ...quoteDiscounts(priced.smartIncentive) };
+    return { ...(await settled(priced.payableAmount, gstPct)), ...quoteDiscounts(priced.smartIncentive) };
   },
 
   async list(filter?: PaymentListFilter, limit = 200, scope: PodScope = null) {
@@ -1665,6 +1708,19 @@ export const paymentService = {
     };
   },
 
+  /**
+   * The GST a shop order's invoice will show, priced by the same code the
+   * checkout charges with. Null while neither the shop nor the delivery rate is
+   * on: the general rate the app already previews is then the bill's rate.
+   */
+  async productCheckoutGst(input: ProductCheckoutGstDTO, userId: string) {
+    if (cartGstPct(await getFinanceSettings(), [], 0, 0) === undefined) return null;
+    const { lines, productsTotal } = await resolveCartLines(input.items);
+    const shipping = { total: input.delivery_charge, breakup: [], all_quoted: true };
+    const { quote } = await applyProductCoupon(input, { lines, productsTotal, shipping }, userId);
+    return { gst_pct: quote.gst_pct, gst_amount: quote.gst_amount };
+  },
+
   /** Standalone product-cart checkout via the dummy gateway (no pod ticket). */
   async dummyProductCheckout(input: any, userId: string) {
     const fs = await getFinanceSettings();
@@ -1678,13 +1734,8 @@ export const paymentService = {
       originalTotal,
       couponCode,
       couponDiscount,
-    } = await applyProductCoupon(
-      input,
-      resolution.productsTotal,
-      resolution.shipping.total,
-      userId
-    );
-    const { quote, coinsRedeemed } = await applyCoins(input.redeem_coins, userId, couponedQuote);
+    } = await applyProductCoupon(input, resolution, userId);
+    const quote = await priceShopOrder(input.redeem_coins, userId, couponedQuote);
     assertTotalAsShown(quote.total, input.expected_total, CART_REFRESH);
 
     // PENDING until the finalizer promotes it — see dummyCheckout.
@@ -1710,7 +1761,7 @@ export const paymentService = {
       currency_symbol: quote.currency_symbol,
       coupon_code: couponCode,
       coupon_discount: couponDiscount,
-      coins_redeemed: coinsRedeemed,
+      coins_redeemed: 0,
       status: failed ? 'FAILED' : 'PENDING',
       gateway: 'DUMMY',
       gateway_ref: failed ? null : `dummy_${Date.now()}`,
@@ -1736,13 +1787,8 @@ export const paymentService = {
       originalTotal,
       couponCode,
       couponDiscount,
-    } = await applyProductCoupon(
-      input,
-      resolution.productsTotal,
-      resolution.shipping.total,
-      userId
-    );
-    const { quote, coinsRedeemed } = await applyCoins(input.redeem_coins, userId, couponedQuote);
+    } = await applyProductCoupon(input, resolution, userId);
+    const quote = await priceShopOrder(input.redeem_coins, userId, couponedQuote);
     assertTotalAsShown(quote.total, input.expected_total, CART_REFRESH);
     const payment_id = newPaymentId();
     await couponService.reserve(couponCode, { payment_id, userId });
@@ -1765,7 +1811,7 @@ export const paymentService = {
       currency_symbol: quote.currency_symbol,
       coupon_code: couponCode,
       coupon_discount: couponDiscount,
-      coins_redeemed: coinsRedeemed,
+      coins_redeemed: 0,
     };
 
     // Nothing left to charge (100%-off coupon, or coins covering the whole

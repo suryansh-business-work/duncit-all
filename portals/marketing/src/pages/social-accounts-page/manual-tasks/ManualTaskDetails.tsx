@@ -7,7 +7,7 @@ import type { SocialManualTask } from './manualTasks.queries';
 function Line({ label, value }: Readonly<{ label: string; value: string }>) {
   if (!value) return null;
   return (
-    <Stack spacing={0.25}>
+    <Stack spacing={0.5}>
       <Typography variant="caption" color="text.secondary">
         {label}
       </Typography>

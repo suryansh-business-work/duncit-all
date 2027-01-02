@@ -36,6 +36,7 @@ const full: HostRow = {
   pan_number: 'PAN', aadhar_number: 'AAD', status: 'APPROVED', is_active: true, submitted_at: '2026-01-02',
   host_commission_pct: 12,
   host_commission_override: 12,
+  own_venue_commission_override: 18,
   host_categories: [
     { super_category_id: 'sup-1', category_id: 'cat-1', sub_category_id: 'sub-1', super_category_name: 'For You', category_name: 'Sports', sub_category_name: 'Badminton', request_no: 'HOSTREQ-000001' },
     { super_category_id: 'sup-2', category_id: 'cat-2', sub_category_id: 'sub-2', super_category_name: '', category_name: 'Music', sub_category_name: '', request_no: '' },
@@ -70,7 +71,10 @@ describe('HostsTable', () => {
     expect(screen.getByText('For You › Sports › Badminton')).toBeInTheDocument();
     expect(screen.getByText('Music')).toBeInTheDocument();
     expect(screen.getByText('12%')).toBeInTheDocument();
-    expect(screen.getByText('Default')).toBeInTheDocument();
+    // A host following the default, in either venue column.
+    expect(screen.getAllByText('Default').length).toBeGreaterThan(1);
+    // Their own-venue commission has its own column.
+    expect(screen.getByText('18%')).toBeInTheDocument();
     // 'Active' matches the column header + the active chip.
     expect(screen.getAllByText('Active').length).toBeGreaterThan(1);
     // A non-APPROVED host (SUBMITTED/DRAFT) is Inactive, so more than one shows.

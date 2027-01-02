@@ -67,9 +67,10 @@ const drawn = (data: InvoiceData) =>
     doc.end();
   });
 
-// A4 is 595.28pt wide and the invoice keeps a 48pt margin on each side.
-const RIGHT_EDGE = 595.28 - 48;
-const DESC_WIDTH = 252;
+// A4 is 595.28pt wide and every money document keeps a 44pt margin on each side.
+const RIGHT_EDGE = 595.28 - 44;
+// What the description column is left once qty, price, amount and the gaps are taken out.
+const DESC_WIDTH = 595.28 - 88 - 16 - (32 + 82 + 90) - 3 * 8;
 const LONG_DESC =
   'Pod booking · Sunday sunset board games meetup at the riverside cafe, with snacks, ' +
   'two rounds of Catan and a long table reserved for the whole group until late';
@@ -80,7 +81,7 @@ describe('generateInvoicePdf currency', () => {
 
     expect(text.some((entry) => entry.text.includes('₹'))).toBe(false);
     expect(text.map((entry) => entry.text)).toEqual(
-      expect.arrayContaining(['INR 847.46', 'INR 152.54', 'INR 1000.00'])
+      expect.arrayContaining(['INR 847.46', 'INR 76.27', 'INR 1000.00'])
     );
   });
 
@@ -121,7 +122,7 @@ describe('generateInvoicePdf line items', () => {
     const short = drawnOnce(await drawn(twoItems('Short')), 'Second item');
     const wrapped = drawnOnce(await drawn(twoItems(LONG_DESC)), 'Second item');
 
-    const extra = helveticaHeight(LONG_DESC, DESC_WIDTH, 10) - helveticaHeight('Short', DESC_WIDTH, 10);
+    const extra = helveticaHeight(LONG_DESC, DESC_WIDTH, 9.5) - helveticaHeight('Short', DESC_WIDTH, 9.5);
     expect(extra).toBeGreaterThan(0);
     expect(wrapped.y - short.y).toBeCloseTo(extra, 5);
   });
@@ -131,7 +132,7 @@ describe('generateInvoicePdf line items', () => {
     const first = drawnOnce(text, LONG_DESC);
     const second = drawnOnce(text, 'Second item');
 
-    expect(second.y).toBeGreaterThanOrEqual(first.y + helveticaHeight(LONG_DESC, DESC_WIDTH, 10));
+    expect(second.y).toBeGreaterThanOrEqual(first.y + helveticaHeight(LONG_DESC, DESC_WIDTH, 9.5));
   });
 
   it('draws every cell of a row on the same line', async () => {
@@ -189,12 +190,22 @@ describe('generateInvoicePdf rented items', () => {
   });
 });
 
+/** The bytes of every image pdfkit was asked to draw. */
+const drawnImages = async (data: InvoiceData, logo: Buffer | null) => {
+  const prototype = (PDFDocument as unknown as { prototype: PDFKit.PDFDocument }).prototype;
+  const image = jest.spyOn(prototype, 'image');
+  try {
+    const doc = new PDFDocument(INVOICE_PAGE);
+    drawInvoice(doc, data, logo);
+    doc.end();
+    return image.mock.calls.map((call) => call[0]);
+  } finally {
+    image.mockRestore();
+  }
+};
+
 /** Every string drawn for `data`, in order. */
 const texts = async (data: InvoiceData) => (await drawn(data)).map((entry) => entry.text);
-
-/** The business name drawn on the header band (the meta row prints it again lower down). */
-const headerName = (text: readonly { text: string; x: number; y: number }[]) =>
-  text.filter((entry) => entry.text === 'Duncit' && entry.y === 40);
 
 describe('generateInvoicePdf totals block', () => {
   it('prints the Smart Incentive row with its percentage', async () => {
@@ -225,11 +236,29 @@ describe('generateInvoicePdf totals block', () => {
     expect(without).not.toContain('Round off');
   });
 
-  it('prints the taxable value and the GST row on a bill that was charged GST', async () => {
+  it('splits the charged GST into CGST and SGST when the place of supply is unknown or at home', async () => {
     const text = await texts(base);
 
-    expect(text).toEqual(expect.arrayContaining(['Taxable value', 'GST (18%)', 'INR 152.54']));
+    expect(text).toEqual(expect.arrayContaining(['Taxable value', 'CGST (9%)', 'SGST (9%)', 'INR 76.27']));
     expect(text).not.toContain('Subtotal');
+    expect(text.some((t) => t.startsWith('IGST'))).toBe(false);
+    // Rule 46: where the supply is made, and whether the buyer owes the tax.
+    expect(text).toEqual(expect.arrayContaining(['Place of supply', 'Maharashtra (27)', 'Reverse charge', 'No']));
+  });
+
+  it('charges the same GST as IGST when the supply is made in another state', async () => {
+    const text = await texts({ ...base, place_of_supply: 'Uttar Pradesh' });
+
+    expect(text).toEqual(expect.arrayContaining(['IGST (18%)', 'INR 152.54', 'Uttar Pradesh (09)']));
+    expect(text.some((t) => t.startsWith('CGST') || t.startsWith('SGST'))).toBe(false);
+  });
+
+  it('states an untaxed deposit apart from the taxable value, so the rows still add up', async () => {
+    const text = await texts({ ...base, non_taxable: 47.46 });
+
+    expect(text).toEqual(
+      expect.arrayContaining(['Taxable value', 'INR 800.00', 'Not taxed (refundable deposit)', 'INR 47.46'])
+    );
   });
 
   it('prints a plain subtotal and no tax lines on a bill charged no GST', async () => {
@@ -310,25 +339,15 @@ describe('generateInvoicePdf header, meta and footer', () => {
     expect(text).not.toContain('GSTIN: 27AAAAA0000A1Z5');
   });
 
-  it('places the business name beside a logo that pdfkit can embed', async () => {
+  it('draws the configured logo in the band, and the Duncit wordmark when it cannot be read', async () => {
     const logo = fs.readFileSync(path.resolve(__dirname, '../../../_assets/duncit-mark-white.png'));
-    const text = await capturePdfText(() => {
-      const doc = new PDFDocument(INVOICE_PAGE);
-      drawInvoice(doc, base, logo);
-      doc.end();
-    });
+    const wordmark = fs.readFileSync(path.resolve(__dirname, '../../../_assets/duncit-wordmark-white.png'));
 
-    expect(headerName(text)).toEqual([expect.objectContaining({ x: 48 + 54 })]);
-  });
-
-  it('falls back to the left margin when the logo bytes are not an image pdfkit can read', async () => {
-    const text = await capturePdfText(() => {
-      const doc = new PDFDocument(INVOICE_PAGE);
-      drawInvoice(doc, base, Buffer.from('not an image'));
-      doc.end();
-    });
-
-    expect(headerName(text)).toEqual([expect.objectContaining({ x: 48 })]);
+    expect(await drawnImages(base, logo)).toEqual([logo]);
+    // The unreadable bytes are tried first, then the bundled wordmark.
+    const junk = Buffer.from('not an image');
+    expect(await drawnImages(base, junk)).toEqual([junk, wordmark]);
+    expect(await drawnImages(base, null)).toEqual([wordmark]);
   });
 });
 
@@ -389,13 +408,13 @@ describe('generateInvoicePdf failure', () => {
 });
 
 describe('invoice brand mark missing from the bundle', () => {
-  it('draws no image and puts the business name at the left margin', async () => {
+  it('draws no image and heads the band with the business name instead', async () => {
     const realRead = fs.readFileSync;
     const readSpy = jest.spyOn(fs, 'readFileSync').mockImplementation(((
       file: fs.PathOrFileDescriptor,
       options?: unknown
     ) => {
-      if (String(file).includes('duncit-mark-white')) throw new Error('ENOENT');
+      if (String(file).includes('duncit-wordmark')) throw new Error('ENOENT');
       return realRead(file, options as never);
     }) as typeof fs.readFileSync);
     let isolated: typeof import('@services/invoice/invoice.pdf') | undefined;
@@ -417,7 +436,8 @@ describe('invoice brand mark missing from the bundle', () => {
     });
 
     expect(imageSpy).not.toHaveBeenCalled();
-    expect(headerName(text)).toEqual([expect.objectContaining({ x: 48 })]);
+    // Once in the band at the left margin, once more as the issuer under it.
+    expect(text.filter((entry) => entry.text === 'Duncit').map((entry) => entry.x)).toEqual([44, 44]);
   });
 });
 
@@ -471,9 +491,9 @@ describe('what the ticket price includes', () => {
   });
 
   it('moves the totals to a new page when the block would run off this one', async () => {
-    const items = Array.from({ length: 9 }, () => base.items[0]);
+    const items = Array.from({ length: 12 }, () => base.items[0]);
     const pages = async (data: InvoiceData) => {
-      const doc = new PDFDocument({ ...INVOICE_PAGE, bufferPages: true });
+      const doc = new PDFDocument(INVOICE_PAGE);
       drawInvoice(doc, data, null);
       const { count } = doc.bufferedPageRange();
       doc.end();
@@ -481,5 +501,64 @@ describe('what the ticket price includes', () => {
     };
     expect(await pages({ ...base, items })).toBe(1);
     expect(await pages({ ...base, items, ticket_parts })).toBe(2);
+  });
+});
+
+describe('generateInvoicePdf buyer, delivery and HSN details', () => {
+  const detailed: InvoiceData = {
+    ...base,
+    customer_gstin: '27ABCDE1234F1Z5',
+    customer_state: 'UP',
+    deliver_to_lines: ['7 Lake View', 'Lucknow'],
+    items: [
+      { description: 'Board game', qty: 1, unit_price: 500, amount: 500, hsn: '9504' },
+      { description: 'Gift wrap', qty: 1, unit_price: 347.46, amount: 347.46 },
+    ],
+  };
+
+  it('prints them on a tax invoice', async () => {
+    const text = await texts(detailed);
+
+    expect(text).toEqual(
+      expect.arrayContaining(['HSN', '9504', 'GSTIN: 27ABCDE1234F1Z5', 'State: Uttar Pradesh (09)', 'Delivery address: 7 Lake View, Lucknow'])
+    );
+  });
+
+  it('names no tax detail on a plain invoice, and puts the charged tax back inside the line prices', async () => {
+    const text = await texts({ ...detailed, business_gstin: '', invoice_label: 'TAX INVOICE' });
+
+    expect(text).not.toContain('HSN');
+    expect(text).not.toContain('TAX INVOICE');
+    expect(text.some((t) => t.startsWith('State:') || t.startsWith('GSTIN:'))).toBe(false);
+    expect(text).toEqual(expect.arrayContaining(['INVOICE', 'Delivery address: 7 Lake View, Lucknow', 'INR 590.00', 'INR 410.00', 'INR 1000.00']));
+  });
+
+  it('leaves the lines as they are when there is nothing to spread the tax over', async () => {
+    const text = await texts({ ...base, business_gstin: '', items: [{ description: 'Free seat', qty: 1, unit_price: 0, amount: 0 }] });
+
+    expect(text).toContain('INR 0.00');
+  });
+
+  it('draws the loaded photo beside its line and an initial tile for a line without one', async () => {
+    const url = 'https://ik.imagekit.io/duncit/cover.png';
+    const photo = fs.readFileSync(path.resolve(__dirname, '../../../_assets/duncit-mark-white.png'));
+    const data: InvoiceData = {
+      ...base,
+      items: [
+        { description: 'Pod cover line', qty: 1, unit_price: 500, amount: 500, image_url: url },
+        { description: 'Bare line', qty: 1, unit_price: 347.46, amount: 347.46 },
+      ],
+    };
+    const doc = new PDFDocument(INVOICE_PAGE);
+    const image = jest.spyOn(doc, 'image');
+
+    const text = await capturePdfText(() => {
+      drawInvoice(doc, data, null, new Map([[url, photo]]));
+      doc.end();
+    });
+
+    expect(image.mock.calls.filter((call) => call[0] === photo)).toHaveLength(1);
+    expect(text.map((entry) => entry.text)).toContain('B');
+    expect(text.map((entry) => entry.text)).not.toContain('P');
   });
 });

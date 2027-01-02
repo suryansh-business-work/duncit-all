@@ -2,7 +2,9 @@ import type { ComponentProps, ReactNode } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { Reveal } from '@/animations/Reveal';
 import { AppBackground } from '@/components/AppBackground';
 import { useThemeColors } from '@/hooks/useThemeColors';
 
@@ -30,34 +32,48 @@ export function AccessMessage({
     <YStack flex={1} testID={testID}>
       <AppBackground />
       <SafeAreaView edges={['top', 'bottom']} style={{ flex: 1 }}>
-        <YStack flex={1} justifyContent="center" alignItems="center" padding={24} gap={16}>
-          <YStack
-            width={72}
-            height={72}
-            borderRadius={999}
-            backgroundColor="$soft"
-            alignItems="center"
-            justifyContent="center"
-          >
-            <MaterialIcons name={icon} size={36} color={accent} />
-          </YStack>
-          <Text
-            role={alert ? 'alert' : 'heading'}
-            fontSize={20}
-            fontWeight="700"
-            color="$color"
-            textAlign="center"
-          >
-            {title}
-          </Text>
-          {body ? (
-            <Text fontSize={14} color="$muted" textAlign="center" maxWidth={360}>
-              {body}
+        <YStack
+          flex={1}
+          justifyContent="center"
+          alignItems="center"
+          padding={spacing.xl}
+          paddingHorizontal={spacing.screen}
+        >
+          <Reveal enter={0} style={{ alignSelf: 'stretch', alignItems: 'center', gap: spacing.lg }}>
+            <YStack
+              width={72}
+              height={72}
+              borderRadius={999}
+              backgroundColor="$soft"
+              alignItems="center"
+              justifyContent="center"
+            >
+              <MaterialIcons name={icon} size={36} color={accent} />
+            </YStack>
+            <Text
+              role={alert ? 'alert' : 'heading'}
+              fontSize={20}
+              fontWeight="700"
+              color="$color"
+              textAlign="center"
+            >
+              {title}
             </Text>
-          ) : null}
-          <YStack gap={10} alignSelf="stretch" maxWidth={360} width="100%" marginHorizontal="auto">
-            {children}
-          </YStack>
+            {body ? (
+              <Text fontSize={14} color="$muted" textAlign="center" maxWidth={360}>
+                {body}
+              </Text>
+            ) : null}
+            <YStack
+              gap={spacing.sm}
+              alignSelf="stretch"
+              maxWidth={360}
+              width="100%"
+              marginHorizontal="auto"
+            >
+              {children}
+            </YStack>
+          </Reveal>
         </YStack>
       </SafeAreaView>
     </YStack>

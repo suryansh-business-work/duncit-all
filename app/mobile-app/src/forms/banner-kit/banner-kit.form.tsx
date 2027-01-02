@@ -9,6 +9,7 @@ import {
 
 import { Accordion } from '@/components/details/Accordion';
 import { PinnedBottomBar } from '@/components/PinnedBottomBar';
+import { useMeasuredHeight } from '@/hooks/useMeasuredHeight';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ScreenFooter } from '@/components/ScreenFooter';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -58,6 +59,7 @@ export function BannerKitForm({ entity, name, kit, onSave }: Readonly<BannerKitF
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const folder = BANNER_KIT_FOLDER[entity];
+  const barRoom = useMeasuredHeight();
   const [wordsOpen, setWordsOpen] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [tagline, brandColor] = useWatch({ control, name: ['tagline', 'brand_color'] });
@@ -140,8 +142,10 @@ export function BannerKitForm({ entity, name, kit, onSave }: Readonly<BannerKitF
           <BannerKitPreview entity={entity} name={name} control={control} />
         </Accordion>
       </YStack>
+      {/* The save bar floats over the screen's foot. */}
+      <YStack testID="banner-kit-bar-room" height={barRoom.height} />
       <ScreenFooter>
-        <PinnedBottomBar testID="banner-kit-footer">
+        <PinnedBottomBar testID="banner-kit-footer" onLayout={barRoom.onLayout}>
           <YStack flex={1} gap={8}>
             {error ? (
               <Text role="alert" testID="banner-kit-error" fontSize={13} color="$danger">

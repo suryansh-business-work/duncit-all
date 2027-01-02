@@ -8,6 +8,7 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { FormTextField } from '@/components/FormTextField';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
+import { TEXT_TARGET } from '@/utils/hit-slop';
 
 const FSSAI_LENGTH = 14;
 
@@ -32,6 +33,7 @@ function LicenceDocumentRow({
         fontSize={13}
         color="$primary"
         onPress={() => fireAndForget(Linking.openURL(url))}
+        {...TEXT_TARGET}
       >
         {t('venueFoodOwner.licences.documentView', { vars: { name } })}
       </Text>
@@ -53,14 +55,19 @@ function LicenceDocumentRow({
  * from the web console can be opened or removed here. Tamagui twin of
  * @duncit/venue-food's FoodLicenceFields.
  */
-export function FoodMenuLicences({ control }: Readonly<{ control: Control<FoodMenuFormValues> }>) {
+export function FoodMenuLicences({
+  control,
+  titled = true,
+}: Readonly<{ control: Control<FoodMenuFormValues>; titled?: boolean }>) {
   const { t } = useTranslation();
 
   return (
-    <YStack gap={10} testID="food-menu-licences">
-      <Text role="heading" fontSize={15} fontWeight="700" color="$color">
-        {t('venueFoodOwner.licences.title')}
-      </Text>
+    <YStack gap={8} testID="food-menu-licences">
+      {titled ? (
+        <Text role="heading" fontSize={15} fontWeight="700" color="$color">
+          {t('venueFoodOwner.licences.title')}
+        </Text>
+      ) : null}
       <Text fontSize={12} color="$muted">
         {t('venueFoodOwner.licences.intro')}
       </Text>

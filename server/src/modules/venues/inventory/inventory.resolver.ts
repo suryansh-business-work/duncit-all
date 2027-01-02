@@ -4,6 +4,7 @@ import { userDisplayOf } from '@modules/access/user/user.display';
 import { inventoryService } from './inventory.service';
 import { productReviewService } from '../productReview/productReview.service';
 import { ADMIN_RW } from './inventory.roles';
+import { podShopTermsService } from '@modules/commerce/podShopPolicy/podShopTerms.service';
 
 export { ADMIN_RW } from './inventory.roles';
 
@@ -121,7 +122,7 @@ export const inventoryResolvers = {
       ctx: GraphQLContext
     ) => {
       requireAuth(ctx);
-      return inventoryService.getById(args.product_doc_id);
+      return podShopTermsService.asSold(await inventoryService.getById(args.product_doc_id));
     },
     inventoryActivityLogs: async (
       _p: unknown,
@@ -193,7 +194,16 @@ export const inventoryResolvers = {
     },
     updateMyProductSettings: async (
       _p: unknown,
-      args: { product_doc_id: string; low_stock_alert: number; notify_low_stock: boolean; return_window_days?: number | null },
+      args: {
+        product_doc_id: string;
+        low_stock_alert: number;
+        notify_low_stock: boolean;
+        return_window_days?: number | null;
+        country_of_origin?: string | null;
+        importer_details?: string | null;
+        warranty_terms?: string | null;
+        return_shipping?: string | null;
+      },
       ctx: GraphQLContext
     ) => {
       requireAuth(ctx);
@@ -202,7 +212,13 @@ export const inventoryResolvers = {
         args.low_stock_alert,
         args.notify_low_stock,
         ctx.user,
-        args.return_window_days
+        args.return_window_days,
+        {
+          country_of_origin: args.country_of_origin,
+          importer_details: args.importer_details,
+          warranty_terms: args.warranty_terms,
+          return_shipping: args.return_shipping,
+        }
       );
     },
     deleteMyProductListing: async (_p: unknown, args: { product_doc_id: string }, ctx: GraphQLContext) => {

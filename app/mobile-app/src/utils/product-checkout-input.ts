@@ -33,8 +33,6 @@ interface BuildContext {
   mainAddress?: CheckoutMainAddress | null;
   couponCode: string | null;
   pickedContact?: PickedContact | null;
-  /** Duncit Coins the buyer asked to redeem — the server re-clamps it. */
-  redeemCoins?: number;
   /** The amount on the Pay button: the server refuses to charge anything else. */
   expectedTotal: number;
 }
@@ -97,7 +95,6 @@ export function buildProductCheckoutInput(
     delivery_pincode: values.pincode,
     checkout_url: CHECKOUT_URL,
     coupon_code: ctx.couponCode,
-    redeem_coins: ctx.redeemCoins ?? 0,
     expected_total: ctx.expectedTotal,
   };
   return { input, simulate_failure: values.simulate_failure };

@@ -38,7 +38,7 @@ export default function DeletionRequestDialog({ target, onClose, onDone }: Reado
   if (request.preview) {
     const { preview } = request;
     body = (
-      <Stack spacing={2.25}>
+      <Stack spacing={2}>
         <DeletionImpact preview={preview} />
         <DeletionRequestForm
           earliest={preview.window.earliest}

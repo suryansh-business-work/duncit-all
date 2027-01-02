@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { PageRise } from '@/animations/PageRise';
 import { AppHeader } from '@/components/AppHeader';
 import { DuncitButton } from '@/components/DuncitButton';
 import { useLoadingRegion } from '@/components/Skeleton';
@@ -97,43 +99,46 @@ export function SurveyScreen() {
     <YStack flex={1} backgroundColor="$background">
       <SafeAreaView edges={['top']} style={{ flex: 1 }}>
         <AppHeader minimal />
-        <YStack paddingHorizontal={16} paddingVertical={4}>
+        <YStack paddingHorizontal={spacing.screen} paddingVertical={4}>
           <SurveyProgress value={progress} />
         </YStack>
 
-        <RefreshScrollView
-          testID="survey-screen"
-          contentContainerStyle={{
-            paddingHorizontal: 16,
-            paddingBottom: footerHeight + 16,
-            paddingTop: 8,
-          }}
-          keyboardShouldPersistTaps="handled"
-        >
-          <YStack gap={4} paddingBottom={24}>
-            <VerifyEmailNotice />
-            <Text role="heading" fontSize={24} fontWeight="600" color="$color">
-              What&apos;s your vibe? ✨
-            </Text>
-            <Text fontSize={14} color="$muted">
-              Pick at least {MIN_PICKS} interests across categories to find your tribe.
-            </Text>
-            <DuncitButton
-              testID="survey-skip"
-              variant="ghost"
-              label={t('mweb.interests.skip')}
-              onPress={completeSurvey}
-            />
-          </YStack>
+        {/* The body rises; the progress bar and the floating footer hold still. */}
+        <PageRise>
+          <RefreshScrollView
+            testID="survey-screen"
+            contentContainerStyle={{
+              paddingHorizontal: spacing.screen,
+              paddingBottom: footerHeight + 16,
+              paddingTop: 8,
+            }}
+            keyboardShouldPersistTaps="handled"
+          >
+            <YStack gap={4} paddingBottom={24}>
+              <VerifyEmailNotice />
+              <Text role="heading" fontSize={24} fontWeight="600" color="$color">
+                What&apos;s your vibe? ✨
+              </Text>
+              <Text fontSize={14} color="$muted">
+                Pick at least {MIN_PICKS} interests across categories to find your tribe.
+              </Text>
+              <DuncitButton
+                testID="survey-skip"
+                variant="ghost"
+                label={t('mweb.interests.skip')}
+                onPress={completeSurvey}
+              />
+            </YStack>
 
-          {isLoading && !data ? loader : surveyBody}
+            {isLoading && !data ? loader : surveyBody}
 
-          {opError ? (
-            <Text marginTop={12} color="$danger" testID="survey-op-error" role="alert">
-              {opError}
-            </Text>
-          ) : null}
-        </RefreshScrollView>
+            {opError ? (
+              <Text marginTop={12} color="$danger" testID="survey-op-error" role="alert">
+                {opError}
+              </Text>
+            ) : null}
+          </RefreshScrollView>
+        </PageRise>
       </SafeAreaView>
 
       <SurveyFooter

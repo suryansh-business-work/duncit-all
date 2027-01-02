@@ -1,5 +1,6 @@
 import { Controller, useWatch, type Control } from 'react-hook-form';
 import { Text, XStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import {
   rentalCategoryLabels,
   rentalUnitKey,
@@ -32,7 +33,7 @@ export function RentalItemCard({ control, index, config, onEdit, onRemove }: Rea
   const heading = item.name.trim() || t('venueRentals.items.itemTitle', { vars: { n: index + 1 } });
   const categories = rentalCategoryLabels(item.categories ?? []);
   return (
-    <SurfaceCard gap={10} testID={`rental-item-${index}`}>
+    <SurfaceCard gap={spacing.md} testID={`rental-item-${index}`}>
       <Text fontSize={15} fontWeight="700" color="$color">
         {heading}
       </Text>

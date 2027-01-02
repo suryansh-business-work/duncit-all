@@ -4,6 +4,7 @@ import { format, parseISO } from 'date-fns';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { radii } from '@duncit/auth-tokens';
 import {
   DELETION_MODES,
   DELETION_REASON_MAX,
@@ -74,7 +75,7 @@ export function DeletionRequestForm({
   });
 
   return (
-    <YStack gap={14} testID="deletion-request-form">
+    <YStack gap={12} testID="deletion-request-form">
       {apiError ? (
         <Text role="alert" fontSize={13} color="$danger" testID="deletion-request-error">
           {apiError}
@@ -97,8 +98,12 @@ export function DeletionRequestForm({
                   role="radio"
                   aria-checked={checked}
                   tabIndex={0}
-                  gap={10}
+                  gap={8}
                   alignItems="flex-start"
+                  padding={12}
+                  borderRadius={radii.lg}
+                  borderWidth={1}
+                  borderColor={checked ? '$primary' : '$borderColor'}
                   pressStyle={PRESS_STYLE.row}
                   onPress={() => field.onChange(mode)}
                   testID={`deletion-mode-${copy.id}`}

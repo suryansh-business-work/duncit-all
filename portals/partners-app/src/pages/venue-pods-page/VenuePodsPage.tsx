@@ -87,7 +87,7 @@ export default function VenuePodsPage() {
         <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{
           alignItems: { md: 'center' }
         }}>
-          <Stack sx={{ flex: 1, minWidth: 0 }} spacing={0.25}>
+          <Stack sx={{ flex: 1, minWidth: 0 }} spacing={0.5}>
             <Typography
               variant="overline"
               sx={{

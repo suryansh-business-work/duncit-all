@@ -41,11 +41,12 @@ export default function PodRequestRow({ request, actions }: Readonly<Props>) {
           {other.kind === 'VENUE' ? <StorefrontRoundedIcon /> : <PersonRoundedIcon />}
         </Avatar>
         <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Typography variant="subtitle2" noWrap sx={{ fontWeight: 700 }}>
+          {/* A venue's name wraps to a second line rather than being cut. */}
+          <Typography variant="subtitle2" sx={{ fontWeight: 700, ...CLAMP_SX }}>
             {other.name}
           </Typography>
           {other.subtitle && (
-            <Typography variant="body2" noWrap sx={{ color: 'text.secondary' }}>
+            <Typography variant="body2" sx={{ color: 'text.secondary', ...CLAMP_SX }}>
               {other.subtitle}
             </Typography>
           )}

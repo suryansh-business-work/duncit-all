@@ -10,6 +10,7 @@ import ConnectionDialog from './ConnectionDialog';
 import ProviderSection from './ProviderSection';
 import type { PartnerIntegration } from './queries';
 import { useBrandIntegrations } from './useBrandIntegrations';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 const PROVIDERS: readonly IntegrationProvider[] = ['RAZORPAY', 'SHIPROCKET'];
 
@@ -31,7 +32,7 @@ export default function BrandIntegrationsPage() {
   };
 
   return (
-    <Stack spacing={2.5} sx={{ p: 2, maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="brand-integrations-page">
+    <Stack spacing={2.5} sx={{ maxWidth: 760, mx: 'auto', width: '100%', ...RISE_CHILDREN_SX }} data-testid="brand-integrations-page">
       <StudioPageHeader icon={<LinkRoundedIcon fontSize="small" />} title={t('partners.integrations.title')} />
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>{t('partners.integrations.intro')}</Typography>
       <DeskNotice notice={desk.notice} testId="brand-integrations-notice" />

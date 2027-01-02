@@ -19,7 +19,7 @@ export default function EnvironmentSwitch({
   const { t } = useTranslation();
   const other: Environment = current === 'STAGING' ? 'PRODUCTION' : 'STAGING';
   return (
-    <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }} data-testid="environment-switch">
+    <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ alignItems: { xs: 'flex-start', sm: 'center' } }} data-testid="environment-switch">
       <Chip size="small" color={current === 'PRODUCTION' ? 'error' : 'warning'} label={t('techMobile.envCurrent', { vars: { environment: t(LABEL_KEY[current]) } })} />
       <Link href={otherUrl} target="_blank" rel="noreferrer" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
         {t('techMobile.envOpenOther', { vars: { environment: t(LABEL_KEY[other]) } })}

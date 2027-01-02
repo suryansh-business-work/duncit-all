@@ -71,7 +71,7 @@ export function AutoPodWithdrawSheet({ row, role, labels, onClose, onWithdrawn }
   );
 
   const footer = (id: string) => (
-    <XStack gap={10}>
+    <XStack gap={8}>
       <YStack flex={1}>
         <DuncitButton
           testID="auto-pod-withdraw-dismiss"

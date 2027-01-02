@@ -10,6 +10,8 @@ const mocks = vi.hoisted(() => ({
   headFor: vi.fn(),
   renderStorePage: vi.fn(),
   startProductDomainsRefresh: vi.fn(),
+  analyticsTags: vi.fn(),
+  llmsTxt: vi.fn(),
 }));
 
 const SHELL =
@@ -29,6 +31,13 @@ vi.mock('../files', () => ({
   sendServiceWorker: vi.fn(),
   sendStatic: vi.fn(),
 }));
+
+vi.mock('../analytics', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../analytics')>()),
+  analyticsTags: () => mocks.analyticsTags(),
+}));
+
+vi.mock('../llms', () => ({ llmsTxt: () => mocks.llmsTxt() }));
 
 vi.mock('../pages', () => ({ headFor: (path: string) => mocks.headFor(path) }));
 vi.mock('../crawl', () => ({ escapeXml: (value: string) => value, robotsTxt: () => '', sitemapXml: async () => '' }));
@@ -65,6 +74,7 @@ afterEach(() => {
   mocks.sendBody.mockReset();
   mocks.headFor.mockReset();
   mocks.renderStorePage.mockReset();
+  mocks.analyticsTags.mockReset();
 });
 
 describe('the HTML server', () => {
@@ -82,6 +92,19 @@ describe('the HTML server', () => {
     expect(page.status).toBe(200);
     expect(page.html).toContain(`${SCRIPT}\n  </head>`);
     expect(page.html).toContain('<main>Kibble</main>');
+  });
+
+  it('writes the analytics tags into every page, rendered or not', async () => {
+    mocks.analyticsTags.mockResolvedValue({ ga: 'G-ABC1234567', pixel: '123456789012345' });
+    mocks.headFor.mockResolvedValue(null);
+    const page = await request('/autoship?tags');
+    expect(page.html).toContain('<script>window.__DUNCIT_ANALYTICS__={"ga":"G-ABC1234567","pixel":"123456789012345"}</script>\n  </head>');
+  });
+
+  it('serves /llms.txt, and asks to be tried later while the API cannot say', async () => {
+    mocks.llmsTxt.mockResolvedValueOnce('# Duncit Pet Store').mockResolvedValueOnce(null);
+    expect(await request('/llms.txt')).toEqual({ html: '# Duncit Pet Store', status: undefined });
+    expect(await request('/llms.txt')).toEqual({ html: '', status: 503 });
   });
 
   it('writes the domains into the shell too when the API cannot describe the page', async () => {

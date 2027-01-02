@@ -400,6 +400,8 @@ export const PARTNERS_BUNDLE: NestedCatalogue = {
       commissionValue: 'Duncit commission: {percent}%',
       commissionHint:
         'Higher commission improves marketplace viability, but approval still depends on product quality, pricing, and fulfillment clarity.',
+      commissionGstIncluded: 'GST of {pct}% is included in Duncit’s commission. Nothing extra is taken from your payout.',
+      commissionGstOnTop: 'GST of {pct}% is charged on top of Duncit’s commission and is also taken from your payout.',
       noPickupAddress: 'This brand has no pickup addresses yet. Add one before listing the product.',
       noApprovedPickup:
         "None of this brand's pickup addresses is approved yet. A product can be listed once the Duncit team approves one.",
@@ -441,6 +443,7 @@ export const PARTNERS_BUNDLE: NestedCatalogue = {
       reviewNotes: 'Review notes: {notes}',
       variantsCount: 'Variants ({count})',
       analytics: 'Analytics',
+      analyticsHint: 'Views, clicks, sales, locations',
       byVariant: 'By variant',
       sold: 'Sold',
       purchaseLocations: 'Purchase locations',
@@ -911,6 +914,8 @@ export const PARTNERS_BUNDLE: NestedCatalogue = {
       failedCheck: 'failed its last check',
       picked: '{provider} account picked for this brand',
       manage: 'Manage integrations',
+      actions: 'Connection actions',
+      guideSubtitle: 'Steps and links',
     },
 
     brandWizard: {
@@ -919,6 +924,7 @@ export const PARTNERS_BUNDLE: NestedCatalogue = {
       viewTitle: 'Brand details',
       intro: 'Ten short steps. Save a draft at any point and come back — your progress is kept. Integration comes last: submit for review first, and your brand goes live once it is connected.',
       progress: '{percent}% complete',
+      progressAllSteps: '{percent}% complete · All steps',
       backToBrands: 'Back to Your brands',
       saveDraft: 'Save draft',
       saved: 'Draft saved.',
@@ -946,6 +952,7 @@ export const PARTNERS_BUNDLE: NestedCatalogue = {
         descriptionMin: 'The description needs at least 20 characters.',
         gstin: 'Enter a valid 15-character GSTIN.',
         pan: 'Enter a valid 10-character PAN.',
+        tan: 'Enter a valid 10-character TAN.',
         establishedYear: 'Enter a four-digit year.',
         pincode: 'Enter a valid 6-digit PIN code.',
         addressMin: 'Enter the full address — house or plot number and street, at least 10 characters.',
@@ -977,6 +984,7 @@ export const PARTNERS_BUNDLE: NestedCatalogue = {
         intro: 'The registered entity behind the brand. GSTIN or PAN is required.',
         gstinHint: '15-character GSTIN, e.g. 22AAAAA0000A1Z5.',
         panHint: '10-character PAN, e.g. AAAAA0000A.',
+        tanHint: 'Optional. 10-character TAN, if the brand deducts tax at source.',
         establishedYearHint: 'Four-digit year.',
       },
       address: {
@@ -1140,6 +1148,9 @@ export const PARTNERS_BUNDLE: NestedCatalogue = {
       brandWaitsForProducts:
         'Deleting a brand deletes all of its products too. The brand itself is deleted only after every one of its products has been deleted.',
       ordersHeading: 'Running orders',
+      ordersHeadingCount: 'Running orders ({count})',
+      ordersTapHint: 'Tap to see each buyer and amount',
+      productsTapHint: 'Tap to see the list',
       orderLine: '{buyer} · {amount} · placed {date} · {units} unit(s) of this item',
       ordersRefundHint:
         'If you choose to cancel running orders, each buyer below is refunded the order amount shown, in full.',
@@ -1192,8 +1203,17 @@ export const PARTNERS_BUNDLE: NestedCatalogue = {
     productSettings: {
       returnWindowLabel: 'Return window (days)',
       returnWindowHint:
-        'Buyers can ask to return this product within this many days of delivery, and the return pickup is booked through ShipRocket. 0 means the product cannot be returned.',
+        'Buyers can ask to return this product within this many days of delivery, and the return pickup is booked through ShipRocket. 0 means the product cannot be returned. A returns rule Duncit has set for your whole brand is used instead.',
       returnWindowInvalid: 'Enter a whole number of days from 0 to {max}.',
+      originLabel: 'Country of origin',
+      originHint: 'Where this product was made. Buyers see it before paying.',
+      importerLabel: 'Importer name and address',
+      importerHint: 'Only for a product made outside India. Buyers see it before paying.',
+      originTooLong: 'Use {max} characters or fewer.',
+      warrantyLabel: 'Warranty or guarantee',
+      warrantyHint: 'Period and what it covers. Buyers see it before paying. Leave blank when there is none.',
+      returnShippingLabel: 'Return shipping cost',
+      returnShippingHint: 'Who pays to send a returned item back, and how much. Not shown while it cannot be returned.',
     },
 
     // Pod-shop buyer returns on the partner's own brands.

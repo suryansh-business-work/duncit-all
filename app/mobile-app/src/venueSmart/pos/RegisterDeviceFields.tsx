@@ -41,7 +41,7 @@ export function RegisterDeviceFields({ control, setValue }: Readonly<Props>) {
       }),
     );
   return (
-    <YStack gap={14}>
+    <YStack gap={12}>
       <ToggleRow
         testID="pos-register-printer"
         label={t('venueSmartPos.register.printer')}
@@ -50,7 +50,7 @@ export function RegisterDeviceFields({ control, setValue }: Readonly<Props>) {
         onChange={(next) => setValue('printer', next)}
       />
       {printer ? (
-        <YStack gap={14}>
+        <YStack gap={12}>
           <ChoiceChips
             testID="pos-register-printer-type"
             label={t('venueSmartPos.register.printerType')}
@@ -102,7 +102,7 @@ export function RegisterDeviceFields({ control, setValue }: Readonly<Props>) {
         onChange={(next) => setValue('terminal', next)}
       />
       {terminal ? (
-        <YStack gap={14}>
+        <YStack gap={12}>
           <FormTextField
             control={control}
             name="terminalLabel"

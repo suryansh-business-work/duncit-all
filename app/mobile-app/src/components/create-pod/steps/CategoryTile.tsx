@@ -66,7 +66,7 @@ export function CategoryTile({
       accessibilityState={{ checked: selected, disabled: empty }}
       onPress={empty ? undefined : onPick}
       minHeight={UI_SIZE.control}
-      paddingLeft={6}
+      paddingLeft={8}
       paddingRight={selected ? 8 : 16}
       gap={8}
       borderRadius={UI_RADIUS.pill}

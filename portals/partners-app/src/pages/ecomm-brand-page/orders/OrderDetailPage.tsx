@@ -69,11 +69,11 @@ export default function OrderDetailPage() {
 
   const allowed = brandOrderActions(row);
   return (
-    <Stack spacing={2.25} sx={{ width: '100%', maxWidth: 880 }} data-testid="order-detail">
+    <Stack spacing={2} sx={{ width: '100%', maxWidth: 880 }} data-testid="order-detail">
       {back}
       <Card variant="outlined" sx={{ borderRadius: 2 }}>
         <CardContent>
-          <Stack spacing={2.25}>
+          <Stack spacing={2}>
             <Stack direction="row" spacing={1.5} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
               <StatusChip status={row.fulfilment_status} colorMap={ORDER_STATUS_COLORS} label={statusLabel(row.fulfilment_status, t)} />
               {row.shiprocket.sandbox && (
@@ -90,12 +90,12 @@ export default function OrderDetailPage() {
             <OrderActions row={row} allowed={allowed} onUpdated={keepCached} />
             <OrderCancellation row={row} />
             <Divider />
-            <Box sx={{ display: 'grid', gap: 2.25, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
-              <Stack spacing={2.25}>
+            <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
+              <Stack spacing={2}>
                 <OrderShipment row={row} documents={allowed.documents} />
                 <OrderShipTo row={row} />
               </Stack>
-              <Stack spacing={2.25}>
+              <Stack spacing={2}>
                 <OrderTimeline row={row} />
                 <OrderItems row={row} />
               </Stack>

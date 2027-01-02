@@ -53,9 +53,22 @@ describe('BrandDetailsScreen', () => {
     expect(screen.getByTestId('brand-details-header')).toHaveTextContent(/BR-1/);
     expect(screen.getByTestId('brand-go-live')).toHaveTextContent(/rzp_live_9/);
     expect(screen.getByTestId('brand-completion')).toHaveTextContent(/90%/);
-    expect(screen.getByTestId('brand-completion')).toHaveTextContent(/Pets, Toys/);
-    expect(screen.getByTestId('brand-completion')).toHaveTextContent(/Looks good/);
+    expect(screen.getByTestId('brand-facts')).toHaveTextContent(/Pets, Toys/);
+    expect(screen.getByTestId('brand-facts')).toHaveTextContent(/Looks good/);
     expect(screen.getByTestId('brand-details-products')).toBeTruthy();
+  });
+
+  it('lists the doors as products, pickup addresses, setup, then brand settings', async () => {
+    mockRequest.mockResolvedValue({ myEcommBrand: BRAND });
+    renderWithProviders(<BrandDetailsScreen />);
+    await screen.findByTestId('brand-details-setup');
+    const doors = screen.getAllByTestId(/^brand-details-(products|warehouses|setup|settings)$/);
+    expect(doors.map((door) => door.props.testID)).toEqual([
+      'brand-details-products',
+      'brand-details-warehouses',
+      'brand-details-setup',
+      'brand-details-settings',
+    ]);
   });
 
   it('opens setup, products, warehouses and the connect step', async () => {
@@ -69,6 +82,9 @@ describe('BrandDetailsScreen', () => {
     expect(mockNavigate).toHaveBeenLastCalledWith('BrandWizard', { id: 'b1', step: 'integration' });
     fireEvent.press(screen.getByTestId('brand-details-warehouses'));
     expect(mockNavigate).toHaveBeenLastCalledWith('BrandWarehouses', { brandId: 'b1' });
+    mockNavigate.mockClear();
+    fireEvent.press(screen.getByTestId('brand-details-settings'));
+    expect(mockNavigate).toHaveBeenCalledWith('BrandWarehouses', { brandId: 'b1' });
   });
 
   it('hides products and the connect step on a ready brand still in setup', async () => {
@@ -91,7 +107,9 @@ describe('BrandDetailsScreen', () => {
     expect(await screen.findByTestId('brand-go-live-status')).toBeTruthy();
     expect(screen.queryByTestId('brand-details-products')).toBeNull();
     expect(screen.queryByTestId('brand-details-connect')).toBeNull();
-    expect(screen.getByTestId('brand-completion')).not.toHaveTextContent(/Looks good/);
+    expect(screen.getByTestId('brand-facts')).not.toHaveTextContent(/Looks good/);
+    // No logo: the avatar is the name's first letter.
+    expect(screen.getByTestId('brand-details-header')).toHaveTextContent(/^PPaws/);
     expect(screen.getByTestId('brand-completion')).toHaveTextContent(/0%/);
   });
 
@@ -163,6 +181,7 @@ describe('its sales and its activity log', () => {
     ],
     top_products: [
       { product_id: 'p1', name: 'Collar', units_sold: 9, gross_revenue: 90000, net_earnings: 7200 },
+      { product_id: 'p2', name: 'Leash', units_sold: 6, gross_revenue: 60000, net_earnings: 4800 },
     ],
   };
   const LOG = {

@@ -26,7 +26,7 @@ export default function RunsLegend() {
           data-tour="runs-status"
           direction="row"
           useFlexGap
-          sx={{ flexWrap: 'wrap', alignItems: 'center', gap: 0.75 }}
+          sx={{ flexWrap: 'wrap', alignItems: 'center', gap: 1 }}
         >
           <Typography id={legendId} variant="caption" sx={{ color: 'text.secondary', mr: 0.5 }}>
             {t('marketing.runs.legendTitle')}

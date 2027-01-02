@@ -24,7 +24,7 @@ export function LogHistory({ entries, people }: Readonly<Props>) {
           {t('crm.manualLogs.historyTitle')}
         </Typography>
       </Stack>
-      <Stack component="ul" spacing={0.75} sx={{ listStyle: 'none', m: 0, p: 0 }}>
+      <Stack component="ul" spacing={1} sx={{ listStyle: 'none', m: 0, p: 0 }}>
         {entries.map((entry, index) => {
           const kind = CRM_LOG_HISTORY_VIEW[entry.type];
           if (!kind) return null;

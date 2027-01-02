@@ -5,6 +5,7 @@ import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
+import { radii } from '@duncit/auth-tokens';
 import { VENUE_DUNCIT_RATING } from '../../venue-feedback/queries';
 import { VENUE_PODS } from '../../venues-page/VenuePodsSection';
 import VenueImagesGrid from '../../venues-page/VenueImagesGrid';
@@ -170,6 +171,8 @@ describe('VenueImagesGrid', () => {
     renderWith(<VenueImagesGrid images={photos(6)} venueName="Hall" onOpen={onOpen} />);
     const tiles = screen.getAllByTestId('venue-gallery-image');
     expect(tiles).toHaveLength(3);
+    // A photo's corners are 4px, no more.
+    tiles.forEach((tile) => expect(tile).toHaveStyle({ borderRadius: `${radii.xs}px` }));
     tiles.forEach((tile) => fireEvent.click(tile));
     expect(onOpen.mock.calls).toEqual([[1], [2], [3]]);
     fireEvent.click(screen.getByRole('button', { name: /See all 6/ }));

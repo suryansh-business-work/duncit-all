@@ -17,7 +17,7 @@ interface Props {
 /** The two buttons pinned under an AI dialog: the way back and the way on. */
 export function AiDialogActions({ secondary, primary }: Readonly<Props>) {
   return (
-    <XStack gap={10}>
+    <XStack gap={8}>
       <YStack flex={1}>
         <DuncitButton
           testID={secondary.testID}

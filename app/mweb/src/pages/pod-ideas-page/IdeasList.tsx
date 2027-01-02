@@ -4,6 +4,7 @@ import EmptyState from '../../components/EmptyState';
 import SectionHeader from '../../components/SectionHeader';
 import IdeaCard from './IdeaCard';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface IdeasListProps {
   loading: boolean;
@@ -33,7 +34,7 @@ export default function IdeasList({
     ideas.length === 0 ? (
       <EmptyState testId="pod-ideas-empty" icon={<LightbulbOutlinedIcon />} title={t('mweb.podIdeas.noIdeasYetBeTheFirst')} />
     ) : (
-      <Stack spacing={1.5} data-testid="ideas-list">
+      <Stack spacing={1.5} data-testid="ideas-list" sx={RISE_CHILDREN_SX}>
         {ideas.map((idea: any) => (
           <IdeaCard
             key={idea.id}
@@ -53,7 +54,7 @@ export default function IdeasList({
       {myIdeas.length > 0 && (
         <Box sx={{ mb: 3 }} data-testid="ideas-list-mine">
           <SectionHeader testId="ideas-list-mine-header" title="Your submissions" />
-          <Stack spacing={1.5} sx={{ mt: 1.25 }}>
+          <Stack spacing={1.5} sx={{ mt: 1.5, ...RISE_CHILDREN_SX }}>
             {myIdeas.map((idea: any) => (
               <IdeaCard
                 key={idea.id}

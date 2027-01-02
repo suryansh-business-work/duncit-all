@@ -30,12 +30,12 @@ export function CityLaunchCount({ city, count, target }: Readonly<Props>) {
         alignSelf="center"
         alignItems="center"
         minWidth={240}
-        gap={6}
+        gap={8}
       >
         <XStack
           alignItems="center"
-          gap={6}
-          paddingHorizontal={10}
+          gap={8}
+          paddingHorizontal={8}
           paddingVertical={4}
           borderRadius={999}
           backgroundColor="rgba(255,255,255,0.14)"

@@ -94,7 +94,7 @@ export function AutoPodDetailsSheet({
           />
         </Box>
         <AutoPodTicks row={row} labels={labels} />
-        <Stack spacing={0.75}>
+        <Stack spacing={1}>
           <DetailLine
             icon={<LocationCityIcon fontSize="small" color="action" />}
             text={city ? labels.pinnedTo(city) : labels.unpinned}
@@ -110,7 +110,7 @@ export function AutoPodDetailsSheet({
         {/* The template carries no price: until a host sets one the sheet says
             who will, rather than reading "₹0" and "0 spots". */}
         {autoPodPriced(row) ? (
-          <Stack spacing={0.75}>
+          <Stack spacing={1}>
             <Fact label={labels.priceLabel} value={formatMoney(row.pod_amount)} />
             <Fact label={labels.spotsLabel} value={String(row.no_of_spots)} />
           </Stack>

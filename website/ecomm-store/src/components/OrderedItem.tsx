@@ -18,8 +18,8 @@ interface OrderedItemProps {
 export function OrderedItem({ name, detail, image, total, children }: Readonly<OrderedItemProps>) {
   return (
     <Stack component="li" direction="row" sx={{ alignItems: 'center', gap: '14px' }}>
-      <Box sx={{ width: 56, flexShrink: 0, borderRadius: '8px', overflow: 'hidden', bgcolor: T.surface }}>
-        <StoreImage src={image} alt="" width={56} height={64} />
+      <Box sx={{ width: 64, flexShrink: 0, borderRadius: '12px', overflow: 'hidden', bgcolor: T.brandTint }}>
+        <StoreImage src={image} alt="" width={64} height={64} />
       </Box>
       <Box sx={{ flexGrow: 1, minWidth: 0 }}>
         <Typography>{name}</Typography>

@@ -18,7 +18,7 @@ function ChangeList({ changes }: Readonly<{ changes: FieldChange[] }>) {
   return (
     <Stack component="ul" spacing={1} sx={{ listStyle: 'none', p: 0, m: 0 }} aria-label={t('tech.environment.vobiz.pushDialog.changes')}>
       {changes.map((change) => (
-        <Stack component="li" key={change.field} spacing={0.25}>
+        <Stack component="li" key={change.field} spacing={0.5}>
           <Typography variant="subtitle2">{change.field}</Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary', wordBreak: 'break-all' }}>
             {t('tech.environment.vobiz.pushDialog.current', { vars: { value: change.remote || t('tech.environment.vobiz.pushDialog.empty') } })}

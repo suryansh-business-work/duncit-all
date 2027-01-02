@@ -5,6 +5,7 @@ import {
   createPodSendsOffer,
   filterProductsForClub,
   freePodVenueNotice,
+  isOwnVenuePod,
   pruneProductRequests,
   spotsBounds,
   spotsSnapTarget,
@@ -110,6 +111,7 @@ export function useCreatePodScope({
     slotPrice: venueAmount,
     offerEarnings: venue.offerEarnings,
     isPhysical: podMode === 'PHYSICAL',
+    ownVenue: isOwnVenuePod({ pod_mode: podMode, venue_source: form.watch('venue_source') }),
     isFree: podType === 'FREE',
   });
 
@@ -127,6 +129,7 @@ export function useCreatePodScope({
     pod_mode: podMode,
     partner_request_id: form.watch('partner_request_id'),
     venue_slot_id: form.watch('venue_slot_id'),
+    venue_source: form.watch('venue_source'),
   });
 
   return {

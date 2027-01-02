@@ -227,6 +227,7 @@ export const MARKETING_FOLLOWERS_BUNDLE: NestedCatalogue = {
       personGapHint: '0 to 90. 0 leaves nobody out.',
       schedule: 'Hours',
       scheduleAlways: 'Any hour',
+      scheduleHint: 'Bulk messages go out at any hour, or only between the two times you set.',
       scheduleBetween: 'Only between two times',
       scheduleFrom: 'From',
       scheduleTo: 'To',

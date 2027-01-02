@@ -432,6 +432,20 @@ describe('settingsService integration', () => {
     expect((await settingsService.getPublicClientConfig()).crm_demo_server_url).toBe('https://review.server.duncit.com');
   });
 
+  it('hands the Android builds the Firebase client file saved under Mobile push, and blank until then', async () => {
+    expect((await settingsService.getPublicClientConfig()).firebase_google_services_json).toBe('');
+    const file = { project_info: { project_id: 'duncit-app' }, client: [], configuration_version: '1' };
+    await EnvEntryModel.create({
+      name: 'push',
+      category: 'MOBILE_PUSH',
+      is_active: true,
+      is_default: true,
+      config: { android_google_services_json: JSON.stringify(file) },
+    });
+    const cfg = await settingsService.getPublicClientConfig();
+    expect(JSON.parse(cfg.firebase_google_services_json)).toEqual(file);
+  });
+
   it('names this environment’s Partner app origin without a trailing slash', async () => {
     const cfg = await settingsService.getPublicClientConfig();
     expect(cfg.partners_url).toMatch(/^https?:\/\/[^/]+$/);

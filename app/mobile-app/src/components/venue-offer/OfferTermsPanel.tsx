@@ -70,7 +70,7 @@ export function OfferTermsPanel({ offer, podIsFree, side }: Readonly<Props>) {
   const freeNote = side === 'VENUE' ? freeReasonNote(t, offer.free_justification) : '';
 
   return (
-    <YStack gap={10} testID={`offer-terms-${offer.slot_id}`}>
+    <YStack gap={8} testID={`offer-terms-${offer.slot_id}`}>
       <XStack gap={8} alignItems="center" flexWrap="wrap">
         <Text fontSize={14} fontWeight="700" color="$color">
           {t(TERMS_HEADING[side][terms.by])}

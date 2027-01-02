@@ -22,6 +22,9 @@ vi.mock('../../../components/MediaPickerField', () => ({
   ),
 }));
 
+/** The studio splash section loads and saves on its own (StudioSplashSection.test.tsx). */
+vi.mock('../studio-splash', () => ({ default: () => <span>studio-splash-section</span> }));
+
 /** What the server returns. `primary_color` is deliberately null so the form's
  * fallback to the shipped default is exercised, and `updated_at` /
  * `home_show_all_vibe_categories` are read-only extras the input must drop. */
@@ -119,6 +122,8 @@ describe('BrandingPage — query states', () => {
     expect(await screen.findByLabelText('App name')).toHaveValue('Duncit');
     expect(screen.getByLabelText('Home header tagline')).toHaveValue('Your city, tonight');
     expect(screen.getByLabelText('Support email')).toHaveValue('help@duncit.com');
+    expect(screen.getByLabelText('App name')).toHaveAccessibleDescription('The product name shown in the apps and used in the emails Duncit sends.');
+    expect(screen.getByLabelText('Support email')).toHaveAccessibleDescription('The support address given in emails such as the contact form reply.');
     // primary_color came back null — the shipped default is used, not an empty box.
     expect(screen.getByLabelText('Primary color')).toHaveValue('#1976d2');
   });
@@ -133,9 +138,11 @@ describe('BrandingPage — query states', () => {
       'Mobile App (Android / iOS / native web)',
       'Portals (admin / crm / tech / …)',
       'Website Logos (marketing sites)',
+      'Studio app splash screens',
       'Fonts',
     ];
     titles.forEach((title) => expect(screen.getByText(title)).toBeInTheDocument());
+    expect(screen.getByText('studio-splash-section')).toBeInTheDocument();
   });
 });
 

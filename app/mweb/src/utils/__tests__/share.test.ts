@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildPostUrl, buildProfileUrl, sharePost, shareProfile } from '../share';
+import { buildPostUrl, buildProfileUrl, sharePost, shareProduct, shareProfile } from '../share';
 
 const notifySuccess = vi.fn();
 vi.mock('../../components/notify', () => ({ notifySuccess: (m: string) => notifySuccess(m) }));
@@ -49,5 +49,22 @@ describe('sharePost / shareProfile', () => {
     vi.stubGlobal('navigator', { share });
     await expect(sharePost('p2', 'Hi')).resolves.toBeUndefined();
     expect(notifySuccess).not.toHaveBeenCalled();
+  });
+});
+
+describe('shareProduct', () => {
+  it('shares the product page under the product name', async () => {
+    const share = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { share });
+    await shareProduct('prod-7', 'Yoga Mat');
+    expect(share).toHaveBeenCalledWith({ title: 'Yoga Mat', text: 'Yoga Mat', url: `${origin}/product/prod-7` });
+  });
+
+  it('copies the product link where native share is unavailable', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    await shareProduct('prod-7', 'Yoga Mat');
+    expect(writeText).toHaveBeenCalledWith(`${origin}/product/prod-7`);
+    expect(notifySuccess).toHaveBeenCalledWith('Link copied to clipboard');
   });
 });

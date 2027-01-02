@@ -2,6 +2,7 @@ import { act, fireEvent, screen } from '@testing-library/react-native';
 
 import { WalletScreen } from '@/screens/WalletScreen';
 import { useWallet } from '@/hooks/useWallet';
+import { fallbackT } from '@/i18n/fallback';
 import { renderWithProviders } from '@/utils/test-utils';
 
 jest.mock('@/components/AppHeader', () => {
@@ -30,6 +31,16 @@ jest.mock('@/components/wallet/WithdrawDialog', () => {
           <V testID="mock-withdraw-close" onTouchEnd={onClose} />
         </>
       ) : null,
+  };
+});
+
+// The dialog has its own coverage; here only that the row opens and closes it.
+jest.mock('@/components/wallet/StatementDialog', () => {
+  const { View: V } = jest.requireActual('react-native');
+  return {
+    StatementDialog: ({ onClose }: Readonly<{ onClose: () => void }>) => (
+      <V testID="mock-statement" onTouchEnd={onClose} />
+    ),
   };
 });
 
@@ -147,6 +158,17 @@ describe('WalletScreen', () => {
     expect(hookApi.refetch).toHaveBeenCalled();
   });
 
+  it('opens the statement download from its own row', () => {
+    mockedUse.mockReturnValue(api());
+    renderWithProviders(<WalletScreen />);
+    const row = screen.getByTestId('wallet-statement');
+    expect(row).toHaveTextContent(fallbackT('withdraw.statement.title'), { exact: false });
+    expect(screen.queryByTestId('mock-statement')).toBeNull();
+    fireEvent.press(row);
+    fireEvent(screen.getByTestId('mock-statement'), 'touchEnd');
+    expect(screen.queryByTestId('mock-statement')).toBeNull();
+  });
+
   it("hands the cycle card the person's choice and Duncit's default, and reloads the wallet once it is saved", () => {
     const hookApi = api();
     mockedUse.mockReturnValue(hookApi);
@@ -224,5 +246,58 @@ describe('WalletScreen', () => {
     });
     expect(hookApi.refetch).toHaveBeenCalledTimes(2);
     expect(screen.getByTestId('wallet-screen')).toBeOnTheScreen();
+  });
+
+  it('shows what an earning was made of, offers its statement, and says what is held', () => {
+    const earning = {
+      id: 't9',
+      type: 'CREDIT',
+      amount: 900,
+      source: 'POD_COMPLETION',
+      reason: 'Payout',
+      created_at: '2026-06-13',
+      reference: 'REF-9',
+      status: 'CREDITED',
+      pod_title: 'Sunday Jam',
+      payout_kind: 'HOST_PAYMENT',
+      gross_amount: 1000,
+      deductions: [{ type: 'COMMISSION', pct: 10, amount: 100 }],
+      has_payout_statement: true,
+    };
+    mockedUse.mockReturnValue(
+      api({
+        wallet: {
+          ...wallet,
+          on_hold_amount: 250,
+          pending_payouts_amount: 0,
+          verified_payout_accounts: [],
+        },
+        transactions: [earning, ...transactions],
+      }),
+    );
+    renderWithProviders(<WalletScreen />);
+    expect(screen.getByTestId('wallet-txn-row-t9-amount')).toHaveTextContent('+₹900.00');
+    expect(screen.getByTestId('wallet-txn-row-t9-status')).toHaveTextContent(
+      fallbackT('withdraw.ledger.status.CREDITED'),
+    );
+    expect(screen.getByText(fallbackT('withdraw.ledger.kind.HOST_PAYMENT'))).toBeOnTheScreen();
+    expect(screen.getByText('Sunday Jam')).toBeOnTheScreen();
+    expect(screen.getByText('₹1000.00')).toBeOnTheScreen();
+    expect(screen.getByText('−₹100.00')).toBeOnTheScreen();
+    expect(screen.getByTestId('wallet-txn-row-t9-statement')).toBeOnTheScreen();
+    expect(screen.queryByTestId('wallet-txn-row-t1-statement')).toBeNull();
+    expect(screen.queryByTestId('wallet-txn-row-t9-commission-invoice')).toBeNull();
+    expect(screen.getByTestId('wallet-hold-onHold')).toHaveTextContent('₹250.00', { exact: false });
+    expect(screen.getByTestId('wallet-hold-account')).toHaveTextContent(
+      fallbackT('withdraw.ledger.account.none'),
+    );
+  });
+
+  it('offers the commission invoice on a product-sale earning that has one', () => {
+    const sale = { ...transactions[0], id: 't8', commission_invoice_release_id: 'r9' };
+    mockedUse.mockReturnValue(api({ transactions: [sale, ...transactions] }));
+    renderWithProviders(<WalletScreen />);
+    expect(screen.getByTestId('wallet-txn-row-t8-commission-invoice')).toBeOnTheScreen();
+    expect(screen.queryByTestId('wallet-txn-row-t1-commission-invoice')).toBeNull();
   });
 });

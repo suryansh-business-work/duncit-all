@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { Alert, Box, InputAdornment, Stack, TextField, Typography } from '@mui/material';
+import { Alert, Box, Stack, Typography } from '@mui/material';
 import EventNoteRoundedIcon from '@mui/icons-material/EventNoteRounded';
-import SearchIcon from '@mui/icons-material/Search';
 import { DuncitButton } from '@duncit/buttons';
 import { fireAndForget, logs } from '@duncit/logs';
 import { Loader, useDebouncedValue } from '@duncit/ui';
@@ -9,9 +8,11 @@ import { parseApiError } from '@duncit/utils';
 import StudioPageHeader from '../../components/StudioPageHeader';
 import { useTranslation } from '../../i18n/useTranslation';
 import LoadErrorAlert from '../banner-kit-page/LoadErrorAlert';
+import StudioSearchField from '../studio-options/StudioSearchField';
 import HostEventRequestCard from './HostEventRequestCard';
 import HostEventRequestCountTiles from './HostEventRequestCountTiles';
 import { useHostEventRequests } from './useHostEventRequests';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * Host Options › Event Requests (/host/event-requests) — the Partner app's
@@ -25,21 +26,20 @@ export default function HostEventRequestsPage() {
   const inbox = useHostEventRequests(useDebouncedValue(search, 300));
 
   return (
-    <Stack spacing={2} sx={{ p: 2, maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="host-event-requests-page">
+    <Stack spacing={2} sx={{ maxWidth: 760, mx: 'auto', width: '100%' }} data-testid="host-event-requests-page">
       <StudioPageHeader icon={<EventNoteRoundedIcon fontSize="small" />} title={t('mweb.studioOptions.eventRequests')} />
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
         {t('publicPage.eventRequests.ownerHostSubtitle')}
       </Typography>
       <HostEventRequestCountTiles counts={inbox.counts} failed={inbox.countsFailed} />
-      <TextField
-        size="small"
-        type="search"
-        label={t('publicPage.eventRequests.search')}
+      <StudioSearchField
         value={search}
-        onChange={(event) => setSearch(event.target.value)}
-        slotProps={{
-          htmlInput: { 'data-testid': 'host-event-requests-search' },
-          input: { startAdornment: <InputAdornment position="start"><SearchIcon fontSize="small" aria-hidden /></InputAdornment> },
+        onChange={setSearch}
+        copy={{
+          label: t('publicPage.eventRequests.search'),
+          placeholder: t('publicPage.eventRequests.search'),
+          clear: t('shell.common.clear'),
+          testId: 'host-event-requests-search',
         }}
       />
       {inbox.feedback && (
@@ -57,7 +57,7 @@ export default function HostEventRequestsPage() {
         </Typography>
       )}
       {inbox.rows.length > 0 && (
-        <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 1.5 }}>
+        <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 1.5, ...RISE_CHILDREN_SX }}>
           {inbox.rows.map((request) => (
             <HostEventRequestCard key={request.id} request={request} busyId={inbox.busyId} onClose={(row, status) => fireAndForget(inbox.close(row, status), logs.mWeb, 'HostEventRequests', 'close')} />
           ))}

@@ -28,8 +28,8 @@ export default function ReelSubtitlesForm({ sources, languages, defaultLanguage,
 
   return (
     <Stack component="form" spacing={1.5} noValidate onSubmit={handleSubmit((values) => onSubmit(values))} data-testid="reel-subtitles-form">
-      <RhfSelectField control={control} name="asset_id" label={t('ai.reels.voice.fieldSubtitlesSource')} options={sources} />
-      <RhfSelectField control={control} name="language" label={t('ai.reels.voice.fieldLanguage')} options={languages} />
+      <RhfSelectField control={control} name="asset_id" label={t('ai.reels.voice.fieldSubtitlesSource')} hint={t('ai.reels.voice.fieldSubtitlesSourceHint')} options={sources} />
+      <RhfSelectField control={control} name="language" label={t('ai.reels.voice.fieldLanguage')} hint={t('ai.reels.voice.fieldSubtitlesLanguageHint')} options={languages} />
       <DuncitButton
         type="submit"
         variant="outlined"

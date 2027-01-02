@@ -32,7 +32,13 @@ export function LiveLine({ link, watching }: Readonly<{ link: LiveLink; watching
   return (
     <XStack gap={8} alignItems="center" role="status" aria-live="polite">
       <MaterialIcons name={copy.icon} size={18} color={colors[copy.tone]} />
-      <Text testID="venue-smart-runtime-link" flex={1} fontSize={14} color="$color">
+      <Text
+        testID="venue-smart-runtime-link"
+        flex={1}
+        fontSize={14}
+        fontWeight="700"
+        color={`$${copy.tone}`}
+      >
         {t(copy.key)}
       </Text>
     </XStack>

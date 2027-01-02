@@ -29,7 +29,7 @@ export function VenueFeedbackRatings({ control, categories, disabled }: Readonly
 
   return (
     <YStack gap={12}>
-      <YStack gap={6}>
+      <YStack gap={8}>
         <Text fontSize={14} fontWeight="600" color="$color">
           {t('venueFeedback.form.overall')}
         </Text>
@@ -49,7 +49,7 @@ export function VenueFeedbackRatings({ control, categories, disabled }: Readonly
         ) : null}
       </YStack>
       {categories.length ? (
-        <YStack gap={6}>
+        <YStack gap={8}>
           <Text fontSize={14} fontWeight="600" color="$color">
             {t('venueFeedback.form.categories')}
           </Text>

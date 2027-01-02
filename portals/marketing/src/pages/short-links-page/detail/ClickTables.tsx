@@ -31,7 +31,7 @@ interface SectionProps {
 function TableSection({ title, subtitle, children }: Readonly<SectionProps>) {
   return (
     <Box>
-      <Stack spacing={0.25} sx={{ mb: 1 }}>
+      <Stack spacing={0.5} sx={{ mb: 1 }}>
         <Typography component="h2" variant="subtitle1" sx={{ fontWeight: 700 }}>
           {title}
         </Typography>

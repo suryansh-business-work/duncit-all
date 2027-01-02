@@ -9,7 +9,7 @@ export default function StatusUploadProgress({ upload }: Readonly<{ upload: Stat
       sx={{ position: 'fixed', left: 12, right: 12, bottom: 'calc(var(--duncit-bottom-nav-overlay-offset, 88px) + 10px)', zIndex: 1400 }}
     >
       <Alert severity="info" variant="filled" sx={{ boxShadow: 6 }}>
-        <Stack spacing={0.75}>
+        <Stack spacing={1}>
           <Stack
             direction="row"
             spacing={1}

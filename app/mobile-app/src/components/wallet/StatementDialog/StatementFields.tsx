@@ -8,7 +8,7 @@ import {
   statementPresetRange,
   zonedToday,
 } from '@duncit/utils';
-import { Text, YStack } from 'tamagui';
+import { Text, XStack, YStack } from 'tamagui';
 
 import { useDateFormat } from '@/hooks/useDateFormat';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -59,26 +59,30 @@ export function StatementFields({ control, disabled }: Readonly<Props>) {
           })}
         </Text>
       ) : (
-        <YStack gap={12}>
-          <StatementDateField
-            testID="statement-from"
-            label={t('withdraw.statement.fromLabel')}
-            value={from.field.value}
-            onChange={from.field.onChange}
-            maxDate={today}
-            error={from.fieldState.error?.message}
-            disabled={disabled}
-          />
-          <StatementDateField
-            testID="statement-to"
-            label={t('withdraw.statement.toLabel')}
-            value={to.field.value}
-            onChange={to.field.onChange}
-            maxDate={today}
-            error={to.fieldState.error?.message}
-            disabled={disabled}
-          />
-        </YStack>
+        <XStack gap={12} alignItems="flex-start" testID="statement-custom-days">
+          <YStack flex={1} minWidth={0}>
+            <StatementDateField
+              testID="statement-from"
+              label={t('withdraw.statement.fromLabel')}
+              value={from.field.value}
+              onChange={from.field.onChange}
+              maxDate={today}
+              error={from.fieldState.error?.message}
+              disabled={disabled}
+            />
+          </YStack>
+          <YStack flex={1} minWidth={0}>
+            <StatementDateField
+              testID="statement-to"
+              label={t('withdraw.statement.toLabel')}
+              value={to.field.value}
+              onChange={to.field.onChange}
+              maxDate={today}
+              error={to.fieldState.error?.message}
+              disabled={disabled}
+            />
+          </YStack>
+        </XStack>
       )}
       <StatementChoice
         testID="statement-format"

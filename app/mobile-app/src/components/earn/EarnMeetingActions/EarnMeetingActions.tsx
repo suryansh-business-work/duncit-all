@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Text, XStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { graphqlRequest } from '@/services/graphql.client';
 import { toErrorMessage } from '@/utils/errors';
@@ -26,6 +27,8 @@ interface Props {
   currentSlot?: string | null;
   /** Called after a successful reschedule/cancel so the screen can refetch. */
   onChanged: () => void;
+  /** Full-width buttons one over the other (the studio apps' gate card). */
+  stacked?: boolean;
 }
 
 const RESCHEDULE_LIMIT_MESSAGE = 'You have already used your one-time reschedule option.';
@@ -38,6 +41,7 @@ export function EarnMeetingActions({
   rescheduleCount,
   currentSlot,
   onChanged,
+  stacked = false,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const canReschedule = (rescheduleCount ?? 0) < 1;
@@ -123,16 +127,28 @@ export function EarnMeetingActions({
   };
 
   return (
-    <XStack gap={8} paddingHorizontal={4} flexWrap="wrap" alignItems="center">
+    <XStack
+      gap={spacing.sm}
+      paddingHorizontal={stacked ? 0 : spacing.xs}
+      flexDirection={stacked ? 'column' : 'row'}
+      flexWrap={stacked ? 'nowrap' : 'wrap'}
+      alignItems={stacked ? 'stretch' : 'center'}
+    >
       {canReschedule ? (
         <ActionButton
           testID={`reschedule-${kind}`}
           label={t('mweb.earn.rescheduleMeeting')}
           icon="event-repeat"
           onPress={openReschedule}
+          stacked={stacked}
         />
       ) : (
-        <Text testID={`reschedule-used-${kind}`} fontSize={12} color="$muted" flex={1}>
+        <Text
+          testID={`reschedule-used-${kind}`}
+          fontSize={12}
+          color="$muted"
+          flex={stacked ? undefined : 1}
+        >
           {RESCHEDULE_LIMIT_MESSAGE}
         </Text>
       )}
@@ -142,6 +158,7 @@ export function EarnMeetingActions({
         icon="event-busy"
         danger
         onPress={openCancel}
+        stacked={stacked}
       />
 
       <RescheduleDialog

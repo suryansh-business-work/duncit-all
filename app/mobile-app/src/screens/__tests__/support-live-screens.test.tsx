@@ -76,6 +76,9 @@ describe('SosScreen', () => {
     renderWithProviders(<SosScreen />);
     fireEvent.press(screen.getByTestId('sos-send'));
     await waitFor(() => expect(screen.getByTestId('sos-error')).toHaveTextContent('no network'));
+    // Send and the reason it failed sit together in the pinned bar.
+    expect(screen.getByTestId('sos-send-bar')).toContainElement(screen.getByTestId('sos-send'));
+    expect(screen.getByTestId('sos-send-bar')).toContainElement(screen.getByTestId('sos-error'));
   });
 
   it('shows the boxed emergency warning with a bold heading (BUG-11)', () => {

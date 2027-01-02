@@ -179,7 +179,7 @@ export const makeRenderActions = (labels: ActionLabels, actions: RowActions) =>
       );
     }
     return (
-      <Box sx={{ display: 'flex', gap: 0.25 }}>
+      <Box sx={{ display: 'flex', gap: 0.5 }}>
         <Tooltip title={labels.download}>
           <DuncitIconButton size="small" onClick={() => actions.onDownload(row)}>
             <DownloadIcon fontSize="small" />

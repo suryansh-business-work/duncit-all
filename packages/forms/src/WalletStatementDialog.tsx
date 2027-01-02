@@ -1,4 +1,4 @@
-import { useState, type ComponentType } from 'react';
+import { useState, type ComponentType, type ReactNode } from 'react';
 import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, Dialog, DialogActions, DialogContent, DialogTitle, Stack, Typography } from '@mui/material';
@@ -45,6 +45,8 @@ export interface WalletStatementDialogProps {
   fontWeight?: number;
   /** Show the Download button's spinner while the file is fetched, instead of only disabling it. */
   spinner?: boolean;
+  /** The surface's download icon, drawn before the Download button's label. */
+  downloadIcon?: ReactNode;
 }
 
 /**
@@ -64,6 +66,7 @@ export default function WalletStatementDialog({
   onClose,
   fontWeight = 700,
   spinner,
+  downloadIcon,
 }: Readonly<WalletStatementDialogProps>) {
   const {
     control,
@@ -106,7 +109,17 @@ export default function WalletStatementDialog({
   });
 
   return (
-    <Dialog open onClose={loading ? undefined : onClose} fullWidth maxWidth="xs" data-testid="statement-dialog">
+    <Dialog
+      open
+      onClose={loading ? undefined : onClose}
+      fullWidth
+      maxWidth="xs"
+      data-testid="statement-dialog"
+      // A phone keeps only a sliver of page around it, so the two dates fit on one row.
+      sx={(theme) => ({
+        [theme.breakpoints.down('sm')]: { '& .MuiDialog-paper': { mx: 1.5, width: `calc(100% - ${theme.spacing(3)})` } },
+      })}
+    >
       <DialogTitle sx={{ fontWeight }}>{t('withdraw.statement.title')}</DialogTitle>
       <DialogContent dividers>
         {/* noValidate: the range rules and their localized messages are the schema's, shown beside the field — not the browser's own bubble. */}
@@ -145,6 +158,7 @@ export default function WalletStatementDialog({
           variant="contained"
           {...(spinner ? { loading } : { disabled: loading })}
           sx={{ borderRadius: 999, fontWeight }}
+          startIcon={downloadIcon}
           data-testid="statement-submit"
         >
           {loading ? t('withdraw.statement.downloading') : t('withdraw.statement.download')}

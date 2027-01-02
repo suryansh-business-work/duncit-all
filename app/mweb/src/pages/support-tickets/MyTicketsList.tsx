@@ -7,6 +7,7 @@ import { MY_TICKETS, type TicketListItem, type TicketStatus } from './queries';
 import SectionHeader from '../../components/SectionHeader';
 import { SURFACE_SX } from '../../theme';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 const STATUS_COLOR: Record<TicketStatus, 'primary' | 'warning' | 'success' | 'default'> = {
   OPEN: 'primary',
@@ -71,7 +72,7 @@ export default function MyTicketsList() {
             key={ticket.id}
             data-testid={`my-ticket-${ticket.id}`}
             onClick={() => navigate(`/tickets/${ticket.id}`)}
-            sx={{ px: 2, py: 1.75, borderRadius: 0, borderTop: index === 0 ? 0 : 1, borderColor: 'divider' }}
+            sx={{ px: 2, py: 1.5, borderRadius: 0, borderTop: index === 0 ? 0 : 1, borderColor: 'divider' }}
           >
             <Stack
               direction="row"
@@ -99,7 +100,7 @@ export default function MyTicketsList() {
     );
 
   return (
-    <Stack data-testid="my-tickets-list" spacing={1}>
+    <Stack data-testid="my-tickets-list" spacing={1} sx={RISE_CHILDREN_SX}>
       <SectionHeader testId="my-tickets-header" title="Your tickets" />
       <DuncitTabs
         {...tabs}

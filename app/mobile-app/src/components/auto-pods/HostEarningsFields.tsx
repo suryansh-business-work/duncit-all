@@ -1,6 +1,7 @@
 import { Input, Text, XStack, YStack } from 'tamagui';
 import type { AutoPodLabels } from '@duncit/utils';
 
+import { spacing } from '@duncit/auth-tokens';
 import { AppSlider } from '@/components/AppSlider';
 import { LoadingIndicator } from '@/components/LoadingIndicator';
 import { HostProjectionLines } from '@/components/auto-pods/HostProjectionLines';
@@ -108,9 +109,9 @@ export function HostEarningsFields({
       ) : null}
 
       {slidable ? (
-        <YStack gap={6}>
-          <XStack alignItems="center" justifyContent="space-between">
-            <Text fontSize={14} fontWeight="600" color="$color">
+        <YStack gap={8}>
+          <XStack gap={spacing.sm} alignItems="center" justifyContent="space-between">
+            <Text flexShrink={1} fontSize={14} fontWeight="600" color="$color">
               {labels.spotsField}
             </Text>
             <Text testID="auto-pod-spots-value" fontSize={18} fontWeight="700" color="$color">

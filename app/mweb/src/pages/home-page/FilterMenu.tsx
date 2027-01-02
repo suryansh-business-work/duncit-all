@@ -23,14 +23,14 @@ interface Props {
   onOpenChange?: (open: boolean) => void;
   /** Disabled when there are no clubs/pods to filter. */
   disabled?: boolean;
-  /** Forwarded to FilterBar — off on the full pod lists, whose order is fixed. */
+  /** Forwarded to FilterBar — off where the screen fixes the order itself. */
   showSort?: boolean;
+  /** The order the screen opens in: Reset returns to it and it is not counted. */
+  defaultSort?: SortBy;
   /** Home's trigger: the bare 48px icon inside the search bar (native twin:
    * HomeFilterButton `inline`). Off = the "Filter" pill. */
   inline?: boolean;
 }
-
-const DEFAULT_SORT: SortBy = 'DATE_ASC';
 
 /** The inline trigger's count sits in the button's own top-right corner. The
  * hidden (zero) badge keeps MUI's scale-out. Native twin: HomeFilterButton's
@@ -72,6 +72,7 @@ export default function FilterMenu(props: Readonly<Props>) {
     setDateFilter,
     sortBy,
     setSortBy,
+    defaultSort = 'DATE_ASC',
   } = props;
 
   const [internalOpen, setInternalOpen] = useState(false);
@@ -85,13 +86,13 @@ export default function FilterMenu(props: Readonly<Props>) {
     (categoryId ? 1 : 0) +
     (priceFilter === 'ALL' ? 0 : 1) +
     (dateFilter === 'ALL' ? 0 : 1) +
-    (sortBy === DEFAULT_SORT ? 0 : 1);
+    (sortBy === defaultSort ? 0 : 1);
 
   const handleReset = () => {
     setCategoryId('');
     setPriceFilter('ALL');
     setDateFilter('ALL');
-    setSortBy(DEFAULT_SORT);
+    setSortBy(defaultSort);
   };
 
   const triggerLabel = activeCount

@@ -1,14 +1,11 @@
-import { gql } from '@apollo/client';
-import { useQuery } from '@apollo/client/react';
 import { bookingTermsCopy } from '@duncit/i18n';
-import { BOOKING_TERMS_SDL, REFUND_POLICY_SLUG, backoutRefundPerSpot, type BookingTerms } from '@duncit/utils';
+import { REFUND_POLICY_SLUG, backoutRefundPerSpot } from '@duncit/utils';
 import { Box, Link, Stack, Typography } from '@mui/material';
 import { useTranslation } from '../../i18n/useTranslation';
 import { formatMoney } from '../../pages/checkout-page/checkoutMath';
 import { SURFACE_SX } from '../../theme';
 import { useDateFormat } from '../../utils/dateFormat';
-
-const BOOKING_TERMS = gql(BOOKING_TERMS_SDL);
+import { useBookingTerms } from './useBookingTerms';
 
 interface Props {
   podId?: string;
@@ -18,14 +15,15 @@ interface Props {
   currency: string;
   /** Beside the Pay button, where paying is agreeing. */
   atCheckout?: boolean;
+  /** Inside the "Before you pay" sheet, which carries the heading and the surface. */
+  inSheet?: boolean;
 }
 
 /** Who the guest deals with and what they get back, read before paying. Twin of the app's card. */
-export default function BookingTermsCard({ podId, productIds, spotPrice, currency, atCheckout }: Readonly<Props>) {
+export default function BookingTermsCard({ podId, productIds, spotPrice, currency, atCheckout, inSheet = false }: Readonly<Props>) {
   const { t } = useTranslation();
   const { formatDateTime } = useDateFormat();
-  const { data } = useQuery<{ bookingTerms: BookingTerms }>(BOOKING_TERMS, { variables: { podId, productIds } });
-  const terms = data?.bookingTerms;
+  const terms = useBookingTerms(podId, productIds);
   if (!terms) return null;
   const spot = spotPrice
     ? {
@@ -37,18 +35,20 @@ export default function BookingTermsCard({ podId, productIds, spotPrice, currenc
   const copy = bookingTermsCopy(t, terms, spot);
 
   return (
-    <Box component="section" aria-label={copy.title} data-testid="booking-terms" sx={{ ...SURFACE_SX, p: 2 }}>
-      <Typography component="h2" sx={{ fontSize: '1rem', fontWeight: 600, mb: 1 }}>
-        {copy.title}
-      </Typography>
-      <Stack component="ul" spacing={0.75} sx={{ m: 0, pl: 2.5 }}>
+    <Box component="section" aria-label={copy.title} data-testid="booking-terms" sx={inSheet ? undefined : { ...SURFACE_SX, p: 2 }}>
+      {!inSheet && (
+        <Typography component="h2" sx={{ fontSize: '1rem', fontWeight: 600, mb: 1 }}>
+          {copy.title}
+        </Typography>
+      )}
+      <Stack component="ul" spacing={1} sx={{ m: 0, pl: 2.5 }}>
         {copy.rules.map((rule) => (
           <Typography key={rule.key} component="li" variant="body2" data-testid={`booking-terms-${rule.key}`}>
             {rule.text}
           </Typography>
         ))}
       </Stack>
-      <Stack component="dl" spacing={0.75} sx={{ mt: 1.5, mb: 1.5 }}>
+      <Stack component="dl" spacing={1} sx={{ mt: 1.5, mb: 1.5 }}>
         {copy.parties.map((party) => (
           <Box key={party.field} data-testid={`booking-terms-${party.field}`}>
             <Typography component="dt" variant="caption" sx={{ color: 'text.secondary' }}>

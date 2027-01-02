@@ -8,11 +8,12 @@ import type { Translator } from '@duncit/i18n';
 
 import type { CheckoutDiscount } from '@/components/checkout/OrderSummary';
 import type { CouponPreview } from '@/hooks/checkoutRequests';
+import { usePodGstPct } from '@/hooks/useCheckoutGst';
 import { useCoinRedemption } from '@/hooks/useCoinRedemption';
 import { useTranslation } from '@/hooks/useTranslation';
 import { buildBreakup, type FinanceSettings } from '@/utils/checkout-math';
 
-type BillPod = { pod_amount?: number | null } | null | undefined;
+type BillPod = { id?: string; pod_amount?: number | null } | null | undefined;
 
 /** The buyer's Smart Incentive on the pod (`podSmartIncentive`) — only an
  * unlocked offer takes anything off; null when there is none. */
@@ -80,8 +81,11 @@ export function usePodCheckoutBill(
     gross,
     smartIncentive?.unlocked ? smartIncentive.discount_pct : 0,
   );
+  // The general rate, unless the server bills this pod at another one.
+  const podPct = usePodGstPct(pod?.id, gross);
+  const billed = podPct === undefined || !finance ? finance : { ...finance, gst_pct: podPct };
   // The bill before any discount — the multiplier line and the struck-through total.
-  const breakup = buildBreakup(gross, finance);
+  const breakup = buildBreakup(gross, billed);
   // The coupon discounts what the Smart Incentive left; coins redeem against its result.
   const payableAfterCoupon = coupon?.ok ? coupon.final_total : incentive.net;
   const coins = useCoinRedemption(payableAfterCoupon);
@@ -89,7 +93,7 @@ export function usePodCheckoutBill(
   // GROSS and the server re-quotes on what is left, so the tax drops with it.
   // Broken up on the TAXABLE value: the round-off that takes the charge to a
   // whole rupee is not taxed, so it is its own row and never inside these lines.
-  const payBreakup = buildBreakup(coins.taxable, finance);
+  const payBreakup = buildBreakup(coins.taxable, billed);
   const discounts = buildDiscounts(gross, incentive, coupon, coins.applied, t);
   return { gross, incentive, breakup, coins, payBreakup, discounts };
 }

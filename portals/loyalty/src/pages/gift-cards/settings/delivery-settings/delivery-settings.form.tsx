@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Card, CardContent, FormControlLabel, Grid, Stack, Switch, Typography } from '@mui/material';
+import { Card, CardContent, FormControlLabel, FormHelperText, Grid, Stack, Switch, Typography } from '@mui/material';
 import LocalShippingIcon from '@mui/icons-material/LocalShipping';
 import { RhfTextField } from '@duncit/forms';
 import { DuncitButton } from '@duncit/buttons';
@@ -64,12 +64,13 @@ export default function DeliverySettingsForm({ settings, busy, readOnly = false,
                 />
               )}
             />
+            <FormHelperText>{t('loyalty.giftSettings.physicalAbout')}</FormHelperText>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, sm: 4 }}>
                 <RhfTextField control={control} name="shipping_fee" label={t('loyalty.giftSettings.shippingFee')} hint={t('loyalty.giftSettings.shippingFeeHint')} inputMode="decimal" fullWidth disabled={readOnly} />
               </Grid>
               <Grid size={{ xs: 12, sm: 4 }}>
-                <RhfTextField control={control} name="max_quantity" label={t('loyalty.giftSettings.maxQuantity')} inputMode="numeric" fullWidth disabled={readOnly} />
+                <RhfTextField control={control} name="max_quantity" hint={t('loyalty.giftSettings.maxQuantityAbout')} label={t('loyalty.giftSettings.maxQuantity')} inputMode="numeric" fullWidth disabled={readOnly} />
               </Grid>
               <Grid size={{ xs: 12, sm: 4 }}>
                 <RhfTextField
@@ -84,7 +85,7 @@ export default function DeliverySettingsForm({ settings, busy, readOnly = false,
               </Grid>
               {MEASURES.map((name) => (
                 <Grid key={name} size={{ xs: 6, sm: 3 }}>
-                  <RhfTextField control={control} name={name} label={measureLabel[name]} inputMode="decimal" fullWidth disabled={readOnly} />
+                  <RhfTextField control={control} name={name} label={measureLabel[name]} hint={t('loyalty.giftSettings.parcelAbout')} inputMode="decimal" fullWidth disabled={readOnly} />
                 </Grid>
               ))}
             </Grid>

@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Modal, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text, XStack, YStack } from 'tamagui';
+import { logs } from '@duncit/logs';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { ModalThemeScope } from '@/components/ModalThemeScope';
@@ -42,14 +43,31 @@ export function AskHistorySheet({
   const [error, setError] = useState(false);
   const history = useAskHistory(open, showMemory, search);
 
+  // A failure belongs to the visit it happened on, not to the next one.
+  useEffect(() => {
+    if (open) setError(false);
+  }, [open]);
+
   const confirmDelete = async () => {
     const target = deleting;
     setDeleting(null);
     if (!target) return;
+    setError(false);
     try {
       await history.remove(target.id);
       if (target.id === activeId) onDeletedActive();
-    } catch {
+    } catch (failure) {
+      logs.mobileApp.warn('ask-duncit', 'delete', { error: failure });
+      setError(true);
+    }
+  };
+
+  const forget = async (id: string) => {
+    setError(false);
+    try {
+      await history.forget(id);
+    } catch (failure) {
+      logs.mobileApp.warn('ask-duncit', 'forget', { error: failure });
       setError(true);
     }
   };
@@ -123,7 +141,7 @@ export function AskHistorySheet({
             ) : (
               <AskHistoryMemory
                 facts={history.facts}
-                onForget={(id) => fireAndForget(history.forget(id))}
+                onForget={(id) => fireAndForget(forget(id))}
               />
             )}
           </ScrollView>

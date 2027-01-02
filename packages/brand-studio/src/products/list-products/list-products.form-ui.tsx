@@ -6,7 +6,6 @@ import {
   FormControlLabel,
   FormLabel,
   Link,
-  MenuItem,
   Radio,
   RadioGroup,
   Slider,
@@ -16,19 +15,21 @@ import {
 import { Link as RouterLink } from 'react-router';
 import { Controller, type Control, type UseFormSetValue, type UseFormWatch } from 'react-hook-form';
 import { RhfTextField } from '@duncit/forms';
-import { COMMISSION_RANGE, pickupUnusableReason } from '@duncit/forms/schemas';
+import { COMMISSION_RANGE } from '@duncit/forms/schemas';
 import {
   MY_BRAND_WAREHOUSES,
   isWarehouseUsable,
   type BrandWarehouse,
 } from '../../brand/brand-settings/warehouse.queries';
 import type { ProductListingValues } from './list-products.types';
-import { GST_RATE_OPTIONS } from './list-products.map';
 import CategoryRows from './CategoryRows';
 import OptionsEditor from './OptionsEditor';
 import VariantTabs from './VariantTabs';
 import ListProductsPreview from './ListProductsPreview';
 import PackagingSection from './PackagingSection';
+import PickupFields from './PickupFields';
+import CommissionGstNote from './CommissionGstNote';
+import GstRateField from './GstRateField';
 import { useTranslation } from '@duncit/app-settings';
 
 interface StepProps {
@@ -38,12 +39,14 @@ interface StepProps {
   watch: UseFormWatch<ProductListingValues>;
   setValue: UseFormSetValue<ProductListingValues>;
   onPickImage: (index: number) => void;
+  /** The member apps' phone layout. */
+  phone?: boolean;
 }
 
-export function StepBody({ step, brandId, control, watch, setValue, onPickImage }: Readonly<StepProps>) {
+export function StepBody({ step, brandId, control, watch, setValue, onPickImage, phone }: Readonly<StepProps>) {
   const { t } = useTranslation();
   if (step === 0) {
-    return <CategoryRows control={control} />;
+    return <CategoryRows control={control} phone={phone} />;
   }
   if (step === 1) {
     return (
@@ -55,44 +58,29 @@ export function StepBody({ step, brandId, control, watch, setValue, onPickImage 
           required
           hint={t('partners.listProductsPage.titleHint')}
         />
-        <PackagingSection control={control} setValue={setValue} productFields note={t('packaging.intro')} />
-        <RhfTextField
-          control={control}
-          name="tax_percent"
-          label={t('partners.listProductsPage.taxPercent')}
-          select
-          required
-          hint={t('partners.listProductsPage.taxPercentHint')}
-          sx={{ maxWidth: 240 }}
-          data-testid="product-tax-percent"
-        >
-          {GST_RATE_OPTIONS.map((rate) => (
-            <MenuItem key={rate} value={rate}>
-              {rate}%
-            </MenuItem>
-          ))}
-        </RhfTextField>
+        <PackagingSection control={control} setValue={setValue} productFields note={t('packaging.intro')} phone={phone} />
+        <GstRateField control={control} phone={phone} />
       </Stack>
     );
   }
   if (step === 2) {
     return (
       <Stack spacing={2.5}>
-        <OptionsEditor control={control} />
-        <VariantTabs control={control} watch={watch} setValue={setValue} onPickImage={onPickImage} />
+        <OptionsEditor control={control} phone={phone} />
+        <VariantTabs control={control} watch={watch} setValue={setValue} onPickImage={onPickImage} phone={phone} />
       </Stack>
     );
   }
   if (step === 3) {
-    return <CommissionField control={control} />;
+    return <CommissionField control={control} phone={phone} />;
   }
   if (step === 4) {
-    return <DeliveryField control={control} brandId={brandId} />;
+    return <DeliveryField control={control} brandId={brandId} phone={phone} />;
   }
-  return <ListProductsPreview values={watch()} brandId={brandId} />;
+  return <ListProductsPreview values={watch()} brandId={brandId} phone={phone} />;
 }
 
-function CommissionField({ control }: Readonly<{ control: Control<ProductListingValues> }>) {
+function CommissionField({ control, phone }: Readonly<{ control: Control<ProductListingValues>; phone?: boolean }>) {
   const { t } = useTranslation();
   return (
     <Controller
@@ -100,13 +88,20 @@ function CommissionField({ control }: Readonly<{ control: Control<ProductListing
       name="commission_pct"
       render={({ field }) => (
         <Box>
+          {phone && (
+            <Typography variant="h3" component="p" aria-hidden sx={{ fontWeight: 700, textAlign: 'center' }}>
+              {field.value}%
+            </Typography>
+          )}
           <Typography id="product-commission-label" sx={{
-            fontWeight: 900
+            fontWeight: 900,
+            textAlign: phone ? 'center' : undefined
           }}>{t('partners.listProductsPage.commissionValue', { vars: { percent: field.value } })}</Typography>
           <Slider min={COMMISSION_RANGE.min} max={COMMISSION_RANGE.max} value={field.value} onChange={(_, value) => field.onChange(value)} valueLabelDisplay="auto" aria-labelledby="product-commission-label" />
           <Alert severity="info">
             {t('partners.listProductsPage.commissionHint')}
           </Alert>
+          <CommissionGstNote />
         </Box>
       )}
     />
@@ -126,7 +121,7 @@ function PickupWarning({ brandId, message }: Readonly<{ brandId: string; message
   );
 }
 
-function DeliveryField({ control, brandId }: Readonly<{ control: Control<ProductListingValues>; brandId: string }>) {
+function DeliveryField({ control, brandId, phone }: Readonly<{ control: Control<ProductListingValues>; brandId: string; phone?: boolean }>) {
   const { t } = useTranslation();
   const { data, loading } = useQuery<any>(MY_BRAND_WAREHOUSES, {
     variables: { brand_doc_id: brandId },
@@ -155,30 +150,7 @@ function DeliveryField({ control, brandId }: Readonly<{ control: Control<Product
       {!loading && warehouses.length > 0 && approvedWarehouses.length === 0 && (
         <PickupWarning brandId={brandId} message={t('partners.listProductsPage.noApprovedPickup')} />
       )}
-      <RhfTextField
-        control={control}
-        name="pickup_location_id"
-        label={t('partners.listProductsPage.shipFromWarehouse')}
-        select
-        required
-        hint={t('partners.listProductsPage.pickupHint')}
-      >
-        {warehouses.map((warehouse) => (
-          <MenuItem key={warehouse.id} value={warehouse.id} disabled={!isWarehouseUsable(warehouse)}>
-            {warehouse.nickname} — {warehouse.city}
-            {pickupUnusableReason(t, warehouse) && ` (${pickupUnusableReason(t, warehouse)})`}
-          </MenuItem>
-        ))}
-      </RhfTextField>
-      <RhfTextField
-        control={control}
-        name="free_delivery_above"
-        label={t('partners.listProductsPage.freeDeliveryAbove')}
-        type="number"
-        slotProps={{ htmlInput: { min: 0, step: 1, inputMode: 'numeric' } }}
-        hint={t('partners.listProductsPage.freeDeliveryHint')}
-        sx={{ maxWidth: 320 }}
-      />
+      <PickupFields control={control} warehouses={warehouses} phone={phone} />
       <Alert severity="info">
         {t('partners.listProductsPage.shiprocketNote')}
       </Alert>

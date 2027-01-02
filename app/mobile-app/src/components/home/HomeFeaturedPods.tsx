@@ -43,6 +43,7 @@ export function HomeFeaturedPods({
       gap={AIRY_SPACE.title}
       paddingHorizontal={AIRY_SPACE.gutter}
       arrows={false}
+      depth
       onScrolled={onRailScroll}
     >
       {pods.map((pod, index) => (

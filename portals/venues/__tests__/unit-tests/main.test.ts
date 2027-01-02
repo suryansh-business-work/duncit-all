@@ -17,6 +17,8 @@ const stubs = vi.hoisted(() => ({
   VenueRecordPage: () => null,
   VenuePlansPage: () => null,
   PlanRequestsPage: () => null,
+  ExternalVenuesPage: () => null,
+  ExternalVenuePage: () => null,
 }));
 
 vi.mock('@duncit/entity-consoles', () => ({
@@ -25,6 +27,8 @@ vi.mock('@duncit/entity-consoles', () => ({
   },
   VenueEditorPage: stubs.VenueEditorPage,
   VenuesPage: stubs.VenuesPage,
+  ExternalVenuesPage: stubs.ExternalVenuesPage,
+  ExternalVenuePage: stubs.ExternalVenuePage,
   VENUES_SPEC: { key: 'venues-spec' },
 }));
 vi.mock('@duncit/logs', () => ({ logs: { portal: { venues: 'venues-logs' } } }));
@@ -74,9 +78,10 @@ beforeAll(async () => {
 });
 
 describe('Venues console mount', () => {
-  it('lists Venues, Event Requests, Plans, Plan requests, then Studio Options, each with a localization key', () => {
+  it('lists Venues, External venues, Event Requests, Plans, Plan requests, then Studio Options, each with a localization key', () => {
     expect(options.console.nav).toEqual([
       { label: 'Venues', labelKey: 'shell.nav.venues', to: '/venues', icon: 'storefront' },
+      { label: 'External venues', labelKey: 'shell.nav.externalVenues', to: '/external-venues', icon: 'location' },
       { label: 'Event Requests', labelKey: 'shell.nav.eventRequests', to: '/event-requests', icon: 'calendar' },
       { label: 'Plans', labelKey: 'shell.nav.venuePlans', to: '/plans', icon: 'inventory' },
       { label: 'Plan requests', labelKey: 'shell.nav.venuePlanRequests', to: '/plan-requests', icon: 'sales' },
@@ -108,6 +113,13 @@ describe('Venues console mount', () => {
     expect(route?.[1].guarded.type).toBe(stubs.PlanRequestsPage);
   });
 
+  it('opens the external venues list and one venue from it', () => {
+    const page = (address: string) => routesOf(options).find(([path]) => path === address)?.[1].guarded.type;
+
+    expect(page('/external-venues')).toBe(stubs.ExternalVenuesPage);
+    expect(page('/external-venues/:id')).toBe(stubs.ExternalVenuePage);
+  });
+
   it('ships the plans, Venue Kit and plan request copy as local fallback', () => {
     expect(options.i18nFallback).toEqual({
       venueKit: { name: 'Duncit Venue Kit' },
@@ -129,6 +141,8 @@ describe('Venues console mount', () => {
     expect(routes.map(([path]) => path)).toEqual([
       '/venues/new',
       '/venues',
+      '/external-venues',
+      '/external-venues/:id',
       '/plans',
       '/plan-requests',
       '/venue-kit',

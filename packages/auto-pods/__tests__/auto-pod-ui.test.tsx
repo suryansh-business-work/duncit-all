@@ -644,6 +644,77 @@ describe('AutoPodCategoryFilter', () => {
   });
 });
 
+describe('AutoPodCategoryFilter as a pill', () => {
+  const categoriesMock = (hostCategories: readonly Record<string, unknown>[]): MockedResponse => ({
+    request: { query: MY_HOST_CATEGORIES_FOR_AUTO_POD },
+    result: {
+      data: { myHost: { __typename: 'Host', id: 'host-1', host_categories: hostCategories } },
+    },
+  });
+  const badminton = {
+    __typename: 'HostCategory',
+    sub_category_id: 'sub-1',
+    sub_category_name: 'Badminton',
+    category_name: 'Racket',
+    super_category_name: 'Sports',
+  };
+  const path = 'Sports › Racket › Badminton';
+
+  const pill = (mocks: readonly MockedResponse[], value = '', onChange = vi.fn()) =>
+    render(
+      <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={[...mocks]}>
+        <ThemeProvider theme={testTheme}>
+          <AutoPodCategoryFilter value={value} onChange={onChange} labels={labels} variant="pill" />
+        </ThemeProvider>
+      </MockedProvider>
+    );
+
+  it('waits on the approvals with a spinner and cannot be opened yet', () => {
+    pill([categoriesMock([badminton])]);
+    expect(screen.getByTestId('auto-pod-select-loading')).toBeInTheDocument();
+    expect(screen.getByTestId('auto-pod-category-filter')).toBeDisabled();
+  });
+
+  it('opens a menu of all plus each approval and reports the pick', async () => {
+    const onChange = vi.fn();
+    pill([categoriesMock([badminton])], '', onChange);
+    await settle();
+
+    const button = screen.getByRole('button', {
+      name: `${labels.categoryLabel}: ${labels.allCategories}`,
+    });
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(button);
+    expect(screen.getByRole('menuitem', { name: labels.allCategories })).toHaveClass('Mui-selected');
+    fireEvent.click(screen.getByTestId('auto-pod-category-option-sub-1'));
+
+    expect(onChange).toHaveBeenCalledWith('sub-1');
+    await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
+  });
+
+  it('names the picked approval, and leaving the menu changes nothing', async () => {
+    const onChange = vi.fn();
+    pill([categoriesMock([badminton])], 'sub-1', onChange);
+    await settle();
+
+    const button = screen.getByTestId('auto-pod-category-filter');
+    expect(button).toHaveTextContent(path);
+    fireEvent.click(button);
+    fireEvent.keyDown(screen.getByRole('menu'), { key: 'Escape' });
+
+    await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('locks and says why for a host approved in nothing', async () => {
+    pill([categoriesMock([])]);
+    await settle();
+
+    expect(screen.getByTestId('auto-pod-category-filter')).toBeDisabled();
+    expect(screen.getByText(labels.noHostCategories)).toBeInTheDocument();
+  });
+});
+
 describe('a virtual offer', () => {
   // No venue to enrol: two ticks, and the card says so in place of a venue line.
   it('draws two ticks and says no venue is needed', () => {

@@ -1,4 +1,5 @@
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { ReturnDetailSheet } from '@/components/brand-returns/ReturnDetailSheet';
 import { ReturnRow } from '@/components/brand-returns/ReturnRow';
@@ -8,9 +9,9 @@ import { DeskPager } from '@/components/brand-studio/DeskPager';
 import { DeskSearch } from '@/components/brand-studio/DeskSearch';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import { useBrandReturns } from '@/hooks/useBrandReturns';
 import { useTranslation } from '@/hooks/useTranslation';
+import { RiseItem } from '@/animations/RiseItem';
 
 /**
  * Brand Studio → Product Returns (/products/returns): the returns buyers raised
@@ -26,18 +27,22 @@ export function BrandReturnsScreen() {
     <StackScreen title={t('mweb.studioOptions.productReturns')} testID="brand-returns-screen">
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48,
+        }}
       >
         <YStack gap={16}>
-          <Text fontSize={13} color="$muted">
-            {t('partners.returns.intro')}
-          </Text>
           <DeskSearch
             value={desk.search}
             onChange={desk.setSearch}
             label={t('partners.returns.searchPlaceholder')}
             testID="brand-returns-search"
           />
+          <Text fontSize={13} color="$muted">
+            {t('partners.returns.intro')}
+          </Text>
           {selected ? null : <DeskNotice notice={desk.notice} testID="brand-returns-notice" />}
           <DeskBody
             isLoading={desk.isLoading}
@@ -48,22 +53,13 @@ export function BrandReturnsScreen() {
             onRetry={desk.reload}
             testID="brand-returns"
           >
-            <SurfaceCard
-              testID="brand-returns-list"
-              padding={0}
-              paddingVertical={4}
-              overflow="hidden"
-            >
+            <YStack gap={spacing.cardGap} testID="brand-returns-list">
               {desk.rows.map((row, index) => (
-                <YStack
-                  key={row.id}
-                  borderTopWidth={index === 0 ? 0 : 1}
-                  borderColor="$borderColor"
-                >
+                <RiseItem key={row.id} index={index}>
                   <ReturnRow row={row} onOpen={() => desk.open(row)} />
-                </YStack>
+                </RiseItem>
               ))}
-            </SurfaceCard>
+            </YStack>
             <DeskPager
               page={desk.page}
               pages={desk.pages}

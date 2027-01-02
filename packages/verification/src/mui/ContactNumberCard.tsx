@@ -41,7 +41,7 @@ export default function ContactNumberCard({ item, onChanged, onError }: Readonly
   const [confirmCode] = useMutation(CONFIRM_NUMBER_VERIFICATION_OTP);
 
   const onFile = item.contact_number ? (
-    <Typography variant="body2" data-testid={`${prefix}-on-file`} sx={{ mt: 0.75 }}>
+    <Typography variant="body2" data-testid={`${prefix}-on-file`} sx={{ mt: 1 }}>
       {t('verification.numberOnFile')}: {item.contact_number}
     </Typography>
   ) : null;
@@ -102,7 +102,7 @@ export default function ContactNumberCard({ item, onChanged, onError }: Readonly
     <VerificationCardShell item={item}>
       {onFile}
       {sent === null ? (
-        <Stack spacing={1.25} sx={{ mt: 1.5 }}>
+        <Stack spacing={1.5} sx={{ mt: 1.5 }}>
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             {t(copy.noteKey)}
           </Typography>

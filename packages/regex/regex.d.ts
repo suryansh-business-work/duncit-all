@@ -61,6 +61,12 @@ export const HSN_CODE: RegExp;
 export const GSTIN: RegExp;
 /** Indian PAN (Permanent Account Number) — 5 letters, 4 digits, 1 letter, uppercase. */
 export const PAN: RegExp;
+/** TAN (Tax Deduction Account Number) — 4 letters, 5 digits, 1 letter, uppercase. */
+export const TAN: RegExp;
+/** GST SAC — 6 digits starting 99. */
+export const SAC_CODE: RegExp;
+/** Characters of a tax invoice serial number: letters, numerals, hyphen and slash. */
+export const INVOICE_SERIAL_CHARS: RegExp;
 /** The name on a bank account: words of letters, one space apart. */
 export const ACCOUNT_HOLDER_NAME: RegExp;
 /** Aadhaar number shape — 12 digits, first 2–9. Use isAadhaar for the checksum too. */
@@ -113,6 +119,8 @@ export const PHYSICAL_GIFT_CARD_NUMBER: RegExp;
 export const PHYSICAL_GIFT_CARD_PASSCODE: RegExp;
 /** A GA4 measurement id — `G-` and the stream's alphanumeric suffix (G-XXXXXXXXXX). */
 export const GA_MEASUREMENT_ID: RegExp;
+/** A Meta Pixel (dataset) ID: digits only. */
+export const META_PIXEL_ID: RegExp;
 /** One DNS label: letters, digits and inner hyphens, 1–63 characters, no leading or trailing hyphen. */
 export const HOSTNAME_LABEL: RegExp;
 
@@ -130,6 +138,8 @@ export function isBankAccountNumber(value: string): boolean;
 export function isGstin(value: string): boolean;
 /** PAN shape check — uppercase, 10 characters. */
 export function isPan(value: string): boolean;
+/** TAN shape check — uppercase, 10 characters. */
+export function isTan(value: string): boolean;
 /** Aadhaar check — 12-digit shape and a valid Verhoeff checksum. */
 export function isAadhaar(value: string): boolean;
 /** Driving licence check — clean with toIdNumber first. */
@@ -355,3 +365,6 @@ export function isDatabaseCopyName(value: string): boolean;
  * a combining mark or a digit. For `split`, so a slug keeps Hindi and accented words whole.
  */
 export const WORD_SEPARATORS: RegExp;
+
+/** The weight written in a pack size's label — `400 g`, `1.5 kg`, `Maroon 3KG`. Group 1 is the number, group 2 the unit. Bounded — linear. */
+export const PACK_WEIGHT: RegExp;

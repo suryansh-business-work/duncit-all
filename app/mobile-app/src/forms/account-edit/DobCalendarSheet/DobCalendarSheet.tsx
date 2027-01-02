@@ -9,6 +9,7 @@ import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { DayCell } from './DayCell';
 import { YearPicker } from './YearPicker';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 const YEAR_SPAN = 120;
 
@@ -70,6 +71,7 @@ export function DobCalendarSheet({
 
       <XStack alignItems="center" justifyContent="space-between">
         <XStack
+          hitSlop={hitSlopFor(38)}
           testID={`${testID}-prev-month`}
           role="button"
           aria-label={t('mweb.accountEdit.previousMonth')}
@@ -84,6 +86,7 @@ export function DobCalendarSheet({
           {format(view, 'MMMM yyyy')}
         </Text>
         <XStack
+          hitSlop={hitSlopFor(38)}
           testID={`${testID}-next-month`}
           role="button"
           aria-label={t('mweb.accountEdit.nextMonth')}

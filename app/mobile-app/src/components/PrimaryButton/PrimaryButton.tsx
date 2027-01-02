@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import { DuncitButton } from '@/components/DuncitButton';
 
 export interface PrimaryButtonProps {
@@ -12,6 +14,8 @@ export interface PrimaryButtonProps {
   accessibilityLabel?: string;
   /** What a press does, when the result is not obvious. */
   accessibilityHint?: string;
+  /** Drawn before the label. */
+  icon?: ReactNode;
 }
 
 /**
@@ -32,6 +36,7 @@ export function PrimaryButton({
   accessibilityLabel,
   accessibilityHint,
   radius,
+  icon,
 }: Readonly<PrimaryButtonProps>) {
   return (
     <DuncitButton
@@ -46,6 +51,7 @@ export function PrimaryButton({
       disabled={disabled}
       loading={loading}
       radius={radius}
+      icon={icon}
     />
   );
 }

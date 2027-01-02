@@ -1,16 +1,12 @@
 import { useState } from 'react';
 import { Box, Stack, Typography } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { formatMoney, MEDIA_SCRIM } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import { giftCardGradient } from './giftCardTheme';
 import type { GiftCardScopeType } from './queries';
 
-/** Which side of the card this is. The front carries the value, the back is the
- * reverse an admin uploads artwork for — so it never repeats the amount. */
-export type GiftCardFaceSide = 'FRONT' | 'BACK';
-
 export interface GiftCardFaceProps {
-  side: GiftCardFaceSide;
   scopeType: GiftCardScopeType;
   scopeCategoryId: string | null;
   /** Snapshot name — empty for SHOP cards, which localize their own title. */
@@ -19,12 +15,10 @@ export interface GiftCardFaceProps {
   designName?: string;
   /** The small scope icon, drawn only on a gradient front (artwork replaces it). */
   scopeImageUrl: string;
-  /** This face's uploaded artwork; empty falls back to the gradient design. */
+  /** The uploaded front artwork; empty falls back to the gradient design. */
   artworkUrl: string;
   amount: number;
   currencySymbol: string;
-  /** Shown on owned cards only — a shared preview never prints a code. */
-  code?: string;
   compact?: boolean;
   testId?: string;
 }
@@ -36,13 +30,12 @@ const GRADIENT_SHEEN =
   'radial-gradient(circle at 85% -20%, rgba(255,255,255,0.30) 0%, transparent 55%), radial-gradient(circle at -10% 110%, rgba(255,255,255,0.12) 0%, transparent 45%)';
 
 /**
- * ONE side of the gift card. With artwork it renders the uploaded image full
+ * The FRONT of the gift card (the reverse is GiftCardBack). With artwork it renders the uploaded image full
  * bleed under a scrim; without it, the generated gradient card the feature has
  * always drawn. An artwork URL that fails to load falls back to the gradient,
  * so a deleted upload never leaves a blank card behind.
  */
 export default function GiftCardFace({
-  side,
   scopeType,
   scopeCategoryId,
   scopeName,
@@ -51,7 +44,6 @@ export default function GiftCardFace({
   artworkUrl,
   amount,
   currencySymbol,
-  code,
   compact = false,
   testId,
 }: Readonly<GiftCardFaceProps>) {
@@ -64,9 +56,10 @@ export default function GiftCardFace({
   const title = designName || themeTitle;
   const showArtwork = !!artworkUrl && !artworkFailed;
   const showIcon = !showArtwork && !!scopeImageUrl && !iconFailed;
-  const isFront = side === 'FRONT';
   const iconSize = compact ? 28 : 38;
-  const artworkAlt = isFront ? t('mweb.giftCards.cardFront') : t('mweb.giftCards.cardBack');
+  // A catalogue design is drawn as the approved card: its name, then what it buys.
+  const designed = !!designName && !compact;
+  const padding = compact ? 1.5 : '18px 20px';
 
   return (
     <Box
@@ -75,8 +68,8 @@ export default function GiftCardFace({
         position: 'absolute',
         inset: 0,
         overflow: 'hidden',
-        borderRadius: '16px',
-        p: compact ? 1.5 : 2.5,
+        borderRadius: `${radii.xs}px`,
+        p: padding,
         color: '#fff',
         background: `linear-gradient(135deg, ${gradient.from} 0%, ${gradient.to} 100%)`,
         display: 'flex',
@@ -88,7 +81,7 @@ export default function GiftCardFace({
         <Box
           component="img"
           src={artworkUrl}
-          alt={artworkAlt}
+          alt={t('mweb.giftCards.cardFront')}
           onError={() => setArtworkFailed(true)}
           sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
         />
@@ -106,14 +99,17 @@ export default function GiftCardFace({
           zIndex: 1
         }}>
         <Box sx={{ minWidth: 0 }}>
-          <Typography variant="overline" sx={{ opacity: showArtwork ? 1 : 0.85, letterSpacing: 1.2, lineHeight: 1.6, display: 'block' }}>
-            {t('mweb.giftCards.title')}
-          </Typography>
-          <Typography variant={compact ? 'body2' : 'subtitle1'} noWrap sx={{
-            fontWeight: 700
-          }}>
+          {!designed && (
+            <Typography variant="overline" sx={{ opacity: showArtwork ? 1 : 0.85, letterSpacing: 1.2, lineHeight: 1.6, display: 'block' }}>
+              {t('mweb.giftCards.title')}
+            </Typography>
+          )}
+          <Typography variant={compact ? 'body2' : 'subtitle1'} noWrap sx={{ fontWeight: 700, fontSize: compact ? undefined : 17 }}>
             {title}
           </Typography>
+          {designed && (
+            <Typography sx={{ fontSize: 12.5, mt: '2px' }}>{t('mweb.giftCards.forAnyPod')}</Typography>
+          )}
         </Box>
         {showIcon && (
           <Box
@@ -126,30 +122,16 @@ export default function GiftCardFace({
               height: iconSize,
               objectFit: 'contain',
               flexShrink: 0,
-              borderRadius: '8px',
+              borderRadius: `${radii.xs}px`,
               bgcolor: 'rgba(255,255,255,0.16)',
               p: 0.5,
             }}
           />
         )}
       </Stack>
-      <Box sx={{ zIndex: 1 }}>
-        {isFront && (
-          <Typography
-            variant={compact ? 'h6' : 'h4'}
-            sx={{
-              fontWeight: 800,
-              lineHeight: 1.1
-            }}>
-            {formatMoney(amount, { symbol: currencySymbol })}
-          </Typography>
-        )}
-        {code && (
-          <Typography variant="body2" sx={{ fontFamily: 'monospace', letterSpacing: 1.5, opacity: showArtwork ? 1 : 0.92, mt: 0.5 }}>
-            {code}
-          </Typography>
-        )}
-      </Box>
+      <Typography variant={compact ? 'h6' : 'h4'} sx={{ zIndex: 1, fontWeight: 700, lineHeight: compact ? 1.1 : '36px', fontSize: compact ? undefined : 32 }}>
+        {formatMoney(amount, { symbol: currencySymbol })}
+      </Typography>
     </Box>
   );
 }

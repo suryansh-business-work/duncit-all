@@ -115,6 +115,18 @@ describe('retryMessage refuses', () => {
     expect(await WaMessageLogModel.countDocuments({ retry_of: row._id })).toBe(1);
   });
 
+  it('a press that read the row before another press finished, and sends once', async () => {
+    const row = await failed();
+    // Held at the last gate until the other press has sent and let the row go.
+    allows.mockImplementationOnce(async () => {
+      await retryMessage(String(row._id), ACTOR);
+      return true;
+    });
+    expect(await refusal(retryMessage(String(row._id), ACTOR))).toMatchObject({ reason: 'ALREADY_RETRYING' });
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(await WaMessageLogModel.countDocuments({ retry_of: row._id })).toBe(1);
+  });
+
   it('a second press while the first send is still with AiSensy, then frees the row once it is done', async () => {
     const row = await failed();
     let finish = (_id: string): void => undefined;

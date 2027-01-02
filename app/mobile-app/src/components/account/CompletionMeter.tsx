@@ -25,7 +25,13 @@ export function CompletionMeter({ profile, onFinish }: Readonly<CompletionMeterP
       backgroundColor="$surface"
     >
       <XStack alignItems="center" justifyContent="space-between" gap={12}>
-        <Text testID="profile-completion-value" fontSize={14} fontWeight="700" color="$color">
+        <Text
+          flexShrink={1}
+          testID="profile-completion-value"
+          fontSize={14}
+          fontWeight="700"
+          color="$color"
+        >
           {t('mweb.account.profileComplete', { vars: { percent } })}
         </Text>
         {percent < 100 && onFinish ? (

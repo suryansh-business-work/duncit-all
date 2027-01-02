@@ -8,7 +8,7 @@ function StepLine({ label, step, testId }: Readonly<{ label: string; step: Step;
   const { t } = useTranslation();
   const who = step.at ? t('hrOps.payroll.run.stepByAt', { vars: { name: step.by, when: formatDateTime(step.at) } }) : step.by;
   return (
-    <Stack spacing={0.25} data-testid={testId}>
+    <Stack spacing={0.5} data-testid={testId}>
       <Typography variant="body2">
         <strong>{label}</strong> {who}
       </Typography>

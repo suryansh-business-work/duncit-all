@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { Box } from '@mui/material';
-import { alpha } from '@mui/material/styles';
+import { dock, spacing } from '@duncit/auth-tokens';
+import { FLOATING_BAR_BOTTOM, floatingSurfaceSx } from '@duncit/ui/floating-bar';
 import { podPhase } from '@duncit/utils';
 import { APP_SHELL_MAX_WIDTH } from '../../app/appLayout';
 import ConfirmDialog from '../../components/ConfirmDialog';
-import { AIRY } from '../../components/ui-standard';
 import { useTranslation } from '../../i18n/useTranslation';
 import PodActionPanel, { type PodActionPanelProps } from './PodActionPanel';
 
-/** The booking bar, edge to edge right above the bottom nav: price or state on
+/** The booking bar, floating right above the bottom nav: price or state on
  * the left and the one action on the right. A pod that has
  * already started asks "still want to join?" before Join / Book goes ahead.
  * Native twin: details/PodBookingBar (+ PodDetailsOverlays for the ask). */
@@ -30,8 +30,10 @@ export default function StickyPodActionPanel(props: Readonly<PodActionPanelProps
         position: 'fixed',
         left: 0,
         right: 0,
-        bottom: 'var(--duncit-bottom-nav-height, 72px)',
+        bottom: FLOATING_BAR_BOTTOM,
         zIndex: (theme) => theme.zIndex.appBar + 1,
+        px: `${dock.inset}px`,
+        pointerEvents: 'none',
       }}
     >
       {/* The whole bar, not just the Book button: which control sits here depends
@@ -39,16 +41,10 @@ export default function StickyPodActionPanel(props: Readonly<PodActionPanelProps
           deciding, and the tour describes the bar's job either way. */}
       <Box
         data-tour="pod-book"
-        sx={{
-          maxWidth: APP_SHELL_MAX_WIDTH,
-          mx: 'auto',
-          minHeight: 80,
-          boxSizing: 'border-box',
-          py: 2,
-          px: AIRY.gutter,
-          bgcolor: 'background.paper',
-          boxShadow: (theme) => `0 -4px 16px ${alpha(theme.palette.common.black, 0.06)}`,
-        }}
+        sx={[
+          floatingSurfaceSx,
+          { maxWidth: APP_SHELL_MAX_WIDTH, mx: 'auto', minHeight: dock.height, boxSizing: 'border-box', p: `${spacing.md}px`, pointerEvents: 'auto' },
+        ]}
       >
         <PodActionPanel
           {...props}

@@ -1,3 +1,5 @@
+import { spacing } from '@duncit/auth-tokens';
+
 /**
  * The Home design standard's measurements — the approved redesign mockup
  * (scratchpad redesign/base.css + home.html, 4px grid) in one place, so every
@@ -14,7 +16,7 @@
  * - `tight` — between tiles in a rail, an icon and its label.
  */
 export const UI_SPACE = {
-  gutter: 16,
+  gutter: spacing.screen,
   section: 20,
   cluster: 12,
   inner: 12,
@@ -25,16 +27,31 @@ export const UI_SPACE = {
  * Home and the pod page: one more step of air than the rest of the app, all on
  * the 8px grid.
  *
- * - `gutter` the page's left/right inset.
+ * - `gutter` the page's left/right inset (`spacing.screen`, as everywhere).
  * - `section` between sections; `cluster` between rows of the top group.
  * - `title` between a section's title and its content, and between cards.
  */
 export const AIRY_SPACE = {
-  gutter: 24,
-  section: 40,
+  gutter: spacing.screen,
+  section: spacing.sectionGap,
   cluster: 24,
   title: 16,
 } as const;
+
+/** A screen-level state (failed, empty, not found): 24px above and below, the
+ * page gutter at the sides. */
+export const STATE_PAD = { padding: 24, paddingHorizontal: spacing.screen } as const;
+
+/** A pushed page's scrolling content: 8px under its header, the page gutter at
+ * the sides and room after the last card. */
+export const PAGE_CONTENT = {
+  paddingTop: spacing.sm,
+  paddingHorizontal: spacing.screen,
+  paddingBottom: spacing.xxl,
+} as const;
+
+/** The page gutter alone, for a line that sits straight on the page. */
+export const SIDE_PAD = { paddingHorizontal: spacing.screen } as const;
 
 /** Corner radii: tiles 16, cards 20, pills fully round. */
 export const UI_RADIUS = {

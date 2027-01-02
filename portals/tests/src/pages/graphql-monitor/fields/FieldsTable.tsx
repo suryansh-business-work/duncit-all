@@ -25,7 +25,7 @@ interface FieldLabels {
 function makeRenderField(labels: FieldLabels) {
   const render = (row: FieldUsage) => (
     <Box sx={{ minWidth: 0, py: 0.5, lineHeight: 1.3 }} data-testid={`graphql-monitor-field-${row.coordinate}`}>
-      <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
         <Typography variant="body2" noWrap sx={{ fontFamily: 'monospace', fontWeight: 600 }} title={row.description || row.coordinate}>
           {row.coordinate}
         </Typography>

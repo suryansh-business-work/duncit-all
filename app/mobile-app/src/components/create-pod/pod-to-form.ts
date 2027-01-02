@@ -39,7 +39,28 @@ export interface EditablePod {
   product_requests: readonly { product_id: string; quantity: number }[];
   smart_incentive_enabled?: boolean | null;
   smart_incentive_pct?: number | null;
+  /** Set when the pod is at its host's own venue. */
+  host_venue?: {
+    name: string;
+    address: string;
+    landmark: string;
+    google_place_id?: string | null;
+    image_urls: readonly string[];
+  } | null;
 }
+
+/** The host's own venue back onto the form — nothing for every other pod. */
+const ownVenueValues = (venue: EditablePod['host_venue']) =>
+  venue
+    ? {
+        venue_source: 'OWN' as const,
+        own_venue_name: venue.name,
+        own_venue_address: venue.address,
+        own_venue_landmark: venue.landmark,
+        own_venue_place_id: venue.google_place_id ?? '',
+        own_venue_images: venue.image_urls.join('\n'),
+      }
+    : {};
 
 /**
  * Rebuilds the stepper's values from a stored pod — the edit-route twin of
@@ -95,5 +116,6 @@ export function podToCreatePodForm(
     // Carried through, or a Club Admin save would switch the host's offer off.
     ...smartIncentiveFormValues(pod),
     payment_terms: pod.payment_terms ?? '',
+    ...ownVenueValues(pod.host_venue),
   };
 }

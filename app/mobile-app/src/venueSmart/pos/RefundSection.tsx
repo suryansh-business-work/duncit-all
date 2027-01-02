@@ -52,8 +52,8 @@ export function RefundSection({ venueId, bill, onBill }: Readonly<Props>) {
     <YStack gap={12} testID="pos-refunds">
       <SectionTitle>{t('venueSmartPos.refund.heading')}</SectionTitle>
       {bill.refunds.map((refund) => (
-        <SurfaceCard key={refund.id} testID={`pos-refund-${refund.id}`} gap={10} padding={14}>
-          <XStack justifyContent="space-between" gap={10}>
+        <SurfaceCard key={refund.id} testID={`pos-refund-${refund.id}`} gap={8} padding={12}>
+          <XStack justifyContent="space-between" gap={8}>
             <YStack flex={1} gap={2}>
               <Text fontSize={16} fontWeight="700" color="$color">
                 {money(refund.amount_paise)} · {t(`venueSmartPos.refundMethod.${refund.method}`)}
@@ -70,21 +70,21 @@ export function RefundSection({ venueId, bill, onBill }: Readonly<Props>) {
             <XStack gap={8}>
               <YStack flex={1}>
                 <DuncitButton
+                  testID={`pos-refund-approve-${refund.id}`}
+                  label={t('venueSmartPos.refund.approve')}
+                  fullWidth
+                  loading={write.busy === `approve:${refund.id}`}
+                  onPress={() => fireAndForget(approve(refund))}
+                />
+              </YStack>
+              <YStack flex={1}>
+                <DuncitButton
                   testID={`pos-refund-reject-${refund.id}`}
                   label={t('venueSmartPos.refund.reject')}
                   variant="outline"
                   tone="neutral"
                   fullWidth
                   onPress={() => setRejecting(refund)}
-                />
-              </YStack>
-              <YStack flex={1}>
-                <DuncitButton
-                  testID={`pos-refund-approve-${refund.id}`}
-                  label={t('venueSmartPos.refund.approve')}
-                  fullWidth
-                  loading={write.busy === `approve:${refund.id}`}
-                  onPress={() => fireAndForget(approve(refund))}
                 />
               </YStack>
             </XStack>
@@ -96,7 +96,8 @@ export function RefundSection({ venueId, bill, onBill }: Readonly<Props>) {
         <DuncitButton
           testID="pos-refund-start"
           label={t('venueSmartPos.refund.start')}
-          variant="outline"
+          variant="soft"
+          tone="neutral"
           fullWidth
           onPress={() => setAsking(true)}
         />
@@ -121,6 +122,7 @@ export function RefundSection({ venueId, bill, onBill }: Readonly<Props>) {
           confirmLabel={t('venueSmartPos.refund.reject')}
           cancelLabel={t('venueSmartPos.common.cancel')}
           destructive
+          outline
           onCancel={() => setRejecting(null)}
           onConfirm={() => {
             setRejecting(null);

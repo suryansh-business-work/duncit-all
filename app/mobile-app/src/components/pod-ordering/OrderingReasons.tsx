@@ -3,9 +3,9 @@ import { Text, XStack, YStack } from 'tamagui';
 /** One list's rules, numbered: the strongest reason first. mWeb twin: OrderingReasons. */
 export function OrderingReasons({ points }: Readonly<{ points: string[] }>) {
   return (
-    <YStack gap={14}>
+    <YStack gap={12}>
       {points.map((point, index) => (
-        <XStack key={point} gap={14}>
+        <XStack key={point} gap={12}>
           <YStack
             width={24}
             height={24}

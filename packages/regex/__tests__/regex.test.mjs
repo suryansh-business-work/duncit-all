@@ -28,6 +28,9 @@ import {
   OTP_6,
   PERSON_NAME,
   PAN,
+  TAN,
+  SAC_CODE,
+  isTan,
   ACCOUNT_HOLDER_NAME,
   isPan,
   AADHAAR,
@@ -446,6 +449,29 @@ describe('UAN', () => {
     expect(isUan('1001234567890')).toBe(false);
     expect(isUan('10012345678A')).toBe(false);
     expect(isUan('')).toBe(false);
+  });
+});
+
+describe('TAN', () => {
+  it('accepts 4 letters, 5 digits and a letter', () => {
+    expect(TAN.test('DELA12345B')).toBe(true);
+    expect(isTan('LKNE00001A')).toBe(true);
+  });
+
+  it('rejects a PAN, lowercase and the wrong length', () => {
+    expect(isTan('ABCDE1234F')).toBe(false);
+    expect(isTan('dela12345b')).toBe(false);
+    expect(isTan('DELA1234B')).toBe(false);
+    expect(isTan('')).toBe(false);
+  });
+});
+
+describe('SAC_CODE', () => {
+  it('accepts a six-digit code under chapter 99 only', () => {
+    expect(SAC_CODE.test('996331')).toBe(true);
+    expect(SAC_CODE.test('230900')).toBe(false);
+    expect(SAC_CODE.test('9963')).toBe(false);
+    expect(SAC_CODE.test('9963310')).toBe(false);
   });
 });
 

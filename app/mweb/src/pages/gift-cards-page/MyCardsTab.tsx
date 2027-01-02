@@ -8,6 +8,7 @@ import { PUBLIC_FINANCE } from '../checkout-page/queries';
 import { useTranslation } from '../../i18n/useTranslation';
 import MyCardTile from './MyCardTile';
 import { MY_GIFT_CARDS, type MyGiftCards } from './queries';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /** My cards: the ones the caller holds (or redeemed), then the ones they
  * gifted away. */
@@ -39,7 +40,7 @@ export default function MyCardsTab() {
   }
 
   return (
-    <Stack data-testid="gift-cards-my-cards-tab" spacing={2}>
+    <Stack data-testid="gift-cards-my-cards-tab" spacing={2} sx={RISE_CHILDREN_SX}>
       {error && <Alert data-testid="gift-cards-error" severity="error">{t('mweb.giftCards.loadError')}</Alert>}
       {!error && owned.length === 0 && gifted.length === 0 && (
         <EmptyState testId="gift-cards-empty" icon={<CardGiftcardOutlinedIcon />} title={t('mweb.giftCards.myCardsEmpty')} />

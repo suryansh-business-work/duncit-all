@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react';
 import { Spinner, Text, YStack } from 'tamagui';
 import type { ResultOf } from '@graphql-typed-document-node/core';
 
+import { spacing } from '@duncit/auth-tokens';
 import type { LeaderboardCategory, LeaderboardPeriodKey } from '@duncit/utils';
 import type {
   LeaderboardCategory as GqlLeaderboardCategory,
   LeaderboardPeriod as GqlLeaderboardPeriod,
 } from '@/generated/graphql/graphql';
+import { SettingsGroup } from '@/components/account/SettingsGroup';
 import { StackScreen } from '@/components/StackScreen';
 import { useLoadingRegion } from '@/components/Skeleton';
 import {
@@ -93,10 +95,12 @@ export function LeaderboardScreen() {
     );
   } else if (config) {
     configBody = (
-      <>
-        <LeaderboardHowToEarn config={config} />
-        <LeaderboardRewards config={config} category={category} />
-      </>
+      <YStack marginHorizontal={16}>
+        <SettingsGroup>
+          <LeaderboardHowToEarn config={config} />
+          <LeaderboardRewards config={config} category={category} />
+        </SettingsGroup>
+      </YStack>
     );
   }
 
@@ -106,7 +110,7 @@ export function LeaderboardScreen() {
       <Text
         testID="leaderboard-error"
         role="alert"
-        paddingHorizontal={16}
+        paddingHorizontal={spacing.screen}
         fontSize={13}
         color="$danger"
       >
@@ -133,8 +137,8 @@ export function LeaderboardScreen() {
       <RefreshScrollView flex={1} showsVerticalScrollIndicator={false}>
         <YStack gap={16} paddingVertical={12} paddingBottom={24}>
           <LeaderboardCategoryTabs value={category} onChange={setCategory} />
-          <LeaderboardYourPoints board={board} isLoading={isLoading} />
           <LeaderboardPeriodToggle value={period} onChange={setPeriod} />
+          <LeaderboardYourPoints board={board} isLoading={isLoading} />
           {boardBody}
           {configBody}
         </YStack>

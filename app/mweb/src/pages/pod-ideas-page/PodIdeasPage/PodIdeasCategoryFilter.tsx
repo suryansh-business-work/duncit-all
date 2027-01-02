@@ -7,7 +7,7 @@ export default function PodIdeasCategoryFilter({
   onChange,
 }: Readonly<{ value: CategoryScope; onChange: (next: CategoryScope) => void }>) {
   return (
-    <Stack data-testid="pod-ideas-page-filter" spacing={0.75} sx={{ mb: 2 }}>
+    <Stack data-testid="pod-ideas-page-filter" spacing={1} sx={{ mb: 2 }}>
       <Typography
         variant="caption"
         sx={{

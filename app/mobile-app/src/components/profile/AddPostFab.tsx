@@ -4,12 +4,14 @@ import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { FAB_SPACE } from './useFabClearance';
 
 /** The floating "Add post" button over a profile's posts; busy while one uploads. */
 export function AddPostFab({
   uploading,
   onPress,
-}: Readonly<{ uploading: boolean; onPress: () => void }>) {
+  shift = 0,
+}: Readonly<{ uploading: boolean; onPress: () => void; shift?: number }>) {
   const { t } = useTranslation();
   const { onPrimary } = useThemeColors();
   return (
@@ -33,6 +35,9 @@ export function AddPostFab({
       paddingHorizontal={20}
       borderRadius={24}
       backgroundColor="$primary"
+      y={shift}
+      // Moved wholly out of its band, it is not drawn over whatever is below.
+      display={shift >= FAB_SPACE ? 'none' : 'flex'}
       opacity={uploading ? 0.6 : 1}
       pressStyle={PRESS_STYLE.solid}
     >

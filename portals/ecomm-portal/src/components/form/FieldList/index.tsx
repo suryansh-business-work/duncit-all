@@ -36,7 +36,7 @@ export default function RhfFieldList<T extends FieldValues, N extends ArrayPath<
   const { fields, append, remove, move } = useFieldArray({ control, name });
   const full = max !== undefined && fields.length >= max;
   return (
-    <Stack spacing={1.25}>
+    <Stack spacing={1}>
       {fields.length === 0 && emptyText && (
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
           {emptyText}

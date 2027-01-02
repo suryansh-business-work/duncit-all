@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
 import { useQuery } from '@apollo/client/react';
 import { Stack, Typography } from '@mui/material';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import VenuePageFrame from '../venue-manage-page/VenuePageFrame';
+import PinnedActionPage from '../../components/PinnedActionPage';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useSelectedVenue } from '../../hooks/useSelectedVenue';
 import { MY_VENUES_SETUP, type SetupListVenue } from './queries';
@@ -30,25 +32,27 @@ export default function VenueSetupFrame({ icon, title, hint, testId, children }:
   const { venue, selectVenue } = useSelectedVenue(venues);
 
   return (
-    <VenuePageFrame
-      icon={icon}
-      title={title}
-      venues={venues}
-      venue={venue}
-      onSelect={selectVenue}
-      loading={loading && !data}
-      refreshing={loading && !!data}
-      error={error}
-      noVenuesMessage={t('mweb.venueSettingsPage.noVenues')}
-    >
-      {venue && (
-        <Stack spacing={2.5} key={venue.id} data-testid={testId}>
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            {hint}
-          </Typography>
-          {children(venue, refetch)}
-        </Stack>
-      )}
-    </VenuePageFrame>
+    <PinnedActionPage>
+      <VenuePageFrame
+        icon={icon}
+        title={title}
+        venues={venues}
+        venue={venue}
+        onSelect={selectVenue}
+        loading={loading && !data}
+        refreshing={loading && !!data}
+        error={error}
+        noVenuesMessage={t('mweb.venueSettingsPage.noVenues')}
+      >
+        {venue && (
+          <Stack spacing={3} key={venue.id} sx={RISE_CHILDREN_SX} data-testid={testId}>
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+              {hint}
+            </Typography>
+            {children(venue, refetch)}
+          </Stack>
+        )}
+      </VenuePageFrame>
+    </PinnedActionPage>
   );
 }

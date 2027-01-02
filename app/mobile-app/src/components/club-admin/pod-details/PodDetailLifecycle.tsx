@@ -70,7 +70,7 @@ function LifecycleStepColumn({ step, when, dotColor, glyph }: Readonly<StepProps
       flex={1}
       minWidth={0}
       alignItems="center"
-      gap={6}
+      gap={8}
       testID={`club-pod-detail-step-${step.key}`}
     >
       <XStack

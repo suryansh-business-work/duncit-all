@@ -3,6 +3,7 @@ import * as Clipboard from 'expo-clipboard';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { logs } from '@duncit/logs';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -15,7 +16,7 @@ import { useTranslation } from '@/hooks/useTranslation';
  */
 export function PaymentIdLine({ paymentId }: Readonly<{ paymentId: string }>) {
   const { t } = useTranslation();
-  const { muted } = useThemeColors();
+  const { accent } = useThemeColors();
   const [copied, setCopied] = useState(false);
 
   const copy = () => {
@@ -28,42 +29,33 @@ export function PaymentIdLine({ paymentId }: Readonly<{ paymentId: string }>) {
   };
 
   return (
-    <YStack alignItems="center" gap={2} testID="payment-transaction-id">
-      <XStack alignItems="center" gap={6} maxWidth="100%">
-        <Text
-          selectable
-          flexShrink={1}
-          fontSize={13}
-          fontWeight="600"
-          color="$color"
-          textAlign="center"
-        >
+    <XStack alignItems="center" gap={spacing.md} testID="payment-transaction-id">
+      <XStack
+        pressStyle={PRESS_STYLE.control}
+        testID="payment-transaction-id-copy"
+        role="button"
+        tabIndex={0}
+        aria-label={t('mweb.payment.copyTransactionId')}
+        hitSlop={11}
+        padding={4}
+        borderRadius={999}
+        onPress={copy}
+      >
+        <MaterialIcons name="content-copy" size={20} color={accent} />
+      </XStack>
+      <YStack flex={1} minWidth={0} gap={2}>
+        <Text selectable fontSize={13} fontWeight="600" color="$color">
           {t('mweb.payment.transactionIdLabel', { vars: { id: paymentId } })}
         </Text>
-        <XStack
-          pressStyle={PRESS_STYLE.control}
-          testID="payment-transaction-id-copy"
-          role="button"
-          tabIndex={0}
-          aria-label={t('mweb.payment.copyTransactionId')}
-          hitSlop={11}
-          padding={4}
-          borderRadius={999}
-          onPress={copy}
-        >
-          <MaterialIcons name="content-copy" size={16} color={muted} />
-        </XStack>
-      </XStack>
-      {copied ? (
         <Text
-          testID="payment-transaction-id-copied"
+          testID={copied ? 'payment-transaction-id-copied' : 'payment-transaction-id-caption'}
           aria-live="polite"
           fontSize={11}
-          color="$success"
+          color={copied ? '$success' : '$muted'}
         >
-          {t('mweb.payment.transactionIdCopied')}
+          {copied ? t('mweb.payment.transactionIdCopied') : t('mweb.payment.copyTransactionId')}
         </Text>
-      ) : null}
-    </YStack>
+      </YStack>
+    </XStack>
   );
 }

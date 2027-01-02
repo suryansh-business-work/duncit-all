@@ -103,7 +103,7 @@ export default function HostPodsList() {
   return (
     <Card variant="outlined" sx={{ borderRadius: 2 }}>
       <CardContent>
-        <Stack spacing={1.25}>
+        <Stack spacing={1}>
           <Typography variant="h6" component="h2" sx={{
             fontWeight: 950
           }}>{t('partners.becomeHostPage.yourHostedPods')}</Typography>

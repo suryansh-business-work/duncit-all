@@ -38,6 +38,12 @@ export const walletTypeDefs = /* GraphQL */ `
     min_withdrawal_amount: Float!
     "balance >= min_withdrawal_amount, decided server-side — clients must not re-derive it."
     can_withdraw: Boolean!
+    "Withdrawals requested and not yet paid or rejected. Already taken out of balance."
+    on_hold_amount: Float!
+    "Payouts raised for the caller that Finance has not decided yet. Not in balance."
+    pending_payouts_amount: Float!
+    "The caller's verified payout accounts, masked. Empty = no withdrawal can be requested."
+    verified_payout_accounts: [MyPayoutAccount!]!
   }
 
   "Role-wise minimum withdrawal amounts (Finance → Withdrawals → Withdrawal Settings)."
@@ -65,6 +71,47 @@ export const walletTypeDefs = /* GraphQL */ `
     reason: String!
     pod_id: ID
     created_at: String!
+    "The withdrawal id, else the payout release id, else the entry's own id."
+    reference: String!
+    "Where the entry stands today, worded as on the account statement."
+    status: WalletStatementRowStatus!
+    "The pod an earning came from; empty for a withdrawal."
+    pod_title: String!
+    "The payout leg an earning was raised as; null for a withdrawal or a reversal."
+    payout_kind: PaymentReleaseKind
+    """
+    The amount before deductions, as frozen on the payout. Null when no recorded
+    figures add up to this credit; amount is then the only figure to show.
+    """
+    gross_amount: Float
+    "Each recorded deduction between gross_amount and amount."
+    deductions: [WalletDeduction!]!
+    "myPayoutStatementFile answers a PDF for this entry."
+    has_payout_statement: Boolean!
+    "The payout whose Duncit commission invoice commissionInvoiceFile answers; null when there is none."
+    commission_invoice_release_id: ID
+  }
+
+  "What was taken from a payout. NOT_APPROVED is the part Finance did not approve."
+  enum WalletDeductionType {
+    COMMISSION
+    VENUE_BILL
+    GST
+    DUNCIT_SHARE
+    NOT_APPROVED
+    "Income tax deducted at source from an e-commerce participant."
+    TDS
+    "GST tax collected at source from a registered supplier."
+    TCS
+    "GST on Duncit's commission, charged on top of it."
+    COMMISSION_GST
+  }
+
+  type WalletDeduction {
+    type: WalletDeductionType!
+    "The rate the line was worked out at, where the payout recorded one."
+    pct: Float
+    amount: Float!
   }
 
   """
@@ -151,6 +198,8 @@ export const walletTypeDefs = /* GraphQL */ `
     payout_attempt: Int!
     payout_initiated_at: String
     payout_completed_at: String
+    "Where the money goes, with the account number or UPI id masked."
+    destination_masked: String!
   }
 
   "Server-side table page for the shared table engine (withdrawalRequestsTable)."
@@ -316,6 +365,8 @@ export const walletTypeDefs = /* GraphQL */ `
     myWalletStatement(input: WalletStatementInput!): WalletStatement!
     "The same statement as a PDF or CSV file, base64-encoded."
     myWalletStatementFile(input: WalletStatementInput!, format: WalletStatementFormat!): WalletStatementFile!
+    "The payout statement PDF behind one of the caller's own earnings (see has_payout_statement)."
+    myPayoutStatementFile(transaction_id: ID!): WalletStatementFile!
     withdrawalRequests(status: WithdrawalStatus): [WalletWithdrawal!]!
     withdrawalRequestsTable(query: TableQueryInput): WalletWithdrawalTablePage!
     """

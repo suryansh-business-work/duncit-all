@@ -49,19 +49,20 @@ export function useReorderPlaylist(initialPortal: string, onSaved: () => void) {
 
   const save = useCallback(async (): Promise<boolean> => {
     setSaving(true);
+    let saved = false;
     try {
       await client.mutate({ mutation: REORDER_LEARNING_PLAYLIST, variables: { portal, playlist, ids }, refetchQueries: [LEARNING_PORTAL_VIDEOS] });
       notifySuccess(t('learning.uploads.orderSaved'));
       setEdited(null);
       onSaved();
-      return true;
+      saved = true;
     } catch (cause) {
       LEARNING_PORTAL_LOGGER.warn(UPLOADS_LOG_PAGE, 'playlistReorder', { message: messageOf(cause) });
       notifyError(saveErrorMessage(cause, t('learning.uploads.orderFailed')));
-      return false;
     } finally {
       setSaving(false);
     }
+    return saved;
   }, [client, ids, onSaved, playlist, portal, t]);
 
   // A console with more videos than one page holds cannot be reordered safely from a partial list.

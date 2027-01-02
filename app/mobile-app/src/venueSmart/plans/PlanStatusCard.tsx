@@ -1,4 +1,4 @@
-import { Text, YStack } from 'tamagui';
+import { Text, XStack, YStack } from 'tamagui';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useDateFormat } from '@/hooks/useDateFormat';
@@ -21,18 +21,30 @@ export function PlanStatusCard({ status }: Readonly<{ status: VenuePlanStatus }>
         <Text fontSize={13} color="$muted">
           {t('venuePlans.status.current')}
         </Text>
-        <Text role="heading" fontSize={24} fontWeight="700" color="$color">
-          {name(status.plan)}
-        </Text>
+        <XStack alignItems="center" justifyContent="space-between" gap={12}>
+          <Text role="heading" fontSize={24} fontWeight="700" color="$color" flexShrink={1}>
+            {name(status.plan)}
+          </Text>
+          {typeof status.days_left === 'number' ? (
+            <Text
+              testID="venue-plan-days"
+              fontSize={12}
+              fontWeight="600"
+              color="$primary"
+              backgroundColor="$soft"
+              borderRadius={999}
+              paddingHorizontal={8}
+              paddingVertical={4}
+              overflow="hidden"
+            >
+              {t('venuePlans.status.daysLeft', { vars: { days: status.days_left } })}
+            </Text>
+          ) : null}
+        </XStack>
         <Text fontSize={14} color="$muted">
           {line}
         </Text>
       </YStack>
-      {typeof status.days_left === 'number' ? (
-        <Text testID="venue-plan-days" fontSize={14} fontWeight="600" color="$color">
-          {t('venuePlans.status.daysLeft', { vars: { days: status.days_left } })}
-        </Text>
-      ) : null}
       {status.status === 'EXPIRED' && status.last_plan ? (
         <Text testID="venue-plan-ended" role="alert" fontSize={14} color="$color">
           {t('venuePlans.status.ended', {

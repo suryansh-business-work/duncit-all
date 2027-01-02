@@ -45,7 +45,7 @@ export default function RequestSummary({ request }: Readonly<Props>) {
         )}
       </Stack>
 
-      <Stack spacing={0.25}>
+      <Stack spacing={0.5}>
         <Typography variant="subtitle1" sx={{
           fontWeight: 700
         }}>

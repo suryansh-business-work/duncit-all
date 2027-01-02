@@ -17,6 +17,10 @@ export const ChatRoomsDocument = gql(`
       club_slug
       super_category_id
       unread_count
+      last_message_at
+      last_message_preview
+      last_message_type
+      last_message_sender
     }
   }
 `);
@@ -146,6 +150,7 @@ export const ClubChatRoomsDocument = gql(`
       last_message_at
       last_message_preview
       last_message_type
+      last_message_sender
       unread_count
     }
   }

@@ -8,6 +8,7 @@ import {
 } from 'expo-camera';
 import { Text, YStack } from 'tamagui';
 
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton } from '@/components/DuncitButton';
 import { fireAndForget } from '@/utils/fire-and-forget';
 
@@ -84,7 +85,7 @@ export function QrScanner({
   if (permission?.granted) {
     body = (
       <YStack gap={8}>
-        <YStack width="100%" aspectRatio={1} borderRadius={16} overflow="hidden">
+        <YStack width="100%" aspectRatio={1} borderRadius={radii.xs} overflow="hidden">
           <CameraView
             testID={`${testID}-camera`}
             accessibilityLabel={copy.view}

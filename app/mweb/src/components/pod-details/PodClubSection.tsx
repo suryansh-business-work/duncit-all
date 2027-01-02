@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Box, ButtonBase, Stack, Typography } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { ScrollRail } from '@duncit/ui';
 import { coverImageUrl } from '@duncit/utils';
 import { useNavigate } from 'react-router';
@@ -48,7 +49,7 @@ export default function PodClubSection({ club, categoryCrumbs = [] }: Readonly<P
           alignItems: 'flex-end',
           justifyContent: 'flex-start',
           textAlign: 'left',
-          borderRadius: AIRY.radius,
+          borderRadius: `${radii.xs}px`,
           overflow: 'hidden',
           color: 'common.white',
           bgcolor: 'primary.main',

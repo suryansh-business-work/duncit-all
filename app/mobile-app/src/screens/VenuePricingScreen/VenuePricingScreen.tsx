@@ -1,8 +1,11 @@
 import { useState } from 'react';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { StackScreen } from '@/components/StackScreen';
 import { VenueSwitcher } from '@/components/studio';
+import { ScreenFooterProvider } from '@/components/ScreenFooter';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { VenuePricingForm, valuesToInput, type VenuePricingValues } from '@/forms/venue-pricing';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -47,59 +50,68 @@ export function VenuePricingScreen() {
 
   return (
     <StackScreen title={t('availability.pricingModule.title')} testID="venue-pricing-screen">
-      <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={20} padding={16} paddingBottom={48}>
-          {isLoading || pricingState.isLoading ? (
-            <Spinner
-              role="progressbar"
-              aria-label={t('mweb.a11y.loading')}
-              testID="venue-pricing-loading"
-              color="$primary"
-            />
-          ) : null}
-          <VenueSwitcher venues={venues} venueId={venueId} onSelect={selectVenue} />
-          <Text fontSize={13} color="$muted">
-            {t('availability.pricingModule.subtitle')}
-          </Text>
-          {loadError ? (
-            <Text role="alert" testID="venue-pricing-load-error" fontSize={13} color="$danger">
-              {loadError}
-            </Text>
-          ) : null}
-          {!isLoading && !error && venues.length === 0 ? (
-            <Text testID="venue-pricing-empty" fontSize={14} color="$muted">
-              {t('mweb.venueAvailabilityPage.noVenues')}
-            </Text>
-          ) : null}
-          {pricing && !pricing.configured ? (
-            <Text testID="venue-pricing-not-configured" fontSize={13} color="$warning">
-              {t('availability.pricingModule.notConfigured')}
-            </Text>
-          ) : null}
-          {venue && venueId && pricing ? (
-            <>
-              <VenuePricingForm
-                key={venueId}
-                venueId={venueId}
-                saved={pricing}
-                regular={venue.settings.operating_hours}
-                saving={saving}
-                savedOk={savedOk}
-                error={saveError}
-                onSubmit={submit}
+      <ScreenFooterProvider>
+        <RefreshScrollView showsVerticalScrollIndicator={false}>
+          <YStack
+            gap={spacing.sectionGap}
+            paddingVertical={16}
+            paddingHorizontal={spacing.screen}
+            paddingBottom={48}
+          >
+            {isLoading || pricingState.isLoading ? (
+              <Spinner
+                role="progressbar"
+                aria-label={t('mweb.a11y.loading')}
+                testID="venue-pricing-loading"
+                color="$primary"
               />
-              <PricingCalendarSection
-                key={`calendar-${venueId}`}
-                venueId={venueId}
-                pricing={pricing}
-                holidays={venue.settings.holidays}
-                savePricing={save}
-                onVenueChanged={refetch}
-              />
-            </>
-          ) : null}
-        </YStack>
-      </RefreshScrollView>
+            ) : null}
+            <VenueSwitcher venues={venues} venueId={venueId} onSelect={selectVenue} />
+            <Text fontSize={13} color="$muted">
+              {t('availability.pricingModule.subtitle')}
+            </Text>
+            {loadError ? (
+              <Text role="alert" testID="venue-pricing-load-error" fontSize={13} color="$danger">
+                {loadError}
+              </Text>
+            ) : null}
+            {!isLoading && !error && venues.length === 0 ? (
+              <Text testID="venue-pricing-empty" fontSize={14} color="$muted">
+                {t('mweb.venueAvailabilityPage.noVenues')}
+              </Text>
+            ) : null}
+            {pricing && !pricing.configured ? (
+              <Text testID="venue-pricing-not-configured" fontSize={13} color="$warning">
+                {t('availability.pricingModule.notConfigured')}
+              </Text>
+            ) : null}
+            {venue && venueId && pricing ? (
+              <>
+                <RiseItem key={venueId} index={0}>
+                  <VenuePricingForm
+                    venueId={venueId}
+                    saved={pricing}
+                    regular={venue.settings.operating_hours}
+                    saving={saving}
+                    savedOk={savedOk}
+                    error={saveError}
+                    onSubmit={submit}
+                  />
+                </RiseItem>
+                <RiseItem key={`calendar-${venueId}`} index={1}>
+                  <PricingCalendarSection
+                    venueId={venueId}
+                    pricing={pricing}
+                    holidays={venue.settings.holidays}
+                    savePricing={save}
+                    onVenueChanged={refetch}
+                  />
+                </RiseItem>
+              </>
+            ) : null}
+          </YStack>
+        </RefreshScrollView>
+      </ScreenFooterProvider>
     </StackScreen>
   );
 }

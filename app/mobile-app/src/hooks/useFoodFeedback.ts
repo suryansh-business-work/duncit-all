@@ -19,6 +19,8 @@ interface Options {
   accessKey: string | null;
   /** The rating went in — or was already there: the order is read again to show it. */
   onDone: () => void;
+  /** The rating was refused by its own rules before anything was sent. */
+  onInvalid?: () => void;
 }
 
 /** The server's answer to a second rating of the same order. */
@@ -49,7 +51,7 @@ const SOURCES = {
  * order — a guest may be signed out, so the usual upload pass is not theirs to
  * ask for. The app has no toast, so each failure is said in place.
  */
-export function useFoodFeedback({ orderId, accessKey, onDone }: Options) {
+export function useFoodFeedback({ orderId, accessKey, onDone, onInvalid }: Options) {
   const { t } = useTranslation();
   const limits = useUploadLimits();
   const form = useFoodFeedbackForm();
@@ -112,6 +114,8 @@ export function useFoodFeedback({ orderId, accessKey, onDone }: Options) {
   const removePhoto = (url: string) =>
     setImages(form.getValues('images').filter((image) => image !== url));
 
+  const refused = () => onInvalid?.();
+
   const submit = form.handleSubmit(async (values) => {
     setSubmitting(true);
     setError(null);
@@ -135,7 +139,7 @@ export function useFoodFeedback({ orderId, accessKey, onDone }: Options) {
     } finally {
       setSubmitting(false);
     }
-  });
+  }, refused);
 
   return {
     control: form.control,

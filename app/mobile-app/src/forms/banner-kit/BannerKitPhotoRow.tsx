@@ -1,5 +1,6 @@
 import type { Control } from 'react-hook-form';
 import { XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { BANNER_KIT_LIMITS, type BannerKitValues } from '@duncit/forms/schemas';
 
 import { AppImage } from '@/components/AppImage';
@@ -34,11 +35,11 @@ export function BannerKitPhotoRow({
   const { t } = useTranslation();
   const n = index + 1;
   return (
-    <XStack gap={10} alignItems="flex-start" testID={`banner-kit-${name}-row-${index}`}>
+    <XStack gap={8} alignItems="flex-start" testID={`banner-kit-${name}-row-${index}`}>
       <AppImage
         source={{ uri: url }}
         accessibilityLabel={t('shell.bannerKit.photoAlt', { vars: { n } })}
-        style={{ width: THUMB, height: THUMB, borderRadius: 8 }}
+        style={{ width: THUMB, height: THUMB, borderRadius: radii.xs }}
       />
       <YStack flex={1}>
         <FormTextField

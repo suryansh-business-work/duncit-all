@@ -2,6 +2,7 @@ import { Box, Stack } from '@mui/material';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitIconButton } from '@duncit/buttons';
 import { RhfTextField } from '@duncit/forms';
 import { useTranslation } from '../../../i18n/useTranslation';
@@ -29,12 +30,12 @@ export default function BannerKitPhotoRow({ control, list, index, url, count, on
   ];
 
   return (
-    <Box component="li" data-testid={`banner-kit-${list}-row-${index}`} sx={{ display: 'flex', gap: 1.25, alignItems: 'flex-start' }}>
+    <Box component="li" data-testid={`banner-kit-${list}-row-${index}`} sx={{ display: 'flex', gap: 1, alignItems: 'flex-start' }}>
       <Box
         component="img"
         src={url}
         alt={t('shell.bannerKit.photoAlt', { vars: { n } })}
-        sx={{ width: (theme) => theme.spacing(7), aspectRatio: '1', objectFit: 'cover', borderRadius: 1, flexShrink: 0 }}
+        sx={{ width: (theme) => theme.spacing(7), aspectRatio: '1', objectFit: 'cover', borderRadius: `${radii.xs}px`, flexShrink: 0 }}
       />
       <RhfTextField
         control={control}

@@ -51,3 +51,15 @@ describe('serving a film', () => {
     expect([status, headers['Accept-Ranges']]).toEqual([200, undefined]);
   });
 });
+
+describe('how long a file is kept', () => {
+  it.each([
+    ['/assets/app.js', 'public, max-age=31536000, immutable'],
+    ['/store-art/hero.webp', 'public, max-age=86400, stale-while-revalidate=604800'],
+    ['/icons/icon-180.png', 'public, max-age=3600'],
+  ])('%s', (path, cache) => {
+    const res = { writeHead: vi.fn(), end: vi.fn() };
+    sendStatic({ method: 'GET', headers: {} } as unknown as IncomingMessage, res as unknown as ServerResponse, picture, path);
+    expect(res.writeHead.mock.calls[0][1]['Cache-Control']).toBe(cache);
+  });
+});

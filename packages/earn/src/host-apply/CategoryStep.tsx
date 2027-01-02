@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { Alert, Autocomplete, Stack, TextField } from '@mui/material';
+import { Alert, Autocomplete, CircularProgress, Stack, TextField } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
+import { PinnedAction, useHasPinnedBar } from '@duncit/ui/pinned-action';
 import { type CategoryOption } from './queries';
 import { useCategoryLevel } from './useCategoryLevel';
 import { categoryName, optionWithTestId } from './categoryOption';
+import { CategoryChips } from './CategoryChips';
 
 export interface CategoryScope {
   super_category_id: string;
@@ -30,7 +32,11 @@ interface Props {
   initialScope?: CategoryScope;
 }
 
-/** Super → Category → Sub picker shown before the survey; resolves which survey to ask. */
+/**
+ * Super → Category → Sub picker shown before the survey; resolves which survey
+ * to ask. A surface that pins its main action (mWeb) draws the levels as pills,
+ * as the app does; a console keeps the three searchable fields.
+ */
 export function CategoryStep({
   submitting,
   onContinue,
@@ -39,6 +45,7 @@ export function CategoryStep({
 }: Readonly<Props>) {
   const [scope, setScope] = useState<CategoryScope>(initialScope ?? EMPTY_SCOPE);
   const disabledSet = new Set(disabledIds ?? []);
+  const pills = useHasPinnedBar();
   const [error, setError] = useState<string | null>(null);
   const supers = useCategoryLevel('SUPER', '');
   const cats = useCategoryLevel('CATEGORY', scope.super_category_id);
@@ -79,7 +86,16 @@ export function CategoryStep({
     list: CategoryOption[],
     loading: boolean,
     disabled: boolean,
-  ) => (
+  ) => pills ? (
+    <CategoryChips
+      testId={testId}
+      label={label}
+      options={list}
+      value={scope[level]}
+      disabledIds={disabledSet}
+      onPick={(id) => pick(level, id)}
+    />
+  ) : (
     <Autocomplete
       data-testid={testId}
       options={list.map((c) => c.id)}
@@ -99,6 +115,9 @@ export function CategoryStep({
 
   return (
     <Stack data-testid="category-step" spacing={2}>
+      {pills && supers.loading && supers.options.length === 0 ? (
+        <CircularProgress size={24} data-testid="category-step-loading" sx={{ alignSelf: 'center' }} />
+      ) : null}
       {field('category-step-super', 'Super Category *', 'super_category_id', supers.options, supers.loading, false)}
       {field(
         'category-step-category',
@@ -116,17 +135,19 @@ export function CategoryStep({
         subs.loading,
         !scope.category_id,
       )}
-      {error && <Alert data-testid="category-error" severity="warning">{error}</Alert>}
-      <DuncitButton
-        data-testid="primary-action"
-        variant="contained"
-        size="large"
-        fullWidth
-        disabled={submitting}
-        onClick={onSubmit}
-      >
-        {submitting ? 'Loading…' : 'Continue'}
-      </DuncitButton>
+      <PinnedAction testId="category-step-bar">
+        {error && <Alert data-testid="category-error" severity="warning">{error}</Alert>}
+        <DuncitButton
+          data-testid="primary-action"
+          variant="contained"
+          size="large"
+          fullWidth
+          disabled={submitting}
+          onClick={onSubmit}
+        >
+          {submitting ? 'Loading…' : 'Continue'}
+        </DuncitButton>
+      </PinnedAction>
     </Stack>
   );
 }

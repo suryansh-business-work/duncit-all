@@ -26,7 +26,7 @@ function ViewerLine({ row, when }: Readonly<{ row: ViewerRow; when: string }>) {
       testID={`club-pod-detail-viewer-${row.user_id ?? 'anonymous'}`}
       alignItems="center"
       gap={12}
-      paddingTop={10}
+      paddingTop={8}
       borderTopWidth={1}
       borderTopColor="$borderColor"
     >
@@ -121,7 +121,7 @@ export function PodDetailViewers({ podId, views }: Readonly<{ podId: string; vie
       emptyText={empty}
     >
       {board ? (
-        <YStack gap={10}>
+        <YStack gap={8}>
           <Text testID="club-pod-detail-viewers-summary" fontSize={12} color="$muted">
             {summary}
           </Text>

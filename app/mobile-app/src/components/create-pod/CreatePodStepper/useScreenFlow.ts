@@ -1,0 +1,44 @@
+import { useState } from 'react';
+import {
+  CREATE_POD_SCREEN_STEP,
+  createPodFirstScreen,
+  createPodScreens,
+  createPodSendsOffer,
+  type CreatePodScreen,
+} from '@duncit/utils';
+
+import { useScrollTopOnChange } from '@/components/ScreenScroll';
+import type { CreatePodForm } from '../create-pod.types';
+
+/** Where the host is in the stepper: the screen, the stored step it belongs to
+ * and the ways on from it. mWeb twin: useScreenFlow. */
+export function useScreenFlow(form: CreatePodForm, initialStep: number) {
+  const sendsOffer = createPodSendsOffer({
+    pod_mode: form.watch('pod_mode'),
+    partner_request_id: form.watch('partner_request_id'),
+    venue_slot_id: form.watch('venue_slot_id'),
+    venue_source: form.watch('venue_source'),
+  });
+  const [screen, setScreen] = useState<CreatePodScreen>(() =>
+    createPodFirstScreen(initialStep, sendsOffer),
+  );
+  // Each screen is a page of its own: Next / Back / a jump opens it at the top.
+  useScrollTopOnChange(screen);
+  const screens = createPodScreens(sendsOffer);
+  const at = screens.indexOf(screen);
+
+  return {
+    screen,
+    step: CREATE_POD_SCREEN_STEP[screen],
+    sendsOffer,
+    isFirst: at === 0,
+    isLast: at === screens.length - 1,
+    /** The screen Next leads to; the last screen has none. */
+    nextScreen: screens[at + 1],
+    goTo: setScreen,
+    /** Opens a stored step on its first screen. */
+    goToStep: (step: number) => setScreen(createPodFirstScreen(step, sendsOffer)),
+    back: () => setScreen(screens[Math.max(0, at - 1)] as CreatePodScreen),
+    next: () => setScreen(screens[Math.min(screens.length - 1, at + 1)] as CreatePodScreen),
+  };
+}

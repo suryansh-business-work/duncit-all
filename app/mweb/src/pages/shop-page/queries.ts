@@ -49,9 +49,9 @@ export type ShopSort = 'NAME' | 'PRICE_ASC' | 'PRICE_DESC';
 
 /** Sort choices; `labelKey` is a literal i18n key the filter bar translates. */
 export const SHOP_SORT_OPTIONS: ReadonlyArray<{ value: ShopSort; labelKey: string }> = [
-  { value: 'NAME', labelKey: 'mweb.shop.sortName' },
-  { value: 'PRICE_ASC', labelKey: 'mweb.shop.sortPriceAsc' },
-  { value: 'PRICE_DESC', labelKey: 'mweb.shop.sortPriceDesc' },
+  { value: 'NAME', labelKey: 'mweb.shop.sortNameAz' },
+  { value: 'PRICE_ASC', labelKey: 'mweb.shop.sortLowHigh' },
+  { value: 'PRICE_DESC', labelKey: 'mweb.shop.sortHighLow' },
 ];
 
 /** Pure sort helper shared by the page + tests. */

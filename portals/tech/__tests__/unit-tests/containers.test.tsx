@@ -196,6 +196,14 @@ describe('EnvironmentPage (sidebar)', () => {
     expect(screen.queryByTestId('env-table')).not.toBeInTheDocument();
   });
 
+  it('puts the environment switch after the title, as the shared header’s action', () => {
+    render(<EnvironmentPage />);
+    const header = screen.getByTestId('page-header');
+
+    expect(header.firstElementChild).toContainElement(screen.getByRole('heading', { level: 1 }));
+    expect(header.lastElementChild).toContainElement(screen.getByTestId('environment-switch'));
+  });
+
   it('narrows the sidebar to the categories the search matches', () => {
     render(<EnvironmentPage />);
     fireEvent.change(screen.getByTestId('env-sidebar-search'), { target: { value: 'twil' } });

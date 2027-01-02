@@ -1,5 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
+import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii, spacing } from '@duncit/auth-tokens';
 import {
   BLANK_VENUE_SPACE,
   spacesTotal,
@@ -13,11 +15,13 @@ import {
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { ConfirmSheet } from '@/components/DuncitDialog';
+import { PinnedActions } from '@/components/PinnedActions';
 import { SectionHeader } from '@/components/SectionHeader';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useSetupSave } from '@/components/venue-setup/useSetupSave';
 import type { LoadedSetup } from '@/components/venue-setup/VenueSetupBody';
 import type { VenueSpaceKind } from '@/generated/graphql/graphql';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { SpaceRow } from './SpaceRow';
@@ -30,8 +34,14 @@ type Open = { index: number | null; space: VenueSpaceValues };
  * in its own sheet and saved there and then. Web twin: VenueSpacesEditor in
  * `@duncit/availability-calendar`.
  */
-export function SpacesCard({ venue, config, save }: Readonly<LoadedSetup>) {
+export function SpacesCard({
+  venue,
+  config,
+  save,
+  barAction,
+}: Readonly<LoadedSetup & { barAction?: ReactNode }>) {
   const { t } = useTranslation();
+  const { color } = useThemeColors();
   const spaces = useMemo(() => venueSpacesOf(venue), [venue]);
   const [open, setOpen] = useState<Open | null>(null);
   const [removing, setRemoving] = useState<{ index: number; name: string } | null>(null);
@@ -56,17 +66,30 @@ export function SpacesCard({ venue, config, save }: Readonly<LoadedSetup>) {
     });
 
   return (
-    <SurfaceCard gap={14} testID="venue-spaces">
+    <YStack gap={spacing.md} testID="venue-spaces">
       <YStack gap={4}>
-        <SectionHeader title={t('partners.venueSpaces.title')} />
+        <XStack alignItems="center" justifyContent="space-between" gap={spacing.sm}>
+          <YStack flex={1}>
+            <SectionHeader title={t('partners.venueSpaces.title')} />
+          </YStack>
+          {total > 0 ? (
+            <Text
+              testID="venue-spaces-total"
+              paddingHorizontal={spacing.md}
+              paddingVertical={spacing.xs}
+              borderRadius={radii.pill}
+              backgroundColor="$soft"
+              fontSize={13}
+              fontWeight="700"
+              color="$accent"
+            >
+              {t('partners.venueSpaces.total', { vars: { total } })}
+            </Text>
+          ) : null}
+        </XStack>
         <Text fontSize={13} color="$muted">
           {t('partners.venueSpaces.hint')}
         </Text>
-        {total > 0 ? (
-          <Text testID="venue-spaces-total" fontSize={13} fontWeight="700" color="$color">
-            {t('partners.venueSpaces.total', { vars: { total } })}
-          </Text>
-        ) : null}
       </YStack>
       {status.error && !open && !removing ? (
         <Text role="alert" testID="venue-spaces-error" fontSize={13} color="$danger">
@@ -77,29 +100,41 @@ export function SpacesCard({ venue, config, save }: Readonly<LoadedSetup>) {
         <Text testID="venue-spaces-empty" fontSize={14} color="$muted">
           {t('partners.venueSpaces.empty')}
         </Text>
-      ) : null}
-      {spaces.map((space, index) => (
-        <SpaceRow
-          key={space.label}
-          space={space}
-          index={index}
-          busy={status.saving}
-          onEdit={() => show({ index, space })}
-          onRemove={spaces.length > 1 ? () => askRemove(index, space.label) : undefined}
-          onAi={(ai_enabled) =>
-            fireAndForget(write(withSpace(spaces, index, { ...space, ai_enabled })))
-          }
-        />
-      ))}
-      <XStack>
-        <DuncitButton
-          testID="space-add"
-          label={t('partners.venueSpaces.add')}
-          variant="outline"
-          disabled={full || status.saving}
-          onPress={() => show({ index: null, space: BLANK_VENUE_SPACE })}
-        />
-      </XStack>
+      ) : (
+        // No gap between rows: their hairlines make them one list card.
+        <SurfaceCard paddingVertical={spacing.xs} testID="venue-spaces-list">
+          {spaces.map((space, index) => (
+            <SpaceRow
+              key={space.label}
+              space={space}
+              index={index}
+              busy={status.saving}
+              onEdit={() => show({ index, space })}
+              onRemove={spaces.length > 1 ? () => askRemove(index, space.label) : undefined}
+              onAi={(ai_enabled) =>
+                fireAndForget(write(withSpace(spaces, index, { ...space, ai_enabled })))
+              }
+            />
+          ))}
+        </SurfaceCard>
+      )}
+      <PinnedActions>
+        <XStack gap={spacing.sm}>
+          <YStack flex={1}>
+            <DuncitButton
+              testID="space-add"
+              label={t('partners.venueSpaces.add')}
+              icon={<MaterialIcons name="add" size={20} color={color} />}
+              variant="outline"
+              size="lg"
+              fullWidth
+              disabled={full || status.saving}
+              onPress={() => show({ index: null, space: BLANK_VENUE_SPACE })}
+            />
+          </YStack>
+          {barAction ? <YStack flex={1}>{barAction}</YStack> : null}
+        </XStack>
+      </PinnedActions>
       {full ? (
         <Text role="status" testID="venue-spaces-limit" fontSize={12} color="$muted">
           {t('partners.venueSpaces.limit', { vars: { max: config.capacity_item_limit } })}
@@ -138,6 +173,6 @@ export function SpacesCard({ venue, config, save }: Readonly<LoadedSetup>) {
           }
         />
       ) : null}
-    </SurfaceCard>
+    </YStack>
   );
 }

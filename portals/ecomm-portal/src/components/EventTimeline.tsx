@@ -17,7 +17,7 @@ export default function EventTimeline({ events, ariaLabel }: Readonly<{ events: 
         <Stack component="li" key={event.key} direction="row" spacing={1.5}>
           <Box
             aria-hidden
-            sx={{ mt: 0.75, width: 10, height: 10, borderRadius: '50%', flexShrink: 0, bgcolor: index === 0 ? 'primary.main' : 'action.disabled' }}
+            sx={{ mt: 1, width: 10, height: 10, borderRadius: '50%', flexShrink: 0, bgcolor: index === 0 ? 'primary.main' : 'action.disabled' }}
           />
           <Box sx={{ minWidth: 0 }}>
             <Typography variant="body2" sx={{ fontWeight: 600 }}>

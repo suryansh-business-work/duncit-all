@@ -87,4 +87,17 @@ describe('VenueQuoteCard — GST and Duncit fee inside the price or on top', () 
     expect(screen.queryByTestId('create-pod-venue-quote-included')).toBeNull();
     expect(screen.queryByText('Already in the total')).toBeNull();
   });
+
+  it('says nothing about ticket money on a free pod, which sells no ticket', () => {
+    renderWithProviders(
+      <VenueQuoteCard quote={quote({})} loading={false} error={null} currencySymbol="₹" podFree />,
+    );
+    expect(screen.getByTestId('create-pod-venue-quote')).toBeOnTheScreen();
+    expect(screen.queryByText(/from the ticket money at settlement/)).toBeNull();
+  });
+
+  it('says how the venue is paid on a pod that sells tickets', () => {
+    renderCard(quote({}));
+    expect(screen.getByText(/from the ticket money at settlement/)).toBeOnTheScreen();
+  });
 });

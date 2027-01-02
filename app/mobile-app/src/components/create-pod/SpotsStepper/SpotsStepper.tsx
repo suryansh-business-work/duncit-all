@@ -54,10 +54,10 @@ export function SpotsStepper({
 
   if (slidable) {
     return (
-      <YStack gap={6}>
+      <YStack gap={8}>
         <YStack
           gap={8}
-          padding={14}
+          padding={12}
           borderRadius={16}
           borderWidth={1}
           borderColor={error ? '$danger' : '$borderColor'}
@@ -92,11 +92,11 @@ export function SpotsStepper({
   }
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <XStack
         alignItems="center"
         justifyContent="space-between"
-        padding={14}
+        padding={12}
         borderRadius={16}
         borderWidth={1}
         borderColor={error ? '$danger' : '$borderColor'}
@@ -115,7 +115,7 @@ export function SpotsStepper({
             {value}
           </Text>
         ) : (
-          <XStack alignItems="center" gap={10}>
+          <XStack alignItems="center" gap={8}>
             <StepButton
               testID="spots-dec"
               label={t('mweb.createPod.decreaseSpots')}

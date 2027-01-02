@@ -3,6 +3,7 @@ import {
   Accordion,
   AccordionDetails,
   AccordionSummary,
+  FormHelperText,
   MenuItem,
   Stack,
   Switch,
@@ -62,6 +63,7 @@ export default function CropPresetsAccordion({ settings, saving, onSave }: Reado
           }}>
             {t('uploads.settings.cropIntro')}
           </Typography>
+          <FormHelperText>{t('uploads.settings.cropRowHint')}</FormHelperText>
           {presets.map((preset) => (
             <Stack
               key={preset.key}

@@ -8,7 +8,8 @@ import { isFreePodType, type CreatePodFormValues } from './create-pod.types';
 type MinPaidGuestsSource = Pick<
   CreatePodFormValues,
   'pod_mode' | 'venue_slot_id' | 'partner_request_id' | 'pod_type' | 'venue_offer_model'
->;
+> &
+  Partial<Pick<CreatePodFormValues, 'venue_source'>>;
 
 /**
  * Whether the pod names a minimum paid guests: it sends its venue an offer, the

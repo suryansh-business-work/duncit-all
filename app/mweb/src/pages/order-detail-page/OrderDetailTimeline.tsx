@@ -71,7 +71,7 @@ export default function OrderDetailTimeline({ steps, testId }: Readonly<Props>) 
             key={step.status}
             component="li"
             direction="row"
-            spacing={1.25}
+            spacing={1.5}
             aria-current={step.current ? 'step' : undefined}
             data-testid={`order-step-${step.status}`}
             sx={{ alignItems: 'stretch' }}

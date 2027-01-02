@@ -8,6 +8,7 @@ import { useAppLocation } from '../../app/AppLocationContext';
 import ReportContentDialog from '../../components/content-report/ReportContentDialog';
 import { useFeatureFlag } from '../../hooks/useFeatureFlag';
 import { useGoBack } from '../../hooks/useGoBack';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface Props {
   children: ReactNode;
@@ -41,7 +42,7 @@ export default function GigsShell({ children, testId, backTo = GIG_JOBS_PATH }: 
   );
 
   return (
-    <Stack data-testid={testId} spacing={2} sx={{ maxWidth: 720, mx: 'auto', width: '100%', px: 2, py: 1, pb: { xs: 10, sm: 8 } }}>
+    <Stack data-testid={testId} spacing={2} sx={{ maxWidth: 720, mx: 'auto', width: '100%', pb: { xs: 10, sm: 8 }, ...RISE_CHILDREN_SX }}>
       <GigSurfaceProvider value={surface}>{children}</GigSurfaceProvider>
       {canReport && <ReportContentDialog targetId={reportedId} kind="GIG" onClose={() => setReportedId(null)} />}
     </Stack>

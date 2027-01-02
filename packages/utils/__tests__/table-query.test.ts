@@ -212,6 +212,24 @@ describe('queryTableRows', () => {
   });
 });
 
+describe('queryTableRows with its own reading of a field', () => {
+  it('filters and sorts on what readValue answers instead of the row field', () => {
+    const rows = [{ paise: 100000 }, { paise: 4000 }, { paise: null }];
+    const rupees = (row: { paise: number | null }) => (row.paise === null ? null : row.paise / 100);
+    const read = (query: Partial<TableRowsQuery>) =>
+      queryTableRows(
+        rows,
+        { search: '', sortBy: null, sortDir: 'asc', filters: [], ...query },
+        () => '',
+        () => 'number',
+        rupees,
+      ).map((row) => row.paise);
+    expect(read({ sortBy: 'total' })).toEqual([null, 4000, 100000]);
+    expect(read({ filters: [{ field: 'total', op: 'gte', value: '500' }] })).toEqual([100000]);
+    expect(read({ filters: [{ field: 'total', op: 'eq', value: '40' }] })).toEqual([4000]);
+  });
+});
+
 describe('readTableField', () => {
   it('follows a dotted path and stops at a missing step', () => {
     expect(readTableField({ a: { b: 1 } }, 'a.b')).toBe(1);

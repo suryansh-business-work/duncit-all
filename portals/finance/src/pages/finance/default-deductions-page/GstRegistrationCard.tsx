@@ -48,7 +48,7 @@ function Loaded({ row, busy, errorMessage, onSubmit }: Readonly<{ row: GstRegist
  * and invoices carry no GSTIN. Saved through updateGstRegistration; every
  * booking freezes the rate it was charged, so a change reaches new bills only.
  */
-export default function GstRegistrationCard() {
+export default function GstRegistrationCard({ onSaved }: Readonly<{ onSaved?: () => void }>) {
   const { t } = useTranslation();
   const { data, loading, error, refetch } = useQuery<GstRegistrationData>(GST_REGISTRATION, { fetchPolicy: 'cache-and-network' });
   const [save, { loading: saving }] = useMutation<UpdateGstRegistrationData, UpdateGstRegistrationVars>(UPDATE_GST_REGISTRATION, {
@@ -65,6 +65,7 @@ export default function GstRegistrationCard() {
     try {
       await save({ variables: { input: { registered: output.registered, gstin: output.gstin, gst_pct: output.gst_pct } } });
       notifySuccess(t('finance.gstRegistration.saved'));
+      onSaved?.();
     } catch (error_) {
       setSaveError(parseApiError(error_));
       logs.portal.finance.warn('GstRegistrationCard', 'save', { error: error_ });

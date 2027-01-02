@@ -34,7 +34,7 @@ export function ReleaseSeatsPicker({ held, value, onChange, disabled }: Readonly
   };
 
   return (
-    <YStack gap={6} testID="backout-seat-picker">
+    <YStack gap={8} testID="backout-seat-picker">
       <Text fontSize={13} fontWeight="600" color="$color">
         {t('mweb.podDetails.seatsToRelease')}
       </Text>

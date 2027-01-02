@@ -38,7 +38,7 @@ export default function SendCountCell({ row, onOpenLogs }: Readonly<Props>) {
         variant="text"
         size="small"
         onClick={() => onOpenLogs(row.send_campaigns)}
-        sx={{ minWidth: 0, px: 0.75, py: 0.25 }}
+        sx={{ minWidth: 0, px: 1, py: 0.5 }}
       >
         <Stack direction="row" spacing={0.5} sx={{ alignItems: 'baseline' }}>
           <Typography variant="body2" sx={{ fontWeight: 700 }}>

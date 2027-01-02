@@ -16,7 +16,36 @@ consumers:
   - 'packages/media-picker'
   - 'packages/ad-request-form'
 exports:
+  - 'cascadeRows'
+  - 'categoriesUnder'
+  - 'categoryPath'
+  - 'subsUnder'
+  - 'superCategories'
+  - 'comparePods'
+  - 'chatLastLine'
+  - 'clubChatLine'
+  - 'podChatLine'
+  - 'hostRequestRows'
+  - 'hostRequestTone'
+  - 'hostRequestPrefill'
+  - 'hostRequestWords'
+  - 'liveCardText'
+  - 'ROLE_META'
+  - 'livePlace'
+  - 'untilStart'
+  - 'venueNames'
+  - 'podPendingReaders'
+  - 'telUrl'
+  - 'mailtoUrl'
+  - 'whatsappUrl'
+  - 'windowToKeep'
+  - 'hasHiddenQuickError'
+  - 'quickStartValues'
   - 'splashMediaFor'
+  - 'SPLASH_CAPTION_KEYS'
+  - 'SPLASH_FOCUS'
+  - 'SPLASH_STEPS'
+  - 'SPLASH_TIMING'
   - 'WIDE_SPLASH_RATIO'
   - 'isNotetakerInCall'
   - 'notetakerClockOf'
@@ -29,6 +58,7 @@ exports:
   - 'commissionValue'
   - 'isCommissionText'
   - 'commissionLabel'
+  - 'commissionGstNote'
   - 'giftCardOrderHeadline'
   - 'giftCardOrderSteps'
   - 'isGiftCardOrderLive'
@@ -116,6 +146,13 @@ exports:
   - 'ThemeTokenSettings'
   - 'ThemeTokenSource'
   - 'buildOrderTimeline'
+  - 'checkoutPaymentFacts'
+  - 'checkoutPaymentNotes'
+  - 'checkoutRefunds'
+  - 'deliveryEstimate'
+  - 'groupLinesByBrand'
+  - 'groupOrdersByCheckout'
+  - 'otherCheckoutOrders'
   - 'statusLabel'
   - 'fulfilmentLabel'
   - 'fulfilmentFlow'
@@ -157,6 +194,7 @@ exports:
   - 'PACKAGING_PRESETS'
   - 'VOLUMETRIC_DIVISOR'
   - 'chargeableWeightKg'
+  - 'matchingPreset'
   - 'packagingGaps'
   - 'parcelWeights'
   - 'volumetricWeightKg'
@@ -1590,6 +1628,17 @@ Four things to read off that output:
 Four surfaces paint it — the "AI monitoring" chip and the Create Pod waiting overlay, on mWeb
 and on native. They have to read as the same feature, so the stops live here rather than as
 four literals that drift apart.
+
+### GST on Duncit's commission — `commission-gst`
+
+| Export | Signature | Meaning |
+| --- | --- | --- |
+| `commissionGstNote` | `(terms: CommissionGstTerms \| null \| undefined) => { key, pct, onTop } \| null` | The translation key a seller reads under the commission field: GST inside the commission, or charged on top and taken from the payout. Null while none is charged. |
+
+```ts
+commissionGstNote({ charged: true, on_top: true, rate_pct: 18 });
+// { key: 'partners.listProductsPage.commissionGstOnTop', pct: 18, onTop: true }
+```
 
 ### Checkout bill — `checkout-bill`
 
@@ -3919,6 +3968,7 @@ same numbers.
 | `chargeableWeightKg(dims)` | The weight the courier bills |
 | `parcelWeights(dims)` | `{ volumetric, chargeable, boxHeavier }` — `boxHeavier` drives the "box is too big" hint |
 | `packagingGaps(dims)` | The dimension fields still missing or under the minimum |
+| `matchingPreset(dims)` | The preset whose four measurements the parcel holds, or `undefined` |
 | `PACKAGING_PRESETS` | Six one-click packs (small pouch … bed/large), each with a `labelKey` |
 | `PACKAGING_LIMITS` | The bounds the server enforces (0.05–50 kg, sides ≥ 0.5 cm) |
 
@@ -4124,6 +4174,24 @@ without an amount: the buyer is promised the team will pay it out, not a figure.
 The "Return items" form pairs `returnFormDefaults(order)` (one empty row per line that can still
 go back) with `toReturnInput(orderId, values, reasonText)` (only picked lines, trimmed comments)
 and the Zod schema `makePodShopReturnSchema` in [@duncit/forms](/packages/forms).
+
+## One checkout, several shipments — `pod-shop-orders`
+
+The server records one product order per (pod, fulfilment method, warehouse), so one payment can
+be several orders. My Orders and the order detail page put them back together in both apps.
+
+```ts
+groupOrdersByCheckout(orders); // [{ key, paymentId, orders }] — one entry per payment, list order kept
+otherCheckoutOrders(orders, order); // the other shipments paid with this one
+groupLinesByBrand(order.line_items); // [{ key, seller: { key: 'mweb.podShopOrders.soldBy', vars }, lines }]
+deliveryEstimate(order); // the courier's `etd` while a shipment is on its way, else ''
+checkoutPaymentFacts(payment, money, date); // amount, date, method, references, coins, coupon rows
+checkoutPaymentNotes(payment); // keys: the payment also covered a pod booking / was refunded
+checkoutRefunds(orders, returns); // every refund recorded against these orders and their returns
+```
+
+Nothing here derives a figure: the amount is the payment's `total`, a refund is a stored record,
+and a date or reference that was never recorded gets no row.
 
 ## A member's gift card order — `gift-card-orders`
 
@@ -6034,6 +6102,17 @@ replaces its RUNNING line) → `applyActionEvent` (a proposed change appears on 
 and later updates in place) → `applyFinal` or `applyFailure`. Older pages load with
 `prependOlder`, which skips messages already on screen.
 
+Switching conversation never mixes two of them: `openAskDuncitThread` empties the thread first,
+`acceptTurn` ignores a reply for a conversation no longer on screen, `applyFinal` adds a message it
+does not hold only when its `conversation_id` is the open one, `applyActionEvent` keeps another
+conversation's new proposal off the streaming answer, and `loadOlderAskDuncit` drops a page that
+arrives late.
+
+What fails is put back: `restoreUnsentAskDuncit` returns an unsent message to the composer,
+`rateAskDuncitAnswer` takes back a thumb the server did not save, and `refreshAskDuncitAction` reads
+a proposal again after a failed approval or undo, since it may have gone through or been decided on
+another device.
+
 Every word is a translation key: `roleLabelKey`, `suggestionText` (an operator's own label wins over
 its key), `alertText` (fills `{placeholders}` from the alert's JSON params), `unavailableKey`,
 `errorKey`, `actionStatusKey`, `toolStatusKey` — unknown codes fall back to a generic key, never to
@@ -6068,6 +6147,7 @@ pageContextFromPath('/pod/6650abc'); // { route: '/pod/6650abc', entity_type: 'P
 | `addOptimisticQuestion` / `acceptTurn` / `rejectTurn` | state transitions | The question before, after and instead of the server's acceptance. |
 | `applyDelta` / `applyToolEvent` / `applyActionEvent` | state transitions | Streamed text, tool progress, proposed changes. |
 | `applyFinal` / `applyFailure` | state transitions | The stored message replaces the stream; or the failure with its code. |
+| `applyRating` | `(state, messageId, rating)` | The thumb on one answer (`null` clears it). |
 | `prependOlder` | `(state, older, hasMore)` | Older page above, de-duplicated. |
 | `pageContextFromPath` | `(path) => AskDuncitPageContext` | The entity on screen. A pod on its club's page is `club/pod`. |
 | `visibleToolCalls` / `runningToolTitle` | `(calls) => calls` / `(calls) => string \| null` | What the assistant did for the person (its own plumbing left out), and what it is doing now. |
@@ -6080,6 +6160,9 @@ pageContextFromPath('/pod/6650abc'); // { route: '/pod/6650abc', entity_type: 'P
 | `tempMessageId` | `() => string` | A client-only id for the optimistic question. |
 | `openAskDuncitThread` | `(conversationId, current, fetchPage, io) => cancel` | Opens a conversation: its newest page replaces the thread, the one already on screen is kept. Returns the effect cleanup. |
 | `loadOlderAskDuncit` | `(current, busy, fetchPage, io) => Promise<void>` | Loads the page above the oldest stored message (never a temporary id). |
+| `refreshAskDuncitAction` | `(current, actionId, fetchMessage, io) => Promise<status \| null>` | Reads the answer carrying a proposal again; `null` when it could not. |
+| `rateAskDuncitAnswer` | `(messageId, rating, save, io) => Promise<void>` | Optimistic rating, taken back when `save` fails. |
+| `restoreUnsentAskDuncit` | `(sent, restore)` | Calls `restore` when a send resolves `false` or rejects. |
 | `startAskDuncitDictation` / `endAskDuncitDictation` | `(start)` / `(end, voice, box)` | The mic button starts listening; the recording bar's Cancel, Stop and edit, Stop and send finish it (see Dictation below). Each resolves to the error copy key, or null. |
 | `DICTATION_KEYS` | `{ cancel, done, send, listening, reading }` | Copy keys for the recording bar's buttons and its spoken status. |
 | `DICTATION_MODE_KEYS` | `{ open, title, unavailable, LIVE: { label, hint }, LIVE_ACCURATE: { label, hint } }` | Copy keys for the voice typing options behind the arrow beside the mic. |
@@ -6555,8 +6638,12 @@ result over the whole screen, cropped to fill it. An empty `url` means none is s
 import { splashMediaFor } from '@duncit/utils';
 
 splashMediaFor({ width: 673, height: 841 }, { url: phoneUrl, type: 'IMAGE' }, { url: foldUrl, type: 'IMAGE' });
-// → { url: foldUrl, isVideo: false }
+// → { url: foldUrl, isVideo: false, focusY: 50 }
 ```
+
+`focusY` anchors the crop: a wide screen with no fold splash keeps the top of the phone art
+(`SPLASH_FOCUS.wideBorrowed`), where the logo is. `SPLASH_TIMING`, `SPLASH_STEPS` and
+`SPLASH_CAPTION_KEYS` are the loader both apps draw over the art, so the two move alike.
 
 ## A studio's home, the same everywhere — `studio-home`
 
@@ -6698,3 +6785,169 @@ The Joined Pods and My Pods tabs of a profile show an Upcoming and a Past list.
 first, and what is over latest first. The Upcoming view previews
 `PROFILE_PAST_PREVIEW` past pods; `seatFill(taken, total)` fills the seat bar.
 
+
+## Gift card scratch panel, random pods, booking status
+
+- `scratchCellAt(x, y, width, height)` / `isScratchDone(count)` with
+  `SCRATCH_COLUMNS` × `SCRATCH_ROWS`: the foil grid over a gift card's code, the
+  same on mWeb and in the app.
+- `GIFT_CARD_RATIO`: width over height of a card face, the shape uploaded
+  artwork is drawn for.
+- `pickRandomPods(pods, seed, limit?)`: a random handful for Home's last section.
+  The same seed keeps the same order across refetches.
+- `podHistoryStatusKey(booking)`: the translation key of the word a booking wears
+  on Pod History (list and details).
+
+## Rolling digits and swipe to delete — `ui-motion`
+
+The numbers behind two shared motions, so mWeb and the app move alike.
+
+| Export | What it answers |
+| --- | --- |
+| `rollingColumns(previous, next)` | One column per character of `next`; each digit knows where it rolls from |
+| `rowSwipeOffset(start, dx)` | Where a row sits under the finger, between home and `-ROW_SWIPE_ACTION_WIDTH` |
+| `rowSwipeSettle(offset)` | Open past halfway, closed before it |
+
+`priceLineParts(line, price)` (from `pod-place-charges`) splits a booking-bar price
+line into the ticket and the venue part, so each takes its own line.
+
+```ts
+rollingColumns('₹99', '₹120').map((c) => c.from); // [null, 0, 9, 9]
+rowSwipeSettle(rowSwipeOffset(0, -60)); // -88
+```
+
+## Pod Shop ordering (view only)
+
+`canOrderProduct(ordering, productId)` and `canOrderAll(ordering, productIds)` read the server's `podShopOrdering` answer (`open`, `closed_product_ids`); `SHOP_ORDERING_OPEN` is the default while it loads or when it cannot be read, because the server checks again at checkout. `deliveryAreaLine(address)` names an address as "city pincode".
+
+
+## Member coupons — `my-coupons`
+
+The Coupons screen's rules, shared by mWeb and the app. `placeCoupons(rows, readAt)` turns the server's "seconds left" into an end time on this device; `splitCoupons(coupons, now)` returns the running timed offers (soonest first) and the other codes, dropping the ended ones; `showsCountdown(coupon, now)` is true for an offer, or a code ending within `COUPON_COUNTDOWN_WINDOW_MS`; `watchCouponEnd(coupons, now, onEnd)` calls `onEnd` when the next listed code ends and returns its own stop function.
+
+## What a host hears about a venue request — `host-venue-requests`
+
+The rules behind the card mWeb and the native apps show a host when a venue
+counters, rejects, or never answers a request, and behind the quick re-request.
+
+```ts
+import { hostRequestPrefill, hostRequestRows, hostRequestTone, quickStartValues, windowToKeep } from '@duncit/utils';
+
+const rows = hostRequestRows(updates); // one row per pod, ready for watchVenueRequests
+hostRequestTone('EXPIRED'); // 'expired' — picks the copy and the look
+const offerPrefill = hostRequestPrefill(rows[0]); // the last terms, or undefined
+const values = quickStartValues(formValues); // the same values with no venue or time picked
+windowToKeep(picks, keepWindow, values.offer_start); // the last window, if the new venue is free then
+```
+
+A host watcher passes `waiting: (rows) => rows` to `watchVenueRequests`: the
+server only sends what is theirs to act on. `QuickResubmit` is the fast mode the
+resubmit forms take, and `hasHiddenQuickError(errors)` says when a fault sits in
+a folded field, so the whole form has to open.
+
+`hostRequestWords(rows, t)` words the host's card and its rows, so mWeb and the app say the same
+thing; each adds its own colour and icon for the `key` it returns.
+
+## Live pod cards — `live-role-cards`
+
+`liveCardText(group, { t, formatTime, now })` words the card for each part a person plays in a live
+pod (guest, host, venue, club admin). `ROLE_META`, `livePlace`, `untilStart` and `venueNames` are the
+helpers behind it.
+
+## Waiting on a venue — `pod-pending-state`
+
+`podPendingReaders(fallbackT)` returns `approvalBadge`, `pendingBannerState` and `podPendingStatus`
+for the venue-approval waiting page, bound to the app's fallback strings. `telUrl`, `mailtoUrl` and
+`whatsappUrl` build its contact links.
+
+## Booking requests waiting on a venue — `venue-request-toast`
+
+The framework-free half of the card that stays at the foot of mWeb and the
+native apps until each booking request is answered.
+
+```ts
+import { formatCountdown, tickCountdown, venueRequestsChanged, watchVenueRequests } from '@duncit/utils';
+
+const watch = watchVenueRequests({ load, onRows, onError, isVisible });
+watch.refresh(); // and watch.stop() when done
+venueRequestsChanged(); // after an answer: every watcher reads again at once
+
+tickCountdown(Date.now() + 90_000, (left) => formatCountdown(left)); // "0:01:30", "0:01:29", …
+```
+
+`onRows` gets the requests still waiting, the most urgent first, each with
+`cancels_at` on this device's clock (from the server's
+`auto_cancel_in_seconds`). A request leaves the moment its time ends.
+`VENUE_REQUEST_URGENT_MS` (one hour) is where the countdown turns from the
+warning colour to the error colour.
+
+## A problem with a bought item — `order-item-issue`
+
+The rules behind "Report a problem with this item" on a pod-shop order: the
+issue types and their bundle keys, the description and photo limits, which
+orders can be reported (`canReportItemIssue`), the ticket still open for a line
+(`openItemTicket`) and the mutation input (`toOrderItemTicketInput`). The Zod
+rules are `makeOrderItemIssueSchema` from `@duncit/forms/schemas`.
+
+```ts
+import { canReportItemIssue, openItemTicket } from '@duncit/utils';
+
+canReportItemIssue({ fulfilment_status: 'DELIVERED', cancelled_at: null }); // true
+openItemTicket(tickets, { product_id: 'p1', variant_id: '' }); // the OPEN or PENDING one, else null
+```
+
+## Sign-up survey interests first — `interest-order`
+
+The server marks a pod, club or category `matches_interests` when it is on
+something the member picked at sign-up. mWeb and the app order by that mark with
+these, so both lead with the same things. Nothing is filtered out.
+
+```ts
+import { compareByInterest, matchingFirst, preferMatching } from '@duncit/utils';
+
+matchingFirst(nearbyPods); // marked first, each half in the order it had
+clubs.sort((a, b) => compareByInterest(a, b) || a.club_name.localeCompare(b.club_name));
+preferMatching(unfollowedClubs); // what a suggestion is drawn from
+```
+
+## What a Pod Shop buyer is told — `pod-shop-terms`
+
+The returns, delivery, seller, country-of-origin and Grievance Officer lines of a Pod Shop product,
+worded the same on mWeb and native from the server's `pod_shop_terms`. Nothing is filled in: a
+field nobody has recorded produces no row.
+
+```ts
+import { podShopDeliveryText, podShopDisclosureRows, podShopReturnText, podShopRowText } from '@duncit/utils';
+
+podShopReturnText(terms, { t, formatPrice }); // "Returnable within 7 days of delivery"
+podShopDeliveryText(terms, { t, formatPrice }); // '' for a courier product with no fee on record
+podShopRowText(terms, { t, formatPrice }); // returns · delivery, the one line under a shop row
+podShopDisclosureRows(terms, { t }); // [{ key, label, value }]
+```
+
+## Checkout summary rows
+
+The subtitles of the checkout's contact, billing, GST and price rows, and the once-per-change
+hand-over of the saved delivery address, shared by mWeb and native.
+
+```ts
+import { checkoutDetailLines, handOverPickedAddress, priceDetailLines } from '@duncit/utils';
+
+checkoutDetailLines(contact, formValues, { contactLoading, deliveryPhone }, t); // { contact, billing, gst }
+priceDetailLines(bill.discounts, breakup.gstPct, roundOff, t); // null when there is nothing to open
+handOverPickedAddress(selected, handedRef, onPick); // calls onPick only when the id changes
+```
+
+## Category cascade, pod order and chat previews
+
+The rows of a Super Category → Category → Sub Category filter (from the one id it holds), the
+comparator a pod list sorts by, and the last-message line of a chat list, shared by mWeb and native.
+
+```ts
+import { cascadeRows, clubChatLine, comparePods, podChatLine } from '@duncit/utils';
+
+cascadeRows(categories, categoryId); // [{ level, value, options, selectedName, allId }]
+pods.sort((a, b) => comparePods(a, b, 'DATE_DESC'));
+podChatLine(room, t); // "Neha: See you at 5!" or "No messages yet. Say hello!"
+clubChatLine(room, t); // "Club chat · Neha: New batch open"
+```

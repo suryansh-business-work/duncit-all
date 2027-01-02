@@ -85,6 +85,12 @@ describe('HrSettingsForm salary template', () => {
     ]);
   });
 
+  it('says what linking a line to targets does', () => {
+    const template = [{ label: 'Basic', type: 'EARNING' as const, calc: 'FIXED' as const, value: 20000, target_linked: false }];
+    renderWithProviders(<HrSettingsForm settings={settingsRecord({ salary_template: template })} onSubmit={vi.fn()} />);
+    expect(screen.getByText('Paid in proportion to the reviewed monthly target.')).toBeInTheDocument();
+  });
+
   it('shows a rule broken by one line on that line only', async () => {
     const template = [{ label: 'Basic', type: 'EARNING' as const, calc: 'FIXED' as const, value: 20000, target_linked: false }];
     renderWithProviders(<HrSettingsForm settings={settingsRecord({ salary_template: template })} onSubmit={vi.fn()} />);

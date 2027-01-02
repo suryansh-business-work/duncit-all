@@ -1,10 +1,10 @@
 import { useEffect, useMemo } from 'react';
-import { Controller, useForm, useWatch, type Resolver } from 'react-hook-form';
+import { useForm, useWatch, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Alert, FormControlLabel, Stack, Switch } from '@mui/material';
+import { Alert, Stack } from '@mui/material';
 import SaveIcon from '@mui/icons-material/Save';
 import { DuncitButton } from '@duncit/buttons';
-import { RhfTextField } from '@duncit/forms';
+import { RhfSwitch, RhfTextField } from '@duncit/forms';
 import { useTranslation } from '@duncit/app-settings';
 import ScopeSection from './ScopeSection';
 import AllowanceSection from './AllowanceSection';
@@ -101,17 +101,11 @@ export default function RateLimitRuleFormBody({
         multiline
         minRows={2}
       />
-      <Controller
+      <RhfSwitch
         control={control}
         name="enabled"
-        render={({ field }) => (
-          <FormControlLabel
-            control={
-              <Switch checked={Boolean(field.value)} onChange={(_, v) => field.onChange(v)} />
-            }
-            label={t('tech.rateLimit.field.enabled')}
-          />
-        )}
+        label={t('tech.rateLimit.field.enabled')}
+        hint={t('tech.rateLimit.field.enabledHint')}
       />
 
       <ScopeSection control={control} options={options} channel={channel} />

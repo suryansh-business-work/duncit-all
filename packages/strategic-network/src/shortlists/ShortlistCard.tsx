@@ -32,7 +32,7 @@ export default function ShortlistCard({ list, members, onRemove }: Readonly<Prop
           {t('strategic.shortlist.by', { vars: { name: list.created_by, date: formatDate(list.created_at) } })}
         </Typography>
         {list.note ? <Typography variant="body2">{list.note}</Typography> : null}
-        <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 0.75, mt: 1 }}>
+        <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, mt: 1 }}>
           {members.map(({ id, name, entity_type }) => (
             <Chip key={id} size="small" label={`${name} (${t(NEARBY_TYPE_KEY[entity_type])})`} />
           ))}

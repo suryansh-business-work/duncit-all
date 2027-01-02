@@ -57,7 +57,7 @@ export default function AttachmentPreview({
       <Box sx={{ position: 'relative' }}>
         <Stack
           direction="row"
-          spacing={0.75}
+          spacing={1}
           sx={{
             alignItems: "center",
             height: size,

@@ -8,7 +8,7 @@ import { StoreImage } from '../../../components/StoreImage';
 import { useCarouselIndex } from '../../../lib/useCarouselIndex';
 import { useSwipe } from '../../../lib/useSwipe';
 import { useStoreT } from '../../../i18n';
-import { STORE_TOKENS as T, tintAt } from '../../../theme/tokens';
+import { STORE_TOKENS as T } from '../../../theme/tokens';
 import { GalleryThumbnails } from './GalleryThumbnails';
 
 interface ProductGalleryProps {
@@ -18,14 +18,14 @@ interface ProductGalleryProps {
 
 /** Intrinsic photo size: reserves the square before the bytes arrive. */
 const PHOTO_SIZE = 600;
-const PHOTO_SX = { objectFit: 'contain', height: { xs: 400, md: 660 }, aspectRatio: 'auto' } as const;
+const PHOTO_SX = { objectFit: 'contain', height: { xs: 360, md: 600 }, aspectRatio: 'auto', p: { xs: '20px', md: '40px' } } as const;
 
 /** The soft panel every product photo sits in. */
 const FRAME_SX = {
   width: '100%',
   overflow: 'hidden',
-  bgcolor: tintAt(0),
-  borderRadius: `${T.radius.card}px`,
+  bgcolor: T.brandTint,
+  borderRadius: `${T.radius.banner}px`,
 } as const;
 
 /** Centres the arrows over the photo; only the buttons themselves take the pointer. */

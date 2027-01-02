@@ -58,8 +58,8 @@ export default function StudioUploadForm({ maxMb, maxMinutes, progress, onSubmit
             <RhfSelect control={control} name="task" label={t('speech.studio.task')} options={TASKS.map((value) => ({ value, label: value === 'TRANSCRIBE' ? t('speech.studio.taskTranscribe') : t('speech.studio.taskTranslate') }))} />
           </Grid>
         </Grid>
-        <RhfSwitch control={control} name="diarize" label={t('speech.studio.diarize')} />
-        <RhfSwitch control={control} name="analyze" label={t('speech.studio.analyze')} />
+        <RhfSwitch control={control} name="diarize" label={t('speech.studio.diarize')} hint={t('speech.studio.diarizeHint')} />
+        <RhfSwitch control={control} name="analyze" label={t('speech.studio.analyze')} hint={t('speech.studio.analyzeHint')} />
         {progress === null ? null : <LinearProgress variant="determinate" value={progress} aria-label={t('speech.studio.uploading', { vars: { percent: Math.round(progress) } })} />}
         <Stack direction="row">
           <DuncitButton type="submit" loading={busy}>

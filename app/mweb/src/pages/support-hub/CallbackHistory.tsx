@@ -4,6 +4,7 @@ import { MY_CALLBACK_REQUESTS, type CallbackHistoryItem } from './queries';
 import { formatDateTime } from '../../utils/dateFormat';
 import { SURFACE_SX } from '../../theme';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 const STATUS_COLOR: Record<CallbackHistoryItem['status'], 'warning' | 'primary' | 'default'> = {
   PENDING: 'warning',
@@ -36,7 +37,7 @@ export default function CallbackHistory() {
   if (items.length === 0) return null;
 
   return (
-    <Paper data-testid="callback-history" sx={{ ...SURFACE_SX, overflow: 'hidden' }}>
+    <Paper data-testid="callback-history" sx={{ ...SURFACE_SX, overflow: 'hidden', ...RISE_CHILDREN_SX }}>
       <Typography sx={{ fontSize: '1rem', fontWeight: 600, px: 2, pt: 2, pb: 1 }}>
         Previous callbacks
       </Typography>

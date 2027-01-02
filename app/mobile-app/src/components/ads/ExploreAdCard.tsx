@@ -10,7 +10,9 @@ import { AdMedia } from './AdMedia';
 import { SponsoredBadge } from './AdCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface ExploreAdCardProps {
   ad: ActiveAd;
@@ -33,7 +35,7 @@ export function ExploreAdCard({ ad, width, height, isActive }: Readonly<ExploreA
   return (
     <YStack width={width} height={height} backgroundColor="#000000" testID={`ad-reel-${ad.id}`}>
       <AdMedia ad={ad} isActive={isActive} testID={`ad-reel-${ad.id}`} />
-      <YStack position="absolute" top={insets.top + 12} left={16}>
+      <YStack position="absolute" top={insets.top + 12} left={spacing.screen}>
         <SponsoredBadge testID={`ad-reel-${ad.id}-sponsored`} />
       </YStack>
       <YStack
@@ -42,7 +44,7 @@ export function ExploreAdCard({ ad, width, height, isActive }: Readonly<ExploreA
         right={0}
         bottom={0}
         zIndex={1}
-        paddingHorizontal={16}
+        paddingHorizontal={spacing.screen}
         paddingBottom={insets.bottom + 96}
         gap={12}
       >
@@ -52,6 +54,7 @@ export function ExploreAdCard({ ad, width, height, isActive }: Readonly<ExploreA
         </Text>
         {redirect ? (
           <XStack
+            hitSlop={hitSlopFor(40)}
             testID={`ad-reel-${ad.id}-cta`}
             role="button"
             aria-label={t('mweb.ads.learnMore')}
@@ -59,7 +62,7 @@ export function ExploreAdCard({ ad, width, height, isActive }: Readonly<ExploreA
             onPress={() => fireAndForget(Linking.openURL(redirect))}
             alignSelf="flex-start"
             alignItems="center"
-            gap={6}
+            gap={8}
             backgroundColor="$primary"
             borderRadius={999}
             paddingHorizontal={16}

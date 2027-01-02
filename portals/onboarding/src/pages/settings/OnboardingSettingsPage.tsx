@@ -43,7 +43,7 @@ export default function OnboardingSettingsPage() {
 
   return (
     <Stack spacing={2.5} sx={{ maxWidth: 1120 }}>
-      <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>
+      <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
         <SettingsIcon color="primary" />
         <Box>
           <Typography variant="h5" component="h1" sx={{ fontWeight: 800 }}>

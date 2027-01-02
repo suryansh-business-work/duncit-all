@@ -8,6 +8,7 @@ import { railLayout } from '@/utils/explore-rail';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 type IconName = ComponentProps<typeof MaterialIcons>['name'];
 
@@ -44,7 +45,7 @@ export function ExploreActionRail({ actions, availableHeight }: Readonly<Explore
   const hidden = overflow ? actions.slice(visible) : [];
 
   return (
-    <YStack gap={14} alignItems="center">
+    <YStack gap={12} alignItems="center">
       {shown.map((action) => (
         <ExploreActionButton
           key={action.key}
@@ -77,12 +78,13 @@ export function ExploreActionRail({ actions, availableHeight }: Readonly<Explore
               borderRadius={16}
               borderWidth={1}
               borderColor="$cardBorder"
-              padding={6}
+              padding={8}
               gap={2}
               minWidth={160}
             >
               {hidden.map((action) => (
                 <XStack
+                  hitSlop={hitSlopFor(40)}
                   key={action.key}
                   testID={`reel-more-${action.key}`}
                   role="button"
@@ -93,8 +95,8 @@ export function ExploreActionRail({ actions, availableHeight }: Readonly<Explore
                     action.onPress();
                   }}
                   alignItems="center"
-                  gap={10}
-                  paddingVertical={10}
+                  gap={8}
+                  paddingVertical={8}
                   paddingHorizontal={12}
                   borderRadius={12}
                   pressStyle={PRESS_STYLE.row}

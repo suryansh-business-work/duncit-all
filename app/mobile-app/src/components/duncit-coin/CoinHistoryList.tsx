@@ -3,7 +3,8 @@ import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { coinAmountText, coinLedgerLabelKey } from '@duncit/utils';
 
-import { SectionHeader } from '@/components/SectionHeader';
+import { RiseItem } from '@/animations/RiseItem';
+import { GroupLabel } from '@/components/GroupLabel';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useCoinGold } from '@/hooks/useCoins';
 import { useDateFormat } from '@/hooks/useDateFormat';
@@ -103,8 +104,8 @@ export function CoinHistoryList({ transactions, onOpen }: Readonly<Props>) {
   const gold = useCoinGold();
 
   return (
-    <YStack gap={10}>
-      <SectionHeader title={t('mweb.coin.historyTitle')} />
+    <YStack gap={8}>
+      <GroupLabel title={t('mweb.coin.historyTitle')} />
       <SurfaceCard paddingVertical={4}>
         {transactions.length === 0 ? (
           <Text testID="coin-history-empty" fontSize={14} color="$muted" paddingVertical={12}>
@@ -112,7 +113,9 @@ export function CoinHistoryList({ transactions, onOpen }: Readonly<Props>) {
           </Text>
         ) : (
           transactions.map((txn, rowIndex) => (
-            <CoinRow key={txn.id} txn={txn} gold={gold} divided={rowIndex > 0} onOpen={onOpen} />
+            <RiseItem key={txn.id} index={rowIndex}>
+              <CoinRow txn={txn} gold={gold} divided={rowIndex > 0} onOpen={onOpen} />
+            </RiseItem>
           ))
         )}
       </SurfaceCard>

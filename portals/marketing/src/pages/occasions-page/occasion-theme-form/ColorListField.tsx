@@ -69,7 +69,7 @@ function ColorChips({ colors, onChange, seed, max }: Readonly<ChipsProps>) {
         return (
           <Box
             key={keys[i]}
-            sx={{ display: 'flex', alignItems: 'center', gap: 0.5, pl: 0.5, py: 0.25, border: 1, borderColor: 'divider', borderRadius: 4 }}
+            sx={{ display: 'flex', alignItems: 'center', gap: 0.5, pl: 0.5, py: 0.5, border: 1, borderColor: 'divider', borderRadius: 4 }}
           >
             <ColorInput value={color} onChange={(hex) => set(i, hex)} label={t('marketing.occasions.form.colorN', { vars: { n: i + 1 } })} />
             <Typography variant="caption" sx={{ fontFamily: tokens.font.mono }}>
@@ -106,7 +106,7 @@ export default function ColorListField<T extends FieldValues>({ control, name, l
         // The list's own error is the one with a message; entry errors alone leave the hint in place.
         const message = fieldState.error?.message;
         return (
-          <Stack spacing={0.75} role="group" aria-labelledby={labelId}>
+          <Stack spacing={1} role="group" aria-labelledby={labelId}>
             <Typography id={labelId} variant="body2" sx={{ fontWeight: 600 }}>
               {label}
             </Typography>

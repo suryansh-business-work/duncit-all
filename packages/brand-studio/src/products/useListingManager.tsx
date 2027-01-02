@@ -12,6 +12,8 @@ import type { ListingNotice, ProductListingsProps } from './listings.types';
 interface Options extends Pick<ProductListingsProps, 'brandId' | 'canManageProducts' | 'onEdit' | 'onSettings'> {
   /** Reads the list again after a change. Keep it stable. */
   refetch: () => void;
+  /** The member apps' phone layout of the ad sheet. */
+  foldAdOptional?: boolean;
 }
 
 /**
@@ -19,7 +21,7 @@ interface Options extends Pick<ProductListingsProps, 'brandId' | 'canManageProdu
  * quantity save, pausing, running an ad and deleting it. The Partner app's grid
  * and mWeb's cards both draw from it, so neither has an action the other lacks.
  */
-export function useListingManager({ brandId, canManageProducts = false, onEdit, onSettings, refetch }: Options) {
+export function useListingManager({ brandId, canManageProducts = false, onEdit, onSettings, refetch, foldAdOptional }: Options) {
   const { t } = useTranslation();
   const [updateQuantity, quantityState] = useMutation<unknown>(UPDATE_QUANTITY);
   const [pauseTarget, setPauseTarget] = useState<ProductListingRow | null>(null);
@@ -89,6 +91,7 @@ export function useListingManager({ brandId, canManageProducts = false, onEdit, 
         open={Boolean(adTarget)}
         onClose={() => setAdTarget(null)}
         onSubmitted={adSubmitted}
+        foldOptional={foldAdOptional}
       />
     </>
   );

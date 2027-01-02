@@ -58,7 +58,7 @@ export function ClubSocialLinks({ club, title }: Readonly<{ club: ClubChats; tit
           alignItems="center"
           gap={8}
           height={44}
-          paddingHorizontal={18}
+          paddingHorizontal={16}
           borderRadius={999}
           borderWidth={1}
           borderColor="$cardBorder"
@@ -75,7 +75,7 @@ export function ClubSocialLinks({ club, title }: Readonly<{ club: ClubChats; tit
   );
   if (!title) return pills;
   return (
-    <YStack gap={10} testID="club-social-links">
+    <YStack gap={8} testID="club-social-links">
       <SectionHeader title={title} />
       {pills}
     </YStack>

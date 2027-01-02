@@ -1,4 +1,5 @@
 import { useLazyQuery } from '@apollo/client/react';
+import FileDownloadOutlinedIcon from '@mui/icons-material/FileDownloadOutlined';
 import { WalletStatementDialog, type WalletStatementDialogProps } from '@duncit/forms';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { useDateFormat } from '../../../utils/dateFormat';
@@ -20,6 +21,7 @@ export default function StatementForm({ onClose }: Readonly<Pick<WalletStatement
       t={t}
       dateFormat={useDateFormat()}
       Fields={StatementFields}
+      downloadIcon={<FileDownloadOutlinedIcon />}
       runQuery={fetchFile}
       closeLabel={t('mweb.common.close')}
       onClose={onClose}

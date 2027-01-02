@@ -98,7 +98,7 @@ const SCHEMAS: Record<Entity, { fields: string; example: string; notes: string }
   "unit_cost": number,              // integer rupees 10-9999
   "purchase_price": number,         // unit_cost +/- 10%
   "selling_price": number,          // 1.2x to 2x purchase_price
-  "tax_percent": number,            // 0, 5, 12, 18 or 28
+  "tax_percent": number,            // the GST slab in force for the item: 0, 5, 18 or 40
   "discount_percent": number,       // 0-25
   "weight_volume": string,          // e.g. "500 ml", "1 kg", "250 g"
   "storage_instructions": string,   // 1-2 sentences

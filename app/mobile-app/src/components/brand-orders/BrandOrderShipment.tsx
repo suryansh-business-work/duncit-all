@@ -58,7 +58,7 @@ export function BrandOrderShipment({ order }: Readonly<{ order: BrandOrder }>) {
           fontSize={13}
           color="$danger"
           backgroundColor="$dangerSoft"
-          padding={10}
+          padding={8}
           borderRadius={10}
           testID="brand-order-last-error"
         >

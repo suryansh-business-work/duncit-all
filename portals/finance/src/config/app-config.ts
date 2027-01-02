@@ -140,6 +140,8 @@ export const appConfig = {
       icon: 'settings',
       children: [
         { label: 'Default Deductions', labelKey: 'shell.nav.defaultDeductions', to: '/default-deductions', icon: 'percent' },
+        // Duncit's GSTIN, TAN and the GST rate per payment type.
+        { label: 'GST & tax', labelKey: 'shell.nav.gstTax', to: '/gst-tax', icon: 'percent' },
         // GST on venue food orders — what every venue without its own follows.
         { label: 'Food Menu Defaults', labelKey: 'shell.nav.foodMenuDefaults', to: '/food-menu-defaults', icon: 'menuBook' },
         { label: 'Expense Settings', labelKey: 'shell.nav.expenseSettings', to: '/settings/expenses', icon: 'tune' },

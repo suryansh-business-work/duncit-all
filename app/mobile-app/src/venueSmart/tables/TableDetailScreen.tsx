@@ -1,6 +1,7 @@
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { VENUE_SMART_FLAGS } from '@duncit/utils';
+import { spacing } from '@duncit/auth-tokens';
 
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -40,7 +41,10 @@ function TableDetailContent({ id }: Readonly<{ id: string }>) {
     body = <FloorLoading testID="table-loading" />;
   }
   return (
-    <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16, gap: 20 }}>
+    <RefreshScrollView
+      flex={1}
+      contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen, gap: 20 }}
+    >
       {body}
     </RefreshScrollView>
   );

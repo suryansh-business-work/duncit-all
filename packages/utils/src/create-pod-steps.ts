@@ -31,11 +31,13 @@ export interface CreatePodStepScope {
   pod_mode?: string | null;
   partner_request_id?: string | null;
   venue_slot_id?: string | null;
+  /** 'OWN': the host's own venue, which is asked nothing. */
+  venue_source?: string | null;
 }
 
 /** Whether the pod sends its venue an offer (and so shows one on Money). */
 export const createPodSendsOffer = (scope: Readonly<CreatePodStepScope>): boolean =>
-  scope.pod_mode === 'PHYSICAL' && !scope.partner_request_id && !scope.venue_slot_id;
+  scope.pod_mode === 'PHYSICAL' && scope.venue_source !== 'OWN' && !scope.partner_request_id && !scope.venue_slot_id;
 
 /**
  * Whether the pod asks its venue for the window free (offer model FREE). A free

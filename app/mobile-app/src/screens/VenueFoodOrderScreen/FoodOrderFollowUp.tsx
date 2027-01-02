@@ -18,6 +18,8 @@ interface Props {
   onChanged: () => void;
   /** Where the rating form sits in the scroll, for a "rate your order" link to land on. */
   onFeedbackLayout: (y: number) => void;
+  /** The pinned Send was refused: scroll back to the rating form. */
+  onFeedbackInvalid: () => void;
 }
 
 /**
@@ -30,6 +32,7 @@ export function FoodOrderFollowUp({
   paid,
   onChanged,
   onFeedbackLayout,
+  onFeedbackInvalid,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const rateable = canRateFoodOrder(order);
@@ -41,7 +44,12 @@ export function FoodOrderFollowUp({
         <YStack
           onLayout={rateable ? (event) => onFeedbackLayout(event.nativeEvent.layout.y) : undefined}
         >
-          <FoodOrderFeedbackCard order={order} orderKey={orderKey} onSubmitted={onChanged} />
+          <FoodOrderFeedbackCard
+            order={order}
+            orderKey={orderKey}
+            onSubmitted={onChanged}
+            onInvalid={onFeedbackInvalid}
+          />
         </YStack>
       ) : null}
       {order.subscribe_events && paid ? (

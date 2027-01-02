@@ -22,7 +22,7 @@ export function ToneChip({
     <XStack
       testID={testID}
       borderRadius={999}
-      paddingHorizontal={10}
+      paddingHorizontal={8}
       paddingVertical={4}
       backgroundColor={fill}
       alignSelf="flex-start"

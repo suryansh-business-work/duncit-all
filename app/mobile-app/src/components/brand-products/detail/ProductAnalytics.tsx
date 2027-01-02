@@ -32,8 +32,8 @@ function Numbers({ data }: Readonly<{ data: Analytics }>) {
   const { t } = useTranslation();
   const money = (amount: number) => formatMoney(amount, { symbol: data.currency_symbol });
   return (
-    <YStack gap={14}>
-      <XStack gap={10} flexWrap="wrap">
+    <YStack gap={12}>
+      <XStack gap={8} flexWrap="wrap">
         <Metric label={t('partners.listProductsPage.productViews')} value={data.total_views} />
         <Metric label={t('partners.listProductsPage.totalClicks')} value={data.total_clicks} />
         <Metric label={t('shell.nav.orders')} value={data.orders} />
@@ -89,7 +89,10 @@ function Numbers({ data }: Readonly<{ data: Analytics }>) {
 }
 
 /** How one listing is doing: views, clicks, orders and earnings. Web twin: ProductAnalyticsPanel. */
-export function ProductAnalytics({ productId }: Readonly<{ productId: string }>) {
+export function ProductAnalytics({
+  productId,
+  inSheet,
+}: Readonly<{ productId: string; inSheet?: boolean }>) {
   const { t } = useTranslation();
   const [data, setData] = useState<Analytics | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -108,9 +111,11 @@ export function ProductAnalytics({ productId }: Readonly<{ productId: string }>)
   const title = t('partners.listProductsPage.analytics');
   return (
     <SurfaceCard gap={12} testID="product-analytics">
-      <Text role="heading" fontSize={18} fontWeight="700" color="$color">
-        {title}
-      </Text>
+      {inSheet ? null : (
+        <Text role="heading" fontSize={18} fontWeight="700" color="$color">
+          {title}
+        </Text>
+      )}
       <DeskBody
         isLoading={isLoading}
         error={error}

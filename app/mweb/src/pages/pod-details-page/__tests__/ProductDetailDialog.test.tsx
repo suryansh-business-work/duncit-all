@@ -45,6 +45,26 @@ const product = {
   mrp: 900,
   expiry_date: '2027-01-31T00:00:00.000Z',
   return_window_days: 7,
+  pod_shop_terms: {
+    returnable: true,
+    return_window_days: 7,
+    ships: true,
+    delivery_fee: 40,
+    free_delivery_above: 500,
+    country_of_origin: 'India',
+    importer_details: '',
+    warranty_terms: '',
+    return_shipping: '',
+    seller: {
+      business_name: 'Acme Goods LLP',
+      address: '1 Mill Road, Pune',
+      gstin: '27ABCDE1234F1Z5',
+      phone: '',
+      email: 'care@acme.example',
+      website: '',
+    },
+    grievance_officer: null,
+  },
   variants: [
     {
       id: 'var1',
@@ -153,6 +173,9 @@ describe('ProductDetailDialog', () => {
     expect(screen.getByText('Best before')).toBeInTheDocument();
     expect(screen.getByText(/2027/)).toBeInTheDocument();
     expect(screen.getByText('Returns')).toBeInTheDocument();
+    // Delivery and the seller, since the dialog has no delivery row of its own.
+    expect(screen.getByTestId('product-seller-delivery')).toHaveTextContent('40');
+    expect(screen.getByTestId('product-seller-address')).toHaveTextContent('1 Mill Road, Pune');
     // brand link (has brand_id → button)
     expect(screen.getByRole('button', { name: /by MugCo/i })).toBeInTheDocument();
     // reviews child gets the product id

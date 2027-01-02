@@ -9,6 +9,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import type { FeedPost } from '@/hooks/useFollowingFeed';
 import { formatDateTime } from '@/utils/date-format';
 import { useTranslation } from '@/hooks/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 import { REPORT_COPY } from '@duncit/utils';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
@@ -49,7 +50,7 @@ export function FeedPostCard({
           onPress={onOpenAuthor}
           flex={1}
           alignItems="center"
-          gap={10}
+          gap={8}
           padding={12}
           pressStyle={PRESS_STYLE.row}
         >
@@ -112,7 +113,12 @@ export function FeedPostCard({
       ) : null}
 
       {post.image_url ? (
-        <YStack marginHorizontal={12} borderRadius={18} overflow="hidden" backgroundColor="$soft">
+        <YStack
+          marginHorizontal={12}
+          borderRadius={radii.xs}
+          overflow="hidden"
+          backgroundColor="$soft"
+        >
           <AppImage
             testID={`feed-media-${post.id}`}
             source={{ uri: post.image_url }}
@@ -129,7 +135,7 @@ export function FeedPostCard({
             {post.caption}
           </Text>
         ) : null}
-        <XStack alignItems="center" gap={18}>
+        <XStack alignItems="center" gap={16}>
           <XStack
             testID={`feed-like-${post.id}`}
             role="button"
@@ -138,7 +144,7 @@ export function FeedPostCard({
             aria-label={post.liked_by_me ? t('mweb.a11y.unlike') : t('mweb.explore.like')}
             onPress={onToggleLike}
             alignItems="center"
-            gap={5}
+            gap={4}
             pressStyle={PRESS_STYLE.inline}
           >
             <MaterialIcons
@@ -158,7 +164,7 @@ export function FeedPostCard({
             aria-label={t('mweb.common.comments')}
             onPress={onOpenComments}
             alignItems="center"
-            gap={5}
+            gap={4}
             pressStyle={PRESS_STYLE.inline}
           >
             <MaterialIcons name="chat-bubble-outline" size={19} color={muted} />

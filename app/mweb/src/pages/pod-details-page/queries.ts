@@ -59,6 +59,14 @@ export const POD_DETAILS = gql`
       }
       location_id
       venue_id
+      # Set for a pod at its host's own venue; carries the member-facing warning.
+      host_venue {
+        name
+        address
+        landmark
+        image_urls
+        maps_url
+      }
       # The venue's own label + detail. Selected for the SHARE message: without
       # them buildPodShareMessage silently drops both the "Where" and the map
       # link, which is why the shared text used to arrive as a bare URL. Native
@@ -88,6 +96,13 @@ export const POD_DETAILS = gql`
         available_count
         total_cost
         free_delivery_above
+        pod_shop_terms {
+          returnable
+          return_window_days
+          ships
+          delivery_fee
+          free_delivery_above
+        }
       }
       product_cost_total
       like_count
@@ -231,6 +246,32 @@ export const PUBLIC_PRODUCT = gql`
       mrp
       expiry_date
       return_window_days
+      pod_shop_terms {
+        returnable
+        return_window_days
+        ships
+        delivery_fee
+        free_delivery_above
+        country_of_origin
+        importer_details
+        warranty_terms
+        return_shipping
+        seller {
+          business_name
+          address
+          gstin
+          phone
+          email
+          website
+        }
+        grievance_officer {
+          name
+          designation
+          email
+          phone
+          address
+        }
+      }
       variants {
         id
         option_label

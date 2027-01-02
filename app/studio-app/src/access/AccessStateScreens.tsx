@@ -4,7 +4,6 @@ import { DuncitButton } from '@/components/DuncitButton';
 import { useLogout } from '@/hooks/useLogout';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
-import { currentStudio } from '@studio/variant/currentStudio';
 
 import { AccessMessage } from './AccessMessage';
 import { useRecheckStudioAccess } from './StudioAccessContext';
@@ -18,7 +17,6 @@ export function SignOutButton() {
       testID="studio-gate-sign-out"
       label={t('studioApp.gate.signOut')}
       variant="ghost"
-      tone="neutral"
       onPress={() => fireAndForget(logout())}
     />
   );
@@ -30,7 +28,7 @@ export function CheckingAccessScreen() {
   return (
     <AccessMessage
       testID="studio-gate-checking"
-      icon={currentStudio().icon}
+      icon="hourglass-top"
       title={t('studioApp.gate.checking')}
     >
       <Spinner role="progressbar" aria-label={t('mweb.a11y.loading')} color="$primary" />
@@ -53,6 +51,7 @@ export function AccessErrorScreen() {
       <DuncitButton
         testID="studio-gate-retry"
         label={t('studioApp.gate.retry')}
+        size="lg"
         onPress={recheck}
       />
       <SignOutButton />

@@ -1,12 +1,13 @@
 import { useEffect, useMemo } from 'react';
-import { Controller, useForm, type Resolver } from 'react-hook-form';
+import { Controller, useForm, useWatch, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, FormControl, FormControlLabel, FormHelperText, FormLabel, Radio, RadioGroup, Stack } from '@mui/material';
 import { RhfTextField } from '@duncit/forms';
-import { makeFoodTaxDefaultsSchema } from '@duncit/forms/schemas';
+import { foodGstAdvice, makeFoodTaxDefaultsSchema } from '@duncit/forms/schemas';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
 import { FOOD_GST_LIMITS } from '@duncit/utils';
+import TaxRule from '../../../../components/TaxRule';
 import type { FoodTaxDefaultsFormProps, FoodTaxDefaultsOutput, FoodTaxDefaultsValues } from './food-tax-defaults.types';
 
 const MODE_LABEL_ID = 'food-tax-defaults-mode-label';
@@ -21,6 +22,8 @@ export default function FoodTaxDefaultsForm({ values, busy, errorMessage, onSubm
     resolver: zodResolver(schema) as unknown as Resolver<FoodTaxDefaultsValues, unknown, FoodTaxDefaultsOutput>,
     mode: 'onBlur',
   });
+
+  const pct = useWatch({ control, name: 'gst_pct' });
 
   // A save answers with what was stored; the form re-opens on it, clean.
   useEffect(() => {
@@ -69,6 +72,7 @@ export default function FoodTaxDefaultsForm({ values, busy, errorMessage, onSubm
           slotProps={{ htmlInput: { min: FOOD_GST_LIMITS.min, max: FOOD_GST_LIMITS.max, step: 1 } }}
           data-testid="food-tax-defaults-gst"
         />
+        <TaxRule rule="finance.taxRules.food.rule" warnings={[foodGstAdvice(pct)]} />
 
         <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
           <DuncitButton

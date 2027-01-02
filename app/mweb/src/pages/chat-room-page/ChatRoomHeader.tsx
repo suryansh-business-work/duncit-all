@@ -48,7 +48,7 @@ export default function ChatRoomHeader({
           data-testid="chat-room-open-pod"
           onClick={onOpenPod}
           aria-label={`${label}, ${hint}`}
-          sx={{ flex: 1, minWidth: 0, borderRadius: '14px', py: 0.5, gap: 1.25, justifyContent: 'flex-start' }}
+          sx={{ flex: 1, minWidth: 0, borderRadius: '14px', py: 0.5, gap: 1, justifyContent: 'flex-start' }}
         >
           <Box
             aria-hidden

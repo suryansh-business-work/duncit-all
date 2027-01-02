@@ -49,7 +49,7 @@ function PreviewBody({ preview }: Readonly<{ preview: BroadcastPreview }>) {
       {out.length > 0 && (
         <Stack spacing={0.5}>
           <Typography variant="subtitle2">{t('crmWaLeads.send.whyLeftOut')}</Typography>
-          <Stack component="ul" spacing={0.25} sx={{ m: 0, pl: 2.5 }} data-testid="wa-left-out">
+          <Stack component="ul" spacing={0.5} sx={{ m: 0, pl: 2.5 }} data-testid="wa-left-out">
             {out.map((item) => (
               <Typography key={item.code} component="li" variant="body2">
                 {t('crmWaLeads.send.leftOutRow', { vars: { reason: reasonText(t, item.code), count: item.count } })}

@@ -23,6 +23,8 @@ interface Props {
   onJump: (key: BrandWizardStepKey) => void;
   ensureBrandId: () => Promise<string | null>;
   onChanged: () => void;
+  /** Set when an app draws the frame: its lists are cards rather than the portal's rows. */
+  appLayout?: boolean;
 }
 
 /** The body of whichever step is open — one component per step, chosen by key. */
@@ -37,6 +39,7 @@ export default function BrandStepBody({
   onJump,
   ensureBrandId,
   onChanged,
+  appLayout,
 }: Readonly<Props>) {
   const { control, watch, setValue } = form;
   const shared = { control, watch, setValue, locked };
@@ -46,15 +49,15 @@ export default function BrandStepBody({
     case 'business':
       return <BusinessStep {...shared} />;
     case 'address':
-      return <AddressStep {...shared} />;
+      return <AddressStep {...shared} appLayout={appLayout} />;
     case 'payout':
       return <PayoutStep {...shared} razorpay={brand?.integrations?.razorpay} />;
     case 'categories':
-      return <CategoriesStep {...shared} />;
+      return <CategoriesStep {...shared} appLayout={appLayout} />;
     case 'media':
-      return <MediaStep {...shared} onPickImage={onPickImage} />;
+      return <MediaStep {...shared} onPickImage={onPickImage} appLayout={appLayout} />;
     case 'documents':
-      return <DocumentsStep {...shared} onPickImage={onPickImage} />;
+      return <DocumentsStep {...shared} onPickImage={onPickImage} appLayout={appLayout} />;
     case 'integration':
       return (
         <IntegrationStep
@@ -66,6 +69,7 @@ export default function BrandStepBody({
           locked={false}
           ensureBrandId={ensureBrandId}
           onChanged={onChanged}
+          appLayout={appLayout}
         />
       );
     case 'review':
@@ -77,11 +81,12 @@ export default function BrandStepBody({
           integrations={brand?.integrations}
           locked={locked}
           onJump={onJump}
+          appLayout={appLayout}
         />
       );
     default:
       return (
-        <ConsentStep brandId={brandId} consent={brand?.consent} locked={locked} ensureBrandId={ensureBrandId} onChanged={onChanged} />
+        <ConsentStep brandId={brandId} consent={brand?.consent} locked={locked} ensureBrandId={ensureBrandId} onChanged={onChanged} appLayout={appLayout} />
       );
   }
 }

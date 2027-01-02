@@ -103,6 +103,38 @@ describe('PodQuickStats', () => {
 });
 
 describe('PodSchedule', () => {
+  it('warns first at an external venue, then shows what the host entered and a way to the map', () => {
+    const spy = jest.spyOn(Linking, 'openURL').mockResolvedValue(true as never);
+    const pod = {
+      pod_mode: 'PHYSICAL',
+      pod_date_time: '2026-06-02T13:30:00.000Z',
+      pod_end_date_time: null,
+      zone_name: 'South',
+      host_venue: {
+        name: 'Chai Courtyard',
+        address: '7 Vibhuti Khand',
+        landmark: 'By the mall',
+        image_urls: [],
+        maps_url: 'https://maps.test/chai',
+      },
+    } as never;
+    renderWithProviders(
+      <PodSchedule
+        pod={pod}
+        venue={null}
+        location={null}
+        onOpenVenue={jest.fn()}
+        onJoinMeeting={neverJoined}
+      />,
+    );
+    expect(screen.getByTestId('external-venue-notice')).toBeOnTheScreen();
+    expect(screen.getByText('Chai Courtyard')).toBeOnTheScreen();
+    expect(screen.getByText('7 Vibhuti Khand, By the mall')).toBeOnTheScreen();
+    expect(screen.queryByTestId('pod-map-toggle')).toBeNull();
+    fireEvent.press(screen.getByTestId('pod-host-venue-maps'));
+    expect(spy).toHaveBeenCalledWith('https://maps.test/chai');
+  });
+
   it('shows the meeting + join button for virtual pods', async () => {
     const spy = jest.spyOn(Linking, 'openURL').mockResolvedValue(true as never);
     const pod = {
@@ -520,14 +552,14 @@ describe('BarLabel', () => {
     expect(screen.queryByText('Price')).toBeNull();
   });
 
-  it('lets a price with venue charges wrap to a second line, a title never', () => {
+  it('lets a price with venue charges wrap onto further lines, a title never', () => {
     renderWithProviders(
       <>
         <BarLabel caption="Price" value="₹499 + ₹100" emphasis="price" valueTestID="bar-price" />
         <BarLabel value="Booked" valueTestID="bar-title" />
       </>,
     );
-    expect(screen.getByTestId('bar-price').props.numberOfLines).toBe(2);
+    expect(screen.getByTestId('bar-price').props.numberOfLines).toBe(3);
     expect(screen.getByTestId('bar-title').props.numberOfLines).toBe(1);
   });
 });

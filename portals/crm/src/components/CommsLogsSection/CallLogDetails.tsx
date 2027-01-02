@@ -41,7 +41,7 @@ export default function CallLogDetails({ log, onRequestTranscript, onSummarize, 
   const hasTranscript = crmCallHasTranscript(log);
 
   const transcript = segments.length > 0 ? (
-    <Stack component="ol" spacing={0.75} sx={{ listStyle: 'none', m: 0, p: 0, mt: 0.5 }}>
+    <Stack component="ol" spacing={1} sx={{ listStyle: 'none', m: 0, p: 0, mt: 0.5 }}>
       {segments.map((s) => (
         <Box component="li" key={`${s.speaker}-${s.seq}`}>
           <Typography variant="caption" sx={{ color: s.speaker === 'AGENT' ? 'primary.main' : 'secondary.main', fontWeight: 700 }}>

@@ -19,6 +19,7 @@ describe('profileSections (native destinations)', () => {
     expect(MENU_DESTINATIONS.help.route).toBe('Support');
     expect(MENU_DESTINATIONS.faqs.route).toBe('Faqs');
     expect(MENU_DESTINATIONS.referral.route).toBe('Referral');
+    expect(MENU_DESTINATIONS.coupons.route).toBe('Coupons');
     expect(MENU_DESTINATIONS.orders.route).toBe('OrdersHistory');
     expect(MENU_DESTINATIONS['food-orders'].route).toBe('MyFoodOrders');
     expect(MENU_DESTINATIONS['gift-cards-redeem'].route).toBe('GiftCardRedeem');

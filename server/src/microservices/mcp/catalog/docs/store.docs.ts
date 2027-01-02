@@ -195,7 +195,7 @@ const POPUP_INPUT: Record<string, string> = {
 
 const SECTION_INPUT: Record<string, string> = {
   input: 'The section: one band of the home or deals page.',
-  'input.kind': 'What it shows. FLASH_SALE needs ends_at; PRODUCT_FEATURE spotlights the first of product_ids with its facts as items; PET_PODS lists the upcoming pods of the clubs in the settings (pet_pod_clubs), or the latest past ones when none is coming up; FAQS lists questions, each item\'s title the question and its subtitle the answer; PRODUCT_TABS shows new arrivals and bestsellers in two tabs; TRUST_BAND lists its items as reasons to shop here, between a cat and a dog; VIDEO plays the first item\'s video_url beside its title, subtitle and button, with image_url as the poster; BLOG shows the latest posts of the store\'s blog; REVIEWS shows real 4 and 5 star reviews; COMBOS shows the live combos; BREEDS shows breeds to tap; a PROMO_BANNERS item linking to a product (/p/its-slug) fills a blank picture, title and subtitle with that product\'s photo, name and price.',
+  'input.kind': 'What it shows. FLASH_SALE needs ends_at; PRODUCT_FEATURE spotlights the first of product_ids with its facts as items; PET_PODS lists the upcoming pods of the clubs in the settings (pet_pod_clubs), or the latest past ones when none is coming up; FAQS lists questions, each item\'s title the question and its subtitle the answer; PRODUCT_TABS shows new arrivals and bestsellers in two tabs; TRUST_BAND lists its items as reasons to shop here, between a cat and a dog; VIDEO plays the first item\'s video_url beside its title, subtitle and button, with image_url as the poster; BLOG shows the latest posts of the store\'s blog; REVIEWS shows real 4 and 5 star reviews; COMBOS shows the live combos; BREEDS shows breeds to tap; PACK_VALUE charts what a kilo costs in each pack size of the first of product_ids (sizes named like 400 g or 3 kg); a PROMO_BANNERS item linking to a product (/p/its-slug) fills a blank picture, title and subtitle with that product\'s photo, name and price.',
   'input.title': 'Its heading. Up to 120 characters.',
   'input.subtitle': 'The line under the heading. Up to 240 characters.',
   'input.items': 'The tiles or slides of a slider, banner or USP strip, in order. At most 24 are kept; the list sent replaces the old one.',
@@ -252,6 +252,9 @@ const SETTINGS_INPUT: Record<string, string | ArgDoc> = {
   'input.tagline': 'The line under the name. Up to 160 characters.',
   'input.logo_url': 'The store logo (https).',
   'input.favicon_url': 'The browser-tab icon (https).',
+  'input.ga_measurement_id':
+    "The store's Google Analytics 4 measurement ID (G-…), the same tag as Analytics > Google Analytics > ECOMM. An empty string switches the tag off.",
+  'input.meta_pixel_id': "The Meta Pixel ID (digits) the store's pages load once a visitor allows marketing cookies. An empty string removes it.",
   'input.support_email': 'The email shoppers write to.',
   'input.support_phone': 'The phone shoppers call.',
   'input.whatsapp_number': 'The WhatsApp number shoppers message.',
@@ -667,13 +670,13 @@ export const STORE_ADMIN_DOCS: FieldDocs = {
   },
   'MUTATION:storePlaceOrder': {
     summary:
-      "Place a pet-store order from the signed-in person's own cart. It spends real money: redeem_coins spends that person's own Duncit Coins, COD books a cash order the courier collects, and ONLINE opens a Razorpay payment the buyer must finish in the store (until then it stays PENDING_PAYMENT; a zero total is paid at once). Tell the person the total, the coins and the payment method, and run it only on their yes.",
+      "Place a pet-store order from the signed-in person's own cart. It spends real money: COD books a cash order the courier collects, and ONLINE opens a Razorpay payment the buyer must finish in the store (until then it stays PENDING_PAYMENT; a zero total is paid at once). The store takes no Duncit Coins. Tell the person the total and the payment method, and run it only on their yes.",
     args: {
       input: 'The checkout.',
       'input.cart_token': CART_TOKEN,
       'input.payment_method': 'ONLINE (Razorpay) or COD.',
       'input.coupon_code': "A store coupon code; left out, the cart's own coupon is used. An invalid code is refused.",
-      'input.redeem_coins': "Duncit Coins to spend from the signed-in person's own wallet.",
+      'input.redeem_coins': 'Ignored: the store takes no Duncit Coins. Leave it out.',
       ...CONTACT,
       ...addressArgs('input.shipping_address', 'Where it is delivered.'),
       'input.billing_same_as_shipping': 'false bills billing_address instead of the shipping address.',

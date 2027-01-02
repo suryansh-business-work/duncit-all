@@ -1,6 +1,7 @@
 import { backoutAttemptsLeft as attemptsLeftFor } from '@duncit/utils';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { Alert, Box, Stack } from '@mui/material';
+import { VenueAgreementCard } from '@duncit/availability-calendar';
 import { usePricing } from '../../hooks/usePricing';
 import { useTranslation } from '../../i18n/useTranslation';
 import { categoryPath } from '../../utils/category-match';
@@ -23,6 +24,7 @@ import { useStatusUpload } from '../../components/status-upload/StatusUploadProv
 import { PodDetailsSkeleton } from '../pod-details-page/queries';
 import BookingTermsCard from '../../components/booking-terms/BookingTermsCard';
 import ScheduleChangeCard from '../../components/booking-terms/ScheduleChangeCard';
+import DetailNotice from '../../components/DetailNotice';
 import PodCommerceSection from './PodCommerceSection';
 import { usePodRentalPicks } from '../pod-rent/usePodRentalPicks';
 import PodDetailsDialogs from './PodDetailsDialogs';
@@ -30,6 +32,7 @@ import SmartIncentiveOfferDialog from '../pod-details-page/SmartIncentiveOfferDi
 import PodHashtagsAndSupport from './PodHashtagsAndSupport';
 import { usePodDetailsData } from './usePodDetailsData';
 import { PlaceChargesConfirmDialog, usePlaceChargesConfirm } from '../pod-details-page/place-charges';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 export default function PodDetailsPage() {
   const { clubSlug = '', podSlug = '' } = useParams();
@@ -66,8 +69,8 @@ export default function PodDetailsPage() {
   // found.": the page reads as a deleted pod and hides the only thing that
   // would explain it. Report whichever query actually failed.
   const failure = slugResolution.error ?? error;
-  if (failure) return <Alert severity="error" data-testid="pod-details-error">{failure.message}</Alert>;
-  if (!pod) return <Alert severity="warning" data-testid="pod-details-not-found">{t('mweb.podDetails.notFound')}</Alert>;
+  if (failure) return <DetailNotice severity="error" message={failure.message} testId="pod-details-error" />;
+  if (!pod) return <DetailNotice severity="warning" message={t('mweb.podDetails.notFound')} testId="pod-details-not-found" />;
 
   const club = (data?.clusters ?? data?.clubs ?? []).find((c: any) => c.id === pod.club_id) ?? null;
   const clubCategoryCrumbs = categoryPath(data?.categories ?? [], club?.super_category_id, club?.category_id);
@@ -96,7 +99,7 @@ export default function PodDetailsPage() {
         // Out of the shell's own padding: the cover is edge to edge, the rest
         // sits on the 24px gutter.
         mt: -2,
-        mx: -2,
+        mx: -AIRY.gutter,
         px: AIRY.gutter,
         // Kept on the page, unlike the other surfaces: the shell already
         // reserves the bottom bar, but StickyPodActionPanel puts a second
@@ -104,7 +107,7 @@ export default function PodDetailsPage() {
         pb: 'calc(var(--duncit-bottom-nav-height, 72px) + env(safe-area-inset-bottom) + 48px)',
       }}
     >
-      <Stack useFlexGap spacing={AIRY.cluster}>
+      <Stack useFlexGap spacing={AIRY.cluster} sx={RISE_CHILDREN_SX}>
         <Box sx={{ mx: -AIRY.gutter }}>
           <PodHero
             media={pod.pod_images_and_videos ?? []}
@@ -121,6 +124,8 @@ export default function PodDetailsPage() {
         <PodMapSection pod={pod} location={location} venue={venue} onJoinMeeting={onJoinMeeting}>
           <PodGoingRow pod={pod} attendees={allPeople} spotFills={spotFillData?.podSpotFills ?? []} seatsByUser={seatsByUser} isExpired={isExpired} />
         </PodMapSection>
+        {/* Only the pod's host and the venue's owner are sent one, each their own side. */}
+        {pod.my_venue_agreement && <VenueAgreementCard agreement={pod.my_venue_agreement} />}
         <PodSocialBar
           podId={pod.id}
           initialLiked={!!pod.liked_by_me}

@@ -82,7 +82,7 @@ export default function SlackChannelField<T extends FieldValues>({
         // value the same way it formats an option.
         const resolved = resolveChannel(String(field.value ?? ''), channels);
         return (
-          <Stack spacing={0.75}>
+          <Stack spacing={1}>
             <Autocomplete
               freeSolo
               options={channels}

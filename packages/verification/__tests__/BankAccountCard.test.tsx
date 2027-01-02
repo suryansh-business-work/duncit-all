@@ -5,7 +5,7 @@
  */
 import { type MockedResponse } from '@apollo/client/testing';
 import { MockedProvider } from '@apollo/client/testing/react';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('@duncit/ai-monitoring/mui', () => ({
@@ -13,6 +13,7 @@ vi.mock('@duncit/ai-monitoring/mui', () => ({
 }));
 
 const { default: BankAccountCard } = await import('../src/mui/BankAccountCard');
+const { CardSurfaceContext } = await import('../src/mui/appearance');
 const { REFRESH_BANK_VERIFICATION, SUBMIT_BANK_VERIFICATION } = await import('../src/mui/queries');
 type Verification = import('../src').Verification;
 
@@ -122,5 +123,28 @@ describe('BankAccountCard', () => {
     expect(screen.getByText('Account is closed')).toBeInTheDocument();
     expect(screen.getByTestId('verification-bank-submit')).toBeInTheDocument();
     expect(screen.queryByTestId('verification-bank-note')).not.toBeInTheDocument();
+  });
+});
+
+describe('BankAccountCard on the member web', () => {
+  const calm = (item: Verification) =>
+    render(
+      <MockedProvider mocks={[]}>
+        <CardSurfaceContext.Provider value={{}}>
+          <BankAccountCard item={item} onChanged={vi.fn()} onError={vi.fn()} />
+        </CardSurfaceContext.Provider>
+      </MockedProvider>,
+    );
+
+  it('reads the account on file as key and value rows, checks left included', () => {
+    calm(row({ status: 'APPROVED', bank: imps, bank_check: { state: 'MATCHED', registered_name: 'ASHA RAO' }, bank_attempts_left: 2 }));
+    const onFile = screen.getByTestId('verification-bank-summary');
+    expect(within(onFile).getByText('Account on file')).toBeInTheDocument();
+    expect(within(onFile).getByText('IMPS · ••••9012 · HDFC0001234')).toBeInTheDocument();
+    expect(within(screen.getByTestId('verification-bank-registered-name')).getByText('ASHA RAO')).toBeInTheDocument();
+    const left = screen.getByTestId('verification-bank-attempts');
+    expect(within(left).getByText('Checks left today')).toBeInTheDocument();
+    expect(within(left).getByText('2')).toBeInTheDocument();
+    expect(screen.getByTestId('verification-bank-change')).toBeInTheDocument();
   });
 });

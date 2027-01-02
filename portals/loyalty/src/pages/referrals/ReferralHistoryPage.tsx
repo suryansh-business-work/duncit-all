@@ -12,7 +12,7 @@ import { REFERRALS_TABLE, REFERRERS_TABLE, type ReferralRow, type ReferrerRow } 
 /** A sub-heading for the second table on the page, with its own match count. */
 function SectionHeading({ title, caption, total }: Readonly<{ title: string; caption: string; total: number | null }>) {
   return (
-    <Stack spacing={0.25}>
+    <Stack spacing={0.5}>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
         <Typography component="h2" variant="h6" sx={{ fontWeight: 800 }}>
           {title}

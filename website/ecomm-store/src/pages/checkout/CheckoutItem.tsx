@@ -9,7 +9,7 @@ import { useMoney } from '../../lib/money';
 import { useStoreT } from '../../i18n';
 import { STORE_TOKENS as T } from '../../theme/tokens';
 
-const CONTROL_SX = { mt: '6px', width: 116, height: 44, justifyContent: 'space-between', bgcolor: T.surface, border: 1, borderColor: T.inputBorder, borderRadius: T.radius.pill } as const;
+const CONTROL_SX = { mt: '6px', width: 116, height: 44, justifyContent: 'space-between', bgcolor: T.brandTint, color: T.ctaInk, borderRadius: T.radius.pill } as const;
 
 /** One product of the order, with its quantity still open: more of it, or fewer down to one (or to the set's own units). */
 export function CheckoutItem({ line, own, elsewhere }: Readonly<CartSetRow>) {

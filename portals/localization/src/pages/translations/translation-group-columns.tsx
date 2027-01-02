@@ -58,7 +58,7 @@ export function getTranslationGroupColumns(
       headerName: t('localization.translations.page'),
       type: 'text',
       cellRenderer: (row: TranslationGroupRow) => (
-        <Stack spacing={0.25}>
+        <Stack spacing={0.5}>
           <Typography variant="body2" sx={{ fontWeight: 700 }}>
             {row.page || '—'}
           </Typography>

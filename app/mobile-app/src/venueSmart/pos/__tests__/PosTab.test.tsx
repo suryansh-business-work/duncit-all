@@ -1,4 +1,6 @@
+import { Animated } from 'react-native';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
+import { motion } from '@duncit/auth-tokens';
 import { logs } from '@duncit/logs';
 import { VENUE_SMART_FLAGS } from '@duncit/utils';
 
@@ -311,6 +313,19 @@ describe('POS tab: an open till', () => {
     expect(screen.queryByTestId('pos-bills-period')).toBeNull();
   });
 
+  it('brings the bills in one after another', async () => {
+    answers.set(VsPosBillsDocument, () => bills([OPEN_BILL, PART_PAID]));
+    const timing = jest.spyOn(Animated, 'timing');
+    renderWithProviders(<VenueSmartPosScreen />);
+    await screen.findByTestId('pos-bill-o2');
+    const delays = timing.mock.calls
+      .map(([, config]) => config)
+      .filter((config) => config.duration === motion.base && config.useNativeDriver)
+      .map((config) => config.delay);
+    expect(delays).toEqual(expect.arrayContaining([0, motion.stagger]));
+    timing.mockRestore();
+  });
+
   it('reaches an older paid bill by its period, with when it was rung up and nothing "still to pay"', async () => {
     const paid = { ...OPEN_BILL, id: 'o7', status: VenuePosOrderStatus.Paid, due_paise: 0 };
     answers.set(VsPosBillsDocument, (vars: { status: string; since: string | null }) =>
@@ -362,7 +377,9 @@ describe('POS tab: an open till', () => {
 
   it('starts a dine-in bill with no table picker while Tables is off', async () => {
     renderWithProviders(<VenueSmartPosScreen />);
-    fireEvent.press(await screen.findByTestId('pos-new-bill'));
+    const newBill = await screen.findByTestId('pos-new-bill');
+    expect(screen.UNSAFE_getByProps({ name: 'add', size: 22 })).toBeTruthy();
+    fireEvent.press(newBill);
     expect(screen.getByTestId('pos-new-bill-type-DINE_IN').props['aria-checked']).toBe(true);
     expect(screen.queryByTestId('pos-table')).toBeNull();
     fireEvent.press(screen.getByTestId('pos-new-bill-start'));
@@ -381,6 +398,9 @@ describe('POS tab: an open till', () => {
     fireEvent.press(screen.getByLabelText('One more guest'));
     fireEvent.press(screen.getByLabelText('One more guest'));
     expect(within(screen.getByTestId('pos-new-bill-guests')).getByText('3')).toBeTruthy();
+    expect(screen.getByTestId('pos-new-bill-guests')).toHaveStyle({
+      justifyContent: 'space-between',
+    });
     fireEvent.press(screen.getByTestId('pos-new-bill-start'));
     expect(mockNav.navigate).toHaveBeenLastCalledWith('VenueSmartPosOrder', {
       registerId: 'reg1',

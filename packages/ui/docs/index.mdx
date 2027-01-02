@@ -57,9 +57,17 @@ exports:
   - 'getInFlightRequests'
   - 'FormActionsRow'
   - 'useDebouncedValue'
+  - 'useHeldValue'
   - 'useRouteFocus'
   - 'playMessagePing'
   - 'mergeSx'
+  - 'floatingSurfaceSx'
+  - 'PinnedAction'
+  - 'PinnedActionProvider'
+  - 'useHasPinnedBar'
+  - 'FLOATING_BAR_BOTTOM'
+  - 'FLOATING_BAR_BASE'
+  - 'VENUE_TOAST_ROOM_VAR'
   - 'RICH_TEXT_BODY_SX'
   - 'ModerationBlockedDialog'
   - 'LanguageSelect'
@@ -380,6 +388,9 @@ the caller — so mWeb and the Partners console draw the same row from their own
 | `boldColor` | `string` | no | — | `split` + `bold`: accent colour for the value. |
 | `sx` / `labelSx` / `valueSx` | `SxProps<Theme>` | no | — | Style overrides. |
 
+`InfoRow` is also a subpath of its own, `@duncit/ui/info-row`, for a package that wants the row
+without the barrel (`@duncit/verification`'s bank card).
+
 ### `ImagePreview`
 
 A remote document/photo as a square thumbnail that opens full-screen on click. Use it
@@ -408,10 +419,15 @@ been deleted or moved server-side is still reachable instead of rendering a blan
 | --- | --- | --- | --- | --- |
 | `title` | `ReactNode` | yes | — | Page title. |
 | `subtitle` | `ReactNode` | no | — | Secondary line under the title. |
-| `actions` | `ReactNode` | no | — | Right-hand slot; switches the block to a space-between row. |
+| `actions` | `ReactNode` | no | — | Filters / buttons. Stacked below the title on a phone (`xs`); a space-between row from `sm` up. |
+| `icon` | `ReactNode` | no | — | Leading icon, kept beside the title at every width. |
 | `titleVariant` | `'h4' \| 'h5' \| 'h6'` | no | `'h5'` | Title typography — how it LOOKS. The element is always `<h1>`, the page's one top heading, whatever size it is drawn at. |
 | `titleWeight` | `number` | no | theme heading weight | Title font weight; omit it to use the theme's weight for `titleVariant`. |
-| `sx` | `SxProps<Theme>` | no | — | Wrapper style. |
+| `sx` | `SxProps<Theme>` | no | — | Wrapper style. It cannot put a phone's header back into one row. |
+
+On a phone every page header is one thing below another: icon and title, subtitle, then the
+actions. Use `PageHeader` rather than a hand-rolled row, which squeezes the title to a column of
+single words beside its buttons.
 
 ### `BackHeader` / `BackButton`
 
@@ -420,7 +436,7 @@ been deleted or moved server-side is still reachable instead of rendering a blan
 | `title` | `ReactNode` | yes | — | Entity title. |
 | `eyebrow` | `ReactNode` | no | — | Line above the title; a string renders as `overline`. |
 | `eyebrowWeight` | `number` | no | `900` | Weight for a string eyebrow. |
-| `actions` | `ReactNode` | no | — | Right-aligned action slot. |
+| `actions` | `ReactNode` | no | — | Action slot: right of the title from `sm` up, on its own line below it on a phone. |
 | `onBack` | `() => void` | no | — | Back handler (no router needed). |
 | `backTo` | `string` | no | — | Router link target — **requires a router context**. |
 | `backAriaLabel` | `string` | no | `'Back'` | `aria-label` on the icon button. |
@@ -548,8 +564,16 @@ row, keep using `actionsColumn` from `@duncit/table`.
 | `ModerationBlockedDialog` | `({ violations, onJump, onClose, title?, description? })` | `violations: BlockedViolation[]` = `{ id, message, type, stepIndex, stepTitle }`. Open state is derived — it renders when `violations.length > 0`. `onJump(stepIndex)` moves the wizard. |
 | `useRouteFocus` | `(target: RefObject<HTMLElement \| null>) => void` | Called once by the portal shell and the mWeb app layout: on a pathname change it focuses `<main tabIndex={-1}>` unless focus is already inside it (WCAG 2.4.3). |
 | `useDebouncedValue` | `<T>(value: T, delayMs = 300) => T` | Standalone filter inputs only — `DuncitTable` already debounces its own search. |
+| `useHeldValue` | `<T>(value: T) => T` | The last non-empty value. Draw a toast's text from it and keep `open` on the live value, so the text does not blank while the Snackbar fades out. |
 | `usageColor` | `(percent: number) => 'success' \| 'warning' \| 'error'` | `error` ≥ 90, `warning` ≥ 75, else `success`. |
 | `mergeSx` | `(defaults: SxProps<Theme>, override?: SxProps<Theme>) => SxProps<Theme>` | Returns `defaults` untouched when `override` is falsy. |
+| `floatingSurfaceSx` | `(theme: Theme) => SxObject` | The bottom menu's floating, rounded surface. See below. |
+| `FLOATING_BAR_BOTTOM` | `string` | The CSS `bottom` of a bar floating above the bottom menu, and above mWeb's venue requests card while it shows. |
+| `FLOATING_BAR_BASE` | `string` | The same without the card's room: where that card itself stands. |
+| `VENUE_TOAST_ROOM_VAR` | `string` | The CSS variable the venue requests card publishes its room in. |
+| `PinnedActionProvider` | `{ bar, children }` from `@duncit/ui/pinned-action` | Names the floating bar a host draws main actions on. |
+| `useHasPinnedBar` | `() => boolean` from `@duncit/ui/pinned-action` | Whether a host pins actions, so a form can gather its buttons on one bar. |
+| `PinnedAction` | `{ testId, children }` from `@duncit/ui/pinned-action` | A shared form's main action: on the host's bar, or in place when there is no provider. |
 | `RICH_TEXT_BODY_SX` | `SxProps<Theme>` | How authored rich-text HTML looks when printed read-only. See below. |
 
 ## `StatusChip` — the default map has already drifted
@@ -608,6 +632,20 @@ The gradient behind the white title of the brand, product, venue-registration an
 
 ```tsx
 <Box sx={{ color: 'common.white', background: primaryHeroBackground }}>…</Box>
+```
+
+## `floatingSurfaceSx` — one floating bar, the menu and the actions alike
+
+The bottom menu and every bottom action bar (a pod's Join bar, Create a Pod's
+Back / Next, checkout) share one surface: `dock` radius, a hairline, a
+translucent blurred paper and a soft shadow. A bar that stands over the page
+takes `FLOATING_BAR_BOTTOM`, which clears the menu when it is on screen and keeps
+the menu's gap from the screen's edge when it is not.
+
+```tsx
+import { FLOATING_BAR_BOTTOM, floatingSurfaceSx } from '@duncit/ui/floating-bar';
+
+<Box sx={[floatingSurfaceSx, { position: 'sticky', bottom: FLOATING_BAR_BOTTOM }]} />;
 ```
 
 ## `mergeSx` — always merge, never overwrite
@@ -720,6 +758,9 @@ import { SpotsStepper, mwebSpotsLabels } from '@duncit/ui';
 | `boundsHint` | `string` | no | — | Where the floor and ceiling come from. Outranks `labels.hint`. |
 | `readOnly` | `boolean` | no | `false` | Capacity is fixed — render the number, no control. |
 | `error` | `string` | no | — | Field error under the control. |
+
+In the ± stepper a typed number still under `min` stays in the box and is not sent yet, so "10"
+can be typed where the floor is 4; leaving the box raises what is left to `min`.
 
 It ships **no copy of its own**: mWeb's `mweb.createPod.*` keys are already translated in
 every locale, and moving them into a `ui.*` namespace would throw that away. Each surface
@@ -1209,6 +1250,13 @@ that answers ids in catalogue order. Names come from `colorThemeName` / `colorMo
 <ColorThemeSwatches themes={ids.map((id) => ({ id, color: colorThemes[id][mode].primary }))} value={themeId} onChange={setTheme} />
 ```
 
+## Spacing stays on the grid
+
+Layout spacing in these components (gaps, stacks, block margins and padding)
+uses theme multiples of `0.5` (4px), per `docs/design-rules.md`. Values such as
+`0.25`, `0.75` or `1.25` are kept only for optical nudges that line an icon up
+with its text.
+
 ## Localization and coverage
 
 `LanguageSelect` renders each option as its own endonym plus the English name, so a user who has
@@ -1399,7 +1447,7 @@ if (shouldPing(message.id)) playMessagePing();
 
 One row per pod at a venue, newest activity first, as `myVenueChatThreads` / `adminVenueChatThreads` return it (`@duncit/utils` `MY_VENUE_CHAT_THREADS_SDL`, `ADMIN_VENUE_CHAT_THREADS_SDL`). The Partners console, mWeb and the Venues console draw the same list; the native app draws its own Tamagui twin from the same rows.
 
-It draws no copy and formats no dates itself: the surface passes its `labels` (empty, photo, no messages yet, unread count) and `formatWhen` from its own date formatter. `showVenue` adds the venue name to each row when the list spans several venues. A row calls `onOpen(podId)`; the surface decides where the thread opens.
+It draws no copy and formats no dates itself: the surface passes its `labels` (empty, photo, no messages yet, unread count) and `formatWhen` from its own date formatter. `showVenue` adds the venue name to each row when the list spans several venues. `titleBy="host"` titles a row with the host's name and puts the pod under it (the default, `'pod'`, is the other way round; a row with no host name keeps the pod as its title). A row calls `onOpen(podId)`; the surface decides where the thread opens.
 
 ```tsx
 <VenueChatThreadList

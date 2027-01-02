@@ -3,8 +3,10 @@ import { useWindowDimensions } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { sharedVenueCity } from '@duncit/utils';
 
+import { RiseItem } from '@/animations/RiseItem';
 import { TabScreen } from '@/components/TabScreen';
 import { AdCard } from '@/components/ads/AdCard';
 import { EmptyState } from '@/components/EmptyState';
@@ -24,8 +26,8 @@ import { useLoadingRegion } from '@/components/Skeleton';
 /** From mWeb's MUI `sm` breakpoint up (tablets, open foldables) the venues
  * sit two to a row, as the mWeb grid does; below it, one full-width card. */
 const TWO_COLUMN_MIN_WIDTH = 600;
-const SIDE_PADDING = 16;
-const GAP = 16;
+const SIDE_PADDING = spacing.screen;
+const GAP = spacing.lg;
 
 /** Venues discovery — venues in the header's selected location with a
  * server-side debounced search, filtered by the header's Super-category tiles
@@ -56,7 +58,12 @@ export function VenuesScreen() {
       <RefreshScrollView showsVerticalScrollIndicator={false}>
         {/* A tab, not a pushed screen, since the bar carries Venues now — so the
             last venue has to clear the floating bar itself. */}
-        <YStack gap={GAP} padding={SIDE_PADDING} paddingBottom={bottomSpace}>
+        <YStack
+          gap={GAP}
+          padding={GAP}
+          paddingHorizontal={SIDE_PADDING}
+          paddingBottom={bottomSpace}
+        >
           <XStack>
             <SearchPill
               testID="venues-search"
@@ -86,7 +93,7 @@ export function VenuesScreen() {
               alignItems="baseline"
               justifyContent="space-between"
               gap={8}
-              paddingTop={8}
+              paddingTop={spacing.sm}
             >
               <Text role="heading" flex={1} fontSize={18} fontWeight="700" color="$color">
                 {city ? t('mweb.venues.inCity', { vars: { city } }) : t('mweb.nav.venues')}
@@ -97,7 +104,7 @@ export function VenuesScreen() {
             </XStack>
           ) : null}
           <XStack testID="venues-grid" flexWrap="wrap" gap={GAP}>
-            {interleaveAds(shown, ads, 4).map((entry) => {
+            {interleaveAds(shown, ads, 4).map((entry, index) => {
               if (isAdEntry(entry)) {
                 // A banner spans the whole row in either layout.
                 return (
@@ -108,12 +115,14 @@ export function VenuesScreen() {
               }
               const venue = entry.item;
               return (
-                <YStack key={venue.id} width={cardWidth}>
-                  <VenueCard
-                    venue={venue}
-                    terms={hostTerms.get(venue.id)}
-                    onOpen={() => navigation.navigate('VenueDetails', { venueId: venue.id })}
-                  />
+                <YStack key={venue.id} testID={`venue-cell-${venue.id}`} width={cardWidth}>
+                  <RiseItem index={index}>
+                    <VenueCard
+                      venue={venue}
+                      terms={hostTerms.get(venue.id)}
+                      onOpen={() => navigation.navigate('VenueDetails', { venueId: venue.id })}
+                    />
+                  </RiseItem>
                 </YStack>
               );
             })}

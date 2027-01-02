@@ -148,3 +148,30 @@ describe('AdRequestForm', () => {
     expect(onSubmit.mock.calls[0][0].ad_title).toBe('Weekend Mega Sale');
   });
 });
+
+describe('AdRequestForm folded optional fields', () => {
+  const props = { busy: false, onSubmit: vi.fn(), onValuesChange: vi.fn() };
+  const row = (name: string) => within(screen.getByTestId(`ad-fold-${name}`)).getByRole('button', { expanded: false });
+
+  it('folds the redirect URL and audience into closed rows that open on a press', () => {
+    render(<AdRequestForm {...props} initialValues={validValues()} foldOptional />);
+    fireEvent.click(row('redirect_url'));
+    expect(within(screen.getByTestId('ad-fold-redirect_url')).getByRole('button', { expanded: true })).toBeInTheDocument();
+    expect(row('target_audience')).toBeInTheDocument();
+  });
+
+  it('holds a row open while the field inside it is invalid', async () => {
+    render(<AdRequestForm {...props} initialValues={validValues()} foldOptional />);
+    const fold = within(screen.getByTestId('ad-fold-redirect_url'));
+    fireEvent.click(fold.getByRole('button', { expanded: false }));
+    fireEvent.change(fold.getByRole('textbox'), { target: { value: 'not a link' } });
+    await waitFor(() => expect(fold.getByRole('textbox')).toHaveAttribute('aria-invalid', 'true'));
+    fireEvent.click(fold.getByRole('button', { expanded: true }));
+    expect(fold.getByRole('button', { expanded: true })).toBeInTheDocument();
+  });
+
+  it('keeps the fields in the open form without the flag', () => {
+    render(<AdRequestForm {...props} initialValues={validValues()} />);
+    expect(screen.queryByTestId('ad-fold-redirect_url')).not.toBeInTheDocument();
+  });
+});

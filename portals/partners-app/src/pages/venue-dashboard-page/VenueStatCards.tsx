@@ -55,7 +55,7 @@ export default function VenueStatCards({ stats, loading }: Readonly<Props>) {
             hint={copy[tile.key].hint}
             loading={loading}
             skeletonProps={{ width: 90, height: 36 }}
-            headerSx={{ mb: 0.75 }}
+            headerSx={{ mb: 1 }}
             sx={{ height: '100%', borderRadius: 2 }}
           />
         </Grid>

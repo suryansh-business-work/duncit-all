@@ -89,7 +89,7 @@ export default function TimeSeriesChart({ title, subtitle, labels, series, forma
   return (
     <Card variant="outlined" sx={{ height: '100%' }}>
       <CardContent>
-        <Stack spacing={0.25} sx={{ mb: 1 }}>
+        <Stack spacing={0.5} sx={{ mb: 1 }}>
           <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
             {title}
           </Typography>

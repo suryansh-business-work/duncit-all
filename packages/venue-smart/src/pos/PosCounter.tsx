@@ -6,6 +6,8 @@ import { POS_MENU, POS_REGISTERS } from './pos.documents';
 import { useVenueSmartCopy } from './shared/copy';
 import LoadState from './shared/LoadState';
 import { useReread } from '../common/host';
+import { useIsPhone } from '../common/phone';
+import CloseTill from './register/CloseTill';
 import RegisterBar from './register/RegisterBar';
 import OpenShiftCard from './register/OpenShiftCard';
 import PosDesk from './desk/PosDesk';
@@ -32,6 +34,7 @@ export default function PosCounter({ venueId, onOpenSettings, billsTab, openBill
   const registers = useQuery(POS_REGISTERS, { variables, fetchPolicy: 'cache-and-network' });
   const menu = useQuery(POS_MENU, { variables, fetchPolicy: 'cache-and-network' });
   const [pickedId, setPickedId] = useState('');
+  const isPhone = useIsPhone();
   const active = (registers.data?.venueRegisters ?? []).filter((register) => register.active);
   const register = active.find((each) => each.id === pickedId) ?? active[0];
   const loading = !registers.data || !menu.data;
@@ -52,6 +55,9 @@ export default function PosCounter({ venueId, onOpenSettings, billsTab, openBill
           ) : (
             <OpenShiftCard venueId={venueId} register={register} onOpened={reloadRegisters} />
           )}
+          {isPhone && register.open_shift_id ? (
+            <CloseTill key={register.open_shift_id} shiftId={register.open_shift_id} symbol={menu.data.venuePosMenu.currency_symbol} onClosed={reloadRegisters} />
+          ) : null}
         </Stack>
       ) : (
         <Alert

@@ -163,7 +163,7 @@ export default function EmailPreferences() {
           <Stack direction="row" spacing={2} sx={{
             alignItems: "flex-start"
           }}>
-            <Stack spacing={0.25} sx={{ flex: 1 }}>
+            <Stack spacing={0.5} sx={{ flex: 1 }}>
               <Typography variant="body2" sx={{
                 color: "text.secondary"
               }}>

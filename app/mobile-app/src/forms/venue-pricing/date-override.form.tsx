@@ -39,7 +39,7 @@ export function DateOverrideForm({ current, busy, onSave, onClear }: Readonly<Pr
   const submit = handleSubmit((values) => onSave(values.mode, Number(values.value)));
 
   return (
-    <YStack gap={10} testID="pricing-day-override">
+    <YStack gap={8} testID="pricing-day-override">
       <Text role="heading" fontSize={15} fontWeight="600" color="$color">
         {t('availability.pricingModule.day.overrideTitle')}
       </Text>

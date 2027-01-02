@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { AppImage } from '@/components/AppImage';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -38,7 +39,7 @@ export function SidebarProfileIdentity({
   const initial = (me?.first_name?.[0] ?? me?.full_name?.[0] ?? 'U').toUpperCase();
 
   return (
-    <YStack paddingHorizontal={16} paddingBottom={16}>
+    <YStack paddingHorizontal={spacing.screen} paddingBottom={16}>
       <SurfaceCard testID="sidebar-profile-card" padding={0} overflow="hidden">
         <YStack padding={16}>
           <XStack
@@ -50,7 +51,7 @@ export function SidebarProfileIdentity({
             tabIndex={0}
             onPress={onPress}
             alignItems="center"
-            gap={14}
+            gap={12}
             pressStyle={PRESS_STYLE.surface}
           >
             {me?.profile_photo ? (

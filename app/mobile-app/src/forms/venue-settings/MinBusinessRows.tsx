@@ -66,7 +66,7 @@ function MinBusinessRow({ control, index, taken, removable, onRemove }: Readonly
                   aria-label={t('availability.offers.minBusiness.remove')}
                   onPress={onRemove}
                   marginLeft="auto"
-                  padding={6}
+                  padding={8}
                   pressStyle={PRESS_STYLE.inline}
                 >
                   <MaterialIcons name="delete-outline" size={20} color={danger} />
@@ -110,7 +110,7 @@ export function MinBusinessRows({ control }: Readonly<{ control: Control<Booking
 
   return (
     <YStack gap={12} testID="venue-min-business">
-      <XStack alignItems="center" justifyContent="space-between" gap={10}>
+      <XStack alignItems="center" justifyContent="space-between" gap={8}>
         <FieldLabel
           label={t('availability.offers.minBusiness.title')}
           required

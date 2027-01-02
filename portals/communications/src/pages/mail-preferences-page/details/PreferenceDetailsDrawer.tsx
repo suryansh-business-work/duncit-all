@@ -61,7 +61,7 @@ export default function PreferenceDetailsDrawer<R extends PreferenceChangeRow>({
       {open && !loading && !failed && !detail && <Alert severity="warning">{t('mailPreference.analytics.details.notFound')}</Alert>}
       {log && detail && (
         <Stack spacing={2.5} divider={<Divider flexItem />}>
-          <Stack spacing={1.25}>
+          <Stack spacing={1.5}>
             <InfoRow
               label={t('mailPreference.analytics.details.what')}
               value={

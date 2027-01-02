@@ -21,7 +21,7 @@ export default function VerdictItems({ title, items, emptyText }: Readonly<Props
         </Typography>
       )}
       {items.map((item) => (
-        <Stack key={`${item.level}|${item.title}`} spacing={0.25}>
+        <Stack key={`${item.level}|${item.title}`} spacing={0.5}>
           <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
             <Chip size="small" color={levelColor(item.level)} label={levelLabel(t, item.level)} />
             <Typography variant="body2" sx={{ fontWeight: 600 }}>

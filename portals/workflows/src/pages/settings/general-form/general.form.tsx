@@ -17,10 +17,10 @@ export default function GeneralForm({ settings, busy, onSubmit }: Readonly<Gener
     mode: 'onTouched',
   });
   const numbers = [
-    { name: 'max_parallel_runs' as const, label: t('workflows.settings.parallel') },
-    { name: 'max_runs_per_day' as const, label: t('workflows.settings.perDay') },
-    { name: 'approval_hours' as const, label: t('workflows.settings.approvalHours') },
-    { name: 'retention_days' as const, label: t('workflows.settings.retention') },
+    { name: 'max_parallel_runs' as const, label: t('workflows.settings.parallel'), hint: t('workflows.settings.parallelHint') },
+    { name: 'max_runs_per_day' as const, label: t('workflows.settings.perDay'), hint: t('workflows.settings.perDayHint') },
+    { name: 'approval_hours' as const, label: t('workflows.settings.approvalHours'), hint: t('workflows.settings.approvalHoursHint') },
+    { name: 'retention_days' as const, label: t('workflows.settings.retention'), hint: t('workflows.settings.retentionHint') },
   ];
   return (
     <Stack component="form" noValidate onSubmit={handleSubmit(onSubmit)} spacing={2} sx={{ maxWidth: 820 }} data-testid="workflow-general-form">
@@ -29,11 +29,11 @@ export default function GeneralForm({ settings, busy, onSubmit }: Readonly<Gener
       <Grid container spacing={2}>
         {numbers.map((field) => (
           <Grid key={field.name} size={{ xs: 12, sm: 6 }}>
-            <RhfTextField control={control} name={field.name} type="number" label={field.label} />
+            <RhfTextField control={control} name={field.name} type="number" label={field.label} hint={field.hint} />
           </Grid>
         ))}
       </Grid>
-      <RhfSwitch control={control} name="notify_approvals_email" label={t('workflows.settings.emailApprovals')} />
+      <RhfSwitch control={control} name="notify_approvals_email" label={t('workflows.settings.emailApprovals')} hint={t('workflows.settings.emailApprovalsHint')} />
       <DuncitButton type="submit" variant="contained" disabled={busy || !formState.isDirty} sx={{ alignSelf: 'flex-start' }}>
         {t('workflows.common.save')}
       </DuncitButton>

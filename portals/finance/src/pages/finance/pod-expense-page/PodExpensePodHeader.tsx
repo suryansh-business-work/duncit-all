@@ -23,7 +23,7 @@ export default function PodExpensePodHeader({ pod, currency, onClose }: Readonly
   });
 
   return (
-    <Stack spacing={1.25} sx={{ mb: 2 }}>
+    <Stack spacing={1.5} sx={{ mb: 2 }}>
       <Stack direction="row" spacing={1} sx={{
         alignItems: "flex-start"
       }}>

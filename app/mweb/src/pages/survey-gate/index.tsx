@@ -21,12 +21,14 @@ import SurveyStepper, { type SurveyAnswerInput, type SurveyAnswerState } from '.
 import SubmittedSummary from './SubmittedSummary';
 import MeetingForm, { type MeetingInput } from './MeetingForm';
 import GateHeader from './GateHeader';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import GateThanks from './GateThanks';
 import SocialHandlesSection from './SocialHandlesSection';
 import { getGateDraft, setGateDraft, clearGateDraft } from './draft';
 import { formatDateTime } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useScrollTopOnChange } from '../../app/pageScroll';
+import PinnedActionPage from '../../components/PinnedActionPage';
 
 /**
  * Gate before "Register a Venue" / "Become a Host" / "List your product": pick
@@ -154,44 +156,44 @@ export default function SurveyGatePage() {
 
   const heading = gateHeading(step, kind, survey, t);
 
-  const slotLabel = bookedSlot
-    ? formatDateTime(bookedSlot)
-    : '';
+  const slotLabel = bookedSlot ? formatDateTime(bookedSlot) : '';
 
   return (
-    <Box data-testid="survey-gate-page" sx={{ maxWidth: 680, mx: 'auto', px: 2, pt: 1.5, pb: { xs: 10, sm: 8 } }}>
-      <GateHeader title={heading} onBack={goBackStep} />
-      {step === 'intro' && (
-        <IntroStep html={introFieldFor(kind, introData?.onboardingIntro)} onContinue={() => setStep('category')} />
-      )}
-      {step === 'category' && (
-        <CategoryStep
-          submitting={resolving}
-          onContinue={onCategory}
-          initialScope={scope ?? undefined}
-        />
-      )}
-      {step === 'survey' && survey && (
-        <>
-          <CategorySummaryBanner labels={labels} onChange={() => setStep('category')} />
-          <SurveyStepper
-            survey={survey}
-            submitting={submittingSurvey}
-            onSubmit={onSurvey}
-            answers={surveyAnswers}
-            setAnswers={setSurveyAnswers}
+    <PinnedActionPage>
+      <Box data-testid="survey-gate-page" sx={{ maxWidth: 680, mx: 'auto', pb: { xs: 10, sm: 8 }, ...RISE_CHILDREN_SX }}>
+        <GateHeader title={heading} onBack={goBackStep} />
+        {step === 'intro' && (
+          <IntroStep html={introFieldFor(kind, introData?.onboardingIntro)} onContinue={() => setStep('category')} />
+        )}
+        {step === 'category' && (
+          <CategoryStep
+            submitting={resolving}
+            onContinue={onCategory}
+            initialScope={scope ?? undefined}
           />
-        </>
-      )}
-      {step === 'meeting' && (
-        <>
-          <CategorySummaryBanner labels={labels} onChange={() => setStep('category')} />
-          {survey && <SubmittedSummary survey={survey} answers={submittedAnswers} />}
-          <MeetingForm kind={kind} submitting={requesting} error={meetingError} onSubmit={onMeeting} />
-        </>
-      )}
-      {step === 'thanks' && <GateThanks slotLabel={slotLabel} />}
-      {step !== 'thanks' && <SocialHandlesSection handles={introData?.onboardingIntro.social_handles} brandLinks={introData?.brandSocialLinks} />}
-    </Box>
+        )}
+        {step === 'survey' && survey && (
+          <>
+            <CategorySummaryBanner labels={labels} onChange={() => setStep('category')} />
+            <SurveyStepper
+              survey={survey}
+              submitting={submittingSurvey}
+              onSubmit={onSurvey}
+              answers={surveyAnswers}
+              setAnswers={setSurveyAnswers}
+            />
+          </>
+        )}
+        {step === 'meeting' && (
+          <>
+            <CategorySummaryBanner labels={labels} onChange={() => setStep('category')} />
+            {survey && <SubmittedSummary survey={survey} answers={submittedAnswers} />}
+            <MeetingForm kind={kind} submitting={requesting} error={meetingError} onSubmit={onMeeting} onBack={goBackStep} />
+          </>
+        )}
+        {step === 'thanks' && <GateThanks slotLabel={slotLabel} />}
+        {step !== 'thanks' && <SocialHandlesSection handles={introData?.onboardingIntro.social_handles} brandLinks={introData?.brandSocialLinks} />}
+      </Box>
+    </PinnedActionPage>
   );
 }

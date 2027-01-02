@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useMutation } from '@apollo/client/react';
 import Alert from '@mui/material/Alert';
 import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 import Stack from '@mui/material/Stack';
@@ -19,6 +18,7 @@ import {
 } from '@duncit/utils';
 import { HOST_ASSIGN_AUTO_POD } from '../queries';
 import { enrolmentFailure } from '../failure-message';
+import { ClaimActions } from '../ClaimActions';
 import { BLANK_HOST_MEETING, HostMeetingFields, hostMeetingInput } from './HostMeetingFields';
 import { HostEarningsFields } from './HostEarningsFields';
 import { useHostProjection } from './useHostProjection';
@@ -31,15 +31,13 @@ export interface HostClaimDialogProps {
   onAssigned: () => void;
   formatWhen: (iso: string) => string;
   formatMoney: (amount: number) => string;
-  /**
-   * The city selected at the top of the host's page ('' when none). A virtual
-   * offer nobody has enrolled in yet takes its city from the host, so without
-   * one the button stays off and the dialog says why; a pinned offer already
-   * has its city and this is only checked against it.
-   */
+  /** The city at the top of the host's page ('' when none). A virtual offer
+   * nobody has enrolled in takes its city from the host: without one the button
+   * stays off and says why. A pinned offer is only checked against it. */
   locationId: string;
-  /** Display name of that city, for the "will be set to" line. */
-  locationLabel?: string;
+  locationLabel?: string; // that city's name, for the "will be set to" line
+  /** mWeb's look: the two answers stacked across the width. */
+  stacked?: boolean;
 }
 
 /** The offer being taken: its title, the city it is pinned to and the venue's slot. */
@@ -102,6 +100,7 @@ export function HostClaimDialog({
   formatMoney,
   locationId,
   locationLabel,
+  stacked = false,
 }: Readonly<HostClaimDialogProps>) {
   const [failure, setFailure] = useState<string | null>(null);
   const [meeting, setMeeting] = useState<AutoPodHostMeeting>(BLANK_HOST_MEETING);
@@ -178,8 +177,12 @@ export function HostClaimDialog({
           />
         </Stack>
       </DialogContent>
-      <DialogActions>
-        <DuncitButton onClick={handleClose} data-testid="auto-pod-host-claim-dismiss">{labels.dismiss}</DuncitButton>
+      <ClaimActions
+        stacked={stacked}
+        dismissLabel={labels.dismiss}
+        dismissTestId="auto-pod-host-claim-dismiss"
+        onDismiss={handleClose}
+      >
         <DuncitButton
           variant="contained"
           onClick={handleAssign}
@@ -189,7 +192,7 @@ export function HostClaimDialog({
         >
           {labels.assignMyselfCta}
         </DuncitButton>
-      </DialogActions>
+      </ClaimActions>
     </Dialog>
   );
 }

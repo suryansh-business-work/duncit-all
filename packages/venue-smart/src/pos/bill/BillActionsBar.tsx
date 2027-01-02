@@ -12,6 +12,7 @@ import PrintIcon from '@mui/icons-material/Print';
 import { DuncitButton } from '@duncit/buttons';
 import { ActionsMenu, type ActionsMenuItem } from '@duncit/ui';
 import { VENUE_SMART_FLAGS, type VenueSmartFlagKey } from '@duncit/utils';
+import { onPhone } from '../../common/phone';
 import type { BillActions } from '../desk/useBillActions';
 import type { PosOrder } from '../pos.types';
 import { useVenueSmartCopy } from '../shared/copy';
@@ -56,20 +57,20 @@ export default function BillActionsBar({ venueId, order, symbol, actions, isOn, 
 
   return (
     <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', alignItems: 'center', rowGap: 1 }} data-testid="pos-bill-actions">
-      <DuncitButton variant="contained" startIcon={<PaymentsIcon />} disabled={busy || order.due_paise === 0} onClick={onPay} data-testid="pos-pay">
+      <DuncitButton variant="contained" startIcon={<PaymentsIcon />} disabled={busy || order.due_paise === 0} onClick={onPay} sx={onPhone({ width: '100%', minHeight: 56 })} data-testid="pos-pay">
         {t('venueSmartWebPos.bill.pay')}
       </DuncitButton>
       {unsent ? (
-        <DuncitButton variant="outlined" startIcon={<SendIcon />} disabled={busy} onClick={() => actions.sendKot(order)} data-testid="pos-send-kot">
+        <DuncitButton variant="outlined" startIcon={<SendIcon />} disabled={busy} onClick={() => actions.sendKot(order)} sx={onPhone({ flex: 1 })} data-testid="pos-send-kot">
           {t('venueSmartWebPos.bill.sendKot')}
         </DuncitButton>
       ) : null}
       {order.status === 'HELD' ? (
-        <DuncitButton startIcon={<PlayArrowIcon />} disabled={busy} onClick={() => actions.resume(order)} data-testid="pos-resume">
+        <DuncitButton startIcon={<PlayArrowIcon />} disabled={busy} onClick={() => actions.resume(order)} sx={onPhone({ flex: 1 })} data-testid="pos-resume">
           {t('venueSmartWebPos.bill.resume')}
         </DuncitButton>
       ) : (
-        <DuncitButton startIcon={<PauseIcon />} disabled={busy} onClick={() => actions.hold(order)} data-testid="pos-hold">
+        <DuncitButton startIcon={<PauseIcon />} disabled={busy} onClick={() => actions.hold(order)} sx={onPhone({ flex: 1 })} data-testid="pos-hold">
           {t('venueSmartWebPos.bill.hold')}
         </DuncitButton>
       )}

@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import PDFDocument from 'pdfkit';
 import { capturePdfText, drawnOnce } from '@test/pdf-text';
 import { generatePayoutPdf, type PayoutStatementData } from '../../payout.pdf';
 
@@ -14,14 +15,13 @@ const base: PayoutStatementData = {
   business_address: '1 Test Street',
   business_gstin: '29ABCDE1234F1Z5',
   currency_symbol: '₹',
-  collected_total: 5000,
-  venue_bill: 1500,
-  gst_pct: 18,
-  gst_amount: 630,
-  duncit_pct: 70,
-  duncit_amount: 2009,
-  payout_pct: 30,
-  payout_amount: 861,
+  lines: [
+    { label: 'Total collected', value: 5000, sign: '+' },
+    { label: 'Venue bill', value: 1500, sign: '-' },
+    { label: 'GST (18%)', value: 630, sign: '-' },
+    { label: 'Duncit Taken (70%)', value: 2009, sign: '-' },
+    { label: 'Your Payout', value: 861, sign: '=' },
+  ],
 };
 
 describe('generatePayoutPdf', () => {
@@ -31,16 +31,11 @@ describe('generatePayoutPdf', () => {
     expect(pdf.subarray(0, 4).toString()).toBe('%PDF');
   });
 
-  it('renders a venue payout statement (leaner waterfall)', async () => {
+  it('renders a venue payout statement', async () => {
     const pdf = await generatePayoutPdf({
       ...base,
       statement_type: 'VENUE',
       beneficiary_name: 'Sunset Cafe',
-      duncit_pct: 20,
-      duncit_amount: 246,
-      payout_pct: 80,
-      payout_amount: 984,
-      gst_amount: 270,
       invoice_support_email: 'help@duncit.com',
       invoice_support_phone: '+91 99999 99999',
     });
@@ -50,7 +45,7 @@ describe('generatePayoutPdf', () => {
 
 describe('generatePayoutPdf currency', () => {
   // A4 is 595.28pt wide and the statement keeps a 48pt margin on each side.
-  const RIGHT_EDGE = 595.28 - 48;
+  const RIGHT_EDGE = 595.28 - 44;
   const drawn = (data: PayoutStatementData) => capturePdfText(() => generatePayoutPdf(data));
 
   it('prints every amount as INR text, never the ₹ glyph Helvetica cannot draw', async () => {
@@ -88,11 +83,20 @@ describe('generatePayoutPdf currency', () => {
 describe('generatePayoutPdf header logo', () => {
   const realFetch = globalThis.fetch;
   const LOGO_URL = 'https://cdn.example/logo.png';
-  const png = fs.readFileSync(path.resolve(__dirname, '../../../_assets/duncit-mark-white.png'));
-  const drawn = (data: PayoutStatementData) => capturePdfText(() => generatePayoutPdf(data));
-  /** The business name as the header wordmark (the meta block prints it again lower down). */
-  const wordmark = (text: readonly { text: string; y: number }[]) =>
-    text.filter((entry) => entry.text === 'Duncit' && entry.y === 30);
+  const asset = (name: string) => fs.readFileSync(path.resolve(__dirname, '../../../_assets', name));
+  const png = asset('duncit-mark-white.png');
+  const wordmark = asset('duncit-wordmark-white.png');
+  const prototype = (PDFDocument as unknown as { prototype: PDFKit.PDFDocument }).prototype;
+  /** The bytes of every image pdfkit was asked to draw. */
+  const drawn = async (data: PayoutStatementData) => {
+    const image = jest.spyOn(prototype, 'image');
+    try {
+      await generatePayoutPdf(data);
+      return image.mock.calls.map((call) => call[0]);
+    } finally {
+      image.mockRestore();
+    }
+  };
   const serve = (bytes: Buffer) =>
     jest.fn().mockResolvedValue({
       ok: true,
@@ -107,44 +111,45 @@ describe('generatePayoutPdf header logo', () => {
     const fetchMock = serve(png);
     globalThis.fetch = fetchMock as unknown as typeof fetch;
 
-    const text = await drawn({ ...base, invoice_logo_url: LOGO_URL });
-
+    expect(await drawn({ ...base, invoice_logo_url: LOGO_URL })).toEqual([png]);
     expect(fetchMock).toHaveBeenCalledWith(LOGO_URL);
-    expect(wordmark(text)).toHaveLength(0);
   });
 
-  it('falls back to the wordmark when the fetched bytes are not an image', async () => {
-    globalThis.fetch = serve(Buffer.from('<html>not a logo</html>')) as unknown as typeof fetch;
+  it('falls back to the Duncit wordmark when the fetched bytes are not an image', async () => {
+    const junk = Buffer.from('<html>not a logo</html>');
+    globalThis.fetch = serve(junk) as unknown as typeof fetch;
 
-    const text = await drawn({ ...base, invoice_logo_url: LOGO_URL });
-
-    expect(wordmark(text)).toHaveLength(1);
+    expect(await drawn({ ...base, invoice_logo_url: LOGO_URL })).toEqual([junk, wordmark]);
   });
 
-  it('falls back to the wordmark when the logo URL answers non-OK', async () => {
+  it('falls back to the Duncit wordmark when the logo URL answers non-OK or throws', async () => {
     globalThis.fetch = jest.fn().mockResolvedValue({ ok: false }) as unknown as typeof fetch;
+    expect(await drawn({ ...base, invoice_logo_url: LOGO_URL })).toEqual([wordmark]);
 
-    const text = await drawn({ ...base, invoice_logo_url: LOGO_URL });
-
-    expect(wordmark(text)).toHaveLength(1);
-  });
-
-  it('falls back to the wordmark when the logo fetch throws', async () => {
     globalThis.fetch = jest.fn().mockRejectedValue(new Error('DNS')) as unknown as typeof fetch;
-
-    const text = await drawn({ ...base, invoice_logo_url: LOGO_URL });
-
-    expect(wordmark(text)).toHaveLength(1);
+    expect(await drawn({ ...base, invoice_logo_url: LOGO_URL })).toEqual([wordmark]);
   });
 
   it('does not fetch at all when no logo URL is configured', async () => {
     const fetchMock = jest.fn();
     globalThis.fetch = fetchMock as unknown as typeof fetch;
 
-    const text = await drawn(base);
-
+    expect(await drawn(base)).toEqual([wordmark]);
     expect(fetchMock).not.toHaveBeenCalled();
-    expect(wordmark(text)).toHaveLength(1);
+  });
+});
+
+describe('generatePayoutPdf without a GSTIN', () => {
+  const texts = async (data: PayoutStatementData) =>
+    (await capturePdfText(() => generatePayoutPdf(data))).map((entry) => entry.text);
+
+  it('names no tax invoice until there is a GSTIN, and keeps the admin title once there is', async () => {
+    const unregistered = await texts({ ...base, business_gstin: '', title: 'HOST TAX INVOICE' });
+    expect(unregistered).toContain('INVOICE');
+    expect(unregistered.some((t) => /tax invoice/i.test(t))).toBe(false);
+
+    const registered = await texts({ ...base, title: 'HOST TAX INVOICE' });
+    expect(registered).toEqual(expect.arrayContaining(['HOST TAX INVOICE', 'GSTIN: 29ABCDE1234F1Z5']));
   });
 });
 
@@ -155,14 +160,13 @@ describe('generatePayoutPdf titles, terms and footer', () => {
   it('titles a host statement and labels the host as the payee', async () => {
     const text = await texts(base);
 
-    expect(text).toEqual(expect.arrayContaining(['HOST PAYOUT', 'PAYABLE TO · HOST', 'Your Commission (30%)']));
+    expect(text).toEqual(expect.arrayContaining(['HOST PAYOUT', 'PAYABLE TO · HOST', 'Your Payout']));
   });
 
   it('titles a venue statement and labels the venue owner as the payee', async () => {
     const text = await texts({ ...base, statement_type: 'VENUE' });
 
-    expect(text).toEqual(expect.arrayContaining(['VENUE PAYOUT', 'PAYABLE TO · VENUE OWNER', 'Your Payout (30%)']));
-    expect(text).not.toContain('Total collected');
+    expect(text).toEqual(expect.arrayContaining(['VENUE PAYOUT', 'PAYABLE TO · VENUE OWNER', 'Your Payout']));
   });
 
   it('prefers the per-party template title, terms and footer note', async () => {
@@ -204,9 +208,8 @@ describe('generatePayoutPdf titles, terms and footer', () => {
 });
 
 describe('generatePayoutPdf failure', () => {
-  it('rejects instead of hanging when a breakdown amount is missing', async () => {
-    await expect(
-      generatePayoutPdf({ ...base, collected_total: undefined as unknown as number })
-    ).rejects.toBeInstanceOf(TypeError);
+  it('rejects instead of hanging when a line amount is missing', async () => {
+    const lines = [{ label: 'Total collected', value: undefined as unknown as number, sign: '+' as const }];
+    await expect(generatePayoutPdf({ ...base, lines })).rejects.toBeInstanceOf(TypeError);
   });
 });

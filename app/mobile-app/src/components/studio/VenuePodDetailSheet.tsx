@@ -95,7 +95,7 @@ export function VenuePodDetailSheet({ pod, currencySymbol, onClose }: Readonly<P
       footer={footer}
     >
       {pod ? (
-        <YStack gap={6}>
+        <YStack gap={8}>
           <DetailRow label={t('mweb.venuePods.venue')} value={pod.owner_name} />
           <DetailRow
             label={t('mweb.venuePods.hosts')}
@@ -127,7 +127,7 @@ export function VenuePodDetailSheet({ pod, currencySymbol, onClose }: Readonly<P
             </Text>
           ) : null}
           {profiles.map((person) => (
-            <XStack key={person.user_id} alignItems="center" gap={10} paddingVertical={4}>
+            <XStack key={person.user_id} alignItems="center" gap={8} paddingVertical={4}>
               <AttendeeAvatar
                 uri={person.profile_photo ?? ''}
                 name={person.full_name ?? ''}
@@ -138,7 +138,7 @@ export function VenuePodDetailSheet({ pod, currencySymbol, onClose }: Readonly<P
               </Text>
             </XStack>
           ))}
-          <YStack paddingTop={10}>
+          <YStack paddingTop={8}>
             <AskClubAdminHelp
               podId={pod.id}
               side={PodHelpSide.Venue}

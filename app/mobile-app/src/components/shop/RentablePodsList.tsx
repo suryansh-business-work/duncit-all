@@ -3,8 +3,10 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { ResultOf } from '@graphql-typed-document-node/core';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { rentalMoney } from '@duncit/utils';
 
+import { RiseStack } from '@/animations/RiseStack';
 import { EmptyState } from '@/components/EmptyState';
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -35,7 +37,7 @@ export function RentablePodsList() {
 
   if (failed && !pods) {
     return (
-      <YStack padding={24}>
+      <YStack padding={24} paddingHorizontal={spacing.screen}>
         <LoadErrorNotice
           testID="shop-rent-error"
           message={t('venueRentals.guest.loadError')}
@@ -59,7 +61,7 @@ export function RentablePodsList() {
       <EmptyState testID="shop-rent-empty" icon="handshake" title={t('venueRentals.guest.none')} />
     );
   return (
-    <YStack gap={10} paddingHorizontal={16} testID="shop-rent-list">
+    <RiseStack gap={8} paddingHorizontal={spacing.screen} testID="shop-rent-list">
       {pods.map((pod) => (
         <SurfaceCard
           key={pod.id}
@@ -91,6 +93,6 @@ export function RentablePodsList() {
           </ProductRowShell>
         </SurfaceCard>
       ))}
-    </YStack>
+    </RiseStack>
   );
 }

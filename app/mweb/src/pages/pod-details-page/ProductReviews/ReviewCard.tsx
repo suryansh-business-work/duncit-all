@@ -1,6 +1,7 @@
 import { Avatar, Box, Rating, Stack, Typography } from '@mui/material';
 import ThumbUpOffAltIcon from '@mui/icons-material/ThumbUpOffAlt';
 import ThumbDownOffAltIcon from '@mui/icons-material/ThumbDownOffAlt';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitIconButton } from '@duncit/buttons';
 import { ScrollRail } from '@duncit/ui';
 import { useTranslation } from '../../../i18n/useTranslation';
@@ -15,7 +16,7 @@ interface ReviewCardProps {
 export default function ReviewCard({ r, vote }: Readonly<ReviewCardProps>) {
   const { t } = useTranslation();
   return (
-    <Box data-testid={`review-card-${r.id}`} sx={{ borderTop: 1, borderColor: 'divider', pt: 1.25 }}>
+    <Box data-testid={`review-card-${r.id}`} sx={{ borderTop: 1, borderColor: 'divider', pt: 1 }}>
       <Stack direction="row" spacing={1} sx={{
         alignItems: "center"
       }}>
@@ -45,13 +46,13 @@ export default function ReviewCard({ r, vote }: Readonly<ReviewCardProps>) {
               component="img"
               src={url}
               alt={t('mweb.podDetails.review')}
-              sx={{ width: 64, height: 64, borderRadius: 1, objectFit: 'cover' }}
+              sx={{ width: 64, height: 64, borderRadius: `${radii.xs}px`, objectFit: 'cover' }}
             />
           ))}
         </ScrollRail>
       )}
       {r.seller_reply && (
-        <Box sx={{ mt: 0.75, ml: 2, p: 1, bgcolor: 'action.hover', borderRadius: '16px' }}>
+        <Box sx={{ mt: 1, ml: 2, p: 1, bgcolor: 'action.hover', borderRadius: '16px' }}>
           <Typography
             variant="caption"
             sx={{

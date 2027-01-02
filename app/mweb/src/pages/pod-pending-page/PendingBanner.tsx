@@ -2,6 +2,9 @@ import type { ReactElement } from 'react';
 import { Box, Stack, Typography } from '@mui/material';
 import CancelIcon from '@mui/icons-material/Cancel';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import SwapHorizIcon from '@mui/icons-material/SwapHoriz';
+import TimerOffIcon from '@mui/icons-material/TimerOff';
+import type { HostVenueRequestKind } from '@duncit/utils';
 import { SURFACE_SX } from '../../theme';
 import { useTranslation } from '../../i18n/useTranslation';
 import { pendingBannerState, type ApprovalTone, type PendingBannerIcon } from './podPending';
@@ -11,6 +14,8 @@ const ICON = { fontSize: 24 } as const;
 const BANNER_ICONS: Record<PendingBannerIcon, ReactElement> = {
   'check-circle': <CheckCircleIcon sx={ICON} />,
   cancel: <CancelIcon sx={ICON} />,
+  swap: <SwapHorizIcon sx={ICON} />,
+  'timer-off': <TimerOffIcon sx={ICON} />,
 };
 
 const TONE_COLORS: Record<ApprovalTone, string> = {
@@ -21,10 +26,11 @@ const TONE_COLORS: Record<ApprovalTone, string> = {
 
 /** Top card of the waiting page — the venue decision's tick on a soft disc
  * (amber pending, green approved, red declined) beside the matching heading and
- * its one line. Native twin (rule 27). */
-export default function PendingBanner({ status }: Readonly<{ status: string }>) {
+ * its one line. `update` words a counter or an auto-cancel apart from those.
+ * Native twin (rule 27). */
+export default function PendingBanner({ status, update }: Readonly<{ status: string; update?: HostVenueRequestKind }>) {
   const { t } = useTranslation();
-  const banner = pendingBannerState(status, t);
+  const banner = pendingBannerState(status, t, update);
 
   return (
     <Stack

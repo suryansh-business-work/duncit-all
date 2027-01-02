@@ -41,9 +41,9 @@ describe('shop-page queries module', () => {
       'PRICE_DESC',
     ]);
     expect(SHOP_SORT_OPTIONS.map((o) => o.labelKey)).toEqual([
-      'mweb.shop.sortName',
-      'mweb.shop.sortPriceAsc',
-      'mweb.shop.sortPriceDesc',
+      'mweb.shop.sortNameAz',
+      'mweb.shop.sortLowHigh',
+      'mweb.shop.sortHighLow',
     ]);
   });
 

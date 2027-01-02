@@ -23,7 +23,7 @@ export function CheckoutRequirementsCard({
   return (
     <YStack
       testID="checkout-requirements"
-      gap={6}
+      gap={8}
       padding={16}
       borderRadius={24}
       borderWidth={1}

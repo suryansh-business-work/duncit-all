@@ -14,10 +14,10 @@ export default function ProfileStat({
 }: Readonly<{ label: string; value: number; onClick?: () => void; testId: string }>) {
   const content = (
     <>
-      <Typography component="span" sx={{ display: 'block', fontSize: 18, fontWeight: 700, lineHeight: 1.3 }}>
+      <Typography component="span" sx={{ display: 'block', fontSize: 18, fontWeight: 700, lineHeight: '20px' }}>
         {compact(value)}
       </Typography>
-      <Typography component="span" sx={{ display: 'block', fontSize: 12, color: 'text.secondary' }} noWrap>
+      <Typography component="span" sx={{ display: 'block', fontSize: 12, lineHeight: '20px', color: 'text.secondary' }} noWrap>
         {label}
       </Typography>
     </>

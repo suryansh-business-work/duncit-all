@@ -55,7 +55,7 @@ export function FreeArrangementFields<T extends FieldValues>({
 
   return (
     <YStack gap={12} testID={`${testIDPrefix}-free-arrangement`}>
-      <YStack gap={6}>
+      <YStack gap={8}>
         <YStack role="status" aria-live="polite">
           <NoticeCard
             tone="note"

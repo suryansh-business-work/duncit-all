@@ -7,7 +7,11 @@ import {
   SubmitVenueStep3Document,
   UpdateApprovedVenueDocument,
 } from '@/graphql/venue-registration';
-import type { UpdateApprovedVenueInput, VenueStep3Input } from '@/generated/graphql/graphql';
+import type {
+  UpdateApprovedVenueInput,
+  VenueStep2Input,
+  VenueStep3Input,
+} from '@/generated/graphql/graphql';
 import { graphqlRequest } from '@/services/graphql.client';
 
 const AUTH = { auth: true } as const;
@@ -22,7 +26,7 @@ export const registrationApi: VenueRegistrationApi = {
   saveDetails: async (input, venue_id) =>
     (await graphqlRequest(SubmitVenueStep1Document, { input, venue_id }, AUTH)).submitVenueStep1.id,
   saveDocuments: (input, venue_id) =>
-    graphqlRequest(SubmitVenueStep2Document, { input, venue_id }, AUTH),
+    graphqlRequest(SubmitVenueStep2Document, { input: input as VenueStep2Input, venue_id }, AUTH),
   saveOwner: (input, venue_id) =>
     graphqlRequest(SubmitVenueStep3Document, { input: input as VenueStep3Input, venue_id }, AUTH),
   submit: async (venue_id) =>

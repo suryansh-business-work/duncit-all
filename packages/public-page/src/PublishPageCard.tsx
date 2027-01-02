@@ -13,7 +13,9 @@ import PublicRounded from '@mui/icons-material/PublicRounded';
 import { useTranslation } from '@duncit/app-settings';
 import { DuncitButton } from '@duncit/buttons';
 import { publicPageErrorKey, type PublicPageKind } from '@duncit/utils';
+import { useHeldValue } from '@duncit/ui';
 import { PublishedLinkPanel } from './PublishedLinkPanel';
+import { PublishedLinkRows } from './PublishedLinkRows';
 import { PublicPageStatsPanel } from './PublicPageStatsPanel';
 import { PageTrackingRow } from './PageTrackingRow';
 import { CardHeading } from './CardHeading';
@@ -33,7 +35,12 @@ export interface PublishPageCardProps {
  * the tracked link, its QR, the A4 poster, a venue's table label and the
  * page's numbers live here.
  */
-export function PublishPageCard({ kind, refId, title }: Readonly<PublishPageCardProps>) {
+export function PublishPageCard(props: Readonly<PublishPageCardProps>) {
+  // Remounted per owner, so figures held over from one page never show on another.
+  return <PublishPageCardBody key={`${props.kind}:${props.refId ?? ''}`} {...props} />;
+}
+
+function PublishPageCardBody({ kind, refId, title }: Readonly<PublishPageCardProps>) {
   const { t } = useTranslation();
   const page = usePublicPage(kind, refId);
   const theme = useTheme();
@@ -45,7 +52,9 @@ export function PublishPageCard({ kind, refId, title }: Readonly<PublishPageCard
     title,
     offersFood: page.insights?.offers_food === true,
   });
+  const notice = useHeldValue(actions.notice);
   const link = page.insights?.link ?? null;
+  const downloadTableLabel = kind === 'VENUE' ? actions.downloadTableLabel : undefined;
 
   const body = () => {
     if (page.loading)
@@ -104,15 +113,8 @@ export function PublishPageCard({ kind, refId, title }: Readonly<PublishPageCard
           onDownloadQr={() => actions.downloadQr(link)}
           onDownloadPoster={actions.downloadPoster}
           tableLabelLoading={actions.tableLabelLoading}
-          onDownloadTableLabel={kind === 'VENUE' ? actions.downloadTableLabel : undefined}
+          onDownloadTableLabel={downloadTableLabel}
           onShare={canShare ? () => actions.shareLink(link) : undefined}
-          extraRows={
-            <PageTrackingRow
-              insights={page.insights}
-              days={page.days}
-              onDaysChange={page.setDays}
-            />
-          }
         />
         {!phone && (
           <PublicPageStatsPanel
@@ -125,14 +127,41 @@ export function PublishPageCard({ kind, refId, title }: Readonly<PublishPageCard
     );
   };
 
+  // A phone keeps the downloads and the numbers in a card of their own.
+  const rows = () => {
+    if (!phone || page.loading || page.error || !page.insights?.published || !link) return null;
+    return (
+      <Card variant="outlined">
+        <CardContent>
+          <PublishedLinkRows
+            posterLoading={actions.posterLoading}
+            onDownloadQr={() => actions.downloadQr(link)}
+            onDownloadPoster={actions.downloadPoster}
+            tableLabelLoading={actions.tableLabelLoading}
+            onDownloadTableLabel={downloadTableLabel}
+          >
+            <PageTrackingRow
+              insights={page.insights}
+              days={page.days}
+              onDaysChange={page.setDays}
+            />
+          </PublishedLinkRows>
+        </CardContent>
+      </Card>
+    );
+  };
+
   return (
-    <Card variant="outlined" data-testid="public-page-card">
-      <CardContent>
-        <Stack spacing={2}>
-          <CardHeading kind={kind} published={Boolean(page.insights?.published)} />
-          {body()}
-        </Stack>
-      </CardContent>
+    <Stack spacing={2}>
+      <Card variant="outlined" data-testid="public-page-card">
+        <CardContent>
+          <Stack spacing={2}>
+            <CardHeading kind={kind} published={Boolean(page.insights?.published)} />
+            {body()}
+          </Stack>
+        </CardContent>
+      </Card>
+      {rows()}
       <Snackbar
         open={Boolean(actions.notice)}
         autoHideDuration={4000}
@@ -140,13 +169,13 @@ export function PublishPageCard({ kind, refId, title }: Readonly<PublishPageCard
         anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
       >
         <Alert
-          severity={actions.notice?.severity ?? 'success'}
+          severity={notice?.severity ?? 'success'}
           onClose={actions.clearNotice}
           variant="filled"
         >
-          {actions.notice?.message}
+          {notice?.message}
         </Alert>
       </Snackbar>
-    </Card>
+    </Stack>
   );
 }

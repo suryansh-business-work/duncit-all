@@ -11,6 +11,8 @@ import LicenceDocumentField from './LicenceDocumentField';
 interface Props<T extends FieldValues, TOut> extends FoodControlProps<T, TOut> {
   upload: FoodPhotoUpload;
   idPrefix: string;
+  /** Off where a section row above already names the block. */
+  titled?: boolean;
 }
 
 const FSSAI_LENGTH = 14;
@@ -22,7 +24,7 @@ const licencePath = <T extends FieldValues>(field: keyof VenueFoodLicences) => `
  * on food invoices) and the optional liquor licence, each with an optional
  * uploaded document that only the owner and Duncit see.
  */
-export default function FoodLicenceFields<T extends FieldValues, TOut = T>({ control, upload, idPrefix }: Readonly<Props<T, TOut>>) {
+export default function FoodLicenceFields<T extends FieldValues, TOut = T>({ control, upload, idPrefix, titled = true }: Readonly<Props<T, TOut>>) {
   const { t } = useTranslation();
   const documents = [
     { field: 'fssai_document_url', name: t('venueFoodOwner.licences.fssaiDocument') },
@@ -32,9 +34,11 @@ export default function FoodLicenceFields<T extends FieldValues, TOut = T>({ con
   return (
     <Stack spacing={1.5} data-testid={`${idPrefix}-food-licences`}>
       <Stack spacing={0.5}>
-        <Typography variant="subtitle2" component="h3" sx={{ fontWeight: 800 }}>
-          {t('venueFoodOwner.licences.title')}
-        </Typography>
+        {titled && (
+          <Typography variant="subtitle2" component="h3" sx={{ fontWeight: 800 }}>
+            {t('venueFoodOwner.licences.title')}
+          </Typography>
+        )}
         <Typography variant="caption" sx={{ color: 'text.secondary' }}>
           {t('venueFoodOwner.licences.intro')}
         </Typography>

@@ -30,6 +30,7 @@ export function BrandPickerChips({ brands, value, onChange, testID }: Readonly<P
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
         <XStack gap={8}>
           <ChoiceChip
+            solid
             testID={`${testID}-all`}
             label={t('partners.brandPicker.all')}
             active={value === ALL_BRANDS}
@@ -37,6 +38,7 @@ export function BrandPickerChips({ brands, value, onChange, testID }: Readonly<P
           />
           {brands.map((brand) => (
             <ChoiceChip
+              solid
               key={brand.id}
               testID={`${testID}-${brand.id}`}
               label={brand.brand_name}

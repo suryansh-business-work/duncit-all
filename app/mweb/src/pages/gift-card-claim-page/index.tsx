@@ -6,6 +6,7 @@ import { PUBLIC_FINANCE } from '../checkout-page/queries';
 import { useTranslation } from '../../i18n/useTranslation';
 import GiftCardRedeemView from '../gift-cards-page/GiftCardRedeemView';
 import { GIFT_CARD_BY_CODE, type GiftCard } from '../gift-cards-page/queries';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 /**
  * The shared gift card link (/gift-card/CODE) — shows the card, who sent it
@@ -28,7 +29,7 @@ export default function GiftCardClaimPage() {
   const card = data?.giftCardByCode ?? null;
 
   return (
-    <Stack data-testid="gift-card-claim-screen" spacing={2} sx={{ maxWidth: 560, mx: 'auto', width: '100%', py: 0.5 }}>
+    <Stack data-testid="gift-card-claim-screen" spacing={2} sx={{ maxWidth: 560, mx: 'auto', width: '100%', py: 0.5, ...RISE_CHILDREN_SX }}>
       <PageHeader testId="gift-card-claim-header" title={t('mweb.giftCards.title')} />
       {loading && !card && (
         <Stack

@@ -12,6 +12,7 @@ import { useDetailNav } from '@/hooks/useDetailNav';
 import type { NearbyPod } from '@/hooks/useNearbyPods';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /** Wide enough for the rail-width pod card with room either side; the whole width on a phone. */
 const PANEL_MAX_WIDTH = 360;
@@ -73,6 +74,7 @@ export function NearbyPodPanel({ place, onClose }: Readonly<Props>) {
                   ) : null}
                 </YStack>
                 <XStack
+                  hitSlop={hitSlopFor(40)}
                   testID="nearby-panel-close"
                   role="button"
                   aria-label={t('discoverNearby.close')}

@@ -145,7 +145,7 @@ export function PodCompleteDialog({ pod, onClose, onCompleted }: Readonly<Props>
       showCloseButton={!busy}
       footer={footer}
     >
-      <YStack gap={12} paddingBottom={6}>
+      <YStack gap={12} paddingBottom={8}>
         <Text fontSize={12.5} color="$muted">
           {free ? t('mweb.hostShare.freeCompleteHint') : t('mweb.hostPodActions.completeHint')}
         </Text>

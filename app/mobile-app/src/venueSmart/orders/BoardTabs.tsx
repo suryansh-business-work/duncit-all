@@ -17,7 +17,7 @@ export function BoardTabs({ value, counts, onChange }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
     <XStack
-      gap={6}
+      gap={8}
       padding={4}
       borderRadius={999}
       backgroundColor="$soft"
@@ -39,16 +39,16 @@ export function BoardTabs({ value, counts, onChange }: Readonly<Props>) {
             pressStyle={PRESS_STYLE.control}
             flex={1}
             minHeight={48}
-            gap={6}
+            gap={8}
             alignItems="center"
             justifyContent="center"
             borderRadius={999}
-            backgroundColor={selected ? '$primary' : 'transparent'}
+            backgroundColor={selected ? '$surface' : 'transparent'}
           >
-            <Text fontSize={16} fontWeight="700" color={selected ? '$onPrimary' : '$color'}>
+            <Text fontSize={16} fontWeight="700" color="$color">
               {name}
             </Text>
-            <Text fontSize={16} fontWeight="700" color={selected ? '$onPrimary' : '$muted'}>
+            <Text fontSize={16} fontWeight="700" color={selected ? '$color' : '$muted'}>
               {counts[tab]}
             </Text>
           </XStack>

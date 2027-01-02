@@ -6,6 +6,7 @@ import SupportAgentIcon from '@mui/icons-material/SupportAgent';
 import SupportForm, { toContactInput, type SupportFormValues } from '../../forms/support';
 import { parseApiError } from '@duncit/utils';
 import { useTranslation } from '@duncit/shell';
+import { useHeldValue } from '@duncit/ui';
 
 const SUPPORT_PAGE = gql`
   query PartnerSupportPage {
@@ -24,6 +25,7 @@ export default function SupportPage() {
   const { data, loading: loadingAccount } = useQuery<any>(SUPPORT_PAGE, { fetchPolicy: 'cache-first' });
   const [submitSupport, { loading }] = useMutation<any>(SUBMIT_SUPPORT);
   const [message, setMessage] = useState<string | null>(null);
+  const shownMessage = useHeldValue(message);
   const [error, setError] = useState<string | null>(null);
   const me = data?.me;
   const name = me?.full_name || [me?.first_name, me?.last_name].filter(Boolean).join(' ');
@@ -42,9 +44,9 @@ export default function SupportPage() {
   };
 
   return (
-    <Stack spacing={2.25} sx={{ maxWidth: 920, mx: 'auto' }}>
-      <Box sx={{ p: 2.25, borderRadius: 2, color: '#fff', background: 'linear-gradient(145deg, #15111c 0%, #2a1926 55%, #111827 100%)' }}>
-        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.25} sx={{
+    <Stack spacing={2} sx={{ maxWidth: 920, mx: 'auto' }}>
+      <Box sx={{ p: 2, borderRadius: 2, color: '#fff', background: 'linear-gradient(145deg, #15111c 0%, #2a1926 55%, #111827 100%)' }}>
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{
           justifyContent: "space-between"
         }}>
           <Box>
@@ -52,7 +54,7 @@ export default function SupportPage() {
             <Typography variant="h4" component="h1" sx={{
               fontWeight: 950
             }}>{t('partners.supportPage.needHelp')}</Typography>
-            <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.72)', mt: 0.75 }}>{t('partners.supportPage.sendHostVenueProductPayoutOr')}</Typography>
+            <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.72)', mt: 1 }}>{t('partners.supportPage.sendHostVenueProductPayoutOr')}</Typography>
           </Box>
           <Chip icon={<SupportAgentIcon />} label={t('partners.supportPage.supportDesk')} sx={{ alignSelf: { xs: 'flex-start', sm: 'center' }, bgcolor: 'rgba(255,255,255,0.14)', color: '#fff', fontWeight: 900, '& .MuiChip-icon': { color: '#fff' } }} />
         </Stack>
@@ -75,7 +77,7 @@ export default function SupportPage() {
         </CardContent>
       </Card>
       <Snackbar open={!!message} autoHideDuration={5000} onClose={() => setMessage(null)}>
-        <Alert severity="success" onClose={() => setMessage(null)}>{message}</Alert>
+        <Alert severity="success" onClose={() => setMessage(null)}>{shownMessage}</Alert>
       </Snackbar>
     </Stack>
   );

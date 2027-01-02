@@ -90,14 +90,29 @@ describe('ClubPodsScreen', () => {
     expect(mockUsePods).toHaveBeenLastCalledWith('club-1', '', '');
   });
 
-  it('narrows by status through the shared filter', () => {
+  it('narrows by status through the sheet behind the status pill', () => {
     renderWithProviders(<ClubPodsScreen />);
+    expect(screen.queryByTestId('club-pods-status-DRAFT')).toBeNull();
+    expect(screen.getByTestId('club-pods-status')).toHaveTextContent(/Status: All statuses/);
+    fireEvent.press(screen.getByTestId('club-pods-status'));
+    expect(screen.getByTestId('club-pods-status-').props['aria-checked']).toBe(true);
     fireEvent.press(screen.getByTestId('club-pods-status-DRAFT'));
     expect(mockUsePods).toHaveBeenLastCalledWith('club-1', 'DRAFT', '');
+    expect(screen.queryByTestId('club-pods-status-DRAFT')).toBeNull();
+    expect(screen.getByTestId('club-pods-status')).toHaveTextContent(/Status: Draft/);
+  });
+
+  it('closes the status sheet without narrowing anything', () => {
+    renderWithProviders(<ClubPodsScreen />);
+    fireEvent.press(screen.getByTestId('club-pods-status'));
+    fireEvent.press(screen.getByTestId('club-pods-status-sheet-close'));
+    expect(screen.queryByTestId('club-pods-status-DRAFT')).toBeNull();
+    expect(mockUsePods).toHaveBeenLastCalledWith('club-1', '', '');
   });
 
   it('searches server-side with the trimmed text once typing pauses', async () => {
     renderWithProviders(<ClubPodsScreen />);
+    expect(screen.getByTestId('field-club-pods-search').props.placeholder).toBe('Search');
     fireEvent.changeText(screen.getByTestId('field-club-pods-search'), '  jam ');
     await waitFor(() => expect(mockUsePods).toHaveBeenLastCalledWith('club-1', '', 'jam'), {
       timeout: 3000,
@@ -126,7 +141,9 @@ describe('ClubPodsScreen', () => {
   it('says so when the club has no pods', () => {
     state({ rows: [], total: 0 });
     renderWithProviders(<ClubPodsScreen />);
-    expect(screen.getByTestId('club-pods-empty')).toBeOnTheScreen();
+    expect(screen.getByTestId('club-pods-empty')).toHaveTextContent(/This club has no pods yet/);
+    fireEvent.press(screen.getByTestId('club-pods-empty-action'));
+    expect(mockNavigate).toHaveBeenCalledWith('ClubPodEditor', { clubId: 'club-1' });
   });
 
   it('shows a retryable error instead of an empty state', () => {

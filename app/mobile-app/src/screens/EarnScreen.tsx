@@ -3,6 +3,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { EarnBox } from '@/components/earn/EarnBox';
 import { EarnMeetingActions } from '@/components/earn/EarnMeetingActions';
@@ -84,7 +85,13 @@ export function EarnScreen() {
   return (
     <StackScreen title={t('mweb.earn.earnWithDuncit')} testID="earn-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={12} padding={16} paddingBottom={40} {...(showSkeleton ? loadingRegion : {})}>
+        <YStack
+          gap={12}
+          paddingVertical={16}
+          paddingHorizontal={spacing.screen}
+          paddingBottom={40}
+          {...(showSkeleton ? loadingRegion : {})}
+        >
           {showSkeleton
             ? boxes.map((box) => (
                 <Skeleton

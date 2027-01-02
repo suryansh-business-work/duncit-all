@@ -18,15 +18,15 @@ export default function RoleSection({ control }: Readonly<Props>) {
 
   return (
     <FormSection id="job-section-role" title={t('websiteApp.careers.sections.role')}>
-      <RhfTextField control={control} name="title" label={t('websiteApp.careers.fields.title')} required />
+      <RhfTextField control={control} name="title" label={t('websiteApp.careers.fields.title')} hint={t('websiteApp.careers.hints.title')} required />
       <RhfTextField control={control} name="slug" label={t('websiteApp.careers.fields.slug')} hint={t('websiteApp.careers.hints.slug')} />
       <Stack {...row}>
-        <RhfTextField control={control} name="department" label={t('websiteApp.careers.fields.department')} required />
-        <RhfTextField control={control} name="location" label={t('websiteApp.careers.fields.location')} required />
+        <RhfTextField control={control} name="department" label={t('websiteApp.careers.fields.department')} hint={t('websiteApp.careers.hints.department')} required />
+        <RhfTextField control={control} name="location" label={t('websiteApp.careers.fields.location')} hint={t('websiteApp.careers.hints.location')} required />
       </Stack>
       <Stack {...row}>
-        <RhfSelect control={control} name="employment_type" label={t('websiteApp.careers.fields.employmentType')} options={optionsOf(EMPLOYMENT_TYPE_KEYS, t)} required />
-        <RhfSelect control={control} name="work_mode" label={t('websiteApp.careers.fields.workMode')} options={optionsOf(WORK_MODE_KEYS, t)} required />
+        <RhfSelect control={control} name="employment_type" label={t('websiteApp.careers.fields.employmentType')} hint={t('websiteApp.careers.hints.employmentType')} options={optionsOf(EMPLOYMENT_TYPE_KEYS, t)} required />
+        <RhfSelect control={control} name="work_mode" label={t('websiteApp.careers.fields.workMode')} hint={t('websiteApp.careers.hints.workMode')} options={optionsOf(WORK_MODE_KEYS, t)} required />
       </Stack>
       <RhfTextField control={control} name="summary" label={t('websiteApp.careers.fields.summary')} hint={t('websiteApp.careers.hints.summary')} multiline minRows={2} required />
       <Controller
@@ -40,7 +40,7 @@ export default function RoleSection({ control }: Readonly<Props>) {
             onChange={onChange}
             folder="/website/careers"
             error={!!fieldState.error}
-            helperText={fieldState.error?.message}
+            helperText={fieldState.error?.message ?? t('websiteApp.careers.hints.image')}
           />
         )}
       />

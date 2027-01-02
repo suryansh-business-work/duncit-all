@@ -41,7 +41,7 @@ export function OrderStatusNotes({ order }: Readonly<{ order: OrderFacts }>) {
       testID={`po-cancelled-${order.id}`}
       borderRadius={12}
       backgroundColor="$surface"
-      padding={10}
+      padding={8}
       gap={2}
     >
       <Text fontSize={13} fontWeight="600" color="$color">

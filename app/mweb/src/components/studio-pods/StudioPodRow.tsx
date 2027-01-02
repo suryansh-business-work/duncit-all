@@ -1,36 +1,14 @@
 import type { ReactNode } from 'react';
-import { Box, ButtonBase, LinearProgress, Stack, Typography } from '@mui/material';
+import { Box, ButtonBase, Stack, Typography } from '@mui/material';
 import EventIcon from '@mui/icons-material/Event';
 import { useDateFormat } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
 import StudioPodRowMenu from './StudioPodRowMenu';
 import StudioPodChips from './StudioPodChips';
-import { podFillPercent, podPriceLabel } from './summary';
+import StudioPodNumbers, { PodFact } from './StudioPodFacts';
+import PodThumb from '../PodThumb';
+import { podPriceLabel } from './summary';
 import type { StudioPod } from './types';
-
-/** One `Label  Value` fact under a row. Hoisted, so it is never redefined. */
-function PodFact({
-  label,
-  value,
-  testId,
-}: Readonly<{ label: string; value: string; testId?: string }>) {
-  return (
-    <Stack data-testid={testId} direction="row" spacing={0.5} sx={{ minWidth: 0 }}>
-      <Typography
-        variant="caption"
-        noWrap
-        sx={{
-          color: "text.secondary",
-          fontWeight: 500
-        }}>
-        {label}
-      </Typography>
-      <Typography variant="caption" sx={{ fontWeight: 600 }} noWrap>
-        {value}
-      </Typography>
-    </Stack>
-  );
-}
 
 /**
  * The row's body: a real button when the surface opens something on tap
@@ -95,72 +73,61 @@ export default function StudioPodRow({
   const hostValue = hosts || t('mweb.studioPods.hostsNone');
   const priceLabel = podPriceLabel(pod, currencySymbol, t('mweb.podDetails.free'));
   const open = bindPod(pod, onOpen);
+  const hostFact = (
+    <PodFact label={t('mweb.studioPods.hosts')} value={hostValue} testId={partTestId(testId, 'hosts')} />
+  );
+  const numbers = <StudioPodNumbers pod={pod} priceLabel={priceLabel} testId={testId} />;
 
   return (
     <Stack
       data-testid={testId}
       direction="row"
       spacing={0.5}
-      sx={{ alignItems: 'flex-start', py: 1.75 }}
+      sx={{ alignItems: 'flex-start', py: 1.5 }}
     >
       <RowSurface onOpen={open}>
-        <Stack spacing={0.75}>
-          <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
-            <Typography sx={{ flex: 1, fontSize: '0.9375rem', fontWeight: 600 }} noWrap>
-              {pod.pod_title}
-            </Typography>
-            <StudioPodChips
-              pod={pod}
-              stateTestId={partTestId(testId, 'state')}
-              testEventTestId={partTestId(testId, 'test')}
-            />
+        <Stack spacing={1}>
+          <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
+            {pod.attendance && <PodThumb url={pod.pod_image_url} testId={partTestId(testId, 'thumb')} />}
+            <Stack spacing={1} sx={{ flex: 1, minWidth: 0 }}>
+              <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+                <Typography sx={{ flex: 1, fontSize: '0.9375rem', fontWeight: 600 }} noWrap>
+                  {pod.pod_title}
+                </Typography>
+                <StudioPodChips
+                  pod={pod}
+                  stateTestId={partTestId(testId, 'state')}
+                  testEventTestId={partTestId(testId, 'test')}
+                />
+              </Stack>
+
+              <Stack
+                direction="row"
+                spacing={0.5}
+                sx={{
+                  alignItems: "center",
+                  color: "text.secondary"
+                }}>
+                <EventIcon sx={{ fontSize: 14 }} />
+                <Typography variant="caption" noWrap sx={{ flex: 1 }}>
+                  {formatDateTime(pod.pod_date_time)} · {pod.owner_name}
+                </Typography>
+              </Stack>
+            </Stack>
           </Stack>
 
-          <Stack
-            direction="row"
-            spacing={0.5}
-            sx={{
-              alignItems: "center",
-              color: "text.secondary"
-            }}>
-            <EventIcon sx={{ fontSize: 14 }} />
-            <Typography variant="caption" noWrap sx={{ flex: 1 }}>
-              {formatDateTime(pod.pod_date_time)} · {pod.owner_name}
-            </Typography>
-          </Stack>
-
-          <PodFact
-            label={t('mweb.studioPods.hosts')}
-            value={hostValue}
-            testId={partTestId(testId, 'hosts')}
-          />
-
-          <Box>
-            <LinearProgress
-              variant="determinate"
-              value={podFillPercent(pod)}
-              sx={{ height: 6, borderRadius: 999 }}
-              aria-label={t('mweb.studioPods.spots')}
-            />
-          </Box>
-
-          <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1.25 }}>
-            <PodFact
-              label={t('mweb.studioPods.spots')}
-              value={`${pod.attendee_count}/${pod.no_of_spots}`}
-              testId={partTestId(testId, 'spots')}
-            />
-            <PodFact
-              label={t('mweb.studioPods.people')}
-              value={String(pod.pod_attendees.length)}
-              testId={partTestId(testId, 'people')}
-            />
-            <PodFact
-              label={t('mweb.studioPods.ticket')}
-              value={priceLabel}
-              testId={partTestId(testId, 'price')}
-            />
-          </Stack>
+          {/* A Club Studio row reads its figures first, a venue row its hosts. */}
+          {pod.attendance ? (
+            <>
+              {numbers}
+              {hostFact}
+            </>
+          ) : (
+            <>
+              {hostFact}
+              {numbers}
+            </>
+          )}
         </Stack>
       </RowSurface>
 

@@ -35,16 +35,16 @@ export default function ApplicationFormBody({ initial, busy, onSubmit, onCancel 
         </Cell>
       )}
       <Cell>
-        <RhfTextField control={control} name="name" label={t('shell.common.name')} required />
+        <RhfTextField control={control} name="name" label={t('shell.common.name')} hint={t('simulatorAdmin.applications.nameHint')} required />
       </Cell>
       <Cell>
         <RhfTextField control={control} name="key" label={t('simulatorAdmin.common.key')} hint={t('simulatorAdmin.common.keyHint')} required />
       </Cell>
       <Cell>
-        <RhfSelect control={control} name="kind" label={t('simulatorAdmin.applications.kindCol')} options={optionsOf(APPLICATION_KIND_KEY, t)} />
+        <RhfSelect control={control} name="kind" label={t('simulatorAdmin.applications.kindCol')} hint={t('simulatorAdmin.applications.kindHint')} options={optionsOf(APPLICATION_KIND_KEY, t)} />
       </Cell>
       <Cell>
-        <RhfSelect control={control} name="environment" label={t('simulatorAdmin.common.environment')} options={optionsOf(ENVIRONMENT_KEY, t)} />
+        <RhfSelect control={control} name="environment" label={t('simulatorAdmin.common.environment')} hint={t('simulatorAdmin.applications.environmentHint')} options={optionsOf(ENVIRONMENT_KEY, t)} />
       </Cell>
       <Cell wide>
         <RhfTextField control={control} name="base_url" label={t('simulatorAdmin.applications.baseUrl')} hint={t('simulatorAdmin.applications.baseUrlHint')} required />
@@ -63,16 +63,16 @@ export default function ApplicationFormBody({ initial, busy, onSubmit, onCancel 
         <RhfSelect control={control} name="device_categories" label={t('simulatorAdmin.applications.deviceKinds')} hint={t('simulatorAdmin.applications.deviceKindsHint')} options={optionsOf(CATEGORY_KEY, t)} multiple />
       </Cell>
       <Cell>
-        <RhfSwitch control={control} name="recording_allowed" label={t('simulatorAdmin.applications.recording')} />
+        <RhfSwitch control={control} name="recording_allowed" label={t('simulatorAdmin.applications.recording')} hint={t('simulatorAdmin.applications.recordingHint')} />
       </Cell>
       <Cell>
-        <RhfSwitch control={control} name="ai_allowed" label={t('simulatorAdmin.applications.ai')} />
+        <RhfSwitch control={control} name="ai_allowed" label={t('simulatorAdmin.applications.ai')} hint={t('simulatorAdmin.applications.aiHint')} />
       </Cell>
       <Cell wide>
         <RhfSwitch control={control} name="enabled" label={t('simulatorAdmin.applications.enabled')} hint={t('simulatorAdmin.applications.enabledHint')} />
       </Cell>
       <Cell wide>
-        <RhfTextField control={control} name="notes" label={t('simulatorAdmin.common.notes')} multiline minRows={2} />
+        <RhfTextField control={control} name="notes" label={t('simulatorAdmin.common.notes')} hint={t('simulatorAdmin.applications.notesHint')} multiline minRows={2} />
       </Cell>
     </FormGrid>
   );

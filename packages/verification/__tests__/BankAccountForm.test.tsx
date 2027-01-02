@@ -6,10 +6,12 @@ import { type MockedResponse } from '@apollo/client/testing';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { PinnedActionProvider, type PinnedActionBar } from '@duncit/ui/pinned-action';
 
 const { default: BankAccountForm } = await import('../src/mui/BankAccountForm');
 const { SUBMIT_BANK_VERIFICATION } = await import('../src/mui/queries');
 const { bankValuesFrom } = await import('../src');
+const { CardSurfaceContext } = await import('../src/mui/appearance');
 
 const done = (state: string) => ({ data: { submitBankVerification: { type: 'BANK_ACCOUNT', status: 'APPROVED', bank_check: { state } } } });
 
@@ -56,6 +58,23 @@ function chooseMethod(label: string) {
 }
 
 describe('BankAccountForm', () => {
+  it('picks the method by chip on the member web, showing that method’s fields', () => {
+    render(
+      <MockedProvider mocks={[]}>
+        <CardSurfaceContext.Provider value={{}}>
+          <BankAccountForm defaultValues={bankValuesFrom({ bank: null })} exhausted={false} onChanged={vi.fn()} onError={vi.fn()} />
+        </CardSurfaceContext.Provider>
+      </MockedProvider>,
+    );
+    expect(screen.queryByRole('combobox')).toBeNull();
+    const bank = screen.getByTestId('verification-bank-method-IMPS');
+    fireEvent.click(bank);
+    expect(bank.getAttribute('aria-checked')).toBe('true');
+    expect(screen.getByTestId('verification-bank-account_number')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('verification-bank-method-UPI'));
+    expect(screen.getByTestId('verification-bank-upi_id')).toBeTruthy();
+  });
+
   it('starts on UPI and sends the UPI ID with the holder name', async () => {
     const { onChanged, onError } = setup([upiMock]);
     expect(screen.queryByTestId('verification-bank-account_number')).not.toBeInTheDocument();
@@ -114,5 +133,38 @@ describe('BankAccountForm', () => {
   it('has no Cancel on a first verification', () => {
     setup([]);
     expect(screen.queryByTestId('verification-bank-cancel')).not.toBeInTheDocument();
+  });
+});
+
+describe('BankAccountForm on a page that pins its main action', () => {
+  const Bar: PinnedActionBar = ({ children, testId }) => <footer data-testid={testId}>{children}</footer>;
+  const mount = (surface: Record<string, string> | null) =>
+    render(
+      <MockedProvider mocks={[]}>
+        <PinnedActionProvider bar={Bar}>
+          <CardSurfaceContext.Provider value={surface}>
+            <BankAccountForm defaultValues={bankValuesFrom({ bank: null })} exhausted={false} onChanged={vi.fn()} onError={vi.fn()} />
+          </CardSurfaceContext.Provider>
+        </PinnedActionProvider>
+      </MockedProvider>,
+    );
+
+  it('puts the submit button on the bar, still inside its form', () => {
+    mount({});
+    const submit = within(screen.getByTestId('verification-bank-bar')).getByTestId('verification-bank-submit');
+    expect(submit.closest('form')).not.toBeNull();
+  });
+
+  it('boxes the note under the fields on the member web, and keeps the caption on a console', () => {
+    const { unmount } = mount({});
+    const box = screen.getByTestId('verification-bank-info');
+    expect(box).toHaveTextContent('₹1');
+    const upi = screen.getByTestId('verification-bank-upi_id');
+    expect(upi.compareDocumentPosition(box) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    unmount();
+
+    mount(null);
+    expect(screen.queryByTestId('verification-bank-info')).toBeNull();
+    expect(screen.getByText(/₹1 to this account/)).toBeTruthy();
   });
 });

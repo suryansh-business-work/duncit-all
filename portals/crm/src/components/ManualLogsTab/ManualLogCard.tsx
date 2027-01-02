@@ -46,7 +46,7 @@ export function ManualLogCard({ log, people, canChange, onEdit, onDelete }: Read
   const title = log.summary || t('crm.manualLogs.untitled');
   return (
     <Card variant="outlined" sx={{ p: 1.5 }} data-testid="manual-log-card">
-      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 0.75, flexWrap: 'wrap', rowGap: 0.5 }}>
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 1, flexWrap: 'wrap', rowGap: 0.5 }}>
         {log.summary ? (
           <Typography component="p" variant="subtitle2" sx={{ fontWeight: 700 }}>
             {log.summary}

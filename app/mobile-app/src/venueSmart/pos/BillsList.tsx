@@ -87,6 +87,7 @@ export function BillsList({ venueId }: Readonly<{ venueId: string }>) {
       {isLiveBill(status) ? null : (
         <ChoiceChips
           testID="pos-bills-period"
+          segmented
           label={t('venueSmartPos.home.periodLabel')}
           choices={VENUE_POS_BILL_PERIODS.map((value) => ({
             value,
@@ -113,7 +114,7 @@ export function BillsList({ venueId }: Readonly<{ venueId: string }>) {
               title={t(search ? 'venueSmartPos.home.noMatch' : 'venueSmartPos.home.noBills')}
             />
           ) : (
-            <YStack gap={10}>
+            <YStack gap={8}>
               <BillRows bills={items} />
               {total > items.length ? (
                 <Text testID="pos-bills-latest" fontSize={13} color="$muted">

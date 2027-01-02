@@ -49,7 +49,7 @@ export default function EmailPromptForm({ prompt, submitting, resetting, onSubmi
               </Typography>
             </Box>
             {prompt.variables.length > 0 && (
-              <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap' }}>
+              <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
                 {prompt.variables.map((variable) => (
                   <Tooltip key={variable.name} title={variable.description || variable.label}>
                     <Chip

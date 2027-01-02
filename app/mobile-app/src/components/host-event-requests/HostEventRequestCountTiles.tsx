@@ -56,12 +56,16 @@ export function HostEventRequestCountTiles({
           key={tile.id}
           role="listitem"
           testID={`host-event-requests-tile-${tile.id}`}
-          paddingHorizontal={14}
+          paddingHorizontal={12}
           paddingVertical={8}
           borderRadius={999}
-          backgroundColor={tile.id === 'total' ? '$primarySoft' : '$soft'}
+          backgroundColor={tile.id === 'total' ? '$primary' : '$soft'}
         >
-          <Text fontSize={13} fontWeight="700" color="$color">
+          <Text
+            fontSize={13}
+            fontWeight="700"
+            color={tile.id === 'total' ? '$onPrimary' : '$color'}
+          >
             {`${tile.label} ${formatCount(tile.value ?? 0)}`}
           </Text>
         </YStack>

@@ -208,3 +208,68 @@ export const clubWaFollowerMessageDefaults: ClubWaFollowerMessageValues = { upda
 /** What the server takes: no link means the club's page. */
 export const toClubWaFollowerMessageInput = (form: ClubWaFollowerMessageValues): { update: string; link?: string } =>
   form.link ? { update: form.update, link: form.link } : { update: form.update };
+
+// The hub and its pages: both surfaces split the one settings form into these.
+
+export const CLUB_WA_SETTINGS_VIEWS = ['groups', 'announce', 'followers', 'templates'] as const;
+export const CLUB_WA_VIEWS = [...CLUB_WA_SETTINGS_VIEWS, 'preview', 'status', 'write', 'log'] as const;
+
+export type ClubWaSettingsView = (typeof CLUB_WA_SETTINGS_VIEWS)[number];
+export type ClubWaView = (typeof CLUB_WA_VIEWS)[number];
+
+/** Each page's title key. */
+export const CLUB_WA_VIEW_TITLE_KEY: Readonly<Record<ClubWaView, string>> = {
+  groups: 'directory.clubs.whatsapp.groupsTitle',
+  announce: 'directory.clubs.whatsapp.triggersTitle',
+  followers: 'directory.clubs.whatsapp.followers.title',
+  templates: 'directory.clubs.whatsapp.templatesTitle',
+  preview: 'directory.clubs.whatsapp.previewTitle',
+  status: 'directory.clubs.whatsapp.statusTitle',
+  write: 'directory.clubs.whatsapp.message.title',
+  log: 'directory.clubs.whatsapp.logTitle',
+};
+
+/** The page an address or a link names; anything else is the hub. */
+export const clubWaViewOf = (value: string | null): ClubWaView | null => CLUB_WA_VIEWS.find((view) => view === value) ?? null;
+
+/** Whether a page is part of the settings form (the hub, `null`, is too). */
+export const isClubWaFormView = (view: ClubWaView | null): boolean => view === null || (CLUB_WA_SETTINGS_VIEWS as readonly string[]).includes(view);
+
+const FIELD_VIEW: Readonly<Record<string, ClubWaSettingsView>> = {
+  destinations: 'groups',
+  triggers: 'announce',
+  follower_update_mode: 'followers',
+  follower_update_every: 'followers',
+  announcement_template: 'templates',
+  welcome_template: 'templates',
+};
+
+/** The page that shows a refused save's message: the one open if it has one, else the first that does. */
+export const clubWaViewOfErrors = (errors: object, open: ClubWaView | null): ClubWaView | null => {
+  const views = Object.keys(errors).map((field) => FIELD_VIEW[field]);
+  return views.find((view) => view === open) ?? views[0] ?? open;
+};
+
+/** "1 group · Primary, On": how many groups, then how the primary one stands. */
+export const clubWaGroupsCaption = (t: Translate, groups: readonly { primary: boolean; enabled: boolean }[]): string => {
+  const count =
+    groups.length === 1
+      ? t('directory.clubs.whatsapp.hub.oneGroup')
+      : t('directory.clubs.whatsapp.hub.groupCount', { vars: { count: groups.length } });
+  const main = groups.find((group) => group.primary);
+  if (!main) return count;
+  const flags = [t('directory.clubs.whatsapp.primary'), ...(main.enabled ? [t('directory.clubs.whatsapp.groupOn')] : [])];
+  return `${count} · ${flags.join(', ')}`;
+};
+
+/** "3 of 10 on". */
+export const clubWaTriggersCaption = (t: Translate, triggers: readonly { enabled: boolean }[]): string =>
+  t('directory.clubs.whatsapp.hub.triggerCount', { vars: { on: triggers.filter((entry) => entry.enabled).length, total: triggers.length } });
+
+/** "Waiting 2 · Held back as repeats 1". */
+export const clubWaStatusCaption = (t: Translate, status: { pending: number; suppressed: number }): string =>
+  `${t('directory.clubs.whatsapp.pending')} ${status.pending} · ${t('directory.clubs.whatsapp.suppressed')} ${status.suppressed}`;
+
+/** "12 messages". */
+export const clubWaLogCaption = (t: Translate, total: number): string =>
+  total === 1 ? t('directory.clubs.whatsapp.hub.oneMessage') : t('directory.clubs.whatsapp.hub.messageCount', { vars: { count: total } });

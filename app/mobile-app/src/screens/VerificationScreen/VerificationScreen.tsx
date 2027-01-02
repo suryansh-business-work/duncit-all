@@ -1,10 +1,16 @@
+import { useCallback } from 'react';
+import { useFocusEffect, useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { RootStackParamList } from '@/navigation/types';
+import { ScreenFooterProvider } from '@/components/ScreenFooter';
 import { StackScreen } from '@/components/StackScreen';
 import { DetailSkeleton } from '@/components/Skeleton';
 import { useVerifications, type Verification } from '@/hooks/useVerifications';
 import { useKycActions } from '@/hooks/useKycActions';
 import { useVerificationOptions } from '@/hooks/useVerificationOptions';
 import { useNumberVerification } from '@/hooks/useNumberVerification';
-import { isContactField } from '@duncit/verification';
+import { isContactField, VERIFICATION_LABEL_KEYS } from '@duncit/verification';
+import { spacing } from '@duncit/auth-tokens';
 
 import { AadhaarOtpCard } from './AadhaarOtpCard';
 import { AddressCard } from './AddressCard';
@@ -12,6 +18,8 @@ import { BankAccountCard } from './BankAccountCard';
 import { ContactNumberCard } from './ContactNumberCard';
 import { DocumentNumberCard } from './DocumentNumberCard';
 import { EmailCard } from './EmailCard';
+import { CardOpenContext } from './VerificationCard';
+import { VerificationRows } from './VerificationRows';
 import { IdentityCard } from './IdentityCard';
 import { useTranslation } from '@/hooks/useTranslation';
 import { RefreshScrollView } from '@/components/PullToRefresh';
@@ -35,6 +43,15 @@ export function VerificationScreen() {
   const kyc = useKycActions(reload);
   const options = useVerificationOptions();
   const numbers = useNumberVerification(reload);
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const check = useRoute<RouteProp<RootStackParamList, 'Verification'>>().params?.check;
+  const selected = items.find((item) => item.type === check);
+  // A check's page is a screen of its own: the list re-reads when it is back.
+  useFocusEffect(
+    useCallback(() => {
+      reload().catch(() => undefined);
+    }, [reload]),
+  );
 
   if (isLoading && items.length === 0) {
     return (
@@ -129,10 +146,33 @@ export function VerificationScreen() {
   };
 
   return (
-    <StackScreen header title={t('verification.title')} testID="verification-screen">
-      <RefreshScrollView contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 40 }}>
-        {items.map(renderCard)}
-      </RefreshScrollView>
+    <StackScreen
+      header
+      title={t(selected ? VERIFICATION_LABEL_KEYS[selected.type] : 'verification.title')}
+      testID="verification-screen"
+    >
+      {/* The address and bank forms pin their submit under the scroll. */}
+      <ScreenFooterProvider>
+        <RefreshScrollView
+          flex={1}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={{
+            padding: 16,
+            paddingHorizontal: spacing.screen,
+            gap: 16,
+            paddingBottom: 40,
+          }}
+        >
+          {selected ? (
+            <CardOpenContext.Provider value>{renderCard(selected)}</CardOpenContext.Provider>
+          ) : (
+            <VerificationRows
+              items={items}
+              onSelect={(type) => navigation.push('Verification', { check: type })}
+            />
+          )}
+        </RefreshScrollView>
+      </ScreenFooterProvider>
     </StackScreen>
   );
 }

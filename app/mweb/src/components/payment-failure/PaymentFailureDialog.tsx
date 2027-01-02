@@ -1,17 +1,10 @@
-import {
-  Box,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  Stack,
-  Typography,
-} from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutlineRounded';
 import { DuncitButton } from '@duncit/buttons';
 import { PAYMENT_FAILURE_KEYS, type PaymentFailure } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
+import ResponsiveDialog from '../ResponsiveDialog';
 import DeductedNotice from './DeductedNotice';
 import PaymentIdLine from './PaymentIdLine';
 import PaymentSupportSection from './PaymentSupportSection';
@@ -20,6 +13,14 @@ import PaymentSupportSection from './PaymentSupportSection';
 export interface PaymentClaimCapability {
   paymentDocId: string;
 }
+
+/** The two actions, one above the other: Retry first. */
+const STACKED_SX = {
+  flexDirection: 'column',
+  gap: 1,
+  '& > :not(style) ~ :not(style)': { ml: 0 },
+} as const;
+const SOFT_SX = { bgcolor: 'action.hover' } as const;
 
 interface Props {
   failure: PaymentFailure | null;
@@ -56,71 +57,75 @@ export default function PaymentFailureDialog({
   const keys = PAYMENT_FAILURE_KEYS[failure.kind];
 
   return (
-    <Dialog open onClose={onClose} fullWidth maxWidth="xs" data-testid="payment-failure-dialog">
-      <Box
-        aria-hidden
-        sx={(theme) => ({
-          width: 64,
-          height: 64,
-          mx: 'auto',
-          mt: 3,
-          borderRadius: '50%',
-          bgcolor: alpha(theme.palette.error.main, 0.12),
-          color: 'error.main',
-          display: 'grid',
-          placeItems: 'center',
-        })}
-      >
-        <ErrorOutlineIcon />
-      </Box>
-      <DialogTitle sx={{ textAlign: 'center', fontSize: 20, fontWeight: 600 }}>{t(keys.title)}</DialogTitle>
-      <DialogContent>
-        <Stack spacing={1.5}>
-          <Typography variant="body2" sx={{ textAlign: 'center', color: 'text.secondary' }}>{t(keys.body)}</Typography>
+    <ResponsiveDialog
+      open
+      onClose={onClose}
+      maxWidth="xs"
+      testId="payment-failure-dialog"
+      title={t(keys.title)}
+      actionsSx={STACKED_SX}
+      actions={
+        <>
+          <DuncitButton fullWidth size="large" variant="contained" onClick={onRetry} data-testid="payment-failure-retry">
+            {t('mweb.payment.retry')}
+          </DuncitButton>
+          <DuncitButton fullWidth size="large" color="inherit" onClick={onClose} sx={SOFT_SX} data-testid="payment-failure-close">
+            {t('mweb.payment.close')}
+          </DuncitButton>
+        </>
+      }
+    >
+      <Stack spacing={1.5}>
+        <Box
+          aria-hidden
+          sx={(theme) => ({
+            width: 40,
+            height: 40,
+            borderRadius: '50%',
+            bgcolor: alpha(theme.palette.error.main, 0.12),
+            color: 'error.main',
+            display: 'grid',
+            placeItems: 'center',
+          })}
+        >
+          <ErrorOutlineIcon />
+        </Box>
+        <Typography variant="body2">{t(keys.body)}</Typography>
 
-          {failure.paymentId && <PaymentIdLine paymentId={failure.paymentId} />}
+        {/* The gateway's own words, never ours — a buyer ringing their bank
+            needs the reason the bank will recognise. */}
+        {failure.description && (
+          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+            {t('mweb.payment.gatewaySaid', { vars: { reason: failure.description } })}
+          </Typography>
+        )}
 
-          {/* The gateway's own words, never ours — a buyer ringing their bank
-              needs the reason the bank will recognise. */}
-          {failure.description && (
-            <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-              {t('mweb.payment.gatewaySaid', { vars: { reason: failure.description } })}
-            </Typography>
-          )}
+        <DeductedNotice />
 
-          <DeductedNotice />
+        {failure.paymentId && <PaymentIdLine paymentId={failure.paymentId} />}
 
-          {failure.raisesTicket && (
-            <Box data-testid="payment-ticket-status">
-              {ticketPending && (
-                <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                  {t('mweb.payment.ticketPending')}
-                </Typography>
-              )}
-              {ticketNo && (
-                <Typography variant="body2" data-testid="payment-ticket-no">
-                  {t('mweb.payment.ticketRaised', { vars: { ticket: ticketNo } })}
-                </Typography>
-              )}
-              {ticketFailed && (
-                <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                  {t('mweb.payment.ticketFailed')}
-                </Typography>
-              )}
-            </Box>
-          )}
+        {failure.raisesTicket && (
+          <Box data-testid="payment-ticket-status">
+            {ticketPending && (
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                {t('mweb.payment.ticketPending')}
+              </Typography>
+            )}
+            {ticketNo && (
+              <Typography variant="body2" data-testid="payment-ticket-no">
+                {t('mweb.payment.ticketRaised', { vars: { ticket: ticketNo } })}
+              </Typography>
+            )}
+            {ticketFailed && (
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                {t('mweb.payment.ticketFailed')}
+              </Typography>
+            )}
+          </Box>
+        )}
 
-          {claim?.paymentDocId && <PaymentSupportSection paymentDocId={claim.paymentDocId} />}
-        </Stack>
-      </DialogContent>
-      <DialogActions sx={{ px: 3, pb: 3, gap: 1 }}>
-        <DuncitButton fullWidth variant="outlined" onClick={onClose} data-testid="payment-failure-close">
-          {t('mweb.payment.close')}
-        </DuncitButton>
-        <DuncitButton fullWidth variant="contained" onClick={onRetry} data-testid="payment-failure-retry">
-          {t('mweb.payment.retry')}
-        </DuncitButton>
-      </DialogActions>
-    </Dialog>
+        {claim?.paymentDocId && <PaymentSupportSection paymentDocId={claim.paymentDocId} />}
+      </Stack>
+    </ResponsiveDialog>
   );
 }

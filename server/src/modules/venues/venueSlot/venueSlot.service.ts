@@ -7,6 +7,7 @@ import { VenueModel, type IVenue } from '@modules/venues/venue/venue.model';
 import { notifyVenueSubscribers } from '@modules/venues/venueFood/venueSubscriber.service';
 import { fulfilEventRequests } from '@modules/venues/eventRequest/eventRequest.fulfil';
 import { isFreePod, PodModel } from '@modules/pods/pod/pod.model';
+import { requestOutcomeOf } from '@modules/pods/pod/pod.requestOutcome';
 import { ClubModel } from '@modules/clubs/club/club.model';
 import { UserModel } from '@modules/access/user/user.model';
 import { venueLocalYmd } from '@modules/venues/autoExtend/slotGenerator';
@@ -25,6 +26,7 @@ import { agreedMinimumsOf } from '@modules/venues/venue/venue.offerSettings';
 import { asRead, assertOfferOpen, assertRound, nextMove, staleOffer } from '@modules/venues/venueOffer/venueOffer.cas';
 import { postOfferLine } from '@modules/venues/venueOffer/venueOffer.chat';
 import type { VenueOfferAction, VenueOfferParty } from '@modules/venues/venueOffer/venueOffer.types';
+import { notifyRequestExpired } from './venueSlot.expiredNotice';
 
 function fail(code: string, msg: string): never {
   throw new GraphQLError(msg, { extensions: { code } });
@@ -51,6 +53,14 @@ async function loadPodTitles(slots: IVenueSlot[]) {
   return map;
 }
 
+/**
+ * The API's slot money fields are Int, but an agreed offer's money carries paise
+ * (its venue payout, a per-hour rate). Sent unrounded, GraphQL refuses the value
+ * and the whole list fails — one such request empties the owner's inbox. The
+ * exact amounts travel on the offer's own quote.
+ */
+const wholeRupees = (amount: number | undefined) => Math.round(Number(amount) || 0);
+
 const toPub = (s: IVenueSlot, venueName: string, podTitle: string | null) => ({
   id: String(s._id),
   venue_id: String(s.venue_id),
@@ -58,9 +68,9 @@ const toPub = (s: IVenueSlot, venueName: string, podTitle: string | null) => ({
   start_at: s.start_at.toISOString(),
   end_at: s.end_at.toISOString(),
   whole_day: s.whole_day ?? false,
-  price: s.price ?? 0,
+  price: wholeRupees(s.price),
   pricing_mode: pricingModeOf(s.pricing_mode),
-  overtime_rate: s.overtime_rate ?? 0,
+  overtime_rate: wholeRupees(s.overtime_rate),
   space_label: s.space_label ?? '',
   capacity: s.capacity ?? 0,
   status: s.status,
@@ -757,12 +767,10 @@ async function whatsappSlotDecision(
 /**
  * Best-effort in-app note to the pod's hosts when a venue decides a request.
  *
- * `tellOwner` is false for a decline the venue owner did not make. Their copy
- * is subjected "You declined a slot", which would be a false account of their
- * own actions when the deadline decided it for them — and there is no template
- * yet that says what actually happened, so the honest choice is silence on that
- * side rather than a wrong sentence. The HOST is always told either way: their
- * pod just went offline and that is not optional news.
+ * `tellOwner` is false for an approval the venue owner did not make (the host
+ * accepting a counter): their copy would be a false account of their own
+ * actions. A request that ran out of time never comes here — see
+ * `venueSlot.expiredNotice`.
  */
 async function notifySlotDecision(
   pod: any,
@@ -895,6 +903,8 @@ export async function applyDecline(slot: IVenueSlot, reason: string, actor: Decl
   // Written against the booking exactly as it was read: an answer that landed
   // in between (a counter, an accept) wins, and this one is refused.
   const read = asRead(slot);
+  // What was asked, kept on the pod: an offer's own slot is deleted below.
+  const outcome = requestOutcomeOf(slot, actor.source);
   const closing = slot.offer ? { terms: currentTerms(slot.offer), status: slot.offer.status, round: slot.offer.round } : null;
   if (slot.offer) {
     recordOfferStep(slot, actor.source === 'HOST' ? 'HOST' : 'VENUE', 'REJECT', note);
@@ -915,13 +925,22 @@ export async function applyDecline(slot: IVenueSlot, reason: string, actor: Decl
     ? (await VenueSlotModel.deleteOne(read)).deletedCount === 1
     : (await VenueSlotModel.updateOne(read, { $set: declinedFields(slot) })).matchedCount === 1;
   if (!claimed) throw staleOffer();
+  await stopRequestPush(slot);
   const beforePod = await PodModel.findById(podId);
   const before = beforePod ? snapshotPod(beforePod) : null;
   const pod = await PodModel.findByIdAndUpdate(
     podId,
     // The reason rides on the pod too: the slot that held it may be deleted just
     // above, and the host's Rejected list must still say why.
-    { $set: { venue_approval_status: 'DECLINED', is_active: false, venue_slot_id: null, venue_decline_reason: note || null } },
+    {
+      $set: {
+        venue_approval_status: 'DECLINED',
+        is_active: false,
+        venue_slot_id: null,
+        venue_decline_reason: note || null,
+        venue_request_outcome: outcome,
+      },
+    },
     { new: true }
   );
   if (!pod) return;
@@ -944,7 +963,9 @@ export async function applyDecline(slot: IVenueSlot, reason: string, actor: Decl
     });
   }
   if (actor.source === 'HOST') await tellVenueOwner(slot, 'Offer declined', `The host declined your counter offer for "${pod.pod_title}".`);
-  else await notifySlotDecision(pod, slot, false, note, actor.source === 'VENUE_OWNER');
+  // The system only declines what ran out of time, and that is what the hosts are told.
+  else if (actor.source === 'SYSTEM') await notifyRequestExpired(pod, slot, HOST_PODS_PATH);
+  else await notifySlotDecision(pod, slot, false, note, true);
   await podAuditService.record({
     pod,
     action: 'VENUE_DECLINED',
@@ -1034,6 +1055,12 @@ async function tellVenueOwner(slot: IVenueSlot, title: string, body: string) {
   }
 }
 
+/** Answered: the venue's reminders and countdown notification stop. Never fails the decision. */
+async function stopRequestPush(slot: IVenueSlot) {
+  const { closeVenueRequestPush } = await import('@modules/venues/venueOffer/venueRequestPush');
+  await closeVenueRequestPush(slot._id);
+}
+
 /**
  * The ONE write that confirms a pending booking: the slot books, an offer's
  * agreed terms are frozen as the booking's price, the pod goes live, the host
@@ -1062,6 +1089,7 @@ export async function applyApproval(slot: IVenueSlot, actor: ApproveActor) {
   slot.decline_reason = '';
   const written = await VenueSlotModel.updateOne(read, { $set: approvedFields(slot) });
   if (written.matchedCount !== 1) throw staleOffer();
+  await stopRequestPush(slot);
   if (agreed) {
     await postOfferLine({
       podId: String(slot.booked_by_pod_id),
@@ -1137,6 +1165,12 @@ function openRequestsFilter(userId: string, venueId?: string | null) {
   return q;
 }
 
+/** Seconds until the expiry sweep may decline a pending request (see venueSlot.expiry). */
+function secondsUntilAutoCancel(s: IVenueSlot): number {
+  const deadline = s.offer?.expires_at ?? s.start_at;
+  return Math.max(0, Math.floor((new Date(deadline).getTime() - Date.now()) / 1000));
+}
+
 function toRequestRow(s: IVenueSlot, pod: any, host: any, venueName: string) {
   const hostName = host
     ? `${host.profile?.first_name ?? ''} ${host.profile?.last_name ?? ''}`.trim()
@@ -1151,9 +1185,9 @@ function toRequestRow(s: IVenueSlot, pod: any, host: any, venueName: string) {
     start_at: s.start_at.toISOString(),
     end_at: s.end_at.toISOString(),
     whole_day: s.whole_day ?? false,
-    price: free ? 0 : s.price ?? 0,
+    price: free ? 0 : wholeRupees(s.price),
     pricing_mode: pricingModeOf(s.pricing_mode),
-    overtime_rate: free ? 0 : s.overtime_rate ?? 0,
+    overtime_rate: free ? 0 : wholeRupees(s.overtime_rate),
     pod_is_free: free,
     requested_at: s.updated_at?.toISOString() ?? '',
     pod_id: String(pod._id),
@@ -1163,6 +1197,7 @@ function toRequestRow(s: IVenueSlot, pod: any, host: any, venueName: string) {
     host_email: host?.auth?.email ?? '',
     host_phone: `${host?.auth?.phone?.extension ?? ''}${host?.auth?.phone?.number ?? ''}`,
     offer: s.offer ? offerView(s) : null,
+    auto_cancel_in_seconds: secondsUntilAutoCancel(s),
   };
 }
 

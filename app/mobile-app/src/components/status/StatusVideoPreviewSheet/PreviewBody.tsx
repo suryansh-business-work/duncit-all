@@ -3,6 +3,7 @@ import { useWindowDimensions } from 'react-native';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import { Text, XStack, YStack } from 'tamagui';
 
+import { radii } from '@duncit/auth-tokens';
 import { DuncitDialog } from '@/components/DuncitDialog';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -81,7 +82,7 @@ export function PreviewBody({
       <YStack gap={12}>
         <YStack
           height={previewHeight}
-          borderRadius={18}
+          borderRadius={radii.xs}
           overflow="hidden"
           backgroundColor="#000000"
         >
@@ -98,7 +99,7 @@ export function PreviewBody({
               Videos can be up to {MAX_STORY_VIDEO_SECONDS} seconds long. Pick the{' '}
               {MAX_STORY_VIDEO_SECONDS}s you want to post.
             </Text>
-            <XStack alignItems="center" justifyContent="center" gap={14}>
+            <XStack alignItems="center" justifyContent="center" gap={12}>
               <StepButton
                 testID="story-trim-earlier"
                 icon="chevron-left"

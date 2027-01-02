@@ -59,7 +59,7 @@ export default function PricingInclusionForm({
   return (
     <form noValidate aria-label={t(PRICING_INCLUSION_COPY.title)} data-testid={idPrefix} onSubmit={submit}>
       <Stack spacing={1.5}>
-        <Stack spacing={0.25}>
+        <Stack spacing={0.5}>
           <Typography component="h2" variant="subtitle1" sx={{ fontWeight: 700 }}>
             {t(PRICING_INCLUSION_COPY.title)}
           </Typography>

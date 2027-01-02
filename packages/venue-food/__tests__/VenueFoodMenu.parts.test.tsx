@@ -83,7 +83,7 @@ const venue = (over: Partial<FoodMenuVenue> = {}): FoodMenuVenue => ({
 
 const PREFIX = { all: 'mweb-venue-food-menu', menu: 'mweb-venue-food-menu', settings: 'mweb-venue-food-settings' };
 
-const open = (part: FoodFormPart | undefined, over: Partial<FoodMenuVenue> = {}) => {
+const open = (part: FoodFormPart | undefined, over: Partial<FoodMenuVenue> = {}, sectionRows?: boolean) => {
   h.venue = venue(over);
   render(
     <ThemeProvider theme={createTheme()}>
@@ -94,6 +94,7 @@ const open = (part: FoodFormPart | undefined, over: Partial<FoodMenuVenue> = {})
         account={{ kind: 'status' }}
         logger={{ debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() }}
         part={part}
+        sectionRows={sectionRows}
         settingsAction={<button type="button">Open Food Settings</button>}
       />
     </ThemeProvider>,
@@ -325,5 +326,53 @@ describe('adding a Razorpay account from the food form', () => {
     // Had the submit reached the form, its save would have been queued by now.
     await waitFor(() => expect(screen.getByTestId(`${PREFIX.settings}-food-ordering-enabled`).querySelector('input')).toBeEnabled());
     expect(h.save).not.toHaveBeenCalled();
+  });
+});
+
+describe('Food Settings as section rows', () => {
+  const row = (prefix: string, name: string) => screen.getByTestId(`${prefix}-food-row-${name}`).querySelector('[aria-expanded]') as HTMLElement;
+
+  it('says where each section stands and opens one on a tap', () => {
+    const prefix = open('settings', { food_tables: ['1', '2'] }, true);
+
+    expect(row(prefix, 'licences')).toHaveTextContent('FSSAI licence');
+    expect(row(prefix, 'licences')).not.toHaveTextContent('Liquor licence');
+    expect(row(prefix, 'ordering')).toHaveTextContent('Orders from the venue QR are off');
+    expect(row(prefix, 'tables')).toHaveTextContent('2 tables');
+    expect(row(prefix, 'licences')).toHaveAttribute('aria-expanded', 'false');
+
+    fireEvent.click(row(prefix, 'licences'));
+    expect(row(prefix, 'licences')).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('counts one table, names both licences and says ordering is on', () => {
+    const prefix = open(
+      'settings',
+      {
+        food_tables: ['Patio'],
+        food_licences: { ...blankFoodLicences, fssai_number: '12345678901234', liquor_licence_number: 'L-1' },
+        food_ordering: { enabled: true, razorpay_linked: true, discount_pct: 0, tax_override: false },
+      },
+      true,
+    );
+
+    expect(row(prefix, 'licences')).toHaveTextContent('FSSAI licence · Liquor licence');
+    expect(row(prefix, 'ordering')).toHaveTextContent('Orders from the venue QR are on');
+    expect(row(prefix, 'tables')).toHaveTextContent('1 table');
+  });
+
+  it('opens the row holding a refused field', async () => {
+    const prefix = open('settings', { food_licences: { ...blankFoodLicences, fssai_number: '12' } }, true);
+
+    fireEvent.click(screen.getByTestId(`${prefix}-save`));
+
+    await waitFor(() => expect(row(prefix, 'licences')).toHaveAttribute('aria-expanded', 'true'));
+    expect(row(prefix, 'tables')).toHaveAttribute('aria-expanded', 'false');
+    expect(h.save).not.toHaveBeenCalled();
+  });
+
+  it('keeps only the switch while the venue serves no food', () => {
+    const prefix = open('settings', { offers_food: false }, true);
+    expect(screen.queryByTestId(`${prefix}-food-rows`)).toBeNull();
   });
 });

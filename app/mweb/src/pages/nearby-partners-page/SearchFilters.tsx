@@ -10,6 +10,8 @@ import { SEARCH_CATEGORIES } from './queries';
 import type { NearbySearchState } from './useNearbySearch';
 
 const CHIP_SX = { height: 36, minHeight: 36, fontWeight: 600 } as const;
+/** The radius and category pills sit on the soft fill. */
+const PILL_SX = { bgcolor: 'var(--duncit-soft)', px: 2 } as const;
 
 interface Props {
   state: NearbySearchState;
@@ -42,8 +44,8 @@ export default function SearchFilters({ state }: Readonly<Props>) {
   return (
     <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: 1 }} data-testid="nearby-search-filters">
       <DuncitButton
-        variant="outlined"
         color="inherit"
+        sx={PILL_SX}
         endIcon={<KeyboardArrowDownRoundedIcon />}
         aria-haspopup="dialog"
         onClick={() => setSheet('radius')}
@@ -52,8 +54,8 @@ export default function SearchFilters({ state }: Readonly<Props>) {
         {`${t('podRequests.radiusLabel')} ${kmLabel(state.radiusKm)}`}
       </DuncitButton>
       <DuncitButton
-        variant="outlined"
         color="inherit"
+        sx={PILL_SX}
         endIcon={<KeyboardArrowDownRoundedIcon />}
         aria-haspopup="dialog"
         onClick={() => setSheet('category')}

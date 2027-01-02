@@ -1,3 +1,4 @@
+import { StyleSheet } from 'react-native';
 import { fireEvent, screen } from '@testing-library/react-native';
 
 import { useClubHosts } from '@/hooks/useClubHosts';
@@ -81,18 +82,30 @@ describe('ClubHostsScreen', () => {
     expect(screen.getByTestId('club-hosts-title')).toHaveTextContent('Smash Club');
     expect(screen.getByTestId('club-hosts-inactive-alert')).toBeOnTheScreen();
     expect(screen.getByTestId('club-host-u1-last-pod')).toHaveTextContent(
-      'clubAdmin.hosts.colLastPoddate(2031-05-01)',
+      'date(2031-05-01)clubAdmin.hosts.colLastPod',
     );
     expect(screen.getByTestId('club-host-u2-last-pod')).toHaveTextContent(
-      'clubAdmin.hosts.colLastPodclubAdmin.hosts.noPodYet',
+      'clubAdmin.hosts.noPodYetclubAdmin.hosts.colLastPod',
     );
     expect(screen.getByTestId('club-host-u2-inactive')).toBeOnTheScreen();
     expect(mockUseHosts).toHaveBeenLastCalledWith('c1', '');
   });
 
+  it('draws each host as its own card, edged only for an inactive one', () => {
+    renderWithProviders(<ClubHostsScreen />);
+    const edge = (id: string) =>
+      StyleSheet.flatten(screen.getByTestId(`club-host-${id}-card`).props.style).borderTopColor;
+    expect(edge('u2')).toBeDefined();
+    expect(edge('u2')).not.toEqual(edge('u1'));
+  });
+
   it('searches the hosts on the server', () => {
     renderWithProviders(<ClubHostsScreen />);
-    fireEvent.changeText(screen.getByTestId('field-club-hosts-search'), '  asha ');
+    const search = screen.getByTestId('field-club-hosts-search');
+    // The pill names itself: no separate label above it, as on mWeb.
+    expect(search).toHaveProp('placeholder', 'clubAdmin.hosts.search');
+    expect(screen.queryByText('clubAdmin.hosts.search')).toBeNull();
+    fireEvent.changeText(search, '  asha ');
     expect(mockUseHosts).toHaveBeenLastCalledWith('c1', 'asha');
   });
 

@@ -6,27 +6,38 @@ import {
 } from '@/graphql/notification';
 import { getItem, removeItem, setItem } from '@/services/secure-storage';
 import { graphqlRequest } from '@/services/graphql.client';
+import { liveActivityStartToken } from '@/services/live-activity';
 import { registerForPushNotifications } from '@/services/notifications.service';
 
 /**
- * Expo push registration (BUG-C). Wires {@link registerForPushNotifications}
- * (permission + Expo token) to the server contract so the backend can deliver
- * native pushes to this device. Every call is best-effort — a registration
+ * Push registration (BUG-C). Wires {@link registerForPushNotifications}
+ * (permission + this phone's tokens) to the server contract so the backend can
+ * deliver native pushes to this device. Every call is best-effort — a registration
  * failure must never block login/logout — so callers fire-and-forget and we
  * swallow errors here.
  */
 const PUSH_TOKEN_KEY = 'duncit.push.token';
 
-/** Request permission, fetch the Expo token, persist it locally and register it
- * with the server. No-op (returns silently) when permission is denied. */
+/** Request permission, fetch the phone's tokens, persist the one it is filed under
+ * and register them with the server. No-op (returns silently) when permission is denied. */
 export async function syncExpoPushToken(): Promise<void> {
   try {
-    const token = await registerForPushNotifications();
-    if (!token) return;
+    const tokens = await registerForPushNotifications();
+    if (!tokens) return;
+    const { token, deviceToken } = tokens;
     await setItem(PUSH_TOKEN_KEY, token);
+    const liveStartToken = await liveActivityStartToken();
     await graphqlRequest(
       MobileSaveExpoPushTokenDocument,
-      { token, platform: Platform.OS },
+      // Android draws the countdown on a notification, an iPhone as a Live Activity
+      // (both from modules/request-countdown).
+      {
+        token,
+        deviceToken,
+        liveStartToken,
+        platform: Platform.OS,
+        countdown: Platform.OS === 'android',
+      },
       { auth: true },
     );
   } catch {

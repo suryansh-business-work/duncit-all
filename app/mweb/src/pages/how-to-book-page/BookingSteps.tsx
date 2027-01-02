@@ -5,6 +5,7 @@ import ConfirmationNumberOutlinedIcon from '@mui/icons-material/ConfirmationNumb
 import CreditCardRoundedIcon from '@mui/icons-material/CreditCardRounded';
 import TouchAppOutlinedIcon from '@mui/icons-material/TouchAppOutlined';
 import type { BookingStep } from '@duncit/utils';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 const ICONS: Record<BookingStep['key'], ReactElement> = {
   pick: <TouchAppOutlinedIcon />,
@@ -16,7 +17,7 @@ const ICONS: Record<BookingStep['key'], ReactElement> = {
 /** The steps as a line from top to bottom: one icon each, joined by a dashed thread. */
 export default function BookingSteps({ steps }: Readonly<{ steps: BookingStep[] }>) {
   return (
-    <Stack component="ol" sx={{ listStyle: 'none', m: 0, p: 0 }}>
+    <Stack component="ol" sx={{ listStyle: 'none', m: 0, p: 0, ...RISE_CHILDREN_SX }}>
       {steps.map((step, index) => (
         <Stack component="li" key={step.key} direction="row" spacing={2} useFlexGap sx={{ position: 'relative' }}>
           {index < steps.length - 1 ? (
@@ -40,7 +41,7 @@ export default function BookingSteps({ steps }: Readonly<{ steps: BookingStep[] 
           >
             {ICONS[step.key]}
           </Box>
-          <Box sx={{ minWidth: 0, pb: 2.75 }}>
+          <Box sx={{ minWidth: 0, pb: 2.5 }}>
             <Typography component="h2" variant="body1" sx={{ fontWeight: 700 }}>
               {step.title}
             </Typography>

@@ -104,6 +104,7 @@ export default function OnboardingQuestionForm({ open, title, initialValues, sav
               control={control}
               name="sort_order"
               label={t('onboarding.onboardingQuestions.sort')}
+              hint={t('onboarding.onboardingQuestions.sortHint')}
               type="number"
               sx={{ width: { sm: 160 } }}
               fullWidth={false}

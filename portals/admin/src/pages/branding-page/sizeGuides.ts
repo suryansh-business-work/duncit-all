@@ -17,9 +17,9 @@ const FAVICON_GUIDE =
   'Square PNG 512×512 px (min 192×192), transparent background — shown at 48×48 in browser tabs and 180×180 on iOS home screens.';
 const LOGO_GUIDE =
   'Transparent PNG/SVG — square 512×512 px, or wordmark up to 1024×256 px (max 4:1). Rendered at 36–58 px height in headers and auth pages.';
-const SPLASH_PORTRAIT_IMAGE =
+export const SPLASH_PORTRAIT_IMAGE =
   'Portrait 9:20 — 1080×2400 px JPG/PNG, ≤ 1 MB. Fills the whole screen while the app boots, so the edges may be cropped: keep the logo and text in the middle 80%.';
-const SPLASH_PORTRAIT_VIDEO =
+export const SPLASH_PORTRAIT_VIDEO =
   'Portrait 9:20 — 1080×2400 px MP4 (H.264), 3–6 s, ≤ 10 MB, no audio. Auto-plays muted and fills the whole screen, so keep the logo and text in the middle 80%.';
 
 /** The 1A / 1B / 1C platform accordions with their recommended asset sizes. */

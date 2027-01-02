@@ -92,6 +92,7 @@ export function GiftCardBuySection({ storefront, design, onContinue }: Readonly<
         artworkBackUrl={design.back_image_url}
         amountLabel={formatMoney(currency, totals.amount)}
         minHeight={180}
+        validityMonths={settings.validity_months}
       />
       <GiftCardAmountPicker
         denominations={settings.denominations}

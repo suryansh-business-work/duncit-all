@@ -6,6 +6,17 @@ import {
 } from '@modules/venues/venue/venue.constants';
 import type { VenueFoodTaxMode } from '@modules/venues/venue/venue.model';
 import { isDuplicateKeyError } from '@utils/mongo-error';
+import {
+  GST_DEFAULT_SHOP_RATES,
+  GST_DEFAULT_SLABS,
+  GST_DEFAULT_SPECIFIED_PREMISES,
+  GST_TYPE_DEFAULT_RATES,
+  GST_TYPE_KEYS,
+  type IGstCategoryRate,
+  type IGstSetup,
+  type IGstTypeRate,
+} from './gstDefaults';
+import { taxDeductionSettingsSchema, type ITaxDeductionSettings } from './taxDeduction.model';
 
 export interface IFinanceSettings extends Document {
   singleton_key: string;
@@ -17,6 +28,10 @@ export interface IFinanceSettings extends Document {
   // the *_share_pct fields are legacy/dormant (kept for stored data only).
   default_host_share_pct: number;
   default_host_commission_pct: number;
+  /** Commission on a pod at the host's own venue (venues/hostVenue). Null = own-venue pods are not offered. */
+  default_own_venue_commission_pct?: number | null;
+  /** When already-onboarded hosts were given their own-venue rate; see hostVenue.rates.migration. */
+  own_venue_rates_backfilled_at?: Date | null;
   default_venue_share_pct: number;
   default_venue_commission_pct: number;
   // Venue-offer pricing defaults (finance/pricingInclusion): an amount offered
@@ -55,6 +70,15 @@ export interface IFinanceSettings extends Document {
   business_name: string;
   business_address: string;
   business_gstin: string;
+  /** Duncit's registered legal name and TAN (Finance › GST & tax). Empty until entered. */
+  business_legal_name: string;
+  business_tan: string;
+  /** Hold the pod shop as view only until GSTIN and TAN are on file (finance/podShopOrdering). Off by default. */
+  pod_shop_needs_tax_ids?: boolean;
+  /** The per-payment-type GST rates (finance/gstRates); every switch off by default. */
+  gst_setup?: IGstSetup;
+  /** TDS and TCS on partner payouts (finance/taxDeduction.model); both switches off by default. */
+  tax_deductions?: ITaxDeductionSettings;
   // Whether Duncit is GST-registered (finance/gstRegistration). Off = no GST is
   // charged on any bill. null on a document saved before the switch existed:
   // it reads ON when it already charges GST or holds a valid GSTIN, so no
@@ -210,6 +234,57 @@ const minWithdrawalSchema = new Schema<IMinWithdrawal>(
   { _id: false }
 );
 
+const gstTypeSchema = (rate: number) =>
+  new Schema<IGstTypeRate>(
+    { enabled: { type: Boolean, default: false }, rate: { type: Number, default: rate, min: 0, max: 50 } },
+    { _id: false }
+  );
+
+const gstCategorySchema = new Schema<IGstCategoryRate>(
+  {
+    category_id: { type: String, default: '' },
+    label: { type: String, required: true, trim: true, maxlength: 80 },
+    code: { type: String, default: '', trim: true, maxlength: 8 },
+    rate: { type: Number, required: true, min: 0, max: 50 },
+  },
+  { _id: false }
+);
+
+const gstSetupSchema = new Schema<IGstSetup>(
+  {
+    types: {
+      type: new Schema(
+        Object.fromEntries(
+          GST_TYPE_KEYS.map((key) => [key, { type: gstTypeSchema(GST_TYPE_DEFAULT_RATES[key]), default: () => ({}) }])
+        ),
+        { _id: false }
+      ),
+      default: () => ({}),
+    },
+    event_rates: { type: [gstCategorySchema], default: () => [] },
+    shop_rates: { type: [gstCategorySchema], default: () => GST_DEFAULT_SHOP_RATES.map((row) => ({ ...row })) },
+    valid_slabs: { type: [Number], default: () => [...GST_DEFAULT_SLABS] },
+    commission_sac: { type: String, default: '', trim: true, maxlength: 8 },
+    commission_gst_on_top: { type: Boolean, default: false },
+    specified_premises: {
+      type: new Schema(
+        {
+          tariff_threshold: { type: Number, default: GST_DEFAULT_SPECIFIED_PREMISES.tariff_threshold, min: 0 },
+          restaurant_rate: {
+            type: Number,
+            default: GST_DEFAULT_SPECIFIED_PREMISES.restaurant_rate,
+            min: 0,
+            max: VENUE_FOOD_GST_PCT_MAX,
+          },
+        },
+        { _id: false }
+      ),
+      default: () => ({}),
+    },
+  },
+  { _id: false }
+);
+
 const financeSettingsSchema = new Schema<IFinanceSettings>(
   {
     singleton_key: { type: String, required: true, unique: true, default: 'finance' },
@@ -217,6 +292,8 @@ const financeSettingsSchema = new Schema<IFinanceSettings>(
     gst_pct: { type: Number, default: 18, min: 0, max: 50 },
     default_host_share_pct: { type: Number, default: 60, min: 0, max: 100 },
     default_host_commission_pct: { type: Number, default: 10, min: 0, max: 100 },
+    default_own_venue_commission_pct: { type: Number, default: null, min: 0, max: 100 },
+    own_venue_rates_backfilled_at: { type: Date, default: null },
     default_venue_share_pct: { type: Number, default: 90, min: 0, max: 100 },
     default_venue_commission_pct: { type: Number, default: 10, min: 0, max: 100 },
     venue_gst_inclusive: { type: Boolean, default: true },
@@ -242,6 +319,11 @@ const financeSettingsSchema = new Schema<IFinanceSettings>(
     business_address: { type: String, default: '' },
     business_gstin: { type: String, default: '' },
     gst_registered: { type: Boolean, default: null },
+    business_legal_name: { type: String, default: '', trim: true, maxlength: 200 },
+    business_tan: { type: String, default: '' },
+    pod_shop_needs_tax_ids: { type: Boolean, default: false },
+    gst_setup: { type: gstSetupSchema, default: () => ({}) },
+    tax_deductions: { type: taxDeductionSettingsSchema, default: () => ({}) },
     invoice_label: { type: String, default: 'TAX INVOICE' },
     invoice_support_email: { type: String, default: '' },
     invoice_support_phone: { type: String, default: '' },

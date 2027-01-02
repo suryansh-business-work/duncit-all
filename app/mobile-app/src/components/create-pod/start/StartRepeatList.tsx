@@ -1,6 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
-import { coverImageUrl, formatMoney } from '@duncit/utils';
+import { coverImageUrl, formatStatementMoney } from '@duncit/utils';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { PodThumb } from '@/components/host-manage/PodThumb';
@@ -22,11 +22,14 @@ export function StartRepeatList({ pods, currencySymbol, onRepeat }: Readonly<Pro
   const { muted } = useThemeColors();
   const podLine = (pod: RecentHostPod) =>
     [
+      pod.locality,
       t('mweb.createPod.start.spots', { count: pod.no_of_spots }),
       pod.pod_type === 'FREE'
         ? t('mweb.createPod.summaryFree')
-        : formatMoney(pod.pod_amount, { symbol: currencySymbol }),
-    ].join(' · ');
+        : formatStatementMoney(pod.pod_amount, currencySymbol),
+    ]
+      .filter(Boolean)
+      .join(' · ');
 
   return (
     <SurfaceCard gap={4}>
@@ -40,7 +43,7 @@ export function StartRepeatList({ pods, currencySymbol, onRepeat }: Readonly<Pro
           onPress={() => onRepeat(pod.id)}
           alignItems="center"
           gap={12}
-          paddingVertical={10}
+          paddingVertical={8}
           borderTopWidth={index === 0 ? 0 : 1}
           borderColor="$borderColor"
           pressStyle={PRESS_STYLE.control}

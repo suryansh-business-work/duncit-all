@@ -28,7 +28,7 @@ interface Props {
   micBusy?: boolean;
 }
 
-const selectSx = { minWidth: 0, maxWidth: { xs: '100%', sm: 220 }, '& .MuiSelect-select': { py: 0.75, fontSize: '0.8125rem' } };
+const selectSx = { minWidth: 0, maxWidth: { xs: '100%', sm: 220 }, '& .MuiSelect-select': { py: 1, fontSize: '0.8125rem' } };
 
 /** Under the input: model, Deep think and effort, microphone, environment and sources — saved with the conversation. */
 export default function ComposerControls({ value, onChange, models, defaultModel, deepThinkModel, environments, allowedSources, mic, disabled, micBusy = false }: Readonly<Props>) {

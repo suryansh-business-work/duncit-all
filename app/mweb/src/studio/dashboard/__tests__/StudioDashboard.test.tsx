@@ -5,6 +5,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ConfirmProvider } from '@duncit/dialogs';
+import { motion } from '@duncit/auth-tokens';
 import { STUDIO_OPTION_LIST, type PartnerStudioMode, type StudioOptionItem, type SwitchableVenue } from '@duncit/utils';
 import StudioDashboard from '../StudioDashboard';
 
@@ -126,6 +127,13 @@ beforeEach(() => {
 });
 
 describe('a studio’s dashboard: earnings and activity', () => {
+  it('rises its sections in turn, and holds still for less motion', () => {
+    show('HOST');
+    const css = Array.from(document.querySelectorAll('style'), (node) => node.textContent).join('');
+    expect(css).toMatch(new RegExp(`nth-child\\(2\\)\\{[^}]*animation-delay:${motion.stagger}ms`));
+    expect(css).toContain('prefers-reduced-motion');
+  });
+
   it('greets the partner, then shows what they earned and how it moved', async () => {
     answers.StudioEarnings = partner('host');
     show('HOST');
@@ -175,11 +183,11 @@ describe('a studio’s dashboard: earnings and activity', () => {
     expect(await screen.findByTestId('earnings-total')).toHaveTextContent('₹3,000');
   });
 
-  it('leaves an empty bar without a figure over it', async () => {
+  it('draws an empty bar as a thin line with its zero over it', async () => {
     answers.StudioEarnings = partner('host', { trend: trend([['2026-12-07T00:00:00.000Z', 0, 0], ['2026-12-14T00:00:00.000Z', 3000, 4]]) });
     show('HOST');
-    expect(await screen.findByTestId('earnings-bar-2026-12-07T00:00:00.000Z')).toHaveStyle({ height: '0%' });
-    expect(within(screen.getByTestId('earnings-bars')).queryByText('₹0')).not.toBeInTheDocument();
+    expect(await screen.findByTestId('earnings-bar-2026-12-07T00:00:00.000Z')).toHaveStyle({ height: '0%', minHeight: '4px' });
+    expect(within(screen.getByTestId('earnings-bars')).getByText('₹0')).toBeInTheDocument();
   });
 });
 

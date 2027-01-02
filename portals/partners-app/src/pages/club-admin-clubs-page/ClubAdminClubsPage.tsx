@@ -24,7 +24,7 @@ export default function ClubAdminClubsPage() {
 
   return (
     <Stack spacing={2.5} sx={{ width: '100%' }}>
-      <Stack spacing={0.25}>
+      <Stack spacing={0.5}>
         <Typography variant="h5" component="h1" sx={{
           fontWeight: 950
         }}>{t('clubAdmin.clubs.yourClubs')}</Typography>

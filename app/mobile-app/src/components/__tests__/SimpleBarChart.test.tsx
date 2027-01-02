@@ -36,4 +36,23 @@ describe('SimpleBarChart', () => {
     expect(screen.getByText('3')).toBeOnTheScreen();
     expect(screen.getByText('Jul')).toBeOnTheScreen();
   });
+
+  it('draws one row per datum, with full labels, when horizontal', () => {
+    renderWithProviders(
+      <SimpleBarChart
+        horizontal
+        data={[
+          { label: 'Reflective dog collar', value: 8 },
+          { label: 'Cat bowl', value: 2 },
+        ]}
+      />,
+    );
+    expect(screen.getByTestId('bar-chart-Reflective dog collar')).toHaveTextContent(
+      'Reflective dog collar8',
+    );
+    expect(screen.getByTestId('bar-chart')).toHaveProp(
+      'aria-label',
+      'Reflective dog collar 8, Cat bowl 2',
+    );
+  });
 });

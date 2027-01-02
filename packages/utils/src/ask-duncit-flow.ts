@@ -5,6 +5,8 @@
  * to their own GraphQL client and logger.
  */
 import {
+  applyActionEvent,
+  applyRating,
   emptyThread,
   prependOlder,
   streamingIdOf,
@@ -29,7 +31,8 @@ export interface AskDuncitThreadSetters {
 }
 
 /**
- * Open a conversation: its newest page replaces the thread. The conversation
+ * Open a conversation: its newest page replaces the thread, which is emptied
+ * first so the one left behind is neither shown nor written to meanwhile. The conversation
  * already on screen (the one the first send just created) is kept as it is.
  * Returns the cancel function for the effect's cleanup.
  */
@@ -48,6 +51,7 @@ export function openAskDuncitThread(
     return cancel;
   }
   if (current.conversationId === conversationId && current.messages.length) return cancel;
+  if (current.conversationId !== conversationId) io.setThread(emptyThread(conversationId));
   io.setLoading(true);
   io.setLoadError(false);
   fetchPage(conversationId)
@@ -76,12 +80,68 @@ export async function loadOlderAskDuncit(
   io.setLoading(true);
   try {
     const page = await fetchPage(current.conversationId, first?.id);
-    io.setThread((prev) => prependOlder(prev, page.items, page.hasMore));
+    // Another conversation may have been opened while this page was on its way.
+    io.setThread((prev) => (prev.conversationId === current.conversationId ? prependOlder(prev, page.items, page.hasMore) : prev));
   } catch (error) {
     io.onError(error);
   } finally {
     io.setLoading(false);
   }
+}
+
+export type AskDuncitFetchMessage = (messageId: string) => Promise<AskDuncitMessageView | null | undefined>;
+
+type AskDuncitThreadIo = Pick<AskDuncitThreadSetters, 'setThread' | 'onError'>;
+
+/**
+ * An approval or an undo that failed may still have happened (the reply was lost), or the proposal
+ * may have expired or been decided on another device: read the answer carrying it again.
+ * Resolves to the proposal's status now, or null when it could not be read.
+ */
+export async function refreshAskDuncitAction(
+  current: AskDuncitThreadState,
+  actionId: string,
+  fetchMessage: AskDuncitFetchMessage,
+  io: AskDuncitThreadIo,
+): Promise<string | null> {
+  const carries = (m: AskDuncitMessageView) => m.actions.some((a) => a.id === actionId);
+  const owner = current.messages.find(carries);
+  if (!owner) return null;
+  try {
+    const fresh = (await fetchMessage(owner.id))?.actions.find((a) => a.id === actionId);
+    if (!fresh) return null;
+    io.setThread((prev) => (prev.messages.some(carries) ? applyActionEvent(prev, fresh) : prev));
+    return fresh.status;
+  } catch (error) {
+    io.onError(error);
+    return null;
+  }
+}
+
+/** Light the thumb at once; one the server did not save goes back to what it was. */
+export async function rateAskDuncitAnswer(messageId: string, rating: string, save: () => Promise<unknown>, io: AskDuncitThreadIo): Promise<void> {
+  let before: string | null = null;
+  io.setThread((prev) => {
+    before = prev.messages.find((m) => m.id === messageId)?.feedback_rating ?? null;
+    return applyRating(prev, messageId, rating);
+  });
+  try {
+    await save();
+  } catch (error) {
+    // Only this tap is taken back: a later one on the other thumb stays.
+    io.setThread((prev) => (prev.messages.some((m) => m.id === messageId && m.feedback_rating === rating) ? applyRating(prev, messageId, before) : prev));
+    io.onError(error);
+  }
+}
+
+/**
+ * The composer empties as it hands a message over. One the server never took (`false`, or a send
+ * that broke) is put back.
+ */
+export function restoreUnsentAskDuncit(sent: void | Promise<boolean>, restore: () => void): void {
+  Promise.resolve(sent).then((ok) => {
+    if (ok === false) restore();
+  }, restore);
 }
 
 /** The mic: start listening. Resolves to the copy key of why it could not, or null. */

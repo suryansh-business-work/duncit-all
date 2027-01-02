@@ -14,6 +14,7 @@ import {
 } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { PinnedActions } from '@/components/PinnedActions';
 import { usePublicFinance } from '@/hooks/usePublicFinance';
 import { useTranslation } from '@/hooks/useTranslation';
 import { saveFoodMenu, saveFoodSetup } from '@/services/venue-food-menu';
@@ -89,18 +90,8 @@ export function FoodMenuForm({ venue, config, part, onSaved }: Readonly<Props>) 
     <FoodMenuDishes control={control} trigger={trigger} config={config} currency={currency} />
   );
 
-  return (
-    <YStack gap={16} testID="food-menu-form">
-      {part === 'menu' ? (
-        dishes
-      ) : (
-        <FoodSettingsFields
-          control={control}
-          config={config}
-          venue={venue}
-          dishes={part === 'all' ? dishes : null}
-        />
-      )}
+  const foot = (
+    <>
       {notice ? (
         <Text
           role={notice.tone === 'ok' ? 'status' : 'alert'}
@@ -114,10 +105,29 @@ export function FoodMenuForm({ venue, config, part, onSaved }: Readonly<Props>) 
       <DuncitButton
         testID="food-menu-save"
         label={t('venueFoodOwner.common.save')}
+        size="lg"
+        fullWidth
         loading={busy}
         disabled={busy}
         onPress={() => fireAndForget(submit())}
       />
+    </>
+  );
+
+  return (
+    <YStack gap={16} testID="food-menu-form">
+      {part === 'menu' ? (
+        dishes
+      ) : (
+        <FoodSettingsFields
+          control={control}
+          config={config}
+          venue={venue}
+          dishes={part === 'all' ? dishes : null}
+        />
+      )}
+      {/* Food Settings keeps its Save under the screen; the dishes keep theirs in place. */}
+      {part === 'menu' ? foot : <PinnedActions>{foot}</PinnedActions>}
     </YStack>
   );
 }

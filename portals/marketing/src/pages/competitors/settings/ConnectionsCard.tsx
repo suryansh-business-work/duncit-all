@@ -22,7 +22,7 @@ export default function ConnectionsCard({ settings }: Readonly<{ settings: Setti
   const { t } = useTranslation();
   return (
     <SectionCard title={t('marketing.competitors.settings.connectionsTitle')} subtitle={t('marketing.competitors.settings.connectionsSubtitle')}>
-      <Stack spacing={1.25} data-testid="competitor-connections">
+      <Stack spacing={1.5} data-testid="competitor-connections">
         {NEEDS.map(({ key, label, hint, to }) => {
           const ready = settings[key];
           return (

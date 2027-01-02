@@ -119,7 +119,7 @@ describe('Splitting the bill', () => {
     fireEvent.click(within(dialog).getByTestId('pay-split-items'));
     expect(within(dialog).getByText('Pick at least one item.')).toBeTruthy();
     expect(within(dialog).queryByTestId('pay-submit')).toBeNull();
-    const coffee = () => within(dialog).getByRole('checkbox', { name: /Cold coffee/ });
+    const coffee = () => within(dialog).getByRole('switch', { name: /Cold coffee/ });
     fireEvent.click(coffee());
     fireEvent.click(coffee());
     expect(within(dialog).queryByTestId('pay-submit')).toBeNull();
@@ -133,10 +133,10 @@ describe('Splitting the bill', () => {
     expect(inputsOf(server, 'WebPosCard')[0]).toMatchObject({ amount_paise: 12000, line_ids: ['l-2'] });
 
     fireEvent.click(within(dialog).getByTestId('pay-split-items'));
-    const taken = within(dialog).getByRole('checkbox', { name: '1 × Cold coffee · In another payment' }) as HTMLInputElement;
+    const taken = within(dialog).getByRole('switch', { name: '1 × Cold coffee · In another payment' }) as HTMLInputElement;
     expect(taken.disabled).toBe(true);
     expect(taken.checked).toBe(false);
-    fireEvent.click(within(dialog).getByRole('checkbox', { name: /Masala chai/ }));
+    fireEvent.click(within(dialog).getByRole('switch', { name: /Masala chai/ }));
     expect(amountBox(dialog).value).toBe('40');
   });
 });

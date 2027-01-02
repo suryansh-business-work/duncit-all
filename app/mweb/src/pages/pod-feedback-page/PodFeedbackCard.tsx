@@ -5,6 +5,7 @@ import {
   type PodFeedbackAspect,
   type PodFeedbackScores,
 } from '@duncit/utils';
+import PinnedBottomBar, { PINNED_BAR_ROOM } from '../../components/PinnedBottomBar';
 import PodFeedbackFields from '../../components/pod-feedback/PodFeedbackFields';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -45,31 +46,36 @@ export default function PodFeedbackCard({
   const busyLabel = rated ? t('mweb.podFeedback.updating') : t('mweb.podFeedback.submitting');
 
   return (
-    <Card data-testid="pod-feedback-card">
-      <CardContent sx={{ p: 2 }}>
-        <Stack spacing={1.5}>
-          <Typography component="h1" sx={{ fontSize: 20, fontWeight: 600, lineHeight: 1.25 }}>
-            {t('mweb.podFeedback.title', { vars: { title: podTitle } })}
-          </Typography>
-          <Typography variant="body2" sx={{
-            color: "text.secondary"
-          }}>
-            {t('mweb.podFeedback.subtitle')}
-          </Typography>
-          {rated && (
-            <Alert severity="info" data-testid="pod-feedback-already-rated">
-              {t('mweb.podFeedback.alreadyRated')}
-            </Alert>
-          )}
+    <>
+      <Card data-testid="pod-feedback-card" sx={{ mb: PINNED_BAR_ROOM }}>
+        <CardContent sx={{ p: 2 }}>
+          <Stack spacing={1.5}>
+            <Typography component="h1" sx={{ fontSize: 20, fontWeight: 600, lineHeight: 1.25 }}>
+              {t('mweb.podFeedback.title', { vars: { title: podTitle } })}
+            </Typography>
+            <Typography variant="body2" sx={{
+              color: "text.secondary"
+            }}>
+              {t('mweb.podFeedback.subtitle')}
+            </Typography>
+            {rated && (
+              <Alert severity="info" data-testid="pod-feedback-already-rated">
+                {t('mweb.podFeedback.alreadyRated')}
+              </Alert>
+            )}
 
-          <PodFeedbackFields
-            aspects={aspects}
-            scores={scores}
-            onScore={onScore}
-            message={message}
-            onMessage={onMessage}
-          />
-
+            <PodFeedbackFields
+              aspects={aspects}
+              scores={scores}
+              onScore={onScore}
+              message={message}
+              onMessage={onMessage}
+            />
+          </Stack>
+        </CardContent>
+      </Card>
+      <PinnedBottomBar testId="pod-feedback-bar">
+        <Stack spacing={1} sx={{ flex: 1, minWidth: 0 }}>
           {failed && (
             <Alert severity="error" data-testid="pod-feedback-error">
               {t('mweb.podFeedback.failed')}
@@ -80,15 +86,12 @@ export default function PodFeedbackCard({
               {t('mweb.podFeedback.saved')}
             </Alert>
           )}
-
-          <Stack direction="row" spacing={1} sx={{
-            justifyContent: "flex-end"
-          }}>
+          <Stack direction="row" spacing={1}>
             <DuncitButton
               variant="outlined"
               onClick={onLeave}
               data-testid="pod-feedback-skip"
-              sx={{ minHeight: 44 }}
+              sx={{ minHeight: 44, flex: 1 }}
             >
               {saved ? t('mweb.podFeedback.done') : t('mweb.podFeedback.close')}
             </DuncitButton>
@@ -97,13 +100,13 @@ export default function PodFeedbackCard({
               disabled={!canSubmitPodFeedback(scores) || saving}
               onClick={onSubmit}
               data-testid="pod-feedback-submit"
-              sx={{ minHeight: 44 }}
+              sx={{ minHeight: 44, flex: 1 }}
             >
               {saving ? busyLabel : submitLabel}
             </DuncitButton>
           </Stack>
         </Stack>
-      </CardContent>
-    </Card>
+      </PinnedBottomBar>
+    </>
   );
 }

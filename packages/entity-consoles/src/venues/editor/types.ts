@@ -1,5 +1,5 @@
 import type { AdminCategoryValue } from '@duncit/category';
-import type { VenueSpaceValues } from '@duncit/forms/schemas';
+import { blankVenueTaxValues, type VenueSpaceValues, type VenueTaxValues } from '@duncit/forms/schemas';
 import {
   blankFoodLicences,
   blankFoodOrdering,
@@ -72,7 +72,7 @@ export interface VenueSettingsValues {
   refund_tiers: VenueRefundTierRow[];
 }
 
-export interface VenueFormValues {
+export interface VenueFormValues extends VenueTaxValues {
   /** Empty while creating; the venue's doc id while editing. */
   id: string;
   owner_user_id: string;
@@ -177,6 +177,7 @@ export const blankVenueValues: VenueFormValues = {
   address_line2: '',
   documents: [],
   gstin: '',
+  ...blankVenueTaxValues,
   pan: '',
   owner_name: '',
   owner_email: '',

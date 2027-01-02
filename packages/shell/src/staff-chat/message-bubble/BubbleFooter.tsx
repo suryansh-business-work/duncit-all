@@ -55,7 +55,7 @@ export default function BubbleFooter({
       spacing={0.5}
       sx={{
         alignItems: "center",
-        mt: 0.25
+        mt: 0.5
       }}>
       <Tooltip title={at ? formats.full.format(at) : ''}>
         <Typography variant="caption" sx={{ opacity: 0.7, flex: 1, cursor: 'default' }}>

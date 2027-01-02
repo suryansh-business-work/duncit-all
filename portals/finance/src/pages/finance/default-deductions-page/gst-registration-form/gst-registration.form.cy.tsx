@@ -52,4 +52,13 @@ describe('GstRegistrationForm', () => {
     await waitFor(() => expect(save()).toBeDisabled());
     expect(rate()).toHaveValue(5);
   });
+
+  it('names the Act, and warns once the ticket rate is not one admissions are rated at', () => {
+    render(<GstRegistrationForm {...props()} />);
+    expect(screen.getByText(/^Rule: CGST Act s\.22 and s\.24/)).toBeInTheDocument();
+    expect(screen.queryByText(/usually rated 18%/)).not.toBeInTheDocument();
+
+    fireEvent.change(rate(), { target: { value: '12' } });
+    expect(screen.getByText(/usually rated 18%/)).toBeInTheDocument();
+  });
 });

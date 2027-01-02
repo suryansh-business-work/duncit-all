@@ -9,6 +9,7 @@ import { DuncitDialog } from '@/components/DuncitDialog';
 import { VenueVideoPlayer } from '@/components/details/VenueVideoPlayer';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   item: Pick<VenueFoodItem, 'id' | 'name' | 'videos'>;
@@ -29,6 +30,7 @@ export function FoodItemVideos({ item }: Readonly<Props>) {
   return (
     <>
       <XStack
+        hitSlop={hitSlopFor(28)}
         testID={`food-item-videos-${item.id}`}
         role="button"
         tabIndex={0}
@@ -41,7 +43,7 @@ export function FoodItemVideos({ item }: Readonly<Props>) {
         borderRadius={999}
         borderWidth={1}
         borderColor="$borderColor"
-        paddingHorizontal={10}
+        paddingHorizontal={8}
         paddingVertical={4}
       >
         <MaterialIcons name="play-circle-outline" size={16} color={color} />

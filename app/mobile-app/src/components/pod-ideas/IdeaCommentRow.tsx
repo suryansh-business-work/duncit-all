@@ -6,6 +6,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { formatRelative } from '@/utils/date-format';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   comment: PodIdeaComment;
@@ -22,7 +23,7 @@ export function IdeaCommentRow({ comment, canDelete, onDelete }: Readonly<Props>
   const initial = (author?.first_name?.[0] ?? author?.full_name?.[0] ?? 'U').toUpperCase();
 
   return (
-    <XStack gap={10} paddingVertical={10} alignItems="flex-start">
+    <XStack gap={8} paddingVertical={8} alignItems="flex-start">
       <YStack
         width={34}
         height={34}
@@ -50,6 +51,7 @@ export function IdeaCommentRow({ comment, canDelete, onDelete }: Readonly<Props>
       </YStack>
       {canDelete ? (
         <XStack
+          hitSlop={hitSlopFor(26)}
           testID={`idea-comment-delete-${comment.id}`}
           role="button"
           tabIndex={0}

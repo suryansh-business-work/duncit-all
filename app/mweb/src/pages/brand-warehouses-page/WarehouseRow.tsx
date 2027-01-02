@@ -18,7 +18,7 @@ export default function WarehouseRow({ warehouse: w }: Readonly<{ warehouse: Bra
   const state = pickupShiprocketState(w);
   const address = [w.address_line1, w.address_line2, w.city, w.state, w.pincode].filter(Boolean).join(', ');
   return (
-    <Stack spacing={0.75} sx={{ p: 2 }} data-testid={`brand-warehouse-${w.id}`}>
+    <Stack spacing={1} sx={{ p: 2 }} data-testid={`brand-warehouse-${w.id}`}>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexWrap: 'wrap', rowGap: 0.5 }}>
         <Typography sx={{ fontWeight: 700 }}>{w.nickname}</Typography>
         {w.is_default && <Chip size="small" variant="outlined" color="primary" label={t('mweb.brandWarehouses.isDefault')} />}

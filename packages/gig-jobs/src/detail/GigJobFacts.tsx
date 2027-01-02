@@ -11,7 +11,7 @@ import GigIconTile from '../GigIconTile';
 
 function Fact({ icon, label, value }: Readonly<{ icon: ComponentType<SvgIconProps>; label: string; value: string }>) {
   return (
-    <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center', minWidth: 0 }}>
+    <Stack direction="row" spacing={1} sx={{ alignItems: 'center', minWidth: 0 }}>
       <GigIconTile icon={icon} size={40} />
       <Box sx={{ minWidth: 0 }}>
         <Typography variant="caption" color="text.secondary" component="p">

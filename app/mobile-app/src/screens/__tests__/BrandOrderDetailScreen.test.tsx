@@ -97,8 +97,10 @@ describe('BrandOrderDetailScreen', () => {
     fireEvent.press(screen.getByTestId('brand-order-open-shiprocket'));
     expect(open).toHaveBeenCalledWith('https://app.shiprocket.in/seller/orders/details/SR1');
     for (const kind of ['LABEL', 'INVOICE', 'MANIFEST']) {
+      fireEvent.press(screen.getByTestId('brand-order-documents'));
       fireEvent.press(screen.getByTestId(`brand-order-print-${kind}`));
       expect(desk.document).toHaveBeenLastCalledWith(kind, 'print');
+      fireEvent.press(screen.getByTestId('brand-order-documents'));
       fireEvent.press(screen.getByTestId(`brand-order-download-${kind}`));
       expect(desk.document).toHaveBeenLastCalledWith(kind, 'download');
     }

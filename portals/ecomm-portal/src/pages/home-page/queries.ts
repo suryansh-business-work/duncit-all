@@ -17,6 +17,7 @@ export type SectionKind =
   | 'FREE_DELIVERY'
   | 'PAGE_INTRO'
   | 'PRODUCT_FEATURE'
+  | 'PACK_VALUE'
   | 'PET_PODS'
   | 'FAQS'
   | 'PRODUCT_TABS'

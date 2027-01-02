@@ -53,7 +53,7 @@ export function PodClubAdminSheet({
     );
   } else {
     body = (
-      <YStack gap={10}>
+      <YStack gap={8}>
         {admins.map((admin) => (
           <ClubAdminCard
             key={admin.id}
@@ -104,7 +104,7 @@ export function PodClubAdminSheet({
             backgroundColor="$background"
             borderTopLeftRadius={28}
             borderTopRightRadius={28}
-            padding={18}
+            padding={16}
             maxHeight="85%"
           >
             <ModalSafeArea edges={['bottom']} style={SHEET_SAFE_AREA}>
@@ -127,7 +127,7 @@ export function PodClubAdminSheet({
                 {pod?.pod_title ?? ''}
               </Text>
               <ScrollView showsVerticalScrollIndicator={false}>{body}</ScrollView>
-              <XStack gap={10} paddingTop={14}>
+              <XStack gap={8} paddingTop={12}>
                 <YStack flex={1}>
                   <DuncitButton
                     label={t('mweb.podClubAdmin.close')}

@@ -14,7 +14,7 @@ import { NavNode, type ExpandSignal } from './nav-items';
 /** A quiet filter field on the sidebar ground: control height, no fill of its own. */
 const searchSx = {
   '& .MuiOutlinedInput-root': { bgcolor: 'transparent', minHeight: tokens.size.controlMd },
-  '& .MuiOutlinedInput-input': { py: 0.75, fontSize: tokens.font.size.body2 },
+  '& .MuiOutlinedInput-input': { py: 1, fontSize: tokens.font.size.body2 },
 };
 
 export interface NavTreeProps {
@@ -53,7 +53,7 @@ export function NavTree({ nav: navItems, onNavigate }: Readonly<NavTreeProps>) {
   );
   return (
     <>
-      <Box sx={{ px: 1.25, pt: 0.5, pb: 0.5 }}>
+      <Box sx={{ px: 1.5, pt: 0.5, pb: 0.5 }}>
         <TextField
           size="small"
           fullWidth
@@ -83,7 +83,7 @@ export function NavTree({ nav: navItems, onNavigate }: Readonly<NavTreeProps>) {
           {toggleAllLabel}
         </DuncitButton>
       </Box>
-      <List sx={{ px: 1.25, pt: 0.5, pb: 1, flex: 1, overflowY: 'auto' }}>
+      <List sx={{ px: 1.5, pt: 0.5, pb: 1, flex: 1, overflowY: 'auto' }}>
         {nav.length === 0 ? (
           <Typography
             variant="caption"
@@ -98,7 +98,7 @@ export function NavTree({ nav: navItems, onNavigate }: Readonly<NavTreeProps>) {
         )}
       </List>
       {pinned.length > 0 && (
-        <List sx={{ px: 1.25, py: 0 }} data-testid="shell-nav-pinned">
+        <List sx={{ px: 1.5, py: 0 }} data-testid="shell-nav-pinned">
           {pinned.map(renderNode)}
         </List>
       )}

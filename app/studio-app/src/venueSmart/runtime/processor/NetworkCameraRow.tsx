@@ -4,6 +4,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { venueCameraPurposeLabelKey } from '@duncit/utils';
 
+import { spacing } from '@duncit/auth-tokens';
 import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -108,7 +109,7 @@ export function NetworkCameraRow({ camera, running, canStart, onStart, ...run }:
     <SurfaceCard testID={testID} gap={12}>
       <XStack gap={12} alignItems="center">
         <MaterialIcons name="videocam" size={24} color={accent} />
-        <YStack flex={1} gap={2}>
+        <YStack flex={1} gap={spacing.xs}>
           <Text role="heading" fontSize={16} fontWeight="700" color="$color" numberOfLines={1}>
             {camera.name}
           </Text>

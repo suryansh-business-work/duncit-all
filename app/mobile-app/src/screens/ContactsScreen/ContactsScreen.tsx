@@ -1,7 +1,8 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { XStack } from 'tamagui';
+import { Text } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import {
   contactSearchText,
   followActionFor,
@@ -12,6 +13,7 @@ import { filterByQuery } from '@duncit/virtual-scroll';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import {
+  ContactsClearButton,
   ContactsEmpty,
   ContactsFeed,
   ContactsHeader,
@@ -20,7 +22,6 @@ import {
   ContactsRadar,
   type FeedRow,
 } from '@/components/contacts';
-import { DuncitButton } from '@/components/DuncitButton';
 import { StackScreen } from '@/components/StackScreen';
 import { useClearContacts } from '@/hooks/useClearContacts';
 import {
@@ -32,6 +33,7 @@ import {
 import { useContactsInvite } from '@/hooks/useContactsInvite';
 import { useContactsSync } from '@/hooks/useContactsSync';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
+import { useMeasuredHeight } from '@/hooks/useMeasuredHeight';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 import { runUserFollowAction } from '@/services/follow-user';
@@ -46,6 +48,7 @@ export function ContactsScreen() {
   // The box answers every keystroke; the list re-filters once typing pauses.
   const query = useDebouncedValue(search.trim());
   const [busyId, setBusyId] = useState<string | null>(null);
+  const barRoom = useMeasuredHeight();
 
   const { status, viewer, refetch: refetchStatus } = useContactsSyncStatus();
   const contacts = useContactsOnDuncit();
@@ -103,6 +106,7 @@ export function ContactsScreen() {
   const pages = inviting ? invites : contacts;
   const rows: readonly FeedRow[] = inviting ? visibleInvites : visibleContacts;
   const showRadar = !inviting && visibleContacts.length > 0 && viewer;
+  const showInviteBar = inviting && invites.rows.length > 0;
 
   const header = (
     <ContactsHeader
@@ -114,14 +118,10 @@ export function ContactsScreen() {
       search={search}
       onSearch={setSearch}
     >
-      {inviting && invites.rows.length > 0 ? (
-        <ContactsInviteBar
-          selectedCount={invites.selected.length}
-          busy={invites.bulkBusy}
-          result={invites.result}
-          error={invites.inviteError}
-          onInviteSelected={() => fireAndForget(inviteSelected())}
-        />
+      {showInviteBar ? (
+        <Text testID="contacts-invite-hint" fontSize={14} color="$muted">
+          {t('mweb.contacts.inviteBody')}
+        </Text>
       ) : null}
       {showRadar ? (
         <ContactsRadar contacts={visibleContacts} viewer={viewer} onOpen={openProfile} />
@@ -130,17 +130,7 @@ export function ContactsScreen() {
     </ContactsHeader>
   );
 
-  const footer = status ? (
-    <XStack justifyContent="center" paddingTop={16}>
-      <DuncitButton
-        testID="contacts-clear"
-        label={t('mweb.contacts.clear')}
-        variant="ghost"
-        tone="danger"
-        onPress={() => removal.setOpen(true)}
-      />
-    </XStack>
-  ) : null;
+  const footer = status ? <ContactsClearButton onPress={() => removal.setOpen(true)} /> : null;
 
   return (
     <StackScreen title={t('mweb.contacts.title')} testID="contacts-screen">
@@ -166,7 +156,18 @@ export function ContactsScreen() {
         busyKey={invites.busyKey}
         onToggleSelect={invites.toggleSelect}
         onInvite={onInvite}
+        bottomRoom={showInviteBar ? barRoom.height : spacing.xxl}
       />
+      {showInviteBar ? (
+        <ContactsInviteBar
+          selectedCount={invites.selected.length}
+          busy={invites.bulkBusy}
+          result={invites.result}
+          error={invites.inviteError}
+          onInviteSelected={() => fireAndForget(inviteSelected())}
+          onLayout={barRoom.onLayout}
+        />
+      ) : null}
       <ConfirmDialog
         open={removal.open}
         title={t('mweb.contacts.clearConfirmTitle')}

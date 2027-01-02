@@ -24,7 +24,7 @@ function SuggestionRow({ item, facets, onPick }: Readonly<{ item: ListSuggestion
   return (
     <Paper variant="outlined" sx={{ p: 1.5 }} data-testid="wa-list-suggestion">
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ alignItems: { sm: 'center' } }}>
-        <Stack spacing={0.25} sx={{ flex: 1, minWidth: 0 }}>
+        <Stack spacing={0.5} sx={{ flex: 1, minWidth: 0 }}>
           <Typography variant="subtitle2">{item.name}</Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {item.description}

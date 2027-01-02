@@ -3,6 +3,7 @@ import { Text, XStack, YStack } from 'tamagui';
 
 import { AppImage } from '@/components/AppImage';
 import { useTranslation } from '@/hooks/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { Stars } from './Stars';
@@ -33,8 +34,8 @@ export function ReviewCard({
   const upvoted = review.my_vote === 1;
   const downvoted = review.my_vote === -1;
   return (
-    <YStack gap={4} paddingTop={10} borderTopWidth={1} borderColor="$borderColor">
-      <XStack gap={6} alignItems="center">
+    <YStack gap={4} paddingTop={8} borderTopWidth={1} borderColor="$borderColor">
+      <XStack gap={8} alignItems="center">
         <Text fontSize={13} fontWeight="600" color={ink}>
           {review.user_name}
         </Text>
@@ -46,13 +47,13 @@ export function ReviewCard({
         </Text>
       ) : null}
       {review.images.length > 0 ? (
-        <XStack gap={6}>
+        <XStack gap={8}>
           {review.images.map((u) => (
             <AppImage
               key={u}
               source={{ uri: u }}
               accessibilityLabel={t('mweb.podDetails.review')}
-              style={{ width: 56, height: 56, borderRadius: 8 }}
+              style={{ width: 56, height: 56, borderRadius: radii.xs }}
             />
           ))}
         </XStack>

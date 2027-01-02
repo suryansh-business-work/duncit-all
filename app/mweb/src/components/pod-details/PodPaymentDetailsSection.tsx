@@ -1,5 +1,6 @@
 import { Box, Divider, Stack, Typography } from '@mui/material';
 import { useTranslation } from '../../i18n/useTranslation';
+import { AMOUNT_SX } from '../../utils/lineSx';
 
 interface Props {
   amount: number;
@@ -54,9 +55,7 @@ export default function PodPaymentDetailsSection({
             }}>
               {t('mweb.checkout.gst', { vars: { pct: p.gstPct } })}
             </Typography>
-            <Typography data-testid="pod-payment-gst" variant="body2" sx={{
-              fontWeight: 500
-            }}>
+            <Typography data-testid="pod-payment-gst" variant="body2" sx={{ ...AMOUNT_SX, fontWeight: 500 }}>
               {`${p.currency}${p.gst.toFixed(2)}`}
             </Typography>
           </Stack>
@@ -65,6 +64,7 @@ export default function PodPaymentDetailsSection({
       )}
       <Stack
         direction="row"
+        spacing={1}
         sx={{
           justifyContent: "space-between",
           py: 0.5
@@ -80,9 +80,7 @@ export default function PodPaymentDetailsSection({
         }}>
           {t('mweb.podDetails.pricePerSeat')}
         </Typography>
-        <Typography data-testid="pod-payment-total" variant="subtitle2" sx={{
-          fontWeight: 700
-        }}>
+        <Typography data-testid="pod-payment-total" variant="subtitle2" sx={{ ...AMOUNT_SX, fontWeight: 700 }}>
           {p.currency}
           {p.total.toFixed(2)}
         </Typography>

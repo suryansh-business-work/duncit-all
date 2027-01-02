@@ -1,5 +1,5 @@
 import { useFieldArray, type Control } from 'react-hook-form';
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { SectionHeader } from '@/components/SectionHeader';
@@ -45,14 +45,14 @@ export function PriceRulesSection({ control }: Readonly<{ control: Control<Venue
           onRemove={() => remove(index)}
         />
       ))}
-      <XStack gap={8} flexWrap="wrap">
+      <YStack gap={8}>
         <DuncitButton
           testID="venue-pricing-add-weekday-rule"
           label={t('availability.pricingModule.addWeekdayRule')}
           onPress={() => append(emptyRule('WEEKDAY_SURCHARGE'))}
           variant="outline"
           tone="neutral"
-          size="sm"
+          fullWidth
         />
         <DuncitButton
           testID="venue-pricing-add-range-rule"
@@ -60,9 +60,9 @@ export function PriceRulesSection({ control }: Readonly<{ control: Control<Venue
           onPress={() => append(emptyRule('DATE_RANGE'))}
           variant="outline"
           tone="neutral"
-          size="sm"
+          fullWidth
         />
-      </XStack>
+      </YStack>
     </YStack>
   );
 }

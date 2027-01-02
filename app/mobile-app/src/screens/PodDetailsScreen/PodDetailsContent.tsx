@@ -103,7 +103,7 @@ export function PodDetailsContent(props: Readonly<PodDetailsContentProps>) {
       </DetailHero>
       <YStack gap={AIRY_SPACE.section} paddingTop={AIRY_SPACE.gutter}>
         <YStack gap={AIRY_SPACE.cluster}>
-          <Reveal index={0}>
+          <Reveal enter={0}>
             <PodInfo
               pod={pod}
               categoryCrumbs={props.categoryCrumbs}
@@ -112,7 +112,7 @@ export function PodDetailsContent(props: Readonly<PodDetailsContentProps>) {
             />
           </Reveal>
           <ScheduleChangeCard podId={pod.id} onAnswered={props.refetch} />
-          <Reveal index={1}>
+          <Reveal enter={1}>
             <PodSchedule
               pod={pod}
               venue={props.venue}
@@ -136,7 +136,7 @@ export function PodDetailsContent(props: Readonly<PodDetailsContentProps>) {
               <VenueAgreementCard agreement={pod.my_venue_agreement} />
             </YStack>
           ) : null}
-          <Reveal index={2}>
+          <Reveal enter={2}>
             <PodSocialBar
               liked={props.liked}
               likeCount={props.likeCount}

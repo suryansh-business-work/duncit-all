@@ -6,6 +6,7 @@ import { PRESS_STYLE } from '@duncit/buttons-native';
 import type { ChatMessage } from '@/hooks/useChat';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   replyTo: ChatMessage;
@@ -26,7 +27,7 @@ export function ChatReplyStrip({ replyTo, mine, onCancel }: Readonly<Props>) {
       alignItems="center"
       gap={8}
       paddingHorizontal={12}
-      paddingVertical={6}
+      paddingVertical={8}
       backgroundColor="$soft"
       borderTopWidth={1}
       borderColor="$borderColor"
@@ -41,6 +42,7 @@ export function ChatReplyStrip({ replyTo, mine, onCancel }: Readonly<Props>) {
         </Text>
       </YStack>
       <XStack
+        hitSlop={hitSlopFor(36)}
         testID="chat-reply-cancel"
         role="button"
         tabIndex={0}

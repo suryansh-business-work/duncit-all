@@ -39,7 +39,7 @@ export function AnswerActions({
         hitSlop={6}
         onPress={onAccept}
         height={32}
-        paddingHorizontal={14}
+        paddingHorizontal={12}
         alignItems="center"
         borderRadius={999}
         backgroundColor={accentInk}
@@ -57,7 +57,7 @@ export function AnswerActions({
         hitSlop={6}
         onPress={onDeny}
         height={32}
-        paddingHorizontal={14}
+        paddingHorizontal={12}
         alignItems="center"
         borderRadius={999}
         backgroundColor="$soft"
@@ -99,9 +99,9 @@ export function FollowBackAction({
       aria-disabled={pending}
       tabIndex={0}
       hitSlop={6}
-      gap={5}
+      gap={4}
       height={32}
-      paddingHorizontal={14}
+      paddingHorizontal={12}
       alignItems="center"
       borderRadius={999}
       backgroundColor="$soft"

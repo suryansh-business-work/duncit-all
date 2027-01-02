@@ -22,6 +22,7 @@ describe('IconLayoutSection', () => {
   it('defaults to the mWeb surface with TOP/40x40 when no layout is stored', () => {
     renderSection(blankForm);
 
+    expect(screen.getByText('mWeb and the native app keep separate icon layouts. Pick the one you are editing.')).toBeInTheDocument();
     expect(positionButton('Top').getAttribute('aria-pressed')).toBe('true');
     expect(widthField().value).toBe('40');
     expect(heightField().value).toBe('40');

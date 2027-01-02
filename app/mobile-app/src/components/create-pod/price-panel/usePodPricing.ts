@@ -24,6 +24,9 @@ export interface PodPricingInput {
    * venue's minimum business. Absent for a held slot. */
   offerEarnings?: OfferEarningsArgs | null;
   isPhysical: boolean;
+  /** The pod is at the host's own venue: nothing is paid to a venue, and the
+   * own-venue commission applies. */
+  ownVenue?: boolean;
   /** A FREE pod is the only pod allowed to carry no ticket price. */
   isFree: boolean;
 }
@@ -96,6 +99,7 @@ function venueArgsOf(
  */
 export function usePodPricing(input: PodPricingInput): PodPricingState {
   const { podAmount, noOfSpots, venueId, slotPrice, offerEarnings, isPhysical, isFree } = input;
+  const ownVenue = !!input.ownVenue;
   const venuePicked = isPhysical && slotPrice !== null;
   // A free pod has no calculation at all: a ₹0 amount is what makes the
   // earnings hook send nothing, whatever the field still holds.
@@ -104,15 +108,16 @@ export function usePodPricing(input: PodPricingInput): PodPricingState {
     noOfSpots,
     venuePicked ? venueId : null,
     venueArgsOf(venuePicked, slotPrice, offerEarnings),
+    ownVenue,
   );
 
   const ready = !isFree && podAmount > 0 && noOfSpots > 0;
   // The field starts blank, so a paid pod has nothing to publish until the host
   // types a price — ₹0 is never assumed on their behalf.
   const priceMissing = !isFree && podAmount <= 0;
-  // A physical pod always books a venue: until its cost is known (the offer's
+  // A physical pod on a Duncit venue: until its cost is known (the offer's
   // quote, the held slot's price) an answer without it is not this pod's.
-  const venueKnown = !isPhysical || venuePicked;
+  const venueKnown = !isPhysical || ownVenue || venuePicked;
   const fresh = ready && noOfSpots > 1 && venueKnown && !isLoading && Boolean(projection);
 
   return {

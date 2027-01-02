@@ -110,4 +110,22 @@ describe('EmailCard', () => {
       screen.getByText('Your email is verified when you sign in — no action needed here.'),
     ).toBeInTheDocument();
   });
+
+  it('draws every row on the surface it is given, status beside the name', () => {
+    render(
+      <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={[]}>
+        <VerificationCards
+          items={items}
+          surfaceSx={{ borderRadius: '24px' }}
+          onChanged={vi.fn()}
+          onError={vi.fn()}
+        />
+      </MockedProvider>,
+    );
+
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'PAN Not Verified' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByTestId('PendingOutlinedIcon')).not.toBeInTheDocument();
+  });
 });

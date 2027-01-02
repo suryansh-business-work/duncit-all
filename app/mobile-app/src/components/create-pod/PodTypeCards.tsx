@@ -28,7 +28,7 @@ interface CardProps {
   onPress: () => void;
 }
 
-function TypeCard({ testID, label, caption, icon, selected, onPress }: Readonly<CardProps>) {
+export function TypeCard({ testID, label, caption, icon, selected, onPress }: Readonly<CardProps>) {
   const { primary, color } = useThemeColors();
   return (
     <YStack
@@ -91,7 +91,7 @@ export function PodTypeCards({ form }: Readonly<{ form: CreatePodForm }>) {
   };
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <XStack gap={12} role="radiogroup">
         <TypeCard
           testID="create-pod-free"

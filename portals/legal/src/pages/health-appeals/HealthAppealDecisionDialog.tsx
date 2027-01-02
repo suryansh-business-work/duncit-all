@@ -33,7 +33,7 @@ interface Props {
 /** One labelled fact about the appeal: what was deducted, what they said. */
 function Fact({ label, value }: Readonly<{ label: string; value: string }>) {
   return (
-    <Stack spacing={0.25}>
+    <Stack spacing={0.5}>
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         {label}
       </Typography>

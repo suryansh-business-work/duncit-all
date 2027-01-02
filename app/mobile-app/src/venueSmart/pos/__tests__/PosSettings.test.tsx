@@ -59,6 +59,10 @@ const reads = (doc: unknown) => sent(doc).length;
 const open = async () => {
   renderWithProviders(<PosSettingsScreen />);
   await screen.findByTestId('pos-settings-register-reg1');
+};
+const openStaff = async () => {
+  await open();
+  fireEvent.press(screen.getByTestId('pos-settings-section-staff'));
   await screen.findByTestId('pos-settings-staff-st1');
 };
 
@@ -139,7 +143,7 @@ describe('POS settings: tills', () => {
 
 describe('POS settings: staff', () => {
   it('lists each person with their role and PIN state', async () => {
-    await open();
+    await openStaff();
     expect(within(screen.getByTestId('pos-settings-staff-st1')).getByText('Manager')).toBeTruthy();
     expect(within(screen.getByTestId('pos-settings-staff-st1')).getByText('PIN set')).toBeTruthy();
     expect(
@@ -151,15 +155,24 @@ describe('POS settings: staff', () => {
     ).toBeTruthy();
   });
 
+  it('draws no card for a venue with nobody yet, and still offers to add someone', async () => {
+    answers.set(VsPosStaffDocument, { venueStaffMembers: [] });
+    renderWithProviders(<PosSettingsScreen />);
+    fireEvent.press(await screen.findByTestId('pos-settings-section-staff'));
+    expect(await screen.findByTestId('pos-settings-add-staff')).toBeTruthy();
+    expect(screen.queryByLabelText(/^Change /)).toBeNull();
+  });
+
   it('says when the staff did not load', async () => {
     answers.set(VsPosStaffDocument, new Error('offline'));
     renderWithProviders(<PosSettingsScreen />);
+    fireEvent.press(await screen.findByTestId('pos-settings-section-staff'));
     expect(await screen.findByTestId('pos-settings-staff-failed')).toBeTruthy();
   });
 
   it('adds a person with a name and a role', async () => {
     answers.set(VsPosSaveStaffDocument, { saveVenueStaffMember: CHEF });
-    await open();
+    await openStaff();
     fireEvent.press(screen.getByTestId('pos-settings-add-staff'));
     expect(within(screen.getByTestId('pos-staff-form')).getByText('Add a person')).toBeTruthy();
     expect(screen.getByTestId('pos-staff-role-CASHIER').props['aria-checked']).toBe(true);
@@ -178,7 +191,7 @@ describe('POS settings: staff', () => {
 
   it('changes a person and shows why a save was refused', async () => {
     answers.set(VsPosSaveStaffDocument, refusal('POS_CONFLICT', 'Someone changed them already.'));
-    await open();
+    await openStaff();
     fireEvent.press(screen.getByLabelText('Change Meera'));
     fireEvent.press(screen.getByTestId('pos-staff-role-CASHIER'));
     await act(async () => fireEvent.press(screen.getByTestId('pos-staff-form-confirm')));
@@ -194,7 +207,7 @@ describe('POS settings: staff', () => {
 
   it('sets a PIN typed twice, and never logs it', async () => {
     answers.set(VsPosSetPinDocument, refusal('INTERNAL', 'Could not save.'));
-    await open();
+    await openStaff();
     fireEvent.press(screen.getByTestId('pos-settings-staff-st3'));
     expect(screen.getByLabelText('Set PIN')).toBeTruthy();
     fireEvent.press(screen.getByTestId('pos-staff-pin'));
@@ -224,7 +237,7 @@ describe('POS settings: staff', () => {
   });
 
   it('offers Change PIN for someone with one, and closes the PIN sheet without saving', async () => {
-    await open();
+    await openStaff();
     fireEvent.press(screen.getByTestId('pos-settings-staff-st1'));
     expect(screen.getByLabelText('Change PIN')).toBeTruthy();
     fireEvent.press(screen.getByTestId('pos-staff-pin'));
@@ -235,7 +248,7 @@ describe('POS settings: staff', () => {
 
   it('switches a person off only after a confirm', async () => {
     answers.set(VsPosRemoveStaffDocument, { removeVenueStaffMember: { ...CHEF, active: false } });
-    await open();
+    await openStaff();
     fireEvent.press(screen.getByTestId('pos-settings-staff-st3'));
     fireEvent.press(screen.getByTestId('pos-staff-remove'));
     expect(screen.getByText('Switch off Kabir?')).toBeTruthy();
@@ -251,7 +264,7 @@ describe('POS settings: staff', () => {
   });
 
   it('offers no switch-off for someone already off', async () => {
-    await open();
+    await openStaff();
     fireEvent.press(screen.getByTestId('pos-settings-staff-st5'));
     expect(screen.getByTestId('pos-staff-pin')).toBeTruthy();
     expect(screen.queryByTestId('pos-staff-remove')).toBeNull();

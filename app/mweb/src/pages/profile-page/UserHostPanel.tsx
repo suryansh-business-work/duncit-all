@@ -78,7 +78,7 @@ export default function UserHostPanel() {
 
   return (
     <Stack data-testid="user-host-panel" spacing={1.5}>
-      <Stack direction="row" spacing={1.25} sx={{
+      <Stack direction="row" spacing={1} sx={{
         alignItems: "center"
       }}>
         <IconDisc size={40}>
@@ -87,14 +87,14 @@ export default function UserHostPanel() {
         <Typography sx={{ minWidth: 0, flex: 1, fontSize: 15, fontWeight: 600 }}>{t('mweb.profile.hostApplication')}</Typography>
         <Chip data-testid="user-host-panel-status" size="small" label={host.status} color={isApproved ? 'success' : 'warning'} />
       </Stack>
-      <Stack direction="row" spacing={0.75} sx={{
+      <Stack direction="row" spacing={1} sx={{
         alignItems: "center"
       }}>
         {labels.map((label, index) => {
           const done = index < completed || isApproved;
           return (
             <Box key={label} sx={{ flex: 1, minWidth: 0 }}>
-              <Box sx={{ height: 4, borderRadius: 99, bgcolor: done ? 'primary.main' : 'action.hover', mb: 0.6 }} />
+              <Box sx={{ height: 4, borderRadius: 99, bgcolor: done ? 'primary.main' : 'action.hover', mb: 0.5 }} />
               <Typography variant="caption" color={done ? 'accent.main' : 'text.secondary'} sx={{ fontSize: 11, fontWeight: 600 }} noWrap>
                 {label}
               </Typography>

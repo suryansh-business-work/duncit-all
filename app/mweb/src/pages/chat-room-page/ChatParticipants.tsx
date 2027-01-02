@@ -53,7 +53,7 @@ export default function ChatParticipants({ hosts, participants, count, onOpenPro
             isHost ? (
               <>
                 {person.full_name}
-                <Typography component="span" variant="caption" sx={{ ml: 0.75, color: 'primary.main', fontWeight: 600 }}>
+                <Typography component="span" variant="caption" sx={{ ml: 1, color: 'primary.main', fontWeight: 600 }}>
                   {hostWord}
                 </Typography>
               </>
@@ -67,7 +67,7 @@ export default function ChatParticipants({ hosts, participants, count, onOpenPro
             height: 42,
             borderRadius: 999,
             bgcolor: 'background.paper',
-            '& .MuiChip-avatar': { width: 32, height: 32, ml: 0.625 },
+            '& .MuiChip-avatar': { width: 32, height: 32, ml: 0.5 },
           }}
         />
       </Tooltip>
@@ -87,7 +87,7 @@ export default function ChatParticipants({ hosts, participants, count, onOpenPro
         }}>
         {count} {count === 1 ? 'participant' : 'participants'}
       </Typography>
-      <ScrollRail testId="chat-participants-scroll" gap={1} sx={{ mt: 0.75 }}>
+      <ScrollRail testId="chat-participants-scroll" gap={1} sx={{ mt: 1 }}>
         {hosts.map((host) => personChip(host, true))}
         {participants.map((person) => personChip(person, false))}
       </ScrollRail>

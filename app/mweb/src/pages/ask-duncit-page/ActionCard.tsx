@@ -40,7 +40,7 @@ export default function ActionCard({ action, canRollback, onDecide, onRollback }
       data-testid="ask-duncit-action"
       role="group"
       aria-label={t('askDuncit.action.ariaLabel')}
-      sx={[{ border: 1, borderColor: destructive ? 'error.main' : 'divider', borderRadius: '20px', p: 1.75, bgcolor: 'background.paper' }, riseInSx(false)]}
+      sx={[{ border: 1, borderColor: destructive ? 'error.main' : 'divider', borderRadius: '20px', p: 1.5, bgcolor: 'background.paper' }, riseInSx(false)]}
     >
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 0.5 }}>
         <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>

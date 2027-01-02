@@ -41,6 +41,17 @@ describe('useSuggestedTicketPrices', () => {
     expect(result.current.error).toBe(false);
   });
 
+  it('asks for the ladder at the host’s own venue', async () => {
+    mockRequest.mockResolvedValue(ladder);
+    const { result } = renderHook(() => useSuggestedTicketPrices(true, 30, null, null, true));
+    await waitFor(() => expect(result.current.prices).toEqual(ladder.suggestedTicketPrices));
+    expect(mockRequest).toHaveBeenCalledWith(
+      expect.anything(),
+      { no_of_spots: 30, venue_id: null, venue_amount: null, own_venue: true },
+      { auth: true },
+    );
+  });
+
   it('flags a failed load', async () => {
     mockRequest.mockRejectedValue(new Error('down'));
     const { result } = renderHook(() => useSuggestedTicketPrices(true, 30, null, null));

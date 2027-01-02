@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { logs } from '@duncit/logs';
-import { isOfferChangedError } from '@duncit/utils';
+import { isOfferChangedError, venueRequestsChanged } from '@duncit/utils';
 
 import { useTranslation } from '@/hooks/useTranslation';
 import { errorReason, toErrorMessage } from '@/utils/errors';
@@ -40,6 +40,8 @@ export function useOfferAnswer(reread: () => Promise<unknown>, logTag: string) {
   const [notice, setNotice] = useState<OfferNotice | null>(null);
 
   const refresh = useCallback(async () => {
+    // The venue's waiting-requests card drops its count without waiting for the next read.
+    venueRequestsChanged();
     try {
       await reread();
     } catch (err: unknown) {

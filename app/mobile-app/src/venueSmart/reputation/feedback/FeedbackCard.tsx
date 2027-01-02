@@ -4,7 +4,7 @@ import { SurfaceCard } from '@/components/SurfaceCard';
 import { useDateFormat } from '@/hooks/useDateFormat';
 import { useTranslation } from '@/hooks/useTranslation';
 
-import { HelpLine } from '../parts';
+import { HelpLine, Stars } from '../parts';
 import type { FeedbackItem } from '../useReputation';
 import { ComplaintForm } from './ComplaintForm';
 
@@ -55,8 +55,29 @@ export function FeedbackCard({ venueId, item, aiOn, onChanged }: Readonly<Props>
   const stars = (count: number) => t('venueReputation.common.stars', { vars: { count } });
   return (
     <SurfaceCard testID={testID} gap={8}>
-      <XStack justifyContent="space-between" gap={8}>
-        <Text flexShrink={1} fontSize={15} fontWeight="600" color="$color">
+      <XStack alignItems="center" justifyContent="space-between" gap={8}>
+        <Stars count={item.overall} />
+        {item.complaint ? (
+          <XStack
+            paddingHorizontal={8}
+            paddingVertical={2}
+            borderRadius={999}
+            borderWidth={1}
+            borderColor="$danger"
+          >
+            <Text fontSize={12} fontWeight="600" color="$danger">
+              {t('venueReputation.feedback.complaint')}
+            </Text>
+          </XStack>
+        ) : null}
+      </XStack>
+      {item.comment ? (
+        <Text fontSize={14} fontWeight="600" color="$color">
+          {item.comment}
+        </Text>
+      ) : null}
+      <XStack gap={8}>
+        <Text flexShrink={1} fontSize={13} color="$muted">
           {item.customer_name || t('venueReputation.feedback.guest')}
         </Text>
         {item.created_at ? (
@@ -65,14 +86,6 @@ export function FeedbackCard({ venueId, item, aiOn, onChanged }: Readonly<Props>
           </Text>
         ) : null}
       </XStack>
-      <Text fontSize={14} fontWeight="600" color="$accent">
-        {stars(item.overall)}
-      </Text>
-      {item.comment ? (
-        <Text fontSize={14} color="$color">
-          {item.comment}
-        </Text>
-      ) : null}
       {item.categories.length > 0 ? (
         <HelpLine
           testID={`${testID}-categories`}

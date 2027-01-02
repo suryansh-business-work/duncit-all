@@ -36,6 +36,8 @@ interface Props {
   /** Who this button follows. Repeated rows of Follow buttons need it so each
    * one is told apart (2.4.6); the name still starts with the visible label. */
   targetName?: string;
+  /** The profile card's button: as wide as its card, at full touch height. */
+  fullWidth?: boolean;
 }
 
 /** Follow / Follow Back / Requested / Following. REQUESTED is a real, tappable
@@ -48,6 +50,7 @@ export default function FollowButton({
   loading,
   onToggle,
   targetName,
+  fullWidth = false,
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const resting = status === 'NONE';
@@ -57,11 +60,12 @@ export default function FollowButton({
     <DuncitButton
       data-testid="follow-button"
       aria-label={accessibleName}
-      size="small"
+      size={fullWidth ? 'large' : 'small'}
+      fullWidth={fullWidth}
       variant={resting ? 'contained' : 'text'}
       startIcon={loading ? <CircularProgress size={14} color="inherit" /> : ICONS[status]}
       disabled={disabled || loading}
-      sx={resting ? GREEN_SX : SOFT_SX}
+      sx={{ ...(resting ? GREEN_SX : SOFT_SX), ...(fullWidth && { minHeight: 44 }) }}
       onClick={(event) => {
         event.stopPropagation();
         // Returned, not dropped: DuncitButton spins on a promise-returning

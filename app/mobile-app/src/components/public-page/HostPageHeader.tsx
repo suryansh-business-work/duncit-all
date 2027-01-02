@@ -17,7 +17,7 @@ export function HostPageHeader({ host, name }: Readonly<Props>) {
   const { t } = useTranslation();
   const { onPrimary, muted } = useThemeColors();
   return (
-    <YStack testID="host-page-profile" alignItems="center" gap={6}>
+    <YStack testID="host-page-profile" alignItems="center" gap={8}>
       <YStack
         width={88}
         height={88}

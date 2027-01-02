@@ -1,21 +1,18 @@
 import { useQuery } from '@apollo/client/react';
-import {
-  Alert,
-  Avatar,
-  Card,
-  Chip,
-  CircularProgress,
-  Divider,
-  Stack,
-  Typography,
-} from '@mui/material';
+import { Alert, CircularProgress, Stack, Typography } from '@mui/material';
+import IosShareIcon from '@mui/icons-material/IosShare';
+import { DuncitButton } from '@duncit/buttons';
 import { referralLink, renderReferralMessage } from '@duncit/utils';
 import { useShareUrl } from '../../lib/share-link';
 import { notifySuccess } from '../../components/notify';
-import { formatRelative } from '../../components/app-header/queries';
+import PinnedBottomBar, { PINNED_BAR_ROOM } from '../../components/PinnedBottomBar';
+import StudioPageHeader from '../../components/StudioPageHeader';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
+import ReferredFriends from './ReferredFriends';
 import ReferralCodeCard from './ReferralCodeCard';
-import { MY_REFERRAL, type MyReferral } from './queries';
+import { MY_REFERRAL, type MyReferral } from './queries';
+
 import { fireAndForget, logs } from '@duncit/logs';
 
 /**
@@ -89,58 +86,34 @@ export default function ReferralPage() {
     }
   };
 
-  const friends = referral.referred;
-
   return (
-    <Stack data-testid="referral-page" spacing={3} sx={{ maxWidth: 640, mx: 'auto', width: '100%' }}>
-      <ReferralCodeCard
-        referral={referral}
-        onCopyCode={() => fireAndForget(copy(referral.code, t('mweb.referral.codeCopied')), logs.mWeb, 'referral-page', 'copy')}
-        onCopyLink={() => fireAndForget(copy(link, t('mweb.referral.linkCopied')), logs.mWeb, 'referral-page', 'copy')}
-        onShare={() => fireAndForget(share(), logs.mWeb, 'referral-page', 'share')}
-      />
-
-      <Stack spacing={1.5}>
-        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-          <Typography component="h2" sx={{ flex: 1, fontSize: '1.05rem', fontWeight: 600 }}>
-            {t('mweb.referral.friendsTitle')}
+    <>
+      <Stack data-testid="referral-page" spacing={3} sx={{ maxWidth: 640, mx: 'auto', width: '100%', pb: PINNED_BAR_ROOM, ...RISE_CHILDREN_SX }}>
+        <StudioPageHeader title={t('mweb.referral.title')} />
+        <ReferralCodeCard
+          referral={referral}
+          onCopyCode={() => fireAndForget(copy(referral.code, t('mweb.referral.codeCopied')), logs.mWeb, 'referral-page', 'copy')}
+          onCopyLink={() => fireAndForget(copy(link, t('mweb.referral.linkCopied')), logs.mWeb, 'referral-page', 'copy')}
+        />
+        <ReferredFriends friends={referral.referred} />
+        {referral.referred_by_name && (
+          <Typography variant="caption" sx={{ color: 'text.secondary', textAlign: 'center' }}>
+            {t('mweb.referral.referredBy', { vars: { name: referral.referred_by_name } })}
           </Typography>
-          <Chip data-testid="referral-page-friends-count" size="small" label={friends.length} />
-        </Stack>
-        {friends.length === 0 ? (
-          <Typography
-            data-testid="referral-page-friends-empty"
-            variant="body2"
-            sx={{ color: 'text.secondary', py: 2, textAlign: 'center' }}
-          >
-            {t('mweb.referral.empty')}
-          </Typography>
-        ) : (
-          <Card data-testid="referral-page-friends-list">
-            <Stack divider={<Divider />}>
-              {friends.map((entry) => (
-                <Stack
-                  key={entry.user_id}
-                  data-testid={`referral-page-friend-${entry.user_id}`}
-                  direction="row"
-                  spacing={1.5}
-                  sx={{ alignItems: 'center', px: 2, py: 1.5 }}
-                >
-                  <Avatar sx={{ width: 40, height: 40, fontSize: 16, fontWeight: 600, bgcolor: 'action.hover', color: 'text.primary' }}>
-                    {(entry.full_name || t('mweb.referral.newMember')).charAt(0).toUpperCase()}
-                  </Avatar>
-                  <Typography variant="body2" sx={{ flex: 1, fontWeight: 500 }} noWrap>
-                    {entry.full_name || t('mweb.referral.newMember')}
-                  </Typography>
-                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                    {formatRelative(entry.referred_at)} ago
-                  </Typography>
-                </Stack>
-              ))}
-            </Stack>
-          </Card>
         )}
       </Stack>
-    </Stack>
+      <PinnedBottomBar testId="referral-share-bar">
+        <DuncitButton
+          variant="contained"
+          size="large"
+          fullWidth
+          startIcon={<IosShareIcon />}
+          onClick={() => fireAndForget(share(), logs.mWeb, 'referral-page', 'share')}
+          data-testid="referral-share"
+        >
+          {t('mweb.referral.share')}
+        </DuncitButton>
+      </PinnedBottomBar>
+    </>
   );
 }

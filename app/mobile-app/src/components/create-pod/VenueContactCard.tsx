@@ -12,8 +12,8 @@ import { PRESS_STYLE } from '@duncit/buttons-native';
 const ACTION_PILL = {
   height: 36,
   alignItems: 'center',
-  gap: 6,
-  paddingHorizontal: 14,
+  gap: 8,
+  paddingHorizontal: 12,
   borderRadius: 999,
   borderWidth: 1,
   borderColor: '$primary',
@@ -35,7 +35,7 @@ export function VenueContactCard({ venue }: Readonly<{ venue: CreatePodVenue }>)
   )}`;
 
   return (
-    <SurfaceCard testID="create-pod-venue-contact" gap={10}>
+    <SurfaceCard testID="create-pod-venue-contact" gap={8}>
       <Text
         testID="create-pod-venue-contact-title"
         role="heading"

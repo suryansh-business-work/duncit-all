@@ -3,6 +3,7 @@ import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { DuncitButton } from '@duncit/buttons';
 import { useGoogleMapsApiKey } from '@duncit/location';
 import { useTranslation } from '../i18n/useTranslation';
+import { radii } from '@duncit/auth-tokens';
 
 interface Props {
   title?: string;
@@ -55,7 +56,7 @@ export default function GoogleMapPreview({ title, parts, lat, lng }: Readonly<Pr
           src={src}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          sx={{ width: '100%', height: 240, border: 0, borderRadius: 1, display: 'block' }}
+          sx={{ width: '100%', height: 240, border: 0, borderRadius: `${radii.xs}px`, display: 'block' }}
         />
       ) : (
         <Typography variant="body2" sx={{

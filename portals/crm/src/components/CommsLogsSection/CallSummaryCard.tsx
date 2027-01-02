@@ -74,7 +74,7 @@ export default function CallSummaryCard({ summary, canSummarize, busy, onSummari
 
   const sentiment = summary.sentiment ? CRM_CALL_SENTIMENT[summary.sentiment] : null;
   return (
-    <Stack spacing={1} data-testid="call-summary" sx={{ p: 1.25, borderRadius: 1, bgcolor: 'action.hover' }}>
+    <Stack spacing={1} data-testid="call-summary" sx={{ p: 1, borderRadius: 1, bgcolor: 'action.hover' }}>
       <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
         <AutoAwesomeIcon fontSize="small" color="primary" aria-hidden />
         <Typography variant="subtitle2" sx={{ fontWeight: 700, flex: 1 }}>

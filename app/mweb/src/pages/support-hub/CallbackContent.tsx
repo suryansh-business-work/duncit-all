@@ -61,7 +61,7 @@ export default function CallbackContent({ selected }: Readonly<Props>) {
   return (
     <Stack data-testid="callback-content" spacing={2}>
       <Paper sx={CARD_SX}>
-        <Stack spacing={1.25}>
+        <Stack spacing={1}>
           <Typography sx={CARD_TITLE_SX}>Call support now</Typography>
           <Typography variant="body2" sx={{
             color: "text.secondary"
@@ -92,7 +92,7 @@ export default function CallbackContent({ selected }: Readonly<Props>) {
           }}>
             We will call you back on your registered phone number.
           </Typography>
-          <Stack spacing={0.75}>
+          <Stack spacing={1}>
             <TextField
               label="What's it about? (optional)"
               data-testid="callback-reason-field"

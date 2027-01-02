@@ -5,6 +5,7 @@ import { useSearchParams } from 'react-router';
 import { Box, Card, Stack, Typography } from '@mui/material';
 import EventIcon from '@mui/icons-material/EventRounded';
 import PlaceIcon from '@mui/icons-material/PlaceOutlined';
+import { radii } from '@duncit/auth-tokens';
 import { logs } from '@duncit/logs';
 import { coverImageUrl, podSlugsFromPath } from '@duncit/utils';
 import { useTranslation } from '../i18n/useTranslation';
@@ -86,12 +87,12 @@ export default function AuthPodBanner() {
             src={cover}
             alt={t('publicPage.authPod.imageAlt', { vars: { name: pod.pod_title } })}
             data-testid="auth-pod-banner-image"
-            sx={{ width: THUMB, height: THUMB_HEIGHT, borderRadius: 1, objectFit: 'contain', bgcolor: 'action.hover', flexShrink: 0 }}
+            sx={{ width: THUMB, height: THUMB_HEIGHT, borderRadius: `${radii.xs}px`, objectFit: 'contain', bgcolor: 'action.hover', flexShrink: 0 }}
           />
         ) : (
           <Box
             aria-hidden
-            sx={{ width: THUMB, height: THUMB_HEIGHT, borderRadius: 1, flexShrink: 0, display: 'grid', placeItems: 'center', bgcolor: 'action.hover', color: 'secondary.main' }}
+            sx={{ width: THUMB, height: THUMB_HEIGHT, borderRadius: `${radii.xs}px`, flexShrink: 0, display: 'grid', placeItems: 'center', bgcolor: 'action.hover', color: 'secondary.main' }}
           >
             <EventIcon />
           </Box>

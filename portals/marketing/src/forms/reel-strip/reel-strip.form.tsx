@@ -20,8 +20,8 @@ export default function ReelStripForm({ strip, onChange }: Readonly<ReelStripFor
       <RhfTextField control={control} name="title" label={t('marketing.videoGen.ending.stripTitle')} size="small" slotProps={{ htmlInput: { 'data-testid': `reel-strip-title-${id}` } }} />
       <RhfTextField control={control} name="subtitle" label={t('marketing.videoGen.ending.stripSubtitle')} size="small" />
       <RhfSelectField control={control} name="side" label={t('marketing.videoGen.ending.side')} options={optionsOf(SIDE_LABEL, t)} />
-      <RhfTextField control={control} name="start" label={t('marketing.videoGen.ending.start')} type="number" size="small" slotProps={{ htmlInput: { step: 0.5, min: 0 } }} />
-      <RhfTextField control={control} name="seconds" label={t('marketing.videoGen.ending.seconds')} type="number" size="small" slotProps={{ htmlInput: { step: 0.5, min: 1 } }} />
+      <RhfTextField control={control} name="start" label={t('marketing.videoGen.ending.start')} hint={t('marketing.videoGen.ending.startHint')} type="number" size="small" slotProps={{ htmlInput: { step: 0.5, min: 0 } }} />
+      <RhfTextField control={control} name="seconds" label={t('marketing.videoGen.ending.seconds')} hint={t('marketing.videoGen.ending.stripSecondsHint')} type="number" size="small" slotProps={{ htmlInput: { step: 0.5, min: 1 } }} />
     </Stack>
   );
 }

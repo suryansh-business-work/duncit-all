@@ -8,6 +8,7 @@ import CategoryIcon from '@mui/icons-material/Category';
 import EventIcon from '@mui/icons-material/Event';
 import { DuncitButton } from '@duncit/buttons';
 import RhfTextField from '../components/RhfTextField';
+import PinnedBottomBar from '../../components/PinnedBottomBar';
 import {
   CATEGORIES,
   DEFAULTS,
@@ -161,17 +162,21 @@ export default function SupportForm({
           )}
         />
 
-        {(errorMessage || status) && <Alert data-testid="ticket-error" severity="error">{errorMessage ?? status}</Alert>}
-
-        <DuncitButton
-          data-testid="ticket-submit"
-          type="submit"
-          variant="contained"
-          size="large"
-          disabled={loading || isSubmitting}
-        >
-          {loading || isSubmitting ? 'Sending…' : 'Send to support'}
-        </DuncitButton>
+        {/* Pinned to the foot of the page, and still inside the form it submits. */}
+        <PinnedBottomBar testId="ticket-send-bar">
+          <Stack spacing={1} sx={{ flex: 1, minWidth: 0 }}>
+            {(errorMessage || status) && <Alert data-testid="ticket-error" severity="error">{errorMessage ?? status}</Alert>}
+            <DuncitButton
+              data-testid="ticket-submit"
+              type="submit"
+              variant="contained"
+              size="large"
+              disabled={loading || isSubmitting}
+            >
+              {loading || isSubmitting ? 'Sending…' : 'Send to support'}
+            </DuncitButton>
+          </Stack>
+        </PinnedBottomBar>
       </Stack>
     </form>
   );

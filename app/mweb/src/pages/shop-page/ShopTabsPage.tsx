@@ -1,11 +1,12 @@
 import { useMemo } from 'react';
-import { Box, Stack } from '@mui/material';
+import { Box } from '@mui/material';
+import { spacing } from '@duncit/auth-tokens';
 import { DuncitTabs, tabPanelProps, useTabParam, type DuncitTabItem } from '@duncit/tabs';
-import PageHeader from '../../components/PageHeader';
 import { useTranslation } from '../../i18n/useTranslation';
-import { SEGMENTED_TABS_SX } from '../gift-cards-page/segmentedSx';
 import ShopPage from '.';
+import ShopHeader from './ShopHeader';
 import PodRentTab from './PodRentTab';
+import { SHOP_STICKY_TOP_SX, SHOP_TABS_SX } from './shopSx';
 
 type ShopTab = 'shop' | 'rent';
 
@@ -17,14 +18,20 @@ export default function ShopTabsPage() {
       { value: 'shop', label: t('venueRentals.guest.shopTab'), testId: 'shop-tab-shop' },
       { value: 'rent', label: t('venueRentals.guest.rentTab'), testId: 'shop-tab-rent' },
     ],
-    [t]
+    [t],
   );
   const tabs = useTabParam<ShopTab>({ items, fallback: 'shop' });
+  const strip = <DuncitTabs {...tabs} idPrefix="shop" sx={SHOP_TABS_SX} />;
+  if (tabs.value === 'shop') return <ShopPage tabs={strip} panelProps={tabPanelProps('shop', 'shop')} />;
   return (
-    <Stack spacing={2} sx={{ py: 0.5 }}>
-      <PageHeader testId="shop-page-header" title={t('mweb.shop.title')} />
-      <DuncitTabs {...tabs} idPrefix="shop" variant="fullWidth" sx={SEGMENTED_TABS_SX} />
-      <Box {...tabPanelProps('shop', tabs.value)}>{tabs.value === 'shop' ? <ShopPage hideHeader /> : <PodRentTab />}</Box>
-    </Stack>
+    <Box data-testid="shop-rent-page" sx={{ bgcolor: 'background.paper', minHeight: '100%' }}>
+      <Box sx={SHOP_STICKY_TOP_SX}>
+        <ShopHeader />
+      </Box>
+      {strip}
+      <Box {...tabPanelProps('shop', 'rent')} sx={{ px: `${spacing.screen}px`, py: 2 }}>
+        <PodRentTab />
+      </Box>
+    </Box>
   );
 }

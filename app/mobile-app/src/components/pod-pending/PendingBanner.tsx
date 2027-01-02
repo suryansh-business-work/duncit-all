@@ -1,4 +1,5 @@
 import { MaterialIcons } from '@expo/vector-icons';
+import type { HostVenueRequestKind } from '@duncit/utils';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
@@ -8,11 +9,15 @@ import { pendingBannerState } from '@/utils/pod-pending';
 
 /** Top card of the waiting screen — the venue decision's tick on a soft disc
  * (amber pending, green approved, red declined) beside the matching heading and
- * its one line. mWeb twin (rule 27). */
-export function PendingBanner({ status }: Readonly<{ status: string }>) {
+ * its one line. `update` words a counter or an auto-cancel apart from those.
+ * mWeb twin (rule 27). */
+export function PendingBanner({
+  status,
+  update,
+}: Readonly<{ status: string; update?: HostVenueRequestKind }>) {
   const { t } = useTranslation();
   const colors = useThemeColors();
-  const banner = pendingBannerState(status, t);
+  const banner = pendingBannerState(status, t, update);
   const tone = { warning: colors.warning, success: colors.success, error: colors.danger }[
     banner.tone
   ];

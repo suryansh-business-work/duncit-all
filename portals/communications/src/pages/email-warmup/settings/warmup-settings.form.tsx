@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Controller, useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Checkbox, FormControlLabel, MenuItem, Stack, Switch, TextField, Typography } from '@mui/material';
+import { Checkbox, FormControlLabel, FormHelperText, MenuItem, Stack, Switch, TextField, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/app-settings';
 import { NumberField, TimeField } from './fields';
@@ -44,7 +44,7 @@ export default function WarmupSettingsForm({ initial, busy, onSubmit }: Readonly
           control={control}
           name="timezone"
           render={({ field, fieldState }) => (
-            <TextField {...field} select label={t('emailWarmup.settings.timezone')} error={!!fieldState.error} helperText={fieldState.error?.message} sx={{ flex: 1, minWidth: 180 }} slotProps={{ htmlInput: { 'data-testid': 'warmup-timezone' } }}>
+            <TextField {...field} select label={t('emailWarmup.settings.timezone')} error={!!fieldState.error} helperText={fieldState.error?.message ?? t('emailWarmup.settings.timezoneHint')} sx={{ flex: 1, minWidth: 180 }} slotProps={{ htmlInput: { 'data-testid': 'warmup-timezone' } }}>
               {timeZones.map((zone) => (
                 <MenuItem key={zone} value={zone}>
                   {zone}
@@ -58,7 +58,10 @@ export default function WarmupSettingsForm({ initial, busy, onSubmit }: Readonly
         control={control}
         name="weekdays_only"
         render={({ field }) => (
-          <FormControlLabel control={<Switch checked={field.value} onChange={(_e, checked) => field.onChange(checked)} />} label={t('emailWarmup.settings.weekdays_only')} />
+          <Stack>
+            <FormControlLabel control={<Switch checked={field.value} onChange={(_e, checked) => field.onChange(checked)} slotProps={{ input: { 'aria-describedby': 'warmup-weekdays-hint' } }} />} label={t('emailWarmup.settings.weekdays_only')} />
+            <FormHelperText id="warmup-weekdays-hint">{t('emailWarmup.settings.weekdays_onlyHint')}</FormHelperText>
+          </Stack>
         )}
       />
       <Typography variant="subtitle1">{t('emailWarmup.settings.behaviourHeading')}</Typography>
@@ -79,6 +82,7 @@ export default function WarmupSettingsForm({ initial, busy, onSubmit }: Readonly
         render={({ field, fieldState }) => (
           <Stack>
             <Typography variant="body2">{t('emailWarmup.settings.languages')}</Typography>
+            <FormHelperText>{t('emailWarmup.settings.languagesHint')}</FormHelperText>
             <Stack direction="row" spacing={1}>
               {WARMUP_LANGUAGES.map((lang) => (
                 <FormControlLabel

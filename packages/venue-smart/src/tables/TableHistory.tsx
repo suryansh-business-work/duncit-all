@@ -1,4 +1,4 @@
-import { Stack, Typography } from '@mui/material';
+import { Box, Card, CardContent, Stack, Typography } from '@mui/material';
 import { useDateFormat } from '@duncit/app-settings';
 import { venueTableStatusKey } from '@duncit/utils';
 import { useFloorCopy } from '../common/copy';
@@ -13,26 +13,39 @@ export default function TableHistory({ history }: Readonly<{ history: readonly T
       ? t('venueSmartFloor.history.setTo', { vars: { status: t(venueTableStatusKey(entry.to_status)) } })
       : t(`venueSmartFloor.history.${entry.kind}`);
   return (
-    <Stack spacing={1} data-testid="table-history">
-      <Typography variant="h6" component="h2">
-        {t('venueSmartFloor.history.heading')}
-      </Typography>
-      {history.length === 0 ? (
-        <Typography variant="body2" sx={{ color: 'text.secondary' }} data-testid="table-history-empty">
-          {t('venueSmartFloor.history.empty')}
-        </Typography>
-      ) : (
-        <Stack component="ol" spacing={1} sx={{ listStyle: 'none', p: 0, m: 0 }}>
-          {history.map((entry, index) => (
-            <li key={`${entry.at}-${index}`} data-testid={`table-history-${index}`}>
-              <Typography>{text(entry)}</Typography>
-              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                {t('venueSmartFloor.history.by', { vars: { who: entry.actor_label, when: formatDateTime(entry.at) } })}
-              </Typography>
-            </li>
-          ))}
+    <Card variant="outlined" data-testid="table-history">
+      <CardContent>
+        <Stack spacing={1.5}>
+          <Typography variant="h6" component="h2">
+            {t('venueSmartFloor.history.heading')}
+          </Typography>
+          {history.length === 0 ? (
+            <Typography variant="body2" sx={{ color: 'text.secondary' }} data-testid="table-history-empty">
+              {t('venueSmartFloor.history.empty')}
+            </Typography>
+          ) : (
+            <Stack component="ol" spacing={1.5} sx={{ listStyle: 'none', p: 0, m: 0 }}>
+              {history.map((entry, index) => (
+                <Box component="li" key={`${entry.at}-${index}`} data-testid={`table-history-${index}`} sx={{ display: 'flex', gap: 1.5 }}>
+                  <Box
+                    aria-hidden
+                    data-testid={`table-history-dot-${index}`}
+                    sx={{ width: 10, height: 10, mt: 0.5, borderRadius: '50%', bgcolor: 'primary.main', flexShrink: 0 }}
+                  />
+                  <div>
+                    <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                      {text(entry)}
+                    </Typography>
+                    <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                      {t('venueSmartFloor.history.by', { vars: { who: entry.actor_label, when: formatDateTime(entry.at) } })}
+                    </Typography>
+                  </div>
+                </Box>
+              ))}
+            </Stack>
+          )}
         </Stack>
-      )}
-    </Stack>
+      </CardContent>
+    </Card>
   );
 }

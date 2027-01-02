@@ -252,6 +252,45 @@ export const SHELL_BUNDLE: NestedCatalogue = {
     },
 
     /**
+     * A venue's own GST declaration — asked at venue registration, edited in
+     * the Venues console, and the messages of the one shared schema
+     * (@duncit/forms `venue-tax`).
+     */
+    venueTax: {
+      title: 'GST registration',
+      scheme: 'How is your business registered?',
+      schemeHint: 'Used when you have a GSTIN. Without one, no GST is added to your bills.',
+      schemes: {
+        REGISTERED: 'Regular GST registration',
+        COMPOSITION: 'Composition scheme',
+      },
+      registrations: {
+        REGISTERED: 'Regular GST registration',
+        COMPOSITION: 'Composition scheme',
+        UNREGISTERED: 'Not GST registered',
+      },
+      category: 'Business type for GST',
+      categoryHint: 'Decides which food GST rate applies. Leave it empty to keep billing as it is now.',
+      categories: {
+        RESTAURANT: 'Restaurant or cafe',
+        HOTEL: 'Hotel',
+        OTHER: 'Other',
+      },
+      roomTariff: 'Highest room charge per night last financial year',
+      roomTariffHint: 'The value of one room for one day, in rupees, before GST.',
+      roomTariffInvalid: 'Enter the highest room charge, or mark that you opted in as specified premises.',
+      optedIn: 'We declared this hotel as specified premises',
+      optedInHint: 'Turn this on if you filed the opt-in declaration with the GST department.',
+      unregisteredNote: 'Without a GSTIN, no GST is added to your food bills or venue rent.',
+      compositionNote:
+        'A composition taxable person cannot collect GST from customers. Your bills are issued as a bill of supply with no GST.',
+      notDeclaredNote: 'Until you choose a business type, food bills use the rate already set for your venue.',
+      specifiedPremisesNote:
+        'Restaurant service at specified premises is billed at {pct}% GST, unless you set your own food GST.',
+      standardRateNote: 'Food is billed at {pct}% GST, unless you set your own food GST.',
+    },
+
+    /**
      * @duncit/table's own chrome — the toolbar, the column menu, the filter
      * popover and the two default column headers its factories produce.
      *
@@ -1134,6 +1173,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       dataClone: 'Data Clone',
       defaultDeductions: 'Default Deductions',
       foodMenuDefaults: 'Food Menu Defaults',
+      gstTax: 'GST & tax',
       domain: 'Domain',
       dnsRecords: 'DNS Records',
       dnsStagingSync: 'Staging Sync',
@@ -1194,6 +1234,8 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       finance: 'Finance',
       fragments: 'Fragments',
       freeArrangements: 'Free Arrangements',
+      hostVenueReviews: 'External venue reviews',
+      externalVenues: 'External venues',
       freelancerMeetings: 'Freelancer Meetings',
       fulfilment: 'Fulfilment',
       funnelRetention: 'Funnel & Retention',
@@ -1385,6 +1427,9 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       healthAppeals: 'Account Health Appeals',
       blocked: 'Blocked',
       reportedProblems: 'Reported Problems',
+      // Support's E-commerce section.
+      supportCommerce: 'E-commerce',
+      itemIssues: 'Item issues',
       roles: 'Roles',
       rules: 'Rules',
       runs: 'Runs',
@@ -1401,6 +1446,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       commissionOffers: 'Commission Offers',
       commissionOfferList: 'All Offers',
       commissionOfferPods: 'Pods on Offer',
+      offerNotifications: 'Offer Notifications',
       moveLeads: 'Move leads',
       outreach: 'Outreach',
       sequences: 'Sequences',

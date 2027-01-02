@@ -1,4 +1,5 @@
 import { fireEvent, screen } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 
 import { PricingCalendarCard } from '@/components/venue-pricing/PricingCalendarCard';
 import { VenuePricingModel } from '@/generated/graphql/graphql';
@@ -100,5 +101,39 @@ describe('PricingCalendarCard — with prices', () => {
     fireEvent.press(screen.getByTestId('pricing-calendar-prev'));
     fireEvent.press(screen.getByTestId('pricing-calendar-next'));
     expect(onShift.mock.calls).toEqual([[-1], [1]]);
+  });
+});
+
+describe('PricingCalendarCard — with or without its card', () => {
+  const mountFlat = (flat?: boolean) =>
+    renderWithProviders(
+      <PricingCalendarCard
+        flat={flat}
+        anchor={new Date(2031, 1, 10)}
+        onShift={jest.fn()}
+        canGoPrev
+        modelLabel={null}
+        pricing={null}
+        days={new Map()}
+        blocked={new Set()}
+        holidays={new Set()}
+        todayKey="2031-02-10"
+        selectedDay={null}
+        onPickDay={jest.fn()}
+        isLoading={false}
+        error={null}
+      />,
+    );
+  const drawn = () => StyleSheet.flatten(screen.getByTestId('pricing-calendar').props.style);
+
+  it('sits in a padded card by default', () => {
+    mountFlat();
+    expect(drawn()).toMatchObject({ paddingTop: 12, paddingLeft: 12 });
+  });
+
+  it('draws the month on the page itself when flat', () => {
+    mountFlat(true);
+    expect(drawn()).toMatchObject({ paddingTop: 0, paddingLeft: 0, borderTopWidth: 0 });
+    expect(screen.getByTestId('pricing-day-2031-02-12')).toBeOnTheScreen();
   });
 });

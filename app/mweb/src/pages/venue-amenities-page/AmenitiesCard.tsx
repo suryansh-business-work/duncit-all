@@ -1,20 +1,15 @@
 import { useState } from 'react';
-import { Controller, useForm } from 'react-hook-form';
-import { Card, CardContent, Stack, Typography } from '@mui/material';
+import { useForm } from 'react-hook-form';
+import { Stack, Typography } from '@mui/material';
 import { ownOptionLimitsOf } from '@duncit/forms/schemas';
 import { fireAndForget, logs } from '@duncit/logs';
+import { PinnedAction } from '@duncit/ui/pinned-action';
 import { useTranslation } from '../../i18n/useTranslation';
 import StudioSearchField from '../studio-options/StudioSearchField';
 import type { LoadedSetup } from '../venue-setup-shared/VenueSetupBody';
 import SetupSaveBar from '../venue-setup-shared/SetupSaveBar';
 import { useSetupSave } from '../venue-setup-shared/useSetupSave';
-import AmenityGroup, { type AmenityGroupDef } from './AmenityGroup';
-
-interface AmenityValues {
-  amenities: string[];
-  facilities: string[];
-  security: string[];
-}
+import AmenityGroup, { type AmenityGroupDef, type AmenityValues } from './AmenityGroup';
 
 /**
  * Amenities & Security: the three chip lists from `venueRegistrationConfig`
@@ -45,42 +40,33 @@ export default function AmenitiesCard({ venue, config, save }: Readonly<LoadedSe
   };
 
   return (
-    <Card variant="outlined" data-testid="venue-amenities">
-      <CardContent>
-        <Stack spacing={2.5}>
-          <StudioSearchField
-            value={search}
-            onChange={setSearch}
-            copy={{
-              label: t('partners.registerVenuePage.searchAmenities'),
-              placeholder: t('partners.registerVenuePage.searchAmenities'),
-              clear: t('partners.registerVenuePage.clearAmenitySearch'),
-              testId: 'venue-amenities-search',
-            }}
-          />
-          {groups.map((group) => (
-            <Controller
-              key={group.name}
-              control={form.control}
-              name={group.name}
-              render={({ field }) => (
-                <AmenityGroup group={group} value={field.value} onChange={field.onChange} search={search} limits={limits} />
-              )}
-            />
-          ))}
-          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-            {t('partners.venueSetup.amenitiesFootnote')}
-          </Typography>
-          <SetupSaveBar
-            testId="venue-amenities"
-            saving={status.saving}
-            saved={status.saved}
-            error={status.error}
-            dirty={form.formState.isDirty}
-            onSave={() => fireAndForget(submit(), logs.mWeb, 'venueAmenities', 'save')}
-          />
-        </Stack>
-      </CardContent>
-    </Card>
+    <Stack spacing={3} data-testid="venue-amenities">
+      <StudioSearchField
+        value={search}
+        onChange={setSearch}
+        copy={{
+          label: t('partners.registerVenuePage.searchAmenities'),
+          placeholder: t('partners.registerVenuePage.searchAmenities'),
+          clear: t('partners.registerVenuePage.clearAmenitySearch'),
+          testId: 'venue-amenities-search',
+        }}
+      />
+      {groups.map((group) => (
+        <AmenityGroup key={group.name} control={form.control} group={group} search={search} limits={limits} />
+      ))}
+      <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+        {t('partners.venueSetup.amenitiesFootnote')}
+      </Typography>
+      <PinnedAction testId="venue-amenities-bar">
+        <SetupSaveBar
+          testId="venue-amenities"
+          saving={status.saving}
+          saved={status.saved}
+          error={status.error}
+          dirty={form.formState.isDirty}
+          onSave={() => fireAndForget(submit(), logs.mWeb, 'venueAmenities', 'save')}
+        />
+      </PinnedAction>
+    </Stack>
   );
 }

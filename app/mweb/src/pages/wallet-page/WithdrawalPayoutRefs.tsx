@@ -70,7 +70,7 @@ export default function WithdrawalPayoutRefs({ paymentId, utr, testId }: Readonl
   const { t } = useTranslation();
   if (!paymentId && !utr) return null;
   return (
-    <Stack spacing={0.25} sx={{ mt: 0.25 }}>
+    <Stack spacing={0.5} sx={{ mt: 0.5 }}>
       {paymentId ? (
         <RefLine
           text={t('withdraw.history.paymentId', { vars: { id: paymentId } })}

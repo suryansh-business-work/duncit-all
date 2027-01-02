@@ -1,5 +1,6 @@
 import { useFormState, useWatch, type UseFormReturn } from 'react-hook-form';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import {
   categoryLimitOf,
   pickVenueLocation,
@@ -48,7 +49,7 @@ export function DetailsSection({ form, locations, config, locked }: Readonly<Pro
   const setVideos = (videos: string[]) => setValue('videos', videos, { shouldDirty: true });
 
   return (
-    <YStack gap={20}>
+    <YStack gap={spacing.fieldField}>
       <FormTextField
         control={control}
         name="venue_name"
@@ -110,7 +111,7 @@ export function DetailsSection({ form, locations, config, locked }: Readonly<Pro
         editable={!locked}
       />
       {locked ? (
-        <YStack gap={6}>
+        <YStack gap={spacing.labelField}>
           <FieldLabel label={t('partners.registerVenuePage.location')} testID="venue-location" />
           <Text testID="venue-location-locked" fontSize={14} fontWeight="600" color="$color">
             {[values.locality, values.city, values.state, values.country]

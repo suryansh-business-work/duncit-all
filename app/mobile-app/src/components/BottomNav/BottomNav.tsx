@@ -38,7 +38,7 @@ function TabBadge({ count }: Readonly<{ count: number }>) {
       right={4}
       minWidth={16}
       height={16}
-      paddingHorizontal={3}
+      paddingHorizontal={4}
       alignItems="center"
       justifyContent="center"
       borderRadius={999}

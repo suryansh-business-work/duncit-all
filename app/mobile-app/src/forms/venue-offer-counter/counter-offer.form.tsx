@@ -135,7 +135,7 @@ export function VenueOfferCounterForm({
   const copy = COPY[edit ? 'EDIT' : side];
 
   const footer = (
-    <XStack gap={10}>
+    <XStack gap={8}>
       <YStack flex={1}>
         <DuncitButton
           testID="venue-offer-counter-cancel"

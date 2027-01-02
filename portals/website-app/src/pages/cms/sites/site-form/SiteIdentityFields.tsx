@@ -1,5 +1,5 @@
 import { Controller, type Control } from 'react-hook-form';
-import { FormControlLabel, MenuItem, Stack, Switch } from '@mui/material';
+import { FormControl, FormControlLabel, FormHelperText, MenuItem, Stack, Switch } from '@mui/material';
 import { RhfTextField } from '@duncit/forms';
 import { useTranslation } from '@duncit/shell';
 import { NAV_SITES } from '../../../website/navigation/queries';
@@ -11,7 +11,7 @@ export default function SiteIdentityFields({ control }: Readonly<{ control: Cont
   return (
     <>
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-        <RhfTextField control={control} name="name" label={t('websiteApp.cms.site.name')} required />
+        <RhfTextField control={control} name="name" label={t('websiteApp.cms.site.name')} hint={t('websiteApp.cms.site.nameHint')} required />
         <RhfTextField control={control} name="key" label={t('websiteApp.cms.site.key')} hint={t('websiteApp.cms.site.keyHint')} required />
       </Stack>
       <RhfTextField control={control} name="domains" label={t('websiteApp.cms.site.domains')} hint={t('websiteApp.cms.site.domainsHint')} />
@@ -34,11 +34,13 @@ export default function SiteIdentityFields({ control }: Readonly<{ control: Cont
           control={control}
           name="is_active"
           render={({ field }) => (
-            <FormControlLabel
-              sx={{ minWidth: 160, pt: 1 }}
-              control={<Switch checked={Boolean(field.value)} onChange={(_e, checked) => field.onChange(checked)} />}
-              label={t('websiteApp.cms.site.active')}
-            />
+            <FormControl sx={{ minWidth: 160, pt: 1 }}>
+              <FormControlLabel
+                control={<Switch checked={Boolean(field.value)} onChange={(_e, checked) => field.onChange(checked)} />}
+                label={t('websiteApp.cms.site.active')}
+              />
+              <FormHelperText>{t('websiteApp.cms.site.activeHint')}</FormHelperText>
+            </FormControl>
           )}
         />
       </Stack>

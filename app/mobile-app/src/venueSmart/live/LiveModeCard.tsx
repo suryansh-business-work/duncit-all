@@ -70,7 +70,7 @@ export function LiveModeCard({
         onPress={() => setOpen(!open)}
         pressStyle={PRESS_STYLE.row}
         alignItems="center"
-        gap={14}
+        gap={12}
         minHeight={48}
       >
         <MaterialIcons name={MODE_ICON[mode.data]} size={24} color={accent} />

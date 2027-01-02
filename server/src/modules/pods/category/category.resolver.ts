@@ -1,10 +1,15 @@
 import { categoryService } from './category.service';
+import { viewerInterests } from './category.interests';
 import type { GraphQLContext } from '@context';
 import { requireRole } from '@middleware/rbac';
 
 const ADMIN_WRITE = ['SUPER_ADMIN', 'CITY_ADMIN'];
 
 export const categoryResolvers = {
+  Category: {
+    matches_interests: async (parent: { id: string }, _a: unknown, ctx: GraphQLContext) =>
+      !!(await viewerInterests(ctx))?.matchesCategory(parent.id),
+  },
   Query: {
     categories: async (_p: unknown, args: { filter?: any }) => categoryService.list(args.filter),
     category: async (_p: unknown, args: { category_id: string }) =>

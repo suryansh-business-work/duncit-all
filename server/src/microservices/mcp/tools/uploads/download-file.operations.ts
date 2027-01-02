@@ -144,6 +144,30 @@ export const DOWNLOAD_OPERATIONS: Readonly<Record<string, DownloadOperation>> = 
       return { fileName: statement.filename, mime: statement.mime, base64: statement.content_base64 };
     },
   },
+  myPayoutStatementFile: {
+    what: 'the payout statement PDF behind one of your own wallet earnings (has_payout_statement)',
+    args: z.object({ transaction_id: id('The wallet transaction id.') }).strict(),
+    document: parse(
+      'query DownloadFile($transaction_id: ID!) { myPayoutStatementFile(transaction_id: $transaction_id) { filename mime content_base64 } }'
+    ),
+    file: (value) => {
+      const statement = value as { filename: string; mime: string; content_base64: string };
+      return { fileName: statement.filename, mime: statement.mime, base64: statement.content_base64 };
+    },
+  },
+  commissionInvoiceFile: {
+    what: "Duncit's commission tax invoice on a seller payout (Finance, or the seller it is billed to)",
+    args: z
+      .object({
+        release_doc_id: id('The payout release id: from the finance payment release tables, or commission_invoice_release_id on your wallet transactions.'),
+      })
+      .strict(),
+    document: parse('query DownloadFile($release_doc_id: ID!) { commissionInvoiceFile(release_doc_id: $release_doc_id) { filename mime content_base64 } }'),
+    file: (value) => {
+      const invoice = value as { filename: string; mime: string; content_base64: string };
+      return { fileName: invoice.filename, mime: invoice.mime, base64: invoice.content_base64 };
+    },
+  },
 };
 
 export const DOWNLOAD_OPERATION_NAMES = Object.keys(DOWNLOAD_OPERATIONS) as [string, ...string[]];

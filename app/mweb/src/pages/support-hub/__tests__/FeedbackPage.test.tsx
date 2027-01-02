@@ -62,6 +62,14 @@ describe('FeedbackPage', () => {
     );
   });
 
+  it('pins Submit to the foot of the page, still submitting the form', () => {
+    renderPage([]);
+    const submit = screen.getByTestId('feedback-submit');
+    expect(screen.getByTestId('feedback-send-bar')).toContainElement(submit);
+    expect(submit).toHaveAttribute('type', 'submit');
+    expect(submit.closest('form')).not.toBeNull();
+  });
+
   it('blocks submission until the message is long enough', async () => {
     renderPage([]);
     fillMessage('short');

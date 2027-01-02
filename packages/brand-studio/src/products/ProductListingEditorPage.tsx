@@ -1,3 +1,4 @@
+import type { ComponentType, ReactNode } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router';
 import { useQuery } from '@apollo/client/react';
 import { Alert, Box, CircularProgress, Stack, Typography } from '@mui/material';
@@ -14,7 +15,12 @@ import {
 import { useTranslation } from '@duncit/app-settings';
 import { primaryHeroBackground } from '@duncit/ui';
 
-export default function ProductListingEditorPage() {
+export default function ProductListingEditorPage({
+  ActionsFrame,
+}: Readonly<{
+  /** Where an app draws the wizard's Back / Next (the member apps pin them). */
+  ActionsFrame?: ComponentType<{ children: ReactNode }>;
+}>) {
   const { t } = useTranslation();
   const { brandId = '', productId } = useParams<{ brandId: string; productId: string }>();
   const navigate = useNavigate();
@@ -40,14 +46,14 @@ export default function ProductListingEditorPage() {
   const notFound = editing && !product && !loading;
   const managedContent = notFound
     ? <Alert severity="warning">{t('partners.listProductsPage.productListingWasNotFound')}</Alert>
-    : <ListProductsForm brandId={brandId} product={product} onSaved={() => navigate(productsHome, { replace: true })} />;
+    : <ListProductsForm brandId={brandId} product={product} onSaved={() => navigate(productsHome, { replace: true })} ActionsFrame={ActionsFrame} />;
   const content = canManageProducts ? managedContent : <Alert severity="warning">{t(PRODUCT_ACCESS_MESSAGE_KEY)}</Alert>;
 
   return (
-    <Stack spacing={2.25} sx={{ width: '100%' }}>
+    <Stack spacing={2} sx={{ width: '100%' }}>
       <Box sx={{ p: 2.5, borderRadius: 2, color: 'common.white', background: primaryHeroBackground }}>
-        <Stack direction="row" spacing={1.25} sx={{
-          alignItems: "center"
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{
+          alignItems: { xs: 'flex-start', sm: 'center' }
         }}>
           <DuncitButton onClick={() => navigate(productsHome)} startIcon={<ArrowBackIcon />} variant="outlined" sx={{ color: 'inherit', borderColor: 'currentColor' }}>
             {t('partners.venueAvailabilityPage.back')}

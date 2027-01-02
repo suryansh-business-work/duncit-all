@@ -1,10 +1,11 @@
-import { useWatch, type Control } from 'react-hook-form';
+import type { Control } from 'react-hook-form';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 
 import { FormTextField } from '@/components/FormTextField';
 import { useLoadingRegion } from '@/components/Skeleton';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { CheckoutContact, CheckoutFormValues } from './checkout.types';
+import { useContactSummary } from './useContactSummary';
 
 export interface CheckoutContactFieldsProps {
   control: Control<CheckoutFormValues>;
@@ -17,6 +18,8 @@ export interface CheckoutContactFieldsProps {
   askEmail: boolean;
   /** The order is shipped, so the courier's number is typed here. */
   askDeliveryPhone: boolean;
+  /** Inside a sheet that already says "Contact details". */
+  hideTitle?: boolean;
 }
 
 /** One "label · value" row in the read-only contact summary. */
@@ -51,38 +54,33 @@ export function CheckoutContactFields({
   loading,
   askEmail,
   askDeliveryPhone,
+  hideTitle = false,
 }: Readonly<CheckoutContactFieldsProps>) {
   const { t } = useTranslation();
   const loadingRegion = useLoadingRegion(t('mweb.checkout.contactLoading'));
-  const [fullName, email, phoneExtension, phoneNumber] = useWatch({
-    control,
-    name: ['full_name', 'email', 'phone_extension', 'phone_number'],
-  });
-  const displayName = contact?.name || fullName;
-  const displayEmail = contact?.email || email;
-  const ext = contact?.phone_extension || phoneExtension;
-  const num = contact?.phone_number || phoneNumber;
-  const phone = [ext, num].filter(Boolean).join(' ');
+  const values = useContactSummary(control, contact);
 
   return (
-    <YStack gap={10}>
-      <Text
-        role="heading"
-        fontSize={12}
-        fontWeight="700"
-        color="$muted"
-        letterSpacing={0.6}
-        textTransform="uppercase"
-      >
-        {t('mweb.checkout.contactDetails')}
-      </Text>
+    <YStack gap={8}>
+      {hideTitle ? null : (
+        <Text
+          role="heading"
+          fontSize={12}
+          fontWeight="700"
+          color="$muted"
+          letterSpacing={0.6}
+          textTransform="uppercase"
+        >
+          {t('mweb.checkout.contactDetails')}
+        </Text>
+      )}
       <YStack
         testID="checkout-contact-summary"
         gap={8}
-        padding={12}
+        padding={hideTitle ? 0 : 12}
         borderRadius={12}
         backgroundColor="$surface"
-        borderWidth={1}
+        borderWidth={hideTitle ? 0 : 1}
         borderColor="$borderColor"
       >
         {loading ? (
@@ -94,12 +92,12 @@ export function CheckoutContactFields({
           </XStack>
         ) : (
           <>
-            <SummaryRow label={t('mweb.checkout.contactName')} value={displayName} />
+            <SummaryRow label={t('mweb.checkout.contactName')} value={values.name} />
             {askEmail ? null : (
-              <SummaryRow label={t('mweb.checkout.contactEmail')} value={displayEmail} />
+              <SummaryRow label={t('mweb.checkout.contactEmail')} value={values.email} />
             )}
-            {askDeliveryPhone || !num ? null : (
-              <SummaryRow label={t('mweb.checkout.contactPhone')} value={phone} />
+            {askDeliveryPhone || !values.phone ? null : (
+              <SummaryRow label={t('mweb.checkout.contactPhone')} value={values.phone} />
             )}
           </>
         )}

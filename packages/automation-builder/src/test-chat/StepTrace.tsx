@@ -34,7 +34,7 @@ export default function StepTrace({ steps, defaultExpanded = false }: Readonly<P
           {steps.map((step, index) => {
             const kindLabel = isNodeKind(step.kind) ? t(NODE_KINDS[step.kind].labelKey) : step.kind;
             return (
-              <Stack key={`${step.node_id}-${step.at}-${index}`} spacing={0.25}>
+              <Stack key={`${step.node_id}-${step.at}-${index}`} spacing={0.5}>
                 <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                   <Chip size="small" label={t(STEP_STATUS_KEYS[step.status] ?? step.status)} color={STEP_COLOR[step.status] ?? 'default'} sx={{ height: 20 }} />
                   <Typography variant="body2" sx={{ fontWeight: 600 }}>

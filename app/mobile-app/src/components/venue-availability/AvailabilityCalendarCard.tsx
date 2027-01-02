@@ -48,7 +48,7 @@ export function AvailabilityCalendarCard({
   onRecurring,
 }: Readonly<Props>) {
   return (
-    <SurfaceCard testID="availability-calendar" gap={14} padding={12}>
+    <SurfaceCard testID="availability-calendar" gap={12} padding={12}>
       <AvailabilityToolbar
         view={view}
         onView={onView}

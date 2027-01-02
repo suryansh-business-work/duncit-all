@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { useController, useFieldArray } from 'react-hook-form';
+import { useController, useFieldArray, useFormState, useWatch } from 'react-hook-form';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
+import { Accordion } from '@/components/details/Accordion';
 import { DuncitButton } from '@/components/DuncitButton';
 import { FormTextField } from '@/components/FormTextField';
 import { LabeledInput } from '@/components/LabeledInput';
@@ -37,7 +38,7 @@ function OptionRow({ form, index, onRemove }: Readonly<RowProps>) {
   return (
     <YStack
       gap={12}
-      padding={14}
+      padding={12}
       borderWidth={1}
       borderColor="$borderColor"
       borderRadius={14}
@@ -57,7 +58,7 @@ function OptionRow({ form, index, onRemove }: Readonly<RowProps>) {
               aria-label={`${t('partners.ecommBrandPage.remove')}, ${value}`}
               tabIndex={0}
               alignItems="center"
-              gap={6}
+              gap={8}
               minHeight={36}
               paddingHorizontal={12}
               borderRadius={999}
@@ -110,16 +111,28 @@ function OptionRow({ form, index, onRemove }: Readonly<RowProps>) {
 export function OptionsEditor({ form }: Readonly<{ form: ListingFormApi }>) {
   const { t } = useTranslation();
   const { fields, append, remove } = useFieldArray({ control: form.control, name: 'options' });
+  const [open, setOpen] = useState(false);
+  const options = useWatch({ control: form.control, name: 'options' });
+  const { errors } = useFormState({ control: form.control, name: 'options' });
+  const invalid = Boolean(errors.options);
+  const summary = options
+    .filter(({ name, values }) => name && values.length > 0)
+    .map(({ name, values }) => `${name}: ${values.join(', ')}`)
+    .join(' · ');
   return (
-    <YStack gap={12}>
-      <YStack gap={2}>
-        <Text role="heading" fontSize={15} fontWeight="700" color="$color">
-          {t('partners.listProductsPage.optionsTitle')}
-        </Text>
-        <Text fontSize={12} color="$muted">
-          {t('partners.listProductsPage.optionsHint')}
-        </Text>
-      </YStack>
+    <Accordion
+      testID="listing-options"
+      plain
+      icon="tune"
+      title={t('partners.listProductsPage.optionsTitle')}
+      hint={summary || t('partners.listProductsPage.optionsHint')}
+      error={invalid}
+      open={open || invalid}
+      onToggle={() => setOpen((value) => !value)}
+    >
+      <Text fontSize={12} color="$muted">
+        {t('partners.listProductsPage.optionsHint')}
+      </Text>
       {fields.map((field, index) => (
         <OptionRow key={field.id} form={form} index={index} onRemove={() => remove(index)} />
       ))}
@@ -132,6 +145,6 @@ export function OptionsEditor({ form }: Readonly<{ form: ListingFormApi }>) {
           onPress={() => append({ name: '', values: [] })}
         />
       </XStack>
-    </YStack>
+    </Accordion>
   );
 }

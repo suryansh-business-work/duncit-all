@@ -1,7 +1,6 @@
 import { YStack } from 'tamagui';
 import type { FreePodVenueNotice } from '@duncit/utils';
 
-import { SurfaceCard } from '@/components/SurfaceCard';
 import type { PodPricingState } from '../price-panel';
 import type {
   CreatePodFinance,
@@ -10,6 +9,7 @@ import type {
   CreatePodVenue,
 } from '../create-pod.types';
 import { HostLockedNote } from '../HostLockedNote';
+import { OnScreen } from '../ScreenGate';
 import { PricingStep } from './PricingStep';
 import { VenueOfferStep } from './VenueOfferStep';
 import type { VenueQuoteState } from './VenueSlotStep/VenueQuoteCard';
@@ -44,17 +44,17 @@ export function MoneyStep({
 }: Readonly<Props>) {
   return (
     <YStack gap={16} testID="create-pod-money-step">
-      {sendsOffer ? (
-        <SurfaceCard>
-          <VenueOfferStep
-            form={form}
-            venues={venues}
-            quote={quote}
-            currencySymbol={finance.currency_symbol}
-          />
-        </SurfaceCard>
-      ) : null}
       <PricingStep
+        offer={
+          sendsOffer ? (
+            <VenueOfferStep
+              form={form}
+              venues={venues}
+              quote={quote}
+              currencySymbol={finance.currency_symbol}
+            />
+          ) : null
+        }
         form={form}
         products={products}
         showProducts={showProducts}
@@ -63,7 +63,10 @@ export function MoneyStep({
         venueNotice={venueNotice}
         forClubAdmin={forClubAdmin}
       />
-      <HostLockedNote />
+      {/* Neither the offer nor the ticket is the host's to change. */}
+      <OnScreen name={['offer', 'ticket']}>
+        <HostLockedNote />
+      </OnScreen>
     </YStack>
   );
 }

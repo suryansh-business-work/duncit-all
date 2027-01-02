@@ -19,7 +19,6 @@ const WRAP_SX = {
   maxWidth: APP_SHELL_MAX_WIDTH,
   mx: 'auto',
   px: AIRY.gutter,
-  pb: 1,
   boxSizing: 'border-box',
 } as const;
 

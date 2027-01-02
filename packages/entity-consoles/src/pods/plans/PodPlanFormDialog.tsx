@@ -91,7 +91,7 @@ export default function PodPlanFormDialog({ open, editing, loading, onClose, onS
                 />
               )}
             />
-            <Stack direction="row" spacing={2}>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
               <RhfTextField control={control} name="price_label" label={t('admin.podPlans.priceLabel')} size="small" />
               <RhfTextField
                 control={control}

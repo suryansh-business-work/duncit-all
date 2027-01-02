@@ -25,7 +25,7 @@ function RosterRow({ row, symbol, showAmount }: Readonly<RowProps>) {
       data-testid={`pod-complete-attendance-row-${row.membership_id}`}
       sx={{
         alignItems: "center",
-        px: 1.25,
+        px: 1.5,
         py: 1,
         borderRadius: 2,
         border: 1,
@@ -112,7 +112,7 @@ export default function AttendanceRoster({
       )}
 
       {attended.length > 0 && (
-        <Stack spacing={0.75}>
+        <Stack spacing={1}>
           {attended.map((row) => (
             <RosterRow key={row.membership_id} row={row} symbol={symbol} showAmount={showAmounts} />
           ))}
@@ -127,7 +127,7 @@ export default function AttendanceRoster({
           }}>
             {labels.rosterUnmarkedNote}
           </Typography>
-          <Stack spacing={0.75}>
+          <Stack spacing={1}>
             {pending.map((row) => (
               <RosterRow key={row.membership_id} row={row} symbol={symbol} showAmount={showAmounts} />
             ))}

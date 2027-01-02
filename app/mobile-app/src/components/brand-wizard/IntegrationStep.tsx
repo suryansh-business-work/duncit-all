@@ -147,7 +147,7 @@ export function IntegrationStep({ brand, say, onChanged }: Readonly<Props>) {
             />
           ))
         : null}
-      <XStack>
+      <XStack justifyContent="center">
         <DuncitButton
           label={t('partners.integrations.manage')}
           variant="ghost"

@@ -1,5 +1,6 @@
 import { YStack } from 'tamagui';
 
+import { radii } from '@duncit/auth-tokens';
 import { AppImage } from '@/components/AppImage';
 import { ScrollRail } from '@/components/ScrollRail';
 import { SectionHeader } from '@/components/SectionHeader';
@@ -7,7 +8,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import type { ClubMoment } from '@/utils/club-detail';
 
 const SHOWN = 6;
-const TILE = { width: 160, height: 160, borderRadius: 16 } as const;
+const TILE = { width: 160, height: 160, borderRadius: radii.xs } as const;
 
 /** A rail of the club's newest moments under its pods; See all opens the tab.
  * mWeb twin: ClubMomentsPreview. */
@@ -19,7 +20,7 @@ export function ClubMomentsPreview({
   if (moments.length === 0) return null;
 
   return (
-    <YStack gap={10} testID="club-moments-preview">
+    <YStack gap={8} testID="club-moments-preview">
       <SectionHeader
         title={t('mweb.clubDetailsPage.moments')}
         actionLabel={t('mweb.home.seeAll')}

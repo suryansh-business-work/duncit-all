@@ -9,6 +9,8 @@ import PodThumb from '../../host-manage-page/PodThumb';
 export interface RecentPod {
   id: string;
   pod_title: string;
+  /** The venue's area, else its zone; none for a virtual pod. */
+  locality?: string | null;
   no_of_spots: number;
   pod_amount: number;
   pod_type: string;
@@ -25,9 +27,12 @@ export default function StartRepeatList({
   const { currency } = usePricing();
   const podLine = (pod: RecentPod) =>
     [
+      pod.locality,
       t('mweb.createPod.start.spots', { count: pod.no_of_spots }),
       pod.pod_type === 'FREE' ? t('mweb.createPod.summaryFree') : formatStatementMoney(pod.pod_amount, currency),
-    ].join(' · ');
+    ]
+      .filter(Boolean)
+      .join(' · ');
 
   return (
     <Stack divider={<Divider />} sx={{ ...SURFACE_SX, overflow: 'hidden' }}>

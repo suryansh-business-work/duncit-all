@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 
 import RewardsCard from '../RewardsCard';
 import { fallbackT } from '../../../i18n/fallback';
@@ -15,8 +15,10 @@ const reward = (over: Partial<LeaderboardReward>): LeaderboardReward => ({
   ...over,
 });
 
-const card = (rewards: LeaderboardReward[], category = 'POD_HOSTING') =>
+const card = (rewards: LeaderboardReward[], category = 'POD_HOSTING') => {
   render(<RewardsCard config={{ rewards } as unknown as LeaderboardConfigData} category={category as never} />);
+  fireEvent.click(screen.getByTestId('leaderboard-rewards'));
+};
 
 describe('RewardsCard', () => {
   it('says there are no prizes when none match the category', () => {
@@ -43,10 +45,16 @@ describe('RewardsCard', () => {
     expect(screen.getByRole('separator')).toBeInTheDocument();
   });
 
-  it('shows only the yearly group, without a divider, when there are no monthly prizes', () => {
+  it('says so under the month heading when only yearly prizes exist, and names the year on the row', () => {
     card([reward({ period: 'YEARLY', title: 'Trip' })]);
-    expect(screen.queryByTestId('leaderboard-rewards-monthly')).not.toBeInTheDocument();
-    expect(screen.getByTestId('leaderboard-rewards-yearly')).toBeInTheDocument();
-    expect(screen.queryByRole('separator')).not.toBeInTheDocument();
+    expect(screen.getByTestId('leaderboard-rewards-monthly')).toHaveTextContent(fallbackT('mweb.leaderboard.rewardsEmpty'));
+    expect(screen.getByTestId('leaderboard-rewards-yearly')).toHaveTextContent('Trip');
+    expect(screen.getByTestId('leaderboard-rewards')).toHaveTextContent(fallbackT('mweb.leaderboard.rewardsYearly'));
+  });
+
+  it('keeps the prizes in the sheet until the row is tapped', () => {
+    render(<RewardsCard config={{ rewards: [reward({})] } as unknown as LeaderboardConfigData} category={'POD_HOSTING' as never} />);
+    expect(screen.getByTestId('leaderboard-rewards')).toHaveTextContent(fallbackT('mweb.leaderboard.rewardsMonthly'));
+    expect(screen.queryByText('Gold hamper')).not.toBeInTheDocument();
   });
 });

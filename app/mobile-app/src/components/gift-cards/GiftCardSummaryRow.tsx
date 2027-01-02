@@ -1,4 +1,6 @@
-import { Text, XStack } from 'tamagui';
+import { Text, XStack, YStack } from 'tamagui';
+
+import { RollingNumber } from '@/animations/RollingNumber';
 
 interface Props {
   label: string;
@@ -18,21 +20,35 @@ export function GiftCardSummaryRow({
 }: Readonly<Props>) {
   const size = bold ? 16 : 14;
   return (
-    <XStack testID={testID} justifyContent="space-between" gap={10}>
+    <XStack testID={testID} justifyContent="space-between" gap={8}>
       <Text fontSize={size} fontWeight={bold ? '700' : '500'} color={bold ? '$color' : '$muted'}>
         {label}
       </Text>
-      <Text
-        testID={`${testID}-value`}
-        flex={1}
-        fontSize={size}
-        fontWeight={bold ? '700' : '600'}
-        color="$color"
-        textAlign="right"
-        numberOfLines={1}
-      >
-        {value}
-      </Text>
+      {/* The bold row is the total: its digits roll. */}
+      {bold ? (
+        <YStack flex={1} alignItems="flex-end">
+          <RollingNumber
+            testID={`${testID}-value`}
+            value={value}
+            fontSize={size}
+            lineHeight={22}
+            fontWeight="700"
+            color="$color"
+          />
+        </YStack>
+      ) : (
+        <Text
+          testID={`${testID}-value`}
+          flex={1}
+          fontSize={size}
+          fontWeight="600"
+          color="$color"
+          textAlign="right"
+          numberOfLines={1}
+        >
+          {value}
+        </Text>
+      )}
     </XStack>
   );
 }

@@ -73,7 +73,8 @@ export const productListingSchema = z.object({
   is_fragile: z.boolean().default(false),
   is_liquid: z.boolean().default(false),
   shelf_life_days: z.preprocess((value) => (blank(value) ? null : Number(value)), z.number().nullable()),
-  tax_percent: z.coerce.number().min(0).max(28),
+  // Finance may set a rate up to 50% (the server's GST_PCT_MAX).
+  tax_percent: z.coerce.number().min(0).max(50),
   options: z.array(optionSchema).default([]),
   variants: z
     .array(variantSchema)
@@ -198,6 +199,10 @@ export const makeProductSettingsSchema = (t: Translate) => {
       .int(returnWindowInvalid)
       .min(0, returnWindowInvalid)
       .max(RETURN_WINDOW_MAX_DAYS, returnWindowInvalid),
+    country_of_origin: z.string().trim().max(80, t('partners.productSettings.originTooLong', { vars: { max: 80 } })).default(''),
+    importer_details: z.string().trim().max(500, t('partners.productSettings.originTooLong', { vars: { max: 500 } })).default(''),
+    warranty_terms: z.string().trim().max(200, t('partners.productSettings.originTooLong', { vars: { max: 200 } })).default(''),
+    return_shipping: z.string().trim().max(200, t('partners.productSettings.originTooLong', { vars: { max: 200 } })).default(''),
   });
 };
 

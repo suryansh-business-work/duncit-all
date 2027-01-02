@@ -15,6 +15,7 @@ import {
 } from '@duncit/forms/schemas';
 import { fireAndForget } from '@duncit/logs';
 import { weekdayLabels } from '@duncit/slots';
+import { PinnedAction } from '@duncit/ui/pinned-action';
 import { UPDATE_VENUE_SETTINGS } from '../queries';
 import TimeOfDayField from '../TimeOfDayField';
 import { setupLog } from '../venue-spaces/log';
@@ -115,7 +116,9 @@ export default function OpeningHoursCard({ venueId, settings, onSaved }: Readonl
               {summary}
             </Typography>
           )}
-          <SaveFooter testId="opening-hours" status={status} dirty={formState.isDirty} />
+          <PinnedAction testId="opening-hours-bar">
+            <SaveFooter testId="opening-hours" status={status} dirty={formState.isDirty} />
+          </PinnedAction>
         </Stack>
       </CardContent>
     </Card>

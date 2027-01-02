@@ -36,7 +36,7 @@ export function MinPaidGuestsField<T extends FieldValues>({
   const label = t('availability.agreement.minPaidGuests');
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <FormTextField
         control={control}
         name={name}

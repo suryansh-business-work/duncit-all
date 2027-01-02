@@ -1,6 +1,6 @@
 import { Box, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
-import { SURFACE_SX } from '../../theme';
+import { FLOATING_BAR_BOTTOM, floatingSurfaceSx } from '@duncit/ui/floating-bar';
 
 interface Props {
   count: number;
@@ -14,18 +14,10 @@ export default function SubmitFooter({ count, total, saving, canSubmit, onSubmit
   return (
     <Box
       data-testid="survey-footer"
-      sx={{
-        ...SURFACE_SX,
-        // It floats over the white group cards, so it keeps a hairline edge.
-        border: 1,
-        borderColor: 'divider',
-        position: 'sticky',
-        bottom: 'calc(64px + env(safe-area-inset-bottom))',
-        zIndex: 10,
-        mt: 0.5,
-        px: 2,
-        py: 1.5,
-      }}
+      sx={[
+        floatingSurfaceSx,
+        { position: 'sticky', bottom: FLOATING_BAR_BOTTOM, zIndex: 10, mt: 0.5, px: 2, py: 1.5 },
+      ]}
     >
       <Stack
         direction="row"

@@ -402,9 +402,12 @@ describe('a screen that moved to another console', () => {
   it('Coupons: everything the screen does is on the Loyalty connector, and Loyalty is lent nothing else', () => {
     // The package also holds the pod page's documents, which only that page sends.
     const podPage = new Set(['QUERY:coupons', 'QUERY:couponsForPod', 'QUERY:couponsForPodTable']);
-    const operations = operationsIn('packages/coupons/src', 'portals/loyalty/src/pages/coupons').filter(
-      (operation) => !podPage.has(operation)
-    );
+    // A coupon's timed offer is sent from Offer Notifications, which picks its cities with `locations`.
+    const operations = operationsIn(
+      'packages/coupons/src',
+      'portals/loyalty/src/pages/coupons',
+      'portals/loyalty/src/pages/offer-notifications'
+    ).filter((operation) => !podPage.has(operation));
     expect(operations).toEqual(expect.arrayContaining(['QUERY:couponsTable', 'MUTATION:createCoupon', 'MUTATION:deleteCoupon']));
     const unreachable = operations.filter((operation) => {
       const tool = graphqlTools.get(operation);

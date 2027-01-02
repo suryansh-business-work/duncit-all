@@ -49,6 +49,19 @@ describe('BasicsStep', () => {
     expect(screen.getByTestId('create-pod-reel-engagement')).toBeOnTheScreen();
   });
 
+  it('shows an example inside the empty title and description', () => {
+    renderWithProviders(<Harness />);
+
+    expect(screen.getByTestId('field-pod_title')).toHaveProp(
+      'placeholder',
+      'e.g. Downtown Runners Club',
+    );
+    expect(screen.getByTestId('field-pod_description')).toHaveProp(
+      'placeholder',
+      'Describe the purpose, vibe, and what members can expect…',
+    );
+  });
+
   it('stops nudging for a reel once the pod has one', () => {
     renderWithProviders(
       <Harness initial={{ reel_url: 'https://ik.imagekit.io/duncit/pods/reel.mp4' }} />,

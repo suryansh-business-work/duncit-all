@@ -1,4 +1,5 @@
 import { gql, type TypedDocumentNode } from '@apollo/client';
+import type { CommissionGstTerms } from '@duncit/utils';
 
 const PRODUCT_FIELDS = `
   id
@@ -24,6 +25,10 @@ const PRODUCT_FIELDS = `
   low_stock_alert
   notify_low_stock
   return_window_days
+  country_of_origin
+  importer_details
+  warranty_terms
+  return_shipping
   unit_cost
   commission_pct
   delivery_target
@@ -136,12 +141,16 @@ export const MY_PRODUCT_ANALYTICS = gql`
 `;
 
 export const UPDATE_PRODUCT_SETTINGS = gql`
-  mutation UpdateMyProductSettings($product_doc_id: ID!, $low_stock_alert: Int!, $notify_low_stock: Boolean!, $return_window_days: Int) {
+  mutation UpdateMyProductSettings($product_doc_id: ID!, $low_stock_alert: Int!, $notify_low_stock: Boolean!, $return_window_days: Int, $country_of_origin: String, $importer_details: String, $warranty_terms: String, $return_shipping: String) {
     updateMyProductSettings(
       product_doc_id: $product_doc_id
       low_stock_alert: $low_stock_alert
       notify_low_stock: $notify_low_stock
       return_window_days: $return_window_days
+      country_of_origin: $country_of_origin
+      importer_details: $importer_details
+      warranty_terms: $warranty_terms
+      return_shipping: $return_shipping
     ) {
       ${PRODUCT_FIELDS}
     }
@@ -168,3 +177,23 @@ export interface ProductListingRow {
   is_active?: boolean | null;
   updated_at?: string | null;
 }
+
+/** The GST rates Finance has set, for the listing's GST picker. */
+export const PRODUCT_GST_RATES: TypedDocumentNode<{ publicFinanceSettings: { product_gst_rates: number[] } }> = gql`
+  query ProductGstRates {
+    publicFinanceSettings {
+      product_gst_rates
+    }
+  }
+`;
+
+/** Finance's choice for GST on Duncit's commission, shown under the commission field. */
+export const COMMISSION_GST_TERMS: TypedDocumentNode<{ commissionGstTerms: CommissionGstTerms }> = gql`
+  query CommissionGstTerms {
+    commissionGstTerms {
+      charged
+      on_top
+      rate_pct
+    }
+  }
+`;

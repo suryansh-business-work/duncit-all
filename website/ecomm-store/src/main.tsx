@@ -5,7 +5,6 @@ import type { NormalizedCacheObject } from '@apollo/client';
 import './theme/fonts.css';
 import { configureLogs, httpTransport, installBrowserErrorCapture } from '@duncit/logs';
 import { GLOBAL_ERROR_COMPONENT, redactSensitive } from '@duncit/utils';
-import { loadGoogleAnalytics } from '@duncit/brand/google-analytics';
 import { consentBannerCopy, mountConsentBanner } from '@duncit/brand/consent-banner';
 import { siteT } from '@duncit/brand/site-i18n';
 
@@ -19,10 +18,12 @@ import { storeLog } from './lib/log';
 import { StoreErrorBoundary } from './components/StoreErrorBoundary';
 import { GRAPHQL_URL, mainSiteUrl } from './config/env';
 import { captureInstallPrompt, registerServiceWorker } from './lib/pwa';
+import { ANALYTICS_TAGS_GLOBAL, startStoreAnalytics, type StoreAnalyticsTags } from './lib/analyticsTags';
 
 declare global {
   interface Window extends ProductDomainsWindow {
     [SSR_STATE_GLOBAL]?: StoreSsrState;
+    [ANALYTICS_TAGS_GLOBAL]?: StoreAnalyticsTags;
   }
 }
 
@@ -33,10 +34,10 @@ configureLogs(httpTransport(GRAPHQL_URL.replace(/\/graphql$/, '/logs')), { platf
 // Errors no boundary caught: one scrubbed, flood-guarded row each.
 installBrowserErrorCapture({ logger: storeLog, component: GLOBAL_ERROR_COMPONENT, redact: redactSensitive });
 
-// The GA4 tag set for this website in Analytics > Google Analytics, if any.
-loadGoogleAnalytics(GRAPHQL_URL, 'ECOMM');
+// The store's Google Analytics tag and Meta Pixel (Ecomm portal > Settings > Analytics).
+startStoreAnalytics(globalThis.window[ANALYTICS_TAGS_GLOBAL], GRAPHQL_URL);
 
-// The tracking-consent banner. GA above waits for its answer.
+// The tracking-consent banner. The tags above wait for its answer.
 mountConsentBanner(consentBannerCopy(siteT), { policyUrl: `${mainSiteUrl()}/policies` });
 
 // Installable, and the shell opens offline (production builds only).

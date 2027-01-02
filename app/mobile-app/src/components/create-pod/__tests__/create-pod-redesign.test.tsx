@@ -248,6 +248,28 @@ describe('VenuePicker', () => {
     expect(screen.getByTestId('create-pod-venue-error')).toBeOnTheScreen();
   });
 
+  it('shows the venue’s cover picture on its card, and none for a venue without one', () => {
+    renderWithProviders(
+      <VenuePicker
+        venues={[
+          { id: 'v1', venue_name: 'Hall', cover_image_url: 'https://cdn/hall.jpg' },
+          { id: 'v2', venue_name: 'Roof' },
+        ]}
+        selectedId=""
+        onSelect={jest.fn()}
+      />,
+    );
+    expect(screen.getByTestId('create-pod-venue-cover-v1')).toBeOnTheScreen();
+    expect(screen.queryByTestId('create-pod-venue-cover-v2')).toBeNull();
+  });
+
+  it('keeps the validation error in sight when there is no venue to pick', () => {
+    renderWithProviders(
+      <VenuePicker venues={[]} selectedId="" onSelect={jest.fn()} error="Select a venue" />,
+    );
+    expect(screen.getByTestId('create-pod-venue-error')).toHaveTextContent('Select a venue');
+  });
+
   it('shows the default empty hint when no venue matches the club', () => {
     renderWithProviders(<VenuePicker venues={[]} selectedId="" onSelect={jest.fn()} />);
     expect(screen.getByText('Select venue')).toBeOnTheScreen();
@@ -291,6 +313,7 @@ describe('OptionalSettingsCards', () => {
     renderWithProviders(<OptionalHarness initial={{}} />);
     fireEvent.press(screen.getByTestId('optional-info'));
     expect(screen.getByTestId('field-pod_info')).toBeOnTheScreen();
+    expect(screen.getByText('Logistics, what to bring, parking notes, etc.')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('optional-info'));
     expect(screen.queryByTestId('field-pod_info')).toBeNull();
   });

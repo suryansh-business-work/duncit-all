@@ -6,7 +6,7 @@ import { formatCount, type ClubAdminCategoryRow } from '@duncit/utils';
 /** One labelled figure inside a tile — the club and pod counts read the same. */
 function TileStat({ value, label }: Readonly<{ value: number; label: string }>) {
   return (
-    <Stack spacing={0.25}>
+    <Stack spacing={0.5}>
       <Typography variant="subtitle2" sx={{ fontWeight: 950, lineHeight: 1.2 }}>
         {formatCount(value)}
       </Typography>
@@ -30,9 +30,9 @@ interface TileProps {
  */
 function CategoryTile({ row, clubsLabel, podsLabel }: Readonly<TileProps>) {
   return (
-    <Card variant="outlined" sx={{ p: 1.75, borderRadius: 2, height: '100%' }}>
-      <Stack spacing={1.25} sx={{ height: '100%' }}>
-        <Stack direction="row" spacing={1.25} sx={{ alignItems: 'flex-start' }}>
+    <Card variant="outlined" sx={{ p: 2, borderRadius: 2, height: '100%' }}>
+      <Stack spacing={1} sx={{ height: '100%' }}>
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
           <Box
             sx={{
               width: 36,
@@ -125,7 +125,7 @@ export default function ClubAdminCategoryCard({ categories, loading }: Readonly<
   return (
     <Card variant="outlined" sx={{ p: 2, borderRadius: 2 }} data-testid="club-admin-categories">
       <Stack spacing={1.5}>
-        <Stack spacing={0.25}>
+        <Stack spacing={0.5}>
           <Typography variant="subtitle2" component="h2" sx={{ fontWeight: 900 }}>
             {t('clubAdmin.dashboard.yourCategories')}
           </Typography>

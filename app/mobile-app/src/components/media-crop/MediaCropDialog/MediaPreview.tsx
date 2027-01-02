@@ -1,6 +1,7 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, YStack } from 'tamagui';
 
+import { radii } from '@duncit/auth-tokens';
 import { AppImage } from '@/components/AppImage';
 
 import { previewBoxSize } from '../cropRect';
@@ -21,7 +22,7 @@ export function MediaPreview({ media, aspect, zoom }: Readonly<PreviewProps>) {
         testID="crop-video-preview"
         width={box.width}
         height={box.height}
-        borderRadius={18}
+        borderRadius={radii.xs}
         alignItems="center"
         justifyContent="center"
         gap={8}
@@ -38,7 +39,7 @@ export function MediaPreview({ media, aspect, zoom }: Readonly<PreviewProps>) {
     <YStack
       width={box.width}
       height={box.height}
-      borderRadius={18}
+      borderRadius={radii.xs}
       overflow="hidden"
       borderWidth={2}
       borderColor="rgba(255,255,255,0.85)"

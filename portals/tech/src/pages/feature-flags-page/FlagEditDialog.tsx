@@ -1,9 +1,11 @@
 import {
   Alert,
+  Box,
   Dialog,
   DialogActions,
   DialogContent,
   DialogTitle,
+  FormHelperText,
   MenuItem,
   Stack,
   Switch,
@@ -63,12 +65,14 @@ export default function FlagEditDialog({
             required
             value={editing.name}
             onChange={(e) => setEditing((p) => ({ ...p, name: e.target.value }))}
+            helperText={t('tech.featureFlags.nameHint')}
             fullWidth
           />
           <TextField
             label={t('shell.common.description')}
             value={editing.description}
             onChange={(e) => setEditing((p) => ({ ...p, description: e.target.value }))}
+            helperText={t('tech.featureFlags.descriptionHint')}
             fullWidth
             multiline
             minRows={2}
@@ -90,16 +94,19 @@ export default function FlagEditDialog({
               </MenuItem>
             ))}
           </TextField>
-          <Stack direction="row" spacing={1} sx={{
-            alignItems: "center"
-          }}>
-            <Switch
-              slotProps={{ input: { 'aria-label': t('tech.featureFlags.enabled'), 'data-testid': 'flag-edit-enabled' } as Record<string, string> }}
-              checked={editing.enabled}
-              onChange={(_, v) => setEditing((p) => ({ ...p, enabled: v }))}
-            />
-            <Typography variant="body2">{editing.enabled ? 'Enabled' : 'Disabled'}</Typography>
-          </Stack>
+          <Box>
+            <Stack direction="row" spacing={1} sx={{
+              alignItems: "center"
+            }}>
+              <Switch
+                slotProps={{ input: { 'aria-label': t('tech.featureFlags.enabled'), 'aria-describedby': 'flag-edit-enabled-hint', 'data-testid': 'flag-edit-enabled' } as Record<string, string> }}
+                checked={editing.enabled}
+                onChange={(_, v) => setEditing((p) => ({ ...p, enabled: v }))}
+              />
+              <Typography variant="body2">{editing.enabled ? 'Enabled' : 'Disabled'}</Typography>
+            </Stack>
+            <FormHelperText id="flag-edit-enabled-hint">{t('tech.featureFlags.enabledHint')}</FormHelperText>
+          </Box>
           {opError && <Alert severity="error">{opError}</Alert>}
         </Stack>
       </DialogContent>

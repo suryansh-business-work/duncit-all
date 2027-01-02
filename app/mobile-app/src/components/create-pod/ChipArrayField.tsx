@@ -43,7 +43,7 @@ export function ChipArrayField({
   };
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <FieldLabel label={label} required={required} testID={testID} />
       {value.length > 0 ? (
         <XStack gap={layout.chipGap} flexWrap="wrap">

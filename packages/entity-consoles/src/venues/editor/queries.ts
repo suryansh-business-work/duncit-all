@@ -1,5 +1,5 @@
 import { gql } from '@apollo/client';
-import type { VenueSpaceLimits } from '@duncit/forms/schemas';
+import type { VenueSpaceLimits, VenueTaxRates } from '@duncit/forms/schemas';
 import type { VenueFoodDiet, VenueFoodSpiceLevel } from '../detail/queries';
 
 /**
@@ -37,6 +37,11 @@ export const VENUE_REGISTRATION_CONFIG = gql`
       food_video_limit
       food_table_limit
       venue_video_limit
+      tax_rates {
+        standard_food_gst_pct
+        specified_premises_gst_pct
+        tariff_threshold
+      }
     }
   }
 `;
@@ -163,5 +168,7 @@ export interface VenueRegistrationConfig extends VenueSpaceLimits {
   food_table_limit: number;
   /** The most videos the venue page may carry. */
   venue_video_limit: number;
+  /** Finance's rates a GST declaration is billed by. Absent until the config has answered. */
+  tax_rates?: VenueTaxRates | null;
 }
 

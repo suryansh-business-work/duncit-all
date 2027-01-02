@@ -39,18 +39,21 @@ describe('AutoPodLocationRow', () => {
   it('names the chosen city', () => {
     mountRow('Bengaluru');
     expect(screen.getByTestId('auto-pods-location-row')).toHaveTextContent(
-      new RegExp(`${labels.locationLabel}: Bengaluru`),
+      new RegExp(`Bengaluru · ${labels.changeLocation}`),
     );
+    expect(
+      screen.getByLabelText(`${labels.locationLabel}: Bengaluru · ${labels.changeLocation}`),
+    ).toBeOnTheScreen();
   });
 
   it('reads as every city when none is chosen', () => {
     mountRow('');
     expect(screen.getByTestId('auto-pods-location-row')).toHaveTextContent(
-      new RegExp(`${labels.locationLabel}: ${labels.allLocations}`),
+      new RegExp(`${labels.allLocations} · ${labels.changeLocation}`),
     );
   });
 
-  it('opens the shared location picker from Change and closes it again', () => {
+  it('opens the shared location picker from the city pill and closes it again', () => {
     mountRow('Bengaluru');
     expect(screen.queryByTestId('location-dialog')).toBeNull();
     fireEvent.press(screen.getByTestId('auto-pods-change-location'));
@@ -74,6 +77,9 @@ describe('AutoPodCategoryChips', () => {
     return onChange;
   };
 
+  const pill = () => screen.getByTestId('auto-pods-category-open');
+  const openSheet = () => fireEvent.press(pill());
+
   it('asks for the host own categories with auth', async () => {
     request.mockResolvedValue({ myHost: { host_categories: [] } });
     await mount();
@@ -82,11 +88,12 @@ describe('AutoPodCategoryChips', () => {
     });
   });
 
-  it('shows a spinner and only the all chip until the categories are back', async () => {
+  it('spins and stays shut until the categories are back', async () => {
     request.mockReturnValue(new Promise(() => undefined));
     await mount();
-    expect(screen.getByTestId('auto-pods-categories-loading')).toBeOnTheScreen();
-    expect(screen.getByTestId('auto-pods-category-all')).toBeOnTheScreen();
+    expect(screen.getByTestId('auto-pods-category-open-spinner')).toBeOnTheScreen();
+    expect(pill()).toBeDisabled();
+    expect(screen.queryByTestId('auto-pods-category-all')).toBeNull();
     expect(screen.queryByTestId('auto-pods-no-categories')).toBeNull();
   });
 
@@ -101,20 +108,43 @@ describe('AutoPodCategoryChips', () => {
       },
     });
     await mount();
-    expect(screen.queryByTestId('auto-pods-categories-loading')).toBeNull();
+    expect(pill()).toBeEnabled();
+    expect(pill()).toHaveTextContent(labels.allCategories, { exact: false });
+    openSheet();
     expect(screen.getByText('Fitness › Cardio › Running')).toBeOnTheScreen();
     expect(screen.getByText('Games › Chess')).toBeOnTheScreen();
     expect(screen.queryByText(/Orphan/)).toBeNull();
     expect(screen.queryByTestId('auto-pods-no-categories')).toBeNull();
   });
 
-  it('reports the chosen sub-category, and an empty id for all of them', async () => {
+  it('names the chosen sub-category on the pill', async () => {
+    request.mockResolvedValue({ myHost: { host_categories: [category('run', 'Running')] } });
+    await mount(jest.fn(), 'run');
+    expect(pill()).toHaveTextContent('Active › Sports › Running', { exact: false });
+    expect(
+      screen.getByLabelText(`${labels.categoryLabel}: Active › Sports › Running`),
+    ).toBeOnTheScreen();
+  });
+
+  it('reports the chosen sub-category, and an empty id for all of them, closing the sheet', async () => {
     request.mockResolvedValue({ myHost: { host_categories: [category('run', 'Running')] } });
     const onChange = await mount(jest.fn(), 'run');
+    openSheet();
     fireEvent.press(screen.getByTestId('auto-pods-category-all'));
     expect(onChange).toHaveBeenLastCalledWith('');
+    expect(screen.queryByTestId('auto-pods-category-all')).toBeNull();
+    openSheet();
     fireEvent.press(screen.getByTestId('auto-pods-category-run'));
     expect(onChange).toHaveBeenLastCalledWith('run');
+  });
+
+  it('closes the sheet from its close button without choosing', async () => {
+    request.mockResolvedValue({ myHost: { host_categories: [category('run', 'Running')] } });
+    const onChange = await mount();
+    openSheet();
+    fireEvent.press(screen.getByTestId('auto-pods-category-sheet-backdrop'));
+    expect(screen.queryByTestId('auto-pods-category-run')).toBeNull();
+    expect(onChange).not.toHaveBeenCalled();
   });
 
   it('says the host has no categories when none come back', async () => {
@@ -123,6 +153,8 @@ describe('AutoPodCategoryChips', () => {
     expect(screen.getByTestId('auto-pods-no-categories')).toHaveTextContent(
       labels.noHostCategories,
     );
+    expect(pill()).toBeDisabled();
+    expect(screen.queryByTestId('auto-pods-category-all')).toBeNull();
   });
 
   it('treats a user who is not a host as having no categories', async () => {
@@ -131,11 +163,10 @@ describe('AutoPodCategoryChips', () => {
     expect(screen.getByTestId('auto-pods-no-categories')).toBeOnTheScreen();
   });
 
-  it('stops the spinner and offers only the all chip when the request fails', async () => {
+  it('stops the spinner and says there is nothing to pick when the request fails', async () => {
     request.mockRejectedValue(new Error('network'));
     await mount();
-    expect(screen.queryByTestId('auto-pods-categories-loading')).toBeNull();
-    expect(screen.getByTestId('auto-pods-category-all')).toBeOnTheScreen();
+    expect(screen.queryByTestId('auto-pods-category-open-spinner')).toBeNull();
     expect(screen.getByTestId('auto-pods-no-categories')).toBeOnTheScreen();
   });
 

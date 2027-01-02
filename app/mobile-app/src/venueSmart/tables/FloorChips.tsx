@@ -36,7 +36,7 @@ export function FloorChips({ floors, value, onChange }: Readonly<Props>) {
               onPress={() => onChange(chip.key)}
               pressStyle={PRESS_STYLE.control}
               minHeight={44}
-              paddingHorizontal={18}
+              paddingHorizontal={16}
               alignItems="center"
               borderRadius={999}
               backgroundColor={selected ? '$primary' : '$soft'}

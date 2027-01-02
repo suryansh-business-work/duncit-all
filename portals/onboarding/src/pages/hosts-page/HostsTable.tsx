@@ -113,6 +113,9 @@ const renderActive = (h: HostRow) => (
   <Chip size="small" variant="outlined" color={isActiveHost(h) ? 'success' : 'default'} label={activeValue(h)} />
 );
 
+const renderOwnCommission = (h: HostRow) => (
+  <Chip size="small" variant="outlined" label={commissionLabel(h.own_venue_commission_override)} />
+);
 const renderCommission = (h: HostRow) => (
   <Chip size="small" variant="outlined" label={commissionLabel(h.host_commission_override)} />
 );
@@ -164,6 +167,7 @@ export default function HostsTable({
       { field: 'is_active', headerName: t('onboarding.common.active'), width: 110, type: 'boolean', cellRenderer: renderActive, valueGetter: activeValue },
       // Read from the host's user account per page — the host document holds no path to order or match.
       { field: 'commission', headerName: t('onboarding.common.commission'), type: 'number', sortable: false, filterable: false, width: 130, cellRenderer: renderCommission, valueGetter: (h) => commissionLabel(h.host_commission_override) },
+      { field: 'own_venue_commission', headerName: t('onboarding.hosts.colOwnVenueCommission'), type: 'number', sortable: false, filterable: false, width: 150, cellRenderer: renderOwnCommission, valueGetter: (h) => commissionLabel(h.own_venue_commission_override) },
       dateColumn<HostRow>({ field: 'submitted_at', headerName: t('onboarding.common.submitted'), hide: false, width: 125 }),
       { field: 'created_at', headerName: t('shell.common.created'), hide: true, width: 125, type: 'date' },
       { field: 'actions', headerName: t('shell.common.actions'), type: 'actions', width: 190, cellRenderer: renderActions },

@@ -27,7 +27,7 @@ export default function EventList({ events, label, emptyTitle }: Readonly<Props>
     <Box role="log" aria-live="off" aria-label={label} sx={{ maxHeight: '60vh', overflowY: 'auto' }}>
       <Stack component="ol" sx={{ listStyle: 'none', m: 0, p: 0, '& > li + li': { borderTop: 1, borderColor: 'divider' } }}>
         {newest.map((event) => (
-          <Box component="li" key={event.seq} sx={{ py: 0.75 }}>
+          <Box component="li" key={event.seq} sx={{ py: 1 }}>
             <Typography variant="body2" sx={{ fontWeight: 600, wordBreak: 'break-word' }}>
               {event.type}
             </Typography>

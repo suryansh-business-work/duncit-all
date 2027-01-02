@@ -84,7 +84,7 @@ export function ApprovalDialog({ venueId, write }: Readonly<{ venueId: string; w
             );
           }
           return (
-            <YStack gap={14}>
+            <YStack gap={12}>
               <ChoiceChips
                 testID="pos-approval-person"
                 label={t('venueSmartPos.approval.who')}

@@ -1,3 +1,4 @@
+import { radii } from '@duncit/auth-tokens';
 import type { FollowStatus } from '@duncit/utils';
 import { Box, Card, CardContent, CardMedia, Chip, Grid, Stack, Typography } from '@mui/material';
 import { Link as RouterLink } from 'react-router';
@@ -8,6 +9,7 @@ import { DuncitButton } from '@duncit/buttons';
 import EmptyState from '../../components/EmptyState';
 import FollowButton from '../../components/FollowButton';
 import { venueUrl } from '../../utils/seoUrls';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface Venue {
   id: string;
@@ -40,7 +42,7 @@ export default function VenueList({ venues, meId, statusFor, pendingUserId, onTo
   }
 
   return (
-    <Grid container spacing={1.5}>
+    <Grid container spacing={1.5} sx={RISE_CHILDREN_SX}>
       {venues.map((v) => (
         <Grid
           key={v.id}
@@ -54,13 +56,13 @@ export default function VenueList({ venues, meId, statusFor, pendingUserId, onTo
                 component="img"
                 image={v.cover_image_url}
                 alt={v.venue_name}
-                sx={{ height: 168, objectFit: 'cover', borderRadius: '18px' }}
+                sx={{ height: 168, objectFit: 'cover', borderRadius: `${radii.xs}px` }}
               />
             ) : (
               <Box
                 sx={{
                   height: 160,
-                  borderRadius: '18px',
+                  borderRadius: `${radii.xs}px`,
                   bgcolor: 'action.hover',
                   color: 'secondary.main',
                   display: 'flex',

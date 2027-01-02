@@ -79,12 +79,6 @@ export function WithdrawDialog({
           vars: { amount: formatMoney(minAmount, { symbol: currency }) },
         })
       : undefined;
-  // Both hints when a floor applies, not one INSTEAD of the other — the ceiling
-  // is still true and the user needs both bounds. mWeb shows the same pair
-  // (rule 27: the two must not tell the same wallet different things).
-  const ceilingHint = `Up to ${formatMoney(maxAmount, { symbol: currency })}`;
-  const amountHint = minHint ? `${minHint} · ${ceilingHint}` : ceilingHint;
-
   const submit = handleSubmit(async (values) => {
     const account = payout.accounts.find((a) => a.id === values.account_id);
     if (!account) {
@@ -153,18 +147,19 @@ export function WithdrawDialog({
                   color="$color"
                   paddingBottom={12}
                 >
-                  Withdraw {currency}
-                  {maxAmount.toFixed(2)} max
+                  {t('mweb.wallet.withdrawFromWallet')}
                 </Text>
                 <ScrollView showsVerticalScrollIndicator={false}>
-                  <YStack gap={12} paddingBottom={6}>
+                  <YStack gap={12} paddingBottom={8}>
                     <FormTextField
                       control={control}
                       name="amount"
-                      label={t('mweb.wallet.amount')}
+                      label={t('mweb.wallet.amountMax', {
+                        vars: { max: `${currency}${maxAmount.toFixed(2)}` },
+                      })}
                       keyboardType="numeric"
                       required
-                      hint={amountHint}
+                      hint={minHint}
                     />
                     <AccountPicker
                       accounts={payout.accounts}

@@ -5,7 +5,7 @@
  * the copy is mWeb's own.
  */
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { MockedProvider } from '@apollo/client/testing/react';
 import type { MockedResponse } from '@apollo/client/testing';
@@ -46,13 +46,12 @@ const renderPage = (mocks: MockedResponse[]) =>
     </MockedProvider>,
   );
 
+/** mWeb pins the step's action, so the levels are the app's pills. */
 const pickArtsAndContinue = async () => {
-  const input = screen.getByRole('combobox', { name: 'Super Category *' });
-  fireEvent.mouseDown(input);
-  fireEvent.click(input);
-  fireEvent.click(await screen.findByRole('option', { name: 'Arts' }));
-  await waitFor(() => expect(screen.queryByRole('combobox', { name: 'Category *' })).toBeNull());
-  fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+  const arts = await screen.findByTestId('category-step-super-option-arts');
+  fireEvent.click(arts);
+  expect(arts).toHaveAttribute('aria-checked', 'true');
+  fireEvent.click(within(screen.getByTestId('category-step-bar')).getByRole('button', { name: 'Continue' }));
 };
 
 describe('HostApplyPage', () => {

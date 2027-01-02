@@ -44,7 +44,7 @@ export default function CategoryTile({ category, icon, selected, clubCount, test
       sx={(theme) => ({
         flexShrink: 0,
         minHeight: 52,
-        pl: 0.75,
+        pl: 1,
         pr: selected ? 1 : 2,
         gap: 1,
         borderRadius: 999,

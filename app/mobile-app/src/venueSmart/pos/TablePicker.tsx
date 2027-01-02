@@ -38,7 +38,7 @@ export function TablePicker({ venueId, value, onChange }: Readonly<Props>) {
   const tables = usePosLoad(on ? fetcher : null, 'tables');
   if (!on) return null;
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       <SectionTitle>{t('venueSmartPos.newBill.table')}</SectionTitle>
       <PosStates load={tables} testID="pos-tables">
         {(list) => (

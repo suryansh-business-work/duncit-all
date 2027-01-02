@@ -1,5 +1,6 @@
 import { XStack } from 'tamagui';
 import { STUDIO_PENDING_VALUE, formatMoney } from '@duncit/utils';
+import { spacing } from '@duncit/auth-tokens';
 
 import { useHostDashboard } from '@/hooks/useHostDashboard';
 import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
@@ -22,7 +23,7 @@ export function HostHighlights({ earnings }: Readonly<HighlightsProps>) {
     : STUDIO_PENDING_VALUE;
   return (
     <HighlightsSection>
-      <XStack gap={10}>
+      <XStack gap={spacing.cardGap}>
         <InsightTile
           testID="host-pods"
           label={t('studioApp.dashboard.host.pods')}
@@ -36,7 +37,7 @@ export function HostHighlights({ earnings }: Readonly<HighlightsProps>) {
           hint={t('studioApp.dashboard.host.upcomingHint')}
         />
       </XStack>
-      <XStack gap={10}>
+      <XStack gap={spacing.cardGap}>
         <InsightTile
           testID="host-pending"
           label={t('studioApp.dashboard.host.pending')}

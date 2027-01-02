@@ -78,7 +78,7 @@ beforeEach(() => {
   mockDiscovery.mockReturnValue(discovery());
   mockSuggestions.mockReturnValue([]);
   mockCategories.mockReturnValue({
-    categories: [
+    tree: [
       { id: 'c1', name: 'Sports', slug: 'sports', icon: null, level: 'CATEGORY', parent_id: 's1' },
     ],
     groups: [
@@ -114,6 +114,22 @@ describe('SearchScreen', () => {
     fireEvent.press(screen.getByTestId('search-cat-c1'));
   });
 
+  it('browses each club’s next pod and more clubs as rows before any input', () => {
+    const clay = {
+      ...clubResult,
+      upcoming_pods: [],
+      club: { ...clubResult.club, id: 'c2', club_id: 'clay', club_name: 'Clay & Co' },
+    };
+    mockDiscovery.mockReturnValue(discovery({ happening: [clubResult], moreClubs: [clay] }));
+    renderWithProviders(<SearchScreen />);
+    expect(screen.getByTestId('search-browse-happening')).toBeOnTheScreen();
+    fireEvent.press(screen.getByTestId('pod-card-pod-p1'));
+    expect(mockOpenPod).toHaveBeenCalledWith('s', 'pod-p1', 'p1');
+    fireEvent.press(screen.getByTestId('search-browse-club-c2'));
+    expect(mockOpenClub).toHaveBeenCalledWith('clay');
+    expect(screen.getByTestId('search-category-actions')).toBeOnTheScreen();
+  });
+
   it('reveals suggestions while typing and hides them after picking one', () => {
     mockSuggestions.mockReturnValue([{ text: 'Badminton', kind: 'CLUB' }]);
     renderWithProviders(<SearchScreen />);
@@ -126,7 +142,7 @@ describe('SearchScreen', () => {
 
   it('opens a club and a pod from active results', () => {
     mockDiscovery.mockReturnValue(discovery({ happening: [clubResult], active: true }));
-    mockCategories.mockReturnValue({ categories: [], nameOf: () => null });
+    mockCategories.mockReturnValue({ tree: [], nameOf: () => null });
     renderWithProviders(<SearchScreen />);
     expect(screen.getByTestId('search-happening')).toBeOnTheScreen();
     fireEvent.press(screen.getByLabelText('Club 1'));

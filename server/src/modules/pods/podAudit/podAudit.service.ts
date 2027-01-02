@@ -28,6 +28,7 @@ const TRACKED_FIELDS = [
   'venue_id',
   'venue_slot_id',
   'location_id',
+  'host_venue',
   'zone_name',
   'club_id',
   'is_active',
@@ -49,10 +50,17 @@ function justificationLine(value: unknown): string {
   return justification.reason ? [justification.reason, justification.details].filter(Boolean).join(': ') : '';
 }
 
+/** "Rahul's studio, 12 MG Road" — the host's own venue as one readable line. */
+function hostVenueLine(value: unknown): string {
+  const venue = (value ?? {}) as { name?: string; address?: string };
+  return [venue.name, venue.address].filter(Boolean).join(', ');
+}
+
 /** Fields whose raw value is a sub-document, summarised as one line rather than '[object Object]'. */
 const OBJECT_FIELD_SUMMARY: Record<string, (value: unknown) => string> = {
   free_justification: justificationLine,
   venue_free_justification: justificationLine,
+  host_venue: hostVenueLine,
 };
 
 /** Fields whose raw value is an array — summarised rather than stringified, so

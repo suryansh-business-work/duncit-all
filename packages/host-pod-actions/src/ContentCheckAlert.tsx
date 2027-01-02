@@ -16,7 +16,7 @@ export default function ContentCheckAlert({ violations, title }: Readonly<Props>
   return (
     <Alert severity="warning" data-testid="pod-content-check">
       <AlertTitle>{title}</AlertTitle>
-      <Stack component="ul" sx={{ m: 0, pl: 2.5 }} spacing={0.25}>
+      <Stack component="ul" sx={{ m: 0, pl: 2.5 }} spacing={0.5}>
         {violations.map((violation) => (
           <li
             key={`${violation.field}-${violation.type}-${violation.message}`}

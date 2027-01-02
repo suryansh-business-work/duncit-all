@@ -10,6 +10,7 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
 import { FileDetails } from '@duncit/media-picker';
 import type { MediaDimensions, VideoTrim } from '@duncit/media-picker';
@@ -87,7 +88,7 @@ export default function StatusVideoPreviewDialog({ file, onCancel, onConfirm }: 
               controls
               playsInline
               onLoadedMetadata={onLoadedMetadata}
-              sx={{ width: '100%', maxHeight: '48vh', borderRadius: '18px', bgcolor: 'common.black' }}
+              sx={{ width: '100%', maxHeight: '48vh', borderRadius: `${radii.xs}px`, bgcolor: 'common.black' }}
             />
           )}
           {file && <FileDetails file={file} dims={dims} />}

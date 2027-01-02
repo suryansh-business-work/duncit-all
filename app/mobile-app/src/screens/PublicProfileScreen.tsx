@@ -1,6 +1,7 @@
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -10,6 +11,7 @@ import {
   ProfileActionsTrigger,
   ProfileBlockNotices,
   ProfileFollowActions,
+  ProfileFollowRequest,
   PublicProfileBadges,
   PublicProfileHeader,
   PublicProfilePosts,
@@ -32,17 +34,18 @@ function EditProfileButton({ onPress }: Readonly<{ onPress: () => void }>) {
       tabIndex={0}
       aria-label={t('mweb.publicProfile.editMyProfile')}
       onPress={onPress}
+      alignSelf="stretch"
       height={44}
       alignItems="center"
       justifyContent="center"
-      gap={6}
-      paddingHorizontal={18}
+      gap={spacing.sm}
+      paddingHorizontal={spacing.lg}
       borderRadius={999}
       backgroundColor="$soft"
       pressStyle={PRESS_STYLE.control}
     >
       <Text fontSize={15} fontWeight="600" color="$color">
-        Edit my profile
+        {t('mweb.publicProfile.editMyProfile')}
       </Text>
     </XStack>
   );
@@ -95,28 +98,38 @@ export function PublicProfileScreen() {
     );
   } else if (error) {
     body = (
-      <Text testID="public-profile-error" role="alert" padding={24} color="$danger">
+      <Text
+        testID="public-profile-error"
+        role="alert"
+        padding={24}
+        paddingHorizontal={spacing.screen}
+        color="$danger"
+      >
         {toErrorMessage(error)}
       </Text>
     );
   } else if (user) {
     body = (
       <YStack flex={1}>
-        <RefreshScrollView flex={1} contentContainerStyle={{ padding: 16, gap: 20 }}>
-          <PublicProfileHeader user={user} />
+        <RefreshScrollView
+          flex={1}
+          contentContainerStyle={{ padding: 16, paddingHorizontal: spacing.screen, gap: 20 }}
+        >
+          {!isOwner && !blocked && inboundRequestId ? (
+            <ProfileFollowRequest busy={answerBusy} onAnswer={answerRequest} />
+          ) : null}
+          <PublicProfileHeader user={user}>
+            {isOwner || blocked ? null : (
+              <ProfileFollowActions
+                followStatus={followStatus}
+                followsViewer={followsViewer}
+                followBusy={followBusy}
+                onToggleFollow={toggleFollow}
+              />
+            )}
+            {isOwner ? <EditProfileButton onPress={() => navigation.navigate('Account')} /> : null}
+          </PublicProfileHeader>
           <ProfileBlockNotices blocked={blocked} error={block.error} />
-          {isOwner || blocked ? null : (
-            <ProfileFollowActions
-              followStatus={followStatus}
-              followsViewer={followsViewer}
-              followBusy={followBusy}
-              inboundRequestId={inboundRequestId}
-              answerBusy={answerBusy}
-              onToggleFollow={toggleFollow}
-              onAnswer={answerRequest}
-            />
-          )}
-          {isOwner ? <EditProfileButton onPress={() => navigation.navigate('Account')} /> : null}
           <PublicProfileBadges badges={badges} />
           <PublicProfilePosts
             posts={posts}
@@ -143,7 +156,12 @@ export function PublicProfileScreen() {
     );
   } else {
     body = (
-      <Text testID="public-profile-missing" padding={24} color="$muted">
+      <Text
+        testID="public-profile-missing"
+        padding={24}
+        paddingHorizontal={spacing.screen}
+        color="$muted"
+      >
         User not found.
       </Text>
     );

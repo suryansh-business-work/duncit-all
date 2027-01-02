@@ -1,6 +1,7 @@
 import { useLocation, useNavigate, useParams } from 'react-router';
 import { Box } from '@mui/material';
 import { CityLaunchView } from '../../components/city-launch';
+import { RISE_IN_SX } from '../../components/motion/riseChildren';
 
 /**
  * /city-launch/:locationId — a not-yet-launched city's waitlist on its own,
@@ -19,7 +20,7 @@ export default function CityLaunchPage() {
   };
 
   return (
-    <Box data-testid="city-launch-page" sx={{ maxWidth: 720, mx: 'auto', width: '100%' }}>
+    <Box data-testid="city-launch-page" sx={{ maxWidth: 720, mx: 'auto', width: '100%', ...RISE_IN_SX }}>
       <CityLaunchView locationId={locationId} onBack={onBack} />
     </Box>
   );

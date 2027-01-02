@@ -8,6 +8,7 @@ import VerifiedUserIcon from '@mui/icons-material/VerifiedUser';
 import AppsIcon from '@mui/icons-material/Apps';
 import DevicesIcon from '@mui/icons-material/Devices';
 import InsightsIcon from '@mui/icons-material/Insights';
+import LogoutIcon from '@mui/icons-material/Logout';
 import MonitorIcon from '@mui/icons-material/Monitor';
 import PersonOutlineIcon from '@mui/icons-material/PersonOutlined';
 import ReviewsIcon from '@mui/icons-material/Reviews';
@@ -18,6 +19,7 @@ import { useNavigate } from 'react-router';
 import { DuncitButton } from '@duncit/buttons';
 import { useUserData } from '@duncit/user-context';
 import { studioMoreRows, venueSmartFlagReader, type StudioMoreRow } from '@duncit/utils';
+import { RISE_CHILDREN_SX } from '../components/motion/riseChildren';
 import { AIRY } from '../components/ui-standard';
 import { usePublicFeatureFlags } from '../hooks/useFeatureFlag';
 import { SURFACE_SX } from '../theme';
@@ -38,7 +40,7 @@ interface Row {
 function RowList({ rows }: Readonly<{ rows: readonly Row[] }>) {
   const navigate = useNavigate();
   return (
-    <Box sx={{ ...SURFACE_SX, borderRadius: AIRY.radius, overflow: 'hidden' }}>
+    <Box sx={{ ...SURFACE_SX, borderRadius: AIRY.radius, overflow: 'hidden', ...RISE_CHILDREN_SX }}>
       {rows.map((row) => (
         <ButtonBase key={row.testId} data-testid={row.testId} onClick={() => navigate(row.path)} sx={{ width: '100%', minHeight: 68, px: 2, py: 1.5, gap: 2, textAlign: 'left', '& + &': { borderTop: 1, borderColor: 'divider' } }}>
           <IconDisc>{row.icon}</IconDisc>
@@ -68,7 +70,7 @@ export function StudioAccount() {
   const { me } = useUserInfo();
   const { logout } = useUserData();
   return (
-    <Stack spacing={4} data-testid="studio-account">
+    <Stack spacing={3} data-testid="studio-account">
       <Stack spacing={0.5}>
         <Typography component="h2" sx={headingSx}>
           {t('studioApp.account.title')}
@@ -80,7 +82,7 @@ export function StudioAccount() {
         ) : null}
       </Stack>
       <RowList rows={ACCOUNT_ROWS.map((row) => ({ testId: `studio-account-${row.key}`, icon: row.icon, label: t(row.labelKey), path: row.path }))} />
-      <DuncitButton data-testid="studio-account-sign-out" variant="outlined" color="error" onClick={() => logout()}>
+      <DuncitButton data-testid="studio-account-sign-out" variant="outlined" color="error" startIcon={<LogoutIcon />} onClick={() => logout()}>
         {t('studioApp.account.signOut')}
       </DuncitButton>
       <Typography data-testid="studio-account-version" sx={{ fontSize: 12, textAlign: 'center', color: 'text.secondary' }}>
@@ -114,7 +116,7 @@ export function StudioMore() {
     path: 'tab' in target ? studioTabPath('VENUE', target.tab) : studioRoutePath('VENUE', target.stack),
   }));
   return (
-    <Stack spacing={4} data-testid="venue-smart-more">
+    <Stack spacing={3} data-testid="venue-smart-more">
       <Typography component="h2" sx={headingSx}>
         {t('venueSmart.more.heading')}
       </Typography>

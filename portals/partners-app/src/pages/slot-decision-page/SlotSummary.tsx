@@ -16,7 +16,7 @@ export default function SlotSummary({ request }: Readonly<{ request: SlotDecisio
   const place = [request.venue_name, request.space_label].filter(Boolean).join(' · ');
 
   return (
-    <Stack spacing={1.25}>
+    <Stack spacing={1}>
       <Typography variant="h6" component="h2" sx={{
         fontWeight: 700
       }}>

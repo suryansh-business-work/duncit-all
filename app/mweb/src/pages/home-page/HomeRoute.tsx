@@ -1,4 +1,5 @@
 import { CityLaunchView, useWaitlistCity } from '../../components/city-launch';
+import LiveRolesDock from '../../components/live-roles/LiveRolesDock';
 import HomePage from './HomePage';
 
 interface Props {
@@ -14,8 +15,15 @@ interface Props {
  */
 export default function HomeRoute({ superCategorySlug, locationId, zoneName }: Readonly<Props>) {
   const waitlisted = useWaitlistCity(locationId);
-  if (waitlisted) {
-    return <CityLaunchView locationId={locationId} />;
-  }
-  return <HomePage superCategorySlug={superCategorySlug} locationId={locationId} zoneName={zoneName} />;
+  return (
+    <>
+      {waitlisted ? (
+        <CityLaunchView locationId={locationId} />
+      ) : (
+        <HomePage superCategorySlug={superCategorySlug} locationId={locationId} zoneName={zoneName} />
+      )}
+      {/* Live is live whichever city the header points at. */}
+      <LiveRolesDock />
+    </>
+  );
 }

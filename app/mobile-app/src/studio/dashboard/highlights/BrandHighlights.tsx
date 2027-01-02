@@ -1,5 +1,6 @@
 import { XStack } from 'tamagui';
 import { STUDIO_PENDING_VALUE, formatMoney } from '@duncit/utils';
+import { spacing } from '@duncit/auth-tokens';
 
 import { useEcommDashboard } from '@/hooks/useStudioDashboards';
 import { useProductVisibility } from '@/hooks/useProductVisibility';
@@ -24,7 +25,7 @@ export function BrandHighlights({ earnings }: Readonly<HighlightsProps>) {
     : STUDIO_PENDING_VALUE;
   return (
     <HighlightsSection>
-      <XStack gap={10}>
+      <XStack gap={spacing.cardGap}>
         <InsightTile
           testID="brand-orders"
           label={t('studioApp.dashboard.brand.orders')}
@@ -38,7 +39,7 @@ export function BrandHighlights({ earnings }: Readonly<HighlightsProps>) {
           hint={t('studioApp.dashboard.brand.itemsHint')}
         />
       </XStack>
-      <XStack gap={10}>
+      <XStack gap={spacing.cardGap}>
         <InsightTile
           testID="brand-gross"
           label={t('studioApp.dashboard.brand.gross')}

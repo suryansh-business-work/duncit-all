@@ -7,7 +7,7 @@ import type { ReputationDashboard } from '../useReputation';
 
 type Feedback = ReputationDashboard['feedback'];
 
-/** One labelled bar: its share of the largest, and the figure beside it. */
+/** One labelled bar: its name and figure, over its share of the largest. */
 function Bar({
   label,
   share,
@@ -15,17 +15,19 @@ function Bar({
   testID,
 }: Readonly<{ label: string; share: number; figure: string; testID: string }>) {
   return (
-    <XStack testID={testID} aria-label={`${label}: ${figure}`} alignItems="center" gap={8}>
-      <Text width={110} fontSize={13} color="$color" numberOfLines={1}>
-        {label}
-      </Text>
-      <YStack flex={1} height={10} borderRadius={999} backgroundColor="$soft" overflow="hidden">
-        <YStack width={`${Math.round(share * 100)}%`} height={10} backgroundColor="$primary" />
+    <YStack testID={testID} aria-label={`${label}: ${figure}`} gap={4}>
+      <XStack justifyContent="space-between" gap={8}>
+        <Text flexShrink={1} fontSize={13} color="$color">
+          {label}
+        </Text>
+        <Text fontSize={13} color="$muted">
+          {figure}
+        </Text>
+      </XStack>
+      <YStack height={6} borderRadius={999} backgroundColor="$soft" overflow="hidden">
+        <YStack width={`${Math.round(share * 100)}%`} height={6} backgroundColor="$primary" />
       </YStack>
-      <Text width={48} textAlign="right" fontSize={13} color="$muted">
-        {figure}
-      </Text>
-    </XStack>
+    </YStack>
   );
 }
 

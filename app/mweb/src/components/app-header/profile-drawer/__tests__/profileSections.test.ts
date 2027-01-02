@@ -21,6 +21,7 @@ describe('profileSections (mWeb destinations)', () => {
     expect(MENU_DESTINATIONS.orders.to).toBe('/orders');
     expect(MENU_DESTINATIONS.addresses.to).toBe('/address-book');
     expect(MENU_DESTINATIONS['gift-cards-redeem'].to).toBe('/gift-cards/redeem');
+    expect(MENU_DESTINATIONS.coupons.to).toBe('/coupons');
     expect(MENU_DESTINATIONS.tour.to).toBe('/tour-guide');
   });
 

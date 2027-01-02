@@ -56,7 +56,7 @@ export default function CampaignFunnel({ campaign }: Readonly<{ campaign: Campai
   const { total } = campaign.stats;
   return (
     <SectionCard title={t('marketing.campaigns.detail.funnel')}>
-      <Stack component="ol" spacing={1.25} sx={{ listStyle: 'none', m: 0, p: 0 }}>
+      <Stack component="ol" spacing={1.5} sx={{ listStyle: 'none', m: 0, p: 0 }}>
         {funnelStages(t, campaign).map(({ key, label, count, of, ofLabel }, position) => (
           <Box component="li" key={key} data-testid={`funnel-${key}`}>
             <Stack direction="row" spacing={2} sx={{ justifyContent: 'space-between' }}>

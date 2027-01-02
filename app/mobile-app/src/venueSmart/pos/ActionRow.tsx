@@ -4,6 +4,7 @@ import { Text, XStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { IconDisc } from '@/studio/components/IconDisc';
 
 interface Props {
   icon: ComponentProps<typeof MaterialIcons>['name'];
@@ -11,11 +12,20 @@ interface Props {
   onPress: () => void;
   testID: string;
   danger?: boolean;
+  /** A hairline above the row, for every row of a list after its first. */
+  divided?: boolean;
 }
 
 /** One big row in a list of actions. */
-export function ActionRow({ icon, label, onPress, testID, danger = false }: Readonly<Props>) {
-  const { color, danger: red, muted } = useThemeColors();
+export function ActionRow({
+  icon,
+  label,
+  onPress,
+  testID,
+  danger = false,
+  divided = false,
+}: Readonly<Props>) {
+  const { muted } = useThemeColors();
   return (
     <XStack
       testID={testID}
@@ -26,10 +36,12 @@ export function ActionRow({ icon, label, onPress, testID, danger = false }: Read
       pressStyle={PRESS_STYLE.row}
       minHeight={56}
       alignItems="center"
-      gap={14}
+      gap={12}
       paddingHorizontal={4}
+      borderTopWidth={divided ? 1 : 0}
+      borderTopColor="$cardBorder"
     >
-      <MaterialIcons name={icon} size={24} color={danger ? red : color} />
+      <IconDisc name={icon} />
       <Text flex={1} fontSize={16} fontWeight="600" color={danger ? '$danger' : '$color'}>
         {label}
       </Text>

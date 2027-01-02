@@ -1,6 +1,7 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { YStack } from 'tamagui';
 
+import { radii } from '@duncit/auth-tokens';
 import { AppImage } from '@/components/AppImage';
 import { useThemeColors } from '@/hooks/useThemeColors';
 
@@ -20,7 +21,7 @@ export function SpaceThumb({ url, table, size, label }: Readonly<Props>) {
     <YStack
       width={size}
       height={size}
-      borderRadius={12}
+      borderRadius={radii.xs}
       overflow="hidden"
       backgroundColor="$soft"
       alignItems="center"

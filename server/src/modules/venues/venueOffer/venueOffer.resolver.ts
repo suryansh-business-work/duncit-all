@@ -4,6 +4,7 @@ import { hasRole, requireAuth, requireRole } from '@middleware/rbac';
 import { consoleEditors, consoleReaders } from '@modules/portals/console-access';
 import { venuePricingService } from '@modules/venues/venuePricing/venuePricing.service';
 import { venueOfferService, type VenueOfferMoveTerms } from './venueOffer.service';
+import { hostVenueRequestUpdates } from './venueOffer.hostUpdates';
 import { requestCountersPerSide } from './venueOffer.limits';
 import { venueOfferReviseService } from './venueOffer.revise';
 import { venueOfferStaffService } from './venueOffer.staff';
@@ -51,6 +52,7 @@ export const venueOfferResolvers = {
         payoutHostId: hostUserId ?? user.id,
       });
     },
+    hostVenueRequestUpdates: (_p: unknown, _args: unknown, ctx: GraphQLContext) => hostVenueRequestUpdates(requireAuth(ctx).id),
     venueCounterQuote: (_p: unknown, args: { slot_id: string; terms: VenueOfferMoveTerms }, ctx: GraphQLContext) =>
       venueOfferService.counterPreview(requireAuth(ctx).id, args.slot_id, args.terms),
     hostCounterQuote: (_p: unknown, args: { pod_id: string; terms: VenueOfferMoveTerms } & PodTermsArgs, ctx: GraphQLContext) =>

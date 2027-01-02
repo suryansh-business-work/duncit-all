@@ -53,7 +53,7 @@ export default function ConnectorForm({ open, kind, editing, values, entries, en
         <DialogContent dividers>
           <Stack spacing={1.5}>
             {errorMessage && <Alert severity="error">{errorMessage}</Alert>}
-            <RhfTextField control={control} name="name" label={t('intel.settings.connectors.name')} required slotProps={{ htmlInput: { maxLength: 80 } }} />
+            <RhfTextField control={control} name="name" label={t('intel.settings.connectors.name')} hint={t('intel.settings.connectors.nameHint')} required slotProps={{ htmlInput: { maxLength: 80 } }} />
             <CredentialsFields kind={kind} control={control} entries={entries} accountLabel={entryName} />
             <KindFields kind={kind} control={control} builtin={isBuiltinSource(values.env_entry_id, entries)} />
             <RhfSwitch control={control} name="enabled" label={t('intel.settings.connectors.enabled')} hint={t('intel.settings.connectors.enabledHint')} />

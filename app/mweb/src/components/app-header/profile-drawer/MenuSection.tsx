@@ -1,4 +1,5 @@
 import { Children, Fragment, isValidElement, useState, type ReactNode } from 'react';
+import { spacing } from '@duncit/auth-tokens';
 import { Box, ButtonBase, Collapse, Divider, Typography } from '@mui/material';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { RADIUS, SURFACE_SX } from '../../../theme';
@@ -40,7 +41,7 @@ export default function MenuSection({ id, icon, title, subtitle, teaser, onOpen,
   };
 
   return (
-    <Box sx={{ px: 2, pb: 1.5 }}>
+    <Box sx={{ px: `${spacing.screen}px`, pb: 1.5 }}>
       <Box data-testid={`sidebar-section-${id}`} sx={{ ...SURFACE_SX, overflow: 'hidden' }}>
         <ButtonBase
           data-testid={`sidebar-section-${id}-toggle`}

@@ -8,11 +8,16 @@ import OrderSummaryCard from '../OrderSummaryCard';
 import PaymentDetailsCard from '../PaymentDetailsCard';
 import ProcessingBackdrop from '../ProcessingBackdrop';
 import AlreadyBookedDialog from '../AlreadyBookedDialog';
+import { RISE_IN_SX } from '../../../components/motion/riseChildren';
 import type { useCheckoutSession } from '../useCheckoutSession';
 import type { usePodCheckoutBill } from '../usePodCheckoutBill';
 import { PaymentFailureDialog, type usePaymentFailure } from '../../../components/payment-failure';
 import { IssueNotice, type useServerIssue } from '../../../components/issue-notice';
-import BookingTermsCard from '../../../components/booking-terms/BookingTermsCard';
+import BeforeYouPay from '../BeforeYouPay';
+import PayAgreeLine from '../PayAgreeLine';
+import CheckoutDisclosures from '../../../components/booking-terms/CheckoutDisclosures';
+import RentalRefundRules from '../../pod-rent/RentalRefundRules';
+import ExternalVenueNotice from '../../../components/pod-details/ExternalVenueNotice';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { RentalBillRows, RentalTermsConsent } from '../../pod-rent/RentalCheckoutBlock';
 import type { CheckoutRentals } from '../../pod-rent/useCheckoutRentals';
@@ -67,8 +72,9 @@ export default function CheckoutView({
   const { unitAmount, base, coins, payBreakup, coinSummary, discounts } = bill;
   return (
     <Box sx={{ maxWidth: 720, mx: 'auto' }} data-testid="checkout-screen">
-      <Box>
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', mb: 2.5 }}>
+      {/* One column: the Pay bar sticks to the bottom of exactly this. */}
+      <Stack spacing={1.5}>
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', ...RISE_IN_SX }}>
           <DuncitIconButton
             onClick={() => navigate(-1)}
             aria-label={t('mweb.common.goBack')}
@@ -82,48 +88,54 @@ export default function CheckoutView({
           </Typography>
           <GatewayChip finance={session.finance} />
         </Stack>
-        {podError && <Alert severity="error" data-testid="checkout-error" sx={{ mb: 2 }}>{podError.message}</Alert>}
+        {podError && <Alert severity="error" data-testid="checkout-error">{podError.message}</Alert>}
         {serverIssue.issue && (
-          <Box sx={{ mb: 2 }}>
+          <Box>
             <IssueNotice issue={serverIssue.issue} page="/checkout" onClose={serverIssue.clear} />
           </Box>
         )}
         {/* No "Deliver to" picker here: a pod ships nothing, and rented items are collected at the venue. */}
-        <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
+        {/* The pay card stays still: it holds the sticky Pay bar. */}
+        <Box sx={RISE_IN_SX}>
           <OrderSummaryCard pod={pod} stateTitle={stateTitle} breakup={payBreakup ?? breakup} grossTotal={breakup.total} discounts={discounts} seats={seats} unitAmount={unitAmount} coins={coinSummary} roundOff={payBreakup ? coins.roundOff : 0} rentals={rentals.totals.count > 0 ? { rows: <RentalBillRows rentals={rentals} />, total: rentals.totals.total } : null} />
-          <PaymentDetailsCard
-            isPodBooking
-            control={session.control}
-            onSubmit={submit}
-            error={session.error}
-            submitting={session.submitting}
-            total={breakup.total + rentals.totals.total}
-            effectiveTotal={coins.effectiveTotal + rentals.totals.total}
-            currency={breakup.currency}
-            gstCharged={breakup.gstPct > 0}
-            dummyMode={!!session.finance?.dummy_mode && !session.finance?.razorpay_enabled}
-            mainAddress={session.mainAddress}
-            hasMainAddress={session.hasMainAddress}
-            contact={session.meContact}
-            contactLoading={session.meLoading && !session.me}
-            coupon={session.coupon}
-            couponCode={session.couponCode}
-            setCouponCode={session.setCouponCode}
-            couponError={session.couponError}
-            applyingCoupon={session.applyingCoupon}
-            availableCoupons={session.availableCoupons}
-            onApplyCoupon={(code) => session.applyCoupon(base, code)}
-            onRemoveCoupon={session.removeCoupon}
-            coins={coins}
-            beforePay={
-              <>
-                <BookingTermsCard podId={pod?.id} spotPrice={unitAmount} currency={breakup.currency} atCheckout />
-                <RentalTermsConsent rentals={rentals} />
-              </>
-            }
-          />
-        </Stack>
-      </Box>
+        </Box>
+        <PaymentDetailsCard
+          isPodBooking
+          control={session.control}
+          onSubmit={submit}
+          error={session.error}
+          submitting={session.submitting}
+          total={breakup.total + rentals.totals.total}
+          effectiveTotal={coins.effectiveTotal + rentals.totals.total}
+          currency={breakup.currency}
+          gstCharged={breakup.gstPct > 0}
+          dummyMode={!!session.finance?.dummy_mode && !session.finance?.razorpay_enabled}
+          mainAddress={session.mainAddress}
+          hasMainAddress={session.hasMainAddress}
+          contact={session.meContact}
+          contactLoading={session.meLoading && !session.me}
+          coupon={session.coupon}
+          couponCode={session.couponCode}
+          setCouponCode={session.setCouponCode}
+          couponError={session.couponError}
+          applyingCoupon={session.applyingCoupon}
+          availableCoupons={session.availableCoupons}
+          onApplyCoupon={(code) => session.applyCoupon(base, code)}
+          onRemoveCoupon={session.removeCoupon}
+          coins={coins}
+          payNote={<PayAgreeLine podId={pod?.id} />}
+          beforePay={
+            <>
+              {pod?.host_venue && <ExternalVenueNotice venue={pod.host_venue} compact />}
+              <BeforeYouPay podId={pod?.id} spotPrice={unitAmount} currency={breakup.currency} hasMore={rentals.totals.count > 0}>
+                <RentalRefundRules rentals={rentals} paidSpot={unitAmount > 0} />
+              </BeforeYouPay>
+              <RentalTermsConsent rentals={rentals} />
+              <CheckoutDisclosures gstCharged={breakup.gstPct > 0} />
+            </>
+          }
+        />
+      </Stack>
       <PaymentFailureDialog
         failure={payment.failure}
         ticketNo={payment.ticketNo}

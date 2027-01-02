@@ -7,6 +7,7 @@ import { LabeledInput } from '@/components/LabeledInput';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { SpaceRow } from './recurring-form';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface Props {
   spaces: SpaceRow[];
@@ -34,9 +35,10 @@ export function SpacePricingSection({ spaces, onChange }: Readonly<Props>) {
         const name = spaceName(space);
         const rowId = space.label || 'whole-venue';
         return (
-          <XStack key={rowId} gap={10} alignItems="center">
+          <XStack key={rowId} gap={8} alignItems="center">
             {showToggle ? (
               <XStack
+                hitSlop={hitSlopFor(22)}
                 testID={`recurring-space-${rowId}-include`}
                 tabIndex={0}
                 role="checkbox"

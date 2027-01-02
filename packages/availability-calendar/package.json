@@ -53,6 +53,7 @@
   },
   "dependencies": {
     "@duncit/app-settings": "workspace:*",
+    "@duncit/auth-tokens": "workspace:*",
     "@duncit/buttons": "workspace:*",
     "@duncit/datetime": "workspace:*",
     "@duncit/dialogs": "workspace:*",

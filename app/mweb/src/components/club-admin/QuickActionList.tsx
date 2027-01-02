@@ -11,8 +11,10 @@ export interface QuickAction {
   caption?: string;
   /** A small accent count at the row's end — "3 pending". */
   badge?: string;
-  to: string;
+  /** Where the row leads; a row with none is a plain line, with no chevron. */
+  to?: string;
   disabled?: boolean;
+  testId?: string;
 }
 
 /** A row's press highlight runs edge to edge; the card clips its corners. */
@@ -49,9 +51,10 @@ function QuickActionRow({ action }: Readonly<{ action: QuickAction }>) {
       {action.badge && (
         <Chip size="small" color="secondary" label={action.badge} sx={{ height: 24, minHeight: 24 }} />
       )}
-      <ChevronRightRoundedIcon sx={{ color: 'text.secondary', flexShrink: 0 }} />
+      {action.to && <ChevronRightRoundedIcon sx={{ color: 'text.secondary', flexShrink: 0 }} />}
     </Stack>
   );
+  if (!action.to) return <Box data-testid={action.testId}>{body}</Box>;
   if (action.disabled) {
     return (
       <CardActionArea disabled sx={ROW_SX}>
@@ -60,7 +63,7 @@ function QuickActionRow({ action }: Readonly<{ action: QuickAction }>) {
     );
   }
   return (
-    <CardActionArea component={RouterLink} to={action.to} sx={ROW_SX}>
+    <CardActionArea data-testid={action.testId} component={RouterLink} to={action.to} sx={ROW_SX}>
       {body}
     </CardActionArea>
   );

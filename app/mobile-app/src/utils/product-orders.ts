@@ -1,5 +1,9 @@
 import type { ResultOf } from '@graphql-typed-document-node/core';
 
+import type {
+  MyCheckoutPaymentsDocument,
+  MyCheckoutShipmentsDocument,
+} from '@/graphql/checkout-orders';
 import type { MyPodShopReturnsDocument } from '@/graphql/pod-shop-returns';
 import type {
   MyProductOrdersDocument,
@@ -22,6 +26,13 @@ export type ProductOrderLine = ProductOrder['line_items'][number];
 export type HistoryOrder = ResultOf<typeof MyProductOrdersDocument>['myProductOrders'][number];
 /** One of the buyer's pod-shop returns. */
 export type PodShopReturn = ResultOf<typeof MyPodShopReturnsDocument>['myPodShopReturns'][number];
+
+/** One of the buyer's own payments, as a checkout shows it. */
+export type CheckoutPayment = ResultOf<typeof MyCheckoutPaymentsDocument>['myPayments'][number];
+/** A shipment as an order's screen lists its siblings. */
+export type CheckoutShipment = ResultOf<
+  typeof MyCheckoutShipmentsDocument
+>['myProductOrders'][number];
 
 export type { FulfilmentMethod, FulfilmentStatus, TimelineStep } from '@duncit/utils';
 export { trackingUrl } from '@duncit/utils';

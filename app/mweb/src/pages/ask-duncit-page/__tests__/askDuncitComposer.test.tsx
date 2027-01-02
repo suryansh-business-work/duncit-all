@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
-import { DICTATION_MODE_KEYS, listenForAiLimit } from '@duncit/utils';
+import { DICTATION_KEYS, DICTATION_MODE_KEYS, listenForAiLimit } from '@duncit/utils';
 import Composer from '../Composer';
 import { fallbackT } from '../../../i18n/fallback';
 
@@ -200,5 +200,56 @@ describe('Composer', () => {
     expect(await screen.findByText('a.pdf')).toBeInTheDocument();
     fireEvent.click(screen.getByTestId('ask-duncit-send'));
     expect(p.onSend).toHaveBeenCalledWith('', [expect.objectContaining({ kind: 'PDF', name: 'a.pdf' })]);
+  });
+});
+
+describe('a message the server did not take', () => {
+  const held = () => {
+    let answer: (taken: boolean) => void = () => undefined;
+    const sent = new Promise<boolean>((resolve) => {
+      answer = resolve;
+    });
+    return { sent, answer };
+  };
+
+  it('goes back in the box with its file', async () => {
+    const p = props();
+    p.onSend.mockResolvedValue(false);
+    const { container } = render(<Composer {...p} />);
+    const picker = container.querySelector('input[type="file"]') as HTMLInputElement;
+    fireEvent.change(picker, { target: { files: [new File(['x'], 'a.pdf', { type: 'application/pdf' })] } });
+    await screen.findByText('a.pdf');
+    type('find pods');
+    fireEvent.click(screen.getByTestId('ask-duncit-send'));
+    await waitFor(() => expect(input()).toHaveValue('find pods'));
+    expect(screen.getByText('a.pdf')).toBeInTheDocument();
+  });
+
+  it('leaves what was typed and attached since alone', async () => {
+    const reply = held();
+    const p = props();
+    p.onSend.mockReturnValue(reply.sent);
+    const { container } = render(<Composer {...p} />);
+    const picker = container.querySelector('input[type="file"]') as HTMLInputElement;
+    type('find pods');
+    fireEvent.click(screen.getByTestId('ask-duncit-send'));
+    type('clubs');
+    fireEvent.change(picker, { target: { files: [new File(['x'], 'b.pdf', { type: 'application/pdf' })] } });
+    await screen.findByText('b.pdf');
+    await act(async () => {
+      reply.answer(false);
+      await reply.sent;
+    });
+    expect(input()).toHaveValue('clubs');
+    expect(screen.getByText('b.pdf')).toBeInTheDocument();
+  });
+
+  it('keeps what was said when sending it failed', async () => {
+    const p = props();
+    p.onSend.mockResolvedValue(false);
+    render(<Composer {...p} dictation={dictation('LISTENING')} />);
+    fireEvent.click(screen.getByRole('button', { name: fallbackT(DICTATION_KEYS.send) }));
+    await waitFor(() => expect(p.onSend).toHaveBeenCalledWith('spoken words', []));
+    await waitFor(() => expect(input()).toHaveValue('spoken words'));
   });
 });

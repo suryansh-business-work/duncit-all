@@ -22,6 +22,8 @@ interface Props<Key extends string> {
   items: readonly DeskAction<Key>[];
   onPick: (key: Key) => void;
   onClose: () => void;
+  /** A line under the actions, e.g. why one is off; shown as `<id>-actions-hint`. */
+  hint?: string;
   /** `<id>-actions-sheet` and `<id>-action-<key>`. */
   testID: string;
 }
@@ -32,10 +34,11 @@ export function DeskActionsSheet<Key extends string>({
   items,
   onPick,
   onClose,
+  hint,
   testID,
 }: Readonly<Props<Key>>) {
   const { t } = useTranslation();
-  const { color, danger, muted } = useThemeColors();
+  const { primary, danger, muted } = useThemeColors();
   return (
     <DuncitDialog
       open
@@ -46,7 +49,7 @@ export function DeskActionsSheet<Key extends string>({
     >
       <YStack>
         {items.map((item) => {
-          let tint = color;
+          let tint = primary;
           if (item.disabled) tint = muted;
           else if (item.destructive) tint = danger;
           return (
@@ -56,7 +59,8 @@ export function DeskActionsSheet<Key extends string>({
               aria-disabled={item.disabled === true}
               tabIndex={0}
               alignItems="center"
-              gap={12}
+              gap={16}
+              minHeight={48}
               paddingVertical={12}
               opacity={item.disabled ? 0.5 : 1}
               pressStyle={item.disabled ? undefined : PRESS_STYLE.row}
@@ -64,12 +68,17 @@ export function DeskActionsSheet<Key extends string>({
               testID={`${testID}-action-${item.key}`}
             >
               <MaterialIcons name={item.icon} size={20} color={tint} />
-              <Text fontSize={15} color={item.destructive ? '$danger' : '$color'}>
+              <Text fontSize={15} fontWeight="700" color={item.destructive ? '$danger' : '$color'}>
                 {item.label}
               </Text>
             </XStack>
           );
         })}
+        {hint ? (
+          <Text fontSize={13} color="$muted" paddingTop={8} testID={`${testID}-actions-hint`}>
+            {hint}
+          </Text>
+        ) : null}
       </YStack>
     </DuncitDialog>
   );

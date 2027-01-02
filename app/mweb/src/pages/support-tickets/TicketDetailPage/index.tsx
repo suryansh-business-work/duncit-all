@@ -25,6 +25,7 @@ import {
   type TranscriptFormat,
 } from '../queries';
 import { useTranslation } from '../../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../../components/motion/riseChildren';
 
 export default function TicketDetailPage() {
   const { t } = useTranslation();
@@ -114,7 +115,7 @@ export default function TicketDetailPage() {
   }
 
   return (
-    <Stack data-testid="ticket-details-page" spacing={2}>
+    <Stack data-testid="ticket-details-page" spacing={2} sx={RISE_CHILDREN_SX}>
       <TicketHeader
         subject={ticket.subject}
         status={ticket.status}

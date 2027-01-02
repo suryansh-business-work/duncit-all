@@ -17,7 +17,8 @@ interface Props {
  * mWeb twin: steps/PodSpotsField. */
 export function PodSpotsField({ form, spots }: Readonly<Props>) {
   const { t } = useTranslation();
-  const isPhysical = form.watch('pod_mode') === 'PHYSICAL';
+  // Only a Duncit venue caps the spots; the host's own venue leaves them theirs to set.
+  const capped = form.watch('pod_mode') === 'PHYSICAL' && form.watch('venue_source') !== 'OWN';
   const boundsHint = spots.slidable
     ? t('mweb.createPod.spotsBoundsHint', { vars: { min: spots.min, max: spots.max } })
     : undefined;
@@ -36,7 +37,7 @@ export function PodSpotsField({ form, spots }: Readonly<Props>) {
             slidable={spots.slidable}
             boundsHint={boundsHint}
             // Fixed when the venue leaves no room to choose.
-            readOnly={isPhysical && !spots.slidable}
+            readOnly={capped && !spots.slidable}
           />
         )}
       />

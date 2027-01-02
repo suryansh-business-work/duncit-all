@@ -1,5 +1,6 @@
 import { Text, YStack } from 'tamagui';
 
+import { spacing } from '@duncit/auth-tokens';
 import { useSupportTicketFlags } from '@/hooks/useSupportTicketFlags';
 
 const RESOLVED_NOTE = 'This conversation has been marked as resolved.';
@@ -23,7 +24,7 @@ export function ClosedNote({ reopenAllowed, deadlineLabel }: Readonly<Props>) {
       alignItems="center"
       margin={12}
       padding={12}
-      gap={2}
+      gap={spacing.xs}
       borderRadius={18}
       backgroundColor="$soft"
     >

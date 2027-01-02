@@ -1,8 +1,10 @@
+import { useContext } from 'react';
 import { useQuery } from '@apollo/client/react';
 import { Alert, Box, Divider, Stack, Typography } from '@mui/material';
 import TimelineIcon from '@mui/icons-material/Timeline';
 import type { StatusColorMap } from '@duncit/ui';
 import SectionCard, { SectionEmpty } from './SectionCard';
+import { PodDetailsAppearanceContext } from './appearance';
 import PodLifecycleStrip, { type LifecycleStep } from './PodLifecycleStrip';
 import PodActivityFeed from './PodActivityFeed';
 import { type PodAuditEntry } from './queries';
@@ -58,24 +60,52 @@ export default function PodTimelineSection({ pod }: Readonly<Props>) {
   });
   const entries: PodAuditEntry[] = data?.podAuditLogs ?? [];
   const cancelEntry = entries.find((e) => e.action === 'DELETE');
+  const member = useContext(PodDetailsAppearanceContext) === 'member';
+  const activity = (
+    <>
+      {error && <Alert severity="error">{error.message}</Alert>}
+      {!error && !loading && entries.length === 0 && (
+        <SectionEmpty text="No recorded activity yet." />
+      )}
+      <PodActivityFeed entries={entries} colorMap={ACTION_COLORS} />
+    </>
+  );
+
+  const lifecycle = (
+    <Stack spacing={2.5}>
+      <PodLifecycleStrip steps={lifecycleOf(pod, t)} />
+
+      {pod.is_deleted && (
+        <Alert severity="error">
+          {cancelEntry
+            ? `Cancelled by ${cancelEntry.actor_name || cancelEntry.source} — ${cancelEntry.note || 'no reason recorded'}`
+            : 'This pod was cancelled.'}
+        </Alert>
+      )}
+    </Stack>
+  );
+  const section = {
+    icon: <TimelineIcon fontSize="small" />,
+    title: t('podDetailsPanel.podTimelineSection.timeline'),
+    loading: loading && entries.length === 0,
+  };
+
+  // The member look names the trail as a section of its own, as native does.
+  if (member) {
+    return (
+      <>
+        <SectionCard {...section} loading={false}>{lifecycle}</SectionCard>
+        <SectionCard {...section} title={t('podDetailsPanel.podTimelineSection.activity')}>
+          {activity}
+        </SectionCard>
+      </>
+    );
+  }
 
   return (
-    <SectionCard
-      icon={<TimelineIcon fontSize="small" />}
-      title={t('podDetailsPanel.podTimelineSection.timeline')}
-      loading={loading && entries.length === 0}
-    >
+    <SectionCard {...section}>
       <Stack spacing={2.5}>
-        <PodLifecycleStrip steps={lifecycleOf(pod, t)} />
-
-        {pod.is_deleted && (
-          <Alert severity="error">
-            {cancelEntry
-              ? `Cancelled by ${cancelEntry.actor_name || cancelEntry.source} — ${cancelEntry.note || 'no reason recorded'}`
-              : 'This pod was cancelled.'}
-          </Alert>
-        )}
-
+        {lifecycle}
         <Box>
           <Divider sx={{ mb: 2 }} />
           <Typography
@@ -86,11 +116,7 @@ export default function PodTimelineSection({ pod }: Readonly<Props>) {
             }}>
             Activity
           </Typography>
-          {error && <Alert severity="error">{error.message}</Alert>}
-          {!error && !loading && entries.length === 0 && (
-            <SectionEmpty text="No recorded activity yet." />
-          )}
-          <PodActivityFeed entries={entries} colorMap={ACTION_COLORS} />
+          {activity}
         </Box>
       </Stack>
     </SectionCard>

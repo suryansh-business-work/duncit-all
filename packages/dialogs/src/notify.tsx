@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Alert, Snackbar } from '@mui/material';
+import { useNoticeEvent } from './useNoticeEvent';
 
 export type NotifySeverity = 'info' | 'success' | 'warning' | 'error';
 const EVENT = 'duncit:notify';
@@ -41,26 +41,16 @@ export function useNotify(): NotifyApi {
 
 /** Mount once near the app root to render queued notifications. */
 export function NotifyHost() {
-  const [item, setItem] = useState<Payload | null>(null);
-
-  useEffect(() => {
-    const handler = (e: Event) => {
-      const detail = (e as CustomEvent<Payload>).detail;
-      if (!detail?.message) return;
-      setItem(detail);
-    };
-    globalThis.window.addEventListener(EVENT, handler);
-    return () => globalThis.window.removeEventListener(EVENT, handler);
-  }, []);
+  const { item, open, close } = useNoticeEvent<Payload>(EVENT);
 
   return (
     <Snackbar
-      open={!!item}
+      open={open}
       autoHideDuration={item?.duration ?? 4000}
       onClose={(_, reason) => {
         /* v8 ignore next -- MUI clickaway path, not reproducible in jsdom */
         if (reason === 'clickaway') return;
-        setItem(null);
+        close();
       }}
       anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
       // Clear of the console's taskbar, where there is one.
@@ -69,7 +59,7 @@ export function NotifyHost() {
       <Alert
         severity={item?.severity ?? 'info'}
         data-testid={`notify-${item?.severity ?? 'info'}`}
-        onClose={() => setItem(null)}
+        onClose={close}
         variant="filled"
         sx={{ width: '100%' }}
       >

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   GRIEVANCE_OFFICER_SDL,
+  LEGAL_INFO_AUDIT_SDL,
   LEGAL_INFO_SDL,
   MY_GRIEVANCES_SDL,
   TRACK_GRIEVANCE_SDL,
@@ -47,7 +48,7 @@ const OFFICER_KEYS: Record<keyof PublicGrievanceOfficer, true> = {
   phone: true,
   address: true,
 };
-const COMPANY_KEYS: Record<keyof PublicLegalInfo, true> = {
+const COMPANY_KEYS: Record<Exclude<keyof PublicLegalInfo, 'dark_pattern_audit'>, true> = {
   legal_name: true,
   entity_type: true,
   registration_no: true,
@@ -165,6 +166,13 @@ describe('LEGAL_INFO_SDL, MY_GRIEVANCES_SDL and TRACK_GRIEVANCE_SDL', () => {
     expect(selectedFields(MY_GRIEVANCES_SDL)).toEqual(Object.keys(TRACKED_KEYS));
     expect(selectedFields(TRACK_GRIEVANCE_SDL)).toEqual(Object.keys(TRACKED_KEYS));
     expect([LEGAL_INFO_SDL, MY_GRIEVANCES_SDL, TRACK_GRIEVANCE_SDL].map(flatOperationKind)).toEqual(['query', 'query', 'query']);
+  });
+
+  it('gives the apps the same company fields with the dark-pattern audit beside them', () => {
+    const fields = LEGAL_INFO_AUDIT_SDL.replace(/dark_pattern_audit \{[^}]*\}/, '');
+    expect(selectedFields(fields)).toEqual(Object.keys(COMPANY_KEYS));
+    expect(LEGAL_INFO_AUDIT_SDL).toMatch(/dark_pattern_audit \{\s+audited_on\s+certified_by\s+current\s+\}/);
+    expect(LEGAL_INFO_SDL).not.toContain('dark_pattern_audit');
   });
 
   it('tracks by the number AND the email, so a guessed number shows nothing', () => {

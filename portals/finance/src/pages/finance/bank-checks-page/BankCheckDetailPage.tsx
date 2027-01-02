@@ -18,7 +18,7 @@ function Body({ detail }: Readonly<{ detail: BankCheckDetail }>) {
 
   return (
     <Stack spacing={2}>
-      <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ alignItems: { xs: 'flex-start', sm: 'center' } }}>
         <Typography component="h1" variant="h5" sx={{ fontWeight: 700 }}>
           {detail.record_label || detail.user_name || t('finance.bankChecks.detailTitle')}
         </Typography>

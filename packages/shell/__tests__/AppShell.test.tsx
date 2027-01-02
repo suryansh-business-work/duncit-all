@@ -211,13 +211,27 @@ describe('AppShell on a phone', () => {
     } as never);
   });
 
-  it('keeps the usual header and Agent tab unless the console asks for the compact one', () => {
+  it('keeps the usual header and offers the Agent from the taskbar, not a tab over the page', async () => {
     const restore = asPhone();
     renderShell();
+    const u = userEvent.setup();
 
     expect(screen.queryByTestId('shell-header-more')).toBeNull();
-    expect(screen.getByTestId('shell-agent-dock-tab')).toBeInTheDocument();
+    expect(screen.queryByTestId('shell-agent-dock-tab')).toBeNull();
+    const button = within(screen.getByLabelText('Taskbar')).getByTestId('shell-agent-taskbar');
+    expect(button).toHaveAccessibleName('Open Agent');
+    await u.click(button);
+    await u.click(await screen.findByTestId('shell-agent-close'));
+
+    await waitFor(() => expect(screen.queryByTestId('shell-agent-close')).toBeNull());
     restore();
+  });
+
+  it('leaves the taskbar without an Agent button on a wider screen, where the tab is', () => {
+    renderShell();
+
+    expect(screen.getByTestId('shell-agent-dock-tab')).toBeInTheDocument();
+    expect(screen.queryByTestId('shell-agent-taskbar')).toBeNull();
   });
 
   it('offers the Agent from the header menu instead of a tab over the page', async () => {
@@ -226,6 +240,7 @@ describe('AppShell on a phone', () => {
     const u = userEvent.setup();
 
     expect(screen.queryByTestId('shell-agent-dock-tab')).toBeNull();
+    expect(screen.queryByTestId('shell-agent-taskbar')).toBeNull();
     await u.click(screen.getByTestId('shell-header-more'));
     await u.click(screen.getByTestId('shell-header-agent'));
     await u.click(await screen.findByTestId('shell-agent-close'));

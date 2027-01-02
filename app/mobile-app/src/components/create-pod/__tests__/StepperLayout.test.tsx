@@ -1,5 +1,5 @@
 import { ScrollView, Text } from 'react-native';
-import { screen, within } from '@testing-library/react-native';
+import { fireEvent, screen, within } from '@testing-library/react-native';
 
 import { StepperLayout } from '@/components/create-pod/StepperLayout';
 import { renderWithProviders } from '@/utils/test-utils';
@@ -19,6 +19,19 @@ describe('StepperLayout', () => {
     expect(scroll.getByTestId('step')).toBeOnTheScreen();
     expect(scroll.queryByTestId('create-pod-footer')).toBeNull();
     expect(within(screen.getByTestId('create-pod-footer')).getByTestId('next')).toBeOnTheScreen();
+  });
+
+  it('keeps room at the end of the scroll for exactly the floating action row', () => {
+    renderWithProviders(
+      <StepperLayout footer={<Text testID="next">Next</Text>}>
+        <Text testID="step">step</Text>
+      </StepperLayout>,
+    );
+    fireEvent(screen.getByTestId('create-pod-footer'), 'layout', {
+      nativeEvent: { layout: { height: 96 } },
+    });
+    const scroll = within(screen.UNSAFE_getByType(ScrollView));
+    expect(scroll.getByTestId('create-pod-footer-room')).toHaveStyle({ height: 96 });
   });
 
   it('needs no header', () => {

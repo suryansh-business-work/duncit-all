@@ -97,6 +97,9 @@ describe('UploadSettingPage', () => {
     ]);
 
     fireEvent.click(await screen.findByRole('button', { name: 'AI image monitoring' }));
+    expect(screen.getByRole('switch', { name: /Review every uploaded image with AI/ })).toHaveAccessibleDescription(
+      'Off: images uploaded on this surface are not checked.',
+    );
     fireEvent.click(screen.getByRole('switch', { name: /Review every uploaded image with AI/ }));
 
     expect(await screen.findByText('Not allowed to change upload settings')).toBeInTheDocument();

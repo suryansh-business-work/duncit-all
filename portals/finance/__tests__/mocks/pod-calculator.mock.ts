@@ -70,7 +70,7 @@ export const makeCalculator = (over: Partial<CalculatorMock> = {}): CalculatorMo
 });
 
 /** Finance > Default Deductions as the calculator reads it. */
-export const calculatorDefaultsMock = (): MockedResponse => ({
+export const calculatorDefaultsMock = (ownVenuePct: number | null = null): MockedResponse => ({
   request: { query: POD_CALCULATOR_DEFAULTS },
   result: {
     data: {
@@ -79,6 +79,7 @@ export const calculatorDefaultsMock = (): MockedResponse => ({
         gst_pct: 18,
         platform_fee_pct: 5,
         default_host_commission_pct: 10,
+        default_own_venue_commission_pct: ownVenuePct,
         default_venue_commission_pct: 10,
         default_club_admin_pct: 3,
       },

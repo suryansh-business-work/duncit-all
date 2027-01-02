@@ -12,6 +12,7 @@ import type { TableQueryInput } from '@utils/table-query';
 import { parseCycleReason, writePayoutCycle } from './payoutCycle.service';
 import { userPayoutCyclesTable } from './userPayoutCycles.service';
 import { myPayoutAccounts } from './withdrawal.account';
+import { onHoldAmount, payoutStatementFile, pendingPayoutsAmount } from './walletEntries.service';
 import { financeTargets } from '../financeScope.targets';
 import { actorFor } from '@modules/finance/payout/payout.audit';
 import { reviewWithdrawalLegacy } from '@modules/finance/payout/withdrawal.legacy';
@@ -23,6 +24,15 @@ const FINANCE_RW = ['SUPER_ADMIN', 'CITY_ADMIN', 'FINANCE_MANAGER'];
 const FINANCE_READ = [...FINANCE_RW, FINANCE_READER];
 
 export const walletResolvers = {
+  // Only ever the caller's own wallet (myWallet, setMyPayoutCycle), so these
+  // read the signed-in user and are worked out only when a client asks.
+  Wallet: {
+    on_hold_amount: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => onHoldAmount(requireAuth(ctx).id),
+    pending_payouts_amount: async (_p: unknown, _a: unknown, ctx: GraphQLContext) =>
+      pendingPayoutsAmount(requireAuth(ctx).id),
+    verified_payout_accounts: async (_p: unknown, _a: unknown, ctx: GraphQLContext) =>
+      myPayoutAccounts(requireAuth(ctx).id),
+  },
   Query: {
     myWallet: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
       const user = requireAuth(ctx);
@@ -49,6 +59,10 @@ export const walletResolvers = {
     ) => {
       const user = requireAuth(ctx);
       return walletStatementService.file(user.id, args.input, args.format);
+    },
+    myPayoutStatementFile: async (_p: unknown, args: { transaction_id: string }, ctx: GraphQLContext) => {
+      const user = requireAuth(ctx);
+      return payoutStatementFile(user.id, args.transaction_id);
     },
     withdrawalRequests: async (_p: unknown, args: { status?: string }, ctx: GraphQLContext) => {
       requireRole(ctx, FINANCE_READ);

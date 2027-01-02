@@ -1,4 +1,5 @@
 import { Box, Card, CardContent, Chip, Divider, Stack, Typography } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { listingDeliveryLabel, variantParcelLine } from '@duncit/forms/schemas';
 import { useTranslation } from '@duncit/app-settings';
 import { ListingStatus } from './ProductListingCells';
@@ -40,7 +41,7 @@ function VariantImages({ images }: Readonly<{ images: string[] }>) {
           component="img"
           src={url}
           alt={t('partners.listProductsPage.variant')}
-          sx={{ width: '100%', aspectRatio: '1 / 1', objectFit: 'cover', borderRadius: 1, border: 1, borderColor: 'divider' }}
+          sx={{ width: '100%', aspectRatio: '1 / 1', objectFit: 'cover', borderRadius: `${radii.xs}px`, border: 1, borderColor: 'divider' }}
         />
       ))}
     </Box>

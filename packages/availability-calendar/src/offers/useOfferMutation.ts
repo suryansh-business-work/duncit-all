@@ -4,6 +4,7 @@ import type { DocumentNode } from 'graphql';
 import { useTranslation } from '@duncit/app-settings';
 import { notify, notifySuccess } from '@duncit/dialogs';
 import { createLogger } from '@duncit/logs';
+import { venueRequestsChanged } from '@duncit/utils';
 import { errorText } from '../pricing/format';
 import { isFreeNoCounter, isOfferChanged, targetVariables, type OfferTarget } from './offer-target';
 
@@ -25,6 +26,8 @@ export function useOfferMutation(document: DocumentNode, target: OfferTarget, on
   const ids = targetVariables(target);
 
   const reread = async () => {
+    // The venue's waiting-requests card drops its count without waiting for the next read.
+    venueRequestsChanged();
     try {
       await onDone();
     } catch (e) {

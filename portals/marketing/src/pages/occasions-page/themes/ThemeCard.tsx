@@ -74,7 +74,7 @@ export default function ThemeCard({ look, live, mode, onPreview, onApply, ...men
           <Chip size="small" color="success" label={t('marketing.occasions.card.liveNow')} sx={{ position: 'absolute', top: (th) => th.spacing(1.5), left: (th) => th.spacing(1.5), fontWeight: 700 }} />
         )}
       </Box>
-      <CardContent sx={{ flex: 1, display: 'grid', gap: 1.25, alignContent: 'start' }}>
+      <CardContent sx={{ flex: 1, display: 'grid', gap: 1.5, alignContent: 'start' }}>
         <Box>
           <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 700 }} noWrap title={look.name}>
             {look.name}
@@ -87,7 +87,7 @@ export default function ThemeCard({ look, live, mode, onPreview, onApply, ...men
           </Typography>
         </Box>
         <PaletteSwatches look={look} mode={mode} />
-        <Stack direction="row" spacing={0.75} sx={{ flexWrap: 'wrap', rowGap: 0.75 }}>
+        <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', rowGap: 1 }}>
           {dates && (
             <Chip
               size="small"

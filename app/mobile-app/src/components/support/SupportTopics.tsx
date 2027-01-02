@@ -1,14 +1,16 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { isLineIcon } from '@duncit/utils';
 
 import { AppImage } from '@/components/AppImage';
-import { SectionHeader } from '@/components/SectionHeader';
+import { GroupLabel } from '@/components/GroupLabel';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import type { FaqGroup } from '@/hooks/useLibrary';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { useTranslation } from '@/hooks/useTranslation';
+import { RiseItem } from '@/animations/RiseItem';
 
 /** Renders a super-category `icon`: an image thumbnail for a URL, an emoji for a
  * short string, or a MaterialIcons fallback (mirrors VibeCategoryTab's TabIcon
@@ -18,7 +20,7 @@ function TopicIcon({ icon, tint }: Readonly<{ icon?: string | null; tint: string
     return (
       <AppImage
         source={{ uri: icon }}
-        style={{ width: 22, height: 22, borderRadius: 6 }}
+        style={{ width: 22, height: 22, borderRadius: radii.xs }}
         tintColor={isLineIcon(icon) ? tint : undefined}
       />
     );
@@ -53,7 +55,7 @@ function SupportTopicRow({ group, isLast, onOpen }: Readonly<SupportTopicRowProp
       alignItems="center"
       gap={12}
       paddingHorizontal={16}
-      paddingVertical={14}
+      paddingVertical={12}
       borderBottomWidth={isLast ? 0 : 1}
       borderBottomColor="$borderColor"
       pressStyle={PRESS_STYLE.row}
@@ -92,16 +94,17 @@ export function SupportTopics({ groups, onOpenTopic }: Readonly<SupportTopicsPro
   const { t } = useTranslation();
   if (groups.length === 0) return null;
   return (
-    <YStack gap={12}>
-      <SectionHeader testID="support-topics-header" title={t('mweb.supportHub.topics')} />
+    <YStack gap={8}>
+      <GroupLabel testID="support-topics-header" title={t('mweb.supportHub.topics')} />
       <SurfaceCard padding={0} overflow="hidden">
         {groups.map((group, index) => (
-          <SupportTopicRow
-            key={group.super_category?.id ?? 'general'}
-            group={group}
-            isLast={index === groups.length - 1}
-            onOpen={onOpenTopic}
-          />
+          <RiseItem key={group.super_category?.id ?? 'general'} index={index}>
+            <SupportTopicRow
+              group={group}
+              isLast={index === groups.length - 1}
+              onOpen={onOpenTopic}
+            />
+          </RiseItem>
         ))}
       </SurfaceCard>
     </YStack>

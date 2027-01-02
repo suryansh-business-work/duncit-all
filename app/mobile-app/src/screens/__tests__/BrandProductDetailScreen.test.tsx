@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 
 import { PRODUCT } from '@/components/brand-products/__mocks__/brandProduct';
 import {
@@ -101,11 +101,20 @@ describe('BrandProductDetailScreen', () => {
     // The variant has no parcel of its own: it ships in the product's.
     expect(screen.getByTestId('product-variant-0')).toHaveTextContent(/20 × 10 × 5 cm · 0\.4 kg/);
     expect(screen.queryByTestId('product-review-notes')).toBeNull();
+    expect(screen.queryByTestId('product-analytics')).toBeNull();
+    press('product-insight-analytics');
     await waitFor(() =>
       expect(screen.getByTestId('product-analytics')).toHaveTextContent(/₹2,994/),
     );
     expect(screen.getByTestId('product-analytics')).toHaveTextContent(/Sold: 6 · Orders: 4/);
     expect(screen.getByTestId('product-analytics')).toHaveTextContent(/Pune: 6 sold/);
+    // The sheet's title names it, so the card inside repeats no heading.
+    expect(within(screen.getByTestId('product-analytics')).queryByText('Analytics')).toBeNull();
+    fireEvent.press(screen.getByTestId('product-insight-sheet-close'));
+    expect(screen.queryByTestId('product-analytics')).toBeNull();
+    const edit = screen.getByTestId('product-detail-edit');
+    expect(edit).toHaveProp('aria-label', 'Edit');
+    expect(screen.UNSAFE_getByProps({ name: 'edit' })).toBeTruthy();
     press('product-detail-edit');
     expect(mockNavigate).toHaveBeenCalledWith('BrandProductEditor', {
       brandId: 'b1',
@@ -147,6 +156,7 @@ describe('BrandProductDetailScreen', () => {
     expect(screen.getByTestId('product-variant-0')).toHaveTextContent(/Variant 1/);
     expect(screen.getByTestId('product-variant-0')).toHaveTextContent(/₹0 · 0 in stock/);
     expect(screen.getByTestId('product-facts')).toHaveTextContent(/Category/);
+    press('product-insight-analytics');
     await waitFor(() => expect(screen.getByTestId('product-analytics')).toHaveTextContent(/120/));
     expect(screen.queryByText('By variant')).toBeNull();
     expect(screen.queryByText('Purchase locations')).toBeNull();
@@ -162,10 +172,14 @@ describe('BrandProductDetailScreen', () => {
       return { replyToProductReview: { id: 'r1' } };
     });
     renderWithProviders(<BrandProductDetailScreen />);
+    await screen.findByTestId('product-facts');
+    press('product-insight-reviews');
     expect(await screen.findByTestId('product-reviews-summary')).toHaveTextContent(
       '4.2 · 2 reviews',
     );
     expect(screen.getByTestId('product-review-r1')).toHaveTextContent(/Fits well/);
+    const sheetBody = within(screen.getByTestId('product-reviews'));
+    expect(sheetBody.queryByText('Ratings & reviews')).toBeNull();
     expect(screen.getByTestId('product-review-r1-send')).toBeDisabled();
     expect(screen.getByTestId('product-review-r2-send')).toHaveTextContent('Update');
     type('product-review-r1-reply', '  Glad it fits ');
@@ -186,17 +200,21 @@ describe('BrandProductDetailScreen', () => {
     handlers.set(BrandProductAnalyticsDocument, fail('No numbers'));
     handlers.set(BrandProductReviewsDocument, fail('No reviews service'));
     renderWithProviders(<BrandProductDetailScreen />);
+    await screen.findByTestId('product-facts');
+    press('product-insight-analytics');
     expect(await screen.findByTestId('product-analytics-body-error')).toHaveTextContent(
       /No numbers/,
     );
+    handlers.set(BrandProductAnalyticsDocument, numbers!);
+    press('product-analytics-body-retry');
+    await waitFor(() => expect(screen.getByTestId('product-analytics')).toHaveTextContent(/120/));
+    press('product-insight-sheet-close');
+    press('product-insight-reviews');
     expect(await screen.findByTestId('product-reviews-body-error')).toBeTruthy();
     reviews = [];
-    handlers.set(BrandProductAnalyticsDocument, numbers!);
     handlers.set(BrandProductReviewsDocument, words!);
-    press('product-analytics-body-retry');
     press('product-reviews-body-retry');
     expect(await screen.findByTestId('product-reviews-body-empty')).toBeTruthy();
-    await waitFor(() => expect(screen.getByTestId('product-analytics')).toHaveTextContent(/120/));
     expect(screen.queryByTestId('product-reviews-summary')).toBeNull();
   });
 
@@ -231,6 +249,11 @@ describe('BrandProductSettingsScreen', () => {
     type('low_stock_alert', '3');
     fireEvent(screen.getByTestId('product-settings-notify-switch'), 'valueChange', true);
     type('return_window_days', '10');
+    type('country_of_origin', ' China ');
+    type('importer_details', 'Acme Imports, Pune');
+    type('warranty_terms', '1 year on the motor');
+    type('return_shipping', 'The seller pays');
+    expect(screen.getByTestId('product-settings-bar')).toBeTruthy();
     press('product-settings-save');
     await waitFor(() => expect(calls(UpdateProductSettingsDocument)).toHaveLength(1));
     expect(screen.getByTestId('product-settings-save')).toBeDisabled();
@@ -243,6 +266,10 @@ describe('BrandProductSettingsScreen', () => {
       low_stock_alert: 3,
       notify_low_stock: true,
       return_window_days: 10,
+      country_of_origin: 'China',
+      importer_details: 'Acme Imports, Pune',
+      warranty_terms: '1 year on the motor',
+      return_shipping: 'The seller pays',
     });
   });
 
@@ -254,6 +281,10 @@ describe('BrandProductSettingsScreen', () => {
       low_stock_alert: null,
       notify_low_stock: null,
       return_window_days: null,
+      country_of_origin: null,
+      importer_details: null,
+      warranty_terms: null,
+      return_shipping: null,
     };
     handlers.set(UpdateProductSettingsDocument, fail('Not yours'));
     renderWithProviders(<BrandProductSettingsScreen />);
@@ -262,6 +293,10 @@ describe('BrandProductSettingsScreen', () => {
     );
     expect(screen.getByTestId('field-low_stock_alert').props.value).toBe('5');
     expect(screen.getByTestId('field-return_window_days').props.value).toBe('0');
+    expect(screen.getByTestId('field-country_of_origin').props.value).toBe('');
+    expect(screen.getByTestId('field-importer_details').props.value).toBe('');
+    expect(screen.getByTestId('field-warranty_terms').props.value).toBe('');
+    expect(screen.getByTestId('field-return_shipping').props.value).toBe('');
     type('return_window_days', '45');
     press('product-settings-save');
     await waitFor(() =>

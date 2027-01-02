@@ -28,11 +28,11 @@ export default function KpiFields({ control, kraIndex }: Readonly<{ control: Sea
                   <DeleteOutlinedIcon />
                 </DuncitIconButton>
               </Stack>
-              <Stack direction="row" spacing={1}>
+              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
                 <RhfTextField control={control} name={`${base}.target`} type="number" size="small" label={t('hr.teamStructure.kra.target')} />
                 <RhfTextField control={control} name={`${base}.unit`} size="small" label={t('hr.teamStructure.kra.unit')} />
               </Stack>
-              <Stack direction="row" spacing={1}>
+              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
                 <RhfTextField select control={control} name={`${base}.frequency`} size="small" label={t('hr.teamStructure.kra.frequency')}>
                   {KPI_FREQUENCIES.map((f) => (
                     <MenuItem key={f} value={f}>{t(`hr.teamStructure.kra.frequencies.${f}`)}</MenuItem>

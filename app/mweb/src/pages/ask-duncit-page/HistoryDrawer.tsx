@@ -75,12 +75,16 @@ export default function HistoryDrawer({ open, activeId, showMemory, onClose }: R
     list
       .fetchMore({
         variables: { before: last.last_message_at },
-        updateQuery: (prev, { fetchMoreResult }) => ({
-          askDuncitConversations: {
-            items: [...prev.askDuncitConversations.items, ...fetchMoreResult.askDuncitConversations.items],
-            has_more: fetchMoreResult.askDuncitConversations.has_more,
-          },
-        }),
+        updateQuery: (prev, { fetchMoreResult }) => {
+          // "Show more" tapped twice answers the same page twice: each chat is listed once.
+          const shown = new Set(prev.askDuncitConversations.items.map((item) => item.id));
+          return {
+            askDuncitConversations: {
+              items: [...prev.askDuncitConversations.items, ...fetchMoreResult.askDuncitConversations.items.filter((item) => !shown.has(item.id))],
+              has_more: fetchMoreResult.askDuncitConversations.has_more,
+            },
+          };
+        },
       })
       .catch(() => notifyError(t('askDuncit.errors.INTERNAL')));
   };

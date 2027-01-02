@@ -14,6 +14,7 @@ import { interleaveAds, isAdEntry } from '../../components/ads/AdSlot';
 import { useActiveAds } from '../../components/ads/useActiveAds';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useVenueHostTerms } from '../../hooks/useVenueHostTerms';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 export const VENUES_EXPLORE = gql`
   query VenuesExplore($location_id: ID, $search: String, $super_category_id: ID) {
@@ -25,6 +26,7 @@ export const VENUES_EXPLORE = gql`
       cover_image_url
       gallery
       city
+      state
       locality
       amenities
       pod_count
@@ -103,8 +105,10 @@ export default function VenuesPage({ locationId, superCategorySlug }: Readonly<P
   return (
     <Stack
       data-testid="venues-page"
-      spacing={1.5}
-      sx={{ width: '100%', p: { xs: 1.5, sm: 2 }, pb: { xs: 10, sm: 8 } }}
+      spacing={2}
+      // Flex gap, so the screen-reader title out of the flow pushes nothing down.
+      useFlexGap
+      sx={{ width: '100%', pb: { xs: 10, sm: 8 } }}
     >
       {/* No visible title: the coral Venues tab already names the page, as on the
           native Venues tab (rule 27). The h1 is for screen readers only. */}
@@ -159,7 +163,7 @@ export default function VenuesPage({ locationId, superCategorySlug }: Readonly<P
       {/* One card a row on a phone, two from `sm` up (tablets, foldables,
           desktop); a sponsored banner spans the whole row. Native twin:
           VenuesScreen. */}
-      <Box data-testid="venues-grid" sx={VENUES_GRID_SX}>
+      <Box data-testid="venues-grid" sx={{ ...VENUES_GRID_SX, ...RISE_CHILDREN_SX }}>
         {interleaveAds(shown, ads, 4).map((entry) =>
           isAdEntry(entry) ? (
             <Box key={entry.__ad.id} sx={{ gridColumn: '1 / -1' }}>

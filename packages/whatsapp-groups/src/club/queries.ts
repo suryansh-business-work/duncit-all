@@ -188,6 +188,15 @@ export const CLUB_WHATSAPP_COMMUNICATIONS = gql`
 `;
 
 
+/** How many messages the log holds, for the hub's row: one row is read, only its total is used. */
+export const CLUB_WHATSAPP_LOG_TOTAL: TypedDocumentNode<{ clubWhatsappCommunications: { total: number } }, ByClub & { query: { page: number; page_size: number } }> = gql`
+  query ClubWhatsappLogTotal($clubId: ID!, $query: TableQueryInput) {
+    clubWhatsappCommunications(club_id: $clubId, query: $query) {
+      total
+    }
+  }
+`;
+
 export interface FollowerMessageResult {
   followers: number;
   next_allowed_at: string;

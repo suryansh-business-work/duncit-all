@@ -14,6 +14,7 @@ import {
 } from '../../pages/hosts-venues-page/queries';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { Translate } from '../../i18n/fallback';
+import { RISE_CHILDREN_SX } from '../motion/riseChildren';
 
 export const FOLLOW_LISTS = gql`
   query FollowLists($userId: ID!) {
@@ -114,7 +115,7 @@ export default function FollowListDialog({ open, onClose, userId, initialTab, vi
       {tab === 'followers' ? 'No followers yet.' : 'Not following anyone yet.'}
     </Typography>
   ) : (
-    <Box data-testid="follow-list-dialog-list" sx={{ '& > * + *': { borderTop: 1, borderColor: 'divider' } }}>
+    <Box data-testid="follow-list-dialog-list" sx={{ '& > * + *': { borderTop: 1, borderColor: 'divider' }, ...RISE_CHILDREN_SX }}>
       {people.map((person) => (
         <FollowRow
           key={person.user_id}

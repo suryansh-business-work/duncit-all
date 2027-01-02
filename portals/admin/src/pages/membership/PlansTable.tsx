@@ -20,7 +20,7 @@ interface Props {
 const getPlanRowId = (r: PlanRow) => r.id;
 
 const renderName = (r: PlanRow) => (
-  <Stack direction="row" spacing={1.25} component="span" sx={{
+  <Stack direction="row" spacing={1} component="span" sx={{
     alignItems: "center"
   }}>
     <Box

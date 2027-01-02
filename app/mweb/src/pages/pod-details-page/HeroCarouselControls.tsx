@@ -65,7 +65,7 @@ export function SlideCounter({ index, total }: Readonly<{ index: number; total: 
         right: 12,
         bottom: 12,
         zIndex: 2,
-        px: 1.25,
+        px: 1,
         py: 0.5,
         borderRadius: 999,
         bgcolor: 'background.paper',

@@ -23,7 +23,7 @@ export default memo(function InviteRow({ row, selected, busy, onToggleSelect, on
   const invited = isInvited(row);
 
   return (
-    <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', px: 1.5, py: 1.25 }}>
+    <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', px: 2, py: 1.5 }}>
       <Checkbox
         checked={selected}
         disabled={invited}

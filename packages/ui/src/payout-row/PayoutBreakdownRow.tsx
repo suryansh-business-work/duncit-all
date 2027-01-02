@@ -43,7 +43,7 @@ function Lines({ lines }: Readonly<{ lines: PayoutRowLine[] }>) {
 
 function Total({ total }: Readonly<{ total: PayoutRowLine }>) {
   return (
-    <Stack direction="row" sx={{ justifyContent: 'space-between', mt: 0.25 }}>
+    <Stack direction="row" sx={{ justifyContent: 'space-between', mt: 0.5 }}>
       <Typography variant="body2" sx={{ fontWeight: 600 }}>
         {total.label}
       </Typography>
@@ -75,7 +75,7 @@ function FoldedRow({
           width: '100%',
           gap: 1,
           px: 2,
-          py: 1.75,
+          py: 2,
           textAlign: 'left',
           justifyContent: 'space-between',
         }}
@@ -84,7 +84,7 @@ function FoldedRow({
           <Typography
             component="span"
             noWrap
-            sx={{ display: 'block', fontSize: '0.9375rem', fontWeight: 600, mb: 0.75 }}
+            sx={{ display: 'block', fontSize: '0.9375rem', fontWeight: 600, mb: 1 }}
           >
             {title}
           </Typography>
@@ -105,7 +105,7 @@ function FoldedRow({
         <Chevron fontSize="small" sx={{ color: 'text.secondary' }} />
       </ButtonBase>
       <Collapse in={open} unmountOnExit>
-        <Stack spacing={0.75} sx={{ px: 2, pb: 1.75 }}>
+        <Stack spacing={1} sx={{ px: 2, pb: 2 }}>
           <Lines lines={lines} />
           <Divider sx={{ borderStyle: 'dashed' }} />
           <Total total={total} />
@@ -125,14 +125,14 @@ export function PayoutBreakdownRow(props: Readonly<PayoutBreakdownRowProps>) {
   const { title, status, statusColor, lines, total, testId, collapsible } = props;
   if (collapsible) return <FoldedRow {...props} />;
   return (
-    <Box data-testid={testId} sx={{ px: 2, py: 1.75 }}>
+    <Box data-testid={testId} sx={{ px: 2, py: 2 }}>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 0.5 }}>
         <Typography sx={{ flex: 1, fontSize: '0.9375rem', fontWeight: 600 }} noWrap>
           {title}
         </Typography>
         <Chip color={statusColor} label={status} sx={{ height: 24 }} />
       </Stack>
-      <Stack spacing={0.25}>
+      <Stack spacing={0.5}>
         <Lines lines={lines} />
         <Total total={total} />
       </Stack>

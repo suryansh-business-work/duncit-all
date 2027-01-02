@@ -10,6 +10,7 @@ import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import ProductCheckoutPage from '../index';
+import { PRODUCT_CHECKOUT_GST } from '../useProductCheckoutBreakup';
 import { CartProvider, useCart, type CartLineMeta } from '../../../components/cart/CartContext';
 import {
   AVAILABLE_COUPONS,
@@ -19,6 +20,9 @@ import {
   PRODUCT_SHIPPING_QUOTE,
   PUBLIC_FINANCE,
 } from '../../checkout-page/queries';
+import { POD_SHOP_ORDERING } from '../../../hooks/useShopOrdering';
+import { gql } from '@apollo/client';
+import { GRIEVANCE_OFFICER_SDL } from '@duncit/utils';
 
 const meta = (over: Partial<CartLineMeta> = {}): CartLineMeta => ({
   pod_id: 'POD1',
@@ -102,8 +106,8 @@ const shippingMock = (): MockedResponse => ({
         currency_symbol: '₹',
         all_quoted: true,
         lines: [
-          { pod_id: 'POD1', warehouse_id: 'w1', pickup_pincode: '560001', courier_name: 'BlueDart', charge: 80, quoted: true, free: false },
-          { pod_id: 'POD2', warehouse_id: 'w2', pickup_pincode: '110001', courier_name: '', charge: 0, quoted: true, free: true },
+          { pod_id: 'POD1', warehouse_id: 'w1', pickup_pincode: '560001', courier_name: 'BlueDart', charge: 80, quoted: true, free: false, etd: '' },
+          { pod_id: 'POD2', warehouse_id: 'w2', pickup_pincode: '110001', courier_name: '', charge: 0, quoted: true, free: true, etd: '' },
         ],
       },
     },
@@ -152,6 +156,15 @@ const dummyMock = (): MockedResponse => ({
   },
 });
 
+// The GST of the 2 x 100 cart plus 80 delivery, at the rates Finance set.
+const gstMock = (): MockedResponse => ({
+  request: {
+    query: PRODUCT_CHECKOUT_GST,
+    variables: (vars) => vars.input.delivery_charge === 80 && vars.input.coupon_code === null,
+  },
+  result: { data: { productCheckoutGst: { gst_pct: 9.5, gst_amount: 24.3 } } },
+});
+
 function renderPage(mocks: MockedResponse[], lines: Array<{ meta: CartLineMeta; qty: number }> = []) {
   return render(
     <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={mocks}>
@@ -176,6 +189,10 @@ describe('ProductCheckoutPage', () => {
   it('shows the empty state when the cart has no lines', async () => {
     renderPage([financeMock(), meMock(), couponsMock()]);
     expect(await screen.findByText('Nothing to checkout')).toBeInTheDocument();
+    // The page keeps its title and back control with nothing to pay for.
+    // With no history behind it, back leaves the person where they are.
+    fireEvent.click(screen.getByTestId('product-checkout-page-header-back'));
+    expect(screen.getByTestId('product-checkout-empty')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /back to cart/i }));
     expect(screen.getByText('CART')).toBeInTheDocument();
   });
@@ -191,13 +208,13 @@ describe('ProductCheckoutPage', () => {
     // The calm redesign dropped the "Complete your order" heading — the page
     // header now carries the title.
     expect(await screen.findByText('Product checkout')).toBeInTheDocument();
-    expect(screen.getByText('Payment details')).toBeInTheDocument();
+    expect(screen.getByTestId('checkout-pay-bar')).toBeInTheDocument();
     // Lines from BOTH pods, listed flat with NO pod titles (products and pods
     // are separate entities — the checkout never shows a pod title).
     expect(screen.queryByText('Sunset Jam')).not.toBeInTheDocument();
     expect(screen.queryByText('Beach Bash')).not.toBeInTheDocument();
-    expect(screen.getByText('Alpha Tee × 2')).toBeInTheDocument();
-    expect(screen.getByText('Beta Mug × 1')).toBeInTheDocument();
+    expect(screen.getByText('Alpha Tee')).toBeInTheDocument();
+    expect(screen.getByText('Beta Mug')).toBeInTheDocument();
     expect(screen.getByText('Dummy')).toBeInTheDocument();
     // Per-warehouse delivery rows labelled by courier only — never pod-prefixed;
     // the free group falls back to the "Delivery" label) + total.
@@ -211,6 +228,55 @@ describe('ProductCheckoutPage', () => {
     expect(screen.queryByText(/Ticket/)).not.toBeInTheDocument();
   });
 
+  it('names the Grievance Officer, with a way to complain, before Pay', async () => {
+    const officer: MockedResponse = {
+      request: { query: gql(GRIEVANCE_OFFICER_SDL) },
+      result: {
+        data: {
+          grievanceOfficer: { name: 'Officer A', designation: 'Grievance Officer', email: 'o@example.test', phone: '', address: '' },
+        },
+      },
+    };
+    renderPage([financeMock(), meMock(), couponsMock(), shippingMock(), officer], [{ meta: meta(), qty: 2 }]);
+    expect(await screen.findByTestId('pay-grievance')).toHaveTextContent('Officer A, Grievance Officer, o@example.test');
+    expect(screen.getByTestId('pay-grievance-link')).toHaveAttribute('href', '/support/grievance');
+  });
+
+  it('offers no Duncit Coins on the shop bill', async () => {
+    renderPage([financeMock(), meMock(), couponsMock(), shippingMock()], [{ meta: meta(), qty: 2 }]);
+    await screen.findByText('Product checkout');
+    await screen.findByText('BlueDart');
+    expect(screen.queryByText(/Duncit Coin/i)).not.toBeInTheDocument();
+    expect(screen.queryByTestId('coin-summary')).not.toBeInTheDocument();
+  });
+
+  it('shuts Pay with "Coming soon" while the shop is view only', async () => {
+    const ordering: MockedResponse = {
+      request: { query: POD_SHOP_ORDERING },
+      result: { data: { podShopOrdering: { __typename: 'PodShopOrdering', open: false, closed_product_ids: [] } } },
+    };
+    renderPage([financeMock(), meMock(), couponsMock(), shippingMock(), ordering], [{ meta: meta(), qty: 2 }]);
+    await screen.findByText('Product checkout');
+    await waitFor(() => expect(screen.getByTestId('checkout-submit')).toHaveTextContent('Coming soon'));
+    expect(screen.getByTestId('checkout-submit')).toBeDisabled();
+  });
+
+  it("shows the server's GST rate on the bill once Finance has shop rates on", async () => {
+    renderPage([financeMock(), meMock(), couponsMock(), shippingMock(), gstMock()], [{ meta: meta(), qty: 2 }]);
+    await waitFor(() => expect(screen.getByTestId('product-order-summary-card-gst')).toHaveTextContent('GST (9.5%)'));
+    expect(screen.getByTestId('product-order-summary-card-gst')).toHaveTextContent('₹24.30');
+  });
+
+  it("keeps the general GST rate when the server's GST cannot be read", async () => {
+    const failing: MockedResponse = {
+      request: { query: PRODUCT_CHECKOUT_GST, variables: () => true },
+      error: new Error('offline'),
+    };
+    renderPage([financeMock(), meMock(), couponsMock(), shippingMock(), failing], [{ meta: meta(), qty: 2 }]);
+    await screen.findByText('BlueDart');
+    await waitFor(() => expect(screen.getByTestId('product-order-summary-card-gst')).toHaveTextContent('GST (18%)'));
+  });
+
   it('previews the coupon against the PRODUCT subtotal and pays discounted subtotal + shipping', async () => {
     renderPage(
       [financeMock(), meMock(), couponsMock(), shippingMock(), couponPreviewMock()],
@@ -222,12 +288,14 @@ describe('ProductCheckoutPage', () => {
     await screen.findByText('Product checkout');
     // Wait for the live quote (shipping 80) so the Pay total includes delivery.
     await screen.findByText('BlueDart');
-    fireEvent.change(screen.getByLabelText('Coupon code'), { target: { value: 'SAVE10' } });
+    fireEvent.click(screen.getByTestId('checkout-row-coupon'));
+    fireEvent.change(screen.getByLabelText('Coupon code', { selector: 'input' }), { target: { value: 'SAVE10' } });
     fireEvent.click(screen.getByRole('button', { name: 'Apply' }));
     // The strict-variables mock only matches amount=250 (the product subtotal).
     expect(await screen.findByText('SAVE10 applied')).toBeInTheDocument();
     // Pay = discounted subtotal (225) + shipping (80) — never final_total alone.
-    expect(screen.getByRole('button', { name: /^pay/i })).toHaveTextContent('Pay ₹305.00');
+    // By test id: the page stays aria-hidden until the coupon sheet has closed.
+    expect(screen.getByTestId('checkout-submit')).toHaveTextContent('Pay ₹305.00');
   });
 
   it('completes a dummy payment, clears the WHOLE cart, then routes to order history', async () => {

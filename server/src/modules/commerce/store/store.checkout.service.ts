@@ -162,7 +162,6 @@ async function priceFor(ctx: GraphQLContext, args: StoreQuoteArgs, settings: ISt
     pincode: String(args.pincode ?? '').replaceAll(/\D/g, ''),
     paymentMethod: args.payment_method === 'COD' ? 'COD' : 'PREPAID',
     couponCode: args.coupon_code ?? cart.coupon_code,
-    redeemCoins: args.redeem_coins,
     userId: ctx.user?.id ?? null,
     email: args.email ?? cart.email,
     autoship: await autoshipDiscountFor(ctx.user?.id ?? null, args.autoship_id, settings),

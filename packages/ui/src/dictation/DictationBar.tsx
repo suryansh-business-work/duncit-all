@@ -57,7 +57,7 @@ function Wave({ levels }: Readonly<{ levels: readonly number[] }>) {
       direction="row"
       aria-hidden
       data-testid="dictation-wave"
-      sx={{ flex: 1, minWidth: 0, height: (theme) => theme.spacing(4), alignItems: 'center', justifyContent: 'flex-end', gap: 0.375, overflow: 'hidden', '--dot': (theme) => theme.spacing(0.25) }}
+      sx={{ flex: 1, minWidth: 0, height: (theme) => theme.spacing(4), alignItems: 'center', justifyContent: 'flex-end', gap: 0.5, overflow: 'hidden', '--dot': (theme) => theme.spacing(0.25) }}
     >
       {BAR_IDS.map((id, place) => {
         const level = levels[place] ?? 0;

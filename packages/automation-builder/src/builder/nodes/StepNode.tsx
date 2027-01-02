@@ -47,7 +47,7 @@ function StepNode({ data, selected }: NodeProps<CanvasNode>) {
         borderLeft: `6px solid ${color}`,
         bgcolor: 'background.paper',
         px: 1.5,
-        py: 1.25,
+        py: 1.5,
         transition: 'box-shadow 120ms ease, border-color 120ms ease',
       }}
       data-testid={`automation-node-${data.kind}`}
@@ -61,7 +61,7 @@ function StepNode({ data, selected }: NodeProps<CanvasNode>) {
         />
       )}
       <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
-        <Box sx={{ color, display: 'flex', mt: 0.25 }}>
+        <Box sx={{ color, display: 'flex', mt: 0.5 }}>
           <Icon fontSize="small" />
         </Box>
         <Box sx={{ minWidth: 0, flex: 1 }}>

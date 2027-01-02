@@ -1,5 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { ScrollView, Text, XStack, YStack } from 'tamagui';
+import { radii } from '@duncit/auth-tokens';
 import { imageSourceUrl, isVideoUrl, podCoverHeight, type NearbyPodRow } from '@duncit/utils';
 
 import { PressScale } from '@/animations/PressScale';
@@ -32,7 +33,7 @@ function StripCard({ pod, distanceKm }: Readonly<{ pod: NearbyPod; distanceKm: n
       <XStack
         width={CARD_WIDTH}
         padding={8}
-        gap={10}
+        gap={8}
         borderRadius={16}
         alignItems="center"
         backgroundColor="$surface"
@@ -40,7 +41,7 @@ function StripCard({ pod, distanceKm }: Readonly<{ pod: NearbyPod; distanceKm: n
         <YStack
           width={THUMB_WIDTH}
           height={podCoverHeight(THUMB_WIDTH)}
-          borderRadius={10}
+          borderRadius={radii.xs}
           overflow="hidden"
           alignItems="center"
           justifyContent="center"
@@ -79,7 +80,7 @@ export function NearbyPodStrip({ rows }: Readonly<{ rows: readonly NearbyPodRow<
       horizontal
       flexGrow={0}
       showsHorizontalScrollIndicator={false}
-      contentContainerStyle={{ gap: 10, padding: 10 }}
+      contentContainerStyle={{ gap: 8, padding: 8 }}
     >
       {rows.map((row) => (
         <StripCard key={row.pod.id} pod={row.pod} distanceKm={row.distance_km} />

@@ -36,7 +36,7 @@ export default function MessageList({ messages, live, pendingText, busy, onEdit,
       )}
       {pendingText && (
         <Stack sx={{ alignItems: 'flex-end' }}>
-          <Paper sx={(theme) => ({ px: 2, py: 1.25, maxWidth: { xs: '92%', md: '75%' }, ...bubble(theme), borderRadius: 3, opacity: 0.7 })}>
+          <Paper sx={(theme) => ({ px: 2, py: 1, maxWidth: { xs: '92%', md: '75%' }, ...bubble(theme), borderRadius: 3, opacity: 0.7 })}>
             <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap' }}>
               {pendingText}
             </Typography>

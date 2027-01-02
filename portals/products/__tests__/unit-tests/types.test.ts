@@ -96,6 +96,16 @@ describe('inventory product form mappers', () => {
     expect(blankProductForm.delivery_target).toBe('HOST');
   });
 
+  it('round-trips the country of origin and importer, blank when the product has none', () => {
+    const facts = { warranty_terms: '1 year on the motor', return_shipping: 'The seller pays' };
+    expect(toSubmitInput(toFormValues({ id: 'p1', ...facts }))).toMatchObject(facts);
+    expect(toFormValues({ id: 'p1' })).toMatchObject({ warranty_terms: '', return_shipping: '' });
+    const values = toFormValues({ id: 'p1', country_of_origin: 'China', importer_details: 'Acme, Pune' });
+    expect(values).toMatchObject({ country_of_origin: 'China', importer_details: 'Acme, Pune' });
+    expect(toSubmitInput(values)).toMatchObject({ country_of_origin: 'China', importer_details: 'Acme, Pune' });
+    expect(toFormValues({ id: 'p1' })).toMatchObject({ country_of_origin: '', importer_details: '' });
+  });
+
   it('submits the delivery method for a Duncit product and withholds it for a brand one', () => {
     const duncit = toSubmitInput({
       ...blankProductForm,

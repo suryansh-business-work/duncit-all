@@ -27,6 +27,16 @@ describe('CropPresetsAccordion', () => {
     expect(defaultSelect()).toHaveTextContent('No Crop');
   });
 
+  it('says what switching a preset off does and what its size means', () => {
+    renderOpen();
+
+    expect(
+      screen.getByText(
+        'Switch a preset off to stop offering it. Width and height are the largest size in pixels a cropped image is saved at.',
+      ),
+    ).toBeInTheDocument();
+  });
+
   it('saves the edited presets and the chosen default', () => {
     const { onSave } = renderOpen();
 

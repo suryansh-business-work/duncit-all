@@ -8,6 +8,7 @@ import { ModalThemeScope } from '@/components/ModalThemeScope';
 import { usePolicy } from '@/hooks/usePolicies';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { TEXT_TARGET } from '@/utils/hit-slop';
 import { stripHtml } from '@/utils/html';
 import { ReleaseSeatsPicker } from '../ReleaseSeatsPicker';
 import { PRESS_STYLE } from '@duncit/buttons-native';
@@ -143,6 +144,7 @@ export function BackoutConfirmDialog({
                   fontSize={12}
                   fontWeight="600"
                   color="$accent"
+                  {...TEXT_TARGET}
                 >
                   {t('mweb.podDetails.readFullBackoutTerms')}
                 </Text>

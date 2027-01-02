@@ -56,7 +56,7 @@ export default function EventTimeline({ caseId, formatDateTime }: Readonly<Props
       {!loading && !error && events.length === 0 && (
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>{t('finance.failedPayments.noEvents')}</Typography>
       )}
-      <Stack spacing={1.25} divider={<Divider flexItem />}>
+      <Stack spacing={1.5} divider={<Divider flexItem />}>
         {events.map((event) => (
           <EventRow key={event.id} event={event} source={labelOf(sources, event.source)} formatDateTime={formatDateTime} />
         ))}

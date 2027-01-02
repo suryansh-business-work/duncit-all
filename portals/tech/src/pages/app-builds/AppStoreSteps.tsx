@@ -28,7 +28,7 @@ const Step = ({ step }: Readonly<{ step: AppStoreSubmitStep }>) => {
   const Icon = ICON[step.status];
   return (
     <Box component="li">
-      <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
         <Icon sx={{ fontSize: 'body2.fontSize', color: COLOR[step.status] }} titleAccess={t(STATUS_KEY[step.status])} />
         <Typography variant="caption">{t(STEP_KEY[step.key])}</Typography>
       </Stack>

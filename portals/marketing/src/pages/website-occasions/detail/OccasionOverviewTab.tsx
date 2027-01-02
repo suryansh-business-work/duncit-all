@@ -45,7 +45,7 @@ export default function OccasionOverviewTab({ occasion }: Readonly<{ occasion: W
           {occasion.recurrence === 'CUSTOM' && (
             <Box>
               <Typography variant="subtitle2">{t('marketing.websiteOccasions.form.windows')}</Typography>
-              <Stack component="ul" spacing={0.25} sx={{ m: 0, pl: 2.5 }}>
+              <Stack component="ul" spacing={0.5} sx={{ m: 0, pl: 2.5 }}>
                 {windows.map((window) => (
                   <Typography key={window.starts_at} component="li" variant="body2">
                     {range(window)}

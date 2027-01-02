@@ -3,6 +3,7 @@ import { gql, type TypedDocumentNode } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { Alert, Box, Stack, Typography } from '@mui/material';
 import HandshakeIcon from '@mui/icons-material/HandshakeOutlined';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
 import { Loader } from '@duncit/ui';
 import { RENTABLE_PODS_QUERY, rentalMoney, type RentablePod } from '@duncit/utils';
@@ -10,6 +11,7 @@ import EmptyState from '../../components/EmptyState';
 import { SURFACE_SX } from '../../theme';
 import { useTranslation } from '../../i18n/useTranslation';
 import { formatDateTime } from '../../utils/dateFormat';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 const RENTABLE_PODS: TypedDocumentNode<{ rentablePods: RentablePod[] }, { limit?: number }> = gql(RENTABLE_PODS_QUERY);
 
@@ -42,7 +44,7 @@ export default function PodRentTab() {
     return <EmptyState testId="shop-rent-empty" icon={<HandshakeIcon />} title={t('venueRentals.guest.none')} />;
   }
   return (
-    <Stack spacing={1.25} data-testid="shop-rent-list">
+    <Stack spacing={1} data-testid="shop-rent-list" sx={RISE_CHILDREN_SX}>
       {pods.map((pod) => (
         <Stack
           key={pod.id}
@@ -52,11 +54,37 @@ export default function PodRentTab() {
           type="button"
           onClick={() => navigate(`/club/${pod.club_id}/pod/${pod.pod_id}?${RENT_TAB_QUERY}`)}
           data-testid={`shop-rent-pod-${pod.id}`}
-          sx={{ ...SURFACE_SX, p: 1.5, textAlign: 'left', cursor: 'pointer', border: 0, width: '100%', font: 'inherit', color: 'inherit' }}
+          sx={{
+            ...SURFACE_SX,
+            p: 1.5,
+            textAlign: 'left',
+            cursor: 'pointer',
+            border: 0,
+            width: '100%',
+            font: 'inherit',
+            color: 'inherit',
+          }}
         >
-          <Box sx={{ width: 64, height: 64, borderRadius: '12px', overflow: 'hidden', flex: '0 0 auto', bgcolor: 'action.hover', display: 'grid', placeItems: 'center', color: 'secondary.main' }}>
+          <Box
+            sx={{
+              width: 64,
+              height: 64,
+              borderRadius: `${radii.xs}px`,
+              overflow: 'hidden',
+              flex: '0 0 auto',
+              bgcolor: 'action.hover',
+              display: 'grid',
+              placeItems: 'center',
+              color: 'secondary.main',
+            }}
+          >
             {pod.cover_url ? (
-              <Box component="img" src={pod.cover_url} alt="" sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <Box
+                component="img"
+                src={pod.cover_url}
+                alt=""
+                sx={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
             ) : (
               <HandshakeIcon />
             )}

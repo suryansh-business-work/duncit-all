@@ -142,7 +142,7 @@ export function ReportContentSheet({ targetId, kind, onClose, onReported }: Read
       {receipt === null && pending ? <ReportPendingNotice reportNo={pending.report_no} /> : null}
       {receipt === null ? null : <ReportReceivedNotice reportNo={receipt} />}
       {showForm ? (
-        <YStack gap={10}>
+        <YStack gap={8}>
           <ReportCategoryList
             options={categories}
             loading={isLoading && categories.length === 0}

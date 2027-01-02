@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { InputAdornment, IconButton, TextField } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 import CloseIcon from '@mui/icons-material/Close';
+import { radii } from '@duncit/auth-tokens';
 import { useTranslation } from '../../i18n/useTranslation';
 
 interface Props {
@@ -13,6 +14,16 @@ interface Props {
   /** A Studio page's own search (its words, already translated, and test id) — the Studio menu's by default. */
   copy?: { label: string; placeholder: string; clear: string; testId: string };
 }
+
+/** A borderless white pill; the theme's focus ring still draws on it. */
+const PILL_SX = {
+  '& .MuiOutlinedInput-root': {
+    minHeight: 52,
+    borderRadius: `${radii.pill}px`,
+    bgcolor: 'background.paper',
+  },
+  '& .MuiOutlinedInput-notchedOutline': { borderColor: 'transparent' },
+} as const;
 
 /** The Studio search box — the twin of the Partner sidebar's "Search menu…". */
 export default function StudioSearchField({ value, onChange, focusOnOpen = false, copy }: Readonly<Props>) {
@@ -33,6 +44,7 @@ export default function StudioSearchField({ value, onChange, focusOnOpen = false
       size="small"
       inputRef={inputRef}
       value={value}
+      sx={PILL_SX}
       onChange={(event) => onChange(event.target.value)}
       placeholder={words.placeholder}
       slotProps={{

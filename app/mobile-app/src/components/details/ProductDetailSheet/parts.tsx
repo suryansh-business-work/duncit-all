@@ -5,6 +5,7 @@ import { AppImage } from '@/components/AppImage';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { ProductSpec } from '@/utils/product-specs';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { variantLabel, type Variant } from './types';
 
@@ -41,7 +42,7 @@ export function VariantChips({
             onPress={() => onSelectVariant(v.id)}
             alignItems="center"
             height={36}
-            paddingHorizontal={14}
+            paddingHorizontal={12}
             borderRadius={999}
             backgroundColor={selected ? '$primary' : '$surface'}
           >
@@ -85,7 +86,7 @@ export function ProductGallery({
             onPress={() => onZoom(imageIndex)}
             width={slide}
             height={slide}
-            borderRadius={24}
+            borderRadius={radii.xs}
             overflow="hidden"
             backgroundColor="$soft"
           >
@@ -107,11 +108,15 @@ export function BrandPill({
   brandId,
   brandName,
   onOpenBrand,
+  outlined = false,
 }: Readonly<{
-  brandId: string | null;
+  brandId?: string | null;
   brandName: string;
   onOpenBrand: (brandId: string) => void;
+  /** Edged, for a ground of the pill's own colour. */
+  outlined?: boolean;
 }>) {
+  const { t } = useTranslation();
   return (
     <XStack
       testID="product-detail-brand"
@@ -122,13 +127,15 @@ export function BrandPill({
       alignSelf="flex-start"
       alignItems="center"
       height={36}
-      paddingHorizontal={14}
+      paddingHorizontal={12}
       borderRadius={999}
       backgroundColor="$surface"
+      borderWidth={outlined ? 1 : 0}
+      borderColor="$borderColor"
       pressStyle={brandId ? PRESS_STYLE.control : undefined}
     >
       <Text fontSize={13} fontWeight="600" color="$color">
-        by {brandName}
+        {t('mweb.productDetailPage.byBrand', { vars: { brand: brandName } })}
       </Text>
     </XStack>
   );
@@ -152,7 +159,7 @@ export function ProductInfoCard({
               key={spec.label}
               justifyContent="space-between"
               gap={16}
-              paddingVertical={10}
+              paddingVertical={8}
               borderTopWidth={1}
               borderColor="$borderColor"
             >

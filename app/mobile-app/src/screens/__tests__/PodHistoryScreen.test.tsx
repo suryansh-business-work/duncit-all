@@ -8,6 +8,9 @@ jest.mock('@/hooks/usePodHistory', () => ({
   usePodHistory: jest.fn(),
   usePodHistoryCategories: jest.fn(() => []),
 }));
+jest.mock('@/hooks/useBookingFacts', () => ({
+  useBookingFacts: () => ({ ticket: null, payment: null }),
+}));
 const mockNavigate = jest.fn();
 // The focus callback runs once on mount (as on a real first focus) and is kept
 // so a test can bring the screen back to the front.
@@ -28,6 +31,7 @@ const item = (id: string, superId: string, categoryId: string) =>
   ({
     id,
     pod_id: `p-${id}`,
+    status: 'JOINED',
     joined_at: '2026-06-01T10:00:00Z',
     pod: {
       pod_title: `Pod ${id}`,
@@ -153,6 +157,39 @@ describe('PodHistoryScreen', () => {
     fireEvent.press(screen.getByTestId('pod-history-filter-button'));
     fireEvent.press(screen.getByTestId('ph-super-s2')); // no pods under "For Your Pet"
     expect(screen.getByTestId('pod-history-no-match')).toBeOnTheScreen();
+  });
+
+  it('counts each tab and shows only its bookings', () => {
+    mockedUsePodHistory.mockReturnValue({
+      uniqueItems: [
+        item('1', 's1', 'c1'),
+        { ...(item('2', 's2', 'c2') as object), status: 'BACKED_OUT' },
+      ],
+      isLoading: false,
+    });
+    renderWithProviders(<PodHistoryScreen />);
+    expect(screen.getByTestId('pod-history-tab-all').props['aria-label']).toBe('All 2');
+    expect(screen.getByTestId('pod-history-tab-upcoming').props['aria-label']).toBe('Upcoming 0');
+
+    fireEvent.press(screen.getByTestId('pod-history-tab-backed_out'));
+    expect(screen.getByText('Pod 2')).toBeOnTheScreen();
+    expect(screen.queryByText('Pod 1')).toBeNull();
+
+    fireEvent.press(screen.getByTestId('pod-history-tab-upcoming'));
+    expect(screen.getByTestId('pod-history-no-match')).toBeOnTheScreen();
+  });
+
+  it('opens a booking from the list of another sort', () => {
+    mockedUsePodHistory.mockReturnValue({
+      uniqueItems: [item('1', 's1', 'c1'), item('2', 's2', 'c2')],
+      isLoading: false,
+    });
+    renderWithProviders(<PodHistoryScreen />);
+    fireEvent.press(screen.getByTestId('pod-history-sort-button'));
+    fireEvent.press(screen.getByTestId('ph-sort-DATE_ASC'));
+    expect(screen.queryByText('June 2026')).toBeNull();
+    fireEvent.press(screen.getByTestId('pod-history-card-1'));
+    expect(mockNavigate).toHaveBeenCalledWith('PodHistoryDetails', { membershipId: '1' });
   });
 
   it('sorts via the sort sheet', () => {

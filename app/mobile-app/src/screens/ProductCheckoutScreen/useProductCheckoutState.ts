@@ -6,9 +6,9 @@ import { usePaymentFailure } from '@/components/payment-failure';
 import { buildBreakup, round2 } from '@/utils/checkout-math';
 import type { CouponPreview } from '@/hooks/checkoutRequests';
 import type { RazorpayOrder } from '@/hooks/useCheckout';
-import { useCoinRedemption } from '@/hooks/useCoinRedemption';
-import { coinCheckoutSummary } from '@duncit/utils';
-import { useCoinBalance } from '@/hooks/useCoins';
+import { canOrderAll, settleBill } from '@duncit/utils';
+import { useShopOrdering } from '@/hooks/useShopOrdering';
+import { useProductCheckoutGst } from '@/hooks/useCheckoutGst';
 import { useProductCheckout, type ProductPayment } from '@/hooks/useProductCheckout';
 import { useProductShippingQuote } from '@/hooks/useProductShippingQuote';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -19,7 +19,7 @@ import type { RootStackParamList } from '@/navigation/types';
 import { addressToForm, type CheckoutAddress } from './addressToForm';
 
 /** Everything the product checkout reads: the cart, the checkout data, the
- * delivery quote, coupon/coin state and the payment in flight. */
+ * delivery quote, coupon state and the payment in flight. */
 export function useProductCheckoutState() {
   const { t } = useTranslation();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
@@ -60,7 +60,16 @@ export function useProductCheckoutState() {
 
   const shippingTotal = quote?.total ?? 0;
   const amount = subtotal + shippingTotal;
-  const breakup = buildBreakup(amount, finance);
+  const appliedCode = coupon?.ok ? (coupon.code ?? null) : null;
+  const serverGst = useProductCheckoutGst(
+    items,
+    deliveryStatus === 'READY' ? shippingTotal : null,
+    appliedCode,
+  );
+  const base = buildBreakup(amount, finance);
+  // With shop or delivery rates on, the GST row reads as the invoice will.
+  const breakup =
+    base && serverGst ? { ...base, gst: serverGst.gst_amount, gstPct: serverGst.gst_pct } : base;
   // What an agent needs if a payment times out and a ticket has to be opened.
   const paymentFailure = usePaymentFailure(() => ({
     description: `Products (${items.length} line${items.length === 1 ? '' : 's'})`,
@@ -69,27 +78,21 @@ export function useProductCheckoutState() {
   }));
   const razorpayEnabled = !!finance?.razorpay_enabled;
   const dummyMode = !razorpayEnabled && (finance?.dummy_mode ?? true);
-  const appliedCode = coupon?.ok ? (coupon.code ?? null) : null;
   // The server discounts the PRODUCT SUBTOTAL only, then adds shipping — mirror
-  // that here so the "You pay" amount always equals the charged amount. Coins
-  // then redeem against that bill.
+  // that here so the "You pay" amount always equals the charged amount.
   const discountedPay = coupon?.ok ? round2(coupon.final_total + shippingTotal) : null;
-  const coins = useCoinRedemption(discountedPay ?? breakup?.total ?? amount);
-  // A shop order earns at its OWN rate — a physical product carries a cost of
-  // goods a pod seat does not, so the two rates are configured separately.
-  const { balance: coinBalance } = useCoinBalance();
-  const coinSummary = coinCheckoutSummary({
-    balance: coins.balance,
-    applied: coins.applied,
-    payable: coins.effectiveTotal,
-    earnPct: coinBalance?.shop_earn_pct ?? 0,
-  });
+  // No Duncit Coins on the shop: the bill is only rounded up to the rupee.
+  const { payable, roundOff } = settleBill(discountedPay ?? breakup?.total ?? amount, 0);
+  const ordering = useShopOrdering();
+  const orderable = canOrderAll(
+    ordering,
+    lines.map((line) => line.product_id),
+  );
   const payContext = {
     items,
     couponCode: appliedCode,
     pickedContact: toPickedContact(pickedAddress),
-    redeemCoins: coins.applied,
-    expectedTotal: coins.effectiveTotal,
+    expectedTotal: payable,
   };
 
   return {
@@ -129,8 +132,9 @@ export function useProductCheckoutState() {
     paymentFailure,
     razorpayEnabled,
     dummyMode,
-    coins,
-    coinSummary,
+    payable,
+    roundOff,
+    orderable,
     payContext,
   };
 }

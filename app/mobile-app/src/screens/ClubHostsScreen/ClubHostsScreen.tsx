@@ -1,15 +1,14 @@
-import { Fragment, useState } from 'react';
+import { useState } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
-import { Field } from '@/components/Field';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { LoadErrorNotice } from '@/components/club-admin/LoadErrorNotice';
 import { LoadMoreButton } from '@/components/club-admin/LoadMoreButton';
-import { RowDivider } from '@/components/club-admin/NavRow';
 import { ClubHostRow } from '@/components/club-admin/hosts/ClubHostRow';
 import { InactiveHostsNotice } from '@/components/club-admin/hosts/InactiveHostsNotice';
 import { SearchPill } from '@/components/pod-list/SearchPill';
@@ -18,6 +17,7 @@ import { useDateFormat } from '@/hooks/useDateFormat';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
+import { RiseItem } from '@/animations/RiseItem';
 
 /**
  * Club Admin › Your Clubs › Hosts — everyone who hosts this club's pods, how
@@ -42,7 +42,7 @@ export function ClubHostsScreen() {
   return (
     <StackScreen title={t('clubAdmin.hosts.hostsAction')} testID="club-hosts-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={20} padding={16} paddingBottom={48}>
+        <YStack gap={20} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           <YStack gap={4}>
             <Text fontSize={12} fontWeight="600" color="$muted">
               {t('clubAdmin.hosts.eyebrow')}
@@ -68,17 +68,15 @@ export function ClubHostsScreen() {
           {summary ? <InactiveHostsNotice summary={summary} /> : null}
           {/* Server-side, like the console's table: paged twenty at a time, so
               filtering only what is on screen would miss hosts. */}
-          <Field label={searchLabel} testID="club-hosts-search">
-            <XStack>
-              <SearchPill
-                testID="field-club-hosts-search"
-                ariaLabel={searchLabel}
-                placeholder=""
-                value={query}
-                onChangeText={setQuery}
-              />
-            </XStack>
-          </Field>
+          <XStack>
+            <SearchPill
+              testID="field-club-hosts-search"
+              ariaLabel={searchLabel}
+              placeholder={searchLabel}
+              value={query}
+              onChangeText={setQuery}
+            />
+          </XStack>
           {hosts.isLoading ? (
             <Spinner
               role="progressbar"
@@ -95,23 +93,24 @@ export function ClubHostsScreen() {
               {t('clubAdmin.hosts.noHosts')}
             </Text>
           ) : null}
-          {hosts.rows.length > 0 ? (
-            <SurfaceCard padding={0} overflow="hidden">
-              {hosts.rows.map((host, index) => (
-                <Fragment key={host.user_id}>
-                  {index > 0 ? <RowDivider /> : null}
-                  <ClubHostRow
-                    host={host}
-                    lastPod={host.last_pod_at ? formatDate(host.last_pod_at) : ''}
-                    testID={`club-host-${host.user_id}`}
-                    onOpen={() =>
-                      navigation.navigate('ClubHostDetail', { clubId, userId: host.user_id })
-                    }
-                  />
-                </Fragment>
-              ))}
-            </SurfaceCard>
-          ) : null}
+          {hosts.rows.map((host, index) => (
+            <RiseItem key={host.user_id} index={index}>
+              <SurfaceCard
+                testID={`club-host-${host.user_id}-card`}
+                padding={0}
+                borderColor={host.is_inactive ? '$warning' : '$cardBorder'}
+              >
+                <ClubHostRow
+                  host={host}
+                  lastPod={host.last_pod_at ? formatDate(host.last_pod_at) : ''}
+                  testID={`club-host-${host.user_id}`}
+                  onOpen={() =>
+                    navigation.navigate('ClubHostDetail', { clubId, userId: host.user_id })
+                  }
+                />
+              </SurfaceCard>
+            </RiseItem>
+          ))}
           {hosts.hasMore ? (
             <LoadMoreButton
               testID="club-hosts-more"

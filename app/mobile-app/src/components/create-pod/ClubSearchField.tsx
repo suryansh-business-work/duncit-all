@@ -55,7 +55,7 @@ export function ClubSearchField({
   const hint = locked ? t('mweb.createPod.clubPickLocalityFirst') : countHint;
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <FieldLabel
         label={t('mweb.createPod.clubLabel')}
         required={required}

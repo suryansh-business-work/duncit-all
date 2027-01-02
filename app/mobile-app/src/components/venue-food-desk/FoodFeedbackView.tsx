@@ -1,5 +1,6 @@
 import { Text, XStack, YStack } from 'tamagui';
 
+import { radii } from '@duncit/auth-tokens';
 import { AppImage } from '@/components/AppImage';
 import { Stars } from '@/components/details/ProductReviews/Stars';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -20,7 +21,7 @@ interface Props {
 export function FoodFeedbackView({ feedback, testID }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <YStack gap={6} testID={testID}>
+    <YStack gap={8} testID={testID}>
       <Stars
         value={feedback.rating}
         size={16}
@@ -37,7 +38,7 @@ export function FoodFeedbackView({ feedback, testID }: Readonly<Props>) {
             <AppImage
               key={url}
               source={{ uri: url }}
-              style={{ width: THUMB, height: THUMB, borderRadius: 8 }}
+              style={{ width: THUMB, height: THUMB, borderRadius: radii.xs }}
               accessibilityLabel={t('venueFoodOwner.orders.feedbackPhoto', {
                 vars: { n: index + 1 },
               })}

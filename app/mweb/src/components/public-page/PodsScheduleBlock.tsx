@@ -54,7 +54,7 @@ export default function PodsScheduleBlock({ title, testId, pods, loading, empty,
   const showRequest = !loading && nothingUpcoming(pods);
 
   return (
-    <Stack spacing={1.25} data-testid={testId}>
+    <Stack spacing={1} data-testid={testId}>
       <SectionHeader testId={`${testId}-header`} title={title} />
       {body}
       {showRequest && whenNothingUpcoming}

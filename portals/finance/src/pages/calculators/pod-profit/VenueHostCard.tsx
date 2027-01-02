@@ -2,6 +2,7 @@ import { Card, CardContent, InputAdornment, Stack, TextField, Typography } from 
 import CurrencyRupeeIcon from '@mui/icons-material/CurrencyRupee';
 import StorefrontIcon from '@mui/icons-material/Storefront';
 import PercentSlider from './PercentSlider';
+import OwnVenueRateButton from './OwnVenueRateButton';
 import type { PodProfitInputs } from './types';
 import { useTranslation } from '@duncit/app-settings';
 
@@ -55,6 +56,12 @@ export default function VenueHostCard({ inputs, onChange }: Readonly<Props>) {
             onChange={(value) => onChange('host_commission_percent', value)}
             max={50}
             hint="Default deduction Duncit takes from the host's amount."
+          />
+          <OwnVenueRateButton
+            onApply={(pct) => {
+              onChange('host_commission_percent', pct);
+              onChange('venue_amount', 0);
+            }}
           />
           <PercentSlider
             label={t('finance.calculators.clubAdminCutDuncitIncome')}

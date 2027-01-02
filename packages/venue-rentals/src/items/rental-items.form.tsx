@@ -49,7 +49,7 @@ export default function RentalItemsForm({ venue, config, upload, idPrefix, onSav
 
   return (
     <form noValidate onSubmit={handleSubmit(submit)} data-testid={`${idPrefix}-form`}>
-      <Stack spacing={2.5}>
+      <Stack spacing={2}>
         <Typography variant="body2" color="text.secondary">
           {t('venueRentals.items.subtitle')}
         </Typography>

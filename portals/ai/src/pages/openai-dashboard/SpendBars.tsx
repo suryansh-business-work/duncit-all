@@ -31,7 +31,7 @@ export default function SpendBars({ rows, emptyText }: Readonly<{ rows: readonly
   }
 
   return (
-    <Stack spacing={1.25}>
+    <Stack spacing={1.5}>
       {rows.map((row) => (
         <Box key={row.id}>
           <Stack
@@ -39,7 +39,7 @@ export default function SpendBars({ rows, emptyText }: Readonly<{ rows: readonly
             spacing={1}
             sx={{
               justifyContent: "space-between",
-              mb: 0.25
+              mb: 0.5
             }}>
             <Typography variant="caption" noWrap title={row.label} sx={{ maxWidth: '60%' }}>
               {row.label}

@@ -30,7 +30,7 @@ export default memo(function ContactRow({ row, onToggleFollow, onOpen }: Readonl
   const rowLabel = row.is_nearby ? `${openLabel}, ${t('mweb.contacts.nearbyBadge')}` : openLabel;
 
   return (
-    <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', px: 2, py: 1.25 }}>
+    <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', px: 2, py: 1.5 }}>
       {/* Avatar and name are one control: the avatar used to be a second,
           mouse-only way to the same profile (2.1.1). */}
       <Box
@@ -55,7 +55,7 @@ export default memo(function ContactRow({ row, onToggleFollow, onOpen }: Readonl
           {name[0]?.toUpperCase()}
         </Avatar>
         <Box sx={{ minWidth: 0, flex: 1 }}>
-          <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', minWidth: 0 }}>
+          <Stack direction="row" spacing={1} sx={{ alignItems: 'center', minWidth: 0 }}>
             <Typography noWrap sx={{ fontSize: 15, fontWeight: 600 }}>
               {name}
             </Typography>

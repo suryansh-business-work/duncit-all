@@ -19,7 +19,7 @@
  */
 import { MockedProvider } from '@apollo/client/testing/react';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
-import { fireEvent, render } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -114,6 +114,8 @@ describe('SearchClubCard', () => {
     const { container } = card();
 
     expect(container.textContent).toContain('Sunday Badminton');
+    // Each pod in the rail is one depth entry.
+    expect(container.querySelectorAll('[data-depth]')).toHaveLength(1);
   });
 
   it('renders a club with nothing coming up', () => {
@@ -212,6 +214,17 @@ describe('SearchResults', () => {
       ),
     };
   };
+
+  it('opens the category filter and the sort options from the pills', () => {
+    results();
+
+    fireEvent.click(screen.getByTestId('search-results-filter'));
+    expect(screen.getByTestId('search-filter-sheet')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('search-filter-sheet-close'));
+
+    fireEvent.click(screen.getByTestId('search-results-sort'));
+    expect(screen.getByTestId('search-sort-menu')).toBeTruthy();
+  });
 
   it('keeps clubs with something on apart from clubs with nothing on', () => {
     const { container } = results();

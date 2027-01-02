@@ -1,6 +1,7 @@
 import { useWatch } from 'react-hook-form';
-import { Text, XStack, YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 
+import { radii } from '@duncit/auth-tokens';
 import { AppImage } from '@/components/AppImage';
 import { DuncitButton } from '@/components/DuncitButton';
 import { FieldLabel } from '@/components/Field';
@@ -49,7 +50,7 @@ function MediaSlot({ slot, form, locked }: Readonly<SlotProps>) {
       <FieldLabel label={label} required={slot.id === 'logo'} testID={testID} />
       {url ? (
         <YStack
-          borderRadius={16}
+          borderRadius={radii.xs}
           overflow="hidden"
           backgroundColor="$soft"
           width={slot.id === 'logo' ? 120 : '100%'}
@@ -64,14 +65,25 @@ function MediaSlot({ slot, form, locked }: Readonly<SlotProps>) {
         </YStack>
       ) : null}
       {locked ? null : (
-        <XStack gap={8}>
+        <YStack
+          gap={8}
+          {...(url
+            ? null
+            : {
+                padding: 24,
+                borderWidth: 1,
+                borderStyle: 'dashed',
+                borderColor: '$primary',
+                borderRadius: radii.xs,
+              })}
+        >
           <DuncitButton
             testID={`${testID}-pick`}
             label={pickLabel}
             accessibilityLabel={`${pickLabel}, ${label}`}
-            variant="outline"
+            variant={url ? 'soft' : 'outline'}
             tone="neutral"
-            size="sm"
+            fullWidth
             loading={upload.uploading}
             onPress={() => fireAndForget(upload.pick(1, ['images']))}
           />
@@ -86,7 +98,7 @@ function MediaSlot({ slot, form, locked }: Readonly<SlotProps>) {
               onPress={() => save('')}
             />
           ) : null}
-        </XStack>
+        </YStack>
       )}
       <FieldError message={upload.error} testID={`${testID}-error`} />
       <MediaCropDialog

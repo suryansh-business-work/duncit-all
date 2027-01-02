@@ -18,7 +18,7 @@ export const compactButtonSx = {
  * sized like the native bar's CTA. */
 export const ctaButtonSx = {
   minHeight: 48,
-  px: 3.5,
+  px: 2,
   fontSize: 15,
   fontWeight: 600,
   whiteSpace: 'nowrap',

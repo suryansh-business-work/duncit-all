@@ -25,7 +25,7 @@ export default function SurveyPageHeader({ surveyId, survey, current }: Readonly
         <DuncitButton component={RouterLink} to="/surveys/external" startIcon={<ArrowBackIcon />} size="small">
           {t('externalSurveys.builder.back')}
         </DuncitButton>
-        <Box sx={{ flex: 1, minWidth: 200 }}>
+        <Box sx={{ flex: { xs: '1 1 100%', sm: 1 }, minWidth: 200 }}>
           <Typography variant="h5" component="h1" sx={{ fontWeight: 700 }}>
             {survey ? survey.title : <Skeleton width={240} />}
           </Typography>

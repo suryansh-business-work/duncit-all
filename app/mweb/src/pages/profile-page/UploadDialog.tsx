@@ -12,6 +12,7 @@ import {
 } from '@mui/material';
 import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternate';
 import CloseIcon from '@mui/icons-material/Close';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import MediaPickerDialog from '../../components/MediaPickerDialog';
 import { CREATE_POST } from './queries';
@@ -105,7 +106,7 @@ export default function UploadDialog({ open, onClose, onSuccess, onError }: Read
                 maxHeight: 420,
                 objectFit: 'contain',
                 bgcolor: 'common.black',
-                borderRadius: '18px',
+                borderRadius: `${radii.xs}px`,
               }}
             />
             <TextField

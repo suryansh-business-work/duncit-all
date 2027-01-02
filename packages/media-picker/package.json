@@ -31,6 +31,7 @@
   "dependencies": {
     "@duncit/ai-monitoring": "workspace:*",
     "@duncit/app-settings": "workspace:*",
+    "@duncit/auth-tokens": "workspace:*",
     "@duncit/buttons": "workspace:*",
     "@duncit/i18n": "workspace:*",
     "@duncit/tabs": "workspace:*",

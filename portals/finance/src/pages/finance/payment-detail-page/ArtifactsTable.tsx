@@ -44,7 +44,7 @@ const artifactSearchText = (artifact: PaymentArtifact) =>
 const renderStatus = (artifact: PaymentArtifact, t: Translator['t']) => {
   const { labelKey, color, Icon } = ARTIFACT_STATES[artifactState(artifact)];
   return (
-    <Stack direction="row" spacing={0.75} component="span" sx={{
+    <Stack direction="row" spacing={1} component="span" sx={{
       alignItems: "center"
     }}>
       <Icon fontSize="small" sx={{ color }} />

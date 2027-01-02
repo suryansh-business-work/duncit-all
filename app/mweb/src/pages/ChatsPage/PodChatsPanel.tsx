@@ -1,7 +1,9 @@
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { useMemo, useState } from 'react';
-import { Alert, Chip, CircularProgress, Stack } from '@mui/material';
+import { Alert, Box, Chip, CircularProgress, Stack } from '@mui/material';
+import ForumIcon from '@mui/icons-material/ForumRounded';
+import EmptyState from '../../components/EmptyState';
 import { isPodActive } from '../../utils/podStatus';
 import { useTranslation } from '../../i18n/useTranslation';
 import ChatRoomList from './ChatRoomList';
@@ -30,6 +32,10 @@ const MY_CHAT_ROOMS = gql`
       club_id
       super_category_id
       unread_count
+      last_message_at
+      last_message_preview
+      last_message_type
+      last_message_sender
     }
     superCategories: categories(filter: { level: SUPER }) {
       id
@@ -82,7 +88,7 @@ export default function PodChatsPanel({ superCategorySlug }: Readonly<{ superCat
   if (error) return <Alert severity="error" data-testid="chats-error">{error.message}</Alert>;
 
   return (
-    <Stack spacing={2}>
+    <Stack spacing={1.5}>
       <ChatSearchField
         testId="chats-search"
         placeholder={t('mweb.chatsPage.searchChatsByPodName')}
@@ -101,14 +107,16 @@ export default function PodChatsPanel({ superCategorySlug }: Readonly<{ superCat
               color={selected ? 'primary' : 'default'}
               onClick={() => setFilter(value)}
               aria-pressed={selected}
-              sx={{ height: 36, px: 0.75, flexShrink: 0, ...(selected ? {} : { bgcolor: 'background.paper' }) }}
+              sx={{ height: 36, px: 1, flexShrink: 0, ...(selected ? {} : { bgcolor: 'background.paper' }) }}
             />
           );
         })}
       </Stack>
       {filter === 'ALL' && rooms.length > 0 && <ActivePodsStrip rooms={rooms} />}
       {visibleRooms.length === 0 ? (
-        <Alert severity="info" role="status" data-testid="chats-empty">{emptyMessage}</Alert>
+        <Box role="status">
+          <EmptyState testId="chats-empty" icon={<ForumIcon />} title={emptyMessage} />
+        </Box>
       ) : (
         <ChatRoomList rooms={visibleRooms} />
       )}

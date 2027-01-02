@@ -9,9 +9,9 @@ web-build/
 coverage/
 coverage-measure/
 
-# Native build artefacts
-android/
-ios/
+# Native build artefacts (the prebuild output at the root; local modules keep their own android/ sources)
+/android/
+/ios/
 *.apk
 *.aab
 *.ipa

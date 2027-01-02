@@ -77,7 +77,7 @@ export function CompanionOtpPanel({ index, entry, state, otp, onVerified }: Read
   const hint = hintFor(state, t);
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <Text fontSize={11.5} color="$muted">
         {hint}
       </Text>

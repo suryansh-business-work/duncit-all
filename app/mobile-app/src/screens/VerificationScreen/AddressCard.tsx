@@ -10,13 +10,14 @@ import {
 } from '@duncit/verification';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 
+import { spacing } from '@duncit/auth-tokens';
 import { FormTextField } from '@/components/FormTextField';
 import type { AddressInput, Verification } from '@/hooks/useVerifications';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
-import { VerificationCard } from './VerificationCard';
+import { CardAction, VerificationCard } from './VerificationCard';
 
 interface Props {
   item: Verification;
@@ -26,13 +27,13 @@ interface Props {
 
 /** Address verification — structured manual form (State / City / Pincode / line)
  * instead of a document upload. Approved and under-review rows are read-only.
- * The submit is the outlined green pill mWeb's MUI card draws (rule 27).
+ * The submit is the full-width filled pill mWeb's MUI card draws (rule 27).
  *
  * The schema, the prefill and the input builder come from @duncit/verification,
  * so this form and mWeb's MUI card accept exactly the same addresses. */
 export function AddressCard({ item, busy, onSubmit }: Readonly<Props>) {
   const { t } = useTranslation();
-  const { primary } = useThemeColors();
+  const { onPrimary } = useThemeColors();
   const schema = useMemo(() => makeAddressSchema(t), [t]);
   const { control, handleSubmit } = useForm<AddressValues, any, AddressValues>({
     resolver: formResolver<AddressValues>(schema),
@@ -91,30 +92,33 @@ export function AddressCard({ item, busy, onSubmit }: Readonly<Props>) {
             label={t('verification.country')}
             placeholder={t('verification.countryPlaceholder')}
           />
-          <XStack
-            testID="verification-submit-address"
-            tabIndex={0}
-            role="button"
-            aria-label={t('verification.submitAddress')}
-            aria-disabled={busy}
-            onPress={busy ? undefined : submit}
-            alignSelf="flex-start"
-            alignItems="center"
-            justifyContent="center"
-            gap={8}
-            height={44}
-            paddingHorizontal={18}
-            borderRadius={999}
-            borderWidth={1}
-            borderColor="$primary"
-            opacity={busy ? 0.6 : 1}
-            pressStyle={PRESS_STYLE.control}
-          >
-            {busy ? <Spinner testID="address-busy" size="small" color={primary} /> : null}
-            <Text fontSize={14} fontWeight="600" color="$accent">
-              {submitLabel}
-            </Text>
-          </XStack>
+          <CardAction testID="verification-address-bar">
+            <XStack
+              testID="verification-submit-address"
+              tabIndex={0}
+              role="button"
+              aria-label={t('verification.submitAddress')}
+              aria-disabled={busy}
+              onPress={busy ? undefined : submit}
+              alignSelf="stretch"
+              alignItems="center"
+              justifyContent="center"
+              gap={8}
+              height={44}
+              paddingHorizontal={spacing.lg}
+              borderRadius={999}
+              borderWidth={1}
+              borderColor="$primary"
+              backgroundColor="$primary"
+              opacity={busy ? 0.6 : 1}
+              pressStyle={PRESS_STYLE.control}
+            >
+              {busy ? <Spinner testID="address-busy" size="small" color={onPrimary} /> : null}
+              <Text fontSize={14} fontWeight="600" color="$onPrimary">
+                {submitLabel}
+              </Text>
+            </XStack>
+          </CardAction>
         </YStack>
       )}
     </VerificationCard>

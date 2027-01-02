@@ -44,6 +44,7 @@ export function useSaveVideo({ video, onSaved }: Readonly<Options>) {
     async (values: VideoFormOutput, captions: CaptionsDraft | null): Promise<boolean> => {
       setSaving(true);
       setError(null);
+      let saved = false;
       try {
         const input = toVideoInput(values);
         let id = video?.id;
@@ -57,14 +58,14 @@ export function useSaveVideo({ video, onSaved }: Readonly<Options>) {
         const captionsKept = captions ? await saveCaptions(id, values.language, captions) : true;
         if (captionsKept) notifySuccess(t(video ? 'learning.uploads.updated' : 'learning.uploads.created'));
         onSaved?.();
-        return true;
+        saved = true;
       } catch (cause) {
         LEARNING_PORTAL_LOGGER.warn(UPLOADS_LOG_PAGE, 'videoSave', { message: messageOf(cause) });
         setError(saveErrorMessage(cause, t('learning.uploads.saveFailed')));
-        return false;
       } finally {
         setSaving(false);
       }
+      return saved;
     },
     [client, onSaved, saveCaptions, t, video],
   );

@@ -41,7 +41,7 @@ export default function PodListCard({
         }}>
           {subtitle}
         </Typography>
-        <Stack spacing={1.25} sx={{ mt: 2 }}>
+        <Stack spacing={1} sx={{ mt: 2 }}>
           {pods.length === 0 && (
             <Typography variant="body2" sx={{
               color: "text.secondary"

@@ -20,7 +20,7 @@ export function TutorialInsightsSheet({
       subtitle={item?.title}
       closeLabel={t('mweb.tutorials.menuClose')}
     >
-      <XStack flexWrap="wrap" gap={10}>
+      <XStack flexWrap="wrap" gap={8}>
         {(item ? tutorialInsightFigures(item) : []).map((figure) => (
           <YStack
             key={figure.key}

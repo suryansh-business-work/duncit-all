@@ -4,6 +4,7 @@ import { Text, YStack } from 'tamagui';
 import type { ActiveAd } from '@/hooks/useActiveAds';
 import { useTranslation } from '@/hooks/useTranslation';
 import { fireAndForget } from '@/utils/fire-and-forget';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { MediaScrim } from '@/components/MediaScrim';
 import { StoryRing } from '@/components/status/StatusTile';
@@ -118,7 +119,7 @@ export function AdCard({
       tabIndex={onPress ? 0 : undefined}
       onPress={onPress}
       height={variant === 'card' ? CARD_HEIGHT : BANNER_HEIGHT}
-      borderRadius={24}
+      borderRadius={radii.xs}
       overflow="hidden"
       backgroundColor="$soft"
       pressStyle={onPress ? PRESS_STYLE.surface : undefined}
@@ -127,7 +128,7 @@ export function AdCard({
       <YStack position="absolute" top={10} left={10}>
         <SponsoredBadge testID={`${id}-sponsored`} />
       </YStack>
-      <YStack position="absolute" left={0} right={0} bottom={0} zIndex={1} padding={10}>
+      <YStack position="absolute" left={0} right={0} bottom={0} zIndex={1} padding={8}>
         <MediaScrim />
         <Text fontSize={13} fontWeight="600" color="white" numberOfLines={1}>
           {ad.ad_title}
@@ -137,7 +138,7 @@ export function AdCard({
   );
   if (variant === 'card') {
     return (
-      <YStack paddingHorizontal={16} paddingBottom={10}>
+      <YStack paddingHorizontal={16} paddingBottom={8}>
         {rect}
       </YStack>
     );

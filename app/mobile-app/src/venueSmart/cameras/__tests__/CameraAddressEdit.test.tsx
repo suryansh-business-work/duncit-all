@@ -1,4 +1,4 @@
-import { act, fireEvent, screen } from '@testing-library/react-native';
+import { act, fireEvent, screen, within } from '@testing-library/react-native';
 import { logs } from '@duncit/logs';
 
 import { ApiError } from '@/utils/errors';
@@ -83,7 +83,9 @@ describe('A camera: change its address', () => {
   it('opens on the saved address and saves the new one, keeping the rest and the sign-in on the phone', async () => {
     serve(TABLE_CAMERA, save);
     await openDialog();
-    expect(screen.getByText(/Its counting line, table zones and past counts stay/)).toBeTruthy();
+    // The row says it before the tap, and the dialog says it again.
+    const dialog = within(screen.getByTestId('venue-smart-camera-address-dialog'));
+    expect(dialog.getByText(/Its counting line, table zones and past counts stay/)).toBeTruthy();
     expect(screen.getByTestId('field-host').props.value).toBe('192.168.1.20');
     expect(screen.getByTestId('field-channel').props.value).toBe('3');
     fireEvent.changeText(screen.getByTestId('field-host'), ' 192.168.1.44 ');

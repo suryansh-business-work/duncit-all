@@ -35,9 +35,9 @@ interface Props {
 const DIRTY = { shouldDirty: true, shouldValidate: true } as const;
 
 /**
- * The booking the host will offer the venue: the guests from the venue's
- * minimum, and a start and an end inside its opening hours (days it is shut, or
- * times already booked, cannot be picked). The window becomes the pod's window.
+ * The booking the host will offer the venue: a start and an end inside its
+ * opening hours (days it is shut, or times already booked, cannot be picked),
+ * then the guests from the venue's minimum. The window becomes the pod's window.
  * How the host pays for it, and what they ask of the venue, follow on the next
  * step (VenueOfferStep). mWeb twin: VenueOfferPicker.
  */
@@ -71,12 +71,14 @@ export function VenueOfferPicker({
   const setWindow = (from: string, to: string | null) => {
     // A slot id an older draft carried no longer applies once a window is picked.
     form.setValue('venue_slot_id', '', { shouldDirty: true });
-    form.setValue('pod_date_time_text', format(new Date(from), fmt.dateTimeInputFormat), DIRTY);
+    // End first: each write validates, and a start checked before its end is
+    // stored keeps a "pick a time" error on a window that is already picked.
     form.setValue(
       'pod_end_date_time_text',
       to ? format(new Date(to), fmt.dateTimeInputFormat) : '',
       DIRTY,
     );
+    form.setValue('pod_date_time_text', format(new Date(from), fmt.dateTimeInputFormat), DIRTY);
   };
   const pick = (tile: BookingTile) =>
     setWindow(tile.start_at, calendar.endsFor(tile.start_at)[0] ?? null);
@@ -89,10 +91,6 @@ export function VenueOfferPicker({
 
   return (
     <YStack gap={16} testID="create-pod-venue-offer">
-      <Text testID="create-pod-offer-intro" fontSize={13} color="$muted">
-        {t('mweb.createPod.offer.intro')}
-      </Text>
-      <BookingGuestFields form={form} spots={spots} minGuests={minGuests} />
       {calendar.failed ? (
         // With no calendar there is no date to pick, so this is what a blocked
         // step's "Show me" has to reach.
@@ -122,6 +120,10 @@ export function VenueOfferPicker({
           onPick={(end) => setWindow(startIso, end)}
         />
       ) : null}
+      <BookingGuestFields form={form} spots={spots} minGuests={minGuests} />
+      <Text testID="create-pod-offer-intro" fontSize={13} color="$muted">
+        {t('mweb.createPod.offer.intro')}
+      </Text>
     </YStack>
   );
 }

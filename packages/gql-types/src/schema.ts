@@ -3610,6 +3610,10 @@ export type AppSettings = {
   venue_offer_min_guests_default: Scalars['Int']['output'];
   /** Hours the other side has to answer a venue booking offer or counter before it expires, when the venue has set no response time of its own (1-720). */
   venue_offer_response_hours_default: Scalars['Int']['output'];
+  /** Minutes between the phone reminders a venue gets while a booking request waits for its answer (15-1440, default 60; 0 sends no reminders). Email and WhatsApp go once, with the request. */
+  venue_request_reminder_minutes: Scalars['Int']['output'];
+  /** Minutes left at which a booking request's notification countdown turns from yellow to red (1-1440, default 60). */
+  venue_request_urgent_minutes: Scalars['Int']['output'];
   /** How many hours before the requested slot a venue still sitting on an unanswered pod slot request is chased. */
   venue_slot_reminder_lead_hours: Scalars['Int']['output'];
 };
@@ -6663,6 +6667,32 @@ export type BrandPickupUsage = {
   products: Array<PickupProductRef>;
 };
 
+/** A brand's own Pod Shop rules. A null field is unset: the product behaves as it did without it. */
+export type BrandPodShopPolicy = {
+  __typename?: 'BrandPodShopPolicy';
+  /** Recorded for Finance. No amount is calculated or moved by it. */
+  commission_returned_on_refund?: Maybe<Scalars['Boolean']['output']>;
+  customer_care_email: Scalars['String']['output'];
+  customer_care_phone: Scalars['String']['output'];
+  /** Flat delivery fee per parcel; null = the courier rate or the product's own charge. */
+  delivery_fee?: Maybe<Scalars['Float']['output']>;
+  /** Goods value per parcel from which delivery is free; null = the product's own threshold. */
+  free_delivery_min?: Maybe<Scalars['Float']['output']>;
+  return_window_days?: Maybe<Scalars['Int']['output']>;
+  /** null = each product's own return window; false = no returns; true = return_window_days for every product. */
+  returns_allowed?: Maybe<Scalars['Boolean']['output']>;
+};
+
+export type BrandPodShopPolicyInput = {
+  commission_returned_on_refund?: InputMaybe<Scalars['Boolean']['input']>;
+  customer_care_email?: InputMaybe<Scalars['String']['input']>;
+  customer_care_phone?: InputMaybe<Scalars['String']['input']>;
+  delivery_fee?: InputMaybe<Scalars['Float']['input']>;
+  free_delivery_min?: InputMaybe<Scalars['Float']['input']>;
+  return_window_days?: InputMaybe<Scalars['Int']['input']>;
+  returns_allowed?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
 export type BrandRazorpayInput = {
   key_id: Scalars['String']['input'];
   /** Omitted or blank keeps the secret already on file. */
@@ -7882,6 +7912,8 @@ export type Category = {
    * @deprecated Use icon (light mode) and icon_dark (dark mode).
    */
   line_icon_url: Scalars['String']['output'];
+  /** True when this category is on the branch of something the caller picked in the sign-up survey. */
+  matches_interests: Scalars['Boolean']['output'];
   /** SUB level only: how many co-hosts one pod may carry (1-5). */
   max_co_hosts: Scalars['Int']['output'];
   media: Array<CategoryMedia>;
@@ -8215,6 +8247,13 @@ export type ChatRoom = {
   id: Scalars['ID']['output'];
   /** Whether the viewer muted this room's notifications. */
   is_muted: Scalars['Boolean']['output'];
+  /** When the newest line the viewer may see was sent; null for an empty room. */
+  last_message_at?: Maybe<Scalars['String']['output']>;
+  /** That line's text; null for a photo or an empty room. */
+  last_message_preview?: Maybe<Scalars['String']['output']>;
+  /** Who wrote it, named now; null for a system line. */
+  last_message_sender?: Maybe<Scalars['String']['output']>;
+  last_message_type?: Maybe<PodMessageType>;
   muted_until?: Maybe<Scalars['String']['output']>;
   no_of_spots?: Maybe<Scalars['Int']['output']>;
   pod_attendees: Array<Scalars['ID']['output']>;
@@ -9931,6 +9970,8 @@ export type Club = {
   matched_venues: Array<Venue>;
   /** How many venues auto-match this club (location + category). */
   matched_venues_count: Scalars['Int']['output'];
+  /** True when the club is on something the caller picked in the sign-up survey. */
+  matches_interests: Scalars['Boolean']['output'];
   /** Deprecated hand-picked venue links; venues now auto-match by location + category. */
   meetup_venues_id: Array<Scalars['String']['output']>;
   perks: Array<Scalars['String']['output']>;
@@ -10209,6 +10250,8 @@ export type ClubChatRoom = {
   is_muted: Scalars['Boolean']['output'];
   last_message_at?: Maybe<Scalars['String']['output']>;
   last_message_preview?: Maybe<Scalars['String']['output']>;
+  /** Who wrote the last line, named now; null for a system line. */
+  last_message_sender?: Maybe<Scalars['String']['output']>;
   last_message_type?: Maybe<PodMessageType>;
   muted_until?: Maybe<Scalars['String']['output']>;
   /** Messages older than this many days are permanently deleted (Clubs > Club Settings). */
@@ -10348,9 +10391,10 @@ export type ClubMediaInput = {
 /**
  * One pod under a club the caller administers — the Club Studio "Your Pods" row.
  *
- * Field-for-field identical to VenuePod, with club_id/club_name where that type
- * carries venue_id/venue_name, so Club Studio and Venue Studio render the same
- * row through ONE component in mWeb and native (rules 27 + 34).
+ * Every VenuePod field, with club_id/club_name where that type carries
+ * venue_id/venue_name, so Club Studio and Venue Studio render the same row
+ * through ONE component in mWeb and native (rules 27 + 34). A club's row also
+ * draws the pod's photo and door count, the two fields at the end.
  *
  * It reuses VenuePodBucket rather than declaring a club-named twin of the same
  * four values: the bucket describes the POD's lifecycle, not who is looking at
@@ -10358,6 +10402,8 @@ export type ClubMediaInput = {
  */
 export type ClubPod = {
   __typename?: 'ClubPod';
+  /** Booked seats against seats scanned in at the door. */
+  attendance: PodAttendanceSummary;
   /** Seats taken — attendees plus the extra seats they bought. */
   attendee_count: Scalars['Int']['output'];
   bucket: VenuePodBucket;
@@ -10378,6 +10424,8 @@ export type ClubPod = {
   pod_attendees: Array<Scalars['ID']['output']>;
   pod_date_time: Scalars['String']['output'];
   pod_end_date_time?: Maybe<Scalars['String']['output']>;
+  /** The pod's first photo, for the row thumbnail. Null when it has none. */
+  pod_image_url?: Maybe<Scalars['String']['output']>;
   pod_slug: Scalars['String']['output'];
   pod_title: Scalars['String']['output'];
   pod_type: PodType;
@@ -11543,6 +11591,24 @@ export type CommissionComponent =
   | 'PLATFORM_FEE'
   /** Duncit's commission on what the venue is paid. */
   | 'VENUE_COMMISSION';
+
+/** How GST on Duncit's commission reaches a seller, for the listing screens. */
+export type CommissionGstTerms = {
+  __typename?: 'CommissionGstTerms';
+  /** False while Duncit issues no GST invoice on its commission. */
+  charged: Scalars['Boolean']['output'];
+  /** True: taken from the payout on top of the commission. False: inside the commission. */
+  on_top: Scalars['Boolean']['output'];
+  rate_pct: Scalars['Float']['output'];
+};
+
+/** A commission invoice PDF, base64 encoded. */
+export type CommissionInvoiceFile = {
+  __typename?: 'CommissionInvoiceFile';
+  content_base64: Scalars['String']['output'];
+  filename: Scalars['String']['output'];
+  mime: Scalars['String']['output'];
+};
 
 export type CommissionOffer = {
   __typename?: 'CommissionOffer';
@@ -13813,6 +13879,20 @@ export type CreateNotificationInput = {
   zone_name?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type CreateOrderItemTicketInput = {
+  /** What is wrong, 10 to 2000 characters. */
+  description: Scalars['String']['input'];
+  issue_type: OrderItemIssueType;
+  /** One of your own pod-shop orders (myProductOrders id). */
+  order_id: Scalars['ID']['input'];
+  /** 1 to 5 https links to photos of the item, already uploaded. */
+  photos: Array<Scalars['String']['input']>;
+  /** The product_id of the order line with the problem. */
+  product_id: Scalars['ID']['input'];
+  /** The variant_id of that line; empty for a product without variants. */
+  variant_id?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type CreatePaymentReleaseInput = {
   amount_requested: Scalars['Float']['input'];
   bill_url?: InputMaybe<Scalars['String']['input']>;
@@ -13850,6 +13930,8 @@ export type CreatePodInput = {
   co_host_user_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
   /** Required when a host makes the pod FREE (pod_type FREE): why it is free, and the host accepts Duncit's free policy. */
   free_justification?: InputMaybe<FreeJustificationInput>;
+  /** An external venue, for a pod at a place Duncit has not onboarded: send no venue_id, slot or offer. The pod waits for Duncit's review. */
+  host_venue?: InputMaybe<HostVenueInput>;
   is_active?: InputMaybe<Scalars['Boolean']['input']>;
   location_id?: InputMaybe<Scalars['ID']['input']>;
   meeting_notes?: InputMaybe<Scalars['String']['input']>;
@@ -16935,6 +17017,23 @@ export type CrmWebsiteScrapeResult = {
   saved: Scalars['Int']['output'];
 };
 
+/** Duncit's yearly self-audit for dark patterns, as the E-Commerce Rules ask for. */
+export type DarkPatternAudit = {
+  __typename?: 'DarkPatternAudit';
+  /** yyyy-MM-dd; blank until an audit is recorded. */
+  audited_on: Scalars['String']['output'];
+  certified_by: Scalars['String']['output'];
+  /** True for a year from the day of the audit. Only then do the apps show the certificate. */
+  current: Scalars['Boolean']['output'];
+};
+
+export type DarkPatternAuditInput = {
+  /** yyyy-MM-dd, not in the future. */
+  audited_on: Scalars['String']['input'];
+  /** Name and designation of the person who signs that the platform is free of dark patterns. */
+  certified_by: Scalars['String']['input'];
+};
+
 /**
  * The signed-in user's saved arrangement of one dashboard. Null from
  * myDashboardLayout when they have never customised it — the client then
@@ -18458,6 +18557,8 @@ export type EcommBrand = {
   submitted_at?: Maybe<Scalars['String']['output']>;
   tagline: Scalars['String']['output'];
   tags: Array<Scalars['String']['output']>;
+  /** The business's 10-character TAN, or empty. */
+  tan: Scalars['String']['output'];
   updated_at?: Maybe<Scalars['String']['output']>;
   upi_id: Scalars['String']['output'];
   website_url: Scalars['String']['output'];
@@ -18498,6 +18599,8 @@ export type EcommBrandInput = {
   registered_business_name?: InputMaybe<Scalars['String']['input']>;
   state?: InputMaybe<Scalars['String']['input']>;
   tagline?: InputMaybe<Scalars['String']['input']>;
+  /** 10-character TAN. Left out: the stored one is kept. */
+  tan?: InputMaybe<Scalars['String']['input']>;
   upi_id?: InputMaybe<Scalars['String']['input']>;
   website_url?: InputMaybe<Scalars['String']['input']>;
 };
@@ -19662,6 +19765,7 @@ export type EnvCategory =
   | 'JAMENDO'
   | 'MCP_SERVER'
   | 'MEETING_WORKER'
+  | 'MOBILE_PUSH'
   | 'MONGODB'
   | 'MSG91'
   | 'OPENAI'
@@ -20028,6 +20132,8 @@ export type EventTicket = {
   pod_mode: Scalars['String']['output'];
   pod_title: Scalars['String']['output'];
   qr_token: Scalars['String']['output'];
+  /** qr_token drawn as a QR picture (PNG data URL), to show at the door from the screen. */
+  qr_token_image: Scalars['String']['output'];
   /** People this ticket admits (its booking's seats). 1 for every legacy ticket. */
   seats: Scalars['Int']['output'];
   status: EventTicketStatus;
@@ -20528,6 +20634,73 @@ export type ExternalSurveyVerifyResult = {
   __typename?: 'ExternalSurveyVerifyResult';
   email?: Maybe<Scalars['String']['output']>;
   verified: Scalars['Boolean']['output'];
+};
+
+/** One external venue in full. */
+export type ExternalVenue = {
+  __typename?: 'ExternalVenue';
+  /** Photos its hosts uploaded. */
+  image_urls: Array<Scalars['String']['output']>;
+  landmark: Scalars['String']['output'];
+  /** Opens the place in Google Maps. */
+  maps_url: Scalars['String']['output'];
+  row: ExternalVenueRow;
+};
+
+/** A pod held at an external venue. */
+export type ExternalVenuePodRow = {
+  __typename?: 'ExternalVenuePodRow';
+  attended_seats: Scalars['Int']['output'];
+  booked_seats: Scalars['Int']['output'];
+  cancelled: Scalars['Boolean']['output'];
+  club_admin_names: Array<Scalars['String']['output']>;
+  club_name: Scalars['String']['output'];
+  host_name: Scalars['String']['output'];
+  /** The pod's document id. */
+  id: Scalars['ID']['output'];
+  pod_code: Scalars['String']['output'];
+  pod_date_time: Scalars['String']['output'];
+  pod_title: Scalars['String']['output'];
+  review_status: HostVenueReviewStatus;
+};
+
+export type ExternalVenuePodTable = {
+  __typename?: 'ExternalVenuePodTable';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<ExternalVenuePodRow>;
+  total: Scalars['Int']['output'];
+};
+
+/** A place hosts have used that Duncit has not onboarded, across all their pods there. */
+export type ExternalVenueRow = {
+  __typename?: 'ExternalVenueRow';
+  /** The address as typed; empty when the host only picked the Google place. */
+  address: Scalars['String']['output'];
+  /** Seats checked in across its pods. */
+  attended_seats: Scalars['Int']['output'];
+  /** Seats booked across its pods. */
+  booked_seats: Scalars['Int']['output'];
+  city_name: Scalars['String']['output'];
+  first_used_at: Scalars['String']['output'];
+  google_place_id?: Maybe<Scalars['String']['output']>;
+  hosts_count: Scalars['Int']['output'];
+  /** Opens this venue in externalVenue; one of its pods' document ids. */
+  id: Scalars['ID']['output'];
+  last_used_at: Scalars['String']['output'];
+  /** Review status of the latest pod sent there. */
+  latest_status: HostVenueReviewStatus;
+  /** The venue's name as the latest host typed it. */
+  name: Scalars['String']['output'];
+  pods_count: Scalars['Int']['output'];
+};
+
+export type ExternalVenueTable = {
+  __typename?: 'ExternalVenueTable';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<ExternalVenueRow>;
+  total: Scalars['Int']['output'];
 };
 
 /** What the AI note suggests. Advice only: the refund rules and Razorpay's live check decide. */
@@ -21052,6 +21225,8 @@ export type FinanceSettings = {
   default_club_admin_pct: Scalars['Float']['output'];
   default_host_commission_pct: Scalars['Float']['output'];
   default_host_share_pct: Scalars['Float']['output'];
+  /** Duncit's commission on a pod at an external venue; null = external venues are not offered. */
+  default_own_venue_commission_pct?: Maybe<Scalars['Float']['output']>;
   default_product_commission_pct: Scalars['Float']['output'];
   default_venue_commission_pct: Scalars['Float']['output'];
   default_venue_share_pct: Scalars['Float']['output'];
@@ -21127,6 +21302,24 @@ export type FollowStatus =
 export type FollowingFeedSource =
   | 'CLUBS'
   | 'PEOPLE';
+
+/**
+ * The venue a food guest is buying from, and the company the order is placed
+ * through. A field nobody has filled in is blank.
+ */
+export type FoodSellerTerms = {
+  __typename?: 'FoodSellerTerms';
+  booked_through: Scalars['String']['output'];
+  booked_through_address: Scalars['String']['output'];
+  support_email: Scalars['String']['output'];
+  support_phone: Scalars['String']['output'];
+  venue_address: Scalars['String']['output'];
+  venue_fssai: Scalars['String']['output'];
+  /** Blank while the venue has given no GST number. */
+  venue_gstin: Scalars['String']['output'];
+  /** Blank, with the other venue fields, when the venue sells no food to the public. */
+  venue_name: Scalars['String']['output'];
+};
 
 /** Finance's default GST on venue food orders, for every venue that does not set its own. */
 export type FoodTaxDefaults = {
@@ -23178,6 +23371,33 @@ export type GrowthTotals = {
   venues: Scalars['Float']['output'];
 };
 
+/** One category's own GST rate. */
+export type GstCategoryRate = {
+  __typename?: 'GstCategoryRate';
+  /** The event category; empty on a shop row, which is matched by HSN. */
+  category_id: Scalars['String']['output'];
+  /** SAC for an event category, HSN for shop goods. */
+  code: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  rate: Scalars['Float']['output'];
+};
+
+export type GstCategoryRateInput = {
+  category_id?: InputMaybe<Scalars['String']['input']>;
+  code?: InputMaybe<Scalars['String']['input']>;
+  label: Scalars['String']['input'];
+  rate: Scalars['Float']['input'];
+};
+
+/** The kinds of payment Finance › GST & tax sets a GST rate for. */
+export type GstPaymentType =
+  | 'DELIVERY_FEE'
+  | 'PLATFORM_COMMISSION'
+  | 'POD_BOOKING'
+  | 'RESTAURANT_ORDER'
+  | 'SHOP_PRODUCT'
+  | 'VENUE_RENT';
+
 /** Whether Duncit is GST-registered. Off: no GST is charged on any bill and invoices are plain invoices. */
 export type GstRegistration = {
   __typename?: 'GstRegistration';
@@ -23199,6 +23419,83 @@ export type GstRegistrationInput = {
   /** Required (15 characters) to turn registration on. Left out: the stored GSTIN is kept. */
   gstin?: InputMaybe<Scalars['String']['input']>;
   registered: Scalars['Boolean']['input'];
+};
+
+/** Duncit's tax identity and GST rates (Finance › GST & tax). */
+export type GstSetup = {
+  __typename?: 'GstSetup';
+  address: Scalars['String']['output'];
+  /** True: GST on Duncit's commission is charged on top of it and taken from the seller's payout too. False: it is inside the commission. */
+  commission_gst_on_top: Scalars['Boolean']['output'];
+  /** The SAC printed on Duncit's commission invoices to sellers; empty until entered, and none is issued until then. */
+  commission_sac: Scalars['String']['output'];
+  event_rates: Array<GstCategoryRate>;
+  gstin: Scalars['String']['output'];
+  legal_name: Scalars['String']['output'];
+  /** Duncit is GST-registered: while it is not, no booking or shop order is charged GST. */
+  registered: Scalars['Boolean']['output'];
+  /** The pod shop is held as view only until Duncit holds a GSTIN and a TAN. */
+  shop_needs_tax_ids: Scalars['Boolean']['output'];
+  /** The pod shop takes orders now. */
+  shop_open: Scalars['Boolean']['output'];
+  shop_rates: Array<GstCategoryRate>;
+  /** When a hotel venue's restaurant is billed at its own rate (specified premises). */
+  specified_premises: GstSpecifiedPremises;
+  tan: Scalars['String']['output'];
+  types: Array<GstTypeRate>;
+  updated_at: Scalars['String']['output'];
+  /** The GST slabs a rate is checked against. */
+  valid_slabs: Array<Scalars['Float']['output']>;
+};
+
+/** Only the fields sent change. A list sent replaces the stored list; a type sent replaces that type. */
+export type GstSetupInput = {
+  address?: InputMaybe<Scalars['String']['input']>;
+  /** Charge the commission's GST on top of it; applies to payouts approved from now on. */
+  commission_gst_on_top?: InputMaybe<Scalars['Boolean']['input']>;
+  /** SAC for Duncit's commission invoices (6 digits starting 99), or empty. */
+  commission_sac?: InputMaybe<Scalars['String']['input']>;
+  event_rates?: InputMaybe<Array<GstCategoryRateInput>>;
+  /** Duncit's 15-character GSTIN, or empty. */
+  gstin?: InputMaybe<Scalars['String']['input']>;
+  legal_name?: InputMaybe<Scalars['String']['input']>;
+  /** true: the pod shop is view only until GSTIN and TAN are on file. */
+  shop_needs_tax_ids?: InputMaybe<Scalars['Boolean']['input']>;
+  shop_rates?: InputMaybe<Array<GstCategoryRateInput>>;
+  specified_premises?: InputMaybe<GstSpecifiedPremisesInput>;
+  /** Duncit's 10-character TAN, or empty. */
+  tan?: InputMaybe<Scalars['String']['input']>;
+  types?: InputMaybe<Array<GstTypeRateInput>>;
+  valid_slabs?: InputMaybe<Array<Scalars['Float']['input']>>;
+};
+
+export type GstSpecifiedPremises = {
+  __typename?: 'GstSpecifiedPremises';
+  /** GST percent on food at specified premises. */
+  restaurant_rate: Scalars['Int']['output'];
+  /** Rupees per room per day; a hotel above it is specified premises. */
+  tariff_threshold: Scalars['Float']['output'];
+};
+
+export type GstSpecifiedPremisesInput = {
+  restaurant_rate: Scalars['Int']['input'];
+  tariff_threshold: Scalars['Float']['input'];
+};
+
+/** One kind of payment's GST rate and its switch. Off: that payment is billed as it was before this setup. */
+export type GstTypeRate = {
+  __typename?: 'GstTypeRate';
+  /** False for a type whose rate is only recorded and not yet added to any bill. */
+  applied: Scalars['Boolean']['output'];
+  enabled: Scalars['Boolean']['output'];
+  rate: Scalars['Float']['output'];
+  type: GstPaymentType;
+};
+
+export type GstTypeRateInput = {
+  enabled: Scalars['Boolean']['input'];
+  rate: Scalars['Float']['input'];
+  type: GstPaymentType;
 };
 
 /** One answer a website guest gave, with the question as it read when they answered. */
@@ -23351,6 +23648,8 @@ export type Host = {
   /** Other ID documents collected (Driving licence, Voter ID, Passport, Electricity bill). */
   id_documents: Array<IdDocument>;
   is_active: Scalars['Boolean']['output'];
+  /** The commission set on this host for pods at an external venue, or null when they follow Finance's default. Admin/onboarding queries only. */
+  own_venue_commission_override?: Maybe<Scalars['Float']['output']>;
   pan_image_url: Scalars['String']['output'];
   pan_number: Scalars['String']['output'];
   pan_required: Scalars['Boolean']['output'];
@@ -23649,6 +23948,8 @@ export type HostPodPendingView = {
   expected_earnings: Scalars['Float']['output'];
   /** The pod itself, in the same public shape as the pod query. */
   pod: Pod;
+  /** The venue's counter, rejection or the auto-cancel on this pod's request, for its hosts. Null while nothing needs them. */
+  request_update?: Maybe<HostVenueRequestUpdate>;
   /** Null for virtual pods and location-only pods (no venue attached). */
   venue?: Maybe<HostPodPendingVenue>;
 };
@@ -23710,6 +24011,8 @@ export type HostResubmitPodInput = {
   available_perks?: InputMaybe<Array<Scalars['String']['input']>>;
   /** Required when a host makes the pod FREE (pod_type FREE): why it is free, and the host accepts Duncit's free policy. */
   free_justification?: InputMaybe<FreeJustificationInput>;
+  /** Send the pod to Duncit's review again at an external venue (corrected details, or a switch to one). */
+  host_venue?: InputMaybe<HostVenueInput>;
   location_id?: InputMaybe<Scalars['ID']['input']>;
   meeting_notes?: InputMaybe<Scalars['String']['input']>;
   meeting_platform?: InputMaybe<Scalars['String']['input']>;
@@ -23850,6 +24153,195 @@ export type HostUpdatePodInput = {
   ticket_discount_enabled?: InputMaybe<Scalars['Boolean']['input']>;
   /** @deprecated The multi-ticket discount was removed. Ignored. */
   ticket_discount_tiers?: InputMaybe<Array<PodTicketDiscountTierInput>>;
+};
+
+/** What Google says about a place right now. Only place_id may be stored. */
+export type HostVenueGooglePlace = {
+  __typename?: 'HostVenueGooglePlace';
+  address: Scalars['String']['output'];
+  business_status?: Maybe<Scalars['String']['output']>;
+  is_business: Scalars['Boolean']['output'];
+  maps_url?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  photos: Array<HostVenuePlacePhoto>;
+  place_id: Scalars['String']['output'];
+};
+
+/** Whether Google knows an external venue. UNAVAILABLE: the check could not run. */
+export type HostVenueGoogleStatus =
+  | 'FOUND'
+  | 'NOT_FOUND'
+  | 'UNAVAILABLE';
+
+/** An external venue the host chose and manages: one Duncit has not onboarded. */
+export type HostVenueInput = {
+  /** Typed address (5 to 300 characters); required without google_place_id. */
+  address?: InputMaybe<Scalars['String']['input']>;
+  /** The Google place the host picked, if any. */
+  google_place_id?: InputMaybe<Scalars['String']['input']>;
+  /** The photos of the venue the host uploaded. */
+  image_urls?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** Nearby landmark, up to 120 characters. */
+  landmark?: InputMaybe<Scalars['String']['input']>;
+  /** The venue's name, in the host's words (2 to 120 characters). */
+  name: Scalars['String']['input'];
+};
+
+/** What Create a Pod needs to offer the venue choice. */
+export type HostVenueOptions = {
+  __typename?: 'HostVenueOptions';
+  /** Duncit's commission percent for this host on a Duncit approved venue. */
+  duncit_venue_commission_pct: Scalars['Float']['output'];
+  /** False: no Google search, the host types the address. */
+  google_search_enabled: Scalars['Boolean']['output'];
+  /** How many venue photos the host may upload. */
+  max_images: Scalars['Int']['output'];
+  /** Duncit's commission percent for this host at an external venue; null when not offered. */
+  own_venue_commission_pct?: Maybe<Scalars['Float']['output']>;
+  /** False while no external-venue commission rate is configured: the choice is not shown. */
+  own_venue_enabled: Scalars['Boolean']['output'];
+};
+
+/** A Google photo, read live. Show the author beside it; never store it. */
+export type HostVenuePlacePhoto = {
+  __typename?: 'HostVenuePlacePhoto';
+  author_name: Scalars['String']['output'];
+  author_url?: Maybe<Scalars['String']['output']>;
+  url: Scalars['String']['output'];
+};
+
+/** One Google suggestion for what the host has typed. Show it with Google Maps attribution. */
+export type HostVenuePlaceSuggestion = {
+  __typename?: 'HostVenuePlaceSuggestion';
+  place_id: Scalars['String']['output'];
+  primary_text: Scalars['String']['output'];
+  secondary_text: Scalars['String']['output'];
+};
+
+/** Why a reviewer rejected an external venue. OTHER needs the reviewer's own words. */
+export type HostVenueRejectReason =
+  | 'NOT_ENOUGH_DETAILS'
+  | 'NOT_FOUND'
+  | 'NO_PHOTOS'
+  | 'OTHER'
+  | 'UNSUITABLE';
+
+/** Why a host's venue request is in front of them again. */
+export type HostVenueRequestKind =
+  /** The venue sent its own terms; the host answers before they run out. */
+  | 'COUNTERED'
+  /** Nobody answered in time, so the request cancelled itself. */
+  | 'EXPIRED'
+  /** The host turned the venue's counter down themselves (only on the slot request page, never in the list). */
+  | 'HOST_REJECTED'
+  /** The venue turned the request down. */
+  | 'REJECTED';
+
+/** The host's own last terms to a venue, to start a new request from. */
+export type HostVenueRequestTerms = {
+  __typename?: 'HostVenueRequestTerms';
+  model: VenueOfferModel;
+  note: Scalars['String']['output'];
+  offerings: Array<Scalars['String']['output']>;
+  pets: Scalars['Boolean']['output'];
+  rate: Scalars['Float']['output'];
+  space_label: Scalars['String']['output'];
+};
+
+/** A venue request waiting on the host, or one that ended without a booking. */
+export type HostVenueRequestUpdate = {
+  __typename?: 'HostVenueRequestUpdate';
+  /** Seconds left to answer a counter before it cancels itself; null once the request has ended. */
+  auto_cancel_in_seconds?: Maybe<Scalars['Int']['output']>;
+  end_at: Scalars['String']['output'];
+  /** When the counter arrived, or the request ended (ISO). */
+  happened_at: Scalars['String']['output'];
+  kind: HostVenueRequestKind;
+  no_of_spots: Scalars['Int']['output'];
+  /** True for a venue the host chose themselves, rejected by Duncit: venue_id is empty. */
+  own_venue: Scalars['Boolean']['output'];
+  pod_id: Scalars['ID']['output'];
+  pod_title: Scalars['String']['output'];
+  pod_type: Scalars['String']['output'];
+  /** The venue's words when it rejected the request. */
+  reason?: Maybe<Scalars['String']['output']>;
+  /** The window that was asked for (ISO). */
+  start_at: Scalars['String']['output'];
+  /** Null on a request made before offers. */
+  terms?: Maybe<HostVenueRequestTerms>;
+  venue_id: Scalars['ID']['output'];
+  venue_name: Scalars['String']['output'];
+};
+
+/** One review request in full. */
+export type HostVenueReview = {
+  __typename?: 'HostVenueReview';
+  ai_checked_at?: Maybe<Scalars['String']['output']>;
+  ai_summary: Scalars['String']['output'];
+  commission_pct: Scalars['Float']['output'];
+  decided_at?: Maybe<Scalars['String']['output']>;
+  decided_by_name: Scalars['String']['output'];
+  google_checked_at?: Maybe<Scalars['String']['output']>;
+  /** Google's current record of the place, read live; null when there is none. */
+  google_place?: Maybe<HostVenueGooglePlace>;
+  google_place_id?: Maybe<Scalars['String']['output']>;
+  image_urls: Array<Scalars['String']['output']>;
+  landmark: Scalars['String']['output'];
+  maps_url: Scalars['String']['output'];
+  /** The reviewer's own words. */
+  note: Scalars['String']['output'];
+  reason_codes: Array<HostVenueRejectReason>;
+  /** What the host reads: the chosen reasons in their language, then the note. */
+  rejection_reason: Scalars['String']['output'];
+  /** Every decision so far, oldest first. */
+  rounds: Array<HostVenueReviewRound>;
+  row: HostVenueReviewRow;
+};
+
+/** One earlier decision on this pod's external venue. */
+export type HostVenueReviewRound = {
+  __typename?: 'HostVenueReviewRound';
+  decided_at: Scalars['String']['output'];
+  decided_by_name: Scalars['String']['output'];
+  note: Scalars['String']['output'];
+  reason_codes: Array<HostVenueRejectReason>;
+  status: HostVenueReviewStatus;
+  venue_address: Scalars['String']['output'];
+  /** What the host had sent that time. */
+  venue_name: Scalars['String']['output'];
+};
+
+/** One row of the Pods console's external venue review queue. */
+export type HostVenueReviewRow = {
+  __typename?: 'HostVenueReviewRow';
+  /** AI's advisory confidence (0 to 100) that the venue exists; null when not scored. */
+  ai_confidence?: Maybe<Scalars['Int']['output']>;
+  city_name: Scalars['String']['output'];
+  google_status?: Maybe<HostVenueGoogleStatus>;
+  host_name: Scalars['String']['output'];
+  /** The pod's document id. */
+  id: Scalars['ID']['output'];
+  pod_code: Scalars['String']['output'];
+  pod_date_time: Scalars['String']['output'];
+  pod_title: Scalars['String']['output'];
+  review_status: HostVenueReviewStatus;
+  submitted_at: Scalars['String']['output'];
+  venue_address: Scalars['String']['output'];
+  venue_name: Scalars['String']['output'];
+};
+
+/** Where Duncit's review of an external venue stands. */
+export type HostVenueReviewStatus =
+  | 'APPROVED'
+  | 'PENDING'
+  | 'REJECTED';
+
+export type HostVenueReviewTable = {
+  __typename?: 'HostVenueReviewTable';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<HostVenueReviewRow>;
+  total: Scalars['Int']['output'];
 };
 
 /** A Duncit account HR can hire into. */
@@ -25666,6 +26158,8 @@ export type InventoryProduct = {
   chargeable_weight_kg: Scalars['Float']['output'];
   color: Scalars['String']['output'];
   commission_pct: Scalars['Float']['output'];
+  /** Where the product was made; blank until stated. */
+  country_of_origin: Scalars['String']['output'];
   created_at: Scalars['String']['output'];
   damaged_count: Scalars['Int']['output'];
   delivery_available: Scalars['Boolean']['output'];
@@ -25682,6 +26176,8 @@ export type InventoryProduct = {
   id: Scalars['ID']['output'];
   image_url: Scalars['String']['output'];
   images: Array<Scalars['String']['output']>;
+  /** The importer's name and address, for a product made outside India. */
+  importer_details: Scalars['String']['output'];
   inventory_count: Scalars['Int']['output'];
   is_active: Scalars['Boolean']['output'];
   is_duncit_delivery_partner: Scalars['Boolean']['output'];
@@ -25713,11 +26209,14 @@ export type InventoryProduct = {
   pod_available: Scalars['Boolean']['output'];
   /** Units currently available across all live pods stocking this product (0 = out of stock in pods). Only meaningful on the Pod Shop list. */
   pod_available_count: Scalars['Int']['output'];
+  pod_shop_terms: PodShopTerms;
   product_name: Scalars['String']['output'];
   product_type: ProductType;
   purchase_price: Scalars['Float']['output'];
   requested_count: Scalars['Int']['output'];
   reserved_count: Scalars['Int']['output'];
+  /** Who pays to send a returned item back, and how much; blank until stated. */
+  return_shipping: Scalars['String']['output'];
   /** Days after delivery a buyer may return this product (0 = not returnable). */
   return_window_days: Scalars['Int']['output'];
   /** Aggregate rating for the Pod Shop catalogue card (average + count + star split). */
@@ -25742,6 +26241,8 @@ export type InventoryProduct = {
   visibility: InventoryVisibility;
   /** L x B x H / 5000 of the packed parcel. */
   volumetric_weight_kg: Scalars['Float']['output'];
+  /** The seller's warranty or guarantee; blank until stated. */
+  warranty_terms: Scalars['String']['output'];
   weight_kg: Scalars['Float']['output'];
   weight_volume: Scalars['String']['output'];
 };
@@ -25754,6 +26255,7 @@ export type InventoryProductInput = {
   brand_name?: InputMaybe<Scalars['String']['input']>;
   breadth_cm?: InputMaybe<Scalars['Float']['input']>;
   category_id?: InputMaybe<Scalars['ID']['input']>;
+  country_of_origin?: InputMaybe<Scalars['String']['input']>;
   damaged_count?: InputMaybe<Scalars['Int']['input']>;
   delivery_available?: InputMaybe<Scalars['Boolean']['input']>;
   delivery_charge?: InputMaybe<Scalars['Float']['input']>;
@@ -25769,6 +26271,7 @@ export type InventoryProductInput = {
   hsn_code?: InputMaybe<Scalars['String']['input']>;
   image_url?: InputMaybe<Scalars['String']['input']>;
   images?: InputMaybe<Array<Scalars['String']['input']>>;
+  importer_details?: InputMaybe<Scalars['String']['input']>;
   inventory_count?: InputMaybe<Scalars['Int']['input']>;
   is_active?: InputMaybe<Scalars['Boolean']['input']>;
   is_fragile?: InputMaybe<Scalars['Boolean']['input']>;
@@ -25789,6 +26292,7 @@ export type InventoryProductInput = {
   product_type?: InputMaybe<ProductType>;
   purchase_price?: InputMaybe<Scalars['Float']['input']>;
   reserved_count?: InputMaybe<Scalars['Int']['input']>;
+  return_shipping?: InputMaybe<Scalars['String']['input']>;
   selling_price?: InputMaybe<Scalars['Float']['input']>;
   /** Days a sealed unit stays good (food, medicine); null when it doesn't expire. */
   shelf_life_days?: InputMaybe<Scalars['Int']['input']>;
@@ -25803,6 +26307,7 @@ export type InventoryProductInput = {
   unit_type?: InputMaybe<UnitType>;
   vendor_name?: InputMaybe<Scalars['String']['input']>;
   visibility?: InputMaybe<InventoryVisibility>;
+  warranty_terms?: InputMaybe<Scalars['String']['input']>;
   weight_kg?: InputMaybe<Scalars['Float']['input']>;
   weight_volume?: InputMaybe<Scalars['String']['input']>;
 };
@@ -25916,6 +26421,16 @@ export type IosSigningFileKind =
   | 'P12'
   /** The App Store provisioning profile (.mobileprovision). */
   | 'PROFILE';
+
+/** The signing of one app's countdown widget (its iOS Live Activity extension). CI only. */
+export type IosWidgetSigning = {
+  __typename?: 'IosWidgetSigning';
+  /** The widget's own App ID: the app's bundle ID plus .countdown. */
+  bundle_id: Scalars['String']['output'];
+  profile_base64: Scalars['String']['output'];
+  profile_name: Scalars['String']['output'];
+  profile_uuid: Scalars['String']['output'];
+};
 
 /** A public careers-page application, triaged in the Website portal. */
 export type JobApplication = {
@@ -26828,6 +27343,7 @@ export type LegalInfo = {
   __typename?: 'LegalInfo';
   /** Where it works from, when that is not the registered address. */
   business_address: Scalars['String']['output'];
+  dark_pattern_audit: DarkPatternAudit;
   /** Private limited company, LLP, sole proprietorship. */
   entity_type: Scalars['String']['output'];
   /** Blank while it is not GST registered. */
@@ -26886,6 +27402,16 @@ export type LinkPreviewKind =
   | 'TUTORIAL'
   | 'USER'
   | 'VENUE';
+
+/** Someone to reach about a live pod. */
+export type LiveContact = {
+  __typename?: 'LiveContact';
+  name: Scalars['String']['output'];
+  /** Only sent to the pod's host, venue and club admin. Null for a plain attendee. */
+  phone?: Maybe<Scalars['String']['output']>;
+  photo_url?: Maybe<Scalars['String']['output']>;
+  user_id?: Maybe<Scalars['ID']['output']>;
+};
 
 /** A share link to the Real-Time Users dashboard. It only ever opens totals, never a person. */
 export type LiveDashboardLink = {
@@ -26954,6 +27480,27 @@ export type LiveLinkState =
   | 'ACTIVE'
   | 'EXPIRED'
   | 'REVOKED';
+
+/** One pod that is on now (or, for a ticket holder, about to start). */
+export type LivePodSummary = {
+  __typename?: 'LivePodSummary';
+  /** People marked present (seats). */
+  attended_count: Scalars['Int']['output'];
+  club_admin?: Maybe<LiveContact>;
+  ends_at?: Maybe<Scalars['String']['output']>;
+  /** People booked in (seats). */
+  guest_count: Scalars['Int']['output'];
+  /** Who is booked in. Empty in the attending list. */
+  guest_names: Array<Scalars['String']['output']>;
+  host?: Maybe<LiveContact>;
+  image_url?: Maybe<Scalars['String']['output']>;
+  pod_id: Scalars['ID']['output'];
+  space_name?: Maybe<Scalars['String']['output']>;
+  starts_at: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  venue?: Maybe<LiveContact>;
+  venue_name?: Maybe<Scalars['String']['output']>;
+};
 
 /**
  * People with an app or member-web session in the last window_minutes (only clients with analytics consent report sessions, so it is a floor).
@@ -31048,6 +31595,8 @@ export type Mutation = {
   /** Creates a partner API client and its key. The key is returned once. */
   createOnboardingApiClient: OnboardingIntegrationWithKey;
   createOnboardingQuestion: OnboardingQuestion;
+  /** Report a broken, faulty or wrong item from one of your own pod-shop orders, with photos. Refused while a ticket for that item is still open. */
+  createOrderItemTicket: Ticket;
   createPartnerPod: Pod;
   createPaymentReleaseRequest: PaymentReleaseRequest;
   createPod: Pod;
@@ -31180,6 +31729,12 @@ export type Mutation = {
   decideAiLimitRequest: AiLimitDecision;
   /** Approve or reject a proposed change. Permission is re-checked when it runs. */
   decideAskDuncitAction: AskDuncitAction;
+  /**
+   * Approve (the pod goes on sale) or reject an external venue. A rejection needs at
+   * least one of `reasons`; `reason` is the reviewer's own words (up to 500
+   * characters), required with OTHER. The host is told both.
+   */
+  decideHostVenueReview: HostVenueReview;
   /** HR console: approve a change (it becomes the salary account on the HR record) or decline it with a reason. Never your own. */
   decideHrBankChangeRequest: HrBankChangeRequest;
   /** Approve or decline a waiting request: as the employee's reporting manager, or as HR. Never your own. */
@@ -31915,6 +32470,13 @@ export type Mutation = {
   /** Add people to a channel by member id or work email. */
   inviteToSlackChannel: SlackChannel;
   /**
+   * The App Store profile of an app's countdown widget, on the member app's
+   * current certificate. The first call registers the widget's App ID and makes
+   * the profile, which is why this is a mutation. DUNCIT or a studio app.
+   * Tech/Super admin only.
+   */
+  iosWidgetSigning: IosWidgetSigning;
+  /**
    * Mint a CI credential for the caller, to paste into the GitHub repo secret.
    * Grants nothing the caller does not already hold — it re-signs their own
    * identity — but it is audited, because a copyable long-lived token is worth
@@ -32292,6 +32854,8 @@ export type Mutation = {
   recalculateCrmLeadQualityScores: CrmLeadQualityJobRef;
   /** Partner: check the saved credential again without changing it. */
   recheckBrandIntegration: BrandIntegrationStatus;
+  /** Run the Google and AI checks again. */
+  recheckHostVenueReview: HostVenueReview;
   /** Partner: check a saved connection again; every brand using it takes the new result. */
   recheckPartnerIntegration: PartnerIntegration;
   /** What to make next, from this reel's numbers and the account's recent posts. */
@@ -32427,6 +32991,8 @@ export type Mutation = {
   register: AuthPayload;
   /** Register the location with ShipRocket so SHIP orders can pick up from it. */
   registerBrandPickupWithShiprocket: BrandPickupLocation;
+  /** An iPhone reporting the token of a Live Activity a push started, so it can be changed and ended. No sign-in: the ticket, which only that phone was sent, is the proof. False when there is no such card or it is already over. */
+  registerLiveActivity: Scalars['Boolean']['output'];
   /** Point the Meta app's webhook (Instagram and Page events) at our URL with the entry's verify token. Meta checks the URL there and then. Refused with NOT_CONFIGURED when the entry lacks a key or the verify token. */
   registerSocialWebhook: SocialWebhookAppStatus;
   /** Reopen a former employee's record with a new joining date and job, and give the Employee console back. */
@@ -33116,6 +33682,8 @@ export type Mutation = {
   /** Create or update a flow. A draft may be incomplete; the returned issues say what is left. */
   saveAutomationFlow: AutomationFlow;
   saveBrandPickupLocation: BrandPickupLocation;
+  /** Replaces the brand's Pod Shop rules. A field left out is cleared. */
+  saveBrandPodShopPolicy: BrandPodShopPolicy;
   /** Save the rows given; a network left out keeps what it had. Read brandSocialLinkSettings first. */
   saveBrandSocialLinks: BrandSocialLinkSettings;
   /** Save the caller's own chat theme, for every chat and device. It changes nobody else's. */
@@ -33136,6 +33704,8 @@ export type Mutation = {
   saveCrmLeadQualityDraft: CrmLeadQualityConfig;
   /** Replaces a lead type's stage list; leads of renamed stages follow, leads of removed stages move as reassign says. */
   saveCrmLeadStages: Array<CrmLeadStage>;
+  /** Legal: record the yearly dark-pattern self-audit, which publishes its certificate in the apps. */
+  saveDarkPatternAudit: LegalInfo;
   /**
    * Store the caller's arrangement of one dashboard, replacing any previous
    * one. Positions only — widget ids the running build does not define are
@@ -33153,7 +33723,7 @@ export type Mutation = {
   saveEcommBrand: EcommBrand;
   /** Save an email campaign, and start it now, schedule it or keep it as a draft. */
   saveEmailCampaign: Campaign;
-  /** Register a native (Expo) push token for the signed-in device. */
+  /** Register the signed-in phone for push. token: its Expo token, or the device token when it has none. deviceToken: its own FCM or APNs token, which the server pushes to directly once that credential is configured. countdown: this build draws a live countdown notification and takes it down again. liveStartToken: an iPhone's push-to-start token, so a countdown can be started as a Live Activity. */
   saveExpoPushToken: Scalars['Boolean']['output'];
   /** Public (duncit.com): autosave the answers so far. */
   saveExternalSurveyProgress: ExternalSurveyProgress;
@@ -33342,6 +33912,8 @@ export type Mutation = {
   sendStaffMessage: StaffMessage;
   sendSupportChatMessage: SupportChatMessage;
   sendTestEmail: EmailTestResult;
+  /** Create the coupon and push the offer to its audience, at once. Members who switched promotional push off get it in their inbox only. */
+  sendTimedOffer: TimedOffer;
   /** Post to a venue booking's chat (TEXT, or IMAGE with an uploaded https URL). */
   sendVenueChatMessage: PodMessage;
   /** Send the lines not sent yet to the kitchen: one ticket per station. A resend sends nothing twice. */
@@ -34451,6 +35023,8 @@ export type Mutation = {
   updateGrowthCalculation: GrowthCalculation;
   /** Finance admins: switch GST registration on (needs a valid GSTIN) or off. Applies to new bills only. */
   updateGstRegistration: GstRegistration;
+  /** Finance admins: change Duncit's tax identity or GST rates. Applies to new bills only. */
+  updateGstSetup: GstSetup;
   /** Save a host's banner kit: the host themself, or a Hosts console editor. */
   updateHostBannerKit: Host;
   updateHostLead: HostLead;
@@ -34622,7 +35196,11 @@ export type Mutation = {
    * pictures the app ships with.
    */
   updateStudioLoginSlides: StudioLoginSlides;
+  /** Replace a studio app's boot splash (Admin > Branding). */
+  updateStudioSplash: StudioSplash;
   updateSurvey: Survey;
+  /** Platform-wide Finance admins: change TDS and TCS rules. Applies to payouts approved afterwards. */
+  updateTaxDeductionSettings: TaxDeductionSettings;
   updateTelemetrySettings: TelemetrySettings;
   updateTestsSettings: TestsSettings;
   /** Set a ticket's priority flag (High/Medium/Low) — support agents only. */
@@ -36756,6 +37334,11 @@ export type MutationCreateOnboardingQuestionArgs = {
 };
 
 
+export type MutationCreateOrderItemTicketArgs = {
+  input: CreateOrderItemTicketInput;
+};
+
+
 export type MutationCreatePartnerPodArgs = {
   input: CreatePodInput;
 };
@@ -37157,6 +37740,14 @@ export type MutationDecideAskDuncitActionArgs = {
   approve: Scalars['Boolean']['input'];
   id: Scalars['ID']['input'];
   surface?: InputMaybe<AskDuncitSurface>;
+};
+
+
+export type MutationDecideHostVenueReviewArgs = {
+  approve: Scalars['Boolean']['input'];
+  pod_doc_id: Scalars['ID']['input'];
+  reason?: InputMaybe<Scalars['String']['input']>;
+  reasons?: InputMaybe<Array<HostVenueRejectReason>>;
 };
 
 
@@ -39085,6 +39676,11 @@ export type MutationInviteToSlackChannelArgs = {
 };
 
 
+export type MutationIosWidgetSigningArgs = {
+  app: AppBuildApp;
+};
+
+
 export type MutationJoinFreePodArgs = {
   pod_doc_id: Scalars['ID']['input'];
   referral_token?: InputMaybe<Scalars['String']['input']>;
@@ -39804,6 +40400,11 @@ export type MutationRecheckBrandIntegrationArgs = {
 };
 
 
+export type MutationRecheckHostVenueReviewArgs = {
+  pod_doc_id: Scalars['ID']['input'];
+};
+
+
 export type MutationRecheckPartnerIntegrationArgs = {
   id: Scalars['ID']['input'];
 };
@@ -40110,6 +40711,12 @@ export type MutationRegisterArgs = {
 
 export type MutationRegisterBrandPickupWithShiprocketArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationRegisterLiveActivityArgs = {
+  activityToken: Scalars['String']['input'];
+  ticket: Scalars['String']['input'];
 };
 
 
@@ -41525,6 +42132,12 @@ export type MutationSaveBrandPickupLocationArgs = {
 };
 
 
+export type MutationSaveBrandPodShopPolicyArgs = {
+  brand_doc_id: Scalars['ID']['input'];
+  input: BrandPodShopPolicyInput;
+};
+
+
 export type MutationSaveBrandSocialLinksArgs = {
   links: Array<BrandSocialLinkInput>;
 };
@@ -41594,6 +42207,11 @@ export type MutationSaveCrmLeadStagesArgs = {
 };
 
 
+export type MutationSaveDarkPatternAuditArgs = {
+  input: DarkPatternAuditInput;
+};
+
+
 export type MutationSaveDashboardLayoutArgs = {
   dashboard_id: Scalars['ID']['input'];
   items: Array<DashboardLayoutItemInput>;
@@ -41623,6 +42241,9 @@ export type MutationSaveEmailCampaignArgs = {
 
 
 export type MutationSaveExpoPushTokenArgs = {
+  countdown?: InputMaybe<Scalars['Boolean']['input']>;
+  deviceToken?: InputMaybe<Scalars['String']['input']>;
+  liveStartToken?: InputMaybe<Scalars['String']['input']>;
   platform?: InputMaybe<Scalars['String']['input']>;
   token: Scalars['String']['input'];
 };
@@ -42122,6 +42743,11 @@ export type MutationSendTestEmailArgs = {
 };
 
 
+export type MutationSendTimedOfferArgs = {
+  input: SendTimedOfferInput;
+};
+
+
 export type MutationSendVenueChatMessageArgs = {
   image_url?: InputMaybe<Scalars['String']['input']>;
   pod_id: Scalars['ID']['input'];
@@ -42418,6 +43044,7 @@ export type MutationSetHostActiveArgs = {
 export type MutationSetHostDeductionsArgs = {
   exact?: InputMaybe<Scalars['Boolean']['input']>;
   host_commission_pct?: InputMaybe<Scalars['Float']['input']>;
+  own_venue_commission_pct?: InputMaybe<Scalars['Float']['input']>;
   user_id: Scalars['ID']['input'];
 };
 
@@ -45190,6 +45817,11 @@ export type MutationUpdateGstRegistrationArgs = {
 };
 
 
+export type MutationUpdateGstSetupArgs = {
+  input: GstSetupInput;
+};
+
+
 export type MutationUpdateHostBannerKitArgs = {
   host_id: Scalars['ID']['input'];
   input: BannerKitInput;
@@ -45395,10 +46027,14 @@ export type MutationUpdateMyProductListingQuantityArgs = {
 
 
 export type MutationUpdateMyProductSettingsArgs = {
+  country_of_origin?: InputMaybe<Scalars['String']['input']>;
+  importer_details?: InputMaybe<Scalars['String']['input']>;
   low_stock_alert: Scalars['Int']['input'];
   notify_low_stock: Scalars['Boolean']['input'];
   product_doc_id: Scalars['ID']['input'];
+  return_shipping?: InputMaybe<Scalars['String']['input']>;
   return_window_days?: InputMaybe<Scalars['Int']['input']>;
+  warranty_terms?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -45755,9 +46391,20 @@ export type MutationUpdateStudioLoginSlidesArgs = {
 };
 
 
+export type MutationUpdateStudioSplashArgs = {
+  app: AppBuildApp;
+  input: StudioSplashInput;
+};
+
+
 export type MutationUpdateSurveyArgs = {
   id: Scalars['ID']['input'];
   input: UpdateSurveyInput;
+};
+
+
+export type MutationUpdateTaxDeductionSettingsArgs = {
+  input: TaxDeductionSettingsInput;
 };
 
 
@@ -46547,6 +47194,22 @@ export type MyCommissionOffer = {
   venue_name: Scalars['String']['output'];
 };
 
+/** A code the signed-in member can use now. */
+export type MyCoupon = {
+  __typename?: 'MyCoupon';
+  code: Scalars['String']['output'];
+  description: Scalars['String']['output'];
+  discount_pct: Scalars['Float']['output'];
+  /** Seconds until it ends, as the server counts them. */
+  expires_in_seconds?: Maybe<Scalars['Int']['output']>;
+  id: Scalars['ID']['output'];
+  min_order_amount: Scalars['Float']['output'];
+  offer_message?: Maybe<Scalars['String']['output']>;
+  /** Set on a code that came as a timed offer. */
+  offer_title?: Maybe<Scalars['String']['output']>;
+  valid_until?: Maybe<Scalars['String']['output']>;
+};
+
 /** The signed-in member's own open request to one host or venue. */
 export type MyEventRequestState = {
   __typename?: 'MyEventRequestState';
@@ -46608,6 +47271,19 @@ export type MyLeavePreview = {
   available?: Maybe<Scalars['Float']['output']>;
   available_after?: Maybe<Scalars['Float']['output']>;
   days: Scalars['Float']['output'];
+};
+
+/** The signed-in person's live pods, one list per part they play. */
+export type MyLiveRoles = {
+  __typename?: 'MyLiveRoles';
+  /** Pods they hold a ticket for, from 5 hours before the start until the end. */
+  attending: Array<LivePodSummary>;
+  /** Pods running now in clubs they administer. */
+  club_admin: Array<LivePodSummary>;
+  /** Pods running now that they host. */
+  hosting: Array<LivePodSummary>;
+  /** Pods running now at venues they own. */
+  venue: Array<LivePodSummary>;
 };
 
 /** An account Duncit has verified for the signed-in person, its destination masked. */
@@ -48982,9 +49658,19 @@ export type OrderChannel =
   | 'PET_STORE'
   | 'POD_SHOP';
 
+/** What is wrong with a bought item. */
+export type OrderItemIssueType =
+  | 'DAMAGED'
+  | 'DEFECTIVE'
+  | 'MISSING_PARTS'
+  | 'OTHER'
+  | 'WRONG_ITEM';
+
 export type OrderLineItem = {
   __typename?: 'OrderLineItem';
   brand_id?: Maybe<Scalars['ID']['output']>;
+  /** The selling partner brand's name. Empty for a Duncit product, and for a brand no longer on record. */
+  brand_name?: Maybe<Scalars['String']['output']>;
   breadth_cm: Scalars['Float']['output'];
   gross: Scalars['Float']['output'];
   height_cm: Scalars['Float']['output'];
@@ -50084,6 +50770,10 @@ export type PaymentReleaseRequest = {
   beneficiary_name: Scalars['String']['output'];
   bill_url: Scalars['String']['output'];
   breakdown?: Maybe<PaymentReleaseBreakdown>;
+  /** GST on Duncit's commission taken from this payout on top of the commission; 0 when none was. */
+  commission_gst_deducted: Scalars['Float']['output'];
+  /** The number of Duncit's commission tax invoice on this seller payout. Null when none was issued. */
+  commission_invoice_no?: Maybe<Scalars['String']['output']>;
   created_at: Scalars['String']['output'];
   evidence_media: Array<PaymentReleaseMedia>;
   host_user_id?: Maybe<Scalars['ID']['output']>;
@@ -50100,6 +50790,8 @@ export type PaymentReleaseRequest = {
   /** Who funds this release's funding_shortfall, as the approving reviewer stated it. Empty when there was none. */
   shortfall_funding_note: Scalars['String']['output'];
   status: PaymentReleaseStatus;
+  /** TDS and TCS withheld from this payout at approval. Null while neither applied. */
+  tax?: Maybe<PayoutTax>;
   updated_at: Scalars['String']['output'];
   venue_id?: Maybe<Scalars['ID']['output']>;
 };
@@ -50477,6 +51169,13 @@ export type PayoutSubject =
   | 'PAYROLL'
   | 'SEND_MONEY'
   | 'WITHDRAWAL';
+
+export type PayoutTax = {
+  __typename?: 'PayoutTax';
+  tcs_amount: Scalars['Float']['output'];
+  tds_amount: Scalars['Float']['output'];
+  total_amount: Scalars['Float']['output'];
+};
 
 /** ON_HOLD and NOT_PAYABLE are not being paid in this run; SCHEDULED waits for the pay day. */
 export type PayslipStatus =
@@ -50950,6 +51649,8 @@ export type Pod = {
   /** Why this pod was hidden. Consoles only — every other audience reads null. */
   hidden_reason?: Maybe<Scalars['String']['output']>;
   host_names: Array<Scalars['String']['output']>;
+  /** Set when the pod is at an external venue rather than a Duncit approved one. */
+  host_venue?: Maybe<PodHostVenue>;
   id: Scalars['ID']['output'];
   is_active: Scalars['Boolean']['output'];
   is_deleted: Scalars['Boolean']['output'];
@@ -50969,6 +51670,8 @@ export type Pod = {
   location_id?: Maybe<Scalars['ID']['output']>;
   /** Sum of the place charges marked mandatory: what everyone pays at the venue on top of the ticket. */
   mandatory_charges_total?: Maybe<Scalars['Float']['output']>;
+  /** True for a pod not over yet whose club is on something the caller picked in the sign-up survey. */
+  matches_interests: Scalars['Boolean']['output'];
   meeting_notes?: Maybe<Scalars['String']['output']>;
   meeting_platform?: Maybe<Scalars['String']['output']>;
   meeting_url?: Maybe<Scalars['String']['output']>;
@@ -52713,6 +53416,25 @@ export type PodHelpStatus =
   | 'NO_CLUB_ADMIN'
   | 'SENT';
 
+/** An external venue on a pod: one Duncit has not onboarded, does not own and does not manage. */
+export type PodHostVenue = {
+  __typename?: 'PodHostVenue';
+  address: Scalars['String']['output'];
+  /** True once the pod's date passed without an approval: it cannot be sent again. */
+  closed: Scalars['Boolean']['output'];
+  /** Commission percent frozen on this pod; the pod's hosts and staff only. */
+  commission_pct?: Maybe<Scalars['Float']['output']>;
+  google_place_id?: Maybe<Scalars['String']['output']>;
+  image_urls: Array<Scalars['String']['output']>;
+  landmark: Scalars['String']['output'];
+  /** Opens the place in Google Maps. */
+  maps_url: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  /** Why Duncit rejected it; the pod's hosts and staff only. */
+  rejection_reason?: Maybe<Scalars['String']['output']>;
+  review_status: HostVenueReviewStatus;
+};
+
 export type PodIdea = {
   __typename?: 'PodIdea';
   author?: Maybe<User>;
@@ -53256,6 +53978,8 @@ export type PodProductRequest = {
   free_delivery_above?: Maybe<Scalars['Float']['output']>;
   image_url: Scalars['String']['output'];
   images: Array<Scalars['String']['output']>;
+  /** Null when the product is no longer in the catalogue. */
+  pod_shop_terms?: Maybe<PodShopTerms>;
   product_id: Scalars['ID']['output'];
   product_name: Scalars['String']['output'];
   quantity: Scalars['Int']['output'];
@@ -53973,6 +54697,33 @@ export type PodSettlementStatus =
   | 'PENDING_APPROVAL'
   | 'SETTLED';
 
+/** One thing a buyer must be shown that is not on record yet. */
+export type PodShopGap = {
+  __typename?: 'PodShopGap';
+  /** SELLER_NAME, SELLER_ADDRESS, SELLER_GSTIN, CUSTOMER_CARE, COUNTRY_OF_ORIGIN or GRIEVANCE_OFFICER. */
+  code: Scalars['String']['output'];
+  /** Products affected, for COUNTRY_OF_ORIGIN; 1 otherwise. */
+  count: Scalars['Int']['output'];
+};
+
+/** Duncit's Grievance Officer, who answers for the Pod Shop marketplace. */
+export type PodShopGrievanceOfficer = {
+  __typename?: 'PodShopGrievanceOfficer';
+  address: Scalars['String']['output'];
+  designation: Scalars['String']['output'];
+  email: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  phone: Scalars['String']['output'];
+};
+
+/** What buyer apps read to show Coming soon in the pod shop. */
+export type PodShopOrdering = {
+  __typename?: 'PodShopOrdering';
+  /** Brands that are still view only while the shop is open. */
+  closed_product_ids: Array<Scalars['ID']['output']>;
+  open: Scalars['Boolean']['output'];
+};
+
 /** A pod-shop buyer sending goods back inside the brand's return window. */
 export type PodShopReturn = {
   __typename?: 'PodShopReturn';
@@ -53981,6 +54732,8 @@ export type PodShopReturn = {
   buyer_id?: Maybe<Scalars['ID']['output']>;
   buyer_name: Scalars['String']['output'];
   comments: Scalars['String']['output'];
+  /** Staff only: whether Duncit's commission goes back with this refund. Recorded, never calculated. Null when unset. */
+  commission_returned_on_refund?: Maybe<Scalars['Boolean']['output']>;
   created_at: Scalars['String']['output'];
   decision_note: Scalars['String']['output'];
   events: Array<PodShopReturnEvent>;
@@ -54050,6 +54803,17 @@ export type PodShopReturnTablePage = {
   total: Scalars['Int']['output'];
 };
 
+/** Who sells a product, as a buyer is shown it. A field nobody has filled in is blank. */
+export type PodShopSeller = {
+  __typename?: 'PodShopSeller';
+  address: Scalars['String']['output'];
+  business_name: Scalars['String']['output'];
+  email: Scalars['String']['output'];
+  gstin: Scalars['String']['output'];
+  phone: Scalars['String']['output'];
+  website: Scalars['String']['output'];
+};
+
 /** One media item in the global Pod Shop top slider (image or video). */
 export type PodShopSliderMedia = {
   __typename?: 'PodShopSliderMedia';
@@ -54071,6 +54835,31 @@ export type PodShopSliderMediaInput = {
   subheading?: InputMaybe<Scalars['String']['input']>;
   type?: InputMaybe<CategoryMediaType>;
   url: Scalars['String']['input'];
+};
+
+/** What a buyer is told about a Pod Shop product before paying. */
+export type PodShopTerms = {
+  __typename?: 'PodShopTerms';
+  country_of_origin: Scalars['String']['output'];
+  /** The brand's flat fee per parcel; null = worked out at checkout from the address. */
+  delivery_fee?: Maybe<Scalars['Float']['output']>;
+  /** Goods value from which delivery is free; null = no such offer. */
+  free_delivery_above?: Maybe<Scalars['Float']['output']>;
+  /** Null until Legal has named one. */
+  grievance_officer?: Maybe<PodShopGrievanceOfficer>;
+  /** Importer's name and address, for a product made outside India. */
+  importer_details: Scalars['String']['output'];
+  /** Who pays to send it back, and how much; blank when unstated or not returnable. */
+  return_shipping: Scalars['String']['output'];
+  /** Days after delivery; 0 when it cannot be returned. */
+  return_window_days: Scalars['Int']['output'];
+  returnable: Scalars['Boolean']['output'];
+  /** Null while nothing about the seller is on record. */
+  seller?: Maybe<PodShopSeller>;
+  /** Courier-delivered: only then is there a delivery charge. */
+  ships: Scalars['Boolean']['output'];
+  /** The seller's warranty or guarantee; blank when none is on record. */
+  warranty_terms: Scalars['String']['output'];
 };
 
 /** A pod page's Smart Incentive for the signed-in member. */
@@ -55161,6 +55950,20 @@ export type ProductCategoryInput = {
   super_category_name?: InputMaybe<Scalars['String']['input']>;
 };
 
+/** The GST a shop order's invoice will show. */
+export type ProductCheckoutGst = {
+  __typename?: 'ProductCheckoutGst';
+  gst_amount: Scalars['Float']['output'];
+  gst_pct: Scalars['Float']['output'];
+};
+
+export type ProductCheckoutGstInput = {
+  coupon_code?: InputMaybe<Scalars['String']['input']>;
+  /** The delivery charge on screen, as productShippingQuote answered it. */
+  delivery_charge: Scalars['Float']['input'];
+  items: Array<ProductCartItemInput>;
+};
+
 /** Standalone product-cart checkout (no pod ticket). Shipping is quoted live from ShipRocket and charged on top. */
 export type ProductCheckoutInput = {
   billing?: InputMaybe<CheckoutBillingInput>;
@@ -55611,6 +56414,8 @@ export type ProductShippingQuoteLine = {
   __typename?: 'ProductShippingQuoteLine';
   charge: Scalars['Float']['output'];
   courier_name: Scalars['String']['output'];
+  /** The courier's expected delivery date for this shipment, as it words it. Blank when no courier dated it. */
+  etd: Scalars['String']['output'];
   /** True when every line in this warehouse group met its product's free-delivery threshold (charge = 0). */
   free: Scalars['Boolean']['output'];
   pickup_pincode: Scalars['String']['output'];
@@ -55877,6 +56682,8 @@ export type PublicClientConfig = {
   apple_web_redirect_uri: Scalars['String']['output'];
   /** The server behind the Duncit CRM app's demo workspace (sample data only, for app store reviewers); blank when there is none, and the app then offers no demo workspace. */
   crm_demo_server_url: Scalars['String']['output'];
+  /** The Android apps' google-services.json (Tech → Environment → Mobile push), client values only; blank when unset. The Android builds compile it in. */
+  firebase_google_services_json: Scalars['String']['output'];
   /** Google sign-in on the Android app — its Android OAuth client. Blank: the app falls back to google_client_id. */
   google_android_client_id: Scalars['String']['output'];
   google_client_id: Scalars['String']['output'];
@@ -55963,6 +56770,8 @@ export type PublicFinanceSettings = {
   /** Duncit is GST-registered, so a buyer may ask for a GSTIN on their invoice. */
   gst_registered: Scalars['Boolean']['output'];
   platform_fee_pct: Scalars['Float']['output'];
+  /** The GST percents a product listing can carry: Finance's slabs and shop category rates, lowest first. */
+  product_gst_rates: Array<Scalars['Float']['output']>;
   razorpay_enabled: Scalars['Boolean']['output'];
   /** The most days a refund takes to go out. */
   refund_processing_days: Scalars['Int']['output'];
@@ -56044,6 +56853,8 @@ export type PublicProfile = {
   /** PRIVATE when this profile hides its posts/stories from non-followers. */
   is_private: Scalars['Boolean']['output'];
   last_name?: Maybe<Scalars['String']['output']>;
+  /** How many permanent posts this account has (stories excluded). Filled by publicUserProfile only; null elsewhere. */
+  posts_count?: Maybe<Scalars['Int']['output']>;
   profile_photo?: Maybe<Scalars['String']['output']>;
   user_id: Scalars['ID']['output'];
   /**
@@ -56485,6 +57296,7 @@ export type Query = {
   brandPickupLocationUsage: BrandPickupUsage;
   /** Pickup addresses of a Duncit or brand owner (Products portal). */
   brandPickupLocations: Array<BrandPickupLocation>;
+  brandPodShopPolicy: BrandPodShopPolicy;
   /** Partner: one order of the caller's own brands. */
   brandProductOrder?: Maybe<ProductOrder>;
   /** Partner: pod-shop orders of the caller's own brands (one brand when brand_id is given). */
@@ -56742,6 +57554,12 @@ export type Query = {
   coinTransactionsTable: CoinAdminTransactionTablePage;
   /** Name, email or phone search for the member pickers. Under two characters returns nothing. */
   coinUserSearch: Array<CoinUserOption>;
+  commissionGstTerms: CommissionGstTerms;
+  /**
+   * Duncit's commission tax invoice on a seller payout (see commission_invoice_no).
+   * Finance roles, or the seller the payout belongs to.
+   */
+  commissionInvoiceFile: CommissionInvoiceFile;
   /** Loyalty: one commission offer campaign. */
   commissionOffer: CommissionOffer;
   /** Loyalty: who adding these would reach, without adding anybody: how many match, are on it already, would be new, and whether they would be messaged at once. */
@@ -57003,6 +57821,8 @@ export type Query = {
    * onboarding staff have no business reading.
    */
   defaultHostCommissionPct: Scalars['Float']['output'];
+  /** Finance's default commission on a pod at an external venue; null while external venues are not offered. */
+  defaultOwnVenueCommissionPct?: Maybe<Scalars['Float']['output']>;
   /**
    * The same, for product sales — the Onboarding console's Review Brand dialog
    * seeds its commission field from this whenever the brand has no override, so
@@ -57207,6 +58027,12 @@ export type Query = {
   externalSurveyResponsesTable: ExternalSurveyResponseTablePage;
   /** Onboarding: server-side table of external surveys. */
   externalSurveysTable: ExternalSurveyTablePage;
+  /** Venues console: one external venue's details and totals. */
+  externalVenue: ExternalVenue;
+  /** Venues console: the pods held at one external venue, with host, club admins and attendance. */
+  externalVenuePodsTable: ExternalVenuePodTable;
+  /** Venues console: places hosts use that are not onboarded, one row per place. */
+  externalVenuesTable: ExternalVenueTable;
   /** One failed-payment case with booking, user, Razorpay error, evidence, verification, review, refund and ticket. */
   failedPayment?: Maybe<FailedPaymentDetail>;
   /** The payment's event timeline (oldest first). */
@@ -57237,6 +58063,8 @@ export type Query = {
   followingFeed: Array<Post>;
   /** People the given user follows (their public profiles). */
   followingOf: Array<PublicProfile>;
+  /** Public: who sells a food order, shown before paying for it. */
+  foodSellerTerms: FoodSellerTerms;
   /** Finance roles: the default GST on venue food orders (Finance → Food Menu Defaults). */
   foodTaxDefaults: FoodTaxDefaults;
   /** Founder/Startup dashboard: every KPI for the date range, computed + manual. */
@@ -57431,6 +58259,8 @@ export type Query = {
   growthCalculationsTable: GrowthCalculationTablePage;
   /** Finance roles: whether Duncit is GST-registered, its GSTIN and the GST rate bills are charged at. */
   gstRegistration: GstRegistration;
+  /** Finance roles: Duncit's tax identity and the GST rate of each kind of payment. */
+  gstSetup: GstSetup;
   /**  Legal-only: every appeal against a health deduction (DUNCIT TABLE CONTRACT v1).  */
   healthAppealsTable: HealthAppealTablePage;
   host?: Maybe<Host>;
@@ -57462,6 +58292,18 @@ export type Query = {
   hostRequest?: Maybe<HostRequest>;
   hostRequests: Array<HostRequest>;
   hostRequestsTable: HostRequestTablePage;
+  /** Whether the signed-in host may use an external venue, and both commission rates. */
+  hostVenueOptions: HostVenueOptions;
+  /** Host: Google's record and photos of one picked place, read live. */
+  hostVenuePlace?: Maybe<HostVenueGooglePlace>;
+  /** Host: Google places and addresses matching the typed text (3+ characters), near the chosen city. */
+  hostVenuePlaceSearch: Array<HostVenuePlaceSuggestion>;
+  /** The signed-in host's venue requests that need them: a counter to answer, or one rejected or cancelled in the last 7 days. */
+  hostVenueRequestUpdates: Array<HostVenueRequestUpdate>;
+  /** Pods console: one request with the AI and Google checks. */
+  hostVenueReview: HostVenueReview;
+  /** Pods console: the queue of pods at external venues. */
+  hostVenueReviewsTable: HostVenueReviewTable;
   hosts: Array<Host>;
   /** Admin/onboarding table page over all hosts (shared table engine). */
   hostsTable: HostTablePage;
@@ -57993,6 +58835,7 @@ export type Query = {
   myConnectedAccounts: ConnectedAccounts;
   /** The viewer's last contacts sync, or null when they have never synced. */
   myContactsSync?: Maybe<ContactsSyncStatus>;
+  myCoupons: Array<MyCoupon>;
   /**
    * The signed-in user's layout for one dashboard, or null when they have
    * never saved one. Always scoped to the caller — a layout is a personal
@@ -58065,6 +58908,8 @@ export type Query = {
   myHostRequest?: Maybe<HostRequest>;
   myHostRequests: Array<HostRequest>;
   myHostTakenCategoryIds: Array<Scalars['ID']['output']>;
+  /** Host: the external venues they used before, one per place, latest first (at most 20). */
+  myHostVenues: Array<SavedHostVenue>;
   /** Employee console: holidays, your leave, your team's leave, payday and target due dates in a month (YYYY-MM). */
   myHrCalendar: MyHrCalendar;
   /** Employee console: your own HR record. Null until HR has added you. */
@@ -58082,6 +58927,8 @@ export type Query = {
   myLeavePreview?: Maybe<MyLeavePreview>;
   /** Employee console: your own leave requests (DUNCIT TABLE CONTRACT v1). */
   myLeaveRequestsTable: HrLeaveRequestTablePage;
+  /** What is live for the signed-in person right now, as host, venue, club admin and ticket holder. */
+  myLiveRoles: MyLiveRoles;
   /** The signed-in member's own recent sign-ins, newest first (default 50, at most 100). */
   myLoginActivity: LoginActivityHistory;
   /** The signed-in person's own mail preferences. */
@@ -58101,6 +58948,8 @@ export type Query = {
    * instead of the form.
    */
   myOpenReport?: Maybe<ContentReportReceipt>;
+  /** The signed-in buyer's own tickets about items of one order, newest first. */
+  myOrderItemTickets: Array<Ticket>;
   /** Partner: the Razorpay / ShipRocket connections they saved on the Integrations page, newest first. */
   myPartnerIntegrations: Array<PartnerIntegration>;
   /** The four partner studio connectors (Venue, Host, Club Admin and Brand Studio) with their URLs, and for each whether the signed-in person can connect an AI app to it and why not. Needs a sign-in, not an MCP role. */
@@ -58110,6 +58959,8 @@ export type Query = {
   myPayments: Array<Payment>;
   /** The signed-in person's verified payout accounts, for the withdraw picker. */
   myPayoutAccounts: Array<MyPayoutAccount>;
+  /** The payout statement PDF behind one of the caller's own earnings (see has_payout_statement). */
+  myPayoutStatementFile: WalletStatementFile;
   myPayslip: MyPayslip;
   myPayslipPdfBase64: Scalars['String']['output'];
   /** Employee console: your payslips, newest month first (the last three years). */
@@ -58547,6 +59398,10 @@ export type Query = {
    * (gst_amount) is the government's and is never Duncit's.
    */
   podSettlementPreview: PodSettlement;
+  /** What is still missing for one brand's products; without a brand, for Duncit's own products. */
+  podShopDisclosureGaps: Array<PodShopGap>;
+  /** Public: whether the pod shop takes orders. */
+  podShopOrdering: PodShopOrdering;
   /** Products team: every return (optionally one brand's). Partner: their own brands' returns. */
   podShopReturnsTable: PodShopReturnTablePage;
   /**
@@ -58657,6 +59512,8 @@ export type Query = {
   previewVenuePairing: VenuePairingPreview;
   /** Public: the apps read it to time the cart nudge. */
   productCartSettings: ProductCartSettings;
+  /** The GST on this cart at Finance's shop and delivery rates. Null while neither is on: the bill then carries the general rate of publicFinanceSettings. */
+  productCheckoutGst?: Maybe<ProductCheckoutGst>;
   productElement: ProductElementDetail;
   /** Every element pressed in the period, per screen, as a table. */
   productElementsTable: ProductElementTablePage;
@@ -59575,6 +60432,13 @@ export type Query = {
    */
   studioOptionFlags: Array<FeatureFlag>;
   /**
+   * A studio app's own boot splash (Admin > Branding). Public: it is drawn
+   * before anyone signs in. Blank addresses mean the app shows its own mark on
+   * the brand colour. Only the studio apps (VENUE, HOST, CLUB, BRAND, GIG) have
+   * one.
+   */
+  studioSplash: StudioSplash;
+  /**
    * Suggested ₹x99 ticket prices for Create-a-Pod Step 4 — the same input
    * surface as potentialPodEarnings minus the ticket price. Walks 99, 199, 299…
    * and returns the first candidates whose projected host payout is strictly
@@ -59615,6 +60479,12 @@ export type Query = {
   targetAssignableEmployees: Array<EmployeeTargetAssignee>;
   /** Targets console: the dashboard's numbers: this month's employee targets, the review queue and the newest growth plan. */
   targetsDashboard: TargetsDashboard;
+  /** Platform-wide Finance roles: TDS and TCS recorded in one month (YYYY-MM). */
+  taxDeductionReport: TaxDeductionReport;
+  /** Platform-wide Finance roles: the same month as a CSV file. */
+  taxDeductionReportFile: TaxDeductionReportFile;
+  /** Finance roles: the TDS and TCS settings. */
+  taxDeductionSettings: TaxDeductionSettings;
   /** HR console: one structure with all its seats and pay. */
   teamStructure: TeamStructureView;
   /** HR console: share links of a structure. */
@@ -59672,6 +60542,8 @@ export type Query = {
   /** Transcript of a ticket (.txt or .docx) — accessible to its owner or a support agent. */
   ticketTranscript: SupportChatTranscript;
   tickets: TicketPage;
+  /** Loyalty: the timed offers that were sent. */
+  timedOffersTable: TimedOfferTablePage;
   /**
    * Where a grievance stands, for whoever holds its number and the email it was
    * raised with. Null when the pair does not match.
@@ -60958,6 +61830,11 @@ export type QueryBrandPickupLocationsArgs = {
 };
 
 
+export type QueryBrandPodShopPolicyArgs = {
+  brand_doc_id: Scalars['ID']['input'];
+};
+
+
 export type QueryBrandProductOrderArgs = {
   id: Scalars['ID']['input'];
 };
@@ -61505,6 +62382,11 @@ export type QueryCoinTransactionsTableArgs = {
 
 export type QueryCoinUserSearchArgs = {
   term: Scalars['String']['input'];
+};
+
+
+export type QueryCommissionInvoiceFileArgs = {
+  release_doc_id: Scalars['ID']['input'];
 };
 
 
@@ -62478,6 +63360,22 @@ export type QueryExternalSurveysTableArgs = {
 };
 
 
+export type QueryExternalVenueArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryExternalVenuePodsTableArgs = {
+  id: Scalars['ID']['input'];
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryExternalVenuesTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QueryFailedPaymentArgs = {
   id: Scalars['ID']['input'];
 };
@@ -62558,6 +63456,11 @@ export type QueryFollowingFeedArgs = {
 
 export type QueryFollowingOfArgs = {
   user_id: Scalars['ID']['input'];
+};
+
+
+export type QueryFoodSellerTermsArgs = {
+  venue_id: Scalars['ID']['input'];
 };
 
 
@@ -63150,6 +64053,29 @@ export type QueryHostRequestsArgs = {
 
 
 export type QueryHostRequestsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryHostVenuePlaceArgs = {
+  place_id: Scalars['String']['input'];
+  session_token?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryHostVenuePlaceSearchArgs = {
+  location_id?: InputMaybe<Scalars['ID']['input']>;
+  query: Scalars['String']['input'];
+  session_token: Scalars['String']['input'];
+};
+
+
+export type QueryHostVenueReviewArgs = {
+  pod_doc_id: Scalars['ID']['input'];
+};
+
+
+export type QueryHostVenueReviewsTableArgs = {
   query?: InputMaybe<TableQueryInput>;
 };
 
@@ -64253,6 +65179,11 @@ export type QueryMyOpenReportArgs = {
 };
 
 
+export type QueryMyOrderItemTicketsArgs = {
+  order_id: Scalars['ID']['input'];
+};
+
+
 export type QueryMyPartnerIntegrationsArgs = {
   provider?: InputMaybe<BrandIntegrationProvider>;
 };
@@ -64260,6 +65191,11 @@ export type QueryMyPartnerIntegrationsArgs = {
 
 export type QueryMyPaymentArgs = {
   payment_doc_id: Scalars['ID']['input'];
+};
+
+
+export type QueryMyPayoutStatementFileArgs = {
+  transaction_id: Scalars['ID']['input'];
 };
 
 
@@ -65113,6 +66049,11 @@ export type QueryPodSettlementPreviewArgs = {
 };
 
 
+export type QueryPodShopDisclosureGapsArgs = {
+  brand_doc_id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
 export type QueryPodShopReturnsTableArgs = {
   brand_id?: InputMaybe<Scalars['ID']['input']>;
   query?: InputMaybe<TableQueryInput>;
@@ -65282,6 +66223,7 @@ export type QueryPostsArgs = {
 export type QueryPotentialPodEarningsArgs = {
   min_spots?: InputMaybe<Scalars['Int']['input']>;
   no_of_spots: Scalars['Int']['input'];
+  own_venue?: InputMaybe<Scalars['Boolean']['input']>;
   pod_amount: Scalars['Float']['input'];
   pod_type?: InputMaybe<PodType>;
   venue_amount?: InputMaybe<Scalars['Float']['input']>;
@@ -65337,6 +66279,11 @@ export type QueryPreviewVenueFoodCouponArgs = {
 
 export type QueryPreviewVenuePairingArgs = {
   code: Scalars['String']['input'];
+};
+
+
+export type QueryProductCheckoutGstArgs = {
+  input: ProductCheckoutGstInput;
 };
 
 
@@ -67042,8 +67989,14 @@ export type QueryStudioOptionFlagsArgs = {
 };
 
 
+export type QueryStudioSplashArgs = {
+  app: AppBuildApp;
+};
+
+
 export type QuerySuggestedTicketPricesArgs = {
   no_of_spots: Scalars['Int']['input'];
+  own_venue?: InputMaybe<Scalars['Boolean']['input']>;
   venue_amount?: InputMaybe<Scalars['Float']['input']>;
   venue_id?: InputMaybe<Scalars['ID']['input']>;
 };
@@ -67116,6 +68069,16 @@ export type QueryTableChangeLogsArgs = {
 
 export type QueryTargetAssignableEmployeesArgs = {
   search?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryTaxDeductionReportArgs = {
+  month: Scalars['String']['input'];
+};
+
+
+export type QueryTaxDeductionReportFileArgs = {
+  month: Scalars['String']['input'];
 };
 
 
@@ -67206,6 +68169,7 @@ export type QueryTicketTranscriptArgs = {
 export type QueryTicketsArgs = {
   assignee_id?: InputMaybe<Scalars['ID']['input']>;
   filters?: InputMaybe<Array<TableFilterInput>>;
+  order_items_only?: InputMaybe<Scalars['Boolean']['input']>;
   page?: InputMaybe<Scalars['Int']['input']>;
   page_size?: InputMaybe<Scalars['Int']['input']>;
   priority_first?: InputMaybe<TicketPriority>;
@@ -67213,6 +68177,11 @@ export type QueryTicketsArgs = {
   sort_by?: InputMaybe<Scalars['String']['input']>;
   sort_dir?: InputMaybe<Scalars['String']['input']>;
   status?: InputMaybe<TicketStatus>;
+};
+
+
+export type QueryTimedOffersTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
 };
 
 
@@ -71159,6 +72128,21 @@ export type SaveVenueTableInput = {
   venue_id: Scalars['ID']['input'];
 };
 
+/** One external venue the host used before, to fill Create a Pod again. Only what they entered and the place_id. */
+export type SavedHostVenue = {
+  __typename?: 'SavedHostVenue';
+  address: Scalars['String']['output'];
+  google_place_id?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  image_urls: Array<Scalars['String']['output']>;
+  landmark: Scalars['String']['output'];
+  last_used_at: Scalars['String']['output'];
+  maps_url: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  /** How Duncit answered the latest time it was sent. */
+  review_status: HostVenueReviewStatus;
+};
+
 /** Sort order for the viewer's saved pods. RECENT = most recently saved first. */
 export type SavedPodSort =
   | 'DATE_ASC'
@@ -71257,6 +72241,8 @@ export type SearchClubResult = {
 };
 
 export type SearchDiscoveryInput = {
+  /** With no query and no category, return what is on (clubs with pods this week, then recently updated clubs) instead of nothing. */
+  browse?: InputMaybe<Scalars['Boolean']['input']>;
   category_id?: InputMaybe<Scalars['ID']['input']>;
   query?: InputMaybe<Scalars['String']['input']>;
 };
@@ -71590,6 +72576,24 @@ export type SendSocialChatMessageInput = {
   location?: InputMaybe<SocialChatLocationInput>;
   /** Links in it go out as tracked duncit.com links. */
   text?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type SendTimedOfferInput = {
+  audience: TimedOfferAudience;
+  /** The coupon code to create; it must not exist yet. */
+  code: Scalars['String']['input'];
+  discount_pct: Scalars['Float']['input'];
+  /** How long the offer runs from now. */
+  duration_minutes: Scalars['Int']['input'];
+  location_id?: InputMaybe<Scalars['ID']['input']>;
+  max_uses?: InputMaybe<Scalars['Int']['input']>;
+  member_ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+  message: Scalars['String']['input'];
+  min_order_amount?: InputMaybe<Scalars['Float']['input']>;
+  per_user_limit?: InputMaybe<Scalars['Int']['input']>;
+  /** One per send (a random id): sending it again answers with the first send and sends nothing. */
+  request_key: Scalars['String']['input'];
+  title: Scalars['String']['input'];
 };
 
 export type SendWaCampaignInput = {
@@ -79685,6 +80689,8 @@ export type StoreHomeSectionKind =
   | 'FREE_DELIVERY'
   | 'HERO_SLIDER'
   | 'NEWSLETTER'
+  /** What a kilo costs in each pack of the first product_ids product. */
+  | 'PACK_VALUE'
   /** A heading block: title, subtitle and an optional call to action (a page's intro). */
   | 'PAGE_INTRO'
   /** The upcoming pet pods of the clubs picked in the settings (storePetPods lists them). */
@@ -80416,6 +81422,7 @@ export type StorePlaceOrderInput = {
   expected_total?: InputMaybe<Scalars['Float']['input']>;
   gstin?: InputMaybe<Scalars['String']['input']>;
   payment_method: StoreCheckoutMethod;
+  /** Ignored: the store takes no Duncit Coins. */
   redeem_coins?: InputMaybe<Scalars['Int']['input']>;
   shipping_address: StoreAddressInput;
   /** The terms_hash whose policies the checkout page showed the buyer; the order records that they agreed to it. */
@@ -80649,6 +81656,8 @@ export type StorePublicSettings = {
   home_greeting: Scalars['String']['output'];
   logo_url: Scalars['String']['output'];
   max_qty_per_line: Scalars['Int']['output'];
+  /** The Meta Pixel every store page loads once marketing cookies are allowed; empty loads none. */
+  meta_pixel_id: Scalars['String']['output'];
   min_order_value: Scalars['Float']['output'];
   /** The desktop header's links after Shop by pet; empty lists the menu aisles. */
   nav_links: Array<StoreNavLink>;
@@ -80685,6 +81694,7 @@ export type StoreQuoteInput = {
   email?: InputMaybe<Scalars['String']['input']>;
   payment_method?: InputMaybe<StoreCheckoutMethod>;
   pincode?: InputMaybe<Scalars['String']['input']>;
+  /** Ignored: the store takes no Duncit Coins. */
   redeem_coins?: InputMaybe<Scalars['Int']['input']>;
 };
 
@@ -81156,10 +82166,14 @@ export type StoreSettings = {
   flat_shipping_fee: Scalars['Float']['output'];
   footer_links: Array<StoreNavLink>;
   free_shipping_above: Scalars['Float']['output'];
+  /** The store's Google Analytics tag (the ECOMM website tag of Analytics > Google Analytics); empty when none is live. */
+  ga_measurement_id: Scalars['String']['output'];
   guest_checkout_enabled: Scalars['Boolean']['output'];
   home_greeting: Scalars['String']['output'];
   logo_url: Scalars['String']['output'];
   max_qty_per_line: Scalars['Int']['output'];
+  /** The Meta Pixel the store's pages load; empty when none. */
+  meta_pixel_id: Scalars['String']['output'];
   min_order_value: Scalars['Float']['output'];
   nav_links: Array<StoreNavLink>;
   occasions: Array<StoreOccasion>;
@@ -81214,10 +82228,14 @@ export type StoreSettingsInput = {
   flat_shipping_fee?: InputMaybe<Scalars['Float']['input']>;
   footer_links?: InputMaybe<Array<StoreNavLinkInput>>;
   free_shipping_above?: InputMaybe<Scalars['Float']['input']>;
+  /** A GA4 measurement ID (G-…) for the store's pages; empty switches the store's tag off. */
+  ga_measurement_id?: InputMaybe<Scalars['String']['input']>;
   guest_checkout_enabled?: InputMaybe<Scalars['Boolean']['input']>;
   home_greeting?: InputMaybe<Scalars['String']['input']>;
   logo_url?: InputMaybe<Scalars['String']['input']>;
   max_qty_per_line?: InputMaybe<Scalars['Int']['input']>;
+  /** A Meta Pixel ID (digits) for the store's pages; empty loads none. */
+  meta_pixel_id?: InputMaybe<Scalars['String']['input']>;
   min_order_value?: InputMaybe<Scalars['Float']['input']>;
   nav_links?: InputMaybe<Array<StoreNavLinkInput>>;
   occasions?: InputMaybe<Array<StoreOccasionInput>>;
@@ -82953,6 +83971,30 @@ export type StudioLoginSlides = {
   image_urls: Array<Scalars['String']['output']>;
 };
 
+/** One studio app's boot splash. */
+export type StudioSplash = {
+  __typename?: 'StudioSplash';
+  app: AppBuildApp;
+  splash_fold_type: Scalars['String']['output'];
+  /** The splash on a wide screen (an unfolded phone, a tablet); empty keeps splash_url. */
+  splash_fold_url: Scalars['String']['output'];
+  /** IMAGE or VIDEO. */
+  splash_type: Scalars['String']['output'];
+  /** An https:// address, or empty. */
+  splash_url: Scalars['String']['output'];
+};
+
+export type StudioSplashInput = {
+  /** IMAGE or VIDEO. */
+  splash_fold_type: Scalars['String']['input'];
+  /** An https:// address, or empty. */
+  splash_fold_url: Scalars['String']['input'];
+  /** IMAGE or VIDEO. */
+  splash_type: Scalars['String']['input'];
+  /** An https:// address, or empty. */
+  splash_url: Scalars['String']['input'];
+};
+
 export type SubmitAccountDeletionRequestInput = {
   /** The 6-digit code from requestAccountDeletionOtp. */
   otp: Scalars['String']['input'];
@@ -83623,6 +84665,96 @@ export type TargetsMonthCounts = {
   submitted: Scalars['Int']['output'];
   total: Scalars['Int']['output'];
 };
+
+export type TaxDeductionReport = {
+  __typename?: 'TaxDeductionReport';
+  gross_total: Scalars['Float']['output'];
+  month: Scalars['String']['output'];
+  rows: Array<TaxDeductionReportRow>;
+  taxable_total: Scalars['Float']['output'];
+  tcs_total: Scalars['Float']['output'];
+  tds_total: Scalars['Float']['output'];
+};
+
+/** The month's report as a CSV file, with whole PANs for the returns. */
+export type TaxDeductionReportFile = {
+  __typename?: 'TaxDeductionReportFile';
+  content_base64: Scalars['String']['output'];
+  filename: Scalars['String']['output'];
+  mime: Scalars['String']['output'];
+};
+
+/** One approved payout and what was withheld from it. The PAN is masked. */
+export type TaxDeductionReportRow = {
+  __typename?: 'TaxDeductionReportRow';
+  approved_at: Scalars['String']['output'];
+  beneficiary_name: Scalars['String']['output'];
+  gross_amount: Scalars['Float']['output'];
+  gst_excluded_amount: Scalars['Float']['output'];
+  kind: PaymentReleaseKind;
+  net_paid: Scalars['Float']['output'];
+  payee_gstin: Scalars['String']['output'];
+  payee_pan: Scalars['String']['output'];
+  pod_title: Scalars['String']['output'];
+  release_id: Scalars['String']['output'];
+  taxable_amount: Scalars['Float']['output'];
+  tcs_amount: Scalars['Float']['output'];
+  tcs_rate_pct: Scalars['Float']['output'];
+  tcs_status: Scalars['String']['output'];
+  tds_amount: Scalars['Float']['output'];
+  tds_rate_pct: Scalars['Float']['output'];
+  tds_status: Scalars['String']['output'];
+};
+
+/** TDS on e-commerce participants and GST TCS. Both are off until Finance switches them on. */
+export type TaxDeductionSettings = {
+  __typename?: 'TaxDeductionSettings';
+  /** Who confirmed these rules, and when. */
+  ca_confirmation: Scalars['String']['output'];
+  /** Duncit's GSTIN is on file; TCS cannot be switched on without it. */
+  has_gstin: Scalars['Boolean']['output'];
+  /** Duncit's TAN is on file; TDS cannot be switched on without it. */
+  has_tan: Scalars['Boolean']['output'];
+  host_base: TaxHostBase;
+  tcs_enabled: Scalars['Boolean']['output'];
+  tcs_payout_kinds: Array<TaxPayoutKind>;
+  tcs_rate_pct: Scalars['Float']['output'];
+  /** Once the threshold is crossed, also take TDS on the year's earlier sales under it. */
+  tds_catch_up: Scalars['Boolean']['output'];
+  tds_enabled: Scalars['Boolean']['output'];
+  /** The TDS rate on a payee with no PAN on file. */
+  tds_no_pan_rate_pct: Scalars['Float']['output'];
+  tds_payout_kinds: Array<TaxPayoutKind>;
+  tds_rate_pct: Scalars['Float']['output'];
+  /** An individual or HUF with a PAN has no TDS while the year's sales stay at or under this. */
+  tds_threshold: Scalars['Float']['output'];
+};
+
+/** Only what is sent changes. */
+export type TaxDeductionSettingsInput = {
+  ca_confirmation?: InputMaybe<Scalars['String']['input']>;
+  host_base?: InputMaybe<TaxHostBase>;
+  tcs_enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  tcs_payout_kinds?: InputMaybe<Array<TaxPayoutKind>>;
+  tcs_rate_pct?: InputMaybe<Scalars['Float']['input']>;
+  tds_catch_up?: InputMaybe<Scalars['Boolean']['input']>;
+  tds_enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  tds_no_pan_rate_pct?: InputMaybe<Scalars['Float']['input']>;
+  tds_payout_kinds?: InputMaybe<Array<TaxPayoutKind>>;
+  tds_rate_pct?: InputMaybe<Scalars['Float']['input']>;
+  tds_threshold?: InputMaybe<Scalars['Float']['input']>;
+};
+
+/** What a host is taxed on: their own share of a pod, or all its ticket sales. */
+export type TaxHostBase =
+  | 'HOST_SHARE'
+  | 'TICKET_SALES';
+
+/** The payouts that can carry TDS or TCS. */
+export type TaxPayoutKind =
+  | 'ECOMM_PAYMENT'
+  | 'HOST_PAYMENT'
+  | 'VENUE_BILLING';
 
 export type TeamEmploymentType =
   | 'ADVISOR'
@@ -84926,6 +86058,8 @@ export type Ticket = {
   last_message_at: Scalars['String']['output'];
   message_count: Scalars['Int']['output'];
   messages: Array<TicketMessage>;
+  /** The bought item this ticket is about; null for every other ticket. */
+  order_item?: Maybe<TicketOrderItem>;
   /** The payment (Payment.id) this ticket is about, when it was raised from a checkout. */
   payment_id?: Maybe<Scalars['ID']['output']>;
   /** The pod this ticket is about, if it was raised from a pod. */
@@ -84992,6 +86126,40 @@ export type TicketMessage = {
   id: Scalars['ID']['output'];
 };
 
+/** The bought item a ticket is about, as it was when the ticket was raised. */
+export type TicketOrderItem = {
+  __typename?: 'TicketOrderItem';
+  brand_id?: Maybe<Scalars['ID']['output']>;
+  brand_name: Scalars['String']['output'];
+  currency_symbol: Scalars['String']['output'];
+  image_url: Scalars['String']['output'];
+  issue_type: OrderItemIssueType;
+  name: Scalars['String']['output'];
+  /** The order as it stands now; null once the order record is gone. */
+  order?: Maybe<TicketOrderSummary>;
+  order_id: Scalars['ID']['output'];
+  order_no: Scalars['String']['output'];
+  product_id: Scalars['ID']['output'];
+  qty: Scalars['Int']['output'];
+  unit_cost: Scalars['Float']['output'];
+  variant_id: Scalars['String']['output'];
+  variant_label: Scalars['String']['output'];
+};
+
+/** Where the order of an item ticket stands now. */
+export type TicketOrderSummary = {
+  __typename?: 'TicketOrderSummary';
+  awb: Scalars['String']['output'];
+  courier_name: Scalars['String']['output'];
+  currency_symbol: Scalars['String']['output'];
+  delivered_at?: Maybe<Scalars['String']['output']>;
+  fulfilment_method: FulfilmentMethod;
+  fulfilment_status: FulfilmentStatus;
+  payment_ref: Scalars['String']['output'];
+  placed_at: Scalars['String']['output'];
+  total: Scalars['Float']['output'];
+};
+
 /** A page of tickets for the agent list (server-side pagination + sort + search). */
 export type TicketPage = {
   __typename?: 'TicketPage';
@@ -85032,6 +86200,44 @@ export type TimeSource =
   | 'CUSTOM'
   /** The server's clock — the default, keeps every device in step. */
   | 'SERVER';
+
+/** A coupon that ends at a moment, announced with a countdown notification. */
+export type TimedOffer = {
+  __typename?: 'TimedOffer';
+  audience: TimedOfferAudience;
+  code: Scalars['String']['output'];
+  /** Devices that accepted the push. */
+  delivered_count: Scalars['Int']['output'];
+  discount_pct: Scalars['Float']['output'];
+  expires_at?: Maybe<Scalars['String']['output']>;
+  /** The coupon's id. */
+  id: Scalars['ID']['output'];
+  /** Still usable: switched on and not past its end. */
+  is_running: Scalars['Boolean']['output'];
+  message: Scalars['String']['output'];
+  /** Members it was addressed to. */
+  recipient_count: Scalars['Int']['output'];
+  sent_at: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  used_count: Scalars['Int']['output'];
+};
+
+/** Who a timed offer is sent to. */
+export type TimedOfferAudience =
+  /** Every active member. */
+  | 'ALL'
+  /** Members whose city is location_id. */
+  | 'CITY'
+  /** The members named in member_ids. */
+  | 'MEMBERS';
+
+export type TimedOfferTablePage = {
+  __typename?: 'TimedOfferTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<TimedOffer>;
+  total: Scalars['Int']['output'];
+};
 
 export type TodayDownloads = {
   __typename?: 'TodayDownloads';
@@ -86442,6 +87648,10 @@ export type UpdateAppSettingsInput = {
   venue_offer_min_guests_default?: InputMaybe<Scalars['Int']['input']>;
   /** Hours to answer a venue booking offer or counter, when the venue set none (1-720). */
   venue_offer_response_hours_default?: InputMaybe<Scalars['Int']['input']>;
+  /** Minutes between booking request phone reminders, 15-1440; 0 sends none (an out-of-range number is held to the nearest end). */
+  venue_request_reminder_minutes?: InputMaybe<Scalars['Int']['input']>;
+  /** Minutes left at which the booking request countdown turns red, 1-1440 (held to the nearest end). */
+  venue_request_urgent_minutes?: InputMaybe<Scalars['Int']['input']>;
   /** How many hours before the requested slot an unanswered venue slot request is chased (1-8760). */
   venue_slot_reminder_lead_hours?: InputMaybe<Scalars['Int']['input']>;
 };
@@ -86478,6 +87688,8 @@ export type UpdateApprovedVenueInput = {
   rental_items?: InputMaybe<Array<VenueRentalItemInput>>;
   /** The venue's own rental terms (rich-text HTML). Omitted keeps the stored terms. */
   rental_terms_html?: InputMaybe<Scalars['String']['input']>;
+  /** Omitted keeps the stored declaration. */
+  tax_profile?: InputMaybe<VenueTaxProfileInput>;
   /** Omitted keeps the stored list. */
   videos?: InputMaybe<Array<Scalars['String']['input']>>;
 };
@@ -86857,6 +88069,8 @@ export type UpdateFinanceSettingsInput = {
   default_club_admin_pct?: InputMaybe<Scalars['Float']['input']>;
   default_host_commission_pct?: InputMaybe<Scalars['Float']['input']>;
   default_host_share_pct?: InputMaybe<Scalars['Float']['input']>;
+  /** Commission on a pod at an external venue. null stops offering external venues; omitted = unchanged. */
+  default_own_venue_commission_pct?: InputMaybe<Scalars['Float']['input']>;
   default_product_commission_pct?: InputMaybe<Scalars['Float']['input']>;
   default_venue_commission_pct?: InputMaybe<Scalars['Float']['input']>;
   default_venue_share_pct?: InputMaybe<Scalars['Float']['input']>;
@@ -86909,6 +88123,7 @@ export type UpdateInventoryProductInput = {
   brand_name?: InputMaybe<Scalars['String']['input']>;
   breadth_cm?: InputMaybe<Scalars['Float']['input']>;
   category_id?: InputMaybe<Scalars['ID']['input']>;
+  country_of_origin?: InputMaybe<Scalars['String']['input']>;
   damaged_count?: InputMaybe<Scalars['Int']['input']>;
   delivery_available?: InputMaybe<Scalars['Boolean']['input']>;
   delivery_charge?: InputMaybe<Scalars['Float']['input']>;
@@ -86924,6 +88139,7 @@ export type UpdateInventoryProductInput = {
   hsn_code?: InputMaybe<Scalars['String']['input']>;
   image_url?: InputMaybe<Scalars['String']['input']>;
   images?: InputMaybe<Array<Scalars['String']['input']>>;
+  importer_details?: InputMaybe<Scalars['String']['input']>;
   inventory_count?: InputMaybe<Scalars['Int']['input']>;
   is_active?: InputMaybe<Scalars['Boolean']['input']>;
   is_fragile?: InputMaybe<Scalars['Boolean']['input']>;
@@ -86944,6 +88160,7 @@ export type UpdateInventoryProductInput = {
   product_type?: InputMaybe<ProductType>;
   purchase_price?: InputMaybe<Scalars['Float']['input']>;
   reserved_count?: InputMaybe<Scalars['Int']['input']>;
+  return_shipping?: InputMaybe<Scalars['String']['input']>;
   selling_price?: InputMaybe<Scalars['Float']['input']>;
   /** Days a sealed unit stays good (food, medicine); null when it doesn't expire. */
   shelf_life_days?: InputMaybe<Scalars['Int']['input']>;
@@ -86958,6 +88175,7 @@ export type UpdateInventoryProductInput = {
   unit_type?: InputMaybe<UnitType>;
   vendor_name?: InputMaybe<Scalars['String']['input']>;
   visibility?: InputMaybe<InventoryVisibility>;
+  warranty_terms?: InputMaybe<Scalars['String']['input']>;
   weight_kg?: InputMaybe<Scalars['Float']['input']>;
   weight_volume?: InputMaybe<Scalars['String']['input']>;
 };
@@ -88239,6 +89457,8 @@ export type Venue = {
   /** Super/Category/Sub the owner picked in the venue onboarding survey (from their OnboardingMeeting). Pre-fills Edit Venue when the venue has none; null when there is no survey scope. */
   survey_category?: Maybe<VenueCategory>;
   tags: Array<Scalars['String']['output']>;
+  /** The venue's GST declaration; null when it has made none, and always null on public reads. */
+  tax_profile?: Maybe<VenueTaxProfile>;
   updated_at: Scalars['String']['output'];
   /** Every category the venue belongs to, primary first. Empty only while the venue has none. */
   venue_categories: Array<VenueCategory>;
@@ -91403,6 +92623,8 @@ export type VenueRegistrationConfig = {
   table_label_max_length: Scalars['Int']['output'];
   /** People one TABLE space may hold. */
   table_seats_max: Scalars['Int']['output'];
+  /** The GST rates a venue declaration is billed by. */
+  tax_rates: VenueTaxRates;
   venue_types: Array<Scalars['String']['output']>;
   /** Videos the venue page may carry. */
   venue_video_limit: Scalars['Int']['output'];
@@ -91699,6 +92921,8 @@ export type VenueSetupInput = {
   gstin?: InputMaybe<Scalars['String']['input']>;
   offers_food?: InputMaybe<Scalars['Boolean']['input']>;
   security?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** Omitted keeps the stored declaration. */
+  tax_profile?: InputMaybe<VenueTaxProfileInput>;
   /** One of venueRegistrationConfig.venue_types. Locked for the owner once the venue is approved. */
   venue_type?: InputMaybe<Scalars['String']['input']>;
 };
@@ -91872,6 +93096,12 @@ export type VenueSlotDecisionKind =
 /** A PENDING slot hold awaiting the venue owner's decision, with pod + host contact. */
 export type VenueSlotRequest = {
   __typename?: 'VenueSlotRequest';
+  /**
+   * Seconds left, when this was answered, until the request cancels itself
+   * unanswered: its offer's deadline, else the slot's start. Counted on the
+   * server, so a wrong device clock cannot move it. 0 once it has passed.
+   */
+  auto_cancel_in_seconds?: Maybe<Scalars['Int']['output']>;
   end_at: Scalars['String']['output'];
   host_email: Scalars['String']['output'];
   host_name: Scalars['String']['output'];
@@ -92081,6 +93311,8 @@ export type VenueStep2Input = {
   documents: Array<VenueDocumentInput>;
   gstin?: InputMaybe<Scalars['String']['input']>;
   pan?: InputMaybe<Scalars['String']['input']>;
+  /** Omitted keeps the stored declaration. */
+  tax_profile?: InputMaybe<VenueTaxProfileInput>;
 };
 
 export type VenueStep3Input = {
@@ -92291,6 +93523,49 @@ export type VenueTableZoneInput = {
   /** 10 to 1800; defaults to 120. */
   vacant_after_sec?: InputMaybe<Scalars['Int']['input']>;
 };
+
+/** What the business is. A HOTEL above the room rate threshold is specified premises. */
+export type VenueTaxCategory =
+  | 'HOTEL'
+  | 'OTHER'
+  | 'RESTAURANT';
+
+/** The venue's GST declaration. */
+export type VenueTaxProfile = {
+  __typename?: 'VenueTaxProfile';
+  category: VenueTaxCategory;
+  registration: VenueTaxRegistration;
+  /** A hotel's highest room rate per day in the previous financial year; null otherwise. */
+  room_tariff?: Maybe<Scalars['Float']['output']>;
+  /** A hotel that declared itself specified premises whatever its room rate. */
+  specified_premises_opted_in: Scalars['Boolean']['output'];
+};
+
+export type VenueTaxProfileInput = {
+  category: VenueTaxCategory;
+  /** REGISTERED and COMPOSITION need the venue's GSTIN; UNREGISTERED needs there to be none. */
+  registration: VenueTaxRegistration;
+  /** Required for a HOTEL that has not opted in. */
+  room_tariff?: InputMaybe<Scalars['Float']['input']>;
+  specified_premises_opted_in?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** The rates a venue's GST declaration is billed by, from Finance. */
+export type VenueTaxRates = {
+  __typename?: 'VenueTaxRates';
+  /** Food GST percent at specified premises. */
+  specified_premises_gst_pct: Scalars['Int']['output'];
+  /** Food GST percent of a venue that sets none of its own. */
+  standard_food_gst_pct: Scalars['Int']['output'];
+  /** Rupees per room per day; a hotel above it is specified premises. */
+  tariff_threshold: Scalars['Float']['output'];
+};
+
+/** How a venue is registered for GST. A COMPOSITION venue charges its guests no GST. */
+export type VenueTaxRegistration =
+  | 'COMPOSITION'
+  | 'REGISTERED'
+  | 'UNREGISTERED';
 
 /** Home: today so far, against yesterday, and what is still open at the counter. */
 export type VenueTodaySummary = {
@@ -94363,13 +95638,41 @@ export type Wallet = {
   /** Role-wise minimum withdrawal amount that applies to this wallet. */
   min_withdrawal_amount: Scalars['Float']['output'];
   next_payout_at: Scalars['String']['output'];
+  /** Withdrawals requested and not yet paid or rejected. Already taken out of balance. */
+  on_hold_amount: Scalars['Float']['output'];
   /** The cycle this person's withdrawal requests follow: their own choice, else Duncit's default for their role. */
   payout_mode: PayoutMode;
   /** The person's own payout cycle. Null = they follow Duncit's default. */
   payout_mode_choice?: Maybe<PayoutMode>;
+  /** Payouts raised for the caller that Finance has not decided yet. Not in balance. */
+  pending_payouts_amount: Scalars['Float']['output'];
+  /** The caller's verified payout accounts, masked. Empty = no withdrawal can be requested. */
+  verified_payout_accounts: Array<MyPayoutAccount>;
   /** Which of the four capacities this wallet withdraws in (precedence: VENUE_OWNER, CLUB_ADMIN, ECOMM_MANAGER, HOST). */
   withdrawer_role: WithdrawerRole;
 };
+
+export type WalletDeduction = {
+  __typename?: 'WalletDeduction';
+  amount: Scalars['Float']['output'];
+  /** The rate the line was worked out at, where the payout recorded one. */
+  pct?: Maybe<Scalars['Float']['output']>;
+  type: WalletDeductionType;
+};
+
+/** What was taken from a payout. NOT_APPROVED is the part Finance did not approve. */
+export type WalletDeductionType =
+  | 'COMMISSION'
+  /** GST on Duncit's commission, charged on top of it. */
+  | 'COMMISSION_GST'
+  | 'DUNCIT_SHARE'
+  | 'GST'
+  | 'NOT_APPROVED'
+  /** GST tax collected at source from a registered supplier. */
+  | 'TCS'
+  /** Income tax deducted at source from an e-commerce participant. */
+  | 'TDS'
+  | 'VENUE_BILL';
 
 /**
  * The signed-in user's wallet account statement for a period.
@@ -94463,11 +95766,30 @@ export type WalletTransaction = {
   __typename?: 'WalletTransaction';
   amount: Scalars['Float']['output'];
   balance_after: Scalars['Float']['output'];
+  /** The payout whose Duncit commission invoice commissionInvoiceFile answers; null when there is none. */
+  commission_invoice_release_id?: Maybe<Scalars['ID']['output']>;
   created_at: Scalars['String']['output'];
+  /** Each recorded deduction between gross_amount and amount. */
+  deductions: Array<WalletDeduction>;
+  /**
+   * The amount before deductions, as frozen on the payout. Null when no recorded
+   * figures add up to this credit; amount is then the only figure to show.
+   */
+  gross_amount?: Maybe<Scalars['Float']['output']>;
+  /** myPayoutStatementFile answers a PDF for this entry. */
+  has_payout_statement: Scalars['Boolean']['output'];
   id: Scalars['ID']['output'];
+  /** The payout leg an earning was raised as; null for a withdrawal or a reversal. */
+  payout_kind?: Maybe<PaymentReleaseKind>;
   pod_id?: Maybe<Scalars['ID']['output']>;
+  /** The pod an earning came from; empty for a withdrawal. */
+  pod_title: Scalars['String']['output'];
   reason: Scalars['String']['output'];
+  /** The withdrawal id, else the payout release id, else the entry's own id. */
+  reference: Scalars['String']['output'];
   source: Scalars['String']['output'];
+  /** Where the entry stands today, worded as on the account statement. */
+  status: WalletStatementRowStatus;
   type: Scalars['String']['output'];
 };
 
@@ -94485,6 +95807,8 @@ export type WalletWithdrawal = {
   beneficiary_name: Scalars['String']['output'];
   created_at: Scalars['String']['output'];
   decision_reason: Scalars['String']['output'];
+  /** Where the money goes, with the account number or UPI id masked. */
+  destination_masked: Scalars['String']['output'];
   /** The one label to show: the decision until a payout starts, then the payout's state. */
   display_status: MoneyOutStatus;
   id: Scalars['ID']['output'];

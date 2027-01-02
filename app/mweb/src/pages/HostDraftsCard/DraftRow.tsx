@@ -7,6 +7,7 @@ import { formatDateTime } from '../../utils/dateFormat';
 import { STEP_TITLES } from '../create-pod-page/create-pod';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { DraftRowData } from './drafts';
+import SwipeToDelete from '../../components/motion/SwipeToDelete';
 
 interface DraftRowProps {
   draft: DraftRowData;
@@ -21,6 +22,9 @@ export default function DraftRow({ draft, expiring, onDelete }: Readonly<DraftRo
   const { t } = useTranslation();
   const step = Math.min(draft.step ?? 0, STEP_TITLES.length - 1);
   const when = formatDateTime(draft.updated_at);
+  const stepLine = t('mweb.hostManage.draftStep', {
+    vars: { step: step + 1, total: STEP_TITLES.length, title: STEP_TITLES[step] },
+  });
   const hours = draftHoursLeft(draft);
   const countdown =
     hours > 0
@@ -28,47 +32,44 @@ export default function DraftRow({ draft, expiring, onDelete }: Readonly<DraftRo
       : t('mweb.hostManage.draftExpiresWithinHour');
 
   return (
-    <Stack
-      direction="row"
-      spacing={1}
-      data-testid={expiring ? `draft-expiring-${draft.id}` : `draft-row-${draft.id}`}
-      sx={{ alignItems: 'center', px: 2, py: 2 }}
-    >
-      <Box sx={{ flex: 1, minWidth: 0 }}>
-        <Typography noWrap sx={{ fontSize: '0.9375rem', fontWeight: 600 }}>
-          {draft.pod_title || t('mweb.hostManage.untitledPod')}
-        </Typography>
-        <Typography
-          variant="caption"
-          noWrap
-          sx={{ color: 'text.secondary', display: 'block' }}
-        >
-          Step {step + 1}/{STEP_TITLES.length} · {STEP_TITLES[step]}
-          {when ? ` · ${when}` : ''}
-        </Typography>
-        {expiring ? (
-          <Typography sx={{ fontSize: 13, fontWeight: 700, color: 'warning.main', pt: 0.25 }}>
-            {countdown}
+    <SwipeToDelete testId={`draft-swipe-${draft.id}`} onDelete={() => onDelete(draft.id)}>
+      <Stack
+        direction="row"
+        spacing={1}
+        data-testid={expiring ? `draft-expiring-${draft.id}` : `draft-row-${draft.id}`}
+        sx={{ alignItems: 'center', px: 2, py: 2 }}
+      >
+        <Box sx={{ flex: 1, minWidth: 0 }}>
+          <Typography sx={{ fontSize: '0.9375rem', fontWeight: 600, overflowWrap: 'anywhere' }}>
+            {draft.pod_title || t('mweb.hostManage.untitledPod')}
           </Typography>
-        ) : null}
-      </Box>
-      <DuncitButton
-        component={RouterLink}
-        to={`/create-pod/${draft.id}`}
-        variant={expiring ? 'contained' : 'outlined'}
-        color={expiring ? 'primary' : 'secondary'}
-        sx={expiring ? undefined : { bgcolor: 'action.hover', border: 0 }}
-      >
-        {t('mweb.common.continue')}
-      </DuncitButton>
-      <DuncitIconButton
-        aria-label={t('mweb.common.deleteDraft2')}
-        onClick={() => onDelete(draft.id)}
-        size="small"
-        color="error"
-      >
-        <DeleteOutlineIcon fontSize="small" />
-      </DuncitIconButton>
-    </Stack>
+          <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block' }}>
+            {[stepLine, when].filter(Boolean).join(' · ')}
+          </Typography>
+          {expiring ? (
+            <Typography sx={{ fontSize: 13, fontWeight: 700, color: 'warning.main', pt: 0.25 }}>
+              {countdown}
+            </Typography>
+          ) : null}
+        </Box>
+        <DuncitButton
+          component={RouterLink}
+          to={`/create-pod/${draft.id}`}
+          variant={expiring ? 'contained' : 'outlined'}
+          color={expiring ? 'primary' : 'secondary'}
+          sx={expiring ? undefined : { bgcolor: 'action.hover', border: 0 }}
+        >
+          {t('mweb.common.continue')}
+        </DuncitButton>
+        <DuncitIconButton
+          aria-label={t('mweb.common.deleteDraft2')}
+          onClick={() => onDelete(draft.id)}
+          size="small"
+          color="error"
+        >
+          <DeleteOutlineIcon fontSize="small" />
+        </DuncitIconButton>
+      </Stack>
+    </SwipeToDelete>
   );
 }

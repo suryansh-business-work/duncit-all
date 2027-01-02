@@ -48,7 +48,7 @@ export default function EcommDashboardPage() {
     <DuncitDashboard
       dashboardId="partners.ecomm"
       header={
-        <Stack spacing={2.25}>
+        <Stack spacing={2}>
           <Box
             sx={{
               p: 2.5,

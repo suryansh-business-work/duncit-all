@@ -32,26 +32,33 @@ export default function RentalTimelineSection({ events, money }: Readonly<Props>
                 component="li"
                 key={`${event.type}-${event.at}`}
                 data-testid="rental-detail-event"
-                sx={{ listStyle: 'none', borderLeft: 2, borderColor: 'divider', pl: 1.5 }}
+                sx={{ listStyle: 'none', display: 'flex', gap: 1.5 }}
               >
-                <Stack direction="row" spacing={1} sx={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
-                  <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                    {t(rentalEventKey(event.type))}
+                <Box
+                  aria-hidden
+                  data-testid="rental-detail-event-dot"
+                  sx={{ width: 10, height: 10, mt: 0.5, borderRadius: '50%', bgcolor: 'primary.main', flexShrink: 0 }}
+                />
+                <Box sx={{ flex: 1, minWidth: 0 }}>
+                  <Stack direction="row" spacing={1} sx={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
+                    <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                      {t(rentalEventKey(event.type))}
+                    </Typography>
+                    {event.amount != null && (
+                      <Typography variant="body2" sx={{ fontWeight: 600, whiteSpace: 'nowrap' }}>
+                        {bookingMoney(money, event.amount)}
+                      </Typography>
+                    )}
+                  </Stack>
+                  <Typography variant="caption" color="text.secondary" component="p">
+                    {by}
                   </Typography>
-                  {event.amount != null && (
-                    <Typography variant="body2" sx={{ fontWeight: 600, whiteSpace: 'nowrap' }}>
-                      {bookingMoney(money, event.amount)}
+                  {event.detail && (
+                    <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
+                      {event.detail}
                     </Typography>
                   )}
-                </Stack>
-                <Typography variant="caption" color="text.secondary" component="p">
-                  {by}
-                </Typography>
-                {event.detail && (
-                  <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
-                    {event.detail}
-                  </Typography>
-                )}
+                </Box>
               </Box>
             );
           })}

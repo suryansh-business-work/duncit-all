@@ -10,6 +10,7 @@ import { ScrollRail } from '@/components/ScrollRail';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useClubFollow } from '@/hooks/useFollow';
 import type { SearchClubResult } from '@/hooks/useSearch';
+import { radii } from '@duncit/auth-tokens';
 import { coverImageUrl } from '@duncit/utils';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -39,7 +40,7 @@ export function SearchClubCard({ result, categoryName, onOpenClub, onOpenPod }: 
   let body: ReactNode = null;
   if (pods.length > 0) {
     body = (
-      <ScrollRail testID={`search-club-${club.club_id}-pods`} gap={12} paddingVertical={2}>
+      <ScrollRail testID={`search-club-${club.club_id}-pods`} gap={12} paddingVertical={2} depth>
         {pods.map((pod) => (
           <PodCard
             key={pod.id}
@@ -71,7 +72,7 @@ export function SearchClubCard({ result, categoryName, onOpenClub, onOpenPod }: 
             <YStack
               width={52}
               height={52}
-              borderRadius={12}
+              borderRadius={radii.xs}
               overflow="hidden"
               backgroundColor="$soft"
               alignItems="center"
@@ -103,7 +104,7 @@ export function SearchClubCard({ result, categoryName, onOpenClub, onOpenPod }: 
                     {categoryName}
                   </Text>
                 ) : null}
-                <XStack alignItems="center" gap={3}>
+                <XStack alignItems="center" gap={4}>
                   <MaterialIcons name="people" size={14} color={muted} />
                   <Text fontSize={12} fontWeight="500" color="$muted" numberOfLines={1}>
                     {followersText(followers)}

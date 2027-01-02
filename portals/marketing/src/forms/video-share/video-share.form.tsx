@@ -34,12 +34,13 @@ export default function VideoShareForm({ open, initialValues, submitting, onClos
               required
               slotProps={{ htmlInput: { 'data-testid': 'video-share-title' } }}
             />
-            <RhfTextField control={control} name="description" label={t('marketing.videoGen.final.fieldDescription')} multiline minRows={2} />
-            <RhfTextField control={control} name="cta_label" label={t('marketing.videoGen.brief.ctaLabel')} slotProps={{ htmlInput: { maxLength: SHARE_LIMITS.ctaLabel } }} />
+            <RhfTextField control={control} name="description" label={t('marketing.videoGen.final.fieldDescription')} hint={t('marketing.videoGen.final.fieldDescriptionHint')} multiline minRows={2} />
+            <RhfTextField control={control} name="cta_label" label={t('marketing.videoGen.brief.ctaLabel')} hint={t('marketing.videoGen.final.ctaLabelHint')} slotProps={{ htmlInput: { maxLength: SHARE_LIMITS.ctaLabel } }} />
             <RhfTextField
               control={control}
               name="cta_url"
               label={t('marketing.videoGen.brief.ctaUrl')}
+              hint={t('marketing.videoGen.final.ctaUrlHint')}
               type="url"
               slotProps={{ htmlInput: { inputMode: 'url', 'data-testid': 'video-share-link' } }}
             />

@@ -78,7 +78,7 @@ export const ContactRow = memo(function ContactRow({
           </YStack>
         )}
         <YStack flex={1}>
-          <XStack alignItems="center" gap={6}>
+          <XStack alignItems="center" gap={8}>
             <Text fontSize={15} fontWeight="600" color="$color" numberOfLines={1} flexShrink={1}>
               {name}
             </Text>

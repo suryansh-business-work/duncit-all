@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
 import type { Control } from 'react-hook-form';
-import { Text } from 'tamagui';
+import { Text, XStack, YStack } from 'tamagui';
 import type { BrandFormValues } from '@duncit/forms/schemas';
 
 import { FormTextField } from '@/components/FormTextField';
@@ -142,6 +142,21 @@ const INTRO: Readonly<Record<TextStepKey, string>> = {
 
 const upperCase = (text: string) => text.toUpperCase();
 
+/** Short fields that share a line with their neighbour. */
+const HALF: ReadonlySet<TextFieldName> = new Set(['city', 'state', 'postal_code', 'country']);
+
+/** The rows line by line: two neighbouring short fields share one. */
+function toLines(rows: readonly TextRow[]): TextRow[][] {
+  const lines: TextRow[][] = [];
+  for (const row of rows) {
+    const last = lines.at(-1);
+    const first = last?.[0];
+    if (first && last?.length === 1 && HALF.has(first.name) && HALF.has(row.name)) last.push(row);
+    else lines.push([row]);
+  }
+  return lines;
+}
+
 interface Props {
   step: TextStepKey;
   control: Control<BrandFormValues>;
@@ -156,18 +171,23 @@ export function TextStep({ step, control, locked }: Readonly<Props>) {
       <Text fontSize={13} color="$muted">
         {t(INTRO[step])}
       </Text>
-      {ROWS[step].map(({ name, label, hint, upper, ...input }) => (
-        <FormTextField
-          key={name}
-          {...input}
-          control={control}
-          name={name}
-          label={label.includes('.') ? t(label) : label}
-          hint={hint ? t(hint) : undefined}
-          autoCapitalize={upper ? 'characters' : input.autoCapitalize}
-          format={upper ? upperCase : undefined}
-          editable={!locked}
-        />
+      {toLines(ROWS[step]).map((line) => (
+        <XStack key={line[0]?.name} gap={12} alignItems="flex-start">
+          {line.map(({ name, label, hint, upper, ...input }) => (
+            <YStack key={name} flex={1}>
+              <FormTextField
+                {...input}
+                control={control}
+                name={name}
+                label={label.includes('.') ? t(label) : label}
+                hint={hint ? t(hint) : undefined}
+                autoCapitalize={upper ? 'characters' : input.autoCapitalize}
+                format={upper ? upperCase : undefined}
+                editable={!locked}
+              />
+            </YStack>
+          ))}
+        </XStack>
       ))}
     </>
   );

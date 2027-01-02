@@ -64,6 +64,7 @@ export default function IdentitySection({ form, setForm }: Readonly<Props>) {
 
       <TextField
         label={t('admin.branding.appName')}
+        helperText={t('admin.branding.appNameHint')}
         value={form.app_name}
         onChange={(e) => update('app_name', e.target.value)}
         fullWidth
@@ -94,6 +95,7 @@ export default function IdentitySection({ form, setForm }: Readonly<Props>) {
         />
         <TextField
           label={t('admin.branding.supportEmail')}
+          helperText={t('admin.branding.supportEmailHint')}
           value={form.support_email}
           onChange={(e) => update('support_email', e.target.value)}
           fullWidth

@@ -1,4 +1,5 @@
 import { Box, Stack, Typography } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { spacedVenuePairingCode, spokenVenuePairingCode, venuePairingClock } from '@duncit/utils';
 import { useFloorCopy } from '../common/copy';
 import type { PairingCode } from './devices.documents';
@@ -29,17 +30,12 @@ export default function PairingCodePanel({ pairing, waiting = false }: Readonly<
         component="img"
         src={pairing.qr_data_url}
         alt={t('venueSmartCameras.devices.pair.qrAlt')}
-        sx={{ width: QR_SIZE, height: QR_SIZE, borderRadius: 2, opacity: expired ? 0.2 : 1 }}
+        sx={{ width: QR_SIZE, height: QR_SIZE, borderRadius: `${radii.xs}px`, opacity: expired ? 0.2 : 1 }}
         data-testid="pairing-code-qr"
       />
       <Typography role="timer" sx={{ fontWeight: 600, color: expired ? 'error.main' : 'primary.main' }} data-testid="pairing-code-countdown">
         {expired ? t('venueSmartCameras.devices.pair.expired') : t('venueSmartCameras.devices.pair.worksFor', { vars: { time: venuePairingClock(left) } })}
       </Typography>
-      {waiting && !expired ? (
-        <Typography role="status" variant="body2" sx={{ color: 'text.secondary' }} data-testid="pairing-code-waiting">
-          {t('venueSmartCameras.devices.pair.waiting')}
-        </Typography>
-      ) : null}
       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
         {t('venueSmartCameras.devices.pair.orCode')}
       </Typography>
@@ -51,6 +47,11 @@ export default function PairingCodePanel({ pairing, waiting = false }: Readonly<
       >
         {spacedVenuePairingCode(pairing.code)}
       </Typography>
+      {waiting && !expired ? (
+        <Typography role="status" variant="body2" sx={{ color: 'text.secondary' }} data-testid="pairing-code-waiting">
+          {t('venueSmartCameras.devices.pair.waiting')}
+        </Typography>
+      ) : null}
     </Stack>
   );
 }

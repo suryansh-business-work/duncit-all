@@ -7,14 +7,10 @@ import HeaderLeading from '../HeaderLeading';
 import HeaderQuickActions from '../HeaderQuickActions';
 import HeaderSearchButton from '../HeaderSearchButton';
 import HeaderToast from '../HeaderToast';
-import HeaderVerifyEmail from '../HeaderVerifyEmail';
 import { formatRelative } from '../queries';
 import { fallbackT } from '../../../i18n/fallback';
 
 vi.mock('../HeaderNotificationsBell', () => ({ default: () => <span data-testid="bell" /> }));
-vi.mock('../HeaderDeliveryAddress', () => ({
-  default: (p: { signedIn: boolean }) => <span data-testid="delivery" data-signed={String(p.signedIn)} />,
-}));
 
 const Where = () => {
   const { pathname, search } = useLocation();
@@ -72,16 +68,6 @@ describe('HeaderLeading', () => {
     lead({ hideLocation: true, selectedLocationName: 'Pune' });
     expect(screen.queryByTestId('header-location')).not.toBeInTheDocument();
     expect(screen.queryByText('Pune')).not.toBeInTheDocument();
-  });
-
-  it('swaps the city pill for the delivery address on the Pod Shop, passing the sign-in state', () => {
-    lead({ deliveryAddress: true, signedIn: true });
-    expect(screen.getByTestId('delivery')).toHaveAttribute('data-signed', 'true');
-  });
-
-  it('defaults to a signed-out delivery pill', () => {
-    lead({ deliveryAddress: true });
-    expect(screen.getByTestId('delivery')).toHaveAttribute('data-signed', 'false');
   });
 });
 
@@ -154,23 +140,15 @@ describe('HeaderToast', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  it('keeps the title and body written while it fades out', () => {
+    const { rerender } = render(<HeaderToast toast={{ title: 'Hi', body: 'There' }} onClose={vi.fn()} />);
+    rerender(<HeaderToast toast={null} onClose={vi.fn()} />);
+    expect(screen.getByTestId('header-toast-alert')).toHaveTextContent('HiThere');
+  });
+
   it('renders nothing while there is no toast', () => {
     render(<HeaderToast toast={null} onClose={vi.fn()} />);
     expect(screen.queryByTestId('header-toast-alert')).not.toBeInTheDocument();
-  });
-});
-
-describe('HeaderVerifyEmail', () => {
-  it('opens verification on press, Enter and Space only', () => {
-    const onOpen = vi.fn();
-    render(<HeaderVerifyEmail onOpen={onOpen} />);
-    const banner = screen.getByTestId('verify-email-banner');
-    expect(banner).toHaveTextContent(fallbackT('mweb.home.verifyYourEmail'));
-    fireEvent.click(banner);
-    fireEvent.keyDown(banner, { key: 'Enter' });
-    fireEvent.keyDown(banner, { key: ' ' });
-    fireEvent.keyDown(banner, { key: 'a' });
-    expect(onOpen).toHaveBeenCalledTimes(3);
   });
 });
 

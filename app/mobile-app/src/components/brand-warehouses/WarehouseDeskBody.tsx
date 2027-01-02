@@ -1,10 +1,12 @@
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import type { BrandWarehouse } from '@/hooks/useBrandWarehouses';
 import { useTranslation } from '@/hooks/useTranslation';
 import { WarehouseCard, type WarehouseCardProps } from './WarehouseCard';
+import { RiseItem } from '@/animations/RiseItem';
 
 interface Props extends Omit<WarehouseCardProps, 'warehouse'> {
   isLoading: boolean;
@@ -66,12 +68,14 @@ export function WarehouseDeskBody({
     );
   }
   return (
-    <SurfaceCard testID="brand-warehouses-list" padding={0} paddingVertical={4} overflow="hidden">
+    <YStack gap={spacing.cardGap} testID="brand-warehouses-list">
       {warehouses.map((w, index) => (
-        <YStack key={w.id} borderTopWidth={index === 0 ? 0 : 1} borderColor="$borderColor">
-          <WarehouseCard warehouse={w} {...card} />
-        </YStack>
+        <RiseItem key={w.id} index={index}>
+          <SurfaceCard padding={0} overflow="hidden">
+            <WarehouseCard warehouse={w} {...card} />
+          </SurfaceCard>
+        </RiseItem>
       ))}
-    </SurfaceCard>
+    </YStack>
   );
 }

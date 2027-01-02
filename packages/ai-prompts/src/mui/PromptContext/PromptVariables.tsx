@@ -42,7 +42,7 @@ export function PromptVariables({ kind, variables }: Readonly<VariablesProps>) {
           {copy.variablesEmpty}
         </Typography>
       ) : (
-        <Stack spacing={0.75} sx={{ mt: 1 }}>
+        <Stack spacing={1} sx={{ mt: 1 }}>
           {variables.map((v) => (
             <Stack key={v.name} direction="row" spacing={1} sx={{
               alignItems: "flex-start"

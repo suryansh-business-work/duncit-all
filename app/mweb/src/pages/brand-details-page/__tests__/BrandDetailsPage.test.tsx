@@ -36,6 +36,18 @@ describe('BrandDetailsPage', () => {
     expect(where()).toBe(address);
   });
 
+  it('lists the doors as products, pickup addresses, setup, then settings', async () => {
+    renderDetails(brand({ status: 'APPROVED' }));
+    await screen.findByTestId('brand-details-setup');
+    const doors = screen.getAllByTestId(/^brand-details-(products|warehouses|setup|settings)$/);
+    expect(doors.map((door) => door.dataset.testid)).toEqual([
+      'brand-details-products',
+      'brand-details-warehouses',
+      'brand-details-setup',
+      'brand-details-settings',
+    ]);
+  });
+
   it('offers no products until the brand is approved, and its setup stays editable', async () => {
     renderDetails(brand({ status: 'DRAFT' }));
     expect(await screen.findByTestId('brand-details-setup')).toHaveTextContent('Edit setup');
@@ -69,21 +81,21 @@ describe('BrandDetailsPage', () => {
         reviewer_notes: 'Looks good',
       }),
     );
-    const facts = await screen.findByTestId('brand-completion');
-    expect(facts).toHaveTextContent('90%');
+    expect(await screen.findByTestId('brand-completion')).toHaveTextContent('90%');
+    const facts = screen.getByTestId('brand-facts');
     expect(facts).toHaveTextContent('Pets, Toys');
     expect(facts).toHaveTextContent('Looks good');
-    expect(screen.getByTestId('brand-details-header')).toHaveTextContent('Pet things');
+    expect(screen.getByTestId('brand-details-header')).toHaveTextContent('Pet things · BR-1');
   });
 
   it('writes a dash where a new brand has nothing yet', async () => {
     renderDetails(
       brand({ brand_name: '', brand_no: '', logo_url: '', tagline: '', completion: null, product_categories: null, contact_email: '', reviewer_notes: '' }),
     );
-    const facts = await screen.findByTestId('brand-completion');
-    expect(facts).toHaveTextContent('0%');
-    expect(facts).toHaveTextContent('—');
-    expect(screen.getByTestId('brand-details-header')).toHaveTextContent('Untitled brand');
+    expect(await screen.findByTestId('brand-completion')).toHaveTextContent('0%');
+    expect(screen.getByTestId('brand-facts')).toHaveTextContent('—');
+    // No logo: the avatar is the name's first letter.
+    expect(screen.getByTestId('brand-details-header')).toHaveTextContent('UUntitled brand');
   });
 
   it('says the brand could not be found', async () => {
@@ -196,7 +208,7 @@ describe('its sales and its activity log', () => {
     expect(row).toHaveTextContent('New value: Pet things');
     expect(row).toHaveTextContent('Old value: —');
     expect(row).toHaveTextContent('Asha · Owner · App');
-    fireEvent.click(screen.getByRole('button', { name: 'Page 2 of 3' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
     const asked = () => sent.filter(({ name }) => name === 'MwebBrandChangeLogs');
     await waitFor(() => expect(asked()).toHaveLength(2));
     expect(asked().map(({ variables }) => variables)).toMatchObject([

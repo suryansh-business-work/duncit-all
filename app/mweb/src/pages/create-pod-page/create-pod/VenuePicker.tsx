@@ -2,6 +2,7 @@ import { Box, Card, CardActionArea, Chip, Stack, Typography } from '@mui/materia
 import { useTheme } from '@mui/material/styles';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
+import { radii } from '@duncit/auth-tokens';
 import { requiredLabel } from '../../../forms/components/requiredLabel';
 import { useTranslation } from '../../../i18n/useTranslation';
 import type { CreatePodVenue } from './create-pod.types';
@@ -54,7 +55,7 @@ export default function VenuePicker({ venues, selectedId, onSelect, required }: 
                 <Box
                   sx={{
                     height: 96,
-                    borderRadius: '18px',
+                    borderRadius: `${radii.xs}px`,
                     mb: 1,
                     bgcolor: 'action.hover',
                     backgroundImage: venue.cover_image_url ? `url(${venue.cover_image_url})` : undefined,
@@ -81,7 +82,7 @@ export default function VenuePicker({ venues, selectedId, onSelect, required }: 
                     <Typography variant="caption" noWrap>{locality}</Typography>
                   </Stack>
                 )}
-                <Stack direction="row" spacing={0.5} sx={{ mt: 1, flexWrap: 'wrap', gap: 0.75 }}>
+                <Stack direction="row" spacing={0.5} sx={{ mt: 1, flexWrap: 'wrap', gap: 1 }}>
                   {venue.venue_type && <Chip size="small" label={venue.venue_type} sx={INFO_CHIP_SX} />}
                   {typeof venue.capacity === 'number' && venue.capacity > 0 && (
                     <Chip

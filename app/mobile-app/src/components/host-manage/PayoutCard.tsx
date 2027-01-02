@@ -4,6 +4,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { hostPayoutLines, hostPayoutTotal, type HostPayoutLine } from '@duncit/utils';
 
+import { spacing } from '@duncit/auth-tokens';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import type { HostPayout } from '@/hooks/useHostPayouts';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -21,7 +22,7 @@ function StatusPill({ status }: Readonly<{ status: string }>) {
     <XStack
       alignSelf="flex-start"
       height={24}
-      paddingHorizontal={10}
+      paddingHorizontal={8}
       alignItems="center"
       borderRadius={999}
       backgroundColor={STATUS_BG[status as Status] ?? '$muted'}
@@ -35,8 +36,8 @@ function StatusPill({ status }: Readonly<{ status: string }>) {
 
 function PayoutLine({ label, value }: Readonly<{ label: string; value: string }>) {
   return (
-    <XStack justifyContent="space-between">
-      <Text fontSize={12} color="$muted">
+    <XStack gap={spacing.sm} justifyContent="space-between">
+      <Text flexShrink={1} fontSize={12} color="$muted">
         {label}
       </Text>
       <Text fontSize={12} color="$color">
@@ -81,7 +82,7 @@ export function PayoutCard({ payout, symbol, first }: Readonly<Props>) {
         alignItems="center"
         gap={12}
         paddingHorizontal={16}
-        paddingVertical={14}
+        paddingVertical={12}
       >
         <YStack flex={1} gap={8}>
           <Text fontSize={15} fontWeight="600" color="$color" numberOfLines={1}>
@@ -100,13 +101,13 @@ export function PayoutCard({ payout, symbol, first }: Readonly<Props>) {
         <MaterialIcons name={open ? 'expand-less' : 'expand-more'} size={22} color={muted} />
       </XStack>
       {open ? (
-        <YStack gap={8} paddingHorizontal={16} paddingBottom={14}>
+        <YStack gap={8} paddingHorizontal={16} paddingBottom={12}>
           {lines.map((line) => (
             <PayoutLine key={line.key} label={label(line)} value={fmt(line.value)} />
           ))}
           <YStack height={1} backgroundColor="$borderColor" />
-          <XStack justifyContent="space-between">
-            <Text fontSize={14} fontWeight="600" color="$color">
+          <XStack gap={spacing.sm} justifyContent="space-between">
+            <Text flexShrink={1} fontSize={14} fontWeight="600" color="$color">
               {label(total)}
             </Text>
             <Text fontSize={14} fontWeight="700" color="$accent">

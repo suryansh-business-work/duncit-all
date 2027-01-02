@@ -25,7 +25,7 @@ export default function OrderTrackingTimeline({ steps, testId }: Readonly<Props>
         const { Icon, color } = stepDot(step);
         const isLast = i === steps.length - 1;
         return (
-          <Stack key={step.status} direction="row" spacing={1.25} sx={{
+          <Stack key={step.status} direction="row" spacing={1.5} sx={{
             alignItems: "flex-start"
           }}>
             <Stack sx={{

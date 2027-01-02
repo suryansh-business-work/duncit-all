@@ -7,19 +7,32 @@ import { STORE_TOKENS as T } from '../theme/tokens';
 export const WITH_SUMMARY_SX = {
   display: 'grid',
   alignItems: 'start',
-  gap: { xs: '32px', md: '64px' },
-  gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 1fr) 420px' },
+  gap: { xs: '16px', md: '32px' },
+  gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 1fr) 400px' },
 } as const;
 
-/** The sand panel an order's money sits in: cart, checkout and the placed order. */
-export function SummaryPanel({ title, children }: Readonly<{ title: string; children: ReactNode }>) {
+/** The edged cream card the cart and checkout are built from. */
+export const CARD_SX = { bgcolor: T.surface, border: 1, borderColor: T.border, borderRadius: `${T.radius.card}px` } as const;
+
+interface SummaryPanelProps {
+  title: string;
+  /** A card of its own over the money, e.g. what is being bought. */
+  above?: ReactNode;
+  children: ReactNode;
+}
+
+/** The card an order's money sits in: cart, checkout and the placed order. */
+export function SummaryPanel({ title, above, children }: Readonly<SummaryPanelProps>) {
   return (
-    <Box component="aside" aria-label={title} sx={{ bgcolor: T.brandTint, borderRadius: `${T.radius.card}px`, px: { xs: '20px', md: '32px' }, py: { xs: '24px', md: '32px' }, '& .MuiDivider-root': { borderColor: T.inputBorder } }}>
-      <Typography variant="h3" component="h2" sx={{ fontSize: { xs: '1.75rem', md: '1.75rem' }, mb: '20px' }}>
-        {title}
-      </Typography>
-      {children}
-    </Box>
+    <Stack component="aside" aria-label={title} sx={{ gap: '16px', '& .MuiDivider-root': { borderColor: T.border } }}>
+      {above ? <Box sx={{ ...CARD_SX, p: '16px' }}>{above}</Box> : null}
+      <Box sx={{ ...CARD_SX, p: '20px' }}>
+        <Typography variant="h3" component="h2" sx={{ fontSize: { md: '1.25rem' }, mb: '16px' }}>
+          {title}
+        </Typography>
+        {children}
+      </Box>
+    </Stack>
   );
 }
 

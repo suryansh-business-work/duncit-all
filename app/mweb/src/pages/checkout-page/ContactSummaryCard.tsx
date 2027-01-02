@@ -1,13 +1,16 @@
-import { useWatch, type Control } from 'react-hook-form';
+import type { Control } from 'react-hook-form';
 import { Skeleton, Stack, Typography } from '@mui/material';
 import { useTranslation } from '../../i18n/useTranslation';
 import RhfTextField from '../../forms/components/RhfTextField';
 import type { CheckoutContact, CheckoutForm } from './queries';
+import { useContactSummary } from './useContactSummary';
 
 interface Props {
   control: Control<CheckoutForm>;
   contact: CheckoutContact | null;
   loading: boolean;
+  /** Inside a sheet that already says "Contact details". */
+  hideTitle?: boolean;
 }
 
 interface RowProps {
@@ -16,29 +19,18 @@ interface RowProps {
   testId: string;
 }
 
+const ROW_SX = { alignItems: 'baseline', justifyContent: 'space-between' } as const;
+const LABEL_SX = { color: 'text.secondary', flex: '0 0 auto', fontWeight: 600 } as const;
+const BOX_SX = { px: 1.5, py: 1.5, borderRadius: '16px', border: '1px solid', borderColor: 'divider' } as const;
+
 /** One label/value line in the read-only contact card. */
 function ContactRow({ label, value, testId }: Readonly<RowProps>) {
   return (
-    <Stack data-testid={testId} direction="row" spacing={1.5} sx={{
-      alignItems: "baseline"
-    }}>
-      <Typography
-        variant="caption"
-        sx={{
-          color: "text.secondary",
-          width: 56,
-          flex: '0 0 auto',
-          fontWeight: 600
-        }}>
+    <Stack data-testid={testId} direction="row" spacing={1.5} sx={ROW_SX}>
+      <Typography variant="caption" sx={LABEL_SX}>
         {label}
       </Typography>
-      <Typography
-        variant="body2"
-        sx={{
-          fontWeight: 700,
-          minWidth: 0,
-          wordBreak: 'break-word'
-        }}>
+      <Typography variant="body2" sx={{ fontWeight: 700, minWidth: 0, textAlign: 'right', wordBreak: 'break-word' }}>
         {value || '—'}
       </Typography>
     </Stack>
@@ -48,17 +40,8 @@ function ContactRow({ label, value, testId }: Readonly<RowProps>) {
 /** Placeholder line shown while the `me` query is still loading. */
 function ContactRowSkeleton({ label, testId }: Readonly<{ label: string; testId: string }>) {
   return (
-    <Stack data-testid={testId} direction="row" spacing={1.5} sx={{
-      alignItems: "baseline"
-    }}>
-      <Typography
-        variant="caption"
-        sx={{
-          color: "text.secondary",
-          width: 56,
-          flex: '0 0 auto',
-          fontWeight: 600
-        }}>
+    <Stack data-testid={testId} direction="row" spacing={1.5} sx={ROW_SX}>
+      <Typography variant="caption" sx={LABEL_SX}>
         {label}
       </Typography>
       <Skeleton variant="text" width="62%" sx={{ minWidth: 0 }} />
@@ -74,34 +57,27 @@ function ContactRowSkeleton({ label, testId }: Readonly<{ label: string; testId:
  * exception is an account with no email: the receipt still needs an address, so
  * it is typed here.
  */
-export default function ContactSummaryCard({ control, contact, loading }: Readonly<Props>) {
+export default function ContactSummaryCard({ control, contact, loading, hideTitle = false }: Readonly<Props>) {
   const { t } = useTranslation();
   const nameLabel = t('mweb.checkout.contactName');
   const emailLabel = t('mweb.checkout.contactEmail');
   const phoneLabel = t('mweb.checkout.contactPhone');
-  const [fullName, email, ext, phone] = useWatch({
-    control,
-    name: ['full_name', 'email', 'phone_extension', 'phone_number'],
-  });
-  const resolvedName = contact?.fullName || fullName || '';
-  const resolvedEmail = contact?.email || email || '';
-  const resolvedExt = contact?.phoneExtension || ext || '';
-  const resolvedPhone = contact?.phoneNumber || phone || '';
-  // A number with no code in front of it, or a code with no number, is not a phone line.
-  const phoneLine = resolvedPhone ? [resolvedExt, resolvedPhone].filter(Boolean).join(' ') : '';
+  const values = useContactSummary(control, contact);
   const askEmail = !loading && !!contact && !contact.email;
 
   return (
-    <Stack data-testid="contact-summary-card" spacing={1.25}>
-      <Typography
-        variant="overline"
-        sx={{
-          color: "text.secondary",
-          fontWeight: 700
-        }}>
-        {t('mweb.checkout.contactDetails')}
-      </Typography>
-      <Stack data-testid="checkout-contact-summary" spacing={0.75} sx={{ px: 1.5, py: 1.25, borderRadius: '16px', border: '1px solid', borderColor: 'divider' }}>
+    <Stack data-testid="contact-summary-card" spacing={1.5}>
+      {!hideTitle && (
+        <Typography
+          variant="overline"
+          sx={{
+            color: "text.secondary",
+            fontWeight: 700
+          }}>
+          {t('mweb.checkout.contactDetails')}
+        </Typography>
+      )}
+      <Stack data-testid="checkout-contact-summary" spacing={1} sx={hideTitle ? undefined : BOX_SX}>
         {loading ? (
           <>
             <ContactRowSkeleton label={nameLabel} testId="contact-summary-card-name" />
@@ -110,9 +86,9 @@ export default function ContactSummaryCard({ control, contact, loading }: Readon
           </>
         ) : (
           <>
-            <ContactRow label={nameLabel} value={resolvedName} testId="contact-summary-card-name" />
-            <ContactRow label={emailLabel} value={resolvedEmail} testId="contact-summary-card-email" />
-            <ContactRow label={phoneLabel} value={phoneLine} testId="contact-summary-card-phone" />
+            <ContactRow label={nameLabel} value={values.name} testId="contact-summary-card-name" />
+            <ContactRow label={emailLabel} value={values.email} testId="contact-summary-card-email" />
+            <ContactRow label={phoneLabel} value={values.phone} testId="contact-summary-card-phone" />
           </>
         )}
       </Stack>

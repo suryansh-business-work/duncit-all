@@ -8,6 +8,8 @@ import { POD_CHALLENGES } from '../../components/pod-challenge/queries';
 import { CreateChallengeForm, type CreateChallengeValues } from './create-challenge-form';
 import HostChallengePanel from './HostChallengePanel';
 import { CREATE_POD_CHALLENGE, POD_CHALLENGE_SETUP } from './queries';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
+import { SURFACE_SX } from '../../theme';
 
 /**
  * Host Studio > Your Pods > ⋮ > Challenges. The templates offered are only
@@ -35,26 +37,28 @@ export default function HostPodChallengesPage() {
   const challenges = list.data?.podChallenges ?? [];
 
   return (
-    <Stack spacing={2.5} sx={{ p: 2, pb: 4 }} data-testid="host-pod-challenges-page">
+    <Stack spacing={2.5} sx={{ pb: 4, ...RISE_CHILDREN_SX }} data-testid="host-pod-challenges-page">
       <PageBackHeader title={t('mweb.challenge.hostTitle')} backLabel={t('mweb.challenge.back')} />
       {(setup.loading || list.loading) && !config && <CircularProgress aria-label={t('mweb.challenge.loading')} />}
       {setup.error && <Alert severity="error">{setup.error.message}</Alert>}
       {config && !config.enabled && <Alert severity="info">{t('mweb.challenge.notEnabled')}</Alert>}
       {config?.enabled && config.templates.length === 0 && <Alert severity="info">{t('mweb.challenge.noTemplates')}</Alert>}
       {config?.enabled && config.templates.length > 0 && (
-        <Stack spacing={1}>
-          <Typography variant="subtitle1" component="h2" sx={{ fontWeight: 700 }}>
-            {t('mweb.challenge.newChallenge')}
-          </Typography>
-          <CreateChallengeForm templates={config.templates} defaultTemplateId={config.default_template_id ?? null} saving={createState.loading} onSubmit={add} />
+        <>
           {config.require_challenge && challenges.length === 0 && <Alert severity="warning">{t('mweb.challenge.required')}</Alert>}
-        </Stack>
+          <Stack spacing={1.5} sx={{ ...SURFACE_SX, p: 2 }}>
+            <Typography variant="h6" component="h2" sx={{ fontWeight: 700 }}>
+              {t('mweb.challenge.newChallenge')}
+            </Typography>
+            <CreateChallengeForm templates={config.templates} defaultTemplateId={config.default_template_id ?? null} saving={createState.loading} onSubmit={add} />
+          </Stack>
+        </>
       )}
       {challenges.map((c) => (
         <HostChallengePanel key={c.id} challengeId={c.id} />
       ))}
       {config && challenges.length === 0 && !list.loading && (
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+        <Typography variant="body2" sx={{ color: 'text.secondary', textAlign: 'center' }}>
           {t('mweb.challenge.noChallengesYet')}
         </Typography>
       )}

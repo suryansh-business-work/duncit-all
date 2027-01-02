@@ -1,6 +1,7 @@
 import { Box, keyframes } from '@mui/material';
 import { semantic } from '@duncit/auth-tokens';
 import { useTranslation } from '../i18n/useTranslation';
+import { REDUCED_MOTION } from '../theme/motion';
 
 interface Props {
   variant: 'processing' | 'success';
@@ -8,11 +9,12 @@ interface Props {
   /** Screen-reader name for the success tick when it is not a payment
    * (e.g. an email just verified). Defaults to "Payment successful". */
   label?: string;
+  /** A booking or payment success draws the tick in the theme's own colour. */
+  brand?: boolean;
 }
 
-// The checkmark is a fixed brand-success green regardless of colour mode —
-// same value as the theme's success token, named once here so it's not
-// repeated inline across the circle + check strokes below.
+// Outside a purchase (an email verified) the tick stays the success green,
+// whatever the colour mode.
 const SUCCESS_STROKE = semantic.success;
 
 const bounce = keyframes`
@@ -71,7 +73,7 @@ function ProcessingDots({ size }: Readonly<{ size: number }>) {
   );
 }
 
-function SuccessCheck({ size, label }: Readonly<{ size: number; label?: string }>) {
+function SuccessCheck({ size, label, brand }: Readonly<{ size: number; label?: string; brand?: boolean }>) {
   const { t } = useTranslation();
   return (
     <Box
@@ -85,7 +87,9 @@ function SuccessCheck({ size, label }: Readonly<{ size: number; label?: string }
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
+        color: brand ? 'primary.main' : SUCCESS_STROKE,
         animation: `${popIn} 480ms cubic-bezier(.2,.8,.2,1) both`,
+        [REDUCED_MOTION]: { animation: 'none' },
       }}
     >
       <Box
@@ -99,7 +103,7 @@ function SuccessCheck({ size, label }: Readonly<{ size: number; label?: string }
           cy={30}
           r={26}
           fill="none"
-          stroke={SUCCESS_STROKE}
+          stroke="currentColor"
           strokeWidth={4}
           strokeLinecap="round"
           sx={{
@@ -108,13 +112,14 @@ function SuccessCheck({ size, label }: Readonly<{ size: number; label?: string }
             transformOrigin: 'center',
             transform: 'rotate(-90deg)',
             animation: `${drawCircle} 600ms ease-out forwards`,
+            [REDUCED_MOTION]: { animation: 'none', strokeDashoffset: 0 },
           }}
         />
         <Box
           component="path"
           d="M18 31 L27 40 L43 22"
           fill="none"
-          stroke={SUCCESS_STROKE}
+          stroke="currentColor"
           strokeWidth={4}
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -122,6 +127,7 @@ function SuccessCheck({ size, label }: Readonly<{ size: number; label?: string }
             strokeDasharray: 48,
             strokeDashoffset: 48,
             animation: `${drawCheck} 360ms 480ms ease-out forwards`,
+            [REDUCED_MOTION]: { animation: 'none', strokeDashoffset: 0 },
           }}
         />
       </Box>
@@ -129,9 +135,9 @@ function SuccessCheck({ size, label }: Readonly<{ size: number; label?: string }
   );
 }
 
-export default function PaymentLottie({ variant, size = 120, label }: Props) {
+export default function PaymentLottie({ variant, size = 120, label, brand }: Readonly<Props>) {
   return variant === 'success' ? (
-    <SuccessCheck size={size} label={label} />
+    <SuccessCheck size={size} label={label} brand={brand} />
   ) : (
     <ProcessingDots size={size} />
   );

@@ -3,6 +3,7 @@ import MonetizationOnIcon from '@mui/icons-material/MonetizationOn';
 import type { CoinCheckoutSummary } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import { COIN_GOLD_TINT, coinGold } from '../../theme/coinGold';
+import { AMOUNT_SX } from '../../utils/lineSx';
 
 /**
  * The Duncit Coin block under the payable — what this purchase spends, what is
@@ -27,7 +28,7 @@ export default function CoinSummaryRows({
       data-testid="coin-summary"
       sx={{
         mt: 1,
-        p: 1.25,
+        p: 1,
         borderRadius: '16px',
         border: '1px solid',
         borderColor: gold,
@@ -36,7 +37,7 @@ export default function CoinSummaryRows({
     >
       <Stack
         direction="row"
-        spacing={0.75}
+        spacing={1}
         sx={{
           alignItems: "center",
           mb: 0.5
@@ -73,9 +74,7 @@ function CoinRow({ label, value }: Readonly<{ label: string; value: string }>) {
       }}>
         {label}
       </Typography>
-      <Typography variant="caption" sx={{
-        fontWeight: 700
-      }}>
+      <Typography variant="caption" sx={{ ...AMOUNT_SX, fontWeight: 700 }}>
         {value}
       </Typography>
     </Stack>

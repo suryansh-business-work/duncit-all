@@ -24,6 +24,10 @@ export interface StorePalette {
   brandTint: string;
   /** The light red behind the announcement strip and the tab a shopper is on; `ctaInk` reads on it. */
   soft: string;
+  /** The warm panel behind the pet pods banner. */
+  sunny: string;
+  /** The lighter bar of the price-per-kilo chart. */
+  softBar: string;
   /** The hero's fill. Two stops, so an occasion's look may fade between them. */
   heroFrom: string;
   heroTo: string;
@@ -64,6 +68,8 @@ export const STORE_PALETTES: Record<StoreColorMode, StorePalette> = {
     navBarHover: '#B42323',
     brandTint: '#F1E8D7',
     soft: '#FFE2DC',
+    sunny: '#FFEFC9',
+    softBar: '#F6CFC6',
     heroFrom: '#F1E8D7',
     heroTo: '#F1E8D7',
     festive: '#D92D2D',
@@ -88,6 +94,8 @@ export const STORE_PALETTES: Record<StoreColorMode, StorePalette> = {
     navBarHover: '#3B342A',
     brandTint: '#2E2820',
     soft: '#4A2324',
+    sunny: '#3A301A',
+    softBar: '#6B3331',
     heroFrom: '#332B1F',
     heroTo: '#332B1F',
     festive: '#C4262A',
@@ -146,9 +154,11 @@ export const STORE_TOKENS = {
   navBarHover: ref('navBarHover'),
   brandTint: ref('brandTint'),
   soft: ref('soft'),
+  sunny: ref('sunny'),
+  softBar: ref('softBar'),
   heroGradient: `linear-gradient(120deg, ${ref('heroFrom')} 0%, ${ref('heroTo')} 100%)`,
   festive: ref('festive'),
-  radius: { card: 16, panel: 14, pill: radii.pill, control: 12 },
+  radius: { card: 20, panel: 14, pill: radii.pill, control: 12, point: 18, tile: 24, banner: 28, hero: 36 },
   shadow: ref('shadow'),
   /** The storefront's widest content column, in px. */
   contentMax: 1440,

@@ -2,7 +2,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { PageRise } from '@/animations/PageRise';
 import { usePolicy } from '@/hooks/usePolicies';
 import { useGoBack } from '@/hooks/useGoBack';
 import { usePolicyPdf } from '@/hooks/usePolicyPdf';
@@ -32,14 +34,16 @@ export function PolicyScreen() {
     <Text
       testID="policy-error"
       role="alert"
-      paddingHorizontal={24}
+      paddingHorizontal={spacing.screen}
       paddingVertical={32}
       color="$danger"
     >
       {toErrorMessage(error)}
     </Text>
   ) : (
-    <RefreshScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 40 }}>
+    <RefreshScrollView
+      contentContainerStyle={{ paddingHorizontal: spacing.screen, paddingBottom: 40 }}
+    >
       <Text fontSize={15} lineHeight={24} color="$color">
         {stripHtml(policy?.content) || 'This policy has no content yet.'}
       </Text>
@@ -53,7 +57,7 @@ export function PolicyScreen() {
           tail of a long policy body would otherwise sit under the Android
           navigation bar. */}
       <SafeAreaView edges={['top', 'bottom']} style={{ flex: 1 }}>
-        <XStack alignItems="center" gap={12} paddingHorizontal={16} paddingVertical={8}>
+        <XStack alignItems="center" gap={12} paddingHorizontal={spacing.screen} paddingVertical={8}>
           <XStack
             testID="policy-back"
             role="button"
@@ -106,13 +110,15 @@ export function PolicyScreen() {
           </XStack>
         </XStack>
 
-        {isLoading ? (
-          <YStack flex={1} alignItems="center" justifyContent="center">
-            <Spinner testID="policy-loading" color="$primary" {...loadingRegion} />
-          </YStack>
-        ) : (
-          body
-        )}
+        <PageRise>
+          {isLoading ? (
+            <YStack flex={1} alignItems="center" justifyContent="center">
+              <Spinner testID="policy-loading" color="$primary" {...loadingRegion} />
+            </YStack>
+          ) : (
+            body
+          )}
+        </PageRise>
       </SafeAreaView>
     </YStack>
   );

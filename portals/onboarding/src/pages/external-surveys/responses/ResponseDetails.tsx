@@ -49,7 +49,7 @@ export default function ResponseDetails({ response }: Readonly<{ response: Exter
   return (
     <Stack spacing={2.5} data-testid="response-details">
       <Section title={t(`${K}.summary`)}>
-        <Box component="dl" sx={{ m: 0, display: 'grid', gap: 0.75 }}>
+        <Box component="dl" sx={{ m: 0, display: 'grid', gap: 1 }}>
           <Row label={t('shell.common.status')}>{responseStatusLabel(t, response.status)}</Row>
           <Row label={t(`${K}.progress`)}>{t(`${K}.progressValue`, { vars: { pct: response.progress, answered: response.answered_count, total: response.question_count } })}</Row>
           <Row label={t('shell.common.name')}>{response.name || '—'}</Row>
@@ -78,7 +78,7 @@ export default function ResponseDetails({ response }: Readonly<{ response: Exter
         </Stack>
       </Section>
       <Section title={t(`${K}.tracking`)}>
-        <Box component="dl" sx={{ m: 0, display: 'grid', gap: 0.75 }}>
+        <Box component="dl" sx={{ m: 0, display: 'grid', gap: 1 }}>
           {trackingRows.map(([key, value]) => (
             <Row key={key} label={t(`${K}.trackingField.${key}`)}>
               {value || '—'}

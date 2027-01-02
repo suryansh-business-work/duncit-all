@@ -14,7 +14,7 @@ export default function ReelEngagementNotice() {
   return (
     <Stack
       direction="row"
-      spacing={1.25}
+      spacing={1}
       data-testid="create-pod-reel-engagement"
       sx={{
         alignItems: 'flex-start',

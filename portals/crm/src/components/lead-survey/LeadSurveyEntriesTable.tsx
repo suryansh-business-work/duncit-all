@@ -126,9 +126,9 @@ export default function LeadSurveyEntriesTable({ entries, survey, onRevoke, onDe
       <Dialog open={!!view} onClose={() => setView(null)} fullWidth maxWidth="sm">
         <DialogTitle>{t('crm.components.surveyAnswers')}</DialogTitle>
         <DialogContent dividers>
-          <Stack spacing={1.25}>
+          <Stack spacing={1}>
             {(view?.answers ?? []).map((a) => (
-              <Stack key={a.qid} spacing={0.25}>
+              <Stack key={a.qid} spacing={0.5}>
                 <Typography
                   variant="caption"
                   sx={{

@@ -48,7 +48,7 @@ function DeltaLine({ kpi, period }: Readonly<{ kpi: AnalyticsKpi; period: TilePe
   const Icon = DELTA_ICONS[delta.direction];
   return (
     <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, flexWrap: 'wrap' }}>
-      <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.25, color: deltaColor(delta), fontWeight: 700 }}>
+      <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, color: deltaColor(delta), fontWeight: 700 }}>
         <Icon sx={{ fontSize: 16 }} aria-hidden />
         {deltaText(delta, t)}
       </Box>
@@ -70,7 +70,7 @@ export default function KpiTile({ kpi, period, entity }: Readonly<Props>) {
   const title = copy ? t(copy.title) : kpi.key;
   const info = copy ? (
     <Tooltip title={t(copy.hint)}>
-      <IconButton size="small" sx={{ p: 0.25, color: 'text.secondary' }}>
+      <IconButton size="small" sx={{ p: 0.5, color: 'text.secondary' }}>
         <InfoOutlinedIcon sx={{ fontSize: 16 }} />
       </IconButton>
     </Tooltip>

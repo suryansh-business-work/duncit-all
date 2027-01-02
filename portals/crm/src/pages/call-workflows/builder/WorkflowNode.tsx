@@ -43,7 +43,7 @@ function WorkflowNode({ id, data, selected }: NodeProps<WorkflowCanvasNode>) {
     >
       {data.type !== 'start' && <Handle type="target" position={Position.Top} aria-label={t('crm.callWorkflow.panel.connectTo')} />}
       <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
-        <Box sx={{ color: 'primary.main', display: 'flex', mt: 0.25 }}>
+        <Box sx={{ color: 'primary.main', display: 'flex', mt: 0.5 }}>
           <Icon fontSize="small" />
         </Box>
         <Box sx={{ minWidth: 0, flex: 1 }}>
@@ -58,8 +58,8 @@ function WorkflowNode({ id, data, selected }: NodeProps<WorkflowCanvasNode>) {
         </Box>
       </Stack>
       {hasIssues && (
-        <Stack direction="row" spacing={0.5} sx={{ mt: 0.75, color: 'error.main', alignItems: 'flex-start' }} role="alert">
-          <ErrorOutlinedIcon fontSize="inherit" sx={{ mt: 0.25 }} />
+        <Stack direction="row" spacing={0.5} sx={{ mt: 1, color: 'error.main', alignItems: 'flex-start' }} role="alert">
+          <ErrorOutlinedIcon fontSize="inherit" sx={{ mt: 0.5 }} />
           <Typography variant="caption">{data.issues.map((issue) => issue.message).join(' · ')}</Typography>
         </Stack>
       )}

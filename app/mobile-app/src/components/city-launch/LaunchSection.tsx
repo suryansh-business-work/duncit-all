@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { LaunchBackdrop } from './LaunchBackdrop';
 
@@ -35,7 +36,7 @@ export function LaunchSection({ testID, media, minHeight, children }: Readonly<P
         width="100%"
         maxWidth={COLUMN_MAX_WIDTH}
         alignSelf="center"
-        paddingHorizontal={16}
+        paddingHorizontal={spacing.screen}
         paddingVertical={24}
         gap={16}
         justifyContent="space-between"

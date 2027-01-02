@@ -12,6 +12,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 import { fireAndForget } from '@/utils/fire-and-forget';
+import { TEXT_TARGET } from '@/utils/hit-slop';
 
 type Detail = ReturnType<typeof usePodRequestDetail>;
 
@@ -48,7 +49,7 @@ export function ContactBlock({ request, pod }: Readonly<Props>) {
     : [];
 
   return (
-    <SurfaceCard testID="pod-request-contact" gap={10}>
+    <SurfaceCard testID="pod-request-contact" gap={8}>
       <Text fontSize={12} fontWeight="600" color="$muted">
         {t('podRequests.contactTitle')}
       </Text>
@@ -58,7 +59,7 @@ export function ContactBlock({ request, pod }: Readonly<Props>) {
         </Text>
       ) : null}
       {rows.map((row) => (
-        <XStack key={row.key} gap={10} alignItems="baseline">
+        <XStack key={row.key} gap={8} alignItems="baseline">
           <Text fontSize={13} color="$muted" minWidth={72}>
             {row.label}
           </Text>
@@ -72,6 +73,7 @@ export function ContactBlock({ request, pod }: Readonly<Props>) {
                 pressStyle={PRESS_STYLE.inline}
                 onPress={() => fireAndForget(Linking.openURL(row.href))}
                 testID={`pod-request-contact-${row.key}`}
+                {...TEXT_TARGET}
               >
                 {row.value}
               </Text>

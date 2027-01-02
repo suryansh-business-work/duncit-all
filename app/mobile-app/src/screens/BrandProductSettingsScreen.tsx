@@ -18,6 +18,7 @@ export function BrandProductSettingsScreen() {
       title={t('partners.listProductsPage.settingsTitle', { vars: { name } })}
       testID="brand-product-settings-screen"
       desk={desk}
+      ownScroll
     >
       {(product) => <ProductSettingsForm key={product.id} product={product} />}
     </ProductPage>

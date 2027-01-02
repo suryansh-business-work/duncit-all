@@ -8,6 +8,8 @@ import { PaymentModel } from '@modules/finance/payment/payment.model';
 import { PaymentReleaseModel, type IPaymentRelease } from './paymentRelease.model';
 import { getFinanceSettings } from './finance.model';
 import { venueGstPct } from './gstRegistration';
+import { venueRentGstPct } from './gstRates';
+import { collectibleGstin } from '@modules/venues/venue/venue.tax';
 import {
   collectedSplitForPod,
   freePodWaterfall,
@@ -22,6 +24,7 @@ import {
 import { payableSpots, type BreakdownRates } from './breakdown.math';
 import { podExpenseSpend } from '@modules/finance/podExpense/podExpense.totals';
 import { evaluatePodViability, type PodViability, type PodViabilityReason, type VenueCost } from './podViability';
+import { ownVenueCommissionOf } from '@modules/venues/hostVenue/hostVenue.model';
 import { hoursBetween, slotBasisOf, venueMinimumFor } from './bookingMinimum';
 import { resolvePricingInclusion } from './pricingInclusion';
 import { splitVenuePrice, type PriceInclusion } from '@modules/venues/venuePricing/venuePricing.split';
@@ -403,12 +406,12 @@ async function venueCostReducer(opts: {
   const [inclusion, fs, venue] = await Promise.all([
     resolvePricingInclusion({ hostUserId: opts.hostUserId, venueId: opts.venueId }),
     getFinanceSettings(),
-    VenueModel.findById(opts.venueId).select('gstin').lean(),
+    VenueModel.findById(opts.venueId).select('gstin tax_profile.registration').lean(),
   ]);
   // An offer's GST is the VENUE's, inside its agreed price — the same rate its
   // quote used (venuePricing moneyRates): none without the venue's GSTIN,
   // whatever Duncit's own GST registration says about the ticket.
-  const offerGstPct = venueGstPct(fs.gst_pct, venue?.gstin);
+  const offerGstPct = venueGstPct(venueRentGstPct(fs), collectibleGstin(venue));
   return (cost) =>
     discountedVenueCost(cost, {
       discountPct: opts.discount.VENUE_COMMISSION,
@@ -452,6 +455,8 @@ export interface ViabilityGuardInput {
   /** What the pod's commission offers take off Duncit's lines. Left out, the
    * offers this host and venue would create a pod with right now; null = none. */
   discount?: Readonly<CommissionDiscount> | null;
+  /** The own-venue commission, when the pod is at the host's own venue. */
+  hostCommissionPct?: number | null;
 }
 
 export const breakdownService = {
@@ -469,7 +474,7 @@ export const breakdownService = {
     // needs explaining — seats were sold and then refunded. Opt in, like the
     // admin pod page itself does with include_deleted.
     const pod = await PodModel.findById(podDocId)
-      .select('pod_title pod_hosts_id venue_id venue_slot_id completed_at pod_type commission_offers')
+      .select('pod_title pod_hosts_id venue_id venue_slot_id completed_at pod_type commission_offers host_venue.commission_pct')
       .setOptions({ includeDeleted: true });
     if (!pod) throw new GraphQLError('Pod not found', { extensions: { code: 'NOT_FOUND' } });
 
@@ -544,6 +549,7 @@ export const breakdownService = {
       const standardRates = await resolveEffectiveRates({
         hostUserId: pod.pod_hosts_id?.[0] ?? null,
         venueId: pod.venue_id ?? null,
+        hostCommissionPct: ownVenueCommissionOf(pod),
       });
       const rates = applyDiscount(standardRates, discountOf(offers));
       // Live view: the venue side is its booked slot price (Partners portal);
@@ -610,7 +616,7 @@ export const breakdownService = {
     /** How the booking pays the venue (an offer's model) and for how many hours —
      * what the venue's minimum business is worked out from. Left out (an app
      * from before it was sent): only the venue's minimum spend applies. */
-    venueBooking?: { model?: string | null; hours?: number | null } | null,
+    venueBooking?: { model?: string | null; hours?: number | null; hostCommissionPct?: number | null } | null,
     /** The offers an EXISTING pod already holds. Left out, the ones this host and
      * venue would create their next pod with. */
     heldOffers?: readonly PodCommissionOffer[]
@@ -623,7 +629,7 @@ export const breakdownService = {
     // paid projection exactly as before.
     if (isFreePod({ pod_type: podType })) return freeProjection(noOfSpots);
     const [standardRates, offers, minBusiness] = await Promise.all([
-      resolveEffectiveRates({ hostUserId, venueId: venueId ?? null }),
+      resolveEffectiveRates({ hostUserId, venueId: venueId ?? null, hostCommissionPct: venueBooking?.hostCommissionPct }),
       heldOffers ?? offersForNextPod({ hostUserIds: [hostUserId], venueId }),
       venueMinimumFor(venueId, {
         model: venueBooking?.model ?? null,
@@ -784,13 +790,15 @@ export const breakdownService = {
     hostUserId: string,
     noOfSpots: number,
     venueId?: string | null,
-    venueAmount?: number | null
+    venueAmount?: number | null,
+    /** The own-venue commission, when the pod is at the host's own venue. */
+    hostCommissionPct?: number | null
   ): Promise<SuggestedTicketPrice[]> {
     const venuePrice = assertPreviewInputs(noOfSpots, venueId, venueAmount);
     const billable = payableSpots(noOfSpots);
     if (billable <= 0) return [];
     const discount = await discountForNextPod({ hostUserIds: [hostUserId], venueId });
-    const rates = await resolveEffectiveRates({ hostUserId, venueId: venueId ?? null, discount });
+    const rates = await resolveEffectiveRates({ hostUserId, venueId: venueId ?? null, discount, hostCommissionPct });
     const rows: SuggestedTicketPrice[] = [];
     for (
       let price = SUGGESTED_PRICE_FIRST;
@@ -862,6 +870,7 @@ export const breakdownService = {
       hostUserId: input.hostUserId,
       venueId: input.venueId ?? null,
       discount,
+      hostCommissionPct: input.hostCommissionPct,
     });
     const venueAmount = input.venueId ? Math.max(0, Number(input.venueAmount) || 0) : 0;
     let venue: VenueCost;

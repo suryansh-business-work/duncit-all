@@ -150,4 +150,18 @@ describe('PodProductOrderItem', () => {
     expect(screen.getByText(/Basic Item/)).toBeInTheDocument();
     expect(screen.getByText('₹100')).toBeInTheDocument();
   });
+
+  it('names the brand and shows the courier’s estimate while the parcel is on its way', () => {
+    const base = makeOrder();
+    render(
+      <PodProductOrderItem
+        order={makeOrder({
+          line_items: [{ ...base.line_items[0], brand_id: 'b1', brand_name: 'Paw Co' }],
+          shiprocket: { ...base.shiprocket, etd: 'Sep 23, 2026' },
+        })}
+      />,
+    );
+    expect(screen.getByRole('list', { name: 'Sold by Paw Co' })).toHaveTextContent('Cool Tee');
+    expect(screen.getByTestId('po-estimate-o1')).toHaveTextContent('Courier estimate: Sep 23, 2026');
+  });
 });

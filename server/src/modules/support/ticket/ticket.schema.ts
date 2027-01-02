@@ -28,6 +28,47 @@ export const ticketTypeDefs = /* GraphQL */ `
     SYSTEM
   }
 
+  "What is wrong with a bought item."
+  enum OrderItemIssueType {
+    DAMAGED
+    DEFECTIVE
+    WRONG_ITEM
+    MISSING_PARTS
+    OTHER
+  }
+
+  "Where the order of an item ticket stands now."
+  type TicketOrderSummary {
+    fulfilment_status: FulfilmentStatus!
+    fulfilment_method: FulfilmentMethod!
+    currency_symbol: String!
+    total: Float!
+    payment_ref: String!
+    courier_name: String!
+    awb: String!
+    placed_at: String!
+    delivered_at: String
+  }
+
+  "The bought item a ticket is about, as it was when the ticket was raised."
+  type TicketOrderItem {
+    order_id: ID!
+    order_no: String!
+    product_id: ID!
+    variant_id: String!
+    name: String!
+    variant_label: String!
+    image_url: String!
+    qty: Int!
+    unit_cost: Float!
+    currency_symbol: String!
+    brand_id: ID
+    brand_name: String!
+    issue_type: OrderItemIssueType!
+    "The order as it stands now; null once the order record is gone."
+    order: TicketOrderSummary
+  }
+
   type TicketActor {
     id: ID!
     name: String!
@@ -83,6 +124,8 @@ export const ticketTypeDefs = /* GraphQL */ `
     pod_title: String!
     "The payment (Payment.id) this ticket is about, when it was raised from a checkout."
     payment_id: ID
+    "The bought item this ticket is about; null for every other ticket."
+    order_item: TicketOrderItem
     status: TicketStatus!
     priority: TicketPriority!
     assignee_id: ID
@@ -118,6 +161,20 @@ export const ticketTypeDefs = /* GraphQL */ `
     payment_id: ID
   }
 
+  input CreateOrderItemTicketInput {
+    "One of your own pod-shop orders (myProductOrders id)."
+    order_id: ID!
+    "The product_id of the order line with the problem."
+    product_id: ID!
+    "The variant_id of that line; empty for a product without variants."
+    variant_id: String
+    issue_type: OrderItemIssueType!
+    "What is wrong, 10 to 2000 characters."
+    description: String!
+    "1 to 5 https links to photos of the item, already uploaded."
+    photos: [String!]!
+  }
+
   "A page of tickets for the agent list (server-side pagination + sort + search)."
   type TicketPage {
     items: [Ticket!]!
@@ -139,15 +196,21 @@ export const ticketTypeDefs = /* GraphQL */ `
       priority_first: TicketPriority
       "The table's column filters; fields the list does not allowlist are dropped."
       filters: [TableFilterInput!]
+      "Only tickets about a bought item (the Support console's E-commerce queue)."
+      order_items_only: Boolean
     ): TicketPage!
     ticket(id: ID!): Ticket
     myTickets: [Ticket!]!
+    "The signed-in buyer's own tickets about items of one order, newest first."
+    myOrderItemTickets(order_id: ID!): [Ticket!]!
     "Transcript of a ticket (.txt or .docx) — accessible to its owner or a support agent."
     ticketTranscript(ticket_id: ID!, format: TranscriptFormat): SupportChatTranscript!
   }
 
   extend type Mutation {
     createTicket(input: CreateTicketInput!): Ticket!
+    "Report a broken, faulty or wrong item from one of your own pod-shop orders, with photos. Refused while a ticket for that item is still open."
+    createOrderItemTicket(input: CreateOrderItemTicketInput!): Ticket!
     replyToTicket(
       ticket_id: ID!
       body_html: String

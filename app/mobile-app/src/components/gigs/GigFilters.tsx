@@ -37,13 +37,13 @@ export function GigFilters({ categories, value, onChange }: Readonly<Props>) {
   }, [settledSearch, value, onChange]);
 
   return (
-    <YStack gap={14}>
+    <YStack gap={12}>
       <XStack
         alignItems="center"
         gap={8}
         minHeight={52}
         paddingLeft={16}
-        paddingRight={6}
+        paddingRight={8}
         borderRadius={999}
         backgroundColor="$surface"
       >

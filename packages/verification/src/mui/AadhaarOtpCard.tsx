@@ -62,7 +62,7 @@ export default function AadhaarOtpCard({ item, onChanged, onError }: Readonly<Pr
 
   const onFile = AADHAAR.onFile(item);
   const onFileLine = onFile ? (
-    <Typography variant="body2" data-testid="verification-aadhaar-on-file" sx={{ mt: 0.75 }}>
+    <Typography variant="body2" data-testid="verification-aadhaar-on-file" sx={{ mt: 1 }}>
       {t(AADHAAR.onFileKey)}: {onFile}
     </Typography>
   ) : null;

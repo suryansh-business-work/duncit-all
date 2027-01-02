@@ -3,6 +3,7 @@ import { ListItemIcon, ListItemText, Menu, MenuItem, Stack } from '@mui/material
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import ExploreActionButton from './ExploreActionButton';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 export interface ExploreAction {
   key: string;
@@ -73,7 +74,8 @@ export default function ExploreActionRail({ actions }: Readonly<{ actions: Explo
         position: 'absolute',
         right: 12,
         top: 'calc(env(safe-area-inset-top) + 64px)',
-        bottom: 'calc(var(--duncit-bottom-nav-overlay-offset, 88px) + 110px)'
+        bottom: 'calc(var(--duncit-bottom-nav-overlay-offset, 88px) + 110px)',
+        ...RISE_CHILDREN_SX,
       }}>
       {shown.map((action) => (
         <ExploreActionButton

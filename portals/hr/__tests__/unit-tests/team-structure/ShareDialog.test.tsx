@@ -202,3 +202,16 @@ describe('creating a link', () => {
     await act(async () => undefined);
   });
 });
+
+describe('what each setting of a new link does', () => {
+  it('explains the label and both reveal switches', () => {
+    mount();
+    expect(screen.getByText('hr.teamStructure.share.labelHint')).toBeInTheDocument();
+    expect(screen.getByRole('switch', { name: 'hr.teamStructure.share.showSalary' })).toHaveAccessibleDescription(
+      'hr.teamStructure.share.showSalaryHint',
+    );
+    expect(screen.getByRole('switch', { name: 'hr.teamStructure.share.showKpiKra' })).toHaveAccessibleDescription(
+      'hr.teamStructure.share.showKpiKraHint',
+    );
+  });
+});

@@ -35,7 +35,7 @@ function SystemLine({ id, text }: Readonly<{ id: string; text: string }>) {
         backgroundColor="$soft"
         borderRadius={999}
         overflow="hidden"
-        paddingHorizontal={10}
+        paddingHorizontal={8}
         paddingVertical={4}
       >
         {text}
@@ -72,7 +72,7 @@ export function TicketMessageBubble({ message, timeZone, agentLastReadAt }: Read
         borderRadius={18}
         {...side.frame}
         borderColor="$cardBorder"
-        gap={3}
+        gap={4}
       >
         {mine ? null : (
           <Text fontSize={12} fontWeight="600" color="$muted">

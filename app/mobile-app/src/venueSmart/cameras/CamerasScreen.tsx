@@ -10,11 +10,14 @@ import {
   venueCameraPurposeLabelKey,
 } from '@duncit/utils';
 
+import { spacing } from '@duncit/auth-tokens';
 import { DuncitButton } from '@/components/DuncitButton';
 import { EmptyState } from '@/components/EmptyState';
+import { PinnedActions } from '@/components/PinnedActions';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { IconDisc } from '@/studio/components/IconDisc';
 import type { RootStackParamList } from '@/navigation/types';
 
 import { LoadStates } from '../devices/LoadStates';
@@ -28,9 +31,16 @@ import { useCameras, type CameraListItem } from './useCameras';
 
 type Navigation = NativeStackNavigationProp<RootStackParamList>;
 
-function CameraRow({ camera, onOpen }: Readonly<{ camera: CameraListItem; onOpen: () => void }>) {
+interface CameraRowProps {
+  camera: CameraListItem;
+  /** Every row after the first has a hairline above it. */
+  divided: boolean;
+  onOpen: () => void;
+}
+
+function CameraRow({ camera, divided, onOpen }: Readonly<CameraRowProps>) {
   const { t } = useTranslation();
-  const { accent, muted } = useThemeColors();
+  const { muted } = useThemeColors();
   const status = cameraStatusCopy(camera);
   const what = `${t(venueCameraPurposeLabelKey(camera.purpose))} · ${t(venueCameraKindLabelKey(camera.kind))}`;
   return (
@@ -42,11 +52,13 @@ function CameraRow({ camera, onOpen }: Readonly<{ camera: CameraListItem; onOpen
       onPress={onOpen}
       pressStyle={PRESS_STYLE.row}
       alignItems="center"
-      gap={14}
+      gap={spacing.md}
       minHeight={64}
-      paddingVertical={10}
+      paddingVertical={spacing.sm}
+      borderTopWidth={divided ? 1 : 0}
+      borderTopColor="$cardBorder"
     >
-      <MaterialIcons name={status.icon} size={24} color={accent} />
+      <IconDisc name={status.icon} />
       <YStack flex={1} gap={4}>
         <Text fontSize={16} fontWeight="600" color="$color" numberOfLines={1}>
           {camera.name}
@@ -54,8 +66,8 @@ function CameraRow({ camera, onOpen }: Readonly<{ camera: CameraListItem; onOpen
         <Text fontSize={13} color="$muted" numberOfLines={1}>
           {what}
         </Text>
-        <CameraStatus camera={camera} testID={`venue-smart-camera-${camera.id}-status`} />
       </YStack>
+      <CameraStatus camera={camera} testID={`venue-smart-camera-${camera.id}-status`} />
       <MaterialIcons name="chevron-right" size={20} color={muted} />
     </XStack>
   );
@@ -72,14 +84,16 @@ function CamerasBody({ venueId }: Readonly<{ venueId: string }>) {
   return (
     <YStack gap={16}>
       {list.length > 0 ? <LiveCard key={round} cameras={list} /> : null}
-      <DuncitButton
-        testID="venue-smart-cameras-add"
-        label={t('venueSmartCameras.cameras.add.title')}
-        icon={<MaterialIcons name="add" size={20} color={onPrimary} />}
-        size="lg"
-        fullWidth
-        onPress={() => navigation.navigate('VenueSmartAddCamera')}
-      />
+      <PinnedActions>
+        <DuncitButton
+          testID="venue-smart-cameras-add"
+          label={t('venueSmartCameras.cameras.add.title')}
+          icon={<MaterialIcons name="add" size={20} color={onPrimary} />}
+          size="lg"
+          fullWidth
+          onPress={() => navigation.navigate('VenueSmartAddCamera')}
+        />
+      </PinnedActions>
       <LoadStates state={cameras} testID="venue-smart-cameras">
         {list.length === 0 ? (
           <EmptyState
@@ -89,11 +103,12 @@ function CamerasBody({ venueId }: Readonly<{ venueId: string }>) {
             hint={t('venueSmartCameras.cameras.emptyHint')}
           />
         ) : (
-          <SurfaceCard gap={4}>
-            {list.map((camera) => (
+          <SurfaceCard gap={0}>
+            {list.map((camera, index) => (
               <CameraRow
                 key={camera.id}
                 camera={camera}
+                divided={index > 0}
                 onOpen={() => navigation.navigate('VenueSmartCamera', { id: camera.id })}
               />
             ))}

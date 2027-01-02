@@ -2,6 +2,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { XStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -14,7 +15,7 @@ export function VenueFeedbackHistoryLink() {
   const { accent } = useThemeColors();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   return (
-    <XStack paddingHorizontal={16} paddingTop={8}>
+    <XStack paddingHorizontal={spacing.screen} paddingTop={8}>
       <DuncitButton
         testID="venue-feedback-history-link"
         label={t('venueFeedback.history.title')}

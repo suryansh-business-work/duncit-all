@@ -17,7 +17,7 @@ const searchOf = (row: DnsHostPair) =>
   `${row.type} ${row.host} ${row.staging_host} ${row.production_values.join(' ')} ${row.staging_values.join(' ')}`;
 
 const renderHost = (host: string, name: string) => (
-  <Stack sx={{ gap: 0.25, py: 0.5 }}>
+  <Stack sx={{ gap: 0.5, py: 0.5 }}>
     <Typography variant="body2" sx={{ fontWeight: 600 }}>
       {name}
     </Typography>

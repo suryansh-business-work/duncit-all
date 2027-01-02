@@ -8,6 +8,7 @@ import { DuncitButton } from '@duncit/buttons';
 import { useConfirm } from '@duncit/dialogs';
 import { RhfTextField } from '@duncit/forms';
 import { formatDateTime, useTranslation } from '@duncit/app-settings';
+import { PinnedAction } from '@duncit/ui/pinned-action';
 import { parseApiError } from '@duncit/utils';
 import { MESSAGE_CLUB_WHATSAPP_FOLLOWERS } from '../queries';
 import { followerMessageSchema, toFollowerMessageInput, type FollowerMessageForm } from './follower-message.types';
@@ -16,10 +17,12 @@ interface Props {
   clubId: string;
   /** When the club last wrote to its followers; it may again a day later. */
   lastSentAt: string | null;
+  /** The hub's own page: the send button fills the width. */
+  wide?: boolean;
 }
 
 /** One update to every follower of the club, on the approved AiSensy template, once a day. */
-export default function FollowerMessageCard({ clubId, lastSentAt }: Readonly<Props>) {
+export default function FollowerMessageCard({ clubId, lastSentAt, wide = false }: Readonly<Props>) {
   const { t } = useTranslation();
   const confirm = useConfirm();
   const [send, { loading }] = useMutation(MESSAGE_CLUB_WHATSAPP_FOLLOWERS);
@@ -59,11 +62,13 @@ export default function FollowerMessageCard({ clubId, lastSentAt }: Readonly<Pro
         <RhfTextField control={control} name="update" label={t('directory.clubs.whatsapp.message.update')} multiline minRows={2} />
         <RhfTextField control={control} name="link" label={t('directory.clubs.whatsapp.message.link')} hint={t('directory.clubs.whatsapp.message.linkHint')} />
         {result && <Alert severity={result.ok ? 'success' : 'error'}>{result.text}</Alert>}
-        <div>
-          <DuncitButton type="submit" variant="contained" startIcon={<SendIcon />} disabled={loading} data-testid="club-wa-follower-message-send">
-            {t('directory.clubs.whatsapp.message.send')}
-          </DuncitButton>
-        </div>
+        <PinnedAction testId="club-wa-follower-bar">
+          <div>
+            <DuncitButton type="submit" variant="contained" fullWidth={wide} startIcon={<SendIcon />} disabled={loading} data-testid="club-wa-follower-message-send">
+              {t('directory.clubs.whatsapp.message.send')}
+            </DuncitButton>
+          </div>
+        </PinnedAction>
       </Stack>
     </Box>
   );

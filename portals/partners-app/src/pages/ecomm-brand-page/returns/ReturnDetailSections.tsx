@@ -8,7 +8,7 @@ import type { ReturnRow } from './returns.queries';
 
 export function DetailSection({ title, children }: Readonly<{ title: string; children: ReactNode }>) {
   return (
-    <Stack component="section" spacing={0.75}>
+    <Stack component="section" spacing={1}>
       <Typography variant="subtitle2" component="h3" sx={{ fontWeight: 800 }}>
         {title}
       </Typography>

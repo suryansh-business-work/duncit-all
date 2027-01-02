@@ -7,6 +7,8 @@ import {
   AutoPodsPage,
   EventTicketsPage,
   FreeArrangementsPage,
+  HostVenueReviewPage,
+  HostVenueReviewsPage,
   mountDirectoryPortal,
   PodChangeRequestsPage,
   PodDetailsPage,
@@ -35,7 +37,7 @@ function AutoPodsRoute({ page }: Readonly<{ page: React.ReactNode }>) {
 /**
  * The pods console — admin's whole Pods group, on its own subdomain.
  *
- * Ten sidebar entries and sixteen routes, which is why a console hands over
+ * Eleven sidebar entries and eighteen routes, which is why a console hands over
  * its ROUTES and its NAV rather than a list and a detail: this one was never
  * shaped like the simple two.
  */
@@ -57,6 +59,7 @@ mountDirectoryPortal({
           { label: 'All Pods', labelKey: 'shell.nav.allPods', to: '/pods', icon: 'calendar' },
           { label: 'Auto Pods', labelKey: 'shell.nav.autoPods', to: AUTO_PODS_PATH, icon: 'handshake' },
           { label: 'Change Requests', labelKey: 'changeRequest.sectionTitle', to: '/pods/change-requests', icon: 'rule' },
+          { label: 'External venue reviews', labelKey: 'shell.nav.hostVenueReviews', to: '/host-venue-reviews', icon: 'policy' },
           { label: 'Pod Ideas', labelKey: 'shell.nav.podIdeas', to: '/pod-ideas', icon: 'insights' },
           { label: 'Pod Plans', labelKey: 'shell.nav.podPlans', to: '/pod-plans', icon: 'description' },
           { label: 'Event Tickets', labelKey: 'shell.nav.eventTickets', to: '/event-tickets', icon: 'ticket' },
@@ -86,6 +89,8 @@ mountDirectoryPortal({
         <Route path="/event-tickets" element={authed(<EventTicketsPage />)} />
         <Route path="/pod-ideas" element={authed(<PodIdeasPage />)} />
         <Route path="/pod-plans" element={authed(<PodPlansPage />)} />
+        <Route path="/host-venue-reviews" element={authed(<HostVenueReviewsPage />)} />
+        <Route path="/host-venue-reviews/:id" element={authed(<HostVenueReviewPage />)} />
       </>
     ),
   },

@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 import { useNavigate } from 'react-router';
 import { Alert, CircularProgress, Stack, Typography } from '@mui/material';
@@ -13,61 +12,11 @@ import ClubCategoryChips from './clubs-page/ClubCategoryChips';
 import { scopeCategoryButtons, useSearchCategories, type SearchCategory } from './search-page/useSearchDiscovery';
 import { OPEN_LOCATION_PICKER_EVENT } from '../components/app-header/queries';
 import { useTranslation } from '../i18n/useTranslation';
+import { ALL_CLUBS } from './clubs-page/queries';
 import { openPod } from '../lib/open-pod';
-import { clubCardFacts } from '@duncit/utils';
+import { clubCardFacts, compareByInterest } from '@duncit/utils';
 
-export const ALL_CLUBS = gql`
-  query AllClubs($locationId: ID, $locality: String) {
-    superCategories: categories(filter: { level: SUPER }) {
-      id
-      slug
-    }
-    locations {
-      id
-      location_name
-      city
-      location_image
-    }
-    clubs(filter: { is_active: true, location_id: $locationId, locality: $locality }) {
-      id
-      club_id
-      club_name
-      club_description
-      category_id
-      super_category_id
-      location_id
-      locality
-      club_feature_images_and_videos {
-        url
-        type
-      }
-      followers_count
-      is_verified
-    }
-    pods(filter: { is_active: true }) {
-      id
-      pod_id
-      club_id
-      club_slug
-      pod_title
-      pod_date_time
-      pod_end_date_time
-      pod_type
-      pod_amount
-      mandatory_charges_total
-      no_of_spots
-      pod_attendees
-      seats_taken
-      attendance {
-        attended_seats
-      }
-      pod_images_and_videos {
-        url
-        type
-      }
-    }
-  }
-`;
+export { ALL_CLUBS };
 
 interface ClubsPageProps {
   superCategorySlug?: string;
@@ -101,8 +50,9 @@ export default function ClubsPage({
     [data, superCategorySlug],
   );
   // Category chips follow the header's selected super category.
+  // In name order, as the native chip row lists them.
   const categoryOptions = useMemo(
-    () => scopeCategoryButtons(buttons, all, selectedSuperId),
+    () => [...scopeCategoryButtons(buttons, all, selectedSuperId)].sort((a, b) => a.name.localeCompare(b.name)),
     [buttons, all, selectedSuperId],
   );
 
@@ -127,7 +77,7 @@ export default function ClubsPage({
           c.club_description?.toLowerCase().includes(term) ||
           nearIds.has(c.id),
       )
-      .sort((a: any, b: any) => a.club_name.localeCompare(b.club_name));
+      .sort((a: any, b: any) => compareByInterest(a, b) || a.club_name.localeCompare(b.club_name));
   }, [data, q, nearIds, categoryId, selectedSuperId, matchesCategory]);
 
   if (loading && !data)
@@ -162,10 +112,10 @@ export default function ClubsPage({
   return (
     <Stack
       spacing={2}
+      // Flex gap: the screen-reader title pushes nothing down, and the chip rail keeps its bleed.
+      useFlexGap
       data-testid="clubs-screen"
       sx={{
-        mx: { xs: -1.25, sm: -2 },
-        px: { xs: 1.25, sm: 2 },
         py: 0.5,
         minHeight: '100%',
       }}

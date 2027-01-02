@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client/react';
-import { Alert, Box, Chip, LinearProgress, Stack, Typography } from '@mui/material';
+import { Alert, Chip, LinearProgress, Stack } from '@mui/material';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import SettingsIcon from '@mui/icons-material/Settings';
 import StorageIcon from '@mui/icons-material/Storage';
 import { DuncitButton } from '@duncit/buttons';
 import { useConfirm } from '@duncit/dialogs';
 import { useTranslation } from '@duncit/shell';
+import { PageHeader } from '@duncit/ui';
 import CloneExcludedCard from './CloneExcludedCard';
 import CloneProgressCard from './CloneProgressCard';
 import LeaveCloneDialog from './LeaveCloneDialog';
@@ -81,34 +82,27 @@ export default function DataClonePage() {
 
   return (
     <Stack spacing={2.5}>
-      <Stack direction="row" spacing={1} sx={{
-        alignItems: "center"
-      }}>
-        <StorageIcon color="primary" />
-        <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Typography variant="h5" component="h1" sx={{
-            fontWeight: 800
-          }}>
-            {t('tech.dataClone.title')}
-          </Typography>
-          <Typography variant="body2" sx={{
-            color: "text.secondary"
-          }}>
-            {t('tech.dataClone.subtitle')}
-          </Typography>
-        </Box>
-        <DuncitButton
-          variant="outlined"
-          startIcon={<SettingsIcon />}
-          onClick={() => setSettingsOpen(true)}
-          disabled={running}
-        >
-          {t('tech.dataClone.settings')}
-        </DuncitButton>
-        <DuncitButton variant="contained" color="error" onClick={handleStart} disabled={busy}>
-          {startState.loading ? t('tech.dataClone.starting') : t('tech.dataClone.start')}
-        </DuncitButton>
-      </Stack>
+      <PageHeader
+        icon={<StorageIcon color="primary" />}
+        title={t('tech.dataClone.title')}
+        titleWeight={800}
+        subtitle={t('tech.dataClone.subtitle')}
+        actions={
+          <>
+            <DuncitButton
+              variant="outlined"
+              startIcon={<SettingsIcon />}
+              onClick={() => setSettingsOpen(true)}
+              disabled={running}
+            >
+              {t('tech.dataClone.settings')}
+            </DuncitButton>
+            <DuncitButton variant="contained" color="error" onClick={handleStart} disabled={busy}>
+              {startState.loading ? t('tech.dataClone.starting') : t('tech.dataClone.start')}
+            </DuncitButton>
+          </>
+        }
+      />
 
       {(loading || targetsQuery.loading) && <LinearProgress />}
 

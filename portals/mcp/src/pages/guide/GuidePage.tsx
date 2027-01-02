@@ -14,7 +14,7 @@ function KeyList({ keys }: Readonly<{ keys: readonly string[] }>) {
   return (
     <Box component="ul" sx={{ m: 0, pl: 3 }}>
       {keys.map((key) => (
-        <Typography key={key} component="li" variant="body2" sx={{ mb: 0.75 }}>
+        <Typography key={key} component="li" variant="body2" sx={{ mb: 1 }}>
           {t(key)}
         </Typography>
       ))}

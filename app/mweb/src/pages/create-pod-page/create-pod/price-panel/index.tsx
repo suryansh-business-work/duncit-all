@@ -64,7 +64,7 @@ export default function PricePanel({ preview }: Readonly<Props>) {
     // only groups them and spells out the formulas.
     const statement = buildEarningsStatement(w, { has_venue: hasVenue, symbol: currency, t });
     return (
-      <Stack spacing={1.25}>
+      <Stack spacing={1}>
         <Stack spacing={0.25}>
           <Stack direction="row" spacing={2} sx={{
             justifyContent: "space-between"

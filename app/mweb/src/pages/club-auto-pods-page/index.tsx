@@ -14,6 +14,7 @@ import StudioPageHeader from '../../components/StudioPageHeader';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useAutoPodCityLabel } from '../../hooks/useAutoPodCityLabel';
 import { useAutoPodQueue } from '../../hooks/useAutoPodQueue';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface Props {
   /** The header's selected location — '' shows every city's offers. */
@@ -75,7 +76,7 @@ export default function ClubAutoPodsPage({ locationId }: Readonly<Props>) {
   const [target, setTarget] = useState<AutoPodRow | null>(null);
 
   return (
-    <Stack data-testid="club-auto-pods-page" spacing={2.5} sx={{ p: 2, pb: 4 }}>
+    <Stack data-testid="club-auto-pods-page" spacing={2.5} sx={{ pb: 4, ...RISE_CHILDREN_SX }}>
       <StudioPageHeader title={queue.labels.clubTitle} info={t('studioMenu.info.clubAutoPods')} />
 
       <AutoPodLocationBar locationId={locationId} cityLabel={cityLabel} labels={queue.labels} />
@@ -100,6 +101,7 @@ export default function ClubAutoPodsPage({ locationId }: Readonly<Props>) {
       />
 
       <ClubClaimDialog
+        stacked
         row={target}
         subCategoryId={target?.sub_category_id ?? null}
         labels={queue.labels}

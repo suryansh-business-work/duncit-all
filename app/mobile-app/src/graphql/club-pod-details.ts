@@ -45,6 +45,10 @@ export const ClubAdminPodDetailDocument = gql(`
       venue_approval_status
       pod_hosts_id
       host_names
+      pod_images_and_videos {
+        url
+        type
+      }
       attendance {
         attended_seats
         booked_seats

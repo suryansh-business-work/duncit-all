@@ -1,6 +1,7 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 
+import { SwipeToDelete } from '@/animations/SwipeToDelete';
 import { AppImage } from '@/components/AppImage';
 import { CartLineStepper } from '@/components/cart/CartLineStepper';
 import { FreeDeliveryBadge } from '@/components/cart/FreeDeliveryBadge';
@@ -9,6 +10,7 @@ import { lineQualifiesFreeDelivery } from '@/services/cart';
 import { cartLineKey, type CartLine } from '@/stores/cart.store';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { radii, spacing } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 interface Props {
@@ -28,35 +30,38 @@ interface LineProps extends Omit<Props, 'podId' | 'podTitle' | 'lines'> {
 
 const THUMB_STYLE = { width: '100%', height: '100%' } as const;
 
-/** "Move to wishlist" beside the stepper — the line leaves the cart for the
- * Wishlist tab. */
-function MoveToWishlist({ line, onPress }: Readonly<{ line: CartLine; onPress: () => void }>) {
-  const { primary } = useThemeColors();
-  const { t } = useTranslation();
+interface IconActionProps {
+  testID: string;
+  label: string;
+  icon: 'favorite-border' | 'delete-outline';
+  onPress: () => void;
+}
+
+/** A bare round icon button on the line's control row. */
+function IconAction({ testID, label, icon, onPress }: Readonly<IconActionProps>) {
+  const { color } = useThemeColors();
   return (
     <XStack
-      testID={`cart-move-wishlist-${cartLineKey(line)}`}
+      testID={testID}
       role="button"
       tabIndex={0}
-      aria-label={t('mweb.cart.moveToWishlistItem', { vars: { name: line.product_name } })}
+      aria-label={label}
+      hitSlop={4}
       onPress={onPress}
-      gap={4}
+      width={40}
+      height={40}
       alignItems="center"
-      paddingVertical={8}
-      paddingHorizontal={4}
-      marginTop={4}
-      pressStyle={PRESS_STYLE.row}
+      justifyContent="center"
+      borderRadius={999}
+      pressStyle={PRESS_STYLE.control}
     >
-      <MaterialIcons name="favorite-border" size={16} color={primary} />
-      <Text fontSize={13} fontWeight="600" color="$primary">
-        {t('mweb.cart.moveToWishlist')}
-      </Text>
+      <MaterialIcons name={icon} size={20} color={color} />
     </XStack>
   );
 }
 
-/** One cart line: 64px thumb, name, unit price (+ free-delivery pill), the
- * stepper with "Move to wishlist" beside it, and a round remove button. */
+/** One cart line: 64px thumb, name, unit price (+ free-delivery pill) and the
+ * line total, over the stepper with the wishlist and remove icons. */
 function CartLineRow({
   line,
   divided,
@@ -64,57 +69,67 @@ function CartLineRow({
   onRemove,
   onMoveToWishlist,
 }: Readonly<LineProps>) {
-  const { muted } = useThemeColors();
   const { t } = useTranslation();
   return (
-    <XStack
-      gap={12}
-      alignItems="flex-start"
+    <YStack
+      gap={spacing.sm}
       paddingVertical={12}
       borderTopWidth={divided ? 1 : 0}
       borderColor="$borderColor"
     >
-      <YStack width={64} height={64} borderRadius={12} overflow="hidden" backgroundColor="$soft">
-        {line.image_url ? (
-          <AppImage source={{ uri: line.image_url }} style={THUMB_STYLE} resizeMode="cover" />
-        ) : null}
-      </YStack>
-      <YStack flex={1} minWidth={0} gap={4}>
-        <Text fontSize={14} fontWeight="600" color="$color" numberOfLines={2} lineHeight={18}>
-          {line.product_name}
-          {line.variant_label ? ` — ${line.variant_label}` : ''}
-        </Text>
-        <XStack gap={6} alignItems="center" flexWrap="wrap">
-          <Text fontSize={12} color="$muted">
-            {t('mweb.cart.unitEach', { vars: { price: `₹${line.unit_cost}` } })}
-          </Text>
-          {lineQualifiesFreeDelivery(line) ? (
-            <FreeDeliveryBadge testID={`cart-free-delivery-${cartLineKey(line)}`} />
+      <XStack gap={12} alignItems="center">
+        <YStack
+          width={64}
+          height={64}
+          borderRadius={radii.xs}
+          overflow="hidden"
+          backgroundColor="$soft"
+        >
+          {line.image_url ? (
+            <AppImage source={{ uri: line.image_url }} style={THUMB_STYLE} resizeMode="cover" />
           ) : null}
-        </XStack>
-        <XStack gap={8} alignItems="center" flexWrap="wrap">
-          <CartLineStepper line={line} onSetQuantity={onSetQuantity} />
-          <MoveToWishlist line={line} onPress={() => onMoveToWishlist(line)} />
-        </XStack>
-      </YStack>
-      <XStack
-        testID={`cart-remove-${cartLineKey(line)}`}
-        role="button"
-        tabIndex={0}
-        aria-label={t('mweb.cart.removeItem', { vars: { name: line.product_name } })}
-        hitSlop={4}
-        onPress={() => onRemove(line)}
-        width={36}
-        height={36}
-        alignItems="center"
-        justifyContent="center"
-        borderRadius={999}
-        backgroundColor="$soft"
-        pressStyle={PRESS_STYLE.control}
-      >
-        <MaterialIcons name="delete-outline" size={20} color={muted} />
+        </YStack>
+        <YStack flex={1} minWidth={0} gap={4}>
+          <Text fontSize={14} fontWeight="600" color="$color" numberOfLines={2} lineHeight={18}>
+            {line.product_name}
+            {line.variant_label ? ` — ${line.variant_label}` : ''}
+          </Text>
+          <XStack gap={8} alignItems="center" flexWrap="wrap">
+            <Text fontSize={12} color="$muted">
+              {t('mweb.cart.unitEach', { vars: { price: `₹${line.unit_cost}` } })}
+            </Text>
+            {lineQualifiesFreeDelivery(line) ? (
+              <FreeDeliveryBadge testID={`cart-free-delivery-${cartLineKey(line)}`} />
+            ) : null}
+          </XStack>
+        </YStack>
+        <Text
+          testID={`cart-line-total-${cartLineKey(line)}`}
+          fontSize={14}
+          fontWeight="700"
+          color="$color"
+        >
+          ₹{line.unit_cost * line.quantity}
+        </Text>
       </XStack>
-    </XStack>
+      <XStack gap={spacing.sm} alignItems="center" justifyContent="space-between">
+        <CartLineStepper line={line} onSetQuantity={onSetQuantity} />
+        <XStack gap={spacing.sm}>
+          <IconAction
+            testID={`cart-move-wishlist-${cartLineKey(line)}`}
+            label={t('mweb.cart.moveToWishlistItem', { vars: { name: line.product_name } })}
+            icon="favorite-border"
+            onPress={() => onMoveToWishlist(line)}
+          />
+          <IconAction
+            testID={`cart-remove-${cartLineKey(line)}`}
+            label={t('mweb.cart.removeItem', { vars: { name: line.product_name } })}
+            icon="delete-outline"
+            onPress={() => onRemove(line)}
+          />
+        </XStack>
+      </XStack>
+    </YStack>
   );
 }
 
@@ -137,14 +152,19 @@ export function CartPodGroup({
         {podTitle}
       </Text>
       {lines.map((line, lineIndex) => (
-        <CartLineRow
+        <SwipeToDelete
           key={cartLineKey(line)}
-          line={line}
-          divided={lineIndex > 0}
-          onSetQuantity={onSetQuantity}
-          onRemove={onRemove}
-          onMoveToWishlist={onMoveToWishlist}
-        />
+          testID={`cart-swipe-${cartLineKey(line)}`}
+          onDelete={() => onRemove(line)}
+        >
+          <CartLineRow
+            line={line}
+            divided={lineIndex > 0}
+            onSetQuantity={onSetQuantity}
+            onRemove={onRemove}
+            onMoveToWishlist={onMoveToWishlist}
+          />
+        </SwipeToDelete>
       ))}
       <XStack
         justifyContent="space-between"

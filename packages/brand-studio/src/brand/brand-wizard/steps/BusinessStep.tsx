@@ -41,6 +41,16 @@ export default function BusinessStep({ control, locked }: Readonly<BrandStepProp
       </Stack>
       <RhfTextField
         control={control}
+        name="tan"
+        label="TAN"
+        disabled={locked}
+        hint={t('partners.brandWizard.business.tanHint')}
+        slotProps={{ htmlInput: { style: { textTransform: 'uppercase' }, maxLength: 10 } }}
+        sx={{ maxWidth: { sm: 360 } }}
+        data-testid="brand-wizard-tan"
+      />
+      <RhfTextField
+        control={control}
         name="established_year"
         label={t('partners.ecommBrandPage.establishedYear')}
         disabled={locked}

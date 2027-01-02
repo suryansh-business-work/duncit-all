@@ -34,6 +34,10 @@ vi.mock('../../src/pages/catalog-brands/delivery-pincodes/BrandDeliveryPincodesP
   default: ({ brandId }: { brandId: string }) => <div data-testid="delivery-pincodes">{brandId}</div>,
 }));
 
+vi.mock('../../src/pages/catalog-brands/pod-shop-policy/BrandPodShopPolicyPanel', () => ({
+  default: ({ brandId }: { brandId: string }) => <div data-testid="pod-shop-policy">{brandId}</div>,
+}));
+
 const form = vi.hoisted(() => ({ props: null as null | Record<string, any> }));
 vi.mock('../../src/pages/catalog-brands/brand-form', async (io) => ({
   ...(await io<typeof import('../../src/pages/catalog-brands/brand-form')>()),
@@ -93,6 +97,7 @@ describe('CatalogBrandDetailPage', () => {
       'Acme Attire|/catalog/brands/b1/products',
     );
     expect(screen.getByTestId('commerce')).toBeInTheDocument();
+    expect(screen.getByTestId('pod-shop-policy')).toHaveTextContent('b1');
     expect(form.props?.initialValues).toMatchObject({
       brand_name: 'Acme Attire',
       product_categories: 'Decor',

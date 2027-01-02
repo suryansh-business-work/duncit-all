@@ -1,4 +1,5 @@
-import { Text, XStack } from 'tamagui';
+import { MaterialIcons } from '@expo/vector-icons';
+import { Text, XStack, YStack } from 'tamagui';
 import {
   kitchenLastSignInText,
   venueKitchenRoleHint,
@@ -9,6 +10,7 @@ import {
 import { DuncitButton } from '@/components/DuncitButton';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useDateFormat } from '@/hooks/useDateFormat';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 
 interface Props {
@@ -32,6 +34,7 @@ export function KitchenRoleCard({
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const fmt = useDateFormat();
+  const { accent } = useThemeColors();
   const role = venueKitchenRoleLabel(t, login.role);
   const id = `kitchen-role-${login.role.toLowerCase()}`;
   const named = { vars: { role } };
@@ -60,51 +63,65 @@ export function KitchenRoleCard({
       >
         {link}
       </Text>
-      <XStack gap={8} flexWrap="wrap">
-        <DuncitButton
-          testID={`${id}-copy`}
-          label={t('venueFoodOwner.kitchen.copy')}
-          accessibilityLabel={t('venueFoodOwner.kitchen.copyNamed', named)}
-          size="sm"
-          onPress={() => onCopy(login, link)}
-        />
-        <DuncitButton
-          testID={`${id}-open`}
-          label={t('venueFoodOwner.kitchen.open')}
-          accessibilityLabel={t('venueFoodOwner.kitchen.openNamed', named)}
-          size="sm"
-          variant="outline"
-          onPress={() => onOpen(link)}
-        />
+      <XStack gap={8}>
+        <YStack flex={1}>
+          <DuncitButton
+            testID={`${id}-copy`}
+            label={t('venueFoodOwner.kitchen.copy')}
+            accessibilityLabel={t('venueFoodOwner.kitchen.copyNamed', named)}
+            variant="soft"
+            fullWidth
+            icon={<MaterialIcons name="content-copy" size={18} color={accent} />}
+            onPress={() => onCopy(login, link)}
+          />
+        </YStack>
+        <YStack flex={1}>
+          <DuncitButton
+            testID={`${id}-open`}
+            label={t('venueFoodOwner.kitchen.open')}
+            accessibilityLabel={t('venueFoodOwner.kitchen.openNamed', named)}
+            variant="soft"
+            fullWidth
+            icon={<MaterialIcons name="open-in-new" size={18} color={accent} />}
+            onPress={() => onOpen(link)}
+          />
+        </YStack>
+      </XStack>
+      {login.configured ? (
+        <XStack gap={8}>
+          <YStack flex={1}>
+            <DuncitButton
+              testID={`${id}-set`}
+              label={t('venueFoodOwner.kitchen.changeLogin')}
+              accessibilityLabel={t('venueFoodOwner.kitchen.changeLoginNamed', named)}
+              variant="outline"
+              tone="neutral"
+              fullWidth
+              onPress={() => onSetLogin(login)}
+            />
+          </YStack>
+          <YStack flex={1}>
+            <DuncitButton
+              testID={`${id}-remove`}
+              label={t('venueFoodOwner.kitchen.removeLogin')}
+              accessibilityLabel={t('venueFoodOwner.kitchen.removeNamed', named)}
+              variant="outline"
+              tone="danger"
+              fullWidth
+              onPress={() => onRemove(login)}
+            />
+          </YStack>
+        </XStack>
+      ) : (
         <DuncitButton
           testID={`${id}-set`}
-          label={t(
-            login.configured
-              ? 'venueFoodOwner.kitchen.changeLogin'
-              : 'venueFoodOwner.kitchen.setLogin',
-          )}
-          accessibilityLabel={t(
-            login.configured
-              ? 'venueFoodOwner.kitchen.changeLoginNamed'
-              : 'venueFoodOwner.kitchen.setLoginNamed',
-            named,
-          )}
-          size="sm"
-          variant="outline"
+          label={t('venueFoodOwner.kitchen.setLogin')}
+          accessibilityLabel={t('venueFoodOwner.kitchen.setLoginNamed', named)}
+          size="lg"
+          fullWidth
           onPress={() => onSetLogin(login)}
         />
-        {login.configured ? (
-          <DuncitButton
-            testID={`${id}-remove`}
-            label={t('venueFoodOwner.kitchen.removeLogin')}
-            accessibilityLabel={t('venueFoodOwner.kitchen.removeNamed', named)}
-            size="sm"
-            variant="ghost"
-            tone="danger"
-            onPress={() => onRemove(login)}
-          />
-        ) : null}
-      </XStack>
+      )}
     </SurfaceCard>
   );
 }

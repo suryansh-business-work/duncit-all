@@ -1,10 +1,11 @@
-import { Children, isValidElement, useEffect, type ReactNode } from 'react';
+import { Children, isValidElement, useCallback, useEffect, type ReactNode } from 'react';
 import { Box, BottomNavigation, Paper } from '@mui/material';
-import { alpha } from '@mui/material/styles';
 import { dock, motion } from '@duncit/auth-tokens';
+import { floatingSurfaceSx } from '@duncit/ui/floating-bar';
 import { APP_SHELL_MAX_WIDTH } from '../app/appLayout';
 import { EASE_STANDARD, REDUCED_MOTION } from '../theme/motion';
 import BottomBarHighlight from './BottomBarHighlight';
+import { useVenueToastRoom } from './venue-request-toast/toastRoom';
 
 const NAV_BOTTOM_GAP = 0;
 const NAV_CONTENT_GAP = 56;
@@ -23,12 +24,16 @@ interface Props {
   children: ReactNode;
 }
 
-/** Publishes the bar's height for the pages and bars above it, for as long as the bar is on screen. */
-const publishHeight = (node: HTMLElement) => {
+/**
+ * Publishes the bar's height for the pages and bars above it, for as long as the
+ * bar is on screen. `room` is what stands on the bar (the venue's waiting
+ * requests card), which whatever floats above must clear too.
+ */
+const publishHeight = (node: HTMLElement, room: number) => {
   const root = document.documentElement;
   const updateOffset = () => {
     const height = Math.ceil(node.getBoundingClientRect().height);
-    const overlayOffset = height + NAV_BOTTOM_GAP + NAV_OVERLAY_GAP;
+    const overlayOffset = height + NAV_BOTTOM_GAP + NAV_OVERLAY_GAP + room;
     const contentOffset = height + NAV_BOTTOM_GAP + NAV_CONTENT_GAP;
     root.style.setProperty('--duncit-bottom-nav-height', `${height}px`);
     root.style.setProperty('--duncit-bottom-nav-offset', `${overlayOffset}px`);
@@ -66,6 +71,9 @@ export default function BottomBar({ label, testId, value, onChange, hidden = fal
     };
   }, [hidden]);
 
+  const room = useVenueToastRoom();
+  const publish = useCallback((node: HTMLElement) => publishHeight(node, room), [room]);
+
   // A floating, rounded bar with a tint that slides behind the open tab. The
   // outer box holds the gap round it, so the published height already counts it.
   // Native's FloatingDock draws the same bar.
@@ -73,7 +81,7 @@ export default function BottomBar({ label, testId, value, onChange, hidden = fal
   const open = tabs.findIndex((tab) => tab.props.value === value);
   return (
     <Box
-      ref={publishHeight}
+      ref={publish}
       sx={(theme) => ({
         position: 'fixed',
         left: 0,
@@ -101,17 +109,7 @@ export default function BottomBar({ label, testId, value, onChange, hidden = fal
         data-hidden={hidden || undefined}
         elevation={0}
         square
-        sx={(theme) => ({
-          position: 'relative',
-          pointerEvents: 'auto',
-          width: '100%',
-          maxWidth: APP_SHELL_MAX_WIDTH,
-          borderRadius: `${dock.radius}px`,
-          border: `1px solid ${theme.palette.divider}`,
-          bgcolor: alpha(theme.palette.background.paper, dock.surfaceAlpha),
-          backdropFilter: `blur(${dock.blur}px)`,
-          boxShadow: `0 12px 32px ${alpha(theme.palette.common.black, theme.palette.mode === 'dark' ? 0.45 : 0.12)}`,
-        })}
+        sx={[floatingSurfaceSx, { position: 'relative', pointerEvents: 'auto', width: '100%', maxWidth: APP_SHELL_MAX_WIDTH }]}
       >
         <BottomBarHighlight testId={`${testId}-highlight`} index={open} count={tabs.length} />
         <BottomNavigation

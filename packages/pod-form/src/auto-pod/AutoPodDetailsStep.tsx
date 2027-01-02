@@ -16,7 +16,7 @@ export default function AutoPodDetailsStep() {
   return (
     <Stack spacing={2}>
       <Box data-testid="auto-pod-mode">
-        <Typography variant="subtitle2" sx={{ fontWeight: 800, mb: 0.75 }}>
+        <Typography variant="subtitle2" sx={{ fontWeight: 800, mb: 1 }}>
           {t('podForm.autoPod.modeLegend')}
         </Typography>
         <PodModeToggle />

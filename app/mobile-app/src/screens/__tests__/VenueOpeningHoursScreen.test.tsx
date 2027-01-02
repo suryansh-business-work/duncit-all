@@ -97,6 +97,22 @@ describe('VenueOpeningHoursScreen', () => {
     expect(calls()).toEqual([]);
   });
 
+  it('puts the venue switcher above the hint, and one time field under the other', () => {
+    mockedVenues.mockReturnValue(
+      frame({ venues: [frameVenue, { ...frameVenue, id: 'v2', venue_name: 'Red Cafe' }] }),
+    );
+    mount();
+    const page = JSON.stringify(screen.toJSON());
+    expect(page.indexOf('venue-switcher')).toBeGreaterThan(-1);
+    expect(page.indexOf('venue-switcher')).toBeLessThan(
+      page.indexOf('When you open and close, and your weekly day off'),
+    );
+    const times = screen.getByTestId('opening-hours-times');
+    expect(times).toHaveStyle({ flexDirection: 'column' });
+    expect(times).toContainElement(screen.getByTestId('opening-hours-open'));
+    expect(times).toContainElement(screen.getByTestId('opening-hours-close'));
+  });
+
   it('says why the hours were refused and re-reads nothing', async () => {
     mockRequest.mockRejectedValue(new Error(''));
     mount();

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import { profilePostColumns } from '@duncit/utils';
 
 import { PostViewerSheet } from '@/components/profile/post-viewer/PostViewerSheet';
@@ -9,6 +10,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import type { ProfilePost } from '@/hooks/useProfile';
 import { useTranslation } from '@/hooks/useTranslation';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { RiseItem } from '@/animations/RiseItem';
 
 /** The user's posts in two staggered columns; tapping opens a full-screen
  * viewer. With none yet, it offers the first one. */
@@ -30,7 +32,7 @@ export function ProfilePostsGrid({
   const [active, setActive] = useState<ProfilePost | null>(null);
 
   return (
-    <YStack padding={16} paddingBottom={96}>
+    <YStack padding={16} paddingHorizontal={spacing.screen} paddingBottom={96}>
       {posts.length === 0 ? (
         <YStack testID="profile-no-posts" alignItems="center" gap={12} paddingVertical={28}>
           <YStack
@@ -55,9 +57,9 @@ export function ProfilePostsGrid({
               tabIndex={0}
               onPress={uploading ? undefined : onAddPost}
               alignItems="center"
-              gap={6}
+              gap={8}
               height={44}
-              paddingHorizontal={18}
+              paddingHorizontal={16}
               borderRadius={999}
               backgroundColor="$primary"
               pressStyle={PRESS_STYLE.solid}
@@ -74,13 +76,10 @@ export function ProfilePostsGrid({
           {profilePostColumns(posts).map((column, index) => (
             // The two columns never change places, so their position names them.
             <YStack key={index === 0 ? 'left' : 'right'} flex={1} gap={12}>
-              {column.map(({ post, ratio }) => (
-                <ProfilePostTile
-                  key={post.id}
-                  post={post}
-                  ratio={ratio}
-                  onPress={() => setActive(post)}
-                />
+              {column.map(({ post, ratio }, place) => (
+                <RiseItem key={post.id} index={place}>
+                  <ProfilePostTile post={post} ratio={ratio} onPress={() => setActive(post)} />
+                </RiseItem>
               ))}
             </YStack>
           ))}

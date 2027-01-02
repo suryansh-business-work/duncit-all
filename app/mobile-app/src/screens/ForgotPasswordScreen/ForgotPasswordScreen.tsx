@@ -24,6 +24,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { RootStackParamList } from '@/navigation/types';
 import { usePasswordRecovery } from './usePasswordRecovery';
+import { TEXT_TARGET } from '@/utils/hit-slop';
 
 const SHAPES = { email: EMAIL, extension: DIAL_CODE, number: PHONE_INTL };
 
@@ -160,11 +161,12 @@ export function ForgotPasswordScreen() {
             fontWeight="600"
             color="$accent"
             onPress={recovery.goBack}
+            {...TEXT_TARGET}
           >
             {labels.back}
           </Text>
         ) : null}
-        <XStack justifyContent="center" gap={4}>
+        <XStack justifyContent="center" alignItems="center" gap={4}>
           <Text fontSize={14} color="$muted">
             {labels.rememberedIt}
           </Text>
@@ -176,6 +178,7 @@ export function ForgotPasswordScreen() {
             fontWeight="600"
             color="$accent"
             onPress={() => navigation.navigate('Login')}
+            {...TEXT_TARGET}
           >
             {labels.backToLogin}
           </Text>

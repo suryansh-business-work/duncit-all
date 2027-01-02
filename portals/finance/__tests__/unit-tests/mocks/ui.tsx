@@ -30,6 +30,9 @@ export { PageHeader } from '../../../../../packages/ui/src/PageHeader';
 // DuncitTabs (and other shared chrome) composes sx through it.
 export { mergeSx } from '../../../../../packages/ui/src/mergeSx';
 
+// The real download button: the commission invoice test drives it end to end.
+export { PayoutStatementButton } from '../../../../../packages/ui/src/wallet-ledger/PayoutStatementButton';
+
 export function StatusChip({ status, label }: any) {
   return <span data-testid="status-chip">{label ?? status}</span>;
 }

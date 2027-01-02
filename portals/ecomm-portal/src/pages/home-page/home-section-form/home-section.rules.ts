@@ -55,7 +55,7 @@ export function findIssues(values: SectionShape): SectionIssue[] {
   }
   const slider = sliderIssue(values);
   if (slider) issues.push(slider);
-  if (values.kind === 'PRODUCT_FEATURE' && values.product_ids.length === 0) {
+  if ((values.kind === 'PRODUCT_FEATURE' || values.kind === 'PACK_VALUE') && values.product_ids.length === 0) {
     issues.push({ path: 'product_ids', key: 'ecommPortal.homePage.featureProductRequired' });
   }
   if (values.kind === 'VIDEO' && !values.items[0]?.video_url) {

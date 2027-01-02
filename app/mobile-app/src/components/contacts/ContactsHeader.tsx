@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import type { ContactSyncStage } from '@duncit/utils';
 
 import { ContactsAllowCard } from '@/components/contacts/ContactsAllowCard';
@@ -48,7 +49,7 @@ export function ContactsHeader({
         onAllow={onAllow}
       />
       <ContactsFilters scope={scope} onScope={onScope} search={search} onSearch={onSearch} />
-      <YStack gap={12} paddingHorizontal={16}>
+      <YStack gap={12} paddingHorizontal={spacing.screen}>
         {children}
       </YStack>
     </YStack>

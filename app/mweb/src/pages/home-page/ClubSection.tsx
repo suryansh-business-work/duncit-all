@@ -1,6 +1,7 @@
 import { Box, ButtonBase, Card, Stack, Typography } from '@mui/material';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import VerifiedIcon from '@mui/icons-material/Verified';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton } from '@duncit/buttons';
 import { useNavigate } from 'react-router';
 import CategoryPill from '../../components/CategoryPill';
@@ -40,7 +41,7 @@ export default function ClubSection({ club, clubPods, categoryLabelOf, categoryI
   return (
     <Card
       data-testid={testId}
-      sx={{ width: 'min(320px, calc(100vw - 64px))', flex: '0 0 auto', p: 0, pb: 1, border: 0, borderRadius: AIRY.radius, scrollSnapAlign: 'start' }}
+      sx={{ width: 'min(320px, calc(100vw - 64px))', flex: '0 0 auto', p: 0, pb: 1, border: 0, borderRadius: `${radii.xs}px`, scrollSnapAlign: 'start' }}
     >
       <ButtonBase
         data-testid={`${testId}-see-all`}

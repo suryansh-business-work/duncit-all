@@ -47,6 +47,10 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     about_html: String!
     social_links: [StoreSocialLink!]!
     payment_badges: [StorePaymentBadge!]!
+    "The store's Google Analytics tag (the ECOMM website tag of Analytics > Google Analytics); empty when none is live."
+    ga_measurement_id: String!
+    "The Meta Pixel the store's pages load; empty when none."
+    meta_pixel_id: String!
     home_greeting: String!
     nav_links: [StoreNavLink!]!
     footer_links: [StoreNavLink!]!
@@ -205,6 +209,10 @@ export const storeAdminTypeDefs = /* GraphQL */ `
     about_html: String
     social_links: [StoreSocialLinkInput!]
     payment_badges: [StorePaymentBadgeInput!]
+    "A GA4 measurement ID (G-…) for the store's pages; empty switches the store's tag off."
+    ga_measurement_id: String
+    "A Meta Pixel ID (digits) for the store's pages; empty loads none."
+    meta_pixel_id: String
     home_greeting: String
     nav_links: [StoreNavLinkInput!]
     footer_links: [StoreNavLinkInput!]

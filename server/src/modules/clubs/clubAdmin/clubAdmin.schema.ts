@@ -165,9 +165,10 @@ export const clubAdminTypeDefs = /* GraphQL */ `
   """
   One pod under a club the caller administers — the Club Studio "Your Pods" row.
 
-  Field-for-field identical to VenuePod, with club_id/club_name where that type
-  carries venue_id/venue_name, so Club Studio and Venue Studio render the same
-  row through ONE component in mWeb and native (rules 27 + 34).
+  Every VenuePod field, with club_id/club_name where that type carries
+  venue_id/venue_name, so Club Studio and Venue Studio render the same row
+  through ONE component in mWeb and native (rules 27 + 34). A club's row also
+  draws the pod's photo and door count, the two fields at the end.
 
   It reuses VenuePodBucket rather than declaring a club-named twin of the same
   four values: the bucket describes the POD's lifecycle, not who is looking at
@@ -197,6 +198,10 @@ export const clubAdminTypeDefs = /* GraphQL */ `
     "Set when the pod was cancelled (soft-deleted)."
     cancelled_at: String
     created_at: String!
+    "The pod's first photo, for the row thumbnail. Null when it has none."
+    pod_image_url: String
+    "Booked seats against seats scanned in at the door."
+    attendance: PodAttendanceSummary!
   }
 
   """

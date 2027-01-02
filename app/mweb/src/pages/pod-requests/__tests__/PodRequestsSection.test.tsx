@@ -87,6 +87,12 @@ describe('PodRequestsSection — host side', () => {
     expect(within(screen.getByTestId('pod-requests-sent')).getByText('Venue sent')).toBeInTheDocument();
     expect(screen.queryByText('Venue rej')).not.toBeInTheDocument();
     expect(screen.getByTestId('pod-requests-title')).toHaveTextContent('Pod Requests from Venues');
+    // The tabs come first, over the group of received requests.
+    const tabsFirst = screen
+      .getByTestId('pod-requests-tab-requests')
+      .compareDocumentPosition(screen.getByTestId('pod-requests-title'));
+    expect(tabsFirst & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(screen.getByTestId('pod-requests-search')).getByTestId('SearchIcon')).toBeInTheDocument();
     expect(screen.getByTestId('pod-requests-sent-title')).toHaveTextContent('Your requests to venues');
     expect(screen.getByTestId('pod-requests-search')).toHaveAttribute('href', '/host/nearby-venues');
     expect(screen.getByTestId('pod-requests-search')).toHaveTextContent('Search Nearby Venues');

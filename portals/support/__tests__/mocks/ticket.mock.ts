@@ -1,6 +1,7 @@
 import type { MockedResponse } from '@apollo/client/testing';
 import type { Ticket, TicketActor, TicketMessage } from '@duncit/gql-types';
 import type { TableFilterValue } from '@duncit/table';
+import type { TicketOrderItem } from '../../src/graphql/ecommerce';
 import {
   CREATE_TICKET,
   EMAIL_TICKET_TRANSCRIPT,
@@ -85,6 +86,8 @@ export type TicketMock = Required<
   messages?: TicketMessageMock[];
   /** Read by the detail query only: the payment a deduction claim is about. */
   payment_id?: string | null;
+  /** Read by the detail query only: the bought item a report is about. */
+  order_item?: (TicketOrderItem & { __typename?: 'TicketOrderItem' }) | null;
 };
 
 export const makeTicketActor = (over: Partial<TicketActorMock> = {}): TicketActorMock => ({
@@ -160,6 +163,7 @@ export const makeTicket = (over: Partial<TicketMock> = {}): TicketMock => ({
   updated_at: new Date().toISOString(),
   user: makeTicketActor(),
   messages: baseTicketMessages(),
+  order_item: null,
   ...over,
 });
 

@@ -2,6 +2,7 @@ import { useQuery } from '@apollo/client/react';
 import { Box } from '@mui/material';
 import RuleRoundedIcon from '@mui/icons-material/RuleRounded';
 import { VenuePricingPartEditor } from '@duncit/availability-calendar';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 import VenuePageFrame from '../venue-manage-page/VenuePageFrame';
 import { MY_VENUES_SWITCHER } from '../venue-manage-page/queries';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -32,7 +33,7 @@ export default function VenuePriceRulesPage() {
       noVenuesMessage={t('mweb.venueSettingsPage.noVenues')}
     >
       {venue && (
-        <Box data-testid="venue-price-rules-page">
+        <Box sx={RISE_CHILDREN_SX} data-testid="venue-price-rules-page">
           <VenuePricingPartEditor key={venue.id} venueId={venue.id} part="rules" />
         </Box>
       )}

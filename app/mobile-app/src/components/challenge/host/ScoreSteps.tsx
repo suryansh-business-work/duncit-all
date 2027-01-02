@@ -23,7 +23,7 @@ export function ScoreSteps({
   actions,
 }: Readonly<{ tool: Tool; competitorId: string; actions: HostChallengeActions }>) {
   return (
-    <XStack gap={6} flexWrap="wrap">
+    <XStack gap={8} flexWrap="wrap">
       {stepsOf(tool).map((step) => (
         <DuncitButton
           key={step}

@@ -35,7 +35,7 @@ export function ViabilityNotice({ pricing, currencySymbol }: Readonly<Props>) {
       {pricing.failed ? (
         <XStack
           testID="create-pod-viability-failed"
-          gap={10}
+          gap={8}
           alignItems="flex-start"
           backgroundColor={withAlpha(danger, 0.12)}
           borderRadius={16}
@@ -60,7 +60,7 @@ export function ViabilityNotice({ pricing, currencySymbol }: Readonly<Props>) {
       {notice ? (
         <XStack
           testID="create-pod-viability-notice"
-          gap={10}
+          gap={8}
           alignItems="flex-start"
           backgroundColor={withAlpha(warning, 0.12)}
           borderRadius={16}

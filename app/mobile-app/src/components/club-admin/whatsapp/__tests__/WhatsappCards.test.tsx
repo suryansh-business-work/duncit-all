@@ -1,7 +1,9 @@
-import { fireEvent, screen } from '@testing-library/react-native';
+import { Text } from 'react-native';
+import { fireEvent, screen, within } from '@testing-library/react-native';
 import type { ClubWaSettingsSource } from '@duncit/forms/schemas';
 
 import { ClubWhatsappLink } from '@/components/club-admin/whatsapp/ClubWhatsappLink';
+import { WhatsappHubLinks } from '@/components/club-admin/whatsapp/WhatsappHubLinks';
 import { WhatsappLogCard } from '@/components/club-admin/whatsapp/WhatsappLogCard';
 import { WhatsappPreviewCard } from '@/components/club-admin/whatsapp/WhatsappPreviewCard';
 import { WhatsappSettingsCard } from '@/components/club-admin/whatsapp/WhatsappSettingsCard';
@@ -73,32 +75,58 @@ describe('WhatsappSettingsCard', () => {
     ...over,
   });
 
+  const hub = { view: null, onView: jest.fn(), extra: <Text testID="hub-extra">more</Text> };
+
   it('spins while the settings are read', () => {
-    renderWithProviders(<WhatsappSettingsCard state={state({ isLoading: true })} />);
+    renderWithProviders(<WhatsappSettingsCard {...hub} state={state({ isLoading: true })} />);
     expect(screen.getByText('directory.clubs.whatsapp.subtitle')).toBeOnTheScreen();
     expect(screen.getByTestId('club-wa-settings-loading')).toBeOnTheScreen();
     expect(screen.queryByTestId('club-wa-settings-form')).toBeNull();
+    // The other doors stay open while the settings are read.
+    expect(screen.getByTestId('hub-extra')).toBeOnTheScreen();
+  });
+
+  it('drops the heading and the other doors on a settings page', () => {
+    renderWithProviders(
+      <WhatsappSettingsCard {...hub} view="templates" state={state({ settings, saved: true })} />,
+    );
+    expect(screen.queryByText('directory.clubs.whatsapp.subtitle')).toBeNull();
+    expect(screen.queryByTestId('hub-extra')).toBeNull();
+    expect(screen.getByTestId('field-announcement_template')).toBeOnTheScreen();
+    expect(screen.getByTestId('club-wa-saved')).toBeOnTheScreen();
+  });
+
+  it('shows nothing of the settings on a page that is not theirs', () => {
+    renderWithProviders(
+      <WhatsappSettingsCard {...hub} view="log" state={state({ isLoading: true, saved: true })} />,
+    );
+    expect(screen.queryByTestId('club-wa-settings-loading')).toBeNull();
+    expect(screen.queryByTestId('club-wa-saved')).toBeNull();
+    expect(screen.queryByTestId('hub-extra')).toBeNull();
   });
 
   it('says why the read failed and reads again on retry', () => {
     const current = state({ error: 'No access to this club' });
-    renderWithProviders(<WhatsappSettingsCard state={current} />);
+    renderWithProviders(<WhatsappSettingsCard {...hub} state={current} />);
     expect(screen.getByText('No access to this club')).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('club-wa-settings-load-error-retry'));
     expect(current.refetch).toHaveBeenCalledTimes(1);
   });
 
   it('opens the form on the stored settings and confirms a save', () => {
-    renderWithProviders(<WhatsappSettingsCard state={state({ settings, saved: true })} />);
+    renderWithProviders(<WhatsappSettingsCard {...hub} state={state({ settings, saved: true })} />);
     expect(screen.getByTestId('club-wa-settings-form')).toBeOnTheScreen();
-    expect(screen.getByTestId('field-announcement_template').props.value).toBe('A');
+    expect(screen.getByTestId('club-wa-row-templates')).toBeOnTheScreen();
+    expect(screen.getByTestId('hub-extra')).toBeOnTheScreen();
     expect(screen.getByTestId('club-wa-saved')).toBeOnTheScreen();
     expect(screen.getByText('directory.clubs.whatsapp.saved')).toBeOnTheScreen();
   });
 
   it('opens the form on settings saved before, with no saved line yet', () => {
     const stored = { ...settings, updated_at: '2031-01-01T00:00:00.000Z', welcome_template: 'Hi' };
-    renderWithProviders(<WhatsappSettingsCard state={state({ settings: stored })} />);
+    renderWithProviders(
+      <WhatsappSettingsCard {...hub} view="templates" state={state({ settings: stored })} />,
+    );
     expect(screen.getByTestId('field-welcome_template').props.value).toBe('Hi');
     expect(screen.queryByTestId('club-wa-saved')).toBeNull();
     expect(screen.queryByTestId('club-wa-settings-loading')).toBeNull();
@@ -129,6 +157,10 @@ describe('WhatsappPreviewCard', () => {
     expect(screen.getByText('Sunday run at 7')).toBeOnTheScreen();
     expect(screen.getByText('Welcome aboard')).toBeOnTheScreen();
     expect(screen.queryByTestId('club-wa-no-pod')).toBeNull();
+    // The send sits on the screen's pinned bar.
+    expect(
+      within(screen.getByTestId('club-wa-test-bar')).getByTestId('club-wa-send-test'),
+    ).toBeOnTheScreen();
     fireEvent.press(screen.getByTestId('club-wa-send-test'));
     expect(sendTest).toHaveBeenCalledTimes(1);
     expect(previewMock).toHaveBeenCalledWith('c1', 'mweb.common.somethingWentWrong');
@@ -207,8 +239,12 @@ describe('WhatsappStatusCard', () => {
     statusMock.mockReturnValue({ status, error: null, retrying: false, retry });
     renderWithProviders(<WhatsappStatusCard clubId="c1" />);
     expect(screen.getByTestId('club-wa-global-paused')).toBeOnTheScreen();
-    expect(screen.getByText('directory.clubs.whatsapp.pending: 2')).toBeOnTheScreen();
-    expect(screen.getByText('directory.clubs.whatsapp.suppressed: 1')).toBeOnTheScreen();
+    expect(screen.getByTestId('club-wa-pending')).toHaveTextContent(
+      'directory.clubs.whatsapp.pending2',
+    );
+    expect(screen.getByTestId('club-wa-suppressed')).toHaveTextContent(
+      'directory.clubs.whatsapp.suppressed1',
+    );
     expect(
       screen.getByText(
         'directory.clubs.whatsapp.lastSent: on 2031-01-02 · directory.clubs.whatsapp.nextEligible: —',
@@ -327,5 +363,63 @@ describe('WhatsappLogCard', () => {
     expect(screen.queryByTestId('club-wa-log-empty')).toBeNull();
     fireEvent.press(screen.getByTestId('club-wa-log-error-retry'));
     expect(refetch).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('WhatsappHubLinks', () => {
+  const onView = jest.fn();
+  const status: ClubWhatsappStatus = {
+    global_paused: false,
+    pending: 2,
+    suppressed: 1,
+    failed: [],
+    destinations: [],
+  };
+  const read = (
+    current: ClubWhatsappStatus | null,
+    log: Partial<TablePageState<ClubWhatsappLogRow>> = {},
+  ) => {
+    statusMock.mockReturnValue({ status: current, error: null, retrying: false, retry: jest.fn() });
+    logMock.mockReturnValue({
+      rows: [],
+      total: 12,
+      isLoading: false,
+      isLoadingMore: false,
+      hasError: false,
+      hasMore: false,
+      loadMore: jest.fn(),
+      refetch: jest.fn(),
+      ...log,
+    });
+  };
+
+  it('sums up each door and opens its page', () => {
+    read(status);
+    renderWithProviders(<WhatsappHubLinks clubId="c1" canWrite onView={onView} />);
+    expect(
+      screen.getByText(
+        'directory.clubs.whatsapp.pending 2 · directory.clubs.whatsapp.suppressed 1',
+      ),
+    ).toBeOnTheScreen();
+    expect(screen.getByText('directory.clubs.whatsapp.hub.messageCount:12')).toBeOnTheScreen();
+    expect(screen.getByText('directory.clubs.whatsapp.hub.onceADay')).toBeOnTheScreen();
+    for (const view of ['preview', 'status', 'write', 'log']) {
+      fireEvent.press(screen.getByTestId(`club-wa-row-${view}`));
+      expect(onView).toHaveBeenLastCalledWith(view);
+    }
+  });
+
+  it('claims no counts before they are read, and offers no update without settings', () => {
+    read(null, { isLoading: true });
+    renderWithProviders(<WhatsappHubLinks clubId="c1" canWrite={false} onView={onView} />);
+    expect(screen.queryByTestId('club-wa-row-write')).toBeNull();
+    expect(screen.queryByText(/hub\.messageCount/)).toBeNull();
+    expect(screen.queryByText(/whatsapp\.pending/)).toBeNull();
+  });
+
+  it('claims no message count after a failed read', () => {
+    read(status, { hasError: true });
+    renderWithProviders(<WhatsappHubLinks clubId="c1" canWrite onView={onView} />);
+    expect(screen.queryByText(/hub\.messageCount/)).toBeNull();
   });
 });

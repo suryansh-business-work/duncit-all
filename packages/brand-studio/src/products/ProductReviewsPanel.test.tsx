@@ -94,6 +94,16 @@ describe('ProductReviewsPanel', () => {
     ]);
   });
 
+  it('repeats no heading inside a sheet already titled Ratings & reviews', async () => {
+    render(
+      <MockedProvider mockLinkDefaultOptions={{ delay: 0 }} mocks={[reviewsMock([review()], { average_rating: 5, total: 1 })]}>
+        <ProductReviewsPanel productId="prod-1" inSheet />
+      </MockedProvider>,
+    );
+    expect(await screen.findByText('Asha')).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'Ratings & reviews' })).toBeNull();
+  });
+
   it('uses the singular noun for a single review and omits images when there are none', async () => {
     renderPanel([reviewsMock([review()], { average_rating: 5, total: 1 })]);
 

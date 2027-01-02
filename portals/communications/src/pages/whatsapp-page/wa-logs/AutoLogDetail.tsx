@@ -137,7 +137,7 @@ export default function AutoLogDetail({ logId, currency, onClose }: Readonly<Pro
 
             <Divider />
 
-            <Stack spacing={0.75}>
+            <Stack spacing={1}>
               <MetaRow label={t('adminWhatsapp.logColScenario')}>
                 <Typography variant="body2" sx={{ fontFamily: 'monospace', fontSize: 13 }}>
                   {log.event_key}

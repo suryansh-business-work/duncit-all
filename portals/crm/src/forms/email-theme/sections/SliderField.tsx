@@ -19,7 +19,7 @@ export default function SliderField({ name, label, min, max }: Readonly<Props>) 
       name={name}
       control={control}
       render={({ field, fieldState }) => (
-        <Stack spacing={0.25}>
+        <Stack spacing={0.5}>
           <Stack direction="row" sx={{ justifyContent: 'space-between' }}>
             <Typography id={id} variant="body2" sx={{ fontWeight: 600 }}>
               {label}

@@ -41,6 +41,7 @@ export interface StoreProductCard {
   rating: number;
   rating_count: number;
   offer_text: string;
+  short_description: string;
   options: StoreCardOption[];
 }
 
@@ -64,7 +65,7 @@ export const CARD_FIELDS = `
   rating
   rating_count
   offer_text
-  options { variant_id label price mrp discount_pct lowest_price_30d in_stock }
+  short_description options { variant_id label price mrp discount_pct lowest_price_30d in_stock }
 `;
 
 export type StoreSort = 'RELEVANCE' | 'NEWEST' | 'PRICE_ASC' | 'PRICE_DESC' | 'BESTSELLING' | 'DISCOUNT' | 'RATING';
@@ -227,7 +228,8 @@ export type StoreHomeSectionKind =
   | 'BLOG'
   | 'REVIEWS'
   | 'COMBOS'
-  | 'BREEDS';
+  | 'BREEDS'
+  | 'PACK_VALUE';
 
 /** The storefront pages whose sections the operator arranges. */
 export type StoreSectionPage = 'HOME' | 'DEALS' | 'ABOUT';

@@ -60,7 +60,7 @@ export default function ApiDocsPage() {
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Stack
               direction="row"
-              spacing={1.25}
+              spacing={1.5}
               sx={{
                 alignItems: "center",
                 minWidth: 0

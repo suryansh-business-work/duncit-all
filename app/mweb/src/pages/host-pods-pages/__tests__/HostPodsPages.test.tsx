@@ -81,6 +81,8 @@ const pod = (id: string, extra: Partial<HostPodsPageRow> = {}) => ({
   venue_approval_status: null,
   venue_offer_status: null,
   venue_decline_reason: null,
+  // Asked for by the page query; a row without it never reaches the cache that Show more appends to.
+  host_venue: null,
   is_active: true,
   completed_at: null,
   created_at: '2026-12-01T10:00:00.000Z',
@@ -166,7 +168,14 @@ describe('Your Pods', () => {
     renderAt(<HostYourPodsPage />, [upcoming([]), countsMock]);
 
     const empty = await screen.findByTestId('host-your-pods-empty');
-    expect(within(empty).getByRole('link')).toHaveAttribute('href', '/create-pod');
+    // The empty card is the one way to create: the button above the tabs steps aside.
+    expect(screen.queryByTestId('host-your-pods-create')).not.toBeInTheDocument();
+    // Nothing to search or count, so neither is drawn; the CTA carries its plus.
+    expect(screen.queryByTestId('studio-search')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('host-your-pods-total')).not.toBeInTheDocument();
+    expect(within(empty).getByTestId('AddIcon')).toBeInTheDocument();
+    fireEvent.click(within(empty).getByRole('button'));
+    expect(screen.getAllByTestId('where').at(-1)).toHaveTextContent('/create-pod');
   });
 
   it('says the list failed, and Retry reads it again', async () => {
@@ -199,15 +208,18 @@ describe('Your Pods', () => {
 
     fireEvent.click(screen.getByTestId('host-your-pods-more'));
 
-    expect(await screen.findByTestId('pod-row-last')).toBeInTheDocument();
+    // A whole page of rows redraws first: under coverage that outlasts the default second.
+    expect(await screen.findByTestId('pod-row-last', {}, { timeout: 10_000 })).toBeInTheDocument();
     expect(screen.getByTestId('pod-row-p0')).toBeInTheDocument();
     expect(screen.queryByTestId('host-your-pods-more')).not.toBeInTheDocument();
-  });
+    // Two renders of a full page of rows: the wait above must fit inside the test's own limit.
+  }, 20_000);
 
   it('sends the search to the server', async () => {
     renderAt(<HostYourPodsPage />, [upcoming([pod('a')]), upcoming([pod('yoga')], 1, { search: 'yoga' }), countsMock]);
     await screen.findByTestId('pod-row-a');
 
+    expect(screen.getByTestId('studio-search')).toHaveAttribute('placeholder', 'Search pods by title or ID');
     fireEvent.change(screen.getByTestId('studio-search'), { target: { value: '  yoga ' } });
 
     expect(await screen.findByTestId('pod-row-yoga')).toBeInTheDocument();

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { StackScreen } from '@/components/StackScreen';
 import { YourClubsSection } from '@/components/club-admin/clubs/YourClubsSection';
@@ -34,7 +35,7 @@ export function ClubManageScreen() {
   return (
     <StackScreen header title={t('mweb.studioOptions.yourClubs')} testID="club-manage-screen">
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={24} padding={16} paddingBottom={48}>
+        <YStack gap={24} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
           <YourClubsSection
             state={clubsState}
             query={clubQuery}

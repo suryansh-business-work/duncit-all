@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import { Text, YStack } from 'tamagui';
 
+import { spacing } from '@duncit/auth-tokens';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { VenuePosOrderStatus, type VsPosBillFragment } from '@/generated/graphql/graphql';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -36,8 +37,8 @@ function BillView({ venueId, bill, setBill }: Readonly<ViewProps>) {
   return (
     <>
       <PosScroll>
-        <SurfaceCard gap={14} testID="pos-bill">
-          <YStack gap={2}>
+        <SurfaceCard gap={spacing.md} testID="pos-bill">
+          <YStack gap={spacing.xs}>
             <Text fontSize={20} fontWeight="800" color="$color" role="heading">
               {billTitle(t, bill)}
             </Text>

@@ -1,4 +1,4 @@
-import { Text } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 import { toVenueTableAutomationInput } from '@duncit/forms/schemas';
 import { VENUE_TABLE_AUTOMATIONS, type VenueTableAutomationKey } from '@duncit/utils';
 
@@ -35,16 +35,23 @@ export function TableAutomations({
       <Text role="heading" fontSize={16} fontWeight="700" color="$color">
         {t('venueSmartFloor.automations.heading')}
       </Text>
-      {VENUE_TABLE_AUTOMATIONS.map(({ key, label, hint }) => (
-        <ToggleRow
+      {VENUE_TABLE_AUTOMATIONS.map(({ key, label, hint }, index) => (
+        <YStack
           key={key}
-          testID={`table-automation-${key}`}
-          label={t(label)}
-          hint={t(hint)}
-          value={table.automations[key]}
-          disabled={action.busy}
-          onChange={(on) => void save(key, on)}
-        />
+          testID={`table-automation-${key}-row`}
+          borderTopWidth={index === 0 ? 0 : 1}
+          borderTopColor="$cardBorder"
+          paddingTop={index === 0 ? 0 : 12}
+        >
+          <ToggleRow
+            testID={`table-automation-${key}`}
+            label={t(label)}
+            hint={t(hint)}
+            value={table.automations[key]}
+            disabled={action.busy}
+            onChange={(on) => void save(key, on)}
+          />
+        </YStack>
       ))}
       <ActionError message={action.error} testID="table-automations-error" />
     </SurfaceCard>

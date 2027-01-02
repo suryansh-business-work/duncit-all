@@ -7,7 +7,7 @@ import { recordAudit } from '../audit/askDuncitAudit.service';
 import { AskDuncitMessageModel } from '../conversation/askDuncitMessage.model';
 import { personMessage } from '../mcp/askDuncit.args';
 import { runAsPerson } from '../mcp/askDuncit.run';
-import type { TurnContext } from '../turn/askDuncit.context';
+import { unavailableReason, type TurnContext } from '../turn/askDuncit.context';
 import { emitToUser } from '../turn/askDuncit.stream';
 import { AskDuncitActionModel, type ActionStatus, type IAskDuncitAction } from './askDuncitAction.model';
 import { rollbackPlanFor } from './askDuncit.rollback';
@@ -113,6 +113,9 @@ export const askDuncitActions = {
   },
 
   async approve(ctx: TurnContext, action: IAskDuncitAction) {
+    // A kill switch or a block also stops changes proposed before it. Rejecting and undoing stay open.
+    const reason = unavailableReason(ctx.settings, ctx.policy, ctx.flagEnabled, ctx.access);
+    if (reason) throw new GraphQLError('Ask Duncit is unavailable right now', { extensions: { code: 'ASK_DUNCIT_UNAVAILABLE', reason } });
     const claimed = await transition(action._id, 'PENDING', { status: 'EXECUTING', decided_at: new Date() });
     if (!claimed) throw fail('CONFLICT', 'This action was already decided');
     const audit = { actor: ctx.actor, action_id: String(claimed._id), conversation_id: String(claimed.conversation_id), tool: claimed.tool };

@@ -1,3 +1,4 @@
+import { PageRise } from '@/animations/PageRise';
 import { TabScreen } from '@/components/TabScreen';
 import { ExploreReels } from '@/components/explore/ExploreReels';
 
@@ -5,7 +6,9 @@ import { ExploreReels } from '@/components/explore/ExploreReels';
 export function ExploreScreen() {
   return (
     <TabScreen testID="explore-screen">
-      <ExploreReels />
+      <PageRise>
+        <ExploreReels />
+      </PageRise>
     </TabScreen>
   );
 }

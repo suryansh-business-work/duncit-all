@@ -17,7 +17,7 @@ export function tickState(messageId: string, createdAt: string, userLastReadAt: 
   return 'sent';
 }
 
-const ICON_SX = { fontSize: 14, ml: 0.25, verticalAlign: 'middle' } as const;
+const ICON_SX = { fontSize: 14, ml: 0.5, verticalAlign: 'middle' } as const;
 
 /** Renders the delivery/read tick for an agent's own bubble. */
 export default function MessageTicks({ state }: Readonly<{ state: TickState }>) {

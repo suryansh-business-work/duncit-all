@@ -81,6 +81,7 @@ export function RequestChangeSheet({
             testID="request-change-confirm"
             label={t('changeRequest.confirmCta')}
             onPress={submit}
+            variant="outline"
             tone="danger"
             size="lg"
             fullWidth
@@ -91,7 +92,8 @@ export function RequestChangeSheet({
             testID="request-change-cancel"
             label={t('changeRequest.cancelCta')}
             onPress={close}
-            variant="ghost"
+            variant="outline"
+            tone="neutral"
             size="lg"
             fullWidth
             disabled={busy}

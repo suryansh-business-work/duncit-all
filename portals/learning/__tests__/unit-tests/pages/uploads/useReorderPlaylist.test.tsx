@@ -95,6 +95,15 @@ describe('moving videos', () => {
     expect(ids(result)).toEqual(['b', 'd', 'a']);
   });
 
+  it('leaves out a moved video that is gone when the list is read again', () => {
+    const { result, rerender } = mount();
+    act(() => result.current.choosePlaylist('Basics'));
+    act(() => result.current.move(0, 1));
+    setData(ROWS.filter((row) => row.id !== 'b'));
+    rerender();
+    expect(ids(result)).toEqual(['a', 'd']);
+  });
+
   it('cannot save a console with more videos than one page holds, which would send a partial list', () => {
     setData(ROWS, 150);
     const { result } = mount();

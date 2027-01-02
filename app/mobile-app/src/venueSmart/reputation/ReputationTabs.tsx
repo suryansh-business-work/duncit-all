@@ -6,9 +6,9 @@ import { useTranslation } from '@/hooks/useTranslation';
 /** The screen's sections, in the web page's order; `venueReputation.tabs.<key>` names each. */
 export const REPUTATION_TABS = [
   'overview',
+  'feedback',
   'reviews',
   'approvals',
-  'feedback',
   'links',
   'settings',
 ] as const;

@@ -1,7 +1,7 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Text, XStack, YStack } from 'tamagui';
 import { buildSlotLabels } from '@duncit/slots';
-import { WHOLE_VENUE_SPACE } from '@duncit/utils';
+import { WHOLE_VENUE_SPACE, windowToKeep } from '@duncit/utils';
 import { SlotCalendar } from '@/components/slots';
 
 import { BookingEndPicker } from '@/components/create-pod/steps/VenueSlotStep/BookingEndPicker';
@@ -28,7 +28,7 @@ function OptionRow({ testID, label, selected, onPress }: Readonly<OptionRowProps
       aria-label={label}
       aria-checked={selected}
       onPress={onPress}
-      paddingHorizontal={14}
+      paddingHorizontal={12}
       paddingVertical={12}
       borderRadius={14}
       borderWidth={1}
@@ -58,11 +58,11 @@ interface PickerShellProps {
 /** Field wrapper: title, options, empty note and the RHF error line. */
 function PickerShell({ title, emptyText, error, children }: Readonly<PickerShellProps>) {
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <Text fontSize={13} fontWeight="600" color="$color">
         {title}
       </Text>
-      <YStack gap={6} role="radiogroup" aria-label={title}>
+      <YStack gap={8} role="radiogroup" aria-label={title}>
         {children}
       </YStack>
       {emptyText ? (
@@ -120,6 +120,8 @@ interface OfferWindowPickerProps {
   error?: string;
   /** A start is always picked with its first end (a start is only offered with room for one). */
   onWindow: (start: string, end: string) => void;
+  /** A window to pick by itself when this venue is free for it (the fast re-request). */
+  preferred?: { start: string; end: string };
 }
 
 /**
@@ -134,12 +136,18 @@ export function OfferWindowPicker({
   end,
   error,
   onWindow,
+  preferred,
 }: Readonly<OfferWindowPickerProps>) {
   const fmt = useDateFormat();
   const { t } = useTranslation();
   const labels = useMemo(() => buildSlotLabels(t, 'mweb.slots'), [t]);
   // The calendar reads the stored space; '' (the whole venue) is its whole-venue label.
   const calendar = useOfferCalendar(venueId, venueId ? spaceLabel || WHOLE_VENUE_SPACE : '');
+
+  useEffect(() => {
+    const keep = windowToKeep(calendar, preferred, start);
+    if (keep) onWindow(keep.start, keep.end);
+  }, [calendar, preferred, start, onWindow]);
 
   if (!venueId) {
     return (

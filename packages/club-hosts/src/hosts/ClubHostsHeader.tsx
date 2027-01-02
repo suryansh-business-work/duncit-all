@@ -20,7 +20,7 @@ export default function ClubHostsHeader({ clubName, backTo }: Readonly<Props>) {
       spacing={1.5}
       sx={{ justifyContent: 'space-between', alignItems: { xs: 'flex-start', sm: 'center' } }}
     >
-      <Stack spacing={0.25}>
+      <Stack spacing={0.5}>
         <Typography variant="overline" sx={{ color: 'text.secondary' }}>
           {t('clubAdmin.hosts.eyebrow')}
         </Typography>

@@ -4,7 +4,7 @@ import type { AiPrompt } from '../../types';
 
 export const renderName = (p: AiPrompt, copy: PromptCopy) => (
   <Box sx={{ lineHeight: 1.3, py: 0.5 }}>
-    <Stack direction="row" spacing={0.75} sx={{
+    <Stack direction="row" spacing={1} sx={{
       alignItems: "center"
     }}>
       <Typography variant="body2" component="div" sx={{

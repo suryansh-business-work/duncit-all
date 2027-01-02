@@ -36,7 +36,7 @@ describe('GST registration', () => {
       effective_gst_pct: 18,
       collecting_without_gstin: true,
     });
-    expect(await publicRate()).toMatchObject({ gst_pct: 18, gst_registered: true });
+    expect(await publicRate()).toMatchObject({ gst_pct: 18, gst_registered: true, product_gst_rates: [0, 0.25, 1.5, 3, 5, 18, 40] });
   });
 
   it('switches off: new bills and every client charge 0% GST, and the rate and GSTIN are kept', async () => {

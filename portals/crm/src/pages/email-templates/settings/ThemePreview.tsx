@@ -58,7 +58,7 @@ export default function ThemePreview({ theme }: Readonly<Props>) {
 
   return (
     <Card variant="outlined" sx={{ position: { lg: 'sticky' }, top: { lg: 16 } }}>
-      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', px: 2, py: 1.25 }}>
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', px: 2, py: 1 }}>
         <Typography component="h3" variant="subtitle1" sx={{ fontWeight: 800, flex: 1 }}>
           {t('crm.emailSettings.livePreview')}
         </Typography>

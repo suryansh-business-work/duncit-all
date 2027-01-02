@@ -40,7 +40,7 @@ export default function DomainsTab() {
   const card = (d: WarmupDomainHealth) => (
     <Card key={d.domain} variant="outlined">
       <CardContent>
-        <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
+        <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1, mb: 1 }}>
           <Stack>
             <Typography variant="subtitle1">{d.domain}</Typography>
             <Typography variant="caption" sx={{ color: 'text.secondary' }}>

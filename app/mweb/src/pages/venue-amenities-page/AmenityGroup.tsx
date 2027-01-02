@@ -1,8 +1,15 @@
 import { useMemo } from 'react';
+import { useController, type Control } from 'react-hook-form';
 import { Chip, Stack, Typography } from '@mui/material';
 import { addOwnEntry, optionKey, ownOptionListView, toggleOption, type OwnOptionLimits } from '@duncit/forms/schemas';
 import { useTranslation } from '../../i18n/useTranslation';
 import { OwnEntryForm } from './own-entry-form';
+
+export interface AmenityValues {
+  amenities: string[];
+  facilities: string[];
+  security: string[];
+}
 
 export interface AmenityGroupDef {
   name: 'amenities' | 'facilities' | 'security';
@@ -13,19 +20,20 @@ export interface AmenityGroupDef {
 }
 
 interface Props {
+  control: Control<AmenityValues>;
   group: AmenityGroupDef;
-  value: string[];
-  onChange: (next: string[]) => void;
   search: string;
   limits: OwnOptionLimits;
 }
 
 /**
  * One list (Amenities, Facilities or Venue Security): the catalogue's options,
- * then the venue's own entries (removable), then "+" — all narrowed by the
+ * then the venue's own entries (removable), then "+" in the same row — all narrowed by the
  * page's one search. The native app's and the Partner app's AmenityGroup.
  */
-export default function AmenityGroup({ group, value, onChange, search, limits }: Readonly<Props>) {
+export default function AmenityGroup({ control, group, search, limits }: Readonly<Props>) {
+  const { field } = useController({ control, name: group.name });
+  const { value, onChange } = field;
   const { t } = useTranslation();
   const view = useMemo(() => ownOptionListView(value, group.options, search, limits.limit), [value, group.options, search, limits.limit]);
   const { taken, options, ownShown, term } = view;
@@ -33,13 +41,13 @@ export default function AmenityGroup({ group, value, onChange, search, limits }:
 
   return (
     <Stack spacing={1} data-testid={`amenity-group-${group.name}`}>
-      <Typography variant="subtitle2" component="h3" id={labelId} sx={{ fontWeight: 700 }}>
+      <Typography variant="subtitle1" component="h3" id={labelId} sx={{ fontWeight: 700 }}>
         {group.label}
       </Typography>
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         {group.hint}
       </Typography>
-      <Stack direction="row" role="group" aria-labelledby={labelId} sx={{ flexWrap: 'wrap', gap: 0.75 }}>
+      <Stack direction="row" role="group" aria-labelledby={labelId} sx={{ flexWrap: 'wrap', gap: 1 }}>
         {options.map((option) => {
           const selected = taken.has(optionKey(option));
           return (
@@ -65,17 +73,18 @@ export default function AmenityGroup({ group, value, onChange, search, limits }:
             data-testid={`amenity-${group.name}-own-${entry}`}
           />
         ))}
+        {view.canAdd && (
+          <OwnEntryForm
+            groupLabel={group.label}
+            maxLength={limits.maxLength}
+            taken={taken}
+            initial={term}
+            onAdd={(entry) => onChange(addOwnEntry(value, group.options, entry))}
+            testId={`amenity-${group.name}-add`}
+          />
+        )}
       </Stack>
-      {view.canAdd ? (
-        <OwnEntryForm
-          groupLabel={group.label}
-          maxLength={limits.maxLength}
-          taken={taken}
-          initial={term}
-          onAdd={(entry) => onChange(addOwnEntry(value, group.options, entry))}
-          testId={`amenity-${group.name}-add`}
-        />
-      ) : (
+      {!view.canAdd && (
         <Typography variant="caption" sx={{ color: 'text.secondary' }} data-testid={`amenity-${group.name}-limit`}>
           {t('partners.registerVenuePage.ownEntryLimitReached', { vars: { limit: limits.limit } })}
         </Typography>

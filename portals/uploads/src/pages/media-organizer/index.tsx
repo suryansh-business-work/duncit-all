@@ -1,9 +1,10 @@
-import { Alert, Box, LinearProgress, Stack, Typography } from '@mui/material';
+import { Alert, LinearProgress, Stack, Typography } from '@mui/material';
 import ImageIcon from '@mui/icons-material/Image';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import TravelExploreIcon from '@mui/icons-material/TravelExplore';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/shell';
+import { PageHeader } from '@duncit/ui';
 import RunFilesTable from './RunFilesTable';
 import RunsTable from './RunsTable';
 import { useMediaOrganizer } from './useMediaOrganizer';
@@ -22,36 +23,35 @@ export default function MediaOrganizerPage() {
 
   return (
     <Stack spacing={2.5}>
-      <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
-        <ImageIcon color="primary" />
-        <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Typography variant="h5" component="h1" sx={{ fontWeight: 800 }}>
-            {t('tech.mediaOrganizer.title')}
-          </Typography>
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            {t('tech.mediaOrganizer.subtitle')}
-          </Typography>
-        </Box>
-        <DuncitButton
-          variant="outlined"
-          startIcon={<TravelExploreIcon />}
-          title={t('tech.mediaOrganizer.dryRunHint')}
-          data-testid="media-organizer-dry-run"
-          onClick={() => page.start(true)}
-          disabled={page.busy}
-        >
-          {t('tech.mediaOrganizer.dryRun')}
-        </DuncitButton>
-        <DuncitButton
-          variant="contained"
-          startIcon={<PlayArrowIcon />}
-          data-testid="media-organizer-start"
-          onClick={() => page.start(false)}
-          disabled={page.busy}
-        >
-          {page.starting ? t('tech.mediaOrganizer.starting') : t('tech.mediaOrganizer.organize')}
-        </DuncitButton>
-      </Stack>
+      <PageHeader
+        icon={<ImageIcon color="primary" />}
+        title={t('tech.mediaOrganizer.title')}
+        titleWeight={800}
+        subtitle={t('tech.mediaOrganizer.subtitle')}
+        actions={
+          <>
+            <DuncitButton
+              variant="outlined"
+              startIcon={<TravelExploreIcon />}
+              title={t('tech.mediaOrganizer.dryRunHint')}
+              data-testid="media-organizer-dry-run"
+              onClick={() => page.start(true)}
+              disabled={page.busy}
+            >
+              {t('tech.mediaOrganizer.dryRun')}
+            </DuncitButton>
+            <DuncitButton
+              variant="contained"
+              startIcon={<PlayArrowIcon />}
+              data-testid="media-organizer-start"
+              onClick={() => page.start(false)}
+              disabled={page.busy}
+            >
+              {page.starting ? t('tech.mediaOrganizer.starting') : t('tech.mediaOrganizer.organize')}
+            </DuncitButton>
+          </>
+        }
+      />
 
       <Alert severity="info">
         <Typography variant="body2">{t('tech.mediaOrganizer.howItWorks')}</Typography>

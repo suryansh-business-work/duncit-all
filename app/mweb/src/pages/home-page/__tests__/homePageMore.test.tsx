@@ -75,6 +75,7 @@ const feed = (over: Record<string, unknown> = {}) => ({
   totalPods: 0,
   ongoingPods: [],
   previousPods: [],
+  activePods: [],
   hostNameOf: () => null,
   categoryLabelOf: () => null,
   ...over,

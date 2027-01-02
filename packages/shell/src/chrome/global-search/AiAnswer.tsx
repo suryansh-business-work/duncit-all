@@ -14,7 +14,7 @@ export function AiAnswer({ result }: Readonly<{ result: GlobalSearchAiData }>) {
         </Alert>
       )}
       {result.interpreted.length > 0 && (
-        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75, alignItems: 'center' }}>
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, alignItems: 'center' }}>
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             {t('shell.globalSearch.aiSearchedFor')}
           </Typography>

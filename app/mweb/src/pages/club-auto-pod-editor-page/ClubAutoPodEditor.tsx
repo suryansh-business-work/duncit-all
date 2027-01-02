@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useMutation } from '@apollo/client/react';
 import { useNavigate } from 'react-router';
-import { Alert } from '@mui/material';
+import { Alert, Box } from '@mui/material';
 import { buildSlotLabels } from '@duncit/slots';
 import {
   CLUB_ADMIN_CREATE_AUTO_POD,
@@ -13,6 +13,7 @@ import {
 } from '@duncit/pod-form';
 import MediaPickerDialog from '../../components/MediaPickerDialog';
 import { notifySuccess } from '../../components/notify';
+import { RISE_IN_SX } from '../../components/motion/riseChildren';
 import { useDateFormat } from '../../utils/dateFormat';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -88,31 +89,33 @@ export default function ClubAutoPodEditor({ club, backTo, products }: Readonly<P
 
   return (
     <>
-      <PodEditorPage
-        editing={false}
-        title={t('mweb.autoPods.newTitle')}
-        eyebrow={t('mweb.autoPods.clubEyebrow', { vars: { club: club.club_name } })}
-        onBack={() => navigate(backTo)}
-        backLabel={t('mweb.autoPods.backToClubPods')}
-        initialValues={editor.initialValues}
-        config={CLUB_ADMIN_AUTO_POD_CONFIG}
-        busy={editor.busy}
-        error={editor.opError}
-        clubs={[]}
-        venues={[]}
-        products={products}
-        getClubVenueIds={noVenueIds}
-        onPickImage={picker.pickImage}
-        onPickVideo={picker.pickVideo}
-        dateFormatter={fmt}
-        slotLabels={slotLabels}
-        onSubmit={(values) => editor.submit(values)}
-        intro={
-          <Alert severity="info">
-            {t('mweb.autoPods.clubHint', { vars: { club: club.club_name } })}
-          </Alert>
-        }
-      />
+      <Box sx={RISE_IN_SX}>
+        <PodEditorPage
+          editing={false}
+          title={t('mweb.autoPods.newTitle')}
+          eyebrow={t('mweb.autoPods.clubEyebrow', { vars: { club: club.club_name } })}
+          onBack={() => navigate(backTo)}
+          backLabel={t('mweb.autoPods.backToClubPods')}
+          initialValues={editor.initialValues}
+          config={CLUB_ADMIN_AUTO_POD_CONFIG}
+          busy={editor.busy}
+          error={editor.opError}
+          clubs={[]}
+          venues={[]}
+          products={products}
+          getClubVenueIds={noVenueIds}
+          onPickImage={picker.pickImage}
+          onPickVideo={picker.pickVideo}
+          dateFormatter={fmt}
+          slotLabels={slotLabels}
+          onSubmit={(values) => editor.submit(values)}
+          intro={
+            <Alert severity="info">
+              {t('mweb.autoPods.clubHint', { vars: { club: club.club_name } })}
+            </Alert>
+          }
+        />
+      </Box>
 
       <MediaPickerDialog
         open={picker.pickerOpen}

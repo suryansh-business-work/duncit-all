@@ -23,7 +23,7 @@ export function FreeShippingBar({ cart }: Readonly<{ cart: StoreCart }>) {
         value={progress}
         color="primary"
         aria-label={t('ecommStore.cart.freeShippingProgress')}
-        sx={{ height: 4, borderRadius: 4, bgcolor: T.surface }}
+        sx={{ height: 8, borderRadius: 4, bgcolor: T.soft }}
       />
     </Stack>
   );

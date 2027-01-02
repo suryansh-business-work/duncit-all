@@ -75,7 +75,7 @@ export default function BrandOverviewTab({ brand }: Readonly<{ brand: EcommBrand
       </Grid>
       <Grid size={{ xs: 12, md: 6 }}>
         <SectionCard title={t('partners.brandDetails.completion')}>
-          <Stack spacing={1.25}>
+          <Stack spacing={1}>
             <LinearProgress variant="determinate" value={percent} aria-label={`${percent}%`} sx={{ height: 8, borderRadius: 4 }} />
             <InfoRow variant="inline" label={t('partners.brandDetails.brandId')} value={brand.brand_no || '—'} />
             <InfoRow variant="inline" label={t('partners.brandDetails.submittedAt')} value={dash(brand.submitted_at)} />

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Box, FormHelperText, Slider, Stack, TextField, Typography } from '@mui/material';
 import RemoveIcon from '@mui/icons-material/Remove';
 import AddIcon from '@mui/icons-material/Add';
@@ -42,8 +43,26 @@ export function SpotsStepper({
   boundsHint,
   readOnly = false,
 }: Readonly<SpotsStepperProps>) {
-  const set = (next: number) =>
+  // What the box shows while the typed number is still under the floor ("1" on
+  // the way to "10"): raising it at once would turn that 10 into "40".
+  const [draft, setDraft] = useState<string | null>(null);
+  const set = (next: number) => {
+    setDraft(null);
     onChange(Math.max(min, Math.min(max, Number.isFinite(next) ? next : min)));
+  };
+  const type = (text: string) => {
+    const next = Number.parseInt(text, 10);
+    if (next < min) {
+      setDraft(text);
+      return;
+    }
+    set(next);
+    // A cleared box stays empty until it is left, so the next digit starts afresh.
+    if (text === '') setDraft('');
+  };
+  const leave = () => {
+    if (draft !== null) set(Number.parseInt(draft, 10));
+  };
 
   if (slidable) {
     return (
@@ -133,8 +152,9 @@ export function SpotsStepper({
             <TextField
               type="number"
               size="small"
-              value={value}
-              onChange={(e) => set(Number.parseInt(e.target.value, 10))}
+              value={draft ?? value}
+              onChange={(e) => type(e.target.value)}
+              onBlur={leave}
               sx={{ width: 76, '& input': { textAlign: 'center', fontWeight: 700 } }}
               slotProps={{ htmlInput: { 'aria-label': labels.totalSpots, 'aria-invalid': Boolean(error), min, max, 'data-testid': 'field-no_of_spots_text' } }}
             />

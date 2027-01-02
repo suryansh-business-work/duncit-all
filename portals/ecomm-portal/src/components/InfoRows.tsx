@@ -19,7 +19,7 @@ interface InfoRowsProps {
 /** A detail panel's label/value lines, in the shared row shape. */
 export default function InfoRows({ lines, variant = 'split' }: Readonly<InfoRowsProps>) {
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       {lines.map((line) => (
         <InfoRow key={line.key} variant={variant} label={line.label} value={line.value} bold={line.bold} />
       ))}

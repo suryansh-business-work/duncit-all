@@ -1,7 +1,10 @@
+import type { ReactNode } from 'react';
 import { Avatar, Divider, Stack, Typography } from '@mui/material';
 import { formatMoney } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
+import BrandLineGroups from '../pod-history-page/BrandLineGroups';
 import type { OrderDetail } from './queries';
+import RollingNumber from '../../components/motion/RollingNumber';
 
 function Row({ label, value, strong, testId }: Readonly<{ label: string; value: string; strong?: boolean; testId: string }>) {
   return (
@@ -10,7 +13,8 @@ function Row({ label, value, strong, testId }: Readonly<{ label: string; value: 
         {label}
       </Typography>
       <Typography variant="body2" sx={{ fontWeight: strong ? 700 : 600, textAlign: 'right', wordBreak: 'break-word' }} data-testid={testId}>
-        {value}
+        {/* Only the total is strong: its digits roll. */}
+        {strong ? <RollingNumber value={value} /> : value}
       </Typography>
     </Stack>
   );
@@ -21,33 +25,40 @@ function Row({ label, value, strong, testId }: Readonly<{ label: string; value: 
  * price, then the bill — items, delivery, any discount or coins, the total,
  * and how it was paid. Native twin: components/order-detail/OrderItemsCard.
  */
-export default function OrderItemsCard({ order }: Readonly<{ order: OrderDetail }>) {
+export default function OrderItemsCard({
+  order,
+  lineAction,
+}: Readonly<{ order: OrderDetail; lineAction?: (line: OrderDetail['line_items'][number]) => ReactNode }>) {
   const { t } = useTranslation();
   const money = (amount: number) => formatMoney(amount, { symbol: order.currency_symbol });
   const cod = order.payment_method === 'COD';
 
   return (
-    <Stack spacing={1.25} data-testid="order-items">
+    <Stack spacing={1} data-testid="order-items">
       <Typography variant="subtitle2" component="h2" sx={{ fontWeight: 700 }}>{t('mweb.orderDetail.items')}</Typography>
-      <Stack component="ul" spacing={1} sx={{ listStyle: 'none', m: 0, p: 0 }}>
-        {order.line_items.map((line) => (
-          <Stack key={`${line.product_id}-${line.variant_id || 'base'}`} component="li" direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>
-            <Avatar alt="" src={line.image_url || undefined} variant="rounded" sx={{ width: 48, height: 48, bgcolor: 'action.hover' }} />
-            <Stack sx={{ flex: 1, minWidth: 0 }}>
-              <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                {line.name}
-                {line.variant_label ? ` — ${line.variant_label}` : ''}
-              </Typography>
-              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                {t('mweb.orderDetail.qtyPrice', { vars: { qty: String(line.qty), price: money(line.unit_cost) } })}
-              </Typography>
+      <BrandLineGroups
+        lines={order.line_items}
+        renderLine={(line) => (
+          <Stack key={`${line.product_id}-${line.variant_id || 'base'}`} component="li" spacing={0.5} sx={{ alignItems: 'flex-start' }}>
+            <Stack direction="row" spacing={1} sx={{ alignItems: 'center', alignSelf: 'stretch' }}>
+              <Avatar alt="" src={line.image_url || undefined} variant="rounded" sx={{ width: 48, height: 48, bgcolor: 'action.hover' }} />
+              <Stack sx={{ flex: 1, minWidth: 0 }}>
+                <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                  {line.name}
+                  {line.variant_label ? ` — ${line.variant_label}` : ''}
+                </Typography>
+                <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                  {t('mweb.orderDetail.qtyPrice', { vars: { qty: String(line.qty), price: money(line.unit_cost) } })}
+                </Typography>
+              </Stack>
+              <Typography variant="body2" sx={{ fontWeight: 700 }}>{money(line.gross)}</Typography>
             </Stack>
-            <Typography variant="body2" sx={{ fontWeight: 700 }}>{money(line.gross)}</Typography>
+            {lineAction?.(line)}
           </Stack>
-        ))}
-      </Stack>
+        )}
+      />
       <Divider />
-      <Stack spacing={0.75} data-testid="order-price">
+      <Stack spacing={1} data-testid="order-price">
         <Typography variant="subtitle2" component="h2" sx={{ fontWeight: 700 }}>{t('mweb.orderDetail.priceDetails')}</Typography>
         <Row label={t('mweb.orderDetail.itemsTotal')} value={money(order.items_total)} testId="order-items-total" />
         {order.fulfilment_method === 'SHIP' && (
@@ -59,7 +70,7 @@ export default function OrderItemsCard({ order }: Readonly<{ order: OrderDetail 
         {order.coins_share > 0 && (
           <Row label={t('mweb.orderDetail.coinsUsed')} value={String(order.coins_share)} testId="order-coins" />
         )}
-        <Row label={t('mweb.orderDetail.totalPaid')} value={money(order.total)} strong testId="order-total" />
+        <Row label={t('mweb.podShopOrders.orderTotal')} value={money(order.total)} strong testId="order-total" />
         <Row
           label={t('mweb.orderDetail.paymentMethod')}
           value={t(cod ? 'mweb.orderDetail.paymentCod' : 'mweb.orderDetail.paymentPrepaid')}

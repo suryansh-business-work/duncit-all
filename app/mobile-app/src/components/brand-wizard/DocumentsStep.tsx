@@ -2,11 +2,15 @@ import { useState } from 'react';
 import { useWatch } from 'react-hook-form';
 import { Linking } from 'react-native';
 import { Text, XStack, YStack } from 'tamagui';
+import { MaterialIcons } from '@expo/vector-icons';
+import { spacing } from '@duncit/auth-tokens';
 import { logs } from '@duncit/logs';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { FormTextField } from '@/components/FormTextField';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { FieldError } from '@/forms/venue-pricing/ControlledTimeField';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import {
   pickVerificationImage,
@@ -28,6 +32,7 @@ export function DocumentsStep({
   locked,
 }: Readonly<{ form: BrandWizardFormApi; locked: boolean }>) {
   const { t } = useTranslation();
+  const { color } = useThemeColors();
   const documents = useWatch({ control: form.control, name: 'documents' });
   const [uploading, setUploading] = useState<Kind | null>(null);
   const [error, setError] = useState<string>();
@@ -52,15 +57,24 @@ export function DocumentsStep({
     }
   };
   const addButton = (kind: Kind, label: string) => (
-    <DuncitButton
-      testID={`brand-wizard-document-add-${kind}`}
-      label={label}
-      variant="outline"
-      size="sm"
-      loading={uploading === kind}
-      disabled={uploading !== null}
-      onPress={() => fireAndForget(add(kind))}
-    />
+    <YStack flex={1}>
+      <DuncitButton
+        testID={`brand-wizard-document-add-${kind}`}
+        label={label}
+        variant="soft"
+        fullWidth
+        icon={
+          <MaterialIcons
+            name={kind === 'pdf' ? 'picture-as-pdf' : 'photo-camera'}
+            size={18}
+            color={color}
+          />
+        }
+        loading={uploading === kind}
+        disabled={uploading !== null}
+        onPress={() => fireAndForget(add(kind))}
+      />
+    </YStack>
   );
 
   return (
@@ -74,7 +88,7 @@ export function DocumentsStep({
         </Text>
       ) : null}
       {documents.map((doc, index) => (
-        <YStack key={doc.url} gap={8} testID={`brand-wizard-document-${index}`}>
+        <SurfaceCard key={doc.url} gap={spacing.sm} testID={`brand-wizard-document-${index}`}>
           <FormTextField
             control={form.control}
             name={`documents.${index}.type`}
@@ -82,7 +96,7 @@ export function DocumentsStep({
             hint={t('partners.brandWizard.documents.typeHint')}
             editable={!locked}
           />
-          <XStack gap={8} flexWrap="wrap">
+          <XStack gap={spacing.sm} flexWrap="wrap" justifyContent="space-between">
             <DuncitButton
               testID={`brand-wizard-document-${index}-open`}
               label={t('partners.common.uploaded')}
@@ -103,10 +117,10 @@ export function DocumentsStep({
               />
             )}
           </XStack>
-        </YStack>
+        </SurfaceCard>
       ))}
       {locked ? null : (
-        <XStack gap={8} flexWrap="wrap">
+        <XStack gap={spacing.sm}>
           {addButton('photo', t('mweb.verification.uploadPhoto'))}
           {addButton('pdf', t('mweb.verification.uploadPdf'))}
         </XStack>

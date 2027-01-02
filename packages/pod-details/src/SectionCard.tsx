@@ -1,7 +1,8 @@
-import type { ReactNode } from 'react';
+import { useContext, type ReactNode } from 'react';
 import { Alert, Box, Card, CardContent, Divider, LinearProgress, Stack, Typography } from '@mui/material';
 import { alpha, type SxProps, type Theme } from '@mui/material/styles';
 import { mergeSx } from '@duncit/ui';
+import { PodDetailsAppearanceContext } from './appearance';
 
 type Tone = 'primary' | 'success' | 'warning' | 'info';
 
@@ -45,21 +46,43 @@ export default function SectionCard({
   sx,
   contentSx,
 }: Readonly<SectionCardProps>) {
+  const member = useContext(PodDetailsAppearanceContext) === 'member';
   const body = () => {
     if (error) return <Alert severity="error">{error}</Alert>;
     if (empty) return <SectionEmpty text={empty} />;
     return children;
   };
 
+  if (member) {
+    return (
+      <Stack spacing={1} sx={sx}>
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'center', px: 0.5 }}>
+          <Typography
+            component="h2"
+            sx={{ flex: 1, minWidth: 0, fontSize: 12, fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', color: 'text.secondary' }}
+          >
+            {title}
+            {badge != null && <> · {badge}</>}
+          </Typography>
+          {action}
+        </Stack>
+        <Card sx={{ overflow: 'hidden' }}>
+          {loading && <LinearProgress sx={{ height: 2 }} />}
+          <CardContent sx={mergeSx({ p: 2, '&:last-child': { pb: 2 } }, contentSx)}>{body()}</CardContent>
+        </Card>
+      </Stack>
+    );
+  }
+
   return (
     <Card variant="outlined" sx={mergeSx({ borderRadius: 3, overflow: 'hidden' }, sx)}>
       <Stack
         direction="row"
-        spacing={1.25}
+        spacing={1.5}
         sx={{
           alignItems: "center",
           px: 2.5,
-          py: 1.75,
+          py: 2,
           minHeight: 64
         }}>
         <Box

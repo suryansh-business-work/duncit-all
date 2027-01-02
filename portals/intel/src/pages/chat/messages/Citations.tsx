@@ -12,14 +12,14 @@ export default function Citations({ items }: Readonly<{ items: IntelCitation[] }
       <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.8 }}>
         {t('intel.chat.sources')}
       </Typography>
-      <Stack spacing={0.75} sx={{ mt: 0.75 }}>
+      <Stack spacing={1} sx={{ mt: 1 }}>
         {items.map((c) => {
           const where = [c.page ? t('intel.chat.page', { vars: { page: c.page } }) : '', c.line_start ? t('intel.chat.lines', { vars: { from: c.line_start, to: c.line_end ?? c.line_start } }) : ''].filter(Boolean).join(' · ');
           const internal = c.url.startsWith('/');
           return (
             <Stack key={c.ref} id={`cite-${c.ref}`} direction="row" spacing={1} sx={{ alignItems: 'flex-start', scrollMarginTop: 80 }}>
               <Chip size="small" label={c.ref} sx={{ height: 20, fontSize: '0.7rem' }} />
-              <Box sx={{ color: 'text.secondary', display: 'flex', pt: 0.25 }} aria-hidden>
+              <Box sx={{ color: 'text.secondary', display: 'flex', pt: 0.5 }} aria-hidden>
                 {sourceIcon(c.source)}
               </Box>
               <Box sx={{ minWidth: 0 }}>

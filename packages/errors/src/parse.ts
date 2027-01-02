@@ -45,8 +45,11 @@ interface GqlErrorShape {
 }
 
 interface ApiErrorShape {
+  name?: unknown;
   message?: unknown;
   graphQLErrors?: GqlErrorShape[] | null;
+  /** Apollo Client 4's `CombinedGraphQLErrors` lists them here. */
+  errors?: GqlErrorShape[] | null;
   networkError?: { message?: unknown } | null;
   /** Native's ApiError carries GraphQL extensions directly. */
   extensions?: { code?: unknown } | null;
@@ -92,7 +95,9 @@ export function parseIssue(
   const operation = opts?.operation ?? null;
   const shaped = (err ?? {}) as ApiErrorShape;
 
-  const gql = Array.isArray(shaped.graphQLErrors) ? shaped.graphQLErrors[0] : undefined;
+  // Any other error with an `errors` list (a validator's, an aggregate) is not the server's answer.
+  const list = shaped.name === 'CombinedGraphQLErrors' ? shaped.errors : shaped.graphQLErrors;
+  const gql = Array.isArray(list) ? list[0] : undefined;
   if (gql) {
     const code = text(gql.extensions?.code) || null;
     const kind: IssueKind = (code && KIND_BY_CODE[code]) || 'SERVER';

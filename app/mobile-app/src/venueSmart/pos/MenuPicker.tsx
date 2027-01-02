@@ -42,7 +42,7 @@ function DishTile({ dish, count, onPick }: Readonly<TileProps>) {
       width="48%"
       minHeight={88}
       padding={12}
-      gap={6}
+      gap={8}
       borderRadius={16}
       borderWidth={count > 0 ? 2 : 1}
       borderColor={count > 0 ? '$primary' : '$cardBorder'}

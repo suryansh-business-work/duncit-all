@@ -5,8 +5,9 @@ import { requireRole } from "@middleware/rbac";
 import { STUDIO_FLAG_ROLES, type StudioFlagStudio } from "./studioOptionFlags";
 import { studioOptionFlagsService } from "./studioOptionFlags.service";
 import { isFeatureEnabled } from "./featureFlag.gate";
-import type { LoginBackground } from "./settings.model";
+import type { LoginBackground, StudioSplashMedia } from "./settings.model";
 import { memberIntroSlidesService, studioLoginBackgroundService, studioLoginSlidesService } from "./studioLoginSlides";
+import { studioSplashService } from "./studioSplash";
 import type { AppBuildApp } from "@modules/platform/appBuild/appBuild.model";
 
 // Feature flags and app settings (incl. JWT expiry) are managed from the Tech portal.
@@ -82,6 +83,8 @@ export const settingsResolvers = {
     // Public: a studio app's login screen asks before anyone signs in.
     studioLoginSlides: async (_p: unknown, args: { app: AppBuildApp }) => studioLoginSlidesService.get(args.app),
     studioLoginBackground: async (_p: unknown, args: { app: AppBuildApp }) => studioLoginBackgroundService.get(args.app),
+    // Public: the boot splash is drawn before the saved session is read.
+    studioSplash: async (_p: unknown, args: { app: AppBuildApp }) => studioSplashService.get(args.app),
     // Public: the intro is shown before anyone signs in.
     memberIntroSlides: async () => memberIntroSlidesService.get(),
     appVersionInfo: async () => settingsService.getAppVersionInfo(),
@@ -166,6 +169,14 @@ export const settingsResolvers = {
     ) => {
       requireRole(ctx, ADMIN_WRITE);
       return studioLoginBackgroundService.update(args.app, args.input);
+    },
+    updateStudioSplash: async (
+      _p: unknown,
+      args: { app: AppBuildApp; input: StudioSplashMedia },
+      ctx: GraphQLContext,
+    ) => {
+      requireRole(ctx, ADMIN_WRITE);
+      return studioSplashService.update(args.app, args.input);
     },
     updateMemberIntroSlides: async (
       _p: unknown,

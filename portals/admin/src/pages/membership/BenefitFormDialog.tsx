@@ -111,7 +111,7 @@ export default function BenefitFormDialog({
               }}>
                 What each tier gets
               </Typography>
-              <Alert severity="info" sx={{ py: 0.25 }}>
+              <Alert severity="info" sx={{ py: 0.5 }}>
                 Type <strong>✓</strong> for a tick, <strong>—</strong> or blank for a dash, or any
                 text to show it as typed (12h, 10%, Free).
               </Alert>

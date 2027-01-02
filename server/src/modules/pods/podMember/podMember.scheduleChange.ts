@@ -215,6 +215,9 @@ async function sendRefund({ record, ended }: MovedRefund): Promise<void> {
 async function giveUpBooking(booking: Booking, payment: IPayment, refund: number, userId: string): Promise<MovedRefund | null> {
   const now = new Date();
   return withTransaction(async (session) => {
+    // A second press that read the booking before the first saved finds it answered, and moves nothing.
+    const held = await PodMemberModel.findOne({ _id: booking._id, status: 'JOINED', 'schedule_change.decision': null }, { _id: 1 }, { session }).lean();
+    if (!held) return null;
     // The payment first: whoever flips it owns this refund, and nothing else moves without it.
     const claimed = await PaymentModel.findOneAndUpdate(
       // Exactly as just read: another refund landing in between changes what is left to pay.

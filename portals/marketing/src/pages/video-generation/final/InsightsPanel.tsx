@@ -42,14 +42,14 @@ function Grid({ figures }: Readonly<{ figures: Figure[] }>) {
 function Retention({ retention }: Readonly<{ retention: readonly number[] }>) {
   const { t } = useTranslation();
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={1}>
       <Typography variant="subtitle2" component="h4">
         {t('marketing.videoGen.insights.retention')}
       </Typography>
       {retention.map((share, index) => {
         const label = t('marketing.videoGen.insights.retentionAt', { vars: { percent: QUARTERS[index], share } });
         return (
-          <Stack key={QUARTERS[index]} spacing={0.25}>
+          <Stack key={QUARTERS[index]} spacing={0.5}>
             <Typography variant="caption">{label}</Typography>
             <LinearProgress variant="determinate" value={share} aria-label={label} />
           </Stack>

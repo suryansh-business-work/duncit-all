@@ -71,7 +71,7 @@ export default function BugDetailPage() {
         sx={{
           fontWeight: 700,
           wordBreak: 'break-word',
-          flex: 1
+          flex: { xs: '1 1 100%', sm: 1 }
         }}>
         {bug?.title ?? 'Bug'}
       </Typography>

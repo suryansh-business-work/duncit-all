@@ -178,8 +178,9 @@ export const recoveryAndMediaDemos: PackageDemo[] = [
       phoneSplash: 'https://ik.imagekit.io/esdata1/branding/splash-phone.jpg',
       foldSplash: 'https://ik.imagekit.io/esdata1/branding/splash-fold.jpg',
     },
-    compute: (mock) => ({
-      Shown: splashMediaFor(mock, { url: mock.phoneSplash }, { url: mock.foldSplash }).url,
-    }),
+    compute: (mock) => {
+      const media = splashMediaFor(mock, { url: mock.phoneSplash }, { url: mock.foldSplash });
+      return { Shown: media.url, 'Crop anchored at (% from the top)': media.focusY };
+    },
   }),
 ];

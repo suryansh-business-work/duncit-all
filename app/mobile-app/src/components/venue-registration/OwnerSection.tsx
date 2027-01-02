@@ -1,5 +1,6 @@
 import type { Control } from 'react-hook-form';
 import { Text, YStack } from 'tamagui';
+import { radii, spacing } from '@duncit/auth-tokens';
 import type { RegisterVenueValues } from '@duncit/forms/schemas';
 
 import { FormTextField } from '@/components/FormTextField';
@@ -15,8 +16,13 @@ interface Props {
 export function OwnerSection({ control, accountEmail }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <YStack gap={20}>
-      <YStack gap={4} padding={14} borderRadius={14} backgroundColor="$soft">
+    <YStack gap={spacing.fieldField}>
+      <YStack
+        gap={spacing.xs}
+        padding={spacing.card}
+        borderRadius={radii.md}
+        backgroundColor="$soft"
+      >
         <Text fontSize={14} fontWeight="600" color="$color">
           {t('partners.registerVenuePage.whereSlotRequestsArrive')}
         </Text>

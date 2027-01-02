@@ -68,7 +68,7 @@ export function RegisterDialog({ venueId, register, onClose, onSaved }: Readonly
       busy={write.busy !== null}
       error={write.error}
     >
-      <YStack gap={14}>
+      <YStack gap={12}>
         <FormTextField
           control={control}
           name="name"

@@ -1,4 +1,5 @@
-import { Box, Stack, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
+import { imageSourceUrl } from '@duncit/utils';
 
 import { SmartLink } from '../../../../components/SmartLink';
 import { StoreImage } from '../../../../components/StoreImage';
@@ -6,27 +7,43 @@ import type { StoreProductCard, StoreSectionItem } from '../../../../graphql/cat
 import { useStoreT } from '../../../../i18n';
 import { useItemPicture } from '../../../../lib/itemPicture';
 import { useMoney } from '../../../../lib/money';
-import { CONTENT_SX } from '../../../../theme/layout';
 import { STORE_PALETTES, STORE_TOKENS as T, storeCssVars } from '../../../../theme/tokens';
-import { CtaPill } from '../CtaPill';
+import { CtaPill, PHONE_WIDE_SX } from '../CtaPill';
 
-/** Every slide is the same height, so the page under it never moves, and short enough that the next section shows. */
+/** Words beside the picture on a wide screen, over it on a phone, so neither ever covers the other. */
 const FRAME_SX = {
-  ...CONTENT_SX,
-  height: { xs: 560, sm: 440, md: 500 },
   display: 'grid',
-  gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'minmax(0, 1fr) minmax(0, 1fr)', md: 'minmax(0, 5fr) minmax(0, 7fr)' },
-  gridTemplateRows: { xs: 'auto minmax(0, 1fr)', sm: 'minmax(0, 1fr)' },
-  columnGap: { sm: '24px', md: '40px' },
-  rowGap: '20px',
+  gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 11fr) minmax(0, 13fr)', lg: '520px minmax(0, 1fr)' },
+  alignItems: 'end',
+  gap: '16px',
+  height: '100%',
+  pl: { xs: '16px', md: '56px' },
+  pr: { xs: '16px', md: 0 },
+  pt: { xs: '24px', md: 0 },
   color: T.ink,
+  background: T.heroGradient,
+} as const;
+
+/** The light red disc the pet stands in front of; the band clips its lower half. */
+const DISC_SX = {
+  position: 'absolute',
+  left: '50%',
+  transform: 'translateX(-50%)',
+  bottom: { xs: -60, md: -110 },
+  width: { xs: 300, md: 560 },
+  height: { xs: 300, md: 560 },
+  borderRadius: '50%',
+  bgcolor: T.soft,
 } as const;
 
 /** The whole picture, standing on the band's floor: another shape leaves room beside it, never a cut edge. */
-const PICTURE_SX = { height: '100%', aspectRatio: 'auto', objectFit: 'contain', objectPosition: '50% 100%' } as const;
+const PICTURE_SX = { position: 'absolute', inset: 0, height: '100%', aspectRatio: 'auto', objectFit: 'contain', objectPosition: '50% 100%' } as const;
 
 /** A picture made for the light look only keeps light surroundings and dark words when the store goes dark. */
-const LIGHT_SURROUNDINGS = { ...storeCssVars(STORE_PALETTES.light), background: STORE_PALETTES.light.heroFrom };
+const LIGHT_SURROUNDINGS = { ...storeCssVars(STORE_PALETTES.light), height: '100%' };
+
+/** Below this width a slide shows its phone picture. */
+const PHONE_MEDIA = '(max-width: 599.95px)';
 
 interface SlideViewProps {
   item: StoreSectionItem;
@@ -35,57 +52,54 @@ interface SlideViewProps {
   eager: boolean;
 }
 
-/** What the slide's product costs today, beside the button that opens it. */
-function SlidePrice({ product }: Readonly<{ product: StoreProductCard }>) {
+/** The button's words, with what the slide's product costs today. */
+function useCtaLabel(label: string, product: StoreProductCard | undefined): string {
   const { t } = useStoreT();
   const money = useMoney();
-  const price = money(product.price);
-  return (
-    <Box>
-      <Typography sx={{ fontWeight: 600, fontSize: '1.375rem', lineHeight: 1.2 }}>{product.has_variants ? t('ecommStore.price.from', { vars: { price } }) : price}</Typography>
-      {product.mrp > product.price ? <Typography sx={{ color: T.muted, fontSize: '0.9375rem' }}>{t('ecommStore.price.mrp', { vars: { price: money(product.mrp) } })}</Typography> : null}
-    </Box>
-  );
+  if (!product) return label;
+  const key = product.has_variants ? 'ecommStore.hero.ctaFrom' : 'ecommStore.hero.ctaPrice';
+  return t(key, { vars: { label, price: money(product.price) } });
 }
 
 /**
- * One hero slide: the words, as real text, and the picture beside them (under
- * them, on a phone), so neither ever covers the other. The page's one h1 lives
- * elsewhere, so a slide's title is an h2 at display size. The picture opens
- * what the button opens; the button is the one a keyboard and a screen reader get.
+ * One hero slide: the words, as real text, and the picture. The page's one h1
+ * lives elsewhere, so a slide's title is an h2 at display size. The picture
+ * opens what the button opens; the button is the one a keyboard and a screen
+ * reader get.
  */
 export function SlideView({ item, product, eager }: Readonly<SlideViewProps>) {
   const { wide, phone, lightOnly } = useItemPicture(item);
-  const pictures = (
-    <>
-      <StoreImage src={wide} alt="" width={720} height={500} eager={eager} sx={{ ...PICTURE_SX, display: { xs: 'none', sm: 'block' } }} />
-      <StoreImage src={phone} alt="" width={390} height={300} eager={eager} sx={{ ...PICTURE_SX, display: { sm: 'none' } }} />
-    </>
+  const { t } = useStoreT();
+  // A slide selling a product always has a button to carry its price.
+  const words = item.cta_label || (product ? t('ecommStore.home.shopNow') : '');
+  const label = useCtaLabel(words, product);
+  const picture = (
+    <Box component="picture">
+      {phone === wide ? null : <source media={PHONE_MEDIA} srcSet={imageSourceUrl(phone, 780)} />}
+      <StoreImage src={wide} alt="" width={720} height={524} eager={eager} sx={PICTURE_SX} />
+    </Box>
   );
   return (
-    <Box sx={lightOnly ? LIGHT_SURROUNDINGS : {}}>
+    <Box sx={lightOnly ? LIGHT_SURROUNDINGS : { height: '100%' }}>
       <Box sx={FRAME_SX}>
-        <Box sx={{ alignSelf: { xs: 'start', sm: 'center' }, pt: { xs: '28px', sm: 0 }, minWidth: 0 }}>
+        <Box sx={{ alignSelf: 'center', minWidth: 0, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: { xs: '16px', md: '24px' }, py: { md: '56px' } }}>
+          {item.eyebrow ? <Typography sx={{ color: T.ctaInk, fontSize: '0.875rem', lineHeight: 1.2, fontWeight: 700 }}>{item.eyebrow}</Typography> : null}
           {item.title ? (
-            <Typography variant="h1" component="h2" sx={{ fontSize: { xs: '2.375rem', md: '3.75rem' }, lineHeight: 1.04, maxWidth: '9em', textWrap: 'balance' }}>
+            <Typography variant="h1" component="h2" sx={{ fontSize: { xs: '2.5rem', md: '3.75rem', lg: '4.75rem' }, lineHeight: 1.02, textWrap: 'balance' }}>
               {item.title}
             </Typography>
           ) : null}
-          {item.subtitle ? (
-            <Typography sx={{ color: T.muted, fontSize: { xs: '1.0625rem', md: '1.25rem' }, lineHeight: 1.45, maxWidth: '24em', mt: { xs: '10px', md: '18px' } }}>{item.subtitle}</Typography>
-          ) : null}
-          <Stack direction="row" useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap', columnGap: '20px', rowGap: '12px', mt: { xs: '18px', md: '28px' } }}>
-            {item.cta_label && item.link ? <CtaPill label={item.cta_label} link={item.link} /> : null}
-            {product ? <SlidePrice product={product} /> : null}
-          </Stack>
+          {item.subtitle ? <Typography sx={{ color: T.subtle, fontSize: { xs: '0.9375rem', md: '1.125rem' }, lineHeight: 1.5, maxWidth: 420 }}>{item.subtitle}</Typography> : null}
+          {words && item.link ? <CtaPill label={label} link={item.link} sx={PHONE_WIDE_SX} /> : null}
         </Box>
-        <Box sx={{ minHeight: 0, pt: { sm: '24px' } }}>
+        <Box sx={{ position: 'relative', height: { xs: 230, md: 440 }, minWidth: 0 }}>
+          <Box aria-hidden sx={DISC_SX} />
           {item.link ? (
-            <SmartLink to={item.link} tabIndex={-1} aria-hidden draggable={false} sx={{ display: 'block', height: '100%', '& img': { WebkitUserDrag: 'none' } }}>
-              {pictures}
+            <SmartLink to={item.link} tabIndex={-1} aria-hidden draggable={false} sx={{ display: 'block', position: 'absolute', inset: 0, '& img': { WebkitUserDrag: 'none' } }}>
+              {picture}
             </SmartLink>
           ) : (
-            pictures
+            picture
           )}
         </Box>
       </Box>

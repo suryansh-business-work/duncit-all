@@ -51,14 +51,14 @@ export default function CalculationDetailDialog({ calculation, onClose }: Readon
         <Stack spacing={2} data-testid="growth-detail">
           <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, alignItems: 'start' }}>
             <SectionCard title={t('targets.growth.detail.creator')}>
-              <Stack spacing={0.75} divider={<Divider flexItem />}>
+              <Stack spacing={1} divider={<Divider flexItem />}>
                 {creator.map((row) => (
                   <InfoRow key={row.id} variant="split" label={row.label} value={row.value} testId={`growth-detail-${row.id}`} />
                 ))}
               </Stack>
             </SectionCard>
             <SectionCard title={t('targets.growth.detail.inputs')}>
-              <Stack spacing={0.75} divider={<Divider flexItem />}>
+              <Stack spacing={1} divider={<Divider flexItem />}>
                 {GROWTH_INPUT_FIELDS.map(({ key, label }) => (
                   <InfoRow
                     key={key}

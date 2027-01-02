@@ -35,6 +35,7 @@ export default function CancellationTierRow({
         control={control}
         name={`tiers.${index}.hours_before`}
         label={t('venueSettings.tierHours')}
+        hint={t('venueSettings.tierHoursHint')}
         data-testid={`cancellation-tier-${index}-hours`}
         type="number"
         disabled={disabled}
@@ -54,6 +55,7 @@ export default function CancellationTierRow({
         control={control}
         name={`tiers.${index}.value`}
         label={t('venueSettings.tierValue')}
+        hint={t('venueSettings.tierValueHint')}
         data-testid={`cancellation-tier-${index}-value`}
         type="number"
         disabled={disabled}

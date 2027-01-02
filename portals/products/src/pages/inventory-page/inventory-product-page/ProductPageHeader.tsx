@@ -68,8 +68,10 @@ export default function ProductPageHeader({
             <Stack
               direction="row"
               spacing={1}
+              useFlexGap
               sx={{
                 alignItems: "center",
+                flexWrap: "wrap",
                 mt: 0.5
               }}>
               <Chip size="small" label={product.sku} variant="outlined" />

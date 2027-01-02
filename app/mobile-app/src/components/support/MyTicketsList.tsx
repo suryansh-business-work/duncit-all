@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { SectionHeader } from '@/components/SectionHeader';
 import { ListSkeleton } from '@/components/Skeleton';
@@ -11,6 +12,7 @@ import { ticketNo } from '@/components/support/TicketMeta';
 import { StatusPill } from '@/components/support/StatusPill';
 import type { RootStackParamList } from '@/navigation/types';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { RiseItem } from '@/animations/RiseItem';
 
 type Filter = 'ALL' | 'OPEN' | 'PENDING' | 'RESOLVED' | 'CLOSED';
 const FILTERS: Filter[] = ['ALL', 'OPEN', 'PENDING', 'RESOLVED', 'CLOSED'];
@@ -62,30 +64,31 @@ export function MyTicketsList() {
     ) : (
       <SurfaceCard padding={0} overflow="hidden">
         {items.map((t, index) => (
-          <YStack
-            key={t.id}
-            testID={`my-ticket-${t.id}`}
-            role="button"
-            tabIndex={0}
-            aria-label={t.subject}
-            onPress={() => navigation.navigate('TicketDetails', { ticketId: t.id })}
-            paddingHorizontal={16}
-            paddingVertical={14}
-            borderTopWidth={index === 0 ? 0 : 1}
-            borderTopColor="$borderColor"
-            gap={3}
-            pressStyle={PRESS_STYLE.row}
-          >
-            <XStack justifyContent="space-between" alignItems="center" gap={8}>
-              <Text fontSize={15} fontWeight="600" color="$color" flex={1} numberOfLines={1}>
-                {t.subject}
+          <RiseItem key={t.id} index={index}>
+            <YStack
+              testID={`my-ticket-${t.id}`}
+              role="button"
+              tabIndex={0}
+              aria-label={t.subject}
+              onPress={() => navigation.navigate('TicketDetails', { ticketId: t.id })}
+              paddingHorizontal={16}
+              paddingVertical={12}
+              borderTopWidth={index === 0 ? 0 : 1}
+              borderTopColor="$borderColor"
+              gap={4}
+              pressStyle={PRESS_STYLE.row}
+            >
+              <XStack justifyContent="space-between" alignItems="center" gap={8}>
+                <Text fontSize={15} fontWeight="600" color="$color" flex={1} numberOfLines={1}>
+                  {t.subject}
+                </Text>
+                <StatusPill status={t.status} label={LABEL[t.status as Filter] ?? t.status} />
+              </XStack>
+              <Text fontSize={12} color="$muted">
+                {ticketNo(t.id)} · {t.category}
               </Text>
-              <StatusPill status={t.status} label={LABEL[t.status as Filter] ?? t.status} />
-            </XStack>
-            <Text fontSize={12} color="$muted">
-              {ticketNo(t.id)} · {t.category}
-            </Text>
-          </YStack>
+            </YStack>
+          </RiseItem>
         ))}
       </SurfaceCard>
     );
@@ -109,7 +112,7 @@ export function MyTicketsList() {
               onPress={() => setFilter(f)}
               height={36}
               alignItems="center"
-              paddingHorizontal={14}
+              paddingHorizontal={12}
               borderRadius={999}
               backgroundColor={active ? '$primary' : '$surface'}
               pressStyle={PRESS_STYLE.control}
@@ -123,7 +126,9 @@ export function MyTicketsList() {
       </XStack>
 
       {isLoading && tickets.length === 0 ? (
-        <ListSkeleton testID="my-tickets-loading" count={2} />
+        <YStack marginHorizontal={-spacing.screen}>
+          <ListSkeleton testID="my-tickets-loading" count={2} />
+        </YStack>
       ) : (
         listBody
       )}

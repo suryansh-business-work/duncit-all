@@ -15,6 +15,7 @@ export const MobilePublicProfileDocument = gql(`
       zone
       followers_count
       following_count
+      posts_count
       is_private
       is_following
       follow_status

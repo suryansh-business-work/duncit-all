@@ -13,32 +13,33 @@ import { PopIn } from './motion';
 interface Props {
   /** The step on screen (0-based). */
   step: number;
+  /** How far through the current step the host is, 0–1: its segment's fill. */
+  fill?: number;
   /** Each step's name, in order. */
   names: readonly string[];
   /** Opens an earlier step; later steps open only through Next, which checks this one. */
   onJump: (target: number) => void;
 }
 
-/** One step's bar: filled with the accent once reached, the fill growing in from the left. */
-function Bar({ filled, testID }: Readonly<{ filled: boolean; testID: string }>) {
+/** One step's bar: filled with the accent as far as it is reached, growing from the left. */
+function Bar({ fill, testID }: Readonly<{ fill: number; testID: string }>) {
   const { primary } = useThemeColors();
   const reduce = useReduceMotion();
-  const scale = useRef(new Animated.Value(filled ? 1 : 0)).current;
+  const scale = useRef(new Animated.Value(fill)).current;
   useEffect(() => {
-    const target = filled ? 1 : 0;
     if (reduce) {
-      scale.setValue(target);
+      scale.setValue(fill);
       return undefined;
     }
     const run = Animated.timing(scale, {
-      toValue: target,
+      toValue: fill,
       duration: UI_MOTION.slow,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: true,
     });
     run.start();
     return () => run.stop();
-  }, [filled, reduce, scale]);
+  }, [fill, reduce, scale]);
   return (
     <YStack height={5} borderRadius={UI_RADIUS.pill} backgroundColor="$soft" overflow="hidden">
       <Animated.View
@@ -59,7 +60,7 @@ function Bar({ filled, testID }: Readonly<{ filled: boolean; testID: string }>) 
  * accent as it opens; later ones wait in the muted ink. A list named "Step n of
  * N" — a progressbar role would hide the back buttons from screen readers.
  * mWeb twin: StepProgress. */
-export function StepProgress({ step, names, onJump }: Readonly<Props>) {
+export function StepProgress({ step, fill = 1, names, onJump }: Readonly<Props>) {
   const { t } = useTranslation();
   const { primary } = useThemeColors();
   return (
@@ -69,11 +70,12 @@ export function StepProgress({ step, names, onJump }: Readonly<Props>) {
       aria-label={t('mweb.createPod.stepCounter', {
         vars: { step: step + 1, total: names.length },
       })}
-      gap={6}
+      gap={8}
     >
       {names.map((name, index) => {
         const done = index < step;
         const current = index === step;
+        const reached = current ? fill : 0;
         return (
           <YStack
             key={name}
@@ -86,11 +88,13 @@ export function StepProgress({ step, names, onJump }: Readonly<Props>) {
             flex={1}
             minWidth={0}
             minHeight={TOUCH_TARGET}
-            justifyContent="center"
-            gap={6}
+            // Top-aligned, so the bars stay level when one name takes a second line.
+            justifyContent="flex-start"
+            paddingTop={8}
+            gap={4}
           >
-            <Bar filled={done || current} testID={`create-pod-progress-fill-${index}`} />
-            <XStack alignItems="center" gap={2} minWidth={0}>
+            <Bar fill={done ? 1 : reached} testID={`create-pod-progress-fill-${index}`} />
+            <XStack alignItems="flex-start" gap={2} minWidth={0}>
               {done ? (
                 <PopIn>
                   <MaterialIcons name="check" size={14} color={primary} />
@@ -98,7 +102,7 @@ export function StepProgress({ step, names, onJump }: Readonly<Props>) {
               ) : null}
               <Text
                 flexShrink={1}
-                numberOfLines={1}
+                numberOfLines={2}
                 fontSize={12}
                 fontWeight={current ? '700' : '600'}
                 color={done || current ? '$color' : '$muted'}

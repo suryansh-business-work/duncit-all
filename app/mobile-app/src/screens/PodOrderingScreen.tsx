@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { podOrderingSections, type OrderingSection } from '@duncit/utils';
+import { spacing } from '@duncit/auth-tokens';
 import { Text, XStack, YStack } from 'tamagui';
 
 import { Accordion } from '@/components/details/Accordion';
@@ -27,7 +28,13 @@ export function PodOrderingScreen() {
 
   return (
     <StackScreen title={t('mweb.podOrdering.title')} testID="pod-ordering-screen">
-      <RefreshScrollView contentContainerStyle={{ padding: 16, paddingBottom: 48 }}>
+      <RefreshScrollView
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48,
+        }}
+      >
         <Text fontSize={15} color="$muted" marginBottom={16}>
           {t('mweb.podOrdering.intro')}
         </Text>

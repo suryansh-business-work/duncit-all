@@ -1,6 +1,6 @@
 import { Controller, type Control } from 'react-hook-form';
 import { MenuItem, TextField, type SxProps, type Theme } from '@mui/material';
-import CheckoutContactFields from '../CheckoutContactFields';
+import CheckoutDetailRows from '../CheckoutDetailRows';
 import type { CheckoutContact, CheckoutForm } from '../queries';
 import type { PostalAddressParts } from './checkout.types';
 import { useTranslation } from '../../../i18n/useTranslation';
@@ -20,8 +20,8 @@ interface Props {
 }
 
 /**
- * Checkout form fields — RHF + Zod. Renders the contact + billing-address
- * inputs and, on the dummy gateway, the success/fail simulator select.
+ * Checkout form fields — RHF + Zod. Renders the contact, billing and GST rows
+ * (their inputs open in sheets) and, on the dummy gateway, the success/fail simulator select.
  */
 export default function CheckoutFields({
   control,
@@ -39,7 +39,7 @@ export default function CheckoutFields({
   const { t } = useTranslation();
   return (
     <>
-      <CheckoutContactFields
+      <CheckoutDetailRows
         control={control}
         fieldSx={fieldSx}
         mainAddress={mainAddress}

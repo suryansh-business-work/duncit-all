@@ -1,4 +1,4 @@
-import { YStack } from 'tamagui';
+import { Text, YStack } from 'tamagui';
 
 import { useTranslation } from '@/hooks/useTranslation';
 import type { Translate } from '@/i18n/fallback';
@@ -25,8 +25,8 @@ function quoteLineLabel(line: QuoteLine, t: Translate): string {
 }
 
 /** Delivery rows — a prompt until a valid pincode, a spinner label while
- * quoting, else ONE ROW PER warehouse group plus the delivery total. RN twin of
- * mWeb's DeliveryRows. */
+ * quoting, else ONE ROW PER warehouse group (with the courier's expected date
+ * when it gave one) plus the delivery total. RN twin of mWeb's DeliveryRows. */
 export function DeliveryRows({
   quote,
   shippingLoading,
@@ -51,13 +51,19 @@ export function DeliveryRows({
   }
   return (
     <YStack gap={8}>
-      {quote.lines.map((line) => (
-        <Row
-          key={`${line.pod_id ?? ''}:${line.warehouse_id}`}
-          label={quoteLineLabel(line, t)}
-          value={quoteLineValue(line, currency, t)}
-        />
-      ))}
+      {quote.lines.map((line) => {
+        const lineKey = `${line.pod_id ?? ''}:${line.warehouse_id}`;
+        return (
+          <YStack key={lineKey}>
+            <Row label={quoteLineLabel(line, t)} value={quoteLineValue(line, currency, t)} />
+            {line.etd ? (
+              <Text testID={`product-delivery-etd-${lineKey}`} fontSize={11.5} color="$muted">
+                {t('mweb.podShopOrders.courierEstimate', { vars: { date: line.etd } })}
+              </Text>
+            ) : null}
+          </YStack>
+        );
+      })}
       <Row label={t('mweb.checkout.deliveryTotal')} value={formatMoney(currency, quote.total)} />
     </YStack>
   );

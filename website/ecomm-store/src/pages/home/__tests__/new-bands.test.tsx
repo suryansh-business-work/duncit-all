@@ -266,33 +266,34 @@ describe('the sizes on a card', () => {
   const size = (label: string, price: number, in_stock = true) => ({ variant_id: label, label, price, mrp: price * 2, discount_pct: 50, lowest_price_30d: price * 2, in_stock, __typename: 'StoreCardOption' });
   const harness = card('harness', { title: 'Harness', has_variants: true, lead_variant_id: 'S', price: 100, options: [size('S', 100), size('M', 150), size('L', 200, false), size('XL', 250)] });
 
-  it('price and add the one picked, and lead to the page for the rest', async () => {
+  it('price and add the one picked from the list of all of them', async () => {
     const { user, asked } = await openHome([section('PRODUCT_SLIDER', { title: 'Gear', products: [harness] })], { EcommStoreAddToCart: () => { throw new Error('busy'); } });
     const item = within(await region('Gear')).getByRole('article');
-    const sizes = within(item).getByRole('group', { name: 'Size of Harness' });
-    expect(within(sizes).getAllByRole('button').map((b) => [b.textContent, b.getAttribute('aria-pressed'), (b as HTMLButtonElement).disabled])).toEqual([['S', 'true', false], ['M', 'false', false], ['L', 'false', true]]);
-    expect(within(item).getByRole('link', { name: '1 more size of Harness' }).getAttribute('href')).toBe('/p/harness');
     expect(within(item).getByText('₹100')).toBeTruthy();
-    await user.click(within(sizes).getByRole('button', { name: 'M' }));
+    await user.click(within(item).getByRole('button', { name: 'S · 4 options. Choose a size of Harness' }));
+    const list = within(await screen.findByRole('menu', { name: 'Size of Harness' }));
+    expect(list.getAllByRole('menuitem').map((o) => [o.textContent, o.getAttribute('aria-disabled')])).toEqual([['S · ₹100', null], ['M · ₹150', null], ['L · ₹200', 'true'], ['XL · ₹250', null]]);
+    await user.click(list.getByRole('menuitem', { name: 'M · ₹150' }));
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
     expect(within(item).getByText('₹150')).toBeTruthy();
     // What it is down from is that size's own 30-day price.
     expect(item.textContent).toContain('50% off ₹300, the lowest price in the 30 days before');
-    // Pressing the picked one again keeps it.
-    await user.click(within(sizes).getByRole('button', { name: 'M' }));
-    expect(within(item).getByText('₹150')).toBeTruthy();
     await user.click(within(item).getByTestId('product-card-add'));
     await waitFor(() => expect(JSON.stringify(asked('EcommStoreAddToCart'))).toContain('"M"'));
   });
 
-  it('send nobody to the page when they all fit on the card', async () => {
-    await openHome([section('PRODUCT_SLIDER', { title: 'Gear', products: [card('two', { title: 'Two', lead_variant_id: 'S', options: [size('S', 100), size('M', 150)] })] })]);
+  it('close without a change, and call weighed sizes pack sizes', async () => {
+    await openHome([section('PRODUCT_SLIDER', { title: 'Gear', products: [card('food', { title: 'Food', lead_variant_id: '1 kg', options: [size('400 g', 100), size('1 kg', 150)] })] })]);
     const item = within(await region('Gear')).getByRole('article');
-    expect(within(item).getAllByRole('button', { name: /^[SM]$/ })).toHaveLength(2);
-    expect(within(item).queryByRole('link', { name: /more size/ })).toBeNull();
+    const picker = within(item).getByRole('button', { name: '1 kg · 2 pack sizes. Choose a size of Food' });
+    fireEvent.click(picker);
+    fireEvent.keyDown(await screen.findByRole('menu'), { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+    expect(picker.getAttribute('aria-expanded')).toBe('false');
   });
 
   it('are left out when there is nothing to pick', async () => {
     await openHome([section('PRODUCT_SLIDER', { title: 'Gear', products: [card('one', { options: [size('Only', 10)] })] })]);
-    expect(within(await region('Gear')).queryByRole('group')).toBeNull();
+    expect(within(await region('Gear')).queryByRole('button', { name: /Choose a size/ })).toBeNull();
   });
 });

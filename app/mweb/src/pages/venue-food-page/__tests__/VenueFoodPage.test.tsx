@@ -111,6 +111,7 @@ describe('VenueFoodPage', () => {
 
   it('adds a Razorpay account in the app itself', () => {
     open('food-settings');
+    expect(h.menuProps?.sectionRows).toBe(true);
     const account = h.menuProps?.account as FoodAccountMode;
     if (account.kind !== 'picker') throw new Error('mWeb picks a saved account');
     const select = vi.fn();

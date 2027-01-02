@@ -1,4 +1,5 @@
 import { Text, XStack, YStack } from 'tamagui';
+import { radii, spacing } from '@duncit/auth-tokens';
 import { listingDeliveryLabel, variantParcelLine } from '@duncit/forms/schemas';
 import { formatINR } from '@duncit/utils';
 
@@ -33,14 +34,7 @@ function VariantFacts({ variant, product, index }: Readonly<VariantProps>) {
       t('partners.listProductsPage.sizeValue', { vars: { size: variant.size_label } }),
   ];
   return (
-    <YStack
-      gap={8}
-      padding={14}
-      borderWidth={1}
-      borderColor="$borderColor"
-      borderRadius={14}
-      testID={`product-variant-${index}`}
-    >
+    <SurfaceCard gap={spacing.sm} testID={`product-variant-${index}`}>
       <Text fontSize={14} fontWeight="700" color="$color">
         {variant.option_label ||
           t('partners.listProductsPage.variantNumber', { vars: { number: index + 1 } })}
@@ -51,7 +45,7 @@ function VariantFacts({ variant, product, index }: Readonly<VariantProps>) {
             key={url}
             source={{ uri: url }}
             accessibilityLabel={t('partners.listProductsPage.variant')}
-            style={{ width: THUMB, height: THUMB, borderRadius: 10 }}
+            style={{ width: THUMB, height: THUMB, borderRadius: radii.xs }}
           />
         ))}
       </XStack>
@@ -66,7 +60,7 @@ function VariantFacts({ variant, product, index }: Readonly<VariantProps>) {
       <Text fontSize={12} color="$muted">
         {variantParcelLine(t, product, variant)}
       </Text>
-    </YStack>
+    </SurfaceCard>
   );
 }
 
@@ -75,38 +69,40 @@ export function ProductFacts({ product }: Readonly<{ product: BrandProduct }>) {
   const { t } = useTranslation();
   const variants = product.variants ?? [];
   return (
-    <SurfaceCard gap={12} testID="product-facts">
-      <XStack alignItems="center" justifyContent="space-between" gap={12}>
-        <Text role="heading" flex={1} fontSize={18} fontWeight="700" color="$color">
-          {product.product_name}
-        </Text>
-        <ListingStateChip product={product} />
-      </XStack>
-      {(product.categories ?? []).map((category) => (
-        <Text key={category.sub_category_id} fontSize={13} color="$muted">
-          {categoryPath(category) || t('partners.listProductsPage.category')}
-        </Text>
-      ))}
-      {product.description ? (
-        <Text fontSize={14} color="$color">
-          {product.description}
-        </Text>
-      ) : null}
-      <Text fontSize={13} color="$color">
-        {t('partners.listProductsPage.deliveryAndCommission', {
-          vars: {
-            method: listingDeliveryLabel(t, product.delivery_target),
-            percent: product.commission_pct ?? 0,
-          },
-        })}
-      </Text>
-      {product.listing_review_notes ? (
-        <Text fontSize={13} color="$color" testID="product-review-notes">
-          {t('partners.listProductsPage.reviewNotes', {
-            vars: { notes: product.listing_review_notes },
+    <YStack gap={spacing.md} testID="product-facts">
+      <SurfaceCard gap={12}>
+        <XStack alignItems="center" justifyContent="space-between" gap={12}>
+          <Text role="heading" flex={1} fontSize={18} fontWeight="700" color="$color">
+            {product.product_name}
+          </Text>
+          <ListingStateChip product={product} />
+        </XStack>
+        {(product.categories ?? []).map((category) => (
+          <Text key={category.sub_category_id} fontSize={13} color="$muted">
+            {categoryPath(category) || t('partners.listProductsPage.category')}
+          </Text>
+        ))}
+        {product.description ? (
+          <Text fontSize={14} color="$color">
+            {product.description}
+          </Text>
+        ) : null}
+        <Text fontSize={13} color="$color">
+          {t('partners.listProductsPage.deliveryAndCommission', {
+            vars: {
+              method: listingDeliveryLabel(t, product.delivery_target),
+              percent: product.commission_pct ?? 0,
+            },
           })}
         </Text>
-      ) : null}
+        {product.listing_review_notes ? (
+          <Text fontSize={13} color="$color" testID="product-review-notes">
+            {t('partners.listProductsPage.reviewNotes', {
+              vars: { notes: product.listing_review_notes },
+            })}
+          </Text>
+        ) : null}
+      </SurfaceCard>
       <Text role="heading" fontSize={15} fontWeight="700" color="$color">
         {t('partners.listProductsPage.variantsCount', { vars: { count: variants.length } })}
       </Text>
@@ -118,6 +114,6 @@ export function ProductFacts({ product }: Readonly<{ product: BrandProduct }>) {
           index={index}
         />
       ))}
-    </SurfaceCard>
+    </YStack>
   );
 }

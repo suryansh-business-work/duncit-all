@@ -41,7 +41,7 @@ export function SearchSuggestions({ suggestions, onPick }: Readonly<Props>) {
           aria-label={suggestion.text}
           onPress={() => onPick(suggestion.text)}
           alignItems="center"
-          gap={10}
+          gap={8}
           paddingVertical={12}
           marginHorizontal={16}
           borderTopWidth={index > 0 ? 1 : 0}

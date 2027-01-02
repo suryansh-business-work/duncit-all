@@ -1,4 +1,5 @@
 import type { ComponentProps } from 'react';
+import { radii } from '@duncit/auth-tokens';
 import { MEDIA_SCRIM } from '@duncit/utils';
 import { StyleSheet } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
@@ -37,7 +38,7 @@ export function PhotoTile({ testID, label, icon, image, onPress }: Readonly<Prop
       flexBasis={0}
       minWidth={0}
       height={136}
-      borderRadius={24}
+      borderRadius={radii.xs}
       overflow="hidden"
       backgroundColor="$soft"
       pressStyle={PRESS_STYLE.surface}

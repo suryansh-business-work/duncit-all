@@ -40,7 +40,7 @@ export default function RangeFilter({ range, custom, onRangeChange, onCustomChan
           </ToggleButtonGroup>
 
           {range === 'custom' && (
-            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.25}>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
               <DatePicker
                 label={t('crm.dashboard.from')}
                 value={custom.from ?? null}

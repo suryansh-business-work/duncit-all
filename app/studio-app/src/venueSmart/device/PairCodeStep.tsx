@@ -2,11 +2,11 @@ import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { MaterialIcons } from '@expo/vector-icons';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Text } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
+import { Text, YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { FormTextField } from '@/components/FormTextField';
-import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { fireAndForget } from '@/utils/fire-and-forget';
 import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
@@ -25,7 +25,7 @@ export function PairCodeStep({
   pairing,
 }: Readonly<{ initialCode: string; pairing: Pairing }>) {
   const { t } = useStudioCopy();
-  const { accent } = useThemeColors();
+  const { color } = useThemeColors();
   // A code that came with a link is being checked: nothing to scan.
   const [scanning, setScanning] = useState(!initialCode);
   const schema = useMemo(() => pairingFormSchema(t('venueSmart.device.pair.codeRule')), [t]);
@@ -40,8 +40,8 @@ export function PairCodeStep({
   };
 
   return (
-    <SurfaceCard testID="pair-code-step" gap={16}>
-      <Text fontSize={16} color="$color">
+    <YStack testID="pair-code-step" gap={spacing.fieldField}>
+      <Text fontSize={16} color="$muted">
         {t('venueSmart.device.pair.lead')}
       </Text>
       {scanning ? (
@@ -61,8 +61,9 @@ export function PairCodeStep({
             testID="pair-code-scan"
             label={t('venueSmart.device.pair.scan')}
             variant="outline"
+            tone="neutral"
             fullWidth
-            icon={<MaterialIcons name="qr-code-scanner" size={20} color={accent} />}
+            icon={<MaterialIcons name="qr-code-scanner" size={20} color={color} />}
             onPress={() => setScanning(true)}
           />
         </>
@@ -78,6 +79,6 @@ export function PairCodeStep({
           onPress={() => fireAndForget(submit())}
         />
       )}
-    </SurfaceCard>
+    </YStack>
   );
 }

@@ -135,7 +135,7 @@ export default function MeetingHolidaysCard() {
                 alignItems: "center",
                 borderBottom: 1,
                 borderColor: 'divider',
-                pb: 0.75
+                pb: 1
               }}>
               <Typography
                 variant="body2"

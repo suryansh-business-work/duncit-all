@@ -16,6 +16,8 @@ interface Props {
   savedGstin: string;
   /** Before approval a first GST number is given with the venue's documents, not here. */
   approved: boolean;
+  /** Off where a section row above already names the block. */
+  titled?: boolean;
 }
 
 /**
@@ -24,7 +26,13 @@ interface Props {
  * from the venue's QR, the QR discount, the venue's GST and the invoice GST
  * number. The twin of @duncit/venue-food's ordering fields.
  */
-export function FoodMenuOrdering({ control, config, savedGstin, approved }: Readonly<Props>) {
+export function FoodMenuOrdering({
+  control,
+  config,
+  savedGstin,
+  approved,
+  titled = true,
+}: Readonly<Props>) {
   const { t } = useTranslation();
   const menu = useWatch({ control, name: 'food_menu' });
   const accountId = useWatch({ control, name: 'food_ordering.razorpay_integration_id' });
@@ -37,9 +45,11 @@ export function FoodMenuOrdering({ control, config, savedGstin, approved }: Read
 
   return (
     <YStack gap={12} testID="food-menu-ordering">
-      <Text role="heading" fontSize={15} fontWeight="700" color="$color">
-        {t('venueFoodOwner.menu.orderingTitle')}
-      </Text>
+      {titled ? (
+        <Text role="heading" fontSize={15} fontWeight="700" color="$color">
+          {t('venueFoodOwner.menu.orderingTitle')}
+        </Text>
+      ) : null}
       <FoodAccountPicker control={control} integrations={integrations} />
       <Controller
         control={control}

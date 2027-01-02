@@ -4,6 +4,7 @@ import { ScrollView, Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 import { venueLabel, venueSubLabel, type SwitchableVenue } from '@duncit/utils';
 
+import { spacing } from '@duncit/auth-tokens';
 import { ModalSafeArea } from '@/components/ModalSafeArea';
 import { ModalThemeScope } from '@/components/ModalThemeScope';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -130,7 +131,7 @@ export function VenuePickerSheet({
                 {heading}
               </Text>
               <ScrollView showsVerticalScrollIndicator={false}>
-                <YStack role="radiogroup" aria-label={heading} gap={2}>
+                <YStack role="radiogroup" aria-label={heading} gap={spacing.xs}>
                   {venues.map((venue) => (
                     <SheetRow
                       key={venue.id}

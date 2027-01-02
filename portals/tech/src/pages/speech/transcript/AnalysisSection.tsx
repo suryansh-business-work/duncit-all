@@ -162,7 +162,7 @@ export default function AnalysisSection({ analysis, busy, onAnalyse }: Readonly<
     <Card variant="outlined">
       <CardContent>
         <Stack spacing={2}>
-          <Stack direction="row" spacing={1} sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
+          <Stack direction="row" spacing={1} useFlexGap sx={{ justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap' }}>
             <Typography variant="h6" component="h2">
               {t('speech.analysis.title')}
             </Typography>

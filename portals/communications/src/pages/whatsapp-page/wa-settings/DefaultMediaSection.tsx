@@ -33,7 +33,7 @@ export default function DefaultMediaSection({
   return (
     <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 } }}>
       <Stack spacing={2}>
-        <Stack spacing={0.25}>
+        <Stack spacing={0.5}>
           <Typography component="h2" variant="subtitle1" sx={{ fontWeight: 800 }}>
             {title}
           </Typography>

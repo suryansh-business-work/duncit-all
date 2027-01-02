@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   acceptTurn,
   addOptimisticQuestion,
   applyActionEvent,
   errorKey,
   pageContextFromPath,
+  rateAskDuncitAnswer,
   rejectTurn,
   tempMessageId,
   type AskDuncitActionView,
@@ -51,7 +52,21 @@ export function useAskDuncit({ conversationId, from, onConversationCreated }: Op
   const [sending, setSending] = useState(false);
   const [handingOver, setHandingOver] = useState(false);
   const [errorText, setErrorText] = useState<string | null>(null);
-  const { thread, setThread, loading, loadError, loadOlder } = useAskDuncitThread(conversationId);
+  const { thread, setThread, loading, loadError, loadOlder, refreshAction } =
+    useAskDuncitThread(conversationId);
+  // Moves on when the screen shows another conversation or closes, so a reply
+  // that arrives afterwards does not pull the person back.
+  const shown = useRef(0);
+  useEffect(
+    () => () => {
+      shown.current += 1;
+    },
+    [conversationId],
+  );
+  // Proposals being decided or undone: a second tap waits for the first.
+  const deciding = useRef(new Set<string>());
+  // One message at a time: a second tap before the first is answered would open a second chat.
+  const asking = useRef(false);
 
   const report = useCallback((where: string, error: unknown) => {
     logs.mobileApp.warn('ask-duncit', where, { error });
@@ -79,7 +94,10 @@ export function useAskDuncit({ conversationId, from, onConversationCreated }: Op
 
   const send = useCallback(
     async (text: string, attachments: AskDuncitAttachmentView[] = []) => {
+      if (asking.current) return false;
+      asking.current = true;
       const temp = tempMessageId();
+      const askedFrom = shown.current;
       setErrorText(null);
       setThread((prev) => addOptimisticQuestion(prev, temp, text, attachments));
       setSending(true);
@@ -107,11 +125,15 @@ export function useAskDuncit({ conversationId, from, onConversationCreated }: Op
         );
         const result = data.sendAskDuncitMessage;
         setThread((prev) => acceptTurn(prev, temp, result));
-        if (!thread.conversationId) onConversationCreated(result.conversation_id);
+        if (!thread.conversationId && shown.current === askedFrom)
+          onConversationCreated(result.conversation_id);
+        return true;
       } catch (error) {
         setThread((prev) => rejectTurn(prev, temp));
         report('send', error);
+        return false;
       } finally {
+        asking.current = false;
         setSending(false);
       }
     },
@@ -132,6 +154,8 @@ export function useAskDuncit({ conversationId, from, onConversationCreated }: Op
 
   const decide = useCallback(
     async (id: string, approve: boolean) => {
+      if (deciding.current.has(id)) return;
+      deciding.current.add(id);
       try {
         const data = await graphqlRequest(
           DecideAskDuncitActionDocument,
@@ -140,38 +164,45 @@ export function useAskDuncit({ conversationId, from, onConversationCreated }: Op
         );
         applyAction(data.decideAskDuncitAction);
       } catch (error) {
-        report('decide', error);
+        // Read the card again first: the change may have gone through, or been decided elsewhere.
+        const status = await refreshAction(id);
+        if (status && status !== 'PENDING')
+          logs.mobileApp.warn('ask-duncit', 'decide', { error, status });
+        else report('decide', error);
+      } finally {
+        deciding.current.delete(id);
       }
     },
-    [applyAction, report],
+    [applyAction, refreshAction, report],
   );
 
   const rollback = useCallback(
     async (id: string) => {
+      if (deciding.current.has(id)) return;
+      deciding.current.add(id);
       try {
         const data = await graphqlRequest(RollbackAskDuncitActionDocument, { id }, { auth: true });
         applyAction(data.rollbackAskDuncitAction);
       } catch (error) {
-        report('rollback', error);
+        const status = await refreshAction(id);
+        if (status === 'ROLLED_BACK')
+          logs.mobileApp.warn('ask-duncit', 'rollback', { error, status });
+        else report('rollback', error);
+      } finally {
+        deciding.current.delete(id);
       }
     },
-    [applyAction, report],
+    [applyAction, refreshAction, report],
   );
 
   const rate = useCallback(
-    async (messageId: string, rating: 'UP' | 'DOWN') => {
-      setThread((prev) => ({
-        ...prev,
-        messages: prev.messages.map((m) =>
-          m.id === messageId ? { ...m, feedback_rating: rating } : m,
-        ),
-      }));
-      try {
-        await graphqlRequest(RateAskDuncitDocument, { messageId, rating }, { auth: true });
-      } catch (error) {
-        report('rate', error);
-      }
-    },
+    (messageId: string, rating: 'UP' | 'DOWN') =>
+      rateAskDuncitAnswer(
+        messageId,
+        rating,
+        () => graphqlRequest(RateAskDuncitDocument, { messageId, rating }, { auth: true }),
+        { setThread, onError: (error) => report('rate', error) },
+      ),
     [setThread, report],
   );
 

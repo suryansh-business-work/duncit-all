@@ -1,11 +1,11 @@
 import type { ComponentProps } from 'react';
-import { MaterialIcons } from '@expo/vector-icons';
+import type { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 import { DuncitButton } from '@/components/DuncitButton';
-import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { IconDisc } from '@/studio/components/IconDisc';
 
 import { money } from './money';
 
@@ -31,35 +31,33 @@ function MethodTile({
   onPick,
 }: Readonly<{ method: PayMethod; onPick: (method: PayMethod) => void }>) {
   const { t } = useTranslation();
-  const { primary } = useThemeColors();
   const label = t(`venueSmartPos.method.${method}`);
   return (
-    <XStack
+    <YStack
       testID={`pos-pay-${method}`}
       role="button"
       aria-label={label}
       tabIndex={0}
       onPress={() => onPick(method)}
       pressStyle={PRESS_STYLE.surface}
+      flex={1}
       minHeight={72}
       alignItems="center"
-      gap={14}
-      padding={16}
+      gap={8}
+      padding={12}
       borderRadius={20}
       borderWidth={1}
       borderColor="$cardBorder"
       backgroundColor="$surface"
     >
-      <MaterialIcons name={ICONS[method]} size={30} color={primary} />
-      <YStack flex={1} gap={2}>
-        <Text fontSize={18} fontWeight="700" color="$color">
-          {label}
-        </Text>
-        <Text fontSize={13} color="$muted">
-          {t(`venueSmartPos.method.${method}Hint`)}
-        </Text>
-      </YStack>
-    </XStack>
+      <IconDisc name={ICONS[method]} />
+      <Text fontSize={16} fontWeight="700" color="$color" textAlign="center">
+        {label}
+      </Text>
+      <Text fontSize={12} color="$muted" textAlign="center">
+        {t(`venueSmartPos.method.${method}Hint`)}
+      </Text>
+    </YStack>
   );
 }
 
@@ -87,13 +85,15 @@ export function PayMethods({ due, amount, upi, card, onPick }: Readonly<Props>) 
     );
   }
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       <Text fontSize={15} fontWeight="700" color="$color" role="heading">
         {t('venueSmartPos.pay.how', { vars: { amount: money(amount) } })}
       </Text>
-      {upi ? <MethodTile method="UPI" onPick={onPick} /> : null}
-      <MethodTile method="CASH" onPick={onPick} />
-      {card ? <MethodTile method="CARD" onPick={onPick} /> : null}
+      <XStack gap={8} alignItems="stretch">
+        {upi ? <MethodTile method="UPI" onPick={onPick} /> : null}
+        <MethodTile method="CASH" onPick={onPick} />
+        {card ? <MethodTile method="CARD" onPick={onPick} /> : null}
+      </XStack>
     </YStack>
   );
 }

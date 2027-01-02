@@ -3,10 +3,11 @@ import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import HelpOutlineIcon from '@mui/icons-material/HelpOutlined';
 import { useNavigate } from 'react-router';
 import { renderSuperCategoryMark } from '../../components/app-header/superCategoryIcon';
-import SectionHeader from '../../components/SectionHeader';
+import GroupLabel from '../../components/GroupLabel';
 import { SURFACE_SX } from '../../theme';
 import type { FaqGroup } from './faqQueries';
 import { useTranslation } from '../../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
 
 interface SupportTopicsProps {
   groups: FaqGroup[];
@@ -18,10 +19,10 @@ export default function SupportTopics({ groups }: Readonly<SupportTopicsProps>) 
   const navigate = useNavigate();
   if (groups.length === 0) return null;
   return (
-    <Stack data-testid="support-topics" spacing={1.5}>
-      <SectionHeader testId="support-topics-header" title={t('mweb.supportHub.topics')} />
+    <Stack data-testid="support-topics" spacing={1}>
+      <GroupLabel testId="support-topics-header" title={t('mweb.supportHub.topics')} />
       <Paper sx={{ ...SURFACE_SX, overflow: 'hidden' }}>
-        <List disablePadding>
+        <List disablePadding sx={RISE_CHILDREN_SX}>
           {groups.map((group, index) => {
             const id = group.super_category?.id ?? 'GENERIC';
             const name = group.super_category?.name ?? 'General';
@@ -34,7 +35,7 @@ export default function SupportTopics({ groups }: Readonly<SupportTopicsProps>) 
                 data-testid={`support-topic-${id}`}
                 divider={index < groups.length - 1}
                 onClick={() => navigate(`/faqs?cat=${id}`)}
-                sx={{ px: 2, py: 1.75, borderRadius: 0 }}
+                sx={{ px: 2, py: 1.5, borderRadius: 0 }}
               >
                 <Box
                   sx={{
@@ -44,7 +45,7 @@ export default function SupportTopics({ groups }: Readonly<SupportTopicsProps>) 
                     borderRadius: '50%',
                     display: 'grid',
                     placeItems: 'center',
-                    color: 'secondary.main',
+                    color: 'primary.main',
                     bgcolor: 'action.hover',
                     flexShrink: 0,
                   }}

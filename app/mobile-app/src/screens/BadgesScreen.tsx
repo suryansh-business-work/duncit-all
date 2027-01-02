@@ -1,7 +1,10 @@
 import { useWindowDimensions } from 'react-native';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { sortBadgeProgress } from '@duncit/utils';
+import { RiseItem } from '@/animations/RiseItem';
+import { EmptyState } from '@/components/EmptyState';
 import { StackScreen } from '@/components/StackScreen';
 import { useLoadingRegion } from '@/components/Skeleton';
 import { BadgeProgressCard } from '@/components/badges';
@@ -10,7 +13,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 
 const GRID_GAP = 12;
-const SIDE_PADDING = 16;
+const SIDE_PADDING = spacing.screen;
 
 /**
  * The Badges section — every badge Duncit publishes, each stating the goal it
@@ -44,17 +47,15 @@ export function BadgesScreen() {
       </Text>
     );
   } else if (sorted.length === 0) {
-    body = (
-      <Text testID="badges-empty" fontSize={14} color="$muted">
-        {t('mweb.badges.empty')}
-      </Text>
-    );
+    body = <EmptyState icon="military-tech" title={t('mweb.badges.empty')} testID="badges-empty" />;
   } else {
     body = (
       <XStack flexWrap="wrap" gap={GRID_GAP}>
-        {sorted.map((row) => (
+        {sorted.map((row, index) => (
           <YStack key={row.badge.id} width={tileWidth}>
-            <BadgeProgressCard row={row} />
+            <RiseItem index={index}>
+              <BadgeProgressCard row={row} />
+            </RiseItem>
           </YStack>
         ))}
       </XStack>

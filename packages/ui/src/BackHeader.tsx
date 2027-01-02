@@ -44,7 +44,7 @@ export interface BackHeaderProps {
   eyebrow?: ReactNode;
   /** Weight for a string eyebrow. Default 900. */
   eyebrowWeight?: number;
-  /** Right-aligned action slot. */
+  /** Action slot: right of the title from `sm` up, below it on a phone. */
   actions?: ReactNode;
   onBack?: () => void;
   /** Router link target — alternative to onBack. */
@@ -108,7 +108,7 @@ function Eyebrow({ eyebrow, eyebrowWeight }: Readonly<Pick<BackHeaderProps, 'eye
 
 /**
  * Detail-page header: ArrowBack icon button + eyebrow/title block + an
- * optional right-aligned action slot.
+ * optional action slot, right-aligned from `sm` up and below the title on a phone.
  */
 export function BackHeader({
   title,
@@ -132,7 +132,9 @@ export function BackHeader({
       direction="row"
       data-testid="back-header"
       sx={mergeSx({
-        alignItems: "center"
+        alignItems: "center",
+        // On a phone the actions take a line of their own under the title.
+        flexWrap: { xs: "wrap", sm: "nowrap" }
       }, mergeSx({ gap: 1 }, sx))}>
       <BackIcon
         onBack={onBack}
@@ -149,7 +151,8 @@ export function BackHeader({
           noWrap={titleNoWrap}
           data-testid="back-header-title"
           sx={[{
-            fontWeight: titleWeight
+            fontWeight: titleWeight,
+            overflowWrap: 'anywhere'
           }, ...(Array.isArray(titleSx) ? titleSx : [titleSx])]}>
           {title}
         </Typography>
@@ -159,7 +162,10 @@ export function BackHeader({
           direction="row"
           sx={{
             alignItems: "center",
-            gap: 1
+            flexWrap: "wrap",
+            gap: 1,
+            width: { xs: "100%", sm: "auto" },
+            "&:empty": { display: "none" }
           }}>
           {actions}
         </Stack>

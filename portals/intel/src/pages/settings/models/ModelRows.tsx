@@ -20,6 +20,9 @@ export default function ModelRows({ control, details, setDefault }: Readonly<Pro
   const listError = errors.models?.root?.message;
   return (
     <Stack spacing={1}>
+      <Typography variant="caption" color="text.secondary">
+        {t('intel.settings.models.rowsHint')}
+      </Typography>
       {listError ? <Alert severity="error">{listError}</Alert> : null}
       {models.map((model, i) => {
         const known = details.get(model.id);

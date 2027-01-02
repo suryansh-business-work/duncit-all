@@ -81,6 +81,9 @@ describe('PaymentFailureDialog — what it says', () => {
     await act(async () => fireEvent.click(copy));
     expect(h.copy).toHaveBeenCalledWith('pay_29QQoUBi66xm2f');
     expect(screen.queryByText(fallbackT('mweb.payment.transactionIdCopied'))).not.toBeInTheDocument();
+    expect(screen.getByTestId('payment-transaction-id-caption')).toHaveTextContent(
+      fallbackT('mweb.payment.copyTransactionId'),
+    );
     await act(async () => fireEvent.click(copy));
     expect(screen.getByText(fallbackT('mweb.payment.transactionIdCopied'))).toBeInTheDocument();
   });
@@ -119,6 +122,18 @@ describe('PaymentFailureDialog — support and actions', () => {
     expect(h.claimProps).toMatchObject({ paymentDocId: 'doc9' });
     fireEvent.click(screen.getByTestId('claim-dialog-stub'));
     expect(screen.queryByTestId('claim-dialog-stub')).not.toBeInTheDocument();
+  });
+
+  it('titles the sheet with the outcome, and its close icon closes it like Close does', () => {
+    const { onClose, onRetry } = renderDialog();
+    expect(screen.getByRole('dialog')).toHaveTextContent(fallbackT('mweb.payment.failedTitle'));
+    fireEvent.click(screen.getByTestId('payment-failure-dialog-close'));
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(onRetry).not.toHaveBeenCalled();
+    // Retry reads first, Close under it.
+    expect(
+      screen.getAllByTestId(/^payment-failure-(retry|close)$/).map((node) => node.dataset.testid),
+    ).toEqual(['payment-failure-retry', 'payment-failure-close']);
   });
 
   it('retries and closes through the bottom actions', () => {

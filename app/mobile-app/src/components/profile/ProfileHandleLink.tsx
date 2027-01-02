@@ -63,7 +63,7 @@ export function ProfileHandleLink({ username, fallback }: Readonly<Props>) {
       tabIndex={0}
       onPress={copy}
       alignItems="center"
-      gap={5}
+      gap={4}
       alignSelf="center"
       pressStyle={PRESS_STYLE.row}
     >

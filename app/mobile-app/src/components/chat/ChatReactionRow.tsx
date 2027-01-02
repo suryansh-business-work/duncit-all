@@ -73,7 +73,7 @@ export function ChatReactionRow({
   if (groups.length === 0) return null;
 
   return (
-    <XStack gap={6} flexWrap="wrap">
+    <XStack gap={8} flexWrap="wrap">
       {groups.map((group) => {
         const chip = (
           <ReactionChip group={group} messageId={messageId} onToggle={onToggleReaction} />

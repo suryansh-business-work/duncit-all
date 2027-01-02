@@ -1,6 +1,9 @@
+import { useState } from 'react';
 import { useQuery } from '@apollo/client/react';
 import { Alert, Skeleton, Stack, Typography } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
+import ExpandLessIcon from '@mui/icons-material/ExpandLess';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '../../../i18n/useTranslation';
 import type { CreatePodCategoryIcon, CreatePodHostCategory } from '../create-pod/create-pod.types';
@@ -24,9 +27,9 @@ interface Props {
 }
 
 /**
- * "How do you want to start?" — a new pod's first screen: repeat one of the
- * host's latest pods (Host Again, which opens on the date), start from one of
- * their categories, or start from scratch. Nothing is saved until the host
+ * "How do you want to start?" — a new pod's first screen: start from scratch,
+ * repeat one of the host's latest pods (Host Again, which opens on the date),
+ * or start from one of their categories. Nothing is saved until the host
  * picks. Past pods that cannot be read say so and leave the other starts
  * open. Native twin: CreatePodStart.
  */
@@ -35,6 +38,8 @@ export default function CreatePodStart({ hostCategories, categoryIcons = NO_ICON
   const recent = useQuery<{ myHostPodsTable: { rows: RecentPod[] } }>(CREATE_POD_RECENT_PODS, { fetchPolicy: 'cache-and-network' });
   const pods = recent.data?.myHostPodsTable.rows ?? [];
   const categories = hostCategories.slice(0, CATEGORY_LIMIT);
+  // The latest pod is the one usually repeated; the others wait behind a tap.
+  const [allPods, setAllPods] = useState(false);
 
   return (
     <Stack data-testid="create-pod-start" spacing={2.5}>
@@ -70,7 +75,19 @@ export default function CreatePodStart({ hostCategories, categoryIcons = NO_ICON
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             {t('mweb.createPod.start.repeatHint')}
           </Typography>
-          <StartRepeatList pods={pods} onRepeat={onRepeat} />
+          <StartRepeatList pods={allPods ? pods : pods.slice(0, 1)} onRepeat={onRepeat} />
+          {pods.length > 1 ? (
+            <DuncitButton
+              data-testid="create-pod-start-more"
+              variant="text"
+              aria-expanded={allPods}
+              endIcon={allPods ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+              onClick={() => setAllPods((value) => !value)}
+              sx={{ alignSelf: 'center', minHeight: 44 }}
+            >
+              {t(allPods ? 'mweb.createPod.start.showLess' : 'mweb.createPod.start.showMore')}
+            </DuncitButton>
+          ) : null}
         </Stack>
       ) : null}
       {categories.length > 0 ? (

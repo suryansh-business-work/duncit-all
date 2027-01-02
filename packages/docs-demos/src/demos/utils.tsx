@@ -36,6 +36,7 @@ import { partnerMcpConnectDemos } from './utils/partner-mcp-connect';
 import { venueSetupDemos } from './utils/venue-setup';
 import { venuePlansDemos } from './utils/venue-plans';
 import { screenScrollDemos } from './utils/screen-scroll';
+import { hostVenueRequestDemos } from './utils/host-venue-requests';
 import { productDomainsDemos } from './utils/product-domains';
 import { brandSocialLinksDemos } from './utils/brand-social-links';
 import { hrPayDemos } from './utils/hr-pay';
@@ -84,6 +85,7 @@ export default defineDemos('utils', [
   ...partnerMcpConnectDemos,
   ...venuePlansDemos,
   ...screenScrollDemos,
+  ...hostVenueRequestDemos,
   ...productDomainsDemos,
   ...brandSocialLinksDemos,
   ...hrPayDemos,

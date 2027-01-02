@@ -1,5 +1,5 @@
 import { Controller, type Control, type FieldErrors } from 'react-hook-form';
-import { FormControlLabel, MenuItem, Stack, Switch, TextField } from '@mui/material';
+import { Box, FormControlLabel, FormHelperText, MenuItem, Stack, Switch, TextField } from '@mui/material';
 import { TimePicker } from '@mui/x-date-pickers/TimePicker';
 import { useTranslation } from '@duncit/shell';
 import { dateToTime, timeToDate } from '../../../../../tech/src/lib/time-of-day';
@@ -40,10 +40,19 @@ export default function ScheduleFields({ control, errors, weekly }: Readonly<Pro
         name="enabled"
         control={control}
         render={({ field }) => (
-          <FormControlLabel
-            control={<Switch checked={field.value} onChange={(e) => field.onChange(e.target.checked)} />}
-            label={t('tech.e2e.scheduleEnabled')}
-          />
+          <Box>
+            <FormControlLabel
+              control={
+                <Switch
+                  checked={field.value}
+                  onChange={(e) => field.onChange(e.target.checked)}
+                  slotProps={{ input: { 'aria-describedby': 'e2e-schedule-enabled-hint' } }}
+                />
+              }
+              label={t('tech.e2e.scheduleEnabled')}
+            />
+            <FormHelperText id="e2e-schedule-enabled-hint">{t('tech.e2e.scheduleEnabledHint')}</FormHelperText>
+          </Box>
         )}
       />
 

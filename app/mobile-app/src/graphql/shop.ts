@@ -44,3 +44,14 @@ export const PodShopSliderDocument = gql(`
     }
   }
 `);
+
+/** Whether the shop takes orders or is view only ("Coming soon"). RN twin of
+ * mWeb's POD_SHOP_ORDERING. */
+export const PodShopOrderingDocument = gql(`
+  query MobilePodShopOrdering {
+    podShopOrdering {
+      open
+      closed_product_ids
+    }
+  }
+`);

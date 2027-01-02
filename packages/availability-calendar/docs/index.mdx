@@ -607,7 +607,8 @@ holidays without prices. They are built from the module's own pieces:
 pricing as a whole input — a page overlays only its own fields on it, so a fees save never
 touches the rules and the other way round), `DayToggles` with `pricingWithBlocked` /
 `holidaysWith` (one date's block and holiday), and `MonthNavigator` (the month header's
-previous / month / next / Today controls, shared with the Pricing calendar).
+previous / month / next / Today controls, shared with the Pricing calendar). Below `md`,
+`VenueCalendar` draws the month on the page, without a card around it.
 
 `TimeOfDayField` is the venue's opening-hours time on the MUI X time picker (mWeb and the Partner
 app): an `'HH:mm'` string field of a React Hook Form, shown in the admin's clock format, with a
@@ -754,7 +755,7 @@ with `deviceOnly` and `accept="image/*"`; the server refuses stock images and vi
 Around the cards: `VenueOfferPinnedBar` pins the live offer to the top of the thread (whose move,
 until when, each side's counters left — `venueOfferPin`); `VenueChatContactSheet` rises over the
 chat with both sides' details and profiles (`venueChatRoom.host` / `.venue`, `tel:` and `mailto:`
-links, optional `onViewProfile` / `onViewVenue`); `LineReactions` and `SeenFaces` draw a line's
+links with Call and Email buttons under them, optional `onViewProfile` / `onViewVenue`); `LineReactions` and `SeenFaces` draw a line's
 reactions and the faces of whoever read that far (`seenFacesByLine`); `useVenueChatLineActions`
 reacts, edits, deletes and marks read, and `VenueChatLineDialogs` asks for the edit or the delete;
 `useMarkReadWhileVisible` marks the thread read when a line from the other side arrives while the
@@ -846,8 +847,8 @@ host, and the capacity ("11 paid guests + you").
 Once both sides agreed, `VenueBookingOffer.agreement` and `Pod.my_venue_agreement` carry the
 reader's side of the contract (`VENUE_AGREEMENT_FIELDS`). `VenueAgreementCard` draws it: ✓ Host
 agreed ✓ Venue agreed, the venue cost, the ticket, the paid guests, the cutoff and the go-ahead rule,
-the private payout, where it stands (`agreementStateKey`) and **View contract (PDF)** — the signed
-`pdf_url` in a new tab (`rel="noopener noreferrer"`). `OfferChatCard` puts it under the accept
+the private payout, where it stands (`agreementStateKey`) and **View contract (PDF)**, the card's full-width
+primary button, opening the signed `pdf_url` in a new tab (`rel="noopener noreferrer"`). `OfferChatCard` puts it under the accept
 that closed the bargain; mWeb's pending card and pod page, and the Partners request page, show it
 too. The PDF, email and WhatsApp are the server's.
 
@@ -894,6 +895,10 @@ import { PricingInclusionFields, PricingInclusionForm } from '@duncit/availabili
 
 The Finance portal does not depend on this package: its Default Deductions card draws the same
 two switches from the same `@duncit/utils` metadata and `@duncit/forms` schema.
+
+## Layout
+
+The calendar's hint sits under the month navigator, above the grid. In the fees form the deposit comes after the other fees. Type & Capacity draws the venue type in a card and the spaces as their own list card below it.
 
 ## Localization
 

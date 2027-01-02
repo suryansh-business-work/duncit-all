@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import { radii } from '@duncit/auth-tokens';
 import { AppImage } from '@/components/AppImage';
 
 import { MaterialIcons } from '@expo/vector-icons';
@@ -23,9 +24,9 @@ export function ProductRowShell({
   return (
     <XStack
       testID={testID}
-      gap={10}
+      gap={8}
       alignItems="center"
-      padding={10}
+      padding={8}
       borderRadius={16}
       backgroundColor={selected ? '$primarySoft' : '$soft'}
     >
@@ -41,7 +42,7 @@ export function ProductThumb({ image }: Readonly<{ image: string }>) {
     <YStack
       width={48}
       height={48}
-      borderRadius={12}
+      borderRadius={radii.xs}
       overflow="hidden"
       backgroundColor="$surface"
       alignItems="center"

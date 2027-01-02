@@ -33,11 +33,12 @@ export function GigCityPill({ locationId, onChange }: Readonly<Props>) {
         tabIndex={0}
         aria-label={t('gigJobs.form.cityAria', { vars: { city: name } })}
         onPress={() => setOpen(true)}
+        hitSlop={2}
         minHeight={40}
         flexShrink={1}
         alignItems="center"
         gap={4}
-        paddingHorizontal={10}
+        paddingHorizontal={8}
         borderRadius={999}
         backgroundColor="$soft"
         pressStyle={PRESS_STYLE.control}
@@ -55,6 +56,7 @@ export function GigCityPill({ locationId, onChange }: Readonly<Props>) {
           tabIndex={0}
           aria-label={t('gigJobs.board.allCities')}
           onPress={() => onChange(null)}
+          hitSlop={6}
           width={32}
           height={40}
           alignItems="center"

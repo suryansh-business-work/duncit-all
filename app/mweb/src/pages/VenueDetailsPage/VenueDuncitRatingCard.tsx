@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { Link as RouterLink } from 'react-router';
 import { useQuery } from '@apollo/client/react';
-import { Link, Rating, Stack, Typography } from '@mui/material';
+import { Rating, Stack, Typography } from '@mui/material';
+import { DuncitButton } from '@duncit/buttons';
 import { logs } from '@duncit/logs';
 import { formatFoodRating } from '@duncit/utils';
 import ErrorBoundary from '../../components/ErrorBoundary';
@@ -54,7 +55,6 @@ function Card({ venueId }: Readonly<{ venueId: string }>) {
             </Stack>
           </Stack>
           <DuncitRatingBars distribution={rating.distribution} total={rating.count} />
-          {rating.recent.length > 0 && <DuncitRecentFeedback recent={rating.recent} />}
         </>
       ) : (
         <Typography variant="body2" data-testid="venue-duncit-rating-none">
@@ -64,9 +64,10 @@ function Card({ venueId }: Readonly<{ venueId: string }>) {
       <Typography variant="caption" sx={{ color: 'text.secondary' }} data-testid="venue-duncit-rating-about">
         {t('venueFeedback.rating.about')}
       </Typography>
-      <Link component={RouterLink} to={venueFeedbackPath(venueId)} variant="body2" sx={{ fontWeight: 600 }} data-testid="venue-duncit-rating-rate">
+      {rating.recent.length > 0 && <DuncitRecentFeedback recent={rating.recent} />}
+      <DuncitButton component={RouterLink} to={venueFeedbackPath(venueId)} variant="outlined" fullWidth data-testid="venue-duncit-rating-rate">
         {t('venueFeedback.rating.rate')}
-      </Link>
+      </DuncitButton>
     </Stack>
   );
 }

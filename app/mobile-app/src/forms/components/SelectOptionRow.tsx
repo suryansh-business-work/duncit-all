@@ -26,9 +26,9 @@ export function SelectOptionRow({
       onPress={onPress}
       opacity={option.disabled ? 0.5 : 1}
       alignItems="center"
-      gap={10}
+      gap={8}
       minHeight={48}
-      paddingVertical={10}
+      paddingVertical={8}
       pressStyle={PRESS_STYLE.row}
     >
       {option.flag ? (

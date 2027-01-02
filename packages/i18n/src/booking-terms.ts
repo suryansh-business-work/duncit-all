@@ -118,3 +118,114 @@ export function bookingTermsCopy(
     agree: t('bookingTerms.agree'),
   };
 }
+
+export interface GrievanceContactFacts {
+  name?: string | null;
+  designation?: string | null;
+  email?: string | null;
+  phone?: string | null;
+}
+
+/** The Grievance Officer as read before paying; null while nobody is named in the admin settings. */
+export function grievanceContactCopy(t: BookingTermsTranslate, officer: GrievanceContactFacts | null | undefined) {
+  const value = [officer?.name, officer?.designation, officer?.email, officer?.phone]
+    .map((part) => part?.trim() ?? '')
+    .filter(Boolean)
+    .join(', ');
+  if (!value) return null;
+  return { label: t('bookingTerms.grievance.title'), value, raise: t('bookingTerms.grievance.raise') };
+}
+
+/** What the amount on the Pay button covers, and whether GST is inside it. */
+export function payTotalNote(t: BookingTermsTranslate, gstCharged: boolean): string {
+  return gstCharged ? t('bookingTerms.price.includesGst') : t('bookingTerms.price.noGst');
+}
+
+/** What a pod booking's contact and billing details are used for. */
+export function bookingPrivacyCopy(t: BookingTermsTranslate) {
+  return { text: t('bookingTerms.privacy.booking'), link: t('bookingTerms.privacy.link') };
+}
+
+export interface RentalRefundFacts {
+  /** Finance > Rented Items: a guest who backs out in time gets the rent back. */
+  rentRefundable: boolean;
+  /** The spot itself is paid for; on a free pod, giving it up releases the items at once. */
+  paidSpot: boolean;
+}
+
+export interface NoticeRule {
+  key: string;
+  text: string;
+}
+
+function leftRule(t: BookingTermsTranslate, { rentRefundable, paidSpot }: RentalRefundFacts): string {
+  if (paidSpot) return rentRefundable ? t('bookingTerms.rental.leftRent') : t('bookingTerms.rental.leftNoRent');
+  return rentRefundable ? t('bookingTerms.rental.freeRent') : t('bookingTerms.rental.freeNoRent');
+}
+
+/** What happens to rental money when plans change, read before paying. */
+export function rentalRefundCopy(t: BookingTermsTranslate, facts: RentalRefundFacts) {
+  const rules: NoticeRule[] = [
+    { key: 'provided', text: t('bookingTerms.rental.provided') },
+    { key: 'cancelled', text: t('bookingTerms.rental.cancelled') },
+    { key: 'left', text: leftRule(t, facts) },
+  ];
+  if (facts.paidSpot) rules.push({ key: 'unfilled', text: t('bookingTerms.rental.unfilled') });
+  return { title: t('bookingTerms.rental.title'), rules };
+}
+
+/** The `FoodSellerTerms` fields the words need. Structural: @duncit/utils owns the type. */
+export interface FoodSellerFacts {
+  venue_name: string;
+  venue_address: string;
+  venue_gstin: string;
+  venue_fssai: string;
+  booked_through: string;
+  booked_through_address: string;
+  support_email: string;
+  support_phone: string;
+}
+
+function foodParties(t: BookingTermsTranslate, seller: FoodSellerFacts): PublishedDetail[] {
+  const known: PublishedDetail[] = [
+    {
+      field: 'seller',
+      label: t('bookingTerms.food.soldBy'),
+      value: lines(
+        seller.venue_name,
+        seller.venue_address,
+        seller.venue_gstin ? t('bookingTerms.party.gstin', { vars: { gstin: seller.venue_gstin } }) : '',
+        seller.venue_fssai ? t('mweb.venueFood.fssai', { vars: { number: seller.venue_fssai } }) : '',
+      ),
+    },
+    {
+      field: 'bookedThrough',
+      label: t('bookingTerms.party.bookedThrough'),
+      value: lines(seller.booked_through, seller.booked_through_address),
+    },
+    { field: 'contact', label: t('bookingTerms.party.contact'), value: lines(seller.support_email, seller.support_phone) },
+  ];
+  return known.filter((party) => party.value);
+}
+
+/**
+ * The "Before you pay" block of a food order. The refund and privacy lines hold
+ * whether or not the seller has loaded; `seller` only adds who is selling.
+ */
+export function foodSellerCopy(t: BookingTermsTranslate, seller: FoodSellerFacts | undefined, gstCharged: boolean) {
+  const rules: NoticeRule[] = [
+    { key: 'payee', text: t('bookingTerms.food.payee') },
+    { key: 'noCancel', text: t('bookingTerms.food.noCancel') },
+    { key: 'venueCancel', text: t('bookingTerms.food.venueCancel') },
+    // A bill that carries GST shows it in its own totals.
+    ...(gstCharged ? [] : [{ key: 'noGst', text: t('bookingTerms.food.noGst') }]),
+    { key: 'invoice', text: t('bookingTerms.food.invoice') },
+  ];
+  return {
+    title: t('bookingTerms.title'),
+    parties: seller ? foodParties(t, seller) : [],
+    rules,
+    privacy: t('bookingTerms.food.privacy'),
+    privacyLink: t('bookingTerms.privacy.link'),
+  };
+}

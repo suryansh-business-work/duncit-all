@@ -3,6 +3,7 @@ import { Box, FormHelperText, Stack, Typography } from '@mui/material';
 import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternate';
 import DeleteIcon from '@mui/icons-material/Delete';
 import UploadFileIcon from '@mui/icons-material/UploadFile';
+import { radii } from '@duncit/auth-tokens';
 import { DuncitButton, DuncitIconButton } from '@duncit/buttons';
 import MediaPickerDialog from '@duncit/media-picker';
 import { useTranslation } from '@duncit/app-settings';
@@ -41,7 +42,7 @@ export default function VenueImagesField({
             sx={{
               width: '100%',
               aspectRatio: '16 / 9',
-              borderRadius: 1,
+              borderRadius: `${radii.xs}px`,
               overflow: 'hidden',
               bgcolor: 'action.hover',
               display: 'flex',
@@ -97,7 +98,7 @@ export default function VenueImagesField({
                   component="img"
                   src={url}
                   alt={t('partners.registerVenuePage.venueGallery')}
-                  sx={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 1 }}
+                  sx={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: `${radii.xs}px` }}
                 />
                 <DuncitIconButton
                   size="small"

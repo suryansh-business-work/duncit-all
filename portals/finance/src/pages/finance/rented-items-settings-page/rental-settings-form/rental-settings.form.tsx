@@ -24,7 +24,7 @@ function SwitchField({
       control={control}
       name={name}
       render={({ field }) => (
-        <Stack spacing={0.25}>
+        <Stack spacing={0.5}>
           <FormControlLabel
             control={
               <Switch
@@ -83,7 +83,7 @@ export default function RentalSettingsForm({ values, busy, errorMessage, onSubmi
           control={control}
           name="terms_html"
           render={({ field, fieldState }) => (
-            <Stack spacing={0.75} role="group" aria-labelledby={termsLabelId}>
+            <Stack spacing={1} role="group" aria-labelledby={termsLabelId}>
               <FormLabel id={termsLabelId}>{t('finance.rentedItems.terms')}</FormLabel>
               <DuncitRichTextInput
                 value={field.value}

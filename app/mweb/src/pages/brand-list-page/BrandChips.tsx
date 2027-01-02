@@ -25,7 +25,7 @@ export function BrandStatusChips({ brand, request }: Readonly<{ brand: StatusFac
   else if (request) deletion = t('partners.deletionRequest.chipScheduled', { vars: { date: formatDate(request.scheduled_for) } });
   const live = brand.live;
   return (
-    <Stack direction="row" sx={{ gap: 0.75, flexWrap: 'wrap' }}>
+    <Stack direction="row" sx={{ gap: 1, flexWrap: 'wrap' }}>
       <ToneChip label={brand.status} tone={STATUS_TONE[brand.status] ?? 'neutral'} testId={`brand-status-${brand.id}`} />
       {approved && brand.is_active === false && (
         <ToneChip label={t('partners.ecommBrandPage.paused')} tone="pending" testId={`brand-paused-${brand.id}`} />
@@ -59,7 +59,7 @@ export function BrandIntegrationChips({ brand }: Readonly<{ brand: Pick<BrandLis
     />
   );
   return (
-    <Stack direction="row" sx={{ gap: 0.75, flexWrap: 'wrap' }}>
+    <Stack direction="row" sx={{ gap: 1, flexWrap: 'wrap' }}>
       {brand.shipping_mode === 'DUNCIT_COURIER'
         ? chip('courier', t('partners.ecommBrandPage.duncitCourierShort'), true)
         : chip('shiprocket', t('partners.ecommBrandPage.shiprocketShort'), brand.integrations?.shiprocket?.connected === true)}

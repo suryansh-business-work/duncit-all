@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useContext, useEffect, useState, type ReactNode } from 'react';
 import { useController, type Control, type FieldValues, type Path } from 'react-hook-form';
 import { toDigits } from '@duncit/regex';
 import type { TextInputProps } from 'react-native';
@@ -6,10 +6,12 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Input, XStack } from 'tamagui';
 
 import { FIELD_HEIGHT, FIELD_RADIUS, Field } from '@/components/Field';
+import { FieldFocusContext } from '@/components/FormTextField/FieldFocusContext';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import { trackFormField } from '@/services/product-analytics';
 import { PRESS_STYLE } from '@duncit/buttons-native';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 /** The RN TextInput props the auth forms pass through (Tamagui's <Input> styles
  * the rest); spreading the full TextInputProps clashes with Tamagui's typing. */
@@ -37,6 +39,8 @@ export interface FormTextFieldProps<T extends FieldValues> extends PassthroughPr
   required?: boolean;
   /** Muted helper text shown below the field when there is no error (mirrors MUI helperText). */
   hint?: string;
+  /** Puts the hint above the box instead of under it. */
+  hintAbove?: boolean;
   /**
    * An error the FORM does not know about — a server answer such as "already
    * registered" from a debounced check. Rendered exactly like a Zod message,
@@ -48,19 +52,14 @@ export interface FormTextFieldProps<T extends FieldValues> extends PassthroughPr
   /** Trailing control rendered on the label line, right-aligned. */
   labelAction?: ReactNode;
   /**
-   * Keep only digits in what the field stores.
-   *
-   * `keyboardType` is a request, not a rule — a hardware keyboard, a paste and
-   * an autofill all get past it — so a number-only box strips on change rather
-   * than objecting afterwards. The stripping itself is `toDigits` from
-   * @duncit/regex, the same rule the Zod schema then checks the length of.
+   * Keep only digits in what the field stores. `keyboardType` is a request, not a
+   * rule (a paste or an autofill gets past it), so the box strips on change with
+   * `toDigits` from @duncit/regex, the rule the Zod schema then checks.
    */
   digitsOnly?: boolean;
   /**
-   * Store what is typed through this mask instead — a passcode grouped
-   * `XXXX-XXXX-…` as it is printed, say. Takes precedence over `digitsOnly`;
-   * the mask itself lives with the shared schema it feeds (mirrors mWeb's
-   * RhfTextField).
+   * Store what is typed through this mask instead (a passcode grouped
+   * `XXXX-XXXX-…`). Takes precedence over `digitsOnly`; mirrors mWeb's RhfTextField.
    */
   format?: (value: string) => string;
 }
@@ -88,6 +87,7 @@ export function FormTextField<T extends FieldValues>({
   label,
   required,
   hint,
+  hintAbove,
   errorText,
   labelAction,
   digitsOnly,
@@ -100,6 +100,7 @@ export function FormTextField<T extends FieldValues>({
   const { muted } = useThemeColors();
   const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
+  const focusName = useContext(FieldFocusContext);
   const errorMessage = fieldState.error?.message ?? errorText;
   const hasError = !!errorMessage;
   const isSecure = !!secureTextEntry;
@@ -124,6 +125,7 @@ export function FormTextField<T extends FieldValues>({
       required={required}
       error={errorMessage}
       hint={hint}
+      hintAbove={hintAbove}
       labelAction={labelAction}
       testID={name}
     >
@@ -131,6 +133,9 @@ export function FormTextField<T extends FieldValues>({
         <Input
           flex={1}
           testID={`field-${name}`}
+          autoFocus={focusName === name}
+          // Tamagui's native Input reads this and drops the web-only `autoFocus`.
+          autoFocusNative={focusName === name}
           size="$4"
           minHeight={FIELD_HEIGHT}
           borderRadius={FIELD_RADIUS}
@@ -164,6 +169,7 @@ export function FormTextField<T extends FieldValues>({
         />
         {isSecure ? (
           <XStack
+            hitSlop={hitSlopFor(40)}
             testID={`toggle-${name}`}
             role="button"
             aria-label={toggleLabel}

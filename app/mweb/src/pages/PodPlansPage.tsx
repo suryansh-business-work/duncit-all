@@ -13,8 +13,10 @@ import {
 } from '@mui/material';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlined';
 import { useNavigate } from 'react-router';
+import { radii } from '@duncit/auth-tokens';
 import PageHeader from '../components/PageHeader';
 import { useTranslation } from '../i18n/useTranslation';
+import { RISE_CHILDREN_SX } from '../components/motion/riseChildren';
 
 const PUBLIC_PLANS = gql`
   query PublicPodPlans {
@@ -50,7 +52,9 @@ export default function PodPlansPage() {
   );
 
   return (
-    <Container maxWidth="sm" sx={{ py: 2 }} data-testid="pod-plans-screen">
+    <Container maxWidth="sm"
+      disableGutters
+      sx={{ pb: 2 }} data-testid="pod-plans-screen">
       <Box sx={{ mb: 2.5 }}>
         <PageHeader testId="pod-plans-header" title={t('mweb.podPlans.podPlans')} onBack={() => navigate(-1)} />
       </Box>
@@ -67,7 +71,7 @@ export default function PodPlansPage() {
       )}
       {error && <Alert severity="error" data-testid="pod-plans-error">{error.message}</Alert>}
 
-      <Stack spacing={1.5} data-testid="pod-plans-list">
+      <Stack spacing={1.5} data-testid="pod-plans-list" sx={RISE_CHILDREN_SX}>
         {(data?.publicPodPlans ?? []).map((p) => (
           <Card key={p.id} data-testid={`pod-plans-plan-${p.id}`}>
             <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
@@ -82,7 +86,7 @@ export default function PodPlansPage() {
                     sx={{
                       width: 56,
                       height: 56,
-                      borderRadius: '12px',
+                      borderRadius: `${radii.xs}px`,
                       objectFit: 'cover',
                       flexShrink: 0,
                     }}
@@ -129,7 +133,7 @@ export default function PodPlansPage() {
               </Stack>
 
               {p.features?.length > 0 && (
-                <Stack spacing={0.75} sx={{ mt: 2 }}>
+                <Stack spacing={1} sx={{ mt: 2 }}>
                   {p.features.map((f, i) => (
                     <Stack
                       key={`${p.id}-${i}`}

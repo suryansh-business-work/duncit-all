@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { radii } from '@duncit/auth-tokens';
 import { useTranslation } from './i18n/useTranslation';
 import Cropper from 'react-easy-crop';
 import type { Area } from 'react-easy-crop';
@@ -102,7 +103,7 @@ export default function ImageCropStep({
 
       {active ? (
         <>
-          <Box sx={{ position: 'relative', width: '100%', height: 300, bgcolor: 'common.black', borderRadius: 2, overflow: 'hidden' }}>
+          <Box sx={{ position: 'relative', width: '100%', height: 300, bgcolor: 'common.black', borderRadius: `${radii.xs}px`, overflow: 'hidden' }}>
             <Cropper
               image={previewUrl}
               crop={crop}
@@ -142,7 +143,7 @@ export default function ImageCropStep({
           </Typography>
         </>
       ) : (
-        <Box sx={{ width: '100%', borderRadius: 2, overflow: 'hidden', bgcolor: 'action.hover' }}>
+        <Box sx={{ width: '100%', borderRadius: `${radii.xs}px`, overflow: 'hidden', bgcolor: 'action.hover' }}>
           <img
             src={previewUrl}
             alt="preview"

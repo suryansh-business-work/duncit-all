@@ -3,6 +3,7 @@ import type { GraphQLContext } from '@context';
 import { EnvEntryModel } from '@modules/platform/envEntry/envEntry.model';
 import { StoreProductModel } from './storeProduct.model';
 import {
+  META_PIXEL_RE,
   getStoreSettings,
   STORE_OCCASION_THEMES,
   StoreSettingsModel,
@@ -38,6 +39,8 @@ import {
   toObjectId,
   toObjectIds,
 } from './store.shared';
+import { MEASUREMENT_ID_RE } from '@modules/platform/googleAnalytics/googleAnalytics.model';
+import { googleAnalyticsService } from '@modules/platform/googleAnalytics/googleAnalytics.service';
 
 /**
  * The ecomm portal's writes to the store's shape: its settings, the pet types
@@ -378,6 +381,13 @@ function scalarPatch(input: Doc) {
   return patch;
 }
 
+/** A Meta Pixel ID, or '' for none. */
+function metaPixelOf(value: unknown): string {
+  const id = scalarText(value).trim();
+  if (id && !META_PIXEL_RE.test(id)) badInput('Enter the Meta Pixel ID: digits only, as Events Manager shows it');
+  return id;
+}
+
 function settingsPatch(input: Doc) {
   const patch = scalarPatch(input);
   if (patch.prepaid_discount_pct > 50) badInput('The prepaid discount can be at most 50%');
@@ -406,6 +416,7 @@ function settingsPatch(input: Doc) {
   }
   if (input.nav_links) patch.nav_links = navLinksOf(input.nav_links as Doc[]);
   if (input.footer_links) patch.footer_links = navLinksOf(input.footer_links as Doc[]);
+  if (present(input.meta_pixel_id)) patch.meta_pixel_id = metaPixelOf(input.meta_pixel_id);
   if (input.pet_pod_clubs) patch.pet_pod_clubs = cleanList(input.pet_pod_clubs, 24).map((slug) => slug.toLowerCase());
   return patch;
 }
@@ -438,6 +449,27 @@ const pageWording = (p: Pick<IStorePage, 'slug' | 'title' | 'content_html'>) => 
   content: p.content_html,
 });
 
+/** A GA4 measurement ID in Google's upper case, or '' for none. */
+function gaMeasurementIdOf(value: unknown): string {
+  const id = scalarText(value).trim().toUpperCase();
+  if (id && !MEASUREMENT_ID_RE.test(id)) badInput('Enter a GA4 measurement ID, like G-XXXXXXXXXX');
+  return id;
+}
+
+/**
+ * The store's tag is the ECOMM website tag of Analytics > Google Analytics, so
+ * both consoles always show the same one. Blank switches a live tag off and
+ * keeps its ID on file there.
+ */
+async function saveStoreGaTag(id: string, by: string): Promise<void> {
+  const live = await googleAnalyticsService.tag('ECOMM');
+  if (id) {
+    if (id !== live) await googleAnalyticsService.save({ site: 'ECOMM', measurement_id: id, enabled: true }, by);
+    return;
+  }
+  if (live) await googleAnalyticsService.save({ site: 'ECOMM', measurement_id: live, enabled: false }, by);
+}
+
 export const storeAdminMerchService = {
   async settings() {
     return getStoreSettings();
@@ -447,6 +479,8 @@ export const storeAdminMerchService = {
     // The wording about to be replaced is kept too: buyers may have agreed to it.
     await recordStorePolicyWording(settingsWording(await getStoreSettings()));
     const patch = settingsPatch(input);
+    // Checked before anything is written, so a bad ID saves nothing.
+    const gaId = present(input.ga_measurement_id) ? gaMeasurementIdOf(input.ga_measurement_id) : null;
     if (present(input.razorpay_account)) patch.razorpay_account = await razorpayAccountOf(input.razorpay_account);
     const saved = await StoreSettingsModel.findOneAndUpdate(
       { singleton_key: 'store' },
@@ -454,6 +488,7 @@ export const storeAdminMerchService = {
       { new: true, runValidators: true }
     ).orFail();
     await recordStorePolicyWording(settingsWording(saved), ctx.user?.id);
+    if (gaId !== null) await saveStoreGaTag(gaId, ctx.user?.id ?? '');
     return saved;
   },
 

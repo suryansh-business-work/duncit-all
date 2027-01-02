@@ -7,7 +7,6 @@ import {
   type ClubAdminTrendKey,
   type ClubAdminTrendPoint,
 } from '@duncit/utils';
-import SectionHeader from '../../components/SectionHeader';
 import PillChips from '../../components/club-admin/PillChips';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -37,11 +36,16 @@ export default function DashboardTrendCard({ trend }: Readonly<Props>) {
   const hasData = trend.length >= 2;
 
   return (
-    <Stack data-testid="dashboard-trend-card" spacing={1.5}>
-      <SectionHeader testId="dashboard-trend-card-header" title={t('clubAdmin.dashboard.monthlyTrend')} />
-      <Card>
-        <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
-          <Stack spacing={1.5}>
+    <Card data-testid="dashboard-trend-card">
+      <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+        <Stack spacing={1.5}>
+          <Typography
+              data-testid="dashboard-trend-card-title"
+              component="h2"
+              sx={{ fontSize: '1.1875rem', fontWeight: 700 }}
+            >
+              {t('clubAdmin.dashboard.monthlyTrend')}
+            </Typography>
             <PillChips
               label={t('clubAdmin.dashboard.monthlyTrend')}
               showLabel={false}
@@ -58,7 +62,6 @@ export default function DashboardTrendCard({ trend }: Readonly<Props>) {
                     data: trend.map((point) => point[active]),
                     label: activeLabel,
                     color,
-                    area: true,
                     showMark: true,
                   },
                 ]}
@@ -72,7 +75,6 @@ export default function DashboardTrendCard({ trend }: Readonly<Props>) {
             )}
           </Stack>
         </CardContent>
-      </Card>
-    </Stack>
+    </Card>
   );
 }

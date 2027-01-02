@@ -103,6 +103,8 @@ describe('VenuePodsPage', () => {
     renderPage();
     // Only v-hall's pods are mocked, so a row proves the page read that venue.
     expect(await screen.findByText('Morning Run')).toBeInTheDocument();
+    // Each pod sits in a card of its own.
+    expect(screen.getAllByTestId('venue-pods-card')).toHaveLength(1);
     expect(screen.queryByText('Last Week Jam')).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId('venue-pods-tab-current'));

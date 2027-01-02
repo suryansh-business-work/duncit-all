@@ -37,7 +37,7 @@ export default function FoodTaxFields<T extends FieldValues, TOut = T>({
   const modeLabelId = `${idPrefix}-tax-mode-label`;
 
   return (
-    <Stack spacing={1.25} data-testid={`${idPrefix}-tax`}>
+    <Stack spacing={1.5} data-testid={`${idPrefix}-tax`}>
       <Controller
         control={control}
         name={name('tax_override')}

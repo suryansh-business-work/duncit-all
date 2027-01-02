@@ -10,7 +10,7 @@ export default function ScoreBreakdown({ title, compatibility }: Readonly<{ titl
   const { t } = useTranslation();
   const { formatDateTime } = useDateFormat();
   return (
-    <Stack component="section" spacing={1.25} aria-label={title}>
+    <Stack component="section" spacing={1.5} aria-label={title}>
       <Stack direction="row" spacing={1} sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
         <Typography variant="subtitle2" component="h3">
           {title}

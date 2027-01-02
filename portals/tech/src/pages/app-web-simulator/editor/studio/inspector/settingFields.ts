@@ -1,6 +1,6 @@
 import { CAPTION_STYLE_KEY, FPS_KEY, OUTPUT_ASPECT_KEY, OUTPUT_PRESET_KEY } from '../../labels';
 import type { BrandSettings, OutputSettings } from '../edits';
-import { colorField, numberField, secondsField, selectField, switchField, wordsField, type Field } from './fields';
+import { colorField, hinted, numberField, secondsField, selectField, switchField, wordsField, type Field } from './fields';
 
 /** The video's own settings: its brand, its captions and its size. */
 
@@ -27,14 +27,14 @@ export function brandFields({ intro, outro, touches, captions }: Pick<BrandSetti
   return [
     colour('color', 'simulatorEditor.brand.color'),
     words('intro_title', 'simulatorEditor.brand.introTitle', TITLE_MAX),
-    onOff('watermark', 'simulatorEditor.brand.watermark'),
+    hinted(onOff('watermark', 'simulatorEditor.brand.watermark'), 'simulatorEditor.hint.watermark'),
     onOff('intro', 'simulatorEditor.brand.intro'),
     ...(intro ? [words('intro_subtitle', 'simulatorEditor.brand.introSubtitle', SUBTITLE_MAX), seconds('intro_ms')] : []),
     onOff('outro', 'simulatorEditor.brand.outro'),
     ...(outro ? [words('outro_title', 'simulatorEditor.brand.outroTitle', TITLE_MAX), words('outro_subtitle', 'simulatorEditor.brand.outroSubtitle', SUBTITLE_MAX), seconds('outro_ms')] : []),
-    onOff('touches', 'simulatorEditor.brand.touches'),
+    hinted(onOff('touches', 'simulatorEditor.brand.touches'), 'simulatorEditor.hint.touches'),
     ...(touches ? [colour('touches_color', 'simulatorEditor.brand.touchesColor')] : []),
-    onOff('captions', 'simulatorEditor.brand.captions'),
+    hinted(onOff('captions', 'simulatorEditor.brand.captions'), 'simulatorEditor.hint.captions'),
     ...(captions
       ? [
           selectField<BrandSettings>('captions_style', 'simulatorEditor.brand.captionsStyle', CAPTION_STYLE_KEY, {

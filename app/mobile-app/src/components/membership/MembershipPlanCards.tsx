@@ -1,16 +1,17 @@
-import { ScrollView, Text, XStack, YStack } from 'tamagui';
+import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { MembershipPlanShape } from './types';
 
-/** One tier's card. Hoisted to module scope so the rail below stays a plain
+/** One tier's card. Hoisted to module scope so the list below stays a plain
  * map (S6478); the accent arrives as a prop rather than being recomputed. The
  * tier's own admin-set colour marks its name; the card is the calm surface. */
 function PlanCard({ plan, accent }: Readonly<{ plan: MembershipPlanShape; accent: string }>) {
   return (
-    <SurfaceCard testID={`membership-plan-${plan.key}`} width={232} gap={6}>
-      <XStack alignItems="center" gap={6} flexWrap="wrap">
+    <SurfaceCard testID={`membership-plan-${plan.key}`} gap={8}>
+      <XStack alignItems="center" justifyContent="space-between" gap={8} flexWrap="wrap">
         <Text role="heading" fontSize={14} fontWeight="600" color={accent}>
           {plan.name}
         </Text>
@@ -38,7 +39,7 @@ function PlanCard({ plan, accent }: Readonly<{ plan: MembershipPlanShape; accent
         </Text>
       ) : null}
       {plan.tagline ? (
-        <Text fontSize={14} color="$muted" flex={1}>
+        <Text fontSize={14} color="$muted">
           {plan.tagline}
         </Text>
       ) : null}
@@ -64,25 +65,18 @@ function PlanCard({ plan, accent }: Readonly<{ plan: MembershipPlanShape; accent
   );
 }
 
-/** The tier cards as one horizontally scrolling rail — RN twin of mWeb's
- * <PlanCards/>. Five columns never fit a phone, and stacking them buries the
- * comparison table below the fold. */
+/** The tier cards, one full-width card under the other — RN twin of mWeb's
+ * <PlanCards/>. */
 export function MembershipPlanCards({
   plans,
 }: Readonly<{ plans: readonly MembershipPlanShape[] }>) {
   const { t } = useTranslation();
   return (
-    <YStack gap={8}>
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ gap: 12, paddingHorizontal: 16 }}
-      >
-        {plans.map((plan) => (
-          <PlanCard key={plan.id} plan={plan} accent={plan.accent_color || '$accent'} />
-        ))}
-      </ScrollView>
-      <Text paddingHorizontal={16} fontSize={12} color="$muted">
+    <YStack testID="membership-plans" gap={spacing.cardGap} paddingHorizontal={spacing.screen}>
+      {plans.map((plan) => (
+        <PlanCard key={plan.id} plan={plan} accent={plan.accent_color || '$accent'} />
+      ))}
+      <Text fontSize={12} color="$muted">
         {t('mweb.membership.ctaDisabledHint')}
       </Text>
     </YStack>

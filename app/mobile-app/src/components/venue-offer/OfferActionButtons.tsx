@@ -52,7 +52,7 @@ export function OfferActionButtons({
   }
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <XStack gap={8} flexWrap="wrap">
         {actions.reject ? (
           <YStack flex={1} minWidth={96}>

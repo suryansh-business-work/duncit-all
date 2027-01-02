@@ -28,7 +28,7 @@ export function ContactSection({ snapshot, onChanged }: Readonly<Props>) {
   const [channel, setChannel] = useState<ContactChannel | null>(null);
 
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       <Text role="heading" fontSize={15} fontWeight="600" color="$color" paddingTop={4}>
         {t('mweb.account.contactDetails')}
       </Text>

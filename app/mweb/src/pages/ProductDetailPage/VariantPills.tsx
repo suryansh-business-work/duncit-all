@@ -1,5 +1,4 @@
-import { Chip, Stack } from '@mui/material';
-import { IDLE_PILL_SX, PILL_SX } from './productDetailStyles';
+import { ButtonBase, Stack } from '@mui/material';
 
 /** What a variant pill reads from a product variant. */
 export interface VariantChoice {
@@ -18,22 +17,35 @@ interface Props {
   onSelect: (id: string) => void;
 }
 
-/** The product's variant pills — the picked one filled; picking swaps the shown price, stock and images. */
+/** The product's variant chips — the picked one filled with ink; picking swaps
+ * the shown price, stock and images. */
 export default function VariantPills({ variants, selectedId, onSelect }: Readonly<Props>) {
   return (
-    <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
+    <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
       {variants.map((v) => {
         const selected = selectedId === v.id;
         return (
-          <Chip
+          <ButtonBase
             key={v.id}
             data-testid={`variant-${v.id}`}
-            label={variantName(v)}
             onClick={() => onSelect(v.id)}
             aria-pressed={selected}
-            color={selected ? 'primary' : 'default'}
-            sx={selected ? PILL_SX : IDLE_PILL_SX}
-          />
+            sx={{
+              minWidth: 52,
+              height: 44,
+              px: 1.5,
+              borderRadius: '12px',
+              border: 1,
+              borderColor: selected ? 'text.primary' : 'divider',
+              bgcolor: selected ? 'text.primary' : 'background.paper',
+              color: selected ? 'background.paper' : 'text.primary',
+              fontFamily: 'inherit',
+              fontSize: 14,
+              fontWeight: 700,
+            }}
+          >
+            {variantName(v)}
+          </ButtonBase>
         );
       })}
     </Stack>

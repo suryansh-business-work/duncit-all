@@ -48,7 +48,7 @@ export function HostPodRow({
 }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <YStack gap={10} paddingHorizontal={16} paddingVertical={14}>
+    <YStack gap={8} paddingHorizontal={16} paddingVertical={12}>
       <XStack alignItems="flex-start" gap={8}>
         <XStack
           testID={`host-pod-open-${id}`}

@@ -84,7 +84,7 @@ function refineVenue(
   if (config.showHosts && config.singleHost && values.pod_hosts_id.length > 1) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['pod_hosts_id'], message: t('podForm.validation.singleHost') });
   }
-  if (values.pod_mode === 'PHYSICAL' && !values.venue_id) {
+  if (values.pod_mode === 'PHYSICAL' && !values.venue_id && !values.host_venue_name) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['venue_id'], message: t('podForm.validation.venueRequired') });
   }
   if (offersVenue(values, config)) refineVenueOffer(values, ctx, t);
@@ -294,6 +294,7 @@ export function makePodSchema(config: PodFormConfig, t: Translate) {
       }),
       venue_id: z.string().default(''),
       venue_slot_id: z.string().default(''),
+      host_venue_name: z.string().default(''),
       venue_offer_model: z.string().default(''),
       venue_offer_rate: z.string().default(''),
       // Shape only — an offer's ask is checked in refineVenueOffer.

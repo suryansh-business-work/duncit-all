@@ -18,7 +18,7 @@ export function VenueVideosSection({ videos, venueName }: Readonly<Props>) {
   if (playable.length === 0) return null;
 
   return (
-    <YStack gap={10} testID="venue-videos">
+    <YStack gap={8} testID="venue-videos">
       <SectionHeader title={t('mweb.venueFood.videos')} />
       {playable.map((video, index) => (
         <VenueVideoPlayer

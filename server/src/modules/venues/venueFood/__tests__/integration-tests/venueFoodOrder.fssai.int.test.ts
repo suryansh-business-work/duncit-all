@@ -101,3 +101,21 @@ describe("the venue's FSSAI number on a food order", () => {
     expect((await invoiceText(orderId)).some((line) => line.startsWith('FSSAI'))).toBe(false);
   });
 });
+
+describe("the venue's GST registration on a food order", () => {
+  const GSTIN = '27AAAAA0000A1Z5';
+
+  it('snapshots composition at place time: no GST, and a bill of supply', async () => {
+    const venue = await makeVenue();
+    await VenueModel.updateOne(
+      { _id: venue.venueId },
+      { $set: { gstin: GSTIN, tax_profile: { registration: 'COMPOSITION', category: 'RESTAURANT' } } }
+    );
+    const orderId = await placeAndPay(venue);
+    const order = await VenueFoodOrderModel.findById(orderId).lean();
+    expect(order).toMatchObject({ venue_tax_registration: 'COMPOSITION', venue_gstin: GSTIN, gst_pct: 0, total_paise: 24000 });
+
+    await VenueModel.updateOne({ _id: venue.venueId }, { $set: { 'tax_profile.registration': 'REGISTERED' } });
+    expect(await invoiceText(orderId)).toContain('BILL OF SUPPLY');
+  });
+});

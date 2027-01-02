@@ -42,7 +42,7 @@ export default function HostCategoryPicker({ existingSubIds, onAdd, disabled = f
 
   return (
     <Stack spacing={0.5}>
-      <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.25} sx={{
+      <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.5} sx={{
         alignItems: { md: 'flex-start' }
       }}>
         <AdminCategorySelect value={value} onChange={setValue} direction="row" disabled={disabled} />

@@ -1,11 +1,15 @@
 import { useQuery } from '@apollo/client/react';
 import { Alert, Box, CardActionArea, Chip, CircularProgress, Paper, Stack, Typography } from '@mui/material';
 import { useNavigate } from 'react-router';
-import { formatDistanceToNowStrict } from 'date-fns';
+import HistoryRoundedIcon from '@mui/icons-material/HistoryRounded';
 import SupportShell from './SupportShell';
 import { MY_UNIFIED_SUPPORT_TICKETS } from './queries';
 import { useTranslation } from '../../i18n/useTranslation';
 import { SURFACE_SX } from '../../theme';
+import { RISE_CHILDREN_SX } from '../../components/motion/riseChildren';
+import EmptyState from '../../components/EmptyState';
+import { formatDateTime } from '../../utils/dateFormat';
+import { SUPPORT_SECTIONS } from './sections';
 
 interface UnifiedTicket {
   id: string;
@@ -21,6 +25,19 @@ const SOURCE_LABEL: Record<UnifiedTicket['source'], string> = {
   SOS: 'SOS',
   CALLBACK: 'Callback Request',
   CHAT: 'Chat with Us',
+};
+
+/** Each source's icon is its support tool's own. */
+const SOURCE_SECTION: Record<UnifiedTicket['source'], string> = {
+  TICKET: 'tickets',
+  SOS: 'sos',
+  CALLBACK: 'callback',
+  CHAT: 'live',
+};
+
+const sourceIcon = (source: UnifiedTicket['source']) => {
+  const section = SUPPORT_SECTIONS.find((entry) => entry.key === SOURCE_SECTION[source]);
+  return section ? <section.Icon fontSize="small" /> : null;
 };
 
 /** Where a row should take the user when tapped (only tickets + chat have pages). */
@@ -52,13 +69,11 @@ export default function AllTicketsPage() {
     body = <Alert data-testid="all-tickets-error" severity="error">{error.message}</Alert>;
   } else if (rows.length === 0) {
     body = (
-      <Alert data-testid="all-tickets-empty" severity="info">
-        {t('mweb.supportHub.youHaveNotRaisedAnySupport')}
-      </Alert>
+      <EmptyState testId="all-tickets-empty" icon={<HistoryRoundedIcon />} title={t('mweb.supportHub.youHaveNotRaisedAnySupport')} />
     );
   } else {
     body = (
-      <Paper sx={{ ...SURFACE_SX, overflow: 'hidden' }}>
+      <Paper sx={{ ...SURFACE_SX, overflow: 'hidden', ...RISE_CHILDREN_SX }}>
         {rows.map((row, index) => {
           const target = targetFor(row);
           return (
@@ -76,28 +91,27 @@ export default function AllTicketsPage() {
                   alignItems: 'center',
                   minWidth: 0,
                   px: 2,
-                  py: 1.75,
+                  py: 1.5,
                 }}
               >
+                <Box
+                  aria-hidden
+                  sx={{ width: 40, height: 40, borderRadius: '50%', display: 'grid', placeItems: 'center', color: 'primary.main', bgcolor: 'action.hover', flexShrink: 0 }}
+                >
+                  {sourceIcon(row.source)}
+                </Box>
                 <Box sx={{ minWidth: 0, flex: 1 }}>
-                  <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-                    <Typography variant="caption" sx={{ fontWeight: 600, color: 'text.secondary' }}>
-                      {row.ticket_no}
-                    </Typography>
-                    <Chip
-                      size="small"
-                      label={SOURCE_LABEL[row.source]}
-                      sx={{ height: 22, fontSize: '0.6875rem', bgcolor: 'action.hover' }}
-                    />
-                  </Stack>
-                  <Typography sx={{ fontSize: '0.9375rem', fontWeight: 600, mt: 0.25 }} noWrap>
+                  <Typography sx={{ fontSize: '0.9375rem', fontWeight: 600 }} noWrap>
                     {row.title}
                   </Typography>
                   <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                    {formatDistanceToNowStrict(new Date(row.created_at))} ago
+                    {row.ticket_no} · {formatDateTime(row.created_at)}
                   </Typography>
+                  <Stack direction="row" spacing={1} sx={{ mt: 0.5 }}>
+                    <Chip size="small" label={SOURCE_LABEL[row.source]} sx={{ bgcolor: 'action.hover' }} />
+                    <Chip size="small" label={row.status} sx={{ bgcolor: 'action.hover' }} />
+                  </Stack>
                 </Box>
-                <Chip size="small" label={row.status} sx={{ bgcolor: 'action.hover' }} />
               </Stack>
             </CardActionArea>
           );

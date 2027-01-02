@@ -76,6 +76,14 @@ export const PodDetailsDocument = gql(`
       }
       location_id
       venue_id
+      # Set for a pod at its host's own venue; carries the member-facing warning.
+      host_venue {
+        name
+        address
+        landmark
+        image_urls
+        maps_url
+      }
       place_label
       place_detail
       what_this_pod_offers
@@ -103,6 +111,13 @@ export const PodDetailsDocument = gql(`
         available_count
         total_cost
         free_delivery_above
+        pod_shop_terms {
+          returnable
+          return_window_days
+          ships
+          delivery_fee
+          free_delivery_above
+        }
       }
       like_count
       liked_by_me
@@ -227,6 +242,32 @@ export const PublicInventoryProductDocument = gql(`
       mrp
       expiry_date
       return_window_days
+      pod_shop_terms {
+        returnable
+        return_window_days
+        ships
+        delivery_fee
+        free_delivery_above
+        country_of_origin
+        importer_details
+        warranty_terms
+        return_shipping
+        seller {
+          business_name
+          address
+          gstin
+          phone
+          email
+          website
+        }
+        grievance_officer {
+          name
+          designation
+          email
+          phone
+          address
+        }
+      }
       variants {
         id
         option_label

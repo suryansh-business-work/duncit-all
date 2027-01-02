@@ -45,7 +45,7 @@ export default function CareerSettingsForm({ settings, submitting, errorMessage,
       <Stack spacing={1} sx={{ maxWidth: 560 }}>
         <Typography {...heading}>{t('websiteApp.careers.settings.contactHeading')}</Typography>
         <RhfTextField control={control} name="hr_email" type="email" label={t('websiteApp.careers.settings.hrEmail')} hint={t('websiteApp.careers.settings.hrEmailHint')} required />
-        <RhfTextField control={control} name="hr_name" label={t('websiteApp.careers.settings.hrName')} />
+        <RhfTextField control={control} name="hr_name" label={t('websiteApp.careers.settings.hrName')} hint={t('websiteApp.careers.settings.hrNameHint')} />
         <RhfTextField control={control} name="hr_phone" type="tel" label={t('websiteApp.careers.settings.hrPhone')} hint={t('websiteApp.careers.settings.hrPhoneHint')} />
         <Typography {...heading}>{t('websiteApp.careers.settings.rulesHeading')}</Typography>
         <RhfTextField

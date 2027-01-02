@@ -1,15 +1,11 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useMutation, useQuery } from '@apollo/client/react';
+import { MY_BRAND_WAREHOUSES, SYNC_MY_WAREHOUSES } from '@duncit/brand-studio';
 import { parseApiError } from '@duncit/utils';
 import { notifyError } from '../../components/notify';
 import { useTranslation } from '../../i18n/useTranslation';
-import {
-  MY_BRAND_OPTIONS,
-  MY_BRAND_WAREHOUSES,
-  SYNC_MY_BRAND_WAREHOUSES,
-  type BrandPickupSync,
-} from './queries';
+import { MY_BRAND_OPTIONS, type BrandPickupSync, type BrandWarehouse } from './queries';
 
 /**
  * The partner's brands, the picked one (in the URL, else the first) and its
@@ -24,12 +20,12 @@ export function useBrandWarehouses() {
   const brands = brandsQuery.data?.myEcommBrands ?? [];
   const picked = params.get('brand');
   const brandId = brands.find((b) => b.id === picked)?.id ?? brands[0]?.id ?? '';
-  const list = useQuery(MY_BRAND_WAREHOUSES, {
-    variables: { brandId },
+  const list = useQuery<{ myBrandPickupLocations: BrandWarehouse[] }>(MY_BRAND_WAREHOUSES, {
+    variables: { brand_doc_id: brandId },
     skip: !brandId,
     fetchPolicy: 'cache-and-network',
   });
-  const [sync, syncing] = useMutation(SYNC_MY_BRAND_WAREHOUSES);
+  const [sync, syncing] = useMutation<{ syncMyBrandPickupLocations: BrandPickupSync }>(SYNC_MY_WAREHOUSES);
   const [outcome, setOutcome] = useState<{ brandId: string; result: BrandPickupSync } | null>(null);
 
   return {
@@ -40,6 +36,8 @@ export function useBrandWarehouses() {
     warehouses: list.data?.myBrandPickupLocations ?? [],
     loading: list.loading && !list.data,
     error: list.error,
+    /** Reads the list again after a change. */
+    reload: () => list.refetch(),
     retry: () => {
       const again = brandId ? list.refetch() : brandsQuery.refetch();
       again.catch(() => undefined);
@@ -51,12 +49,12 @@ export function useBrandWarehouses() {
     sync: async () => {
       try {
         const { data } = await sync({
-          variables: { brandId },
+          variables: { brand_doc_id: brandId },
           update: (cache, { data: synced }) => {
             if (!synced) return;
             cache.writeQuery({
               query: MY_BRAND_WAREHOUSES,
-              variables: { brandId },
+              variables: { brand_doc_id: brandId },
               data: { myBrandPickupLocations: synced.syncMyBrandPickupLocations.warehouses },
             });
           },

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { companyDetails, grievanceOfficerDetails } from '@duncit/i18n';
+import { spacing } from '@duncit/auth-tokens';
 import { Text } from 'tamagui';
 import {
   grievanceDraftFromUser,
@@ -9,7 +10,9 @@ import {
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { StackScreen } from '@/components/StackScreen';
+import { PAGE_CONTENT } from '@/components/ui-standard';
 import { SurfaceCard } from '@/components/SurfaceCard';
+import { AuditCertificateCard } from '@/components/support/grievance/AuditCertificateCard';
 import { GrievanceEscalationNotice } from '@/components/support/grievance/GrievanceEscalationNotice';
 import { GrievanceForm } from '@/components/support/grievance/GrievanceForm';
 import { MyGrievancesCard } from '@/components/support/grievance/MyGrievancesCard';
@@ -59,11 +62,33 @@ export function GrievanceScreen() {
     }
   };
 
+  const published = (
+    <>
+      <MyGrievancesCard grievances={mine} />
+      <PublishedDetailsCard
+        testID="grievance-officer"
+        title={t('grievance.officerTitle')}
+        empty={t('grievance.officerEmpty')}
+        details={grievanceOfficerDetails(t, officer)}
+      />
+      <PublishedDetailsCard
+        testID="grievance-company"
+        title={t('grievance.company.title')}
+        empty={t('grievance.company.empty')}
+        details={companyDetails(t, company)}
+      />
+      <AuditCertificateCard company={company} />
+      <Text testID="grievance-helpline" fontSize={12} color="$muted">
+        {t('grievance.helpline')}
+      </Text>
+    </>
+  );
+
   return (
     <StackScreen title={t('grievance.title')} testID="grievance-screen">
-      <RefreshScrollView contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 24 }}>
-        {sent ? (
-          <SurfaceCard testID="grievance-sent" gap={6}>
+      {sent ? (
+        <RefreshScrollView contentContainerStyle={{ ...PAGE_CONTENT, gap: spacing.lg }}>
+          <SurfaceCard testID="grievance-sent" gap={spacing.sm}>
             <Text fontSize={16} fontWeight="600" color="$color">
               {t('grievance.successTitle')}
             </Text>
@@ -85,36 +110,20 @@ export function GrievanceScreen() {
               onPress={() => setSent(null)}
             />
           </SurfaceCard>
-        ) : (
-          <>
-            <GrievanceEscalationNotice />
-            <GrievanceForm
-              submitting={submitting}
-              errorMessage={error}
-              tickets={tickets}
-              ticketsLoading={ticketsLoading}
-              prefill={prefill}
-              onSubmit={onSubmit}
-            />
-          </>
-        )}
-        <MyGrievancesCard grievances={mine} />
-        <PublishedDetailsCard
-          testID="grievance-officer"
-          title={t('grievance.officerTitle')}
-          empty={t('grievance.officerEmpty')}
-          details={grievanceOfficerDetails(t, officer)}
+          {published}
+        </RefreshScrollView>
+      ) : (
+        <GrievanceForm
+          header={<GrievanceEscalationNotice />}
+          footer={published}
+          submitting={submitting}
+          errorMessage={error}
+          tickets={tickets}
+          ticketsLoading={ticketsLoading}
+          prefill={prefill}
+          onSubmit={onSubmit}
         />
-        <PublishedDetailsCard
-          testID="grievance-company"
-          title={t('grievance.company.title')}
-          empty={t('grievance.company.empty')}
-          details={companyDetails(t, company)}
-        />
-        <Text testID="grievance-helpline" fontSize={12} color="$muted">
-          {t('grievance.helpline')}
-        </Text>
-      </RefreshScrollView>
+      )}
     </StackScreen>
   );
 }

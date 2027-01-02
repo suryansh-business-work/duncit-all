@@ -1,5 +1,6 @@
 import { Text, XStack, YStack } from 'tamagui';
 
+import { spacing } from '@duncit/auth-tokens';
 import { useTranslation } from '@/hooks/useTranslation';
 import { inclusiveGst } from '@/utils/checkout-math';
 
@@ -35,10 +36,10 @@ export function PaymentDetails({
   // No GST is charged while Duncit is not GST-registered: no tax line, no "inclusive of GST".
   const taxed = gstPct > 0;
   return (
-    <YStack gap={6}>
+    <YStack gap={8}>
       {taxed ? (
-        <XStack testID="pod-payment-gst-row" justifyContent="space-between">
-          <Text fontSize={13.5} color="$muted">
+        <XStack gap={spacing.sm} testID="pod-payment-gst-row" justifyContent="space-between">
+          <Text flexShrink={1} fontSize={13.5} color="$muted">
             {t('mweb.checkout.gst', { vars: { pct: gstPct } })}
           </Text>
           <Text fontSize={13.5} color="$color">
@@ -46,14 +47,14 @@ export function PaymentDetails({
           </Text>
         </XStack>
       ) : null}
-      <XStack justifyContent="space-between">
+      <XStack gap={spacing.sm} justifyContent="space-between">
         {/*
           Per SEAT, and it has to say so. This prices one ticket, while the bar
           on the same screen prices however many the seat picker holds — calling
           this "Total payable" put two different totals in front of the buyer
           and only one of them was what they would be charged.
         */}
-        <Text fontSize={14} fontWeight="600" color="$color">
+        <Text flexShrink={1} fontSize={14} fontWeight="600" color="$color">
           {t('mweb.podDetails.pricePerSeat')}
         </Text>
         <Text fontSize={14} fontWeight="600" color="$color">

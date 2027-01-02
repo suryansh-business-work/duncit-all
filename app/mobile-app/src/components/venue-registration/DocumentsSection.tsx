@@ -1,5 +1,6 @@
 import { useFieldArray, useFormState, useWatch, type UseFormReturn } from 'react-hook-form';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import {
   TAX_TOGGLES,
   taxDocTypesOf,
@@ -19,6 +20,7 @@ import { fireAndForget } from '@/utils/fire-and-forget';
 import { DocumentFileControl } from './DocumentFileControl';
 import { TaxIdField } from './TaxIdField';
 import { useVenueDocuments } from './useVenueDocuments';
+import { VenueTaxFields } from './VenueTaxFields';
 
 interface Props {
   form: UseFormReturn<RegisterVenueValues, unknown, RegisterVenueValues>;
@@ -29,8 +31,8 @@ interface Props {
 }
 
 /**
- * GSTIN and PAN, each with the proof its switch asks for, then the venue's
- * other documents: a type and a PDF each. Web twin: DocumentsSection.
+ * The venue's documents, a type and a PDF each, then GSTIN and PAN, each with
+ * the proof its switch asks for. Web twin: DocumentsSection.
  */
 export function DocumentsSection({ form, config, approved, lockedDocs }: Readonly<Props>) {
   const { t } = useTranslation();
@@ -52,7 +54,7 @@ export function DocumentsSection({ form, config, approved, lockedDocs }: Readonl
     const row = plan.taxRows[toggle];
     const error = errors[toggle]?.message;
     return (
-      <YStack gap={6}>
+      <YStack gap={spacing.labelField}>
         <FieldLabel label={type} required testID={`venue-${toggle}-document`} />
         <DocumentFileControl
           testID={`venue-${toggle}-document`}
@@ -74,18 +76,7 @@ export function DocumentsSection({ form, config, approved, lockedDocs }: Readonl
   };
 
   return (
-    <YStack gap={20}>
-      {TAX_TOGGLES.map((toggle) => (
-        <TaxIdField
-          key={toggle}
-          control={control}
-          toggle={toggle}
-          locked={approved}
-          onOff={() => remove(taxDocumentRows(documents, taxTypes[toggle]))}
-        >
-          {taxDocument(toggle)}
-        </TaxIdField>
-      ))}
+    <YStack gap={spacing.fieldField}>
       <YStack gap={4}>
         <FieldLabel
           label={t('partners.registerVenuePage.documents')}
@@ -158,6 +149,18 @@ export function DocumentsSection({ form, config, approved, lockedDocs }: Readonl
           {t('partners.registerVenuePage.allDocumentTypesAdded')}
         </Text>
       )}
+      {TAX_TOGGLES.map((toggle) => (
+        <TaxIdField
+          key={toggle}
+          control={control}
+          toggle={toggle}
+          locked={approved}
+          onOff={() => remove(taxDocumentRows(documents, taxTypes[toggle]))}
+        >
+          {taxDocument(toggle)}
+        </TaxIdField>
+      ))}
+      <VenueTaxFields control={control} rates={config.tax_rates} />
     </YStack>
   );
 }

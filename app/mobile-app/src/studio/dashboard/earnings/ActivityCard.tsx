@@ -6,7 +6,9 @@ import {
   type StudioEarnings,
   type StudioHomeId,
 } from '@duncit/utils';
+import { spacing } from '@duncit/auth-tokens';
 
+import { Reveal } from '@/animations/Reveal';
 import { InfoTip } from '@/components/InfoTip';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { useStudioCopy } from '@/studio/i18n/useStudioCopy';
@@ -32,23 +34,25 @@ export function ActivityCard({ studio, earnings }: Readonly<Props>) {
   const busy = bars.some((bar) => bar.value > 0);
   const title = t(copy.title);
   return (
-    <SurfaceCard testID="studio-activity" gap={14}>
-      <XStack alignItems="center" gap={8}>
-        <Text role="heading" fontSize={19} fontWeight="700" color="$color">
-          {title}
+    <Reveal enter={3}>
+      <SurfaceCard testID="studio-activity" gap={spacing.md}>
+        <XStack alignItems="center" gap={8}>
+          <Text role="heading" fontSize={19} fontWeight="700" color="$color">
+            {title}
+          </Text>
+          <InfoTip testID="activity-info" title={title} text={t(copy.info)} />
+        </XStack>
+        {busy ? (
+          <TrendBars testID="activity" bars={bars} format={compactAmount} height={120} />
+        ) : (
+          <Text testID="activity-empty" fontSize={14} color="$muted">
+            {t(copy.empty)}
+          </Text>
+        )}
+        <Text testID="activity-caption" fontSize={12} color="$muted">
+          {t(copy.caption)}
         </Text>
-        <InfoTip testID="activity-info" title={title} text={t(copy.info)} />
-      </XStack>
-      {busy ? (
-        <TrendBars testID="activity" bars={bars} format={compactAmount} height={120} />
-      ) : (
-        <Text testID="activity-empty" fontSize={14} color="$muted">
-          {t(copy.empty)}
-        </Text>
-      )}
-      <Text testID="activity-caption" fontSize={12} color="$muted">
-        {t(copy.caption)}
-      </Text>
-    </SurfaceCard>
+      </SurfaceCard>
+    </Reveal>
   );
 }

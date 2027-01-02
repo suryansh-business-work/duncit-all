@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import { Avatar, Box, ButtonBase, Stack, Typography } from '@mui/material';
 import VerifiedIcon from '@mui/icons-material/Verified';
 import { DuncitButton } from '@duncit/buttons';
+import { preferMatching } from '@duncit/utils';
 import { useFollowedClubs } from '../../hooks/useFollowedClubs';
 import { useTranslation } from '../../i18n/useTranslation';
 import { clubImageUrl, clubMetaText } from '../../utils/clubMeta';
@@ -12,7 +13,8 @@ import HomeSection from './HomeSection';
 /**
  * Random club recommendation (mock: "The Smashers United · Join Club"). One
  * club is picked at random per visit — preferring clubs the viewer doesn't
- * follow yet — and Join follows it in place. The row itself opens the club.
+ * follow yet, on their sign-up interests — and Join follows it in place. The
+ * row itself opens the club.
  */
 export default function ClubRecommendationRow({ clubs }: Readonly<{ clubs: any[] }>) {
   const navigate = useNavigate();
@@ -28,7 +30,8 @@ export default function ClubRecommendationRow({ clubs }: Readonly<{ clubs: any[]
     if (clubs.length === 0) return null;
     const fresh = clubs.filter((c: any) => !isFollowing(c.id));
     const pool = fresh.length > 0 ? fresh : clubs;
-    const next = pool[Math.floor(Math.random() * pool.length)];
+    const picks = preferMatching<any>(pool);
+    const next = picks[Math.floor(Math.random() * picks.length)];
     setPickedId(next.id);
     return next;
     // isFollowing is deliberately absent: a follow must not re-roll the pick.

@@ -7,6 +7,7 @@ import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { Box, Chip, Stack } from '@mui/material';
 import { radii } from '@duncit/auth-tokens';
 import { useTranslation } from '../../i18n/useTranslation';
+import { AIRY } from '../ui-standard/layout';
 
 export type IntroSlide = 'find' | 'meet' | 'ticket';
 
@@ -23,13 +24,13 @@ const BARS = [4, 2, 6, 2, 3, 5, 2, 4, 6, 2, 3, 2, 5, 4, 2, 6, 3, 2];
 const pick = (pictures: readonly string[], index: number) => pictures[index % pictures.length];
 
 function Picture({ src, width, height }: Readonly<{ src?: string; width: string; height: string }>) {
-  return <Box component="img" src={src} alt="" sx={{ width, height, objectFit: 'cover', borderRadius: `${radii.lg}px`, display: 'block' }} />;
+  return <Box component="img" src={src} alt="" sx={{ width, height, objectFit: 'cover', borderRadius: `${radii.xs}px`, display: 'block' }} />;
 }
 
 /** Three wide cards, stepped left and right. */
 function CardStack({ pictures }: Readonly<{ pictures: readonly string[] }>) {
   return (
-    <Stack spacing={2} sx={{ width: '100%', px: 3 }}>
+    <Stack spacing={2} sx={{ width: '100%', px: AIRY.gutter }}>
       {[0, 1, 2].map((index) => (
         <Box key={index} sx={{ width: '66%', alignSelf: index === 1 ? 'flex-end' : 'flex-start' }}>
           <Picture src={pick(pictures, index)} width="100%" height="12dvh" />
@@ -58,7 +59,7 @@ function Ticket({ pictures }: Readonly<{ pictures: readonly string[] }>) {
   return (
     <Stack sx={{ width: '66%' }}>
       <Chip icon={<WhatsAppIcon />} color="success" label={t('mweb.podPending.whatsapp')} sx={{ alignSelf: 'flex-start', ml: -3, mb: -2, zIndex: 1, fontWeight: 700 }} />
-      <Box sx={{ borderRadius: `${radii.lg}px`, bgcolor: 'background.paper', overflow: 'hidden' }}>
+      <Box sx={{ borderRadius: `${radii.xs}px`, bgcolor: 'background.paper', overflow: 'hidden' }}>
         <Picture src={pick(pictures, 0)} width="100%" height="18dvh" />
         <Stack direction="row" spacing={0.5} sx={{ justifyContent: 'center', p: 2, height: 80, borderTop: 1, borderStyle: 'dashed', borderColor: 'divider' }}>
           {BARS.map((bar, index) => (

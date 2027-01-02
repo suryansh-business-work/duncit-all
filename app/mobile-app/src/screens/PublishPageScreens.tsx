@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { EmptyState } from '@/components/EmptyState';
 import { PublishPageCard } from '@/components/public-page';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
@@ -18,7 +20,11 @@ function PublishFrame({
     <StackScreen title={title} testID={testID}>
       <RefreshScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingHorizontal: spacing.screen,
+          paddingBottom: 48,
+        }}
       >
         <YStack gap={16}>{children}</YStack>
       </RefreshScrollView>
@@ -71,6 +77,13 @@ export function HostPublishScreen() {
       ) : null}
       {me && isHost ? (
         <PublishPageCard kind="HOST" title={me.full_name || me.username || ''} />
+      ) : null}
+      {me && !isHost ? (
+        <EmptyState
+          testID="host-publish-not-host"
+          icon="qr-code-2"
+          title={t('publicPage.card.notHost')}
+        />
       ) : null}
     </PublishFrame>
   );

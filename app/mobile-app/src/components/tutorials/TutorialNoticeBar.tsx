@@ -15,10 +15,10 @@ export function TutorialNoticeBar({
       testID="tutorials-notice"
       marginHorizontal={16}
       marginBottom={8}
-      padding={10}
+      padding={8}
       borderRadius={12}
       backgroundColor="$soft"
-      gap={6}
+      gap={8}
     >
       <Text
         role={notice.failed ? 'alert' : 'status'}

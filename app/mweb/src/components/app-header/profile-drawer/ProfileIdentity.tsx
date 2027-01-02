@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { spacing } from '@duncit/auth-tokens';
 import { Avatar, Box, ButtonBase, Typography } from '@mui/material';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { useTranslation } from '../../../i18n/useTranslation';
@@ -29,7 +30,7 @@ export default function ProfileIdentity({ me, onClick, studios, children }: Read
   const { t } = useTranslation();
   const initial = (me?.first_name?.[0] ?? me?.full_name?.[0] ?? 'U').toUpperCase();
   return (
-    <Box sx={{ px: 2, pb: 2 }}>
+    <Box sx={{ px: `${spacing.screen}px`, pb: 2 }}>
       <Box data-testid="sidebar-profile-card" sx={{ ...SURFACE_SX, overflow: 'hidden' }}>
         <Box sx={{ p: 2 }}>
           <ButtonBase
@@ -39,7 +40,7 @@ export default function ProfileIdentity({ me, onClick, studios, children }: Read
               width: '100%',
               display: 'flex',
               alignItems: 'center',
-              gap: 1.75,
+              gap: 1.5,
               textAlign: 'left',
               borderRadius: 2,
             }}

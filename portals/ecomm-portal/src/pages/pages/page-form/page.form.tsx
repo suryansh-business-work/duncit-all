@@ -23,7 +23,7 @@ export default function PageForm({ initial, busy, onClose, onSubmit }: Readonly<
       maxWidth="md"
     >
       <Stack spacing={1} data-testid="page-form">
-        <RhfTextField control={control} name="title" label={t('ecommPortal.pages.title')} required data-testid="page-title" />
+        <RhfTextField control={control} name="title" label={t('ecommPortal.pages.title')} hint={t('ecommPortal.pages.titleHint')} required data-testid="page-title" />
         <RhfTextField
           control={control}
           name="slug"
@@ -32,7 +32,7 @@ export default function PageForm({ initial, busy, onClose, onSubmit }: Readonly<
           data-testid="page-slug"
         />
         <RhfRichText control={control} name="content_html" label={t('ecommPortal.pages.content')} aiContext="pet store policy page" />
-        <RhfSwitch control={control} name="show_in_footer" label={t('ecommPortal.pages.showInFooter')} testId="page-show-in-footer" />
+        <RhfSwitch control={control} name="show_in_footer" label={t('ecommPortal.pages.showInFooter')} hint={t('ecommPortal.pages.showInFooterHint')} testId="page-show-in-footer" />
         <RhfSwitch control={control} name="is_active" label={t('shell.common.active')} hint={t('ecommPortal.form.activeHint')} testId="page-active" />
         <Divider />
         <SeoFields control={control} />

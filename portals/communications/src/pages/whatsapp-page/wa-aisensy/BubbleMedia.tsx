@@ -43,7 +43,7 @@ const looksLikeImage = (url: string, format: MediaFormat) =>
 
 const PLACEHOLDER_SX = {
   height: 120,
-  mb: 0.75,
+  mb: 1,
   borderRadius: 1.5,
   color: 'text.secondary',
 } as const;
@@ -71,7 +71,7 @@ export default function BubbleMedia({ format, media }: Readonly<Props>) {
           maxHeight: 220,
           objectFit: 'cover',
           borderRadius: 1.5,
-          mb: 0.75,
+          mb: 1,
         }}
       />
     );
@@ -79,7 +79,7 @@ export default function BubbleMedia({ format, media }: Readonly<Props>) {
 
   if (url) {
     return (
-      <Box sx={{ mb: 0.75 }}>
+      <Box sx={{ mb: 1 }}>
         <Chip
           icon={<Icon fontSize="small" />}
           label={media?.filename || url}

@@ -92,7 +92,7 @@ export default function RunToolbar({ run, busy, actions }: Readonly<Props>) {
       <DuncitIconButton aria-label={t('workflows.run.back')} onClick={actions.onBack}>
         <ArrowBackIcon />
       </DuncitIconButton>
-      <Box sx={{ minWidth: 0, flex: 1 }}>
+      <Box sx={{ minWidth: 0, flex: { xs: '1 1 calc(100% - 48px)', sm: 1 } }}>
         <Typography variant="subtitle1" component="h1" noWrap title={run.workflow_name} sx={{ fontWeight: 700 }}>
           {run.workflow_name}
         </Typography>

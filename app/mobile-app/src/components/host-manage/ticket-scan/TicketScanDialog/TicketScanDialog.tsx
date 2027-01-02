@@ -1,3 +1,4 @@
+import { useEffect, type ReactNode } from 'react';
 import { Modal, ScrollView } from 'react-native';
 import { ModalSafeArea } from '@/components/ModalSafeArea';
 import { SHEET_SAFE_AREA } from '@/components/DuncitDialog/sheet-body';
@@ -17,16 +18,30 @@ interface Props {
   pod: ScanTarget | null;
   onClose: () => void;
   onOpenProfile: (userId: string) => void;
+  /** Drawn under the scanner: what the caller knows about this pod. */
+  details?: ReactNode;
+  /** A ticket was just marked present. */
+  onScanned?: () => void;
 }
 
 /** Camera check-in for one pod: scan a ticket QR, mark the attendee present and
  * show who they are. Twin of mWeb's TicketScanDialog (rule 27). */
-export function TicketScanDialog({ pod, onClose, onOpenProfile }: Readonly<Props>) {
+export function TicketScanDialog({
+  pod,
+  onClose,
+  onOpenProfile,
+  details,
+  onScanned,
+}: Readonly<Props>) {
   const { onPrimary } = useThemeColors();
   const scan = useTicketScan(pod, onClose);
   const { t, result, close } = scan;
 
   const attendee = result?.attendee ?? null;
+  // Told once per freshly marked ticket, so the caller can re-read its counts.
+  useEffect(() => {
+    if (scan.confirmed) onScanned?.();
+  }, [scan.confirmed]); // eslint-disable-line react-hooks/exhaustive-deps
   // Everyone this booking has accounted for — companions are on file even in
   // the collecting state (a partially-recorded group renders its ticks).
   const recorded = result?.companions ?? [];
@@ -77,7 +92,7 @@ export function TicketScanDialog({ pod, onClose, onOpenProfile }: Readonly<Props
               maxHeight="88%"
               backgroundColor="$background"
               borderRadius={28}
-              padding={18}
+              padding={16}
             >
               <ModalSafeArea edges={[]} style={SHEET_SAFE_AREA}>
                 <Text
@@ -93,14 +108,14 @@ export function TicketScanDialog({ pod, onClose, onOpenProfile }: Readonly<Props
                   fontSize={12.5}
                   color="$muted"
                   paddingTop={2}
-                  paddingBottom={10}
+                  paddingBottom={8}
                   numberOfLines={1}
                 >
                   {pod?.pod_title}
                 </Text>
 
                 <ScrollView showsVerticalScrollIndicator={false}>
-                  <YStack gap={12} paddingBottom={6}>
+                  <YStack gap={12} paddingBottom={8}>
                     <TicketScanBody
                       pod={pod}
                       scan={scan}
@@ -109,6 +124,7 @@ export function TicketScanDialog({ pod, onClose, onOpenProfile }: Readonly<Props
                       confirmation={confirmation}
                       onOpenProfile={onOpenProfile}
                     />
+                    {details}
                   </YStack>
                 </ScrollView>
 

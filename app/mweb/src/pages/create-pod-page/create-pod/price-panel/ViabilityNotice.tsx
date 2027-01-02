@@ -32,7 +32,7 @@ export default function ViabilityNotice({ preview, currency }: Readonly<Props>) 
   return (
     <Box aria-live="polite" aria-atomic="true" data-testid="create-pod-viability">
       {preview.failed && (
-        <Stack direction="row" spacing={1.25} data-testid="create-pod-viability-failed" sx={box}>
+        <Stack direction="row" spacing={1} data-testid="create-pod-viability-failed" sx={box}>
           <ErrorOutlineIcon fontSize="small" color="error" />
           <Stack spacing={0.5} sx={{ minWidth: 0, alignItems: 'flex-start' }}>
             <Typography variant="caption">{t('mweb.createPod.viability.checkFailed')}</Typography>
@@ -43,7 +43,7 @@ export default function ViabilityNotice({ preview, currency }: Readonly<Props>) 
         </Stack>
       )}
       {notice && (
-        <Stack direction="row" spacing={1.25} data-testid="create-pod-viability-notice" data-reason={notice.reason} sx={box}>
+        <Stack direction="row" spacing={1} data-testid="create-pod-viability-notice" data-reason={notice.reason} sx={box}>
           <InfoOutlinedIcon fontSize="small" color="warning" />
           <Box sx={{ minWidth: 0 }}>
             <Typography variant="subtitle2">{notice.title}</Typography>

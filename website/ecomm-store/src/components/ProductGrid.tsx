@@ -13,8 +13,12 @@ export function ProductGridItems({ products }: Readonly<{ products: StoreProduct
   ));
 }
 
+const COLUMNS = { xs: 'repeat(2, minmax(0, 1fr))', sm: 'repeat(3, minmax(0, 1fr))', lg: 'repeat(4, minmax(0, 1fr))' } as const;
+/** Next to the filters there is room for one card less. */
+const COLUMNS_BESIDE = { ...COLUMNS, md: 'repeat(2, minmax(0, 1fr))', lg: 'repeat(3, minmax(0, 1fr))' } as const;
+
 /** The shelf grid: two cards on a phone, three on a tablet, four on a desktop. */
-export function ProductGridList({ children }: Readonly<{ children: ReactNode }>) {
+export function ProductGridList({ children, beside = false }: Readonly<{ children: ReactNode; beside?: boolean }>) {
   return (
     <Box
       component="ul"
@@ -23,9 +27,9 @@ export function ProductGridList({ children }: Readonly<{ children: ReactNode }>)
         p: 0,
         m: 0,
         display: 'grid',
-        columnGap: { xs: '14px', md: '24px' },
-        rowGap: { xs: '32px', md: '48px' },
-        gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', sm: 'repeat(3, minmax(0, 1fr))', lg: 'repeat(4, minmax(0, 1fr))' },
+        columnGap: { xs: '12px', md: '20px' },
+        rowGap: { xs: '12px', md: '20px' },
+        gridTemplateColumns: beside ? COLUMNS_BESIDE : COLUMNS,
       }}
     >
       {children}

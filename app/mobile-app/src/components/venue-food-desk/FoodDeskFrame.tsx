@@ -2,9 +2,11 @@ import { Fragment, type ReactNode } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { RefreshScrollView } from '@/components/PullToRefresh';
+import { ScreenFooterProvider } from '@/components/ScreenFooter';
 import { StackScreen } from '@/components/StackScreen';
 import { SurfaceCard } from '@/components/SurfaceCard';
 import { SelectedVenueBar } from '@/components/studio-options/SelectedVenueBar';
@@ -42,34 +44,40 @@ export function FoodDeskFrame({ title, testID, noFoodMessage, children, info }: 
 
   return (
     <StackScreen title={title} testID={testID} info={info}>
-      <RefreshScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
-      >
-        <YStack gap={16}>
-          <SelectedVenueBar
-            venues={venues}
-            venue={venue}
-            onSelect={selectVenue}
-            isLoading={isLoading}
-            error={error}
-          />
-          {venue && !shown ? (
-            <SurfaceCard testID={`${testID}-no-food`} gap={12}>
-              <Text role="status" fontSize={14} color="$muted">
-                {noFoodMessage}
-              </Text>
-              <DuncitButton
-                testID={`${testID}-open-settings`}
-                label={t('venueFoodOwner.menu.openFoodSettings')}
-                variant="ghost"
-                onPress={() => navigation.navigate('VenueFoodSettings')}
-              />
-            </SurfaceCard>
-          ) : null}
-          {shown ? <Fragment key={shown.id}>{children(shown.id)}</Fragment> : null}
-        </YStack>
-      </RefreshScrollView>
+      <ScreenFooterProvider>
+        <RefreshScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={{
+            padding: 16,
+            paddingHorizontal: spacing.screen,
+            paddingBottom: 48,
+          }}
+        >
+          <YStack gap={spacing.sectionGap}>
+            <SelectedVenueBar
+              venues={venues}
+              venue={venue}
+              onSelect={selectVenue}
+              isLoading={isLoading}
+              error={error}
+            />
+            {venue && !shown ? (
+              <SurfaceCard testID={`${testID}-no-food`} gap={12}>
+                <Text role="status" fontSize={14} color="$muted">
+                  {noFoodMessage}
+                </Text>
+                <DuncitButton
+                  testID={`${testID}-open-settings`}
+                  label={t('venueFoodOwner.menu.openFoodSettings')}
+                  variant="ghost"
+                  onPress={() => navigation.navigate('VenueFoodSettings')}
+                />
+              </SurfaceCard>
+            ) : null}
+            {shown ? <Fragment key={shown.id}>{children(shown.id)}</Fragment> : null}
+          </YStack>
+        </RefreshScrollView>
+      </ScreenFooterProvider>
     </StackScreen>
   );
 }

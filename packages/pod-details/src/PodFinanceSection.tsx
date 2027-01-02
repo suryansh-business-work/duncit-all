@@ -44,7 +44,7 @@ function SummaryRow({ label, value }: Readonly<{ label: string; value: string | 
 function FreeFinanceBody({ bookings }: Readonly<{ bookings: number }>) {
   const { t } = useTranslation();
   return (
-    <Stack spacing={1.25} data-testid="pod-finance-free">
+    <Stack spacing={1.5} data-testid="pod-finance-free">
       <SummaryRow label={t('podDetailsPanel.podFinanceSection.bookings')} value={bookings} />
       <Chip
         size="small"
@@ -95,7 +95,7 @@ export default function PodFinanceSection({ podId }: Readonly<{ podId: string }>
     >
       {breakdown?.is_free && <FreeFinanceBody bookings={breakdown.bookings_count} />}
       {breakdown && !breakdown.is_free && (
-        <Stack spacing={1.25}>
+        <Stack spacing={1.5}>
           <SummaryRow label={t('podDetailsPanel.podFinanceSection.bookings')} value={breakdown.bookings_count} />
           <SummaryRow
             label={t('podDetailsPanel.podFinanceSection.collectedTotal')}

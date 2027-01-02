@@ -125,6 +125,7 @@ function DishDialog({ dish, onClose, onAdd }: Readonly<DialogProps>) {
       onClose={onClose}
       testID="pos-dish"
       title={dish.name}
+      subtitle={money(dish.price_paise)}
       closeLabel={t('venueSmartPos.common.close')}
       footer={
         <DuncitButton
@@ -149,6 +150,7 @@ function DishDialog({ dish, onClose, onAdd }: Readonly<DialogProps>) {
           <SectionTitle>{t('venueSmartPos.dish.qty')}</SectionTitle>
           <QtyStepper
             testID="pos-dish-qty"
+            spread
             name={dish.name}
             min={1}
             value={qty}

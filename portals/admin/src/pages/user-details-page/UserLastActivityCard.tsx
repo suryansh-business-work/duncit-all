@@ -25,7 +25,7 @@ export default function UserLastActivityCard({ lastActivityAt, platforms }: Read
           spacing={{ xs: 1.5, sm: 4 }}
           sx={{ alignItems: { xs: 'flex-start', sm: 'center' } }}
         >
-          <Stack spacing={0.25}>
+          <Stack spacing={0.5}>
             <Typography variant="caption" sx={{ color: 'text.secondary' }}>
               {t('admin.users.colLastActivity')}
             </Typography>

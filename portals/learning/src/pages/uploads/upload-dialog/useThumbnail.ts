@@ -27,16 +27,17 @@ export function useThumbnail() {
         return null;
       }
       setUploading(true);
+      let url: string | null = null;
       try {
         const stored = await uploadImageToImagekit(client, file, { folder: UPLOAD_FOLDER, surface: UPLOAD_SURFACE });
-        return stored.url;
+        url = stored.url;
       } catch (cause) {
         LEARNING_PORTAL_LOGGER.warn(UPLOADS_LOG_PAGE, 'thumbnailUpload', { message: messageOf(cause) });
         setError(t('learning.uploads.thumbnailFailed'));
-        return null;
       } finally {
         setUploading(false);
       }
+      return url;
     },
     [caps, client, t],
   );

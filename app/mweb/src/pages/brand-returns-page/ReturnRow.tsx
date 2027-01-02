@@ -1,8 +1,8 @@
-import { ButtonBase, Stack, Typography } from '@mui/material';
-import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
+import { Typography } from '@mui/material';
 import { brandReturnItemsSummary, brandReturnStatus, formatMoney } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useDateFormat } from '../../utils/dateFormat';
+import DeskCard from '../brand-studio-shared/DeskCard';
 import ToneChip from '../brand-studio-shared/ToneChip';
 import type { BrandReturn } from './queries';
 
@@ -18,26 +18,24 @@ export default function ReturnRow({ row, onOpen }: Readonly<{ row: BrandReturn; 
   const { formatDate } = useDateFormat();
   const title = t('partners.returns.detailTitle', { vars: { no: row.return_no } });
   return (
-    <ButtonBase
-      onClick={onOpen}
-      aria-label={title}
-      data-testid={`brand-return-${row.id}`}
-      sx={{ width: '100%', gap: 1.25, px: 2, py: 1.5, minHeight: 48, justifyContent: 'flex-start', textAlign: 'left' }}
+    <DeskCard
+      testId={`brand-return-${row.id}`}
+      label={title}
+      onOpen={onOpen}
+      title={title}
+      trailing={<Typography variant="subtitle2" sx={{ fontWeight: 700 }}>{formatMoney(row.gross, { decimals: 2 })}</Typography>}
+      footer={{
+        chip: <ReturnStatusChip status={row.status} testId={`brand-return-status-${row.id}`} />,
+        meta: (
+          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+            {t('partners.returns.colOrder')}: {row.order_no} · {formatDate(row.created_at) || '—'}
+          </Typography>
+        ),
+      }}
     >
-      <Stack spacing={0.5} sx={{ flex: 1, minWidth: 0 }}>
-        <Stack direction="row" sx={{ gap: 1, alignItems: 'center', flexWrap: 'wrap' }}>
-          <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>{title}</Typography>
-          <ReturnStatusChip status={row.status} testId={`brand-return-status-${row.id}`} />
-        </Stack>
-        <Typography variant="body2" noWrap sx={{ color: 'text.secondary' }}>
-          {row.buyer_name} · {brandReturnItemsSummary(t, row.items)}
-        </Typography>
-        <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-          {t('partners.returns.colOrder')}: {row.order_no} · {formatDate(row.created_at) || '—'}
-        </Typography>
-      </Stack>
-      <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>{formatMoney(row.gross, { decimals: 2 })}</Typography>
-      <ChevronRightRoundedIcon fontSize="small" sx={{ color: 'text.secondary' }} />
-    </ButtonBase>
+      <Typography variant="body2" noWrap sx={{ color: 'text.secondary' }}>
+        {row.buyer_name} · {brandReturnItemsSummary(t, row.items)}
+      </Typography>
+    </DeskCard>
   );
 }

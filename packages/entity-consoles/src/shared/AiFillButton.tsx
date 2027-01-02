@@ -116,9 +116,9 @@ export default function AiFillButton({ entity, onFill, iconOnly, label }: Readon
         transformOrigin={{ vertical: 'top', horizontal: 'right' }}
         slotProps={{ paper: { sx: { mt: 1, p: 2, width: 340, maxWidth: '92vw' } } }}
       >
-        <Stack spacing={1.25}>
+        <Stack spacing={1}>
           <Box>
-            <Typography variant="subtitle2" sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
+            <Typography variant="subtitle2" sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
               <AutoAwesomeIcon fontSize="small" color="secondary" /> {t('admin.ai.fill')}
             </Typography>
             <Typography variant="caption" sx={{

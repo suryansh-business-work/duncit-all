@@ -85,6 +85,11 @@ describe('PodRequestList', () => {
 
     expect(screen.getByTestId('actions-req-venue')).toBeInTheDocument();
     expect(screen.getByTestId('actions-req-2')).toBeInTheDocument();
+    // One card per request, each holding its own row and answers.
+    const cards = screen.getByTestId('incoming').querySelectorAll('.MuiCard-root');
+    expect(cards).toHaveLength(2);
+    expect(cards[0]).toContainElement(screen.getByTestId('actions-req-venue'));
+    expect(cards[1]).toContainElement(screen.getByTestId('actions-req-2'));
     expect(within(screen.getByTestId('pod-request-open-req-venue')).queryByTestId('actions-req-venue')).toBeNull();
   });
 });

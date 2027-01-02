@@ -8,6 +8,7 @@ import {
 
 import { FilterChip } from '@/components/home/HomeFilterParts';
 import { StatTile } from '@/components/studio/StatTile';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { useTranslation } from '@/hooks/useTranslation';
 
 /** Tiles per row on a phone. */
@@ -36,28 +37,21 @@ function Breakdown({
 }: Readonly<{ title: string; rows: PublicPageBreakdown[]; testID: string }>) {
   if (rows.length === 0) return null;
   return (
-    <YStack
-      testID={testID}
-      gap={6}
-      padding={14}
-      borderRadius={16}
-      borderWidth={1}
-      borderColor="$cardBorder"
-    >
-      <Text role="heading" fontSize={13} fontWeight="600" color="$muted">
+    <SurfaceCard testID={testID} gap={12}>
+      <Text role="heading" fontSize={16} fontWeight="700" color="$color">
         {title}
       </Text>
       {rows.slice(0, TOP_ROWS).map((row) => (
         <XStack key={row.label} testID={`${testID}-row`} justifyContent="space-between" gap={8}>
-          <Text flex={1} fontSize={14} color="$color" numberOfLines={1}>
+          <Text flex={1} fontSize={14} color="$muted" numberOfLines={1}>
             {row.label}
           </Text>
-          <Text fontSize={14} fontWeight="600" color="$color">
+          <Text fontSize={14} fontWeight="700" color="$color">
             {row.count}
           </Text>
         </XStack>
       ))}
-    </YStack>
+    </SurfaceCard>
   );
 }
 
@@ -106,9 +100,9 @@ export function PublicPageStatsPanel({
           ))}
         </XStack>
       </ScrollView>
-      <YStack gap={10}>
+      <YStack gap={8}>
         {chunk(tiles, TILES_PER_ROW).map((row) => (
-          <XStack key={row.map((tile) => tile.key).join('-')} gap={10}>
+          <XStack key={row.map((tile) => tile.key).join('-')} gap={8}>
             {row.map((tile) => (
               <StatTile
                 key={tile.key}

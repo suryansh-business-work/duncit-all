@@ -45,6 +45,13 @@ describe('Direct Messages › Automation', () => {
     expect(screen.getByTestId('dm-automation-save')).toBeDisabled();
   });
 
+  it('says what the schedule and the tone decide', async () => {
+    renderPage([dmAutomationMock()]);
+    await screen.findByTestId('dm-automation-form');
+    expect(screen.getByText('Pick whether the AI answers all day, only between two times, or only outside them.')).toBeInTheDocument();
+    expect(screen.getByText('The manner the AI writes its answers in.')).toBeInTheDocument();
+  });
+
   it('says why it cannot be read, with no form to save over it', async () => {
     renderPage([dmAutomationErrorMock('Only marketing can read this.')]);
     expect(await screen.findByRole('alert')).toHaveTextContent('Only marketing can read this.');

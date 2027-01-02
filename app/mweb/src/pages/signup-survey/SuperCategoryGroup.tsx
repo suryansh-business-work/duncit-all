@@ -35,9 +35,9 @@ export function SuperCategoryGroup({
           sx={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: 0.75,
+            gap: 1,
             alignSelf: 'flex-start',
-            px: 1.25,
+            px: 1,
             py: 0.5,
             borderRadius: 999,
             backgroundColor: alpha(hue, 0.12),
@@ -69,7 +69,7 @@ export function SuperCategoryGroup({
         <Stack
           direction="row"
           useFlexGap
-          spacing={1.15}
+          spacing={1}
           sx={{
             flexWrap: "wrap",
             justifyContent: "center"

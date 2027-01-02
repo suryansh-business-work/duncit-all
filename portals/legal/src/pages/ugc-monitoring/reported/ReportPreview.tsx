@@ -48,7 +48,7 @@ export default function ReportPreview({ report }: Readonly<{ report: ContentRepo
         }}>
         {t('reportLogs.detailPreview')}
       </Typography>
-      <Stack spacing={0.75}>
+      <Stack spacing={1}>
         <Box
           component={isVideo ? 'video' : 'img'}
           src={url}

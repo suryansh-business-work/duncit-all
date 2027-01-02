@@ -118,6 +118,12 @@ describe('ClubAdminDashboardScreen', () => {
     }
   });
 
+  it('names the range pills for a screen reader without drawing a heading', () => {
+    mount();
+    expect(screen.queryByTestId('club-dashboard-range-label')).toBeNull();
+    expect(screen.queryByText('clubAdmin.dashboard.range')).toBeNull();
+  });
+
   it('reads the dashboard again for the range that was picked', () => {
     mount();
     fireEvent.press(screen.getByTestId('club-dashboard-range-30d'));

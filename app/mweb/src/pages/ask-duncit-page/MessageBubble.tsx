@@ -26,7 +26,7 @@ interface Props {
 function Attachments({ message }: Readonly<{ message: Message }>) {
   if (!message.attachments.length) return null;
   return (
-    <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 0.75, mt: message.content ? 1 : 0 }}>
+    <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, mt: message.content ? 1 : 0 }}>
       {message.attachments.map((file) => (
         <Chip key={file.url} size="small" icon={<AttachFileIcon />} label={file.name} sx={{ maxWidth: '100%' }} />
       ))}
@@ -37,7 +37,7 @@ function Attachments({ message }: Readonly<{ message: Message }>) {
 /** The person's own words: a bubble in the brand colour, to the right. */
 function OwnBubble({ message }: Readonly<{ message: Message }>) {
   return (
-    <Box sx={[{ maxWidth: '85%', px: 2, py: 1.25, ...bubbleRadiusSx(true), bgcolor: 'primary.main', color: 'primary.contrastText' }, riseInSx(true)]}>
+    <Box sx={[{ maxWidth: '85%', px: 2, py: 1, ...bubbleRadiusSx(true), bgcolor: 'primary.main', color: 'primary.contrastText' }, riseInSx(true)]}>
       <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
         {message.content}
       </Typography>
@@ -60,7 +60,7 @@ function AnswerCard({ message, voice, speaking, onRate, onSpeak }: Readonly<Pick
   return (
     <Stack direction="row" sx={[{ gap: 1, alignItems: 'flex-start', width: '100%' }, riseInSx(false)]}>
       <AssistantAvatar state={orb} />
-      <Box data-testid="ask-duncit-answer" sx={{ flex: 1, minWidth: 0, p: 1.75, borderRadius: '6px 20px 20px 20px', bgcolor: 'background.paper' }}>
+      <Box data-testid="ask-duncit-answer" sx={{ flex: 1, minWidth: 0, p: 1.5, borderRadius: '6px 20px 20px 20px', bgcolor: 'background.paper' }}>
         <ToolSteps calls={message.tool_calls} />
         <AssistantBody message={message} />
         <Attachments message={message} />
@@ -70,7 +70,7 @@ function AnswerCard({ message, voice, speaking, onRate, onSpeak }: Readonly<Pick
           </Typography>
         )}
         {message.status === 'STOPPED' && (
-          <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.75 }}>
+          <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 1 }}>
             {t('askDuncit.stopped')}
           </Typography>
         )}

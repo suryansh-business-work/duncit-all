@@ -5,6 +5,7 @@ import { clampToFrame, isVenueNetworkCameraKind, VENUE_LIVE_STATUS_KEY, type Ven
 import { useFloorCopy } from '../common/copy';
 import { useWatchedCamera } from './live/LiveCameraProvider';
 import { CCTV_ASPECT, frameMaxWidth, LivePicture, PHONE_ASPECT } from './live/LivePicture';
+import { radii } from '@duncit/auth-tokens';
 
 interface Props {
   /** What a screen reader hears for the board: what to drag and where. */
@@ -49,7 +50,7 @@ export default function FrameBoard({ label, kind, onDraw, testId, children }: Re
       onPointerDown={down}
       onPointerMove={(event) => move(event, false)}
       onPointerUp={(event) => move(event, true)}
-      sx={{ position: 'relative', aspectRatio: String(aspect), width: '100%', maxWidth: frameMaxWidth(aspect), bgcolor: 'action.hover', border: 1, borderColor: 'divider', borderRadius: 1, touchAction: 'none', cursor: 'crosshair', userSelect: 'none' }}
+      sx={{ position: 'relative', aspectRatio: String(aspect), width: '100%', maxWidth: frameMaxWidth(aspect), bgcolor: 'action.hover', border: 1, borderColor: 'divider', borderRadius: `${radii.xs}px`, touchAction: 'none', cursor: 'crosshair', userSelect: 'none' }}
       data-testid={testId}
     >
       {picture ? (

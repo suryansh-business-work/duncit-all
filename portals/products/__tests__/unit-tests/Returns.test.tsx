@@ -57,6 +57,7 @@ const makeReturn = (over: Partial<PodShopReturnRow> = {}): PodShopReturnRow => (
   comments: '',
   status: 'REQUESTED',
   gross: 200,
+  commission_returned_on_refund: null,
   decision_note: '',
   events: [],
   pickup: { awb: '', courier_name: '', status: '', tracking_status: '', last_error: '' },
@@ -184,6 +185,22 @@ describe('ReturnDetailDialog', () => {
     render(<ReturnDetailDialog row={row} onClose={onClose} onChanged={onChanged} />);
     return { onClose, onChanged };
   };
+
+  it('says what the brand rule records about Duncit commission, and nothing when no rule was set', () => {
+    const label = 'Duncit commission on this refund:';
+    const { unmount } = render(<ReturnDetailDialog row={makeReturn()} onClose={vi.fn()} onChanged={vi.fn()} />);
+    expect(screen.queryByText(label)).not.toBeInTheDocument();
+    unmount();
+
+    const returned = render(
+      <ReturnDetailDialog row={makeReturn({ commission_returned_on_refund: true })} onClose={vi.fn()} onChanged={vi.fn()} />,
+    );
+    expect(screen.getByText(label).parentElement).toHaveTextContent(`${label} Returned to the brand`);
+    returned.unmount();
+
+    open(makeReturn({ commission_returned_on_refund: false }));
+    expect(screen.getByText(label).parentElement).toHaveTextContent(`${label} Kept by Duncit`);
+  });
 
   it('renders nothing without a row', () => {
     open(null);

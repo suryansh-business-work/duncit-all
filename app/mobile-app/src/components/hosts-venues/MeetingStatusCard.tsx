@@ -35,7 +35,7 @@ export function MeetingStatusCard({ kind }: Readonly<{ kind: SurveyKind }>) {
         </Text>
         <XStack
           height={24}
-          paddingHorizontal={10}
+          paddingHorizontal={8}
           borderRadius={999}
           alignItems="center"
           backgroundColor={scheduled ? '$success' : '$soft'}

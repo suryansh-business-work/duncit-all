@@ -97,7 +97,7 @@ export default function LearningActionRail({ card, options, soundOn, onToggleSou
   });
 
   return (
-    <Stack spacing={1.25} data-testid={`learning-rail-${card.id}`} sx={{ alignItems: 'center', flexShrink: 0 }}>
+    <Stack spacing={1} data-testid={`learning-rail-${card.id}`} sx={{ alignItems: 'center', flexShrink: 0 }}>
       {actions.map((action) => (
         <Box key={action.key} sx={action.active ? undefined : DISC_SX}>
           <ExploreActionButton

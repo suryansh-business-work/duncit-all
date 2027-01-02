@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Spinner, Text, YStack } from 'tamagui';
+import { YStack } from 'tamagui';
 import type { PodAuditLog } from '@duncit/utils';
 
 import { ClubAdminPodAuditLogsDocument } from '@/graphql/club-admin';
@@ -9,7 +9,6 @@ import { useReloadableQuery } from '@/hooks/useReloadableQuery';
 import { useTranslation } from '@/hooks/useTranslation';
 import { graphqlRequest } from '@/services/graphql.client';
 import { toPodAuditLog } from '../audit-log';
-import { LoadErrorNotice } from '../LoadErrorNotice';
 import { AuditLogChanges } from '../monitoring/AuditLogChanges';
 import { AuditLogRow } from '../monitoring/AuditLogRow';
 import { PodDetailLifecycle } from './PodDetailLifecycle';
@@ -20,7 +19,7 @@ import { PodDetailSection } from './PodDetailSection';
  * has ONE look on the phone (rule 34). */
 function ActivityEntry({ log, when }: Readonly<{ log: PodAuditLog; when: string }>) {
   return (
-    <YStack paddingBottom={10} borderTopWidth={1} borderTopColor="$borderColor">
+    <YStack paddingBottom={8} borderTopWidth={1} borderTopColor="$borderColor">
       <AuditLogRow log={log} when={when} testID={`club-pod-detail-activity-${log.id}`} />
       <YStack paddingHorizontal={16}>
         <AuditLogChanges log={log} testID={`club-pod-detail-activity-${log.id}-changes`} />
@@ -65,39 +64,29 @@ export function PodDetailTimeline({ pod }: Readonly<{ pod: ClubPodDetail }>) {
   const empty = settled && logs.length === 0 ? t('clubAdmin.pods.noActivity') : null;
 
   return (
-    <PodDetailSection
-      title={t('podDetailsPanel.podTimelineSection.timeline')}
-      testID="club-pod-detail-timeline"
-    >
-      <PodDetailLifecycle pod={pod} />
-      <Text
-        role="heading"
-        testID="club-pod-detail-activity-title"
-        fontSize={14}
-        fontWeight="600"
-        color="$color"
+    <>
+      <PodDetailSection
+        title={t('podDetailsPanel.podTimelineSection.timeline')}
+        testID="club-pod-detail-timeline"
       >
-        {t('podDetailsPanel.podTimelineSection.activity')}
-      </Text>
-      {isLoading && logs.length === 0 ? (
-        <Spinner
-          role="progressbar"
-          aria-label={t('mweb.a11y.loading')}
-          testID="club-pod-detail-activity-loading"
-          color="$primary"
-        />
-      ) : null}
-      {hasError ? (
-        <LoadErrorNotice testID="club-pod-detail-activity-error" onRetry={refetch} />
-      ) : null}
-      {empty ? (
-        <Text testID="club-pod-detail-activity-empty" fontSize={13} color="$muted">
-          {empty}
-        </Text>
-      ) : null}
-      {logs.map((log) => (
-        <ActivityEntry key={log.id} log={log} when={formatDateTime(log.created_at)} />
-      ))}
-    </PodDetailSection>
+        <PodDetailLifecycle pod={pod} />
+      </PodDetailSection>
+      <PodDetailSection
+        title={t('podDetailsPanel.podTimelineSection.activity')}
+        testID="club-pod-detail-activity"
+        isLoading={isLoading && logs.length === 0}
+        hasError={hasError}
+        onRetry={refetch}
+        emptyText={empty}
+      >
+        {logs.length > 0 ? (
+          <YStack>
+            {logs.map((log) => (
+              <ActivityEntry key={log.id} log={log} when={formatDateTime(log.created_at)} />
+            ))}
+          </YStack>
+        ) : null}
+      </PodDetailSection>
+    </>
   );
 }

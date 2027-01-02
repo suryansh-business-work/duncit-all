@@ -25,7 +25,7 @@ export function StudioOptionFlagRow({ option, flagKey, flag, busy, onChange }: R
       sx={{ py: 1.5, alignItems: 'center', justifyContent: 'space-between' }}
       data-testid={`studio-flag-${flagKey}`}
     >
-      <Stack spacing={0.25} sx={{ minWidth: 0 }}>
+      <Stack spacing={0.5} sx={{ minWidth: 0 }}>
         <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           <Typography variant="body1" sx={{ fontWeight: 'fontWeightMedium' }}>
             {name}

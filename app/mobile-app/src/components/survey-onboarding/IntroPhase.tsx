@@ -4,15 +4,15 @@ import { YStack } from 'tamagui';
 
 import { DuncitButton } from '@/components/DuncitButton';
 import { LoadingIndicator } from '@/components/LoadingIndicator/LoadingIndicator';
-import { useBottomInset } from '@/hooks/useBottomNavSpace';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
+import { SurveyActions } from './SurveyActions';
 
 interface Props {
   html: string;
   loading: boolean;
   onContinue: () => void;
-  /** Shown under the Continue button — the social media handles. */
+  /** Shown under the intro copy — the social media handles. */
   footer?: ReactNode;
 }
 
@@ -36,7 +36,6 @@ function wrapIntroHtml(html: string, background: string, color: string, primary:
  * entirely by the caller when a kind's intro field is blank. */
 export function IntroPhase({ html, loading, onContinue, footer }: Readonly<Props>) {
   const { t } = useTranslation();
-  const bottomInset = useBottomInset();
   const { background, color, primary } = useThemeColors();
 
   if (loading) {
@@ -57,7 +56,8 @@ export function IntroPhase({ html, loading, onContinue, footer }: Readonly<Props
           style={{ flex: 1, backgroundColor: 'transparent' }}
         />
       </YStack>
-      <YStack padding={16} paddingBottom={bottomInset + 16} gap={16}>
+      <YStack padding={16}>{footer}</YStack>
+      <SurveyActions testID="survey-gate-intro-bar">
         <DuncitButton
           testID="primary-action"
           label={t('mweb.common.continue')}
@@ -65,8 +65,7 @@ export function IntroPhase({ html, loading, onContinue, footer }: Readonly<Props
           fullWidth
           onPress={onContinue}
         />
-        {footer}
-      </YStack>
+      </SurveyActions>
     </YStack>
   );
 }

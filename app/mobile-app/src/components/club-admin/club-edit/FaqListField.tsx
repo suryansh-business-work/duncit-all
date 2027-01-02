@@ -20,7 +20,7 @@ export function FaqListField({ value, onChange, error }: Readonly<Props>) {
     onChange(value.map((row) => (row.id === id ? { ...row, ...patch } : row)));
 
   return (
-    <Field label={t('mweb.clubEdit.faqs')} error={error} testID="club-edit-faqs" gap={10}>
+    <Field label={t('mweb.clubEdit.faqs')} error={error} testID="club-edit-faqs" gap={8}>
       {value.map((row) => (
         <YStack
           key={row.id}

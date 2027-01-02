@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Box, Link, Rating, Stack, Typography } from '@mui/material';
+import { radii } from '@duncit/auth-tokens';
 import { canRateFoodOrder, type VenueFoodFeedback, type VenueFoodOrder } from '@duncit/utils';
 import SectionHeader from '../../components/SectionHeader';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -43,7 +44,7 @@ function GivenFeedback({ feedback }: Readonly<{ feedback: VenueFoodFeedback }>) 
                   component="img"
                   src={url}
                   alt={t('mweb.venueFood.feedback.photoAlt', { vars: { number: String(index + 1) } })}
-                  sx={{ width: THUMB, height: THUMB, objectFit: 'cover', borderRadius: 1, border: 1, borderColor: 'divider', display: 'block' }}
+                  sx={{ width: THUMB, height: THUMB, objectFit: 'cover', borderRadius: `${radii.xs}px`, border: 1, borderColor: 'divider', display: 'block' }}
                 />
               </Link>
             </Box>

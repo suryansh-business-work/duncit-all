@@ -50,7 +50,7 @@ export function VenueStudioPods({ state, testID, rows, emptyKey }: Readonly<Prop
   };
 
   return (
-    <YStack gap={10}>
+    <YStack gap={8}>
       {notice ? (
         <Text testID={`${testID}-notice`} fontSize={12.5} fontWeight="600" color="$success">
           {notice}
@@ -58,6 +58,7 @@ export function VenueStudioPods({ state, testID, rows, emptyKey }: Readonly<Prop
       ) : null}
       <StudioPodsSection
         variant="VENUE"
+        carded
         state={state}
         testID={testID}
         rows={rows}

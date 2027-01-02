@@ -96,7 +96,7 @@ export default function ActivityLogsSection({
                   pl: 1.5,
                 }}
               >
-                <Chip size="small" label={log.action} sx={{ flexShrink: 0, mt: 0.25 }} />
+                <Chip size="small" label={log.action} sx={{ flexShrink: 0, mt: 0.5 }} />
                 <Box sx={{ flex: 1 }}>
                   <Typography variant="body2">
                     {log.changed_fields.length > 0

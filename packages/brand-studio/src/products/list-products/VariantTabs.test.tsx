@@ -100,3 +100,42 @@ describe('VariantTabs', () => {
     expect(onPickImage).toHaveBeenCalledWith(0);
   });
 });
+
+describe('VariantTabs on a phone', () => {
+  const renderPhone = () => {
+    const apiRef: { current: ProductFormApi | null } = { current: null };
+    renderWithProviders(
+      <ProductFormHarness
+        apiRef={apiRef}
+        defaultValues={{ variants: [variant({ option_label: 'Classic' })] }}
+        renderFields={({ control, watch, setValue }) => (
+          <VariantTabs control={control} watch={watch} setValue={setValue} onPickImage={vi.fn()} phone />
+        )}
+      />,
+    );
+    return apiRef;
+  };
+
+  it('switches variants with chips and adds one with the single add button', async () => {
+    const apiRef = renderPhone();
+    expect(screen.queryByRole('tab')).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Add variant' }));
+    const second = await screen.findByRole('button', { name: 'Variant 2' });
+    await waitFor(() => expect(second.getAttribute('aria-pressed')).toBe('true'));
+    expect(apiRef.current?.getValues('variants')).toHaveLength(2);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Classic' }));
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Classic' }).getAttribute('aria-pressed')).toBe('true'),
+    );
+  });
+
+  it('keeps the parcel folded away and the SKU beside the stock', () => {
+    renderPhone();
+    const fold = within(screen.getByTestId('variant-0-parcel-fold'));
+    expect(fold.getByRole('button', { name: /Shipping & packaging/ }).getAttribute('aria-expanded')).toBe('false');
+    expect(screen.getByTestId('variant-0-sku')).toBeTruthy();
+    expect(screen.getByRole('spinbutton', { name: 'Stock' })).toBeTruthy();
+  });
+});

@@ -12,15 +12,18 @@ jest.mock('@react-navigation/native', () => ({ useNavigation: () => ({ navigate:
 jest.mock('@/hooks/useFollow', () => ({ useClubFollow: jest.fn() }));
 (useClubFollow as jest.Mock).mockReturnValue({ following: false, busy: false, toggle: jest.fn() });
 
-const category = (id: string, name: string) =>
+const category = (id: string, name: string, level = 'SUPER', parent: string | null = null) =>
   ({
     id,
     name,
     slug: name.toLowerCase(),
     icon: null,
-    level: 'CATEGORY',
-    parent_id: null,
+    level,
+    parent_id: parent,
   }) as unknown as SearchCategory;
+
+const openRow = (level: string) =>
+  fireEvent.press(screen.getByTestId(`search-filter-row-${level}`));
 
 const result = (id: string, over: Record<string, unknown> = {}): SearchClubResult =>
   ({
@@ -57,6 +60,46 @@ describe('SearchSortSheet', () => {
 });
 
 describe('SearchFilterSheet', () => {
+  it('cascades Super, Category and Sub, with "All" falling back a level', () => {
+    const onSelect = jest.fn();
+    const tree = [
+      category('s1', 'For You'),
+      category('c9', 'Sports', 'CATEGORY', 's1'),
+      category('u9', 'Badminton', 'SUB', 'c9'),
+    ];
+    const { rerender } = renderWithProviders(
+      <SearchFilterSheet
+        open
+        categories={tree}
+        categoryId=""
+        onSelect={onSelect}
+        onClose={jest.fn()}
+      />,
+    );
+    openRow('category');
+    expect(screen.getByText('Select a super category first')).toBeOnTheScreen();
+    openRow('sub');
+    expect(screen.getByText('Select a category first')).toBeOnTheScreen();
+    openRow('sub');
+    expect(screen.queryByTestId('search-filter-hint')).toBeNull();
+
+    rerender(
+      <SearchFilterSheet
+        open
+        categories={tree}
+        categoryId="u9"
+        onSelect={onSelect}
+        onClose={jest.fn()}
+      />,
+    );
+    expect(screen.getByLabelText('Sub Category, Badminton')).toBeOnTheScreen();
+    openRow('sub');
+    fireEvent.press(screen.getByTestId('search-filter-cat-all'));
+    expect(onSelect).toHaveBeenLastCalledWith('c9');
+    fireEvent.press(screen.getByTestId('search-filter-reset'));
+    expect(onSelect).toHaveBeenLastCalledWith('');
+  });
+
   it('selects a category, clears via All, and applies', () => {
     const onSelect = jest.fn();
     const onClose = jest.fn();
@@ -69,6 +112,7 @@ describe('SearchFilterSheet', () => {
         onClose={onClose}
       />,
     );
+    openRow('super');
     fireEvent.press(screen.getByTestId('search-filter-cat-c2'));
     expect(onSelect).toHaveBeenCalledWith('c2');
     fireEvent.press(screen.getByTestId('search-filter-cat-all'));
@@ -130,6 +174,7 @@ describe('SearchResults', () => {
     expect(onSortChange).toHaveBeenCalledWith('POPULAR');
 
     fireEvent.press(screen.getByTestId('search-filter-button'));
+    openRow('super');
     fireEvent.press(screen.getByTestId('search-filter-cat-c1'));
     expect(onCategoryChange).toHaveBeenCalledWith('c1');
     fireEvent.press(screen.getByTestId('search-filter-apply'));

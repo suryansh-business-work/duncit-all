@@ -1,14 +1,14 @@
 import type { MouseEventHandler, ReactNode } from 'react';
 import { Link as RouterLink } from 'react-router';
-import { Badge, Box } from '@mui/material';
-import { DuncitButton } from '@duncit/buttons';
+import { Badge } from '@mui/material';
+import type { SxProps, Theme } from '@mui/material/styles';
+import { DuncitIconButton } from '@duncit/buttons';
+import { mergeSx } from '@duncit/ui';
 
 import { STORE_TOKENS as T } from '../../theme/tokens';
 
 interface HeaderActionProps {
   icon: ReactNode;
-  /** The short word under the icon; the accessible name starts with it. */
-  caption: string;
   'aria-label': string;
   /** Renders as an in-app link instead of a button. */
   to?: string;
@@ -18,47 +18,32 @@ interface HeaderActionProps {
   'aria-haspopup'?: 'dialog' | 'menu';
   'aria-expanded'?: boolean;
   'aria-controls'?: string;
+  sx?: SxProps<Theme>;
   testId?: string;
 }
 
-/** The count on the cart and wishlist icons: one of the few places red is used. */
+/** The count on the wishlist and cart icons: one of the few places red is used. */
 export const COUNT_BADGE_SX = { '& .MuiBadge-badge': { bgcolor: T.brand, color: T.onBrand, fontSize: '0.75rem', minWidth: 18, height: 18, px: '4px' } } as const;
 
-const ACTION_SX = {
-  flexDirection: 'column',
-  gap: '2px',
-  minWidth: 72,
-  minHeight: 56,
-  px: 1,
-  py: 0,
-  borderRadius: `${T.radius.control}px`,
-  color: T.ink,
-  fontSize: '0.8125rem',
-  fontWeight: 600,
-  lineHeight: 1.2,
-  '& .MuiSvgIcon-root': { fontSize: '1.375rem' },
-} as const;
+const ACTION_SX = { width: 44, height: 44, color: T.ink, '&:hover': { bgcolor: T.brandTint }, '& .MuiSvgIcon-root': { fontSize: '1.375rem' } } as const;
 
-/** The desktop header's labelled icon: icon above a caption, one button or link. */
-export function HeaderAction({ icon, caption, to, badge = 0, testId, ...aria }: Readonly<HeaderActionProps>) {
+/** One of the header's icons: a 44px button or link. */
+export function HeaderAction({ icon, to, badge = 0, sx, testId, ...aria }: Readonly<HeaderActionProps>) {
   const body = (
-    <>
-      <Badge badgeContent={badge > 0 ? badge : undefined} max={99} slotProps={{ badge: { 'aria-hidden': true } }} sx={COUNT_BADGE_SX}>
-        {icon}
-      </Badge>
-      <Box component="span">{caption}</Box>
-    </>
+    <Badge badgeContent={badge > 0 ? badge : undefined} max={99} slotProps={{ badge: { 'aria-hidden': true } }} sx={COUNT_BADGE_SX}>
+      {icon}
+    </Badge>
   );
   if (to) {
     return (
-      <DuncitButton component={RouterLink} to={to} aria-label={aria['aria-label']} sx={ACTION_SX} data-testid={testId}>
+      <DuncitIconButton component={RouterLink} to={to} aria-label={aria['aria-label']} sx={mergeSx(ACTION_SX, sx)} data-testid={testId}>
         {body}
-      </DuncitButton>
+      </DuncitIconButton>
     );
   }
   return (
-    <DuncitButton {...aria} sx={ACTION_SX} data-testid={testId}>
+    <DuncitIconButton {...aria} sx={mergeSx(ACTION_SX, sx)} data-testid={testId}>
       {body}
-    </DuncitButton>
+    </DuncitIconButton>
   );
 }

@@ -22,7 +22,7 @@ export default function HostVerificationSection() {
       <RhfSwitch
         control={control}
         name="step3.police_verification_required"
-        label={t('onboarding.hostForm.collectPoliceVerification')}
+        label={t('onboarding.hostForm.collectPoliceVerification')} hint={t('onboarding.hostForm.collectPoliceVerificationHint')}
       />
       {policeOn && (
         <HostDocumentField name="step3.police_verification_url" label={t('onboarding.hostForm.policeVerificationDocument')} />

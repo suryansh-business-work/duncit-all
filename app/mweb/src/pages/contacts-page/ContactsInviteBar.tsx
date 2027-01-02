@@ -1,5 +1,5 @@
-import { Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
+import PinnedBottomBar from '../../components/PinnedBottomBar';
 import { useTranslation } from '../../i18n/useTranslation';
 
 interface Props {
@@ -8,16 +8,13 @@ interface Props {
   onInviteSelected: () => void;
 }
 
-/** Above the invite list: what an invite does, and the button that sends the
- * ticked ones. Each row carries its own Invite; what a press did is said in a
- * toast. Twin of native `ContactsInviteBar` (rule 27). */
+/** The button that sends the ticked invites, pinned to the foot of the invite
+ * list. Each row carries its own Invite; what a press did is said in a toast.
+ * Twin of native `ContactsInviteBar` (rule 27). */
 export default function ContactsInviteBar({ selectedCount, busy, onInviteSelected }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <Stack spacing={1} data-testid="contacts-invite-bar">
-      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-        {t('mweb.contacts.inviteBody')}
-      </Typography>
+    <PinnedBottomBar testId="contacts-invite-bar">
       <DuncitButton
         variant="contained"
         size="large"
@@ -29,6 +26,6 @@ export default function ContactsInviteBar({ selectedCount, busy, onInviteSelecte
       >
         {t('mweb.contacts.inviteSelected', { vars: { count: selectedCount } })}
       </DuncitButton>
-    </Stack>
+    </PinnedBottomBar>
   );
 }

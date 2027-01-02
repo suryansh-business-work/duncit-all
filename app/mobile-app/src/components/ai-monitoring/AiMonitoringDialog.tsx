@@ -56,7 +56,7 @@ export function AiMonitoringDialog({ open, onClose, copy }: Readonly<Props>) {
         <YStack alignItems="center" paddingBottom={2}>
           <AiMonitorGlyph size={40} testID="ai-monitoring-glyph" />
         </YStack>
-        <YStack gap={7}>
+        <YStack gap={8}>
           {copy.points.map((point) => (
             <XStack key={point} gap={8} alignItems="flex-start">
               <MaterialIcons name="check-circle-outline" size={15} color={success} />

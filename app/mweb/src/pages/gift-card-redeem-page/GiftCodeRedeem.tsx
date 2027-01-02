@@ -35,7 +35,7 @@ export default function GiftCodeRedeem() {
   return (
     <Stack spacing={2}>
       <Card sx={{ p: 2 }}>
-        <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
+        <Stack spacing={1.5}>
           <TextField
             data-testid="gift-card-code"
             fullWidth
@@ -50,9 +50,13 @@ export default function GiftCodeRedeem() {
           <DuncitButton
             data-testid="gift-card-check"
             variant="contained"
+            size="large"
+            fullWidth
             disabled={!codeInput.trim() || loading}
-            onClick={check}
-            sx={{ flexShrink: 0, minHeight: 40 }}
+            onClick={() => {
+              // A refused code rejects; the alert below already says so.
+              check().catch(() => undefined);
+            }}
           >
             {t('mweb.giftCards.checkCta')}
           </DuncitButton>

@@ -93,7 +93,7 @@ export default function TimelineBlock({ block, tone, zoom, selected, hintId, act
         sx={{
           width: '100%',
           height: '100%',
-          px: 0.75,
+          px: 1,
           justifyContent: 'flex-start',
           overflow: 'hidden',
           borderRadius: 1,

@@ -79,7 +79,7 @@ export function AppShell() {
   // browser draws from scratch still gets the loader.
   const [withBoundary] = useState(() => !startsFromServer());
   const page = (
-    <Box sx={{ ...CONTENT_SX, pt: isHome ? 0 : { xs: '18px', md: '28px' }, pb: SECTION_GAP }}>
+    <Box sx={{ ...CONTENT_SX, pt: isHome ? { xs: '12px', md: '32px' } : { xs: '18px', md: '28px' }, pb: { xs: '40px', md: '80px' } }}>
       <StoreErrorBoundary resetKey={pathname}>
         <PageBanners position="TOP" />
         <Outlet />

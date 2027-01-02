@@ -127,3 +127,7 @@ export const VENUE_SECURITY = [
 export const VENUE_OWN_OPTION_LIMIT = 10;
 /** Characters in one of a venue's own entries. */
 export const VENUE_OWN_OPTION_MAX_LENGTH = 40;
+
+/** How a venue is registered for GST, and what kind of business it is (venue.tax). */
+export const VENUE_TAX_REGISTRATIONS = ['REGISTERED', 'COMPOSITION', 'UNREGISTERED'] as const;
+export const VENUE_TAX_CATEGORIES = ['RESTAURANT', 'HOTEL', 'OTHER'] as const;

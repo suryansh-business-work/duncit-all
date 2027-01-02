@@ -28,7 +28,7 @@ export default function AiUsagePanel({ t, usage, formatDateTime, onRequest }: Re
               color={tone}
               aria-label={t('aiLimits.page.meter', { vars: { percent: aiPercent(usage.percent) } })}
             />
-            <Stack component="ul" spacing={0.25} sx={{ m: 0, p: 0, listStyle: 'none' }}>
+            <Stack component="ul" spacing={0.5} sx={{ m: 0, p: 0, listStyle: 'none' }}>
               {aiUsageFacts(usage, t, formatDateTime).map((fact) => (
                 <Typography component="li" key={fact} variant="body2" sx={{ color: 'text.secondary' }}>
                   {fact}

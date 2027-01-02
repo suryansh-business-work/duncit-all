@@ -190,6 +190,8 @@ describe('REGISTRATION_CONFIG', () => {
       // The doc types the GST and PAN toggles upload against.
       'gstin_doc_type',
       'pan_doc_type',
+      // Finance's rates a GST declaration is billed by.
+      'tax_rates',
       'capacity_item_limit',
       // How many categories a venue may have — never a number written in the client.
       'category_limit',

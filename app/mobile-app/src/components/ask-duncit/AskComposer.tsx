@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import {
   DICTATION_KEYS,
   endAskDuncitDictation,
+  restoreUnsentAskDuncit,
   startAskDuncitDictation,
   type AskDuncitAttachmentView,
   type DictationControls,
@@ -27,7 +29,7 @@ interface Props {
   voiceOff?: boolean;
   /** The microphone: while it listens the bar shows a live wave instead of the box. */
   dictation: DictationControls;
-  onSend: (text: string, attachments: AskDuncitAttachmentView[]) => void;
+  onSend: (text: string, attachments: AskDuncitAttachmentView[]) => void | Promise<boolean>;
   onStop: () => void;
 }
 
@@ -51,9 +53,15 @@ export function AskComposer(props: Readonly<Props>) {
   const hasContent = Boolean(text.trim()) || files.items.length > 0;
   const showSend = !streaming && (hasContent || sending || !voiceEnabled);
 
+  /** A message the server never took goes back in the box; anything typed or attached since wins. */
+  const restore = (typed: string, held: AskDuncitAttachmentView[]) => () => {
+    setText((now) => now || typed);
+    files.restore(held);
+  };
+
   const send = () => {
     if (!hasContent || busy || tooLong || streaming) return;
-    props.onSend(text.trim(), files.items);
+    restoreUnsentAskDuncit(props.onSend(text.trim(), files.items), restore(text, files.items));
     setText('');
     files.clear();
   };
@@ -64,7 +72,7 @@ export function AskComposer(props: Readonly<Props>) {
       setText(spoken);
       return;
     }
-    props.onSend(spoken, files.items);
+    restoreUnsentAskDuncit(props.onSend(spoken, files.items), restore(spoken, files.items));
     files.clear();
   };
 
@@ -86,7 +94,7 @@ export function AskComposer(props: Readonly<Props>) {
 
   return (
     <YStack
-      paddingHorizontal={16}
+      paddingHorizontal={spacing.screen}
       paddingTop={8}
       paddingBottom={8}
       gap={8}

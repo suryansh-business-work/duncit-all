@@ -175,8 +175,19 @@ describe('ConnectorForm credentials', () => {
   const builtin: IntelEntryOption = { __typename: 'IntelEntryOption', id: 'production', name: 'Duncit database · Production (test)', description: '', is_default: false, last_test_ok: null, environment: 'PRODUCTION', builtin: true };
   const entry: IntelEntryOption = { __typename: 'IntelEntryOption', id: 'e1', name: 'Analytics', description: '', is_default: false, last_test_ok: true, environment: null, builtin: false };
   const values = (over: Partial<ConnectorValues>): ConnectorValues => ({ name: 'DB', environment: 'PRODUCTION', env_entry_id: 'production', enabled: true, config: EMPTY_CONFIG.MONGODB, ...over });
-  const renderForm = (kind: 'MONGODB' | 'GMAIL', v: ConnectorValues, entryName = '') =>
+  const renderForm = (kind: 'MONGODB' | 'GMAIL' | 'SLACK', v: ConnectorValues, entryName = '') =>
     renderWithProviders(<ConnectorForm open kind={kind} editing={false} values={v} entries={kind === 'MONGODB' ? [builtin, entry] : []} entryName={entryName} saving={false} errorMessage={null} onSubmit={vi.fn()} onClose={vi.fn()} />);
+
+  it('says what each Slack and Gmail reading limit does', () => {
+    const { unmount } = renderForm('SLACK', values({ env_entry_id: 'e1', environment: 'BOTH', config: EMPTY_CONFIG.SLACK }));
+    expect(screen.getByLabelText(/intel.settings.connectors.name/)).toHaveAccessibleDescription('intel.settings.connectors.nameHint');
+    expect(screen.getByRole('switch', { name: 'intel.settings.connectors.threads' })).toHaveAccessibleDescription('intel.settings.connectors.threadsHint');
+    expect(screen.getByLabelText(/intel.settings.connectors.historyDays/)).toHaveAccessibleDescription('intel.settings.connectors.historyDaysHint');
+    unmount();
+    renderForm('GMAIL', values({ env_entry_id: 'e1', environment: 'BOTH', config: EMPTY_CONFIG.GMAIL }));
+    expect(screen.getByLabelText(/intel.settings.connectors.maxThreads/)).toHaveAccessibleDescription('intel.settings.connectors.maxThreadsHint');
+    expect(screen.getByLabelText(/intel.settings.connectors.historyDays/)).toHaveAccessibleDescription('intel.settings.connectors.historyDaysHint');
+  });
 
   it('shows a built-in database as its fixed source: no credentials, environment or database name to pick', () => {
     renderForm('MONGODB', values({}));
@@ -217,6 +228,7 @@ describe('GithubFields', () => {
     fireEvent.mouseDown(screen.getByRole('combobox', { name: 'intel.settings.connectors.repo' }));
     fireEvent.click(within(screen.getByRole('listbox')).getByRole('option', { name: 'duncit-all' }));
     expect(screen.getByLabelText('intel.settings.connectors.branch')).toHaveValue('staging');
+    expect(screen.getByText('intel.settings.connectors.repoContentHint')).toBeInTheDocument();
   });
 
   it('falls back to typing when the repositories cannot be listed, with the reason', async () => {
@@ -238,7 +250,7 @@ describe('ConnectorCard for built-in and Google-connected sources', () => {
     expect(screen.getByText('intel.settings.connectors.duncitNote')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'intel.settings.connectors.discover' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'intel.common.delete' })).not.toBeInTheDocument();
-    expect(screen.getByRole('switch')).toBeInTheDocument();
+    expect(screen.getByRole('switch')).toHaveAccessibleDescription('intel.settings.connectors.enabledHint');
   });
 
   it('a database asks for collections while the server says none is allowed, and a built-in one cannot be deleted', () => {

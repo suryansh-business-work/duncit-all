@@ -3,6 +3,7 @@ import { Controller, useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, Chip, CircularProgress, Stack, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
+import PinnedBottomBar, { PINNED_BAR_ROOM } from '../../components/PinnedBottomBar';
 import MediaUrlsField from '../../pages/create-pod-page/create-pod/fields/MediaUrlsField';
 import RhfTextField from '../components/RhfTextField';
 import { useReportProblemConfig } from './useReportProblemConfig';
@@ -59,12 +60,12 @@ export default function FeedbackForm({ loading, errorMessage, onSubmit }: Readon
 
   return (
     <form noValidate onSubmit={submit}>
-      <Stack spacing={1.5}>
+      <Stack spacing={1.5} sx={{ pb: PINNED_BAR_ROOM }}>
         <Controller
           control={control}
           name="category"
           render={({ field, fieldState }) => (
-            <Stack spacing={0.75}>
+            <Stack spacing={1}>
               <Typography
                 id="feedback-category-label"
                 variant="caption"
@@ -93,7 +94,7 @@ export default function FeedbackForm({ loading, errorMessage, onSubmit }: Readon
                       color={field.value === option.label ? 'primary' : 'default'}
                       onClick={() => field.onChange(option.label)}
                       aria-pressed={field.value === option.label}
-                      sx={{ height: 36, px: 0.75 }}
+                      sx={{ height: 36, px: 1 }}
                     />
                   ))}
                 </Stack>
@@ -139,16 +140,21 @@ export default function FeedbackForm({ loading, errorMessage, onSubmit }: Readon
           />
         )}
 
-        <DuncitButton
-          type="submit"
-          variant="contained"
-          size="large"
-          disabled={loading}
-          data-testid="feedback-submit"
-        >
-          {loading ? 'Sending…' : 'Send feedback'}
-        </DuncitButton>
-        {(submitError || errorMessage) && <Alert severity="error">{submitError || errorMessage}</Alert>}
+        {/* Pinned to the foot of the page, and still inside the form it submits. */}
+        <PinnedBottomBar testId="feedback-send-bar">
+          <Stack spacing={1} sx={{ flex: 1, minWidth: 0 }}>
+            {(submitError || errorMessage) && <Alert severity="error">{submitError || errorMessage}</Alert>}
+            <DuncitButton
+              type="submit"
+              variant="contained"
+              size="large"
+              disabled={loading}
+              data-testid="feedback-submit"
+            >
+              {loading ? 'Sending…' : 'Send feedback'}
+            </DuncitButton>
+          </Stack>
+        </PinnedBottomBar>
       </Stack>
     </form>
   );

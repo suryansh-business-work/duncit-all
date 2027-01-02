@@ -83,12 +83,14 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
     // reached: pod challenges, a host's previews, message preferences, uploads,
     // the member's own bookings, onboarding meetings and lookups, and the
     // studio's banner kit, a brand's change log, Discover nearby's location and the
-    // studio apps' store links (Get the app), a Learnings video's subtitles and
-    // the slides a first visit sees before signing in.
+    // studio apps' store links (Get the app), their splash, a Learnings video's
+    // subtitles, whether the Pod Shop takes orders yet and the slides a first
+    // visit sees before signing in.
     new Set([
       'QUERY:accountDeletionSettings',
       'QUERY:activeSurveyFor',
       'QUERY:availableCouponsForPod',
+      'QUERY:checkoutQuote',
       'QUERY:entityChangeLogsTable',
       'QUERY:giftCardStorefront',
       'QUERY:location',
@@ -109,13 +111,16 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:podChallengeSetup',
       'QUERY:podChallenges',
       'QUERY:podSettlementPreview',
+      'QUERY:podShopOrdering',
       'QUERY:potentialPodEarnings',
       'QUERY:previewCoupon',
+      'QUERY:productCheckoutGst',
       'QUERY:productShippingQuote',
       'QUERY:publicFinanceSettings',
       'QUERY:publicSomethingForYou',
       'QUERY:smartIncentiveSettings',
       'QUERY:studioApps',
+      'QUERY:studioSplash',
       'QUERY:suggestedTicketPrices',
       'QUERY:videoCaptions',
       'QUERY:videoCompressionJob',
@@ -319,7 +324,9 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
     'finance',
     // Backout refunds, payroll runs and expense claims are paid from Finance;
     // Settings › Slack alerts picks where each money event is posted on Slack.
+    // Settings › GST & tax names the event categories a rate is set for.
     new Set([
+      'QUERY:categories',
       'QUERY:backoutRefundRequest',
       'QUERY:backoutRefundRequests',
       'QUERY:backoutRefundRequestsTable',
@@ -565,6 +572,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:clubAdminProfilesTable',
       'QUERY:defaultClubAdminCommissionPct',
       'QUERY:defaultHostCommissionPct',
+      'QUERY:defaultOwnVenueCommissionPct',
       'QUERY:defaultProductCommissionPct',
       'QUERY:defaultVenueCommissionPct',
       'QUERY:ecommBrands',
@@ -622,6 +630,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
     // the AI connection page: their studio connectors, and its how-to videos with captions.
     new Set([
       'QUERY:adPricing',
+      'QUERY:commissionGstTerms',
       'QUERY:hostInsights',
       'QUERY:locations',
       'QUERY:me',

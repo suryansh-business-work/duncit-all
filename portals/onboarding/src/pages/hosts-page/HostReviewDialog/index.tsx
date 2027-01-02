@@ -6,7 +6,6 @@ import {
   DialogTitle,
   Divider,
   Stack,
-  TextField,
   Typography,
 } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
@@ -16,6 +15,7 @@ import { SurveyAnswers } from '../../../components/survey-answers';
 import HostReviewCategories from './HostReviewCategories';
 import HostReviewCommission from './HostReviewCommission';
 import HostReviewDetails from './HostReviewDetails';
+import HostReviewNotes from './HostReviewNotes';
 import HostReviewDocuments from './HostReviewDocuments';
 import HostRequestLimitPanel from '../HostRequestLimitPanel';
 import type { HostRow } from '../queries';
@@ -32,11 +32,14 @@ interface Props {
   /** Finance → Default Deductions. Undefined until the query resolves — the
    * commission card waits for it so its field seeds from the real default. */
   defaultCommissionPct?: number;
+  /** Finance's own-venue default; null while own-venue pods are not offered. */
+  defaultOwnVenuePct: number | null;
   surveyCategory: HostCategoryValue | null;
   onClose: () => void;
   onApprove: () => void;
   onReject: () => void;
   onSaveCommission: (pct: number | null) => Promise<boolean>;
+  onSaveOwnCommission: (pct: number | null) => Promise<boolean>;
   onSaveCategories: (categories: HostCategoryValue[]) => Promise<boolean>;
   /** Refresh the table once the admin-only monthly Pod Request limit is saved. */
   onLimitSaved: () => void;
@@ -61,11 +64,13 @@ export default function HostReviewDialog({
   saveError,
   dismissError,
   defaultCommissionPct,
+  defaultOwnVenuePct,
   surveyCategory,
   onClose,
   onApprove,
   onReject,
   onSaveCommission,
+  onSaveOwnCommission,
   onSaveCategories,
   onLimitSaved,
   savingCommission,
@@ -155,31 +160,19 @@ export default function HostReviewDialog({
               // Re-seed per host: the field is uncontrolled after mount.
               key={active.id}
               value={active.host_commission_override ?? null}
+              ownValue={active.own_venue_commission_override ?? null}
+              defaultOwnPct={defaultOwnVenuePct}
               pricing={active}
               defaultPct={defaultCommissionPct}
               saving={savingCommission}
               onSave={onSaveCommission}
+              onSaveOwn={onSaveOwnCommission}
             />
           )}
 
           <HostRequestLimitPanel host={active} onSaved={onLimitSaved} />
 
-          <TextField
-            label={t('onboarding.common.reviewerNotes')}
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            multiline
-            minRows={3}
-            fullWidth
-            data-testid="host-review-notes"
-          />
-          <TextField
-            label={t('onboarding.common.tags')}
-            value={tagsText}
-            onChange={(e) => setTagsText(e.target.value)}
-            helperText={t('onboarding.hosts.commaSeparatedTagsAppliedWhenThis')}
-            fullWidth
-          />
+          <HostReviewNotes notes={notes} setNotes={setNotes} tagsText={tagsText} setTagsText={setTagsText} />
         </Stack>
       </DialogContent>
       <DialogActions sx={{ px: 3, pb: 2 }}>

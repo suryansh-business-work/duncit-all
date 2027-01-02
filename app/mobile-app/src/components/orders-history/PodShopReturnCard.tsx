@@ -51,7 +51,7 @@ export function PodShopReturnCard({ ret, currencySymbol, onCancel }: Readonly<Pr
         <XStack
           testID={`pod-shop-return-status-${ret.id}`}
           borderRadius={999}
-          paddingHorizontal={10}
+          paddingHorizontal={8}
           paddingVertical={4}
           backgroundColor={tone.bg}
         >

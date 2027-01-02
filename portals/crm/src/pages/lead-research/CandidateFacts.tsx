@@ -30,7 +30,7 @@ export function CandidateFacts({ candidate }: Readonly<{ candidate: LeadCandidat
   const instagram = crmCandidateInstagram(candidate);
   return (
     <CandidateSection title={t('crm.leadResearch.details')}>
-      <Box component="dl" sx={{ m: 0, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 2fr)', columnGap: 2, rowGap: 0.75 }}>
+      <Box component="dl" sx={{ m: 0, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 2fr)', columnGap: 2, rowGap: 1 }}>
         {place ? <Fact label={t('crm.common.location')} value={place} /> : null}
         {candidate.category ? <Fact label={t('crm.common.category')} value={candidate.category} /> : null}
         {candidate.phones.length > 0 ? <Fact label={t('shell.common.phone')} value={candidate.phones.join(', ')} /> : null}

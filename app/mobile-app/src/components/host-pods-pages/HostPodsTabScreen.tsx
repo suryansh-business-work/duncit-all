@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Spinner, Text, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 import {
   HOST_POD_TABS,
   activeHostPodFilterCount,
@@ -10,6 +11,7 @@ import {
 } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { EmptyState } from '@/components/EmptyState';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { StackScreen } from '@/components/StackScreen';
 import { PillTabs } from '@/components/PillTabs';
@@ -95,36 +97,32 @@ export function HostPodsTabScreen({
     );
   } else if (list.failed) {
     body = (
-      <YStack gap={12} padding={16} alignItems="center" testID={`${testID}-error`}>
-        <Text fontSize={15} color="$danger" textAlign="center">
-          {t('studioMenu.pods.loadFailed')}
-        </Text>
-        <DuncitButton
-          label={t('studioMenu.pods.retry')}
-          variant="outline"
-          onPress={() => fireAndForget(list.reload())}
-        />
-      </YStack>
+      <EmptyState
+        testID={`${testID}-error`}
+        icon="error-outline"
+        title={t('studioMenu.pods.loadFailed')}
+        actionLabel={t('studioMenu.pods.retry')}
+        actionTestID={`${testID}-retry`}
+        onAction={() => fireAndForget(list.reload())}
+      />
     );
   } else if (list.rows.length === 0) {
     body = (
-      <YStack gap={12} padding={16} alignItems="center" testID={`${testID}-empty`}>
-        <Text fontSize={15} color="$muted" textAlign="center">
-          {t(tab.emptyKey)}
-        </Text>
-        <DuncitButton
-          label={t('studioMenu.pods.createFirst')}
-          variant="outline"
-          onPress={() => navigation.navigate('CreatePod')}
-        />
-      </YStack>
+      <EmptyState
+        testID={`${testID}-empty`}
+        icon="event"
+        title={t(tab.emptyKey)}
+        actionLabel={t('studioMenu.pods.createFirst')}
+        actionIcon="add"
+        actionTestID={`${testID}-create-first`}
+        onAction={() => navigation.navigate('CreatePod')}
+      />
     );
   } else {
-    // One card per pod.
     body = (
       <YStack gap={12}>
-        {list.rows.map((pod) => (
-          <RowGroup key={pod.id}>
+        {list.rows.map((pod, index) => (
+          <RowGroup key={pod.id} place={index}>
             {renderRow(pod, { onOpen: openPod, onActions: openActions })}
           </RowGroup>
         ))}
@@ -132,15 +130,16 @@ export function HostPodsTabScreen({
     );
   }
   const listed = !list.isLoading && !list.failed && list.rows.length > 0;
-  // The empty state already offers to create one.
+  // Empty offers to create one itself; with nothing to search or filter, neither is drawn.
   const empty = !list.isLoading && !list.failed && list.rows.length === 0;
+  const bare = empty && !list.search && filterCount === 0;
   const createButton = <CreatePodButton testID={`${testID}-create`} quiet={createAtEnd} />;
 
   return (
     <StackScreen header title={title} testID={testID}>
       <RefreshScrollView showsVerticalScrollIndicator={false}>
-        <YStack gap={16} padding={16} paddingBottom={48}>
-          {createAtEnd ? null : createButton}
+        <YStack gap={16} paddingVertical={16} paddingHorizontal={spacing.screen} paddingBottom={48}>
+          {createAtEnd || empty ? null : createButton}
           {before}
           {tabs.length > 1 ? (
             <PillTabs
@@ -154,19 +153,21 @@ export function HostPodsTabScreen({
           ) : (
             <GroupLabel text={t(tab.labelKey)} />
           )}
-          <HostPodsSearchRow
-            testID={testID}
-            search={list.search}
-            onSearch={list.setSearch}
-            filterCount={filterCount}
-            onFilters={() => setFiltersOpen(true)}
-          />
+          {bare ? null : (
+            <HostPodsSearchRow
+              testID={testID}
+              search={list.search}
+              onSearch={list.setSearch}
+              filterCount={filterCount}
+              onFilters={() => setFiltersOpen(true)}
+            />
+          )}
           {notice ? (
             <Text fontSize={13} color="$success">
               {notice}
             </Text>
           ) : null}
-          {listed ? body : <RowGroup>{body}</RowGroup>}
+          {listed ? body : <RowGroup rise>{body}</RowGroup>}
           {list.hasMore && !list.isLoading ? (
             <DuncitButton
               label={t('studioMenu.pods.showMore')}
@@ -177,9 +178,11 @@ export function HostPodsTabScreen({
             />
           ) : null}
           {createAtEnd && !empty ? createButton : null}
-          <Text fontSize={13} color="$muted" textAlign="center" testID={`${testID}-total`}>
-            {t('studioMenu.pods.count', { vars: { count: list.total } })}
-          </Text>
+          {bare ? null : (
+            <Text fontSize={13} color="$muted" textAlign="center" testID={`${testID}-total`}>
+              {t('studioMenu.pods.count', { vars: { count: list.total } })}
+            </Text>
+          )}
         </YStack>
       </RefreshScrollView>
       <HostPodFiltersSheet

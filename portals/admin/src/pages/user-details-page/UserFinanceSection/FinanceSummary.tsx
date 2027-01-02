@@ -74,7 +74,7 @@ export default function FinanceSummary({ userId }: Readonly<{ userId: string }>)
 
   return (
     <Stack spacing={1.5}>
-      <Stack spacing={0.25}>
+      <Stack spacing={0.5}>
         <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 700 }}>
           {t('admin.userFinance.summaryTitle')}
         </Typography>

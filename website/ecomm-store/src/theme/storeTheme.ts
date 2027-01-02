@@ -4,9 +4,9 @@ import { focusVisibleGlobalCss, reducedMotionGlobalCss, withPress } from '@dunci
 
 import { STORE_PALETTES, STORE_TOKENS as T, storeCssVars, type StoreColorMode, type StorePalette } from './tokens';
 
-/** Figtree for the words, Gabarito for the headings; both self-hosted in `fonts.css`. */
+/** Figtree for the words, Bricolage Grotesque for the headings; both self-hosted in `fonts.css`. */
 const FONT_STACK = '"Figtree Store", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
-const HEADING_STACK = `"Gabarito Store", ${FONT_STACK}`;
+const HEADING_STACK = `"Bricolage Store", ${FONT_STACK}`;
 /** The readable-font preference swaps in the platform's own UI face. */
 const SYSTEM_STACK = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
 
@@ -51,7 +51,7 @@ export function buildStoreTheme(
   const modeColors = mode === 'dark' ? dark : light;
   const C = palette;
   const fontFamily = prefs.readableFont ? SYSTEM_STACK : FONT_STACK;
-  const heading = { fontFamily: prefs.readableFont ? SYSTEM_STACK : HEADING_STACK, fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.04, textWrap: 'balance' } as const;
+  const heading = { fontFamily: prefs.readableFont ? SYSTEM_STACK : HEADING_STACK, fontWeight: 800, letterSpacing: '-0.025em', lineHeight: 1.1, textWrap: 'balance' } as const;
   return createTheme({
     palette: {
       mode,
@@ -69,13 +69,13 @@ export function buildStoreTheme(
     typography: {
       fontFamily,
       h1: { ...heading, ...headingSize('2.375rem', '3.5rem') },
-      h2: { ...heading, ...headingSize('1.75rem', '2.75rem') },
-      h3: { ...heading, ...headingSize('1.375rem', '1.625rem'), lineHeight: 1.15 },
+      h2: { ...heading, ...headingSize('1.375rem', '2rem') },
+      h3: { ...heading, ...headingSize('1.25rem', '1.5rem'), lineHeight: 1.15 },
       h4: { fontWeight: 600, fontSize: '1.0625rem', lineHeight: 1.35 },
       h5: { fontWeight: 600, fontSize: '1rem' },
       h6: { fontWeight: 600, fontSize: '0.95rem' },
       overline: { fontWeight: 600, fontSize: '0.9375rem', letterSpacing: 0, lineHeight: 1.6, textTransform: 'none' },
-      button: { fontWeight: 600, fontSize: '1rem', textTransform: 'none', letterSpacing: 0 },
+      button: { fontWeight: 700, fontSize: '0.9375rem', textTransform: 'none', letterSpacing: 0 },
     },
     components: withPress({
       MuiCssBaseline: {

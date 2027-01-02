@@ -1,6 +1,7 @@
 import { Box, Card, CardActionArea, Chip, Typography } from '@mui/material';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import LocationCityIcon from '@mui/icons-material/LocationCity';
+import { radii } from '@duncit/auth-tokens';
 import { showsWaitlist } from '@duncit/utils';
 import { clubCountLabel } from '../../utils/location-tree';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -11,7 +12,7 @@ import { mediaScrimSx } from '../../theme/mediaScrim';
 const COMING_SOON_SX = {
   height: 20,
   maxWidth: '100%',
-  mb: 0.75,
+  mb: 1,
   fontSize: 11,
   fontWeight: 600,
   '& .MuiChip-label': { px: 1 },
@@ -44,7 +45,7 @@ export default function LocationCityCard({ location, active, onSelect }: Readonl
       data-testid={cardTestId}
       elevation={0}
       sx={{
-        borderRadius: '18px',
+        borderRadius: `${radii.xs}px`,
         border: '2px solid',
         borderColor: active ? 'primary.main' : 'transparent',
         boxShadow: 'none',
@@ -89,7 +90,7 @@ export default function LocationCityCard({ location, active, onSelect }: Readonl
             }}
           />
         )}
-        <Box sx={{ position: 'relative', width: '100%', px: 1.25, pt: photo ? 0 : 1.25, pb: 1.25, ...(photo ? mediaScrimSx('bottom') : null) }}>
+        <Box sx={{ position: 'relative', width: '100%', px: 1, pt: photo ? 0 : 1.25, pb: 1, ...(photo ? mediaScrimSx('bottom') : null) }}>
           {waitlist && (
             <Chip
               data-testid="city-tile-coming-soon"

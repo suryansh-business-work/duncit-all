@@ -98,7 +98,7 @@ export default function SectionRail({ active, sectionState, onSelect, mode }: Re
                   primary: { sx: { fontWeight: 800, fontSize: 14 } },
                   secondary: { sx: { fontSize: 11.5 } }
                 }} />
-              <Box sx={{ mt: 0.6 }}>{stateIcon(section.key, sectionState, t)}</Box>
+              <Box sx={{ mt: 0.5 }}>{stateIcon(section.key, sectionState, t)}</Box>
             </ListItemButton>
           ))}
         </List>

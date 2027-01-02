@@ -15,7 +15,7 @@ export default function StudioEmailGateNotice() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   return (
-    <Box sx={{ px: 2 }}>
+    <Box>
       <Alert data-testid="studio-email-gate" severity="warning" sx={{ borderRadius: '16px' }}>
         <AlertTitle sx={{ fontWeight: 700 }}>{t(STUDIO_EMAIL_GATE_KEYS.title)}</AlertTitle>
         <Typography variant="body2" sx={{ mb: 1.5 }}>

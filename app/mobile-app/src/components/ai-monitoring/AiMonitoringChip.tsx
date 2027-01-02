@@ -52,12 +52,12 @@ export function AiMonitoringChip({ testID = 'ai-monitoring-chip' }: Readonly<Pro
         onLayout={onLayout}
         pressStyle={PRESS_STYLE.control}
         alignItems="center"
-        gap={5}
+        gap={4}
         borderRadius={999}
         borderWidth={1}
         borderColor="$accent"
-        paddingHorizontal={10}
-        paddingVertical={5}
+        paddingHorizontal={8}
+        paddingVertical={4}
         overflow="hidden"
       >
         <Animated.View

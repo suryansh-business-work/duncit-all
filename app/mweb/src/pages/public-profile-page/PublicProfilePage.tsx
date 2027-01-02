@@ -6,6 +6,7 @@ import { Alert, Skeleton, Stack, Typography } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBackRounded';
 import { DuncitIconButton } from '@duncit/buttons';
 import ProfileFollowActions from './ProfileFollowActions';
+import ProfileFollowRequest from './ProfileFollowRequest';
 import ProfileActionsMenu from './ProfileActionsMenu';
 import PublicProfileHeader from './PublicProfileHeader';
 import PublicProfileOwnerActions from './PublicProfileOwnerActions';
@@ -27,6 +28,7 @@ const PUBLIC_PROFILE = gql`
       zone
       followers_count
       following_count
+      posts_count
       is_private
       is_following
       follow_status
@@ -87,7 +89,7 @@ export default function PublicProfilePage() {
   const blocked = Boolean(u.blocked_by_viewer);
 
   return (
-    <Stack data-testid="public-profile-page" spacing={3} sx={{ pt: 1, pb: 4 }}>
+    <Stack data-testid="public-profile-page" spacing={3} sx={{ pb: 4 }}>
       <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
         <DuncitIconButton
           data-testid="public-profile-page-back"
@@ -107,14 +109,19 @@ export default function PublicProfilePage() {
         )}
       </Stack>
 
-      <PublicProfileHeader user={u} viewerId={data?.me?.user_id} />
+      {!isOwner && !blocked && u.inbound_request_id && (
+        <ProfileFollowRequest requestId={u.inbound_request_id} onChanged={refetch} />
+      )}
+
+      <PublicProfileHeader user={u} viewerId={data?.me?.user_id}>
+        {!isOwner && !blocked && <ProfileFollowActions profile={u} onChanged={refetch} />}
+        {isOwner && <PublicProfileOwnerActions />}
+      </PublicProfileHeader>
       {blocked && (
         <Alert data-testid="public-profile-blocked" severity="info">
           {t('contentReport.blockedNotice')}
         </Alert>
       )}
-      {!isOwner && !blocked && <ProfileFollowActions profile={u} onChanged={refetch} />}
-      {isOwner && <PublicProfileOwnerActions />}
       <PublicProfileBadges userId={u.user_id} />
       <PublicProfilePosts
         userId={u.user_id}

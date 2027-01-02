@@ -69,7 +69,7 @@ export default function AssetList({ assets, usedAssetIds, onRemove }: Readonly<P
         return (
           <ListItem
             key={asset.id}
-            sx={{ gap: 1.5, py: 0.75, pr: 7 }}
+            sx={{ gap: 1.5, py: 1, pr: 7 }}
             data-testid={`reel-asset-${asset.id}`}
             secondaryAction={
               <Tooltip title={t('ai.reels.sources.remove')}>

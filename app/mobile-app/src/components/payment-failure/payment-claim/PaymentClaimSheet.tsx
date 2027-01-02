@@ -120,7 +120,7 @@ export function PaymentClaimSheet({ paymentDocId, onClose }: Readonly<Props>) {
           </Text>
         </YStack>
       ) : (
-        <YStack gap={14} testID="payment-claim-form">
+        <YStack gap={12} testID="payment-claim-form">
           <Text fontSize={13} color="$muted">
             {t('mweb.payment.claim.intro')}
           </Text>

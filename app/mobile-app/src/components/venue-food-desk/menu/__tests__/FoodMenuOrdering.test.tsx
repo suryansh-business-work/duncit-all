@@ -343,3 +343,21 @@ describe('FoodMenuTaxFields', () => {
     );
   });
 });
+
+describe('FoodMenuOrdering under a section row', () => {
+  function Untitled() {
+    const { control } = useForm<FoodMenuFormValues>({
+      defaultValues: foodMenuTextValues(venue()),
+    });
+    return (
+      <FoodMenuOrdering control={control} config={CONFIG} savedGstin="" approved titled={false} />
+    );
+  }
+
+  it('leaves its heading to the row above', () => {
+    renderWithProviders(<Untitled />);
+
+    expect(screen.getByTestId('food-menu-ordering')).toBeOnTheScreen();
+    expect(screen.queryByRole('heading', { name: 'Online ordering & payments' })).toBeNull();
+  });
+});

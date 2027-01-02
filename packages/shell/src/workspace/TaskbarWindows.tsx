@@ -49,7 +49,7 @@ function TaskbarWindowButton({ window, minimised, onToggle }: Readonly<ButtonPro
           borderBottom: 2,
           borderColor: minimised ? 'transparent' : 'primary.main',
           borderRadius: 1,
-          py: 0.25,
+          py: 0.5,
           '& .MuiButton-startIcon': { mr: 0.5 },
         }}
       >

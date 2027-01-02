@@ -5,6 +5,7 @@ import { Text, XStack, YStack } from 'tamagui';
 import { AppImage } from '@/components/AppImage';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { describeAttachment, typeLabel, type AttachmentInfo } from '@/utils/attachment';
+import { radii } from '@duncit/auth-tokens';
 import { PRESS_STYLE } from '@duncit/buttons-native';
 
 /** Video/document card: type icon + file name + type badge + open/download.
@@ -21,7 +22,7 @@ function FileCard({ info }: Readonly<{ info: AttachmentInfo }>) {
       onPress={() => Linking.openURL(info.url)}
       alignItems="center"
       gap={8}
-      padding={10}
+      padding={8}
       maxWidth={240}
       borderRadius={14}
       backgroundColor="$soft"
@@ -62,7 +63,7 @@ export function AttachmentView({ urls, size = 180 }: Readonly<Props>) {
               testID={`support-attach-image-${url}`}
               accessibilityLabel={info.name}
               source={{ uri: url }}
-              style={{ width: size, height: size, borderRadius: 12 }}
+              style={{ width: size, height: size, borderRadius: radii.xs }}
               resizeMode="cover"
             />
           );

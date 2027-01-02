@@ -17,6 +17,7 @@ import {
   type RecoveryLookupValues,
 } from '@/forms/password-recovery/password-recovery.types';
 import { useTranslation } from '@/hooks/useTranslation';
+import { hitSlopFor } from '@/utils/hit-slop';
 
 interface ToggleProps {
   channel: PasswordRecoveryChannel;
@@ -44,6 +45,7 @@ function ChannelToggle({ channel, labels, onChannel }: Readonly<ToggleProps>) {
         const active = value === channel;
         return (
           <XStack
+            hitSlop={hitSlopFor(40)}
             key={value}
             testID={`recovery-channel-${value}`}
             role="tab"

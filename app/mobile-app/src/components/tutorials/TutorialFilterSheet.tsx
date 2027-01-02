@@ -51,7 +51,7 @@ function ChoiceRow<T extends string>({
               pressStyle={PRESS_STYLE.control}
               hitSlop={4}
               height={36}
-              paddingHorizontal={14}
+              paddingHorizontal={12}
               borderRadius={999}
               alignItems="center"
               backgroundColor={selected ? '$primary' : '$soft'}

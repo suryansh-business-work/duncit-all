@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, type ReactNode } from 'react';
 import { fireAndForget, type LevelFns } from '@duncit/logs';
+import PhoneLook from './PhoneLook';
 
 /** A Venue Smart place a tool can send the owner to; the host app maps each to its own route. */
 export type VenueSmartPlace =
@@ -35,7 +36,11 @@ export function SmartHost({ logger, onNavigate, children }: Readonly<SmartHostPr
     () => ({ logger, onNavigate: onNavigate ?? ((place: VenueSmartPlace) => logger.warn('venue-smart', 'navigate', { to: place.to })) }),
     [logger, onNavigate],
   );
-  return <HostContext.Provider value={value}>{children}</HostContext.Provider>;
+  return (
+    <HostContext.Provider value={value}>
+      <PhoneLook>{children}</PhoneLook>
+    </HostContext.Provider>
+  );
 }
 
 /** The mounting app's logger and navigation; a part rendered outside its tool is a programming error. */

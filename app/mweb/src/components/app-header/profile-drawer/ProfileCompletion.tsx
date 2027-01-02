@@ -15,7 +15,7 @@ export default function ProfileCompletion({ percent, onComplete }: Readonly<Prof
   const { t } = useTranslation();
   const label = t('mweb.sidebar.profileProgress', { vars: { pct: percent } });
   return (
-    <Stack data-testid="profile-completion" direction="row" spacing={1.5} sx={{ alignItems: 'center', pt: 1.75 }}>
+    <Stack data-testid="profile-completion" direction="row" spacing={1.5} sx={{ alignItems: 'center', pt: 1.5 }}>
       <Box sx={{ flex: 1, minWidth: 0 }}>
         <Typography id="sidebar-profile-progress" noWrap sx={{ fontSize: 13, fontWeight: 600, mb: 1 }}>
           {label}
@@ -34,7 +34,7 @@ export default function ProfileCompletion({ percent, onComplete }: Readonly<Prof
         variant="contained"
         size="small"
         aria-label={t('mweb.sidebar.completeYourProfile')}
-        sx={{ flexShrink: 0, height: 32, minHeight: 32, px: 1.75 }}
+        sx={{ flexShrink: 0, height: 32, minHeight: 32, px: 1.5 }}
       >
         {t('mweb.sidebar.complete')}
       </DuncitButton>

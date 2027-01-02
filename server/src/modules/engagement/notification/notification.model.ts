@@ -142,6 +142,16 @@ export interface IExpoPushToken extends Document {
    * came from the member app, the only one that registered.
    */
   app?: AppBuildApp | null;
+  /** The build draws a live countdown, and takes it down on a data-only push. */
+  countdown?: boolean;
+  /**
+   * The phone's own FCM or APNs token, which the server pushes to directly.
+   * `token` is the Expo token when the build got one (the fallback while our
+   * FCM/APNs credentials are not configured), else this same value.
+   */
+  device_token?: string | null;
+  /** An iPhone's push-to-start token: it can be given a Live Activity. */
+  live_start_token?: string | null;
   created_at: Date;
   updated_at: Date;
 }
@@ -152,6 +162,9 @@ const expoPushTokenSchema = new Schema<IExpoPushToken>(
     token: { type: String, required: true, unique: true },
     platform: { type: String, default: null },
     app: { type: String, enum: [...APP_BUILD_APPS, null], default: null },
+    countdown: { type: Boolean, default: false },
+    device_token: { type: String, default: null, index: true },
+    live_start_token: { type: String, default: null },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
 );

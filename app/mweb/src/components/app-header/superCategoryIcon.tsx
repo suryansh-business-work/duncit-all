@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Box } from '@mui/material';
 import type { SvgIconComponent } from '@mui/icons-material';
+import { radii } from '@duncit/auth-tokens';
 import { logs } from '@duncit/logs';
 import { isLineIcon } from '@duncit/utils';
 import TintedPicture from './TintedPicture';
@@ -90,7 +91,7 @@ export function renderSuperCategoryMark(icon: string | null | undefined, size = 
         component="img"
         src={next}
         alt=""
-        sx={{ width: size, height, objectFit: 'contain', borderRadius: '4px', flex: '0 0 auto' }}
+        sx={{ width: size, height, objectFit: 'contain', borderRadius: `${radii.xs}px`, flex: '0 0 auto' }}
       />
     );
   }

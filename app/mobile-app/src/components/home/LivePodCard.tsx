@@ -9,6 +9,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { formatTime } from '@/utils/date-format';
 import { podCardText } from '@/utils/pod-card-text';
 import { podImageUrl } from '@/utils/pod-format';
+import { radii } from '@duncit/auth-tokens';
 import { imageSourceUrl, isVideoUrl, podCoverHeight } from '@duncit/utils';
 import { WholePicture } from '@/components/WholePicture';
 
@@ -44,7 +45,7 @@ export function LivePodCard({ pod, width, onPress }: Readonly<Props>) {
         <YStack
           width={THUMB_BOX_WIDTH}
           height={podCoverHeight(THUMB_BOX_WIDTH)}
-          borderRadius={12}
+          borderRadius={radii.xs}
           overflow="hidden"
           alignItems="center"
           justifyContent="center"

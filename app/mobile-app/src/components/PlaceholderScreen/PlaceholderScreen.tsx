@@ -2,7 +2,9 @@ import type { ComponentProps } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack, YStack } from 'tamagui';
+import { spacing } from '@duncit/auth-tokens';
 
+import { PageRise } from '@/animations/PageRise';
 import { AppBackground } from '@/components/AppBackground';
 import { useGoBack } from '@/hooks/useGoBack';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -33,7 +35,7 @@ export function PlaceholderScreen({
     <YStack flex={1} testID="placeholder-screen">
       <AppBackground />
       <SafeAreaView edges={['top']} style={{ flex: 1 }}>
-        <XStack alignItems="center" gap={12} paddingHorizontal={16} paddingVertical={8}>
+        <XStack alignItems="center" gap={12} paddingHorizontal={spacing.screen} paddingVertical={8}>
           <XStack
             testID="placeholder-back"
             role="button"
@@ -68,27 +70,29 @@ export function PlaceholderScreen({
 
         {/* The header already names the screen, so the body is one icon and
             one line — the empty state of the calm design. */}
-        <YStack
-          flex={1}
-          alignItems="center"
-          justifyContent="center"
-          gap={16}
-          paddingHorizontal={32}
-        >
+        <PageRise>
           <YStack
-            width={96}
-            height={96}
-            borderRadius={48}
+            flex={1}
             alignItems="center"
             justifyContent="center"
-            backgroundColor="$surface"
+            gap={16}
+            paddingHorizontal={32}
           >
-            <MaterialIcons name={icon} size={44} color={accent} />
+            <YStack
+              width={96}
+              height={96}
+              borderRadius={48}
+              alignItems="center"
+              justifyContent="center"
+              backgroundColor="$surface"
+            >
+              <MaterialIcons name={icon} size={44} color={accent} />
+            </YStack>
+            <Text textAlign="center" fontSize={15} color="$muted">
+              {subtitle ?? 'This space is coming soon.'}
+            </Text>
           </YStack>
-          <Text textAlign="center" fontSize={15} color="$muted">
-            {subtitle ?? 'This space is coming soon.'}
-          </Text>
-        </YStack>
+        </PageRise>
       </SafeAreaView>
     </YStack>
   );

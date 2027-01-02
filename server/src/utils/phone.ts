@@ -45,6 +45,14 @@ export function isIndianMobile(number: string): boolean {
   return INDIA_MOBILE.test(`${INDIA_CALLING_CODE}${number}`);
 }
 
+/** `+91 9876543210` from the split extension/number pair, '' when unset. */
+export const phoneLine = (extension: unknown, number: unknown): string => {
+  const digits = String(number ?? '').trim();
+  if (!digits) return '';
+  const ext = String(extension ?? '').trim();
+  return ext ? `${ext} ${digits}` : digits;
+};
+
 /** Ten: the subscriber number everywhere this platform sells. Mirrors
  * `OTP_PHONE_MIN_DIGITS` in `@duncit/utils`, which the clients read. */
 const KEY_DIGITS = 10;

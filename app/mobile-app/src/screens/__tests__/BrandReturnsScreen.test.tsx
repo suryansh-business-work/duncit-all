@@ -270,6 +270,44 @@ describe('BrandReturnsScreen', () => {
     expect(await screen.findByTestId('brand-return-p1')).toBeTruthy();
   });
 
+  it('folds the pickup, refund and history, each saying where it stands, until pressed', async () => {
+    const noted = {
+      ...REQUESTED,
+      pickup: { ...base.pickup, awb: 'AWB-9' },
+      events: [{ status: 'REQUESTED', note: 'Box opened', by: 'Asha', at: base.created_at }],
+    };
+    serve([], [noted]);
+    renderWithProviders(<BrandReturnsScreen />);
+    fireEvent.press(await screen.findByTestId('brand-return-r1'));
+    expect(screen.queryByText(/AWB-9/)).toBeNull();
+    expect(screen.queryByText('Box opened — Asha')).toBeNull();
+    fireEvent.press(screen.getByTestId('brand-return-pickup-section'));
+    expect(screen.getByText(/AWB-9/)).toBeTruthy();
+    fireEvent.press(screen.getByTestId('brand-return-history-section'));
+    expect(screen.getByText('Box opened — Asha')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('brand-return-pickup-section'));
+    expect(screen.queryByText(/AWB-9/)).toBeNull();
+  });
+
+  it('pins no footer under a closed return, and folds a history with nothing in it', async () => {
+    const closed = {
+      ...base,
+      id: 'r7',
+      status: 'REFUNDED',
+      events: [],
+      refund: { status: 'NONE', amount: 0, coins: 5, error: '' },
+    };
+    serve([], [closed]);
+    renderWithProviders(<BrandReturnsScreen />);
+    fireEvent.press(await screen.findByTestId('brand-return-r7'));
+    expect(screen.queryByTestId('return-sheet-footer')).toBeNull();
+    fireEvent.press(screen.getByTestId('brand-return-refund-section'));
+    expect(screen.getByText(/Duncit coins returned: 5/)).toBeTruthy();
+    expect(screen.getByTestId('brand-return-history-section').props['aria-label']).toBe(
+      'History, ',
+    );
+  });
+
   it('reads an unfamiliar return plainly, and closes its sheet after backing out of a decision', async () => {
     const odd = {
       ...base,

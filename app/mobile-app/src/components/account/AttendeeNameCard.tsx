@@ -95,7 +95,7 @@ export function AttendeeNameCard() {
               tabIndex={0}
               onPress={() => fireAndForget(choose(choice))}
               alignItems="center"
-              gap={10}
+              gap={8}
               minHeight={TOUCH_TARGET}
               paddingVertical={8}
               pressStyle={PRESS_STYLE.row}

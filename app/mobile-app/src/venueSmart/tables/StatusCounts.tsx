@@ -15,10 +15,10 @@ export function StatusCounts({ tables }: Readonly<{ tables: readonly FloorTable[
       aria-label={t('venueSmartFloor.tables.counts')}
       flexWrap="wrap"
       columnGap={16}
-      rowGap={6}
+      rowGap={8}
     >
       {venueTableStatusCounts(tables).map(({ status, count }) => (
-        <XStack key={status} testID={`tables-count-${status}`} alignItems="center" gap={6}>
+        <XStack key={status} testID={`tables-count-${status}`} alignItems="center" gap={8}>
           <YStack width={10} height={10} borderRadius={999} backgroundColor={STATUS_TONE[status]} />
           <Text fontSize={14} fontWeight="600" color="$color">
             {t('venueSmartFloor.tables.count', {

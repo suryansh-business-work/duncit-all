@@ -1,6 +1,7 @@
 import { useWatch } from 'react-hook-form';
 import { XStack, YStack } from 'tamagui';
 
+import { radii } from '@duncit/auth-tokens';
 import { AppImage } from '@/components/AppImage';
 import { DuncitButton } from '@/components/DuncitButton';
 import { FieldLabel } from '@/components/Field';
@@ -37,14 +38,14 @@ export function VariantImages({ form, index }: Readonly<{ form: ListingFormApi; 
     <YStack gap={8}>
       <FieldLabel label={t('partners.listProductsPage.variantImages')} required testID={testID} />
       {images.length > 0 ? (
-        <XStack gap={10} flexWrap="wrap">
+        <XStack gap={8} flexWrap="wrap">
           {images.map((url, position) => (
             <YStack key={url} gap={4} alignItems="center">
               <AppImage
                 testID={`${testID}-${position}`}
                 source={{ uri: url }}
                 accessibilityLabel={t('partners.listProductsPage.variant')}
-                style={{ width: THUMB, height: THUMB, borderRadius: 12 }}
+                style={{ width: THUMB, height: THUMB, borderRadius: radii.xs }}
               />
               <DuncitButton
                 label={remove}

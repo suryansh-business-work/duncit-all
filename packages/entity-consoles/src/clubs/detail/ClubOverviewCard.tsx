@@ -18,11 +18,11 @@ function Stat({ icon, label, value }: Readonly<{ icon: React.ReactNode; label: s
   return (
     <Stack
       spacing={0.25}
-      sx={{ flex: 1, minWidth: 120, p: 1.25, borderRadius: 2, bgcolor: 'action.hover' }}
+      sx={{ flex: 1, minWidth: 120, p: 1, borderRadius: 2, bgcolor: 'action.hover' }}
     >
       <Stack
         direction="row"
-        spacing={0.75}
+        spacing={1}
         sx={{
           alignItems: "center",
           color: "text.secondary"
@@ -92,7 +92,7 @@ export default function ClubOverviewCard({ club, podCount }: Readonly<Props>) {
         {club.locality && (
           <Stack
             direction="row"
-            spacing={0.75}
+            spacing={1}
             sx={{
               alignItems: "center",
               color: "text.secondary",

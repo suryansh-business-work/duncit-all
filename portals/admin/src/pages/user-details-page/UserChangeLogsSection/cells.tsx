@@ -14,7 +14,7 @@ import {
 
 /** The field, with the document path it maps to underneath. */
 export const renderField = (row: UserChangeLogRow) => (
-  <Stack spacing={0.25} component="span" sx={{ lineHeight: 1.2 }}>
+  <Stack spacing={0.5} component="span" sx={{ lineHeight: 1.2 }}>
     <Typography variant="caption" component="span" sx={{
       fontWeight: 700
     }}>
@@ -69,7 +69,7 @@ export const renderSource = (row: UserChangeLogRow) => (
 
 /** Who did it: the name they are stored under, over the account id. */
 export const renderActorName = (row: UserChangeLogRow) => (
-  <Stack spacing={0.25} component="span" sx={{ lineHeight: 1.2 }}>
+  <Stack spacing={0.5} component="span" sx={{ lineHeight: 1.2 }}>
     <Typography variant="caption" component="span">
       {row.actor_name || '—'}
     </Typography>

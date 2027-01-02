@@ -1,3 +1,4 @@
+import type { ComponentType } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router';
 import { useQuery } from '@apollo/client/react';
 import { Alert, Box, CircularProgress, Stack, Typography } from '@mui/material';
@@ -7,7 +8,9 @@ import { DuncitButton } from '@duncit/buttons';
 import ProductDetailView from './ProductDetailView';
 import ProductAnalyticsPanel from './ProductAnalyticsPanel';
 import ProductReviewsPanel from './ProductReviewsPanel';
+import ProductInsightRows from './ProductInsightRows';
 import { MY_PRODUCT_LISTINGS } from './queries';
+import type { ProductDetailFrameProps } from './listings.types';
 import {
   PRODUCT_ACCESS_MESSAGE_KEY,
   PRODUCT_LISTING_ACCESS,
@@ -16,7 +19,12 @@ import {
 import { useTranslation } from '@duncit/app-settings';
 import { primaryHeroBackground } from '@duncit/ui';
 
-export default function ProductDetailPage() {
+export default function ProductDetailPage({
+  Frame,
+}: Readonly<{
+  /** An app's own header and Edit action (the member apps' phone layout). */
+  Frame?: ComponentType<ProductDetailFrameProps>;
+}>) {
   const { t } = useTranslation();
   const { brandId = '', productId = '' } = useParams<{ brandId: string; productId: string }>();
   const navigate = useNavigate();
@@ -49,8 +57,34 @@ export default function ProductDetailPage() {
   const notFound = !product && !loading;
   const editProduct = () => navigate(`${productsHome}/${productId}`, { state: { product } });
 
+  const body = (
+    <>
+      {accessError && <Alert severity="error">{accessError.message}</Alert>}
+      {error && <Alert severity="error">{error.message}</Alert>}
+      {!canManageProducts && <Alert severity="warning">{t(PRODUCT_ACCESS_MESSAGE_KEY)}</Alert>}
+      {canManageProducts && notFound && <Alert severity="warning" data-testid="product-detail-not-found">{t('partners.listProductsPage.productListingWasNotFound')}</Alert>}
+      {canManageProducts && product && (
+        <>
+          <ProductDetailView product={product} />
+          {Frame ? (
+            <ProductInsightRows productId={product.id} />
+          ) : (
+            <>
+              <ProductAnalyticsPanel productId={product.id} />
+              <ProductReviewsPanel productId={product.id} />
+            </>
+          )}
+        </>
+      )}
+    </>
+  );
+
+  if (Frame) {
+    return <Frame onEdit={canManageProducts && product ? editProduct : undefined}>{body}</Frame>;
+  }
+
   return (
-    <Stack spacing={2.25} sx={{ width: '100%' }}>
+    <Stack spacing={2} sx={{ width: '100%' }}>
       <Box
         sx={{
           p: 2.5,
@@ -60,14 +94,14 @@ export default function ProductDetailPage() {
         }}
       >
         <Stack
-          direction="row"
-          spacing={1.25}
+          direction={{ xs: 'column', sm: 'row' }}
+          spacing={1}
           sx={{
-            alignItems: "center",
+            alignItems: { xs: 'flex-start', sm: 'center' },
             justifyContent: "space-between"
           }}>
-          <Stack direction="row" spacing={1.25} sx={{
-            alignItems: "center"
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{
+            alignItems: { xs: 'flex-start', sm: 'center' }
           }}>
             <DuncitButton
               onClick={() => navigate(productsHome)}
@@ -102,17 +136,7 @@ export default function ProductDetailPage() {
           )}
         </Stack>
       </Box>
-      {accessError && <Alert severity="error">{accessError.message}</Alert>}
-      {error && <Alert severity="error">{error.message}</Alert>}
-      {!canManageProducts && <Alert severity="warning">{t(PRODUCT_ACCESS_MESSAGE_KEY)}</Alert>}
-      {canManageProducts && notFound && <Alert severity="warning" data-testid="product-detail-not-found">{t('partners.listProductsPage.productListingWasNotFound')}</Alert>}
-      {canManageProducts && product && (
-        <>
-          <ProductDetailView product={product} />
-          <ProductAnalyticsPanel productId={product.id} />
-          <ProductReviewsPanel productId={product.id} />
-        </>
-      )}
+      {body}
     </Stack>
   );
 }

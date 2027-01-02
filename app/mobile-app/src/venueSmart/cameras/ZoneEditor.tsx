@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { MaterialIcons } from '@expo/vector-icons';
 import { Text, YStack } from 'tamagui';
 import {
   editableTableZones,
@@ -10,8 +11,10 @@ import {
 } from '@duncit/utils';
 
 import { DuncitButton } from '@/components/DuncitButton';
+import { PinnedActions } from '@/components/PinnedActions';
 import { StatementChoice } from '@/components/wallet/StatementDialog/StatementChoice';
 import { graphqlRequest } from '@/services/graphql.client';
+import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 
 import { ActionError } from '../devices/LoadStates';
@@ -46,6 +49,7 @@ export function ZoneEditor({
   onDone: () => void;
 }>) {
   const { t } = useTranslation();
+  const { danger } = useThemeColors();
   const [zones, setZones] = useState<Zone[]>(() => savedZones(camera));
   const [selected, setSelected] = useState(first.id);
   const [draft, setDraft] = useState<Point[] | null>(null);
@@ -129,16 +133,18 @@ export function ZoneEditor({
           {t('venueSmartCameras.cameras.zones.tooSmall')}
         </Text>
       ) : null}
-      <ActionError message={action.error} testID="venue-smart-zones-error" />
-      <DuncitButton
-        testID="venue-smart-zones-save"
-        label={t('venueSmartCameras.common.save')}
-        size="lg"
-        fullWidth
-        disabled={waitsWrong}
-        loading={action.busy}
-        onPress={() => void save()}
-      />
+      <PinnedActions>
+        <ActionError message={action.error} testID="venue-smart-zones-error" />
+        <DuncitButton
+          testID="venue-smart-zones-save"
+          label={t('venueSmartCameras.common.save')}
+          size="lg"
+          fullWidth
+          disabled={waitsWrong}
+          loading={action.busy}
+          onPress={() => void save()}
+        />
+      </PinnedActions>
       {current ? (
         <>
           <DuncitButton
@@ -146,6 +152,7 @@ export function ZoneEditor({
             label={t('venueSmartCameras.cameras.zones.remove', { vars: { table: table.label } })}
             variant="ghost"
             tone="danger"
+            icon={<MaterialIcons name="delete-outline" size={18} color={danger} />}
             fullWidth
             onPress={removeBox}
           />

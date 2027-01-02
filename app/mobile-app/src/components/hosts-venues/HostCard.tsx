@@ -5,7 +5,6 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Spinner, Text, XStack, YStack } from 'tamagui';
 import { FOLLOW_LABEL_KEY, type FollowStatus } from '@duncit/utils';
 
-import { SurfaceCard } from '@/components/SurfaceCard';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { PublicHost } from '@/hooks/useHostsVenues';
@@ -20,10 +19,12 @@ export interface HostCardProps {
   pending: boolean;
   onOpen: () => void;
   onToggleFollow: () => void;
+  /** Draws the hairline above every row but the first. */
+  divided?: boolean;
 }
 
-/** Host row in the discovery list — avatar, name, address, tags + follow button,
- * on a surface card. RN twin of mWeb's HostList card. */
+/** Host row in the discovery list — avatar, name, address, tags + follow button.
+ * The screen stacks the rows on one surface card. RN twin of mWeb's HostList. */
 export function HostCard({
   host,
   isMe,
@@ -31,25 +32,28 @@ export function HostCard({
   pending,
   onOpen,
   onToggleFollow,
+  divided = false,
 }: Readonly<HostCardProps>) {
   const { accent } = useThemeColors();
   const tags = (host.tags ?? []).slice(0, 3);
 
   return (
-    <SurfaceCard
+    <XStack
       testID={`host-card-${host.user_id}`}
       role="button"
       aria-label={host.full_name}
       onPress={onOpen}
-      flexDirection="row"
       gap={12}
       alignItems="center"
+      paddingVertical={12}
+      borderTopWidth={divided ? 1 : 0}
+      borderColor="$borderColor"
       pressStyle={PRESS_STYLE.surface}
     >
       <YStack
-        width={56}
-        height={56}
-        borderRadius={28}
+        width={48}
+        height={48}
+        borderRadius={24}
         overflow="hidden"
         backgroundColor="$soft"
         alignItems="center"
@@ -80,7 +84,7 @@ export function HostCard({
               <XStack
                 key={tag}
                 height={24}
-                paddingHorizontal={10}
+                paddingHorizontal={8}
                 borderRadius={999}
                 alignItems="center"
                 backgroundColor="$soft"
@@ -101,7 +105,7 @@ export function HostCard({
           onToggleFollow={onToggleFollow}
         />
       )}
-    </SurfaceCard>
+    </XStack>
   );
 }
 

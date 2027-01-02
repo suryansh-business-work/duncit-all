@@ -27,7 +27,7 @@ export default function AgreedTermsLine({ agreed, symbol }: Readonly<Props>) {
   ].filter((note): note is string => typeof note === 'string');
 
   return (
-    <Box data-testid="release-agreed-terms" sx={{ mb: 0.75 }}>
+    <Box data-testid="release-agreed-terms" sx={{ mb: 1 }}>
       <Stack direction="row" spacing={2} sx={{ justifyContent: 'space-between' }}>
         <Typography variant="body2">{t('availability.offers.agreedTerms')}</Typography>
         <Typography variant="body2" sx={{ textAlign: 'end' }}>

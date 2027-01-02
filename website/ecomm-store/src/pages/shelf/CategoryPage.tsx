@@ -9,8 +9,8 @@ import { paths } from '../../lib/paths';
 import { firstFilled } from '../../lib/text';
 import { usePageSeo } from '../../lib/usePageSeo';
 import { useStoreT } from '../../i18n';
-import { STORE_TOKENS as T } from '../../theme/tokens';
 import { NotFoundContent } from '../info/NotFoundPage';
+import { AISLE_ROW_SX, aisleChipSx } from './chipSx';
 import { ShelfHeading } from './ShelfHeading';
 import { ShelfView } from './ShelfView';
 
@@ -29,13 +29,13 @@ export function CategoryPage() {
     <ShelfView
       scope={scope}
       header={
-        <ShelfHeading title={category.name} description={category.description} banner={category.banner_url} crumbs={crumbs}>
+        <ShelfHeading title={category.name} description={category.description} crumbs={crumbs}>
           {category.children.length > 0 ? (
-            <Stack component="ul" direction="row" spacing={1} aria-label={t('ecommStore.shelf.subcategories')} sx={{ listStyle: 'none', p: 0, m: 0, overflowX: 'auto', pb: 0.5 }}>
+            <Stack component="ul" direction="row" useFlexGap aria-label={t('ecommStore.shelf.subcategories')} sx={AISLE_ROW_SX}>
               {category.children.map((child) => (
-                <Stack component="li" key={child.id}>
-                  <Chip label={child.name} component={RouterLink} to={paths.category(child.slug)} clickable sx={{ bgcolor: T.surface, border: 1, borderColor: T.inputBorder, minHeight: 44 }} />
-                </Stack>
+                <li key={child.id}>
+                  <Chip label={child.name} component={RouterLink} to={paths.category(child.slug)} clickable sx={aisleChipSx(false)} />
+                </li>
               ))}
             </Stack>
           ) : null}

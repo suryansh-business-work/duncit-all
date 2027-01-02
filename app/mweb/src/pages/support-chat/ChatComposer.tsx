@@ -61,7 +61,7 @@ export default function ChatComposer({ disabled, onSend, onTyping }: Readonly<Pr
   };
 
   return (
-    <Stack data-testid="support-chat-composer" spacing={0.75}>
+    <Stack data-testid="support-chat-composer" spacing={1}>
       {error && (
         <Chip
           data-testid="support-chat-attach-error"

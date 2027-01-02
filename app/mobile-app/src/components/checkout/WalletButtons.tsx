@@ -28,7 +28,7 @@ function WalletButton({ testID, icon, label, onPress }: Readonly<WalletButtonPro
       onPress={onPress}
       flex={1}
       minHeight={44}
-      gap={6}
+      gap={8}
       alignItems="center"
       justifyContent="center"
       borderRadius={999}
@@ -69,7 +69,7 @@ export function WalletButtons({ podId }: Readonly<{ podId: string | undefined }>
   };
 
   return (
-    <YStack testID="success-pod-wallets" gap={6}>
+    <YStack testID="success-pod-wallets" gap={8}>
       <XStack gap={8}>
         {appleUrl ? (
           <WalletButton

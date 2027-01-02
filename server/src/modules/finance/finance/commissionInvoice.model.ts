@@ -21,10 +21,12 @@ export interface ICommissionInvoice {
   gst_pct: number;
   /** GST state code of the recipient; the supplier's own when it is not known. */
   place_of_supply: string;
-  /** The commission recorded on the release: what Duncit kept, GST inside it. */
+  /** The commission and its GST: the recorded commission when the GST is inside it, more when charged on top. */
   total_amount: number;
   taxable_amount: number;
   gst_amount: number;
+  /** GST taken from the payout on top of the commission; 0 when it was inside the commission. */
+  gst_on_top_amount: number;
 }
 
 const text = { type: String, default: '' };
@@ -44,6 +46,7 @@ export const commissionInvoiceSchema = new Schema<ICommissionInvoice>(
     total_amount: money,
     taxable_amount: money,
     gst_amount: money,
+    gst_on_top_amount: { type: Number, default: 0, min: 0 },
   },
   { _id: false }
 );

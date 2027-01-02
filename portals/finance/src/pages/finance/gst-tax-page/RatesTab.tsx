@@ -11,6 +11,7 @@ export default function RatesTab({ setup }: Readonly<{ setup: GstSetupRow }>) {
       types: setup.types.map(({ type, enabled, rate }) => ({ type, enabled, rate: String(rate) })),
       valid_slabs: setup.valid_slabs.join(', '),
       commission_sac: setup.commission_sac,
+      commission_gst_on_top: setup.commission_gst_on_top,
     }),
     [setup]
   );
@@ -20,6 +21,7 @@ export default function RatesTab({ setup }: Readonly<{ setup: GstSetupRow }>) {
       types: output.types.map((row) => ({ ...row, type: row.type as GstPaymentType })),
       valid_slabs: output.valid_slabs,
       commission_sac: output.commission_sac,
+      commission_gst_on_top: output.commission_gst_on_top,
     });
   return <GstRatesForm values={values} notApplied={notApplied} busy={busy} errorMessage={errorMessage} onSubmit={save} />;
 }

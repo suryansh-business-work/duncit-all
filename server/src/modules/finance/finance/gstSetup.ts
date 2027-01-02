@@ -60,6 +60,8 @@ export interface GstSetupInput {
   specified_premises?: IGstSpecifiedPremises | null;
   /** The SAC on Duncit's commission invoices; empty to clear it. */
   commission_sac?: string | null;
+  /** Take the commission's GST from the seller's payout as well, instead of reading it inside the commission. */
+  commission_gst_on_top?: boolean | null;
 }
 
 const bad = (message: string, field: string): never => {
@@ -200,6 +202,7 @@ export function gstSetupPublic(doc: IFinanceSettings) {
     valid_slabs: setup.valid_slabs,
     specified_premises: specifiedPremisesOf(doc),
     commission_sac: doc.gst_setup?.commission_sac || '',
+    commission_gst_on_top: setup.commission_gst_on_top === true,
     shop_needs_tax_ids: doc.pod_shop_needs_tax_ids === true,
     shop_open: isPodShopOpen(doc),
     updated_at: doc.updated_at.toISOString(),
@@ -223,6 +226,7 @@ export async function updateGstSetup(input: GstSetupInput, actorId: string | nul
   if (typeof input.shop_needs_tax_ids === 'boolean') set.pod_shop_needs_tax_ids = input.shop_needs_tax_ids;
   if (input.specified_premises) set['gst_setup.specified_premises'] = specifiedPremisesSet(input.specified_premises);
   if (typeof input.commission_sac === 'string') set['gst_setup.commission_sac'] = commissionSacOf(input.commission_sac);
+  if (typeof input.commission_gst_on_top === 'boolean') set['gst_setup.commission_gst_on_top'] = input.commission_gst_on_top;
   await FinanceSettingsModel.updateOne({ singleton_key: 'finance' }, { $set: set });
   const after = await getGstSetup();
   const { updated_at: _before, ...was } = before;

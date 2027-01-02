@@ -182,6 +182,26 @@ describe('GST & tax setup', () => {
     expect((await update({ commission_sac: '' })).commission_sac).toBe('');
   });
 
+  it('keeps commission GST inside until Finance charges it on top, and audits the change', async () => {
+    const info = jest.spyOn(logs.server, 'info');
+    expect((await read()).commission_gst_on_top).toBe(false);
+
+    expect((await update({ commission_gst_on_top: true })).commission_gst_on_top).toBe(true);
+    expect((await update({ legal_name: 'Duncit' })).commission_gst_on_top).toBe(true);
+    expect((await update({ commission_gst_on_top: null })).commission_gst_on_top).toBe(true);
+    expect((await update({ commission_gst_on_top: false })).commission_gst_on_top).toBe(false);
+
+    expect(info).toHaveBeenCalledWith(
+      'finance-settings',
+      'gstSetup',
+      expect.objectContaining({
+        before: expect.objectContaining({ commission_gst_on_top: false }),
+        after: expect.objectContaining({ commission_gst_on_top: true }),
+      })
+    );
+    info.mockRestore();
+  });
+
   it('leaves the rest of the finance settings alone', async () => {
     const before = await getFinanceSettings();
     await update({ legal_name: 'Duncit' });

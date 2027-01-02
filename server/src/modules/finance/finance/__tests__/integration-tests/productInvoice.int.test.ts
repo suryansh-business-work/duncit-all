@@ -198,4 +198,51 @@ describe('sendProductInvoicesForPod (brand → product → default commission ch
       )
     ).resolves.toBeUndefined();
   });
+
+  it.each([
+    ['takes GST on top of the commission off the estimated payout', true, 7.2, 152.8],
+    ['leaves the payout alone when the GST is inside the commission', false, 0, 160],
+  ])('%s', async (_case, onTop, commissionGst, payable) => {
+    const seller = await seedSeller(`seller${++seq}@x.com`);
+    const brand = await EcommBrandModel.create({
+      owner_user_id: seller._id,
+      brand_name: 'Taxed Brand',
+      product_commission_pct: 20,
+    });
+    const product = await seedProduct({
+      brand_id: brand._id,
+      listing_submitted_by_id: String(seller._id),
+      listing_submitted_by_name: 'Seller',
+    });
+    const podId = new Types.ObjectId();
+    await seedSale(podId, [{ product_id: product._id as Types.ObjectId, name: 'A', qty: 2, unit_cost: 100 }]);
+
+    await sendProductInvoicesForPod(
+      {
+        _id: podId,
+        pod_title: 'Taxed Pod',
+        product_requests: [{ product_id: product._id, product_name: 'A', quantity: 2, unit_cost: 100 }],
+      },
+      {
+        ...financeSettings,
+        gst_registered: true,
+        business_gstin: '27AAAAA0000A1Z5',
+        gst_setup: {
+          types: { platform_commission: { enabled: true, rate: 18 } },
+          commission_sac: '998599',
+          commission_gst_on_top: onTop,
+        },
+      }
+    );
+
+    expect(mockPdf.mock.calls[0][0]).toMatchObject({
+      commission_total: 40,
+      commission_gst: commissionGst,
+      net_total: payable,
+    });
+    expect(mockSend.mock.calls[0][0].vars).toMatchObject({
+      gst_amount: `₹${commissionGst.toFixed(2)}`,
+      payout_amount: `₹${payable.toFixed(2)}`,
+    });
+  });
 });

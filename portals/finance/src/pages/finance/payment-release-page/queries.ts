@@ -75,6 +75,7 @@ const RELEASE_ROW_FIELDS = gql`
     reviewed_at
     shortfall_funding_note
     commission_invoice_no
+    commission_gst_deducted
     breakdown {
       version
       collected_total
@@ -284,6 +285,8 @@ export interface PaymentReleaseRow {
   shortfall_funding_note: string;
   /** Set on a seller payout that has Duncit's commission tax invoice. */
   commission_invoice_no: string | null;
+  /** GST on Duncit's commission charged on top of it, taken from this payout; 0 when the commission held it. */
+  commission_gst_deducted: number;
   breakdown?: ReleaseBreakdown | null;
 }
 /** The pod's coin movement and Smart Incentive discounts, for the release

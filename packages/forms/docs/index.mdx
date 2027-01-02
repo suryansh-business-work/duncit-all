@@ -1045,7 +1045,8 @@ It also refuses more units than `max`, an empty reason, and comments over `RETUR
   GSTIN or TAN that is typed must match `GSTIN` / `TAN` and is upper-cased.
 - `makeGstRatesSchema(t)` — one switch and rate per payment type (0 to `GST_SETUP_RATE_MAX`; the
   restaurant rate is a whole number up to `GST_SETUP_RESTAURANT_MAX`) and the slab list, typed as
-  `0, 5, 18`. An empty rate box is refused, never read as 0.
+  `0, 5, 18`. An empty rate box is refused, never read as 0. It also takes the commission SAC and
+  `commission_gst_on_top` (GST on Duncit's commission charged on top of it instead of inside it).
 - `makeGstCategoriesSchema(t)` — event-category rows (optional `SAC_CODE`) and shop rows (`HSN_CODE`),
   each category or HSN once. The server checks every rule again.
 - `makeSpecifiedPremisesSchema(t)` — the room-rate threshold (above 0) and the food GST at specified

@@ -1,3 +1,4 @@
+import { Types } from 'mongoose';
 import { commissionOverride } from '@modules/finance/finance/commissionOverride';
 import { InventoryProductModel } from '@modules/venues/inventory/inventory.model';
 import { EcommBrandModel } from '@modules/venues/ecommBrand/ecommBrand.model';
@@ -8,9 +9,10 @@ import { sendEmail } from '@services/email/email.service';
 import { whatsappService } from '@modules/platform/whatsapp/whatsapp.service';
 import { generateProductInvoicePdf, type ProductInvoiceLine } from '@services/payout/product-invoice.pdf';
 import { nextInvoiceNumber } from './finance.model';
+import { commissionChargeOf } from './commissionInvoice.service';
 import { logs } from '@observability/log';
 import { appDate } from '@utils/app-time';
-import { round2 } from '@utils/money';
+import { round2, toPaise } from '@utils/money';
 
 const clampPct = (n: number) => Math.min(100, Math.max(0, Number(n) || 0));
 
@@ -121,6 +123,20 @@ async function sendSellerInvoice(sellerId: string, bucket: SellerBucket, pod: an
   if (!email) return;
   const name = [seller?.profile?.first_name, seller?.profile?.last_name].filter(Boolean).join(' ').trim() || bucket.name;
   const { gross_total, commission_total, net_total } = sellerTotals(bucket);
+  // GST charged on top of the commission comes out of this payout too, when it is approved.
+  const charge = await commissionChargeOf(
+    {
+      pod_id: pod._id,
+      host_user_id: new Types.ObjectId(sellerId),
+      beneficiary_name: name,
+      amount_requested: net_total,
+      sale_gross_amount: gross_total,
+      sale_commission_amount: commission_total,
+    },
+    fs
+  );
+  const commission_gst = (charge?.onTop ?? 0) / 100;
+  const payable = (toPaise(net_total) - toPaise(commission_gst)) / 100;
   const invoice_no = await nextInvoiceNumber();
   // One instant for both the PDF and the WhatsApp, so the seller cannot read
   // two different invoice dates for the same payout.
@@ -139,7 +155,8 @@ async function sendSellerInvoice(sellerId: string, bucket: SellerBucket, pod: an
     items: bucket.lines,
     gross_total,
     commission_total,
-    net_total,
+    commission_gst,
+    net_total: payable,
     invoice_logo_url: fs.invoice_logo_url,
     invoice_terms: tmpl.terms,
     invoice_footer_note: tmpl.footer,
@@ -154,11 +171,11 @@ async function sendSellerInvoice(sellerId: string, bucket: SellerBucket, pod: an
       pod_title: pod.pod_title,
       statement_type: 'product invoice',
       venue_bill: `${cur}${gross_total.toFixed(2)}`,
-      gst_amount: `${cur}0.00`,
+      gst_amount: `${cur}${commission_gst.toFixed(2)}`,
       duncit_label: 'Duncit Commission',
       duncit_amount: `${cur}${commission_total.toFixed(2)}`,
       payout_label: 'Your Payout',
-      payout_amount: `${cur}${net_total.toFixed(2)}`,
+      payout_amount: `${cur}${payable.toFixed(2)}`,
       approval_type: 'FULL',
       reason: tmpl.note ?? '',
     },
@@ -181,7 +198,7 @@ async function sendSellerInvoice(sellerId: string, bucket: SellerBucket, pod: an
       invoice_no,
       appDate(invoice_date),
       // The money template prints the rupee sign itself.
-      net_total.toFixed(2),
+      payable.toFixed(2),
     ],
   });
 }

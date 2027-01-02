@@ -103,6 +103,8 @@ export const walletTypeDefs = /* GraphQL */ `
     TDS
     "GST tax collected at source from a registered supplier."
     TCS
+    "GST on Duncit's commission, charged on top of it."
+    COMMISSION_GST
   }
 
   type WalletDeduction {

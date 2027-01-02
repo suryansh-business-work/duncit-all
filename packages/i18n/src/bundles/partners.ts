@@ -400,6 +400,8 @@ export const PARTNERS_BUNDLE: NestedCatalogue = {
       commissionValue: 'Duncit commission: {percent}%',
       commissionHint:
         'Higher commission improves marketplace viability, but approval still depends on product quality, pricing, and fulfillment clarity.',
+      commissionGstIncluded: 'GST of {pct}% is included in Duncit’s commission. Nothing extra is taken from your payout.',
+      commissionGstOnTop: 'GST of {pct}% is charged on top of Duncit’s commission and is also taken from your payout.',
       noPickupAddress: 'This brand has no pickup addresses yet. Add one before listing the product.',
       noApprovedPickup:
         "None of this brand's pickup addresses is approved yet. A product can be listed once the Duncit team approves one.",

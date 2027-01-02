@@ -265,6 +265,7 @@ const gstSetupSchema = new Schema<IGstSetup>(
     shop_rates: { type: [gstCategorySchema], default: () => GST_DEFAULT_SHOP_RATES.map((row) => ({ ...row })) },
     valid_slabs: { type: [Number], default: () => [...GST_DEFAULT_SLABS] },
     commission_sac: { type: String, default: '', trim: true, maxlength: 8 },
+    commission_gst_on_top: { type: Boolean, default: false },
     specified_premises: {
       type: new Schema(
         {

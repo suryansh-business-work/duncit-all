@@ -256,3 +256,13 @@ export const SubmitAdRequestDocument = gql(`
     }
   }
 `);
+
+export const MobileCommissionGstTermsDocument = gql(`
+  query MobileCommissionGstTerms {
+    commissionGstTerms {
+      charged
+      on_top
+      rate_pct
+    }
+  }
+`);

@@ -29,6 +29,7 @@ import OptionsEditor from './OptionsEditor';
 import VariantTabs from './VariantTabs';
 import ListProductsPreview from './ListProductsPreview';
 import PackagingSection from './PackagingSection';
+import CommissionGstNote from './CommissionGstNote';
 import { useTranslation } from '@duncit/app-settings';
 
 interface StepProps {
@@ -107,6 +108,7 @@ function CommissionField({ control }: Readonly<{ control: Control<ProductListing
           <Alert severity="info">
             {t('partners.listProductsPage.commissionHint')}
           </Alert>
+          <CommissionGstNote />
         </Box>
       )}
     />

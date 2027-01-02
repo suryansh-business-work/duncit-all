@@ -116,6 +116,7 @@ export function toPub(doc: IPaymentRelease) {
       ? { tds_amount: doc.tax.tds_amount, tcs_amount: doc.tax.tcs_amount, total_amount: doc.tax.total_amount }
       : null,
     commission_invoice_no: doc.commission_invoice?.invoice_no ?? null,
+    commission_gst_deducted: doc.commission_invoice?.gst_on_top_amount ?? 0,
     created_at: doc.created_at.toISOString(),
     updated_at: doc.updated_at.toISOString(),
   };
@@ -810,7 +811,10 @@ async function assertPayoutNotHeld(id: unknown, approvedAmount: number, session:
   if (keptCommission !== undefined) {
     const recorded = { $set: { sale_commission_amount: keptCommission } };
     await PaymentReleaseModel.updateOne({ _id: id, status: 'PENDING' }, recorded, { session });
+    pending.sale_commission_amount = keptCommission;
   }
+  const { assertCommissionGstCovered } = await import('./commissionInvoice.service');
+  await assertCommissionGstCovered(pending, approvedAmount);
 }
 
 /**
@@ -828,10 +832,11 @@ async function decideRelease(id: unknown, decision: AnyKeys<IPaymentRelease>): P
       { new: true, runValidators: true, session }
     );
     if (decided?.status !== 'APPROVED') return { doc: decided, completedPod: false };
-    // A seller's commission invoice is numbered in the approval's own transaction, once.
+    // A seller's commission invoice is numbered in the approval's own transaction, once, and
+    // before the wallet: GST charged on top of the commission comes off the credit.
     // Dynamic like the hold above: it loads the order, inventory and brand models.
     const { issueCommissionInvoice } = await import('./commissionInvoice.service');
-    const paid = await issueCommissionInvoice(await creditBeneficiary(decided, session), session);
+    const paid = await creditBeneficiary(await issueCommissionInvoice(decided, session), session);
     // Rental money is raised by the rentals sweep, not by a completion, so
     // approving it must never stamp the pod complete.
     const completes = decided.kind !== 'VENUE_RENTAL';

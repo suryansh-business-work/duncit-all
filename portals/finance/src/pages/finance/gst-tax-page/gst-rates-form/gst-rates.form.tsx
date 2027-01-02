@@ -1,8 +1,8 @@
 import { useEffect, useMemo } from 'react';
-import { useForm, type Resolver } from 'react-hook-form';
+import { useForm, useWatch, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Stack, Typography } from '@mui/material';
-import { RhfTextField } from '@duncit/forms';
+import { Alert, Stack, Typography } from '@mui/material';
+import { RhfSwitch, RhfTextField } from '@duncit/forms';
 import { makeGstRatesSchema } from '@duncit/forms/schemas';
 import { useTranslation } from '@duncit/app-settings';
 import WithInfo from '../../../../components/WithInfo';
@@ -25,6 +25,7 @@ export default function GstRatesForm({ values, notApplied, busy, errorMessage, o
   }, [values, reset]);
 
   const slabs = t('finance.gstSetup.rates.slabs');
+  const gstOnTop = useWatch({ control, name: 'commission_gst_on_top' });
 
   return (
     <form noValidate onSubmit={handleSubmit((output) => onSubmit(output))} aria-label={t('finance.gstSetup.rates.formLabel')}>
@@ -42,6 +43,13 @@ export default function GstRatesForm({ values, notApplied, busy, errorMessage, o
           hint={t('finance.gstSetup.rates.commissionSacHint')}
           slotProps={{ htmlInput: { inputMode: 'numeric' } }}
         />
+        <RhfSwitch
+          control={control}
+          name="commission_gst_on_top"
+          label={t('finance.gstSetup.rates.commissionGstOnTop')}
+          hint={t('finance.gstSetup.rates.commissionGstOnTopHint')}
+        />
+        {gstOnTop && <Alert severity="warning">{t('finance.gstSetup.rates.commissionGstOnTopWarning')}</Alert>}
         <WithInfo info={t('finance.gstSetup.rates.slabsInfo')} label={t('finance.gstSetup.infoLabel', { vars: { field: slabs } })}>
           <RhfTextField control={control} name="valid_slabs" label={slabs} hint={t('finance.gstSetup.rates.slabsHint')} />
         </WithInfo>

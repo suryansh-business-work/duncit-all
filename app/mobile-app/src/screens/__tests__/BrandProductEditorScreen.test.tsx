@@ -13,6 +13,7 @@ import { PackageType, ProductListingDeliveryTarget } from '@/generated/graphql/g
 import {
   BrandProductReviewsDocument,
   BrandProductsDocument,
+  MobileCommissionGstTermsDocument,
   ModerateProductContentDocument,
   SubmitProductListingDocument,
   UpdateProductListingDocument,
@@ -118,6 +119,9 @@ const next = async (step: number) => {
   expect(await screen.findByTestId(`listing-step-${step}`)).toBeTruthy();
 };
 const DESCRIPTION = 'A soft cotton collar for small dogs.';
+const gstTerms = (onTop: boolean) => () => ({
+  commissionGstTerms: { charged: true, on_top: onTop, rate_pct: 18 },
+});
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -138,6 +142,7 @@ beforeEach(() => {
     ],
     [SubmitProductListingDocument, () => ({ submitProductListing: PRODUCT })],
     [UpdateProductListingDocument, () => ({ updateMyProductListing: PRODUCT })],
+    [MobileCommissionGstTermsDocument, gstTerms(true)],
   ]);
   mockRequest.mockImplementation((doc: unknown, vars: Vars) => {
     const handler = handlers.get(doc);
@@ -154,6 +159,23 @@ const edit = async (step = 0) => {
   await screen.findByTestId('listing-step-0');
   for (let at = 1; at <= step; at += 1) await next(at);
 };
+
+describe('GST on the commission', () => {
+  it('is said to be inside the commission when Finance keeps it there', async () => {
+    handlers.set(MobileCommissionGstTermsDocument, gstTerms(false));
+    await edit(3);
+    expect(await screen.findByTestId('listing-commission-gst')).toHaveTextContent(
+      /18% is included in Duncit’s commission/,
+    );
+  });
+
+  it('is not claimed at all when the terms cannot be read', async () => {
+    handlers.set(MobileCommissionGstTermsDocument, fail('Server down'));
+    await edit(3);
+    await waitFor(() => expect(calls(MobileCommissionGstTermsDocument)).toHaveLength(1));
+    expect(screen.queryByTestId('listing-commission-gst')).toBeNull();
+  });
+});
 
 describe('a new product', () => {
   it('is walked step by step, refused where something is missing, and sent', async () => {
@@ -210,6 +232,9 @@ describe('a new product', () => {
     await next(3);
 
     // Commission.
+    expect(await screen.findByTestId('listing-commission-gst')).toHaveTextContent(
+      /18% is charged on top of Duncit’s commission/,
+    );
     press('listing-commission');
     expect(screen.getByTestId('listing-commission-label')).toHaveTextContent(/22%/);
     press('listing-commission-untouched');

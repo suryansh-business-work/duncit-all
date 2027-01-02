@@ -5,7 +5,13 @@ import { StepBody } from './list-products.form-ui';
 import { ProductFormHarness, type ProductFormApi } from './__tests__/formHarness';
 import { productToValues } from './list-products.map';
 import type { ProductListingValues } from './list-products.types';
-import { categoriesMock, listingRow, warehouseRow, warehousesMock } from '../../../__tests__/product-fixtures';
+import {
+  categoriesMock,
+  commissionGstTermsMock,
+  listingRow,
+  warehouseRow,
+  warehousesMock,
+} from '../../../__tests__/product-fixtures';
 import { renderWithProviders } from '../../../__tests__/render';
 
 afterEach(cleanup);
@@ -58,6 +64,11 @@ describe('StepBody — early steps', () => {
 });
 
 describe('StepBody — commission', () => {
+  it('says how GST on the commission is billed, under the field', async () => {
+    renderStep({ step: 3, mocks: [commissionGstTermsMock({ on_top: true })] });
+    expect((await screen.findByTestId('commission-gst-note')).textContent).toContain('on top of Duncit’s commission');
+  });
+
   it('shows the commission and moves it with the slider', async () => {
     const apiRef = renderStep({ step: 3 });
 

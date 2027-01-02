@@ -196,7 +196,8 @@ describe('GstTaxPage — rates', () => {
     open('rates', [gstSetupMock()]);
     const form = await screen.findByRole('form', { name: 'GST rates by payment type' });
     const switches = within(form).getAllByRole('switch');
-    expect(switches).toHaveLength(6);
+    // Six payment types and the choice of how commission GST is billed.
+    expect(switches).toHaveLength(7);
     switches.forEach((toggle) => expect(toggle).not.toBeChecked());
     expect(textbox(/Cafe and restaurant order GST/)).toHaveValue('5');
     expect(textbox(/Valid GST slabs/)).toHaveValue('0, 5, 18, 40');
@@ -229,7 +230,31 @@ describe('GstTaxPage — rates', () => {
       types: [{ type: 'POD_BOOKING', enabled: true, rate: 5 }],
       valid_slabs: [0, 5],
       commission_sac: '998599',
+      commission_gst_on_top: false,
     });
+  });
+
+  it('warns that brands receive less before GST is charged on top of the commission, and sends the choice', async () => {
+    const update = updateGstSetupMock();
+    open('rates', [gstSetupMock(), update.mock]);
+    await screen.findByRole('form', { name: 'GST rates by payment type' });
+    const toggle = screen.getByRole('switch', { name: 'Charge GST on top of the commission' });
+    expect(toggle).not.toBeChecked();
+    expect(screen.queryByText(/Brands receive less/)).not.toBeInTheDocument();
+
+    fireEvent.click(toggle);
+    expect(await screen.findByText(/Brands receive less.*Earlier payouts and invoices do not change/)).toBeInTheDocument();
+    fireEvent.click(saveButton());
+
+    await waitFor(() => expect(update.sent).toHaveLength(1));
+    expect(update.sent[0]).toMatchObject({ commission_gst_on_top: true });
+  });
+
+  it('shows the warning and the switch on for a setup that already charges on top', async () => {
+    open('rates', [gstSetupMock({ row: makeGstSetup({ commission_gst_on_top: true }) })]);
+    await screen.findByRole('form', { name: 'GST rates by payment type' });
+    expect(screen.getByRole('switch', { name: 'Charge GST on top of the commission' })).toBeChecked();
+    expect(screen.getByText(/Brands receive less/)).toBeInTheDocument();
   });
 
   it('refuses a malformed commission SAC without sending anything', async () => {

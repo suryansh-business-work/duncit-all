@@ -39,6 +39,8 @@ export interface ProductInvoiceData {
   items: ProductInvoiceLine[];
   gross_total: number;
   commission_total: number;
+  /** GST charged on top of the commission, taken from the payout at approval; absent or 0 when none is. */
+  commission_gst?: number;
   net_total: number;
   invoice_logo_url?: string;
   invoice_terms?: string;
@@ -98,6 +100,7 @@ export async function generateProductInvoicePdf(d: ProductInvoiceData): Promise<
       [
         { label: 'Gross', value: fmt(d.gross_total) },
         { label: 'Duncit commission', value: fmt(d.commission_total) },
+        ...(d.commission_gst ? [{ label: 'GST on commission', value: fmt(d.commission_gst) }] : []),
         { label: 'Net payable', value: fmt(d.net_total), strong: true },
       ],
       y + 10

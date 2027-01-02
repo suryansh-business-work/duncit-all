@@ -75,6 +75,8 @@ export interface IGstSetup {
   specified_premises?: IGstSpecifiedPremises;
   /** The SAC on Duncit's commission invoices; none is issued while it is empty. */
   commission_sac?: string;
+  /** Charge the commission's GST on top of it, out of the seller's payout; absent or false: it is inside the commission. */
+  commission_gst_on_top?: boolean;
   types: Record<GstTypeKey, IGstTypeRate>;
   event_rates: IGstCategoryRate[];
   shop_rates: IGstCategoryRate[];

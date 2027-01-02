@@ -4060,6 +4060,7 @@ export {
   type VideoChapterLike,
 } from './video-player';
 export { commissionLabel, commissionText, commissionValue, isCommissionText } from './commission';
+export { commissionGstNote, type CommissionGstTerms } from './commission-gst';
 // Venue Smart (Venue Studio app + Partners portal): the floor plan, devices, cameras and reports, read the same way on both.
 export {
   ALL_VENUE_FLOORS,

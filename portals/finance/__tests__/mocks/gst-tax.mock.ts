@@ -38,6 +38,7 @@ export const makeGstSetup = (over: Partial<GstSetupRow> = {}) =>
     shop_needs_tax_ids: false,
     shop_open: true,
     commission_sac: '',
+    commission_gst_on_top: false,
     updated_at: '2027-01-02T00:00:00.000Z',
     ...over,
   });

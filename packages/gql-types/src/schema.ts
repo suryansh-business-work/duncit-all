@@ -11578,6 +11578,16 @@ export type CommissionComponent =
   /** Duncit's commission on what the venue is paid. */
   | 'VENUE_COMMISSION';
 
+/** How GST on Duncit's commission reaches a seller, for the listing screens. */
+export type CommissionGstTerms = {
+  __typename?: 'CommissionGstTerms';
+  /** False while Duncit issues no GST invoice on its commission. */
+  charged: Scalars['Boolean']['output'];
+  /** True: taken from the payout on top of the commission. False: inside the commission. */
+  on_top: Scalars['Boolean']['output'];
+  rate_pct: Scalars['Float']['output'];
+};
+
 /** A commission invoice PDF, base64 encoded. */
 export type CommissionInvoiceFile = {
   __typename?: 'CommissionInvoiceFile';
@@ -23384,6 +23394,8 @@ export type GstRegistrationInput = {
 export type GstSetup = {
   __typename?: 'GstSetup';
   address: Scalars['String']['output'];
+  /** True: GST on Duncit's commission is charged on top of it and taken from the seller's payout too. False: it is inside the commission. */
+  commission_gst_on_top: Scalars['Boolean']['output'];
   /** The SAC printed on Duncit's commission invoices to sellers; empty until entered, and none is issued until then. */
   commission_sac: Scalars['String']['output'];
   event_rates: Array<GstCategoryRate>;
@@ -23408,6 +23420,8 @@ export type GstSetup = {
 /** Only the fields sent change. A list sent replaces the stored list; a type sent replaces that type. */
 export type GstSetupInput = {
   address?: InputMaybe<Scalars['String']['input']>;
+  /** Charge the commission's GST on top of it; applies to payouts approved from now on. */
+  commission_gst_on_top?: InputMaybe<Scalars['Boolean']['input']>;
   /** SAC for Duncit's commission invoices (6 digits starting 99), or empty. */
   commission_sac?: InputMaybe<Scalars['String']['input']>;
   event_rates?: InputMaybe<Array<GstCategoryRateInput>>;
@@ -50709,6 +50723,8 @@ export type PaymentReleaseRequest = {
   beneficiary_name: Scalars['String']['output'];
   bill_url: Scalars['String']['output'];
   breakdown?: Maybe<PaymentReleaseBreakdown>;
+  /** GST on Duncit's commission taken from this payout on top of the commission; 0 when none was. */
+  commission_gst_deducted: Scalars['Float']['output'];
   /** The number of Duncit's commission tax invoice on this seller payout. Null when none was issued. */
   commission_invoice_no?: Maybe<Scalars['String']['output']>;
   created_at: Scalars['String']['output'];
@@ -57467,6 +57483,7 @@ export type Query = {
   coinTransactionsTable: CoinAdminTransactionTablePage;
   /** Name, email or phone search for the member pickers. Under two characters returns nothing. */
   coinUserSearch: Array<CoinUserOption>;
+  commissionGstTerms: CommissionGstTerms;
   /**
    * Duncit's commission tax invoice on a seller payout (see commission_invoice_no).
    * Finance roles, or the seller the payout belongs to.
@@ -95564,6 +95581,8 @@ export type WalletDeduction = {
 /** What was taken from a payout. NOT_APPROVED is the part Finance did not approve. */
 export type WalletDeductionType =
   | 'COMMISSION'
+  /** GST on Duncit's commission, charged on top of it. */
+  | 'COMMISSION_GST'
   | 'DUNCIT_SHARE'
   | 'GST'
   | 'NOT_APPROVED'

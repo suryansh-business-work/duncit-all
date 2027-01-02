@@ -106,6 +106,7 @@ export const WITHDRAW_BUNDLE: NestedCatalogue = {
         GST: 'GST',
         DUNCIT_SHARE: 'Duncit share',
         NOT_APPROVED: 'Not approved by Finance',
+        COMMISSION_GST: 'GST on Duncit commission',
         TDS: 'TDS (income tax)',
         TCS: 'TCS (GST)',
         net: 'Net credited',

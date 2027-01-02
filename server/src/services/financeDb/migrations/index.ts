@@ -8,6 +8,7 @@ import { MONEY_RULES } from './0007-money-rules';
 import { REPORTS } from './0008-reports';
 import { POSTGRES_OWNS } from './0009-postgres-owns';
 import { RELEASE_TAX } from './0010-release-tax';
+import { RELEASE_COMMISSION_GST } from './0011-release-commission-gst';
 
 export interface FinanceDbMigration {
   name: string;
@@ -26,4 +27,5 @@ export const FINANCE_DB_MIGRATIONS: readonly FinanceDbMigration[] = [
   { name: '0008-reports', sql: REPORTS },
   { name: '0009-postgres-owns', sql: POSTGRES_OWNS },
   { name: '0010-release-tax', sql: RELEASE_TAX },
+  { name: '0011-release-commission-gst', sql: RELEASE_COMMISSION_GST },
 ];

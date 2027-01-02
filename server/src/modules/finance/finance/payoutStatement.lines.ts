@@ -9,7 +9,7 @@ import type { IPaymentRelease, IPaymentReleaseBreakdown } from './paymentRelease
  * figures do not explain is printed as its own "Adjustment" line.
  */
 
-type Release = Pick<IPaymentRelease, 'kind' | 'approved_amount' | 'amount_requested' | 'tax'>;
+type Release = Pick<IPaymentRelease, 'kind' | 'approved_amount' | 'amount_requested' | 'tax' | 'commission_invoice'>;
 
 interface Step {
   label: string;
@@ -70,8 +70,10 @@ export function payoutStatementLines(release: Release, b: IPaymentReleaseBreakdo
     { label: 'Not approved by Finance', paise: approved - requested },
     less('TDS (income tax)', toPaise(release.tax?.tds_amount)),
     less('TCS (GST)', toPaise(release.tax?.tcs_amount)),
+    less('GST on Duncit commission', toPaise(release.commission_invoice?.gst_on_top_amount)),
   ];
-  const net = approved - toPaise(release.tax?.total_amount);
+  // The lines add up to the net by construction: it is what is left after them.
+  const net = taken.reduce((sum, step) => sum + step.paise, start.paise);
   return [
     { label: start.label, value: start.paise / 100, sign: '+' },
     ...taken

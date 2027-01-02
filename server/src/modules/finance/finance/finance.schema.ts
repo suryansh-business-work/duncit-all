@@ -220,6 +220,8 @@ export const financeTypeDefs = /* GraphQL */ `
     specified_premises: GstSpecifiedPremises!
     "The SAC printed on Duncit's commission invoices to sellers; empty until entered, and none is issued until then."
     commission_sac: String!
+    "True: GST on Duncit's commission is charged on top of it and taken from the seller's payout too. False: it is inside the commission."
+    commission_gst_on_top: Boolean!
     updated_at: String!
   }
 
@@ -252,6 +254,8 @@ export const financeTypeDefs = /* GraphQL */ `
     specified_premises: GstSpecifiedPremisesInput
     "SAC for Duncit's commission invoices (6 digits starting 99), or empty."
     commission_sac: String
+    "Charge the commission's GST on top of it; applies to payouts approved from now on."
+    commission_gst_on_top: Boolean
   }
 
   "What buyer apps read to show Coming soon in the pod shop."
@@ -684,8 +688,19 @@ export const financeTypeDefs = /* GraphQL */ `
     tax: PayoutTax
     "The number of Duncit's commission tax invoice on this seller payout. Null when none was issued."
     commission_invoice_no: String
+    "GST on Duncit's commission taken from this payout on top of the commission; 0 when none was."
+    commission_gst_deducted: Float!
     created_at: String!
     updated_at: String!
+  }
+
+  "How GST on Duncit's commission reaches a seller, for the listing screens."
+  type CommissionGstTerms {
+    "False while Duncit issues no GST invoice on its commission."
+    charged: Boolean!
+    "True: taken from the payout on top of the commission. False: inside the commission."
+    on_top: Boolean!
+    rate_pct: Float!
   }
 
   "A commission invoice PDF, base64 encoded."
@@ -1017,6 +1032,7 @@ export const financeTypeDefs = /* GraphQL */ `
     Finance roles, or the seller the payout belongs to.
     """
     commissionInvoiceFile(release_doc_id: ID!): CommissionInvoiceFile!
+    commissionGstTerms: CommissionGstTerms!
     "Payment Release, one row per pod request (finance roles only)."
     podPaymentReleasesTable(query: TableQueryInput): PodPaymentReleaseTablePage!
     "One pod request with every payout on it (finance roles only)."

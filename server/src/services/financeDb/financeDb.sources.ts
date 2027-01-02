@@ -387,6 +387,7 @@ const RELEASES: CopySource = {
         amount_requested_paise: ['paise', 'amount_requested'],
         approved_amount_paise: ['paise', 'approved_amount'],
         tax_withheld_paise: ['paise', 'tax.total_amount'],
+        commission_gst_on_top_paise: ['paise', 'commission_invoice.gst_on_top_amount'],
         approval_type: ['text', 'approval_type'],
         approval_reason: ['text', 'approval_reason'],
         shortfall_funding_note: ['text', 'shortfall_funding_note'],

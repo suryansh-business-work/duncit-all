@@ -14,7 +14,7 @@ import { statementReferenceOf, statementStatusOf } from './walletStatement.servi
  * what the wallet was actually credited.
  */
 
-export type WalletDeductionType = 'COMMISSION' | 'VENUE_BILL' | 'GST' | 'DUNCIT_SHARE' | 'NOT_APPROVED' | 'TDS' | 'TCS';
+export type WalletDeductionType = 'COMMISSION' | 'VENUE_BILL' | 'GST' | 'DUNCIT_SHARE' | 'NOT_APPROVED' | 'TDS' | 'TCS' | 'COMMISSION_GST';
 
 export interface WalletDeduction {
   type: WalletDeductionType;
@@ -59,9 +59,15 @@ export function payoutFigures(
 ): { gross_amount: number | null; deductions: WalletDeduction[] } {
   if (!release) return { gross_amount: null, deductions: [] };
   const requested = toPaise(release.amount_requested);
-  // TDS and TCS recorded on the release come off after whatever Finance approved.
-  const tax = [line('TDS', release.tax?.tds_amount), line('TCS', release.tax?.tcs_amount)].filter((t) => t.amount > 0);
-  const withheld = requested - toPaise(credited) - toPaise(release.tax?.total_amount);
+  // GST on top of the commission, TDS and TCS recorded on the release come off after whatever Finance approved.
+  const invoice = release.commission_invoice;
+  const onTop = toPaise(invoice?.gst_on_top_amount);
+  const tax = [
+    line('COMMISSION_GST', onTop / 100, invoice?.gst_pct),
+    line('TDS', release.tax?.tds_amount),
+    line('TCS', release.tax?.tcs_amount),
+  ].filter((t) => t.amount > 0);
+  const withheld = requested - toPaise(credited) - toPaise(release.tax?.total_amount) - onTop;
   if (withheld < 0) return { gross_amount: null, deductions: [] };
   const notApproved = withheld > 0 ? [line('NOT_APPROVED', withheld / 100)] : [];
   const after = [...notApproved, ...tax];

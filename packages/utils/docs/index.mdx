@@ -49,6 +49,7 @@ exports:
   - 'commissionValue'
   - 'isCommissionText'
   - 'commissionLabel'
+  - 'commissionGstNote'
   - 'giftCardOrderHeadline'
   - 'giftCardOrderSteps'
   - 'isGiftCardOrderLive'
@@ -1617,6 +1618,17 @@ Four things to read off that output:
 Four surfaces paint it — the "AI monitoring" chip and the Create Pod waiting overlay, on mWeb
 and on native. They have to read as the same feature, so the stops live here rather than as
 four literals that drift apart.
+
+### GST on Duncit's commission — `commission-gst`
+
+| Export | Signature | Meaning |
+| --- | --- | --- |
+| `commissionGstNote` | `(terms: CommissionGstTerms \| null \| undefined) => { key, pct, onTop } \| null` | The translation key a seller reads under the commission field: GST inside the commission, or charged on top and taken from the payout. Null while none is charged. |
+
+```ts
+commissionGstNote({ charged: true, on_top: true, rate_pct: 18 });
+// { key: 'partners.listProductsPage.commissionGstOnTop', pct: 18, onTop: true }
+```
 
 ### Checkout bill — `checkout-bill`
 

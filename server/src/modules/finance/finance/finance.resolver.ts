@@ -42,7 +42,7 @@ import {
 } from '../financeScope';
 import { financeTargets } from '../financeScope.targets';
 import { commissionSet, commissionWrite } from './commissionOverride';
-import { commissionInvoiceFile } from './commissionInvoice.service';
+import { commissionGstTermsOf, commissionInvoiceFile } from './commissionInvoice.service';
 
 const ADMIN_RW = ['SUPER_ADMIN', 'CITY_ADMIN', 'FINANCE_MANAGER'];
 const ADMIN_POD = ['SUPER_ADMIN', 'CITY_ADMIN', 'ZONAL_ADMIN', 'FINANCE_MANAGER'];
@@ -328,6 +328,10 @@ export const financeResolvers = {
     paymentReleaseRequestsTable: async (_p: unknown, args: { query?: any }, ctx: GraphQLContext) => {
       requireRole(ctx, FINANCE_READ);
       return paymentReleaseService.table(args.query);
+    },
+    commissionGstTerms: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+      requireAuth(ctx);
+      return commissionGstTermsOf(await getFinanceSettings());
     },
     commissionInvoiceFile: async (_p: unknown, args: { release_doc_id: string }, ctx: GraphQLContext) => {
       const user = requireAuth(ctx);

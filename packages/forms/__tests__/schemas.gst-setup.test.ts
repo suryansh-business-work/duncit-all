@@ -98,6 +98,17 @@ describe('the commission SAC', () => {
   });
 });
 
+describe('GST on top of the commission', () => {
+  const form = { types: [], valid_slabs: '18' };
+
+  it('keeps the choice, on or off, and leaves it unsent when the form has none', () => {
+    expect(rates.parse({ ...form, commission_gst_on_top: true }).commission_gst_on_top).toBe(true);
+    expect(rates.parse({ ...form, commission_gst_on_top: false }).commission_gst_on_top).toBe(false);
+    expect(rates.parse(form).commission_gst_on_top).toBeUndefined();
+    expect(rates.safeParse({ ...form, commission_gst_on_top: 'yes' }).success).toBe(false);
+  });
+});
+
 describe('GST category rates', () => {
   const event = (category_id: string, code = '', rate = '18') => ({ category_id, code, rate });
   const shop = (code: string, label = 'Toys', rate = '5') => ({ label, code, rate });

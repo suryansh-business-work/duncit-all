@@ -105,6 +105,14 @@ describe('generateProductInvoicePdf', () => {
     });
   });
 
+  it('prints GST charged on the commission in the totals only when there is some', async () => {
+    const taxed = (await drawn({ ...base, commission_gst: 18, net_total: 882 })).map((entry) => entry.text);
+    const untaxed = (await drawn({ ...base, commission_gst: 0 })).map((entry) => entry.text);
+
+    expect(taxed).toEqual(expect.arrayContaining(['GST on commission', 'INR 18.00', 'INR 882.00']));
+    expect(untaxed).not.toContain('GST on commission');
+  });
+
   it('prints the terms and a custom footer when they are set', async () => {
     const text = await drawn({ ...base, invoice_terms: 'Payable in 7 days.', invoice_footer_note: 'Thanks!' });
 

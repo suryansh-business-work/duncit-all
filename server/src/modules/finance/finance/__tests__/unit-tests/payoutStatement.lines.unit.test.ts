@@ -106,4 +106,17 @@ describe('payoutStatementLines', () => {
     expect(net(venue)).toBe(900);
     expect(read(venue)[0]).toBe('+ Venue bill 1500');
   });
+
+  it('shows GST charged on top of the commission, and still adds up to what was paid', () => {
+    const doc = release({
+      kind: 'ECOMM_PAYMENT',
+      amount_requested: 1062,
+      approved_amount: 1062,
+      commission_invoice: { gst_on_top_amount: 21.24 },
+    });
+    const lines = payoutStatementLines(doc, v2, true);
+    expect(read(lines).slice(-2)).toEqual(['- GST on Duncit commission 21.24', '= Your Payout 1040.76']);
+    expect(net(lines)).toBe(1040.76);
+    expect(releasePayout(doc)).toBe(1040.76);
+  });
 });

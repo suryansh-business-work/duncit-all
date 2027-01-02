@@ -44,6 +44,8 @@ describe('gstSetupOf', () => {
     expect(read.shop_rates).toEqual(GST_DEFAULT_SHOP_RATES);
     expect(read.valid_slabs).toEqual([...GST_DEFAULT_SLABS]);
     expect(read.commission_sac).toBe('');
+    // Commission GST stays inside the commission until Finance says otherwise.
+    expect(read.commission_gst_on_top).toBe(false);
   });
 
   it('keeps what was saved, an emptied shop list included, and blanks missing row parts', () => {

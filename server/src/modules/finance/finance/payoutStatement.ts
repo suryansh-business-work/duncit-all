@@ -6,8 +6,8 @@ import type { IPaymentRelease, IPaymentReleaseBreakdown } from './paymentRelease
 import { payoutStatementLines } from './payoutStatement.lines';
 
 /**
- * The money a release actually moves, after any TDS / TCS recorded on it — ONE
- * definition, because the same number
+ * The money a release actually moves, after any TDS / TCS and any GST charged on
+ * top of Duncit's commission recorded on it — ONE definition, because the same number
  * is quoted to the beneficiary by their approval notice and credited to their
  * wallet.
  *
@@ -16,9 +16,11 @@ import { payoutStatementLines } from './payoutStatement.lines';
  * `approved_amount` whose breakdown disagreed with the request therefore mailed
  * a statement — and a PDF — for a number that was never credited.
  */
-export function releasePayout(doc: Pick<IPaymentRelease, 'approved_amount' | 'amount_requested' | 'tax'>): number {
+export function releasePayout(
+  doc: Pick<IPaymentRelease, 'approved_amount' | 'amount_requested' | 'tax' | 'commission_invoice'>
+): number {
   const approved = doc.approved_amount ?? doc.amount_requested;
-  return (toPaise(approved) - toPaise(doc.tax?.total_amount)) / 100;
+  return (toPaise(approved) - toPaise(doc.tax?.total_amount) - toPaise(doc.commission_invoice?.gst_on_top_amount)) / 100;
 }
 
 /**

@@ -67,6 +67,11 @@ export default function ReleasePayoutList({ releases, symbol, onReview }: Readon
                 {t('finance.paymentRelease.approvedAmount')}: {money(symbol, release.approved_amount)}
               </Typography>
             )}
+            {release.commission_gst_deducted > 0 && (
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                {t('finance.paymentRelease.commissionGstDeducted')}: {money(symbol, release.commission_gst_deducted)}
+              </Typography>
+            )}
           </Stack>
           {release.status === 'PENDING' && (
             <DuncitButton size="small" startIcon={<RateReviewIcon />} onClick={() => onReview(release)}>

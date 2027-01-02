@@ -469,6 +469,7 @@ export const APP_OPERATIONS: ReadonlySet<string> = new Set([
   'QUERY:clubWhatsappGroupChoices',
   'QUERY:clubWhatsappPreview',
   'QUERY:clubWhatsappSettings',
+  'QUERY:commissionGstTerms',
   'QUERY:commissionInvoiceFile',
   'QUERY:contactsOnDuncitPage',
   'QUERY:contactsToInvitePage',

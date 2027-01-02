@@ -1,4 +1,5 @@
 import { gql, type TypedDocumentNode } from '@apollo/client';
+import type { CommissionGstTerms } from '@duncit/utils';
 
 const PRODUCT_FIELDS = `
   id
@@ -172,3 +173,14 @@ export interface ProductListingRow {
   is_active?: boolean | null;
   updated_at?: string | null;
 }
+
+/** Finance's choice for GST on Duncit's commission, shown under the commission field. */
+export const COMMISSION_GST_TERMS: TypedDocumentNode<{ commissionGstTerms: CommissionGstTerms }> = gql`
+  query CommissionGstTerms {
+    commissionGstTerms {
+      charged
+      on_top
+      rate_pct
+    }
+  }
+`;

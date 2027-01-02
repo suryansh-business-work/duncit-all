@@ -1078,6 +1078,11 @@ export const FINANCE_BUNDLE: NestedCatalogue = {
         notApplied: 'Recorded only. This rate is not yet added to any bill.',
         commissionSac: 'SAC on commission invoices',
         commissionSacHint: '6 digits starting 99, confirmed by your CA. No commission invoice is issued while this is empty.',
+        commissionGstOnTop: 'Charge GST on top of the commission',
+        commissionGstOnTopHint:
+          'Off: the GST is inside the commission. On: it is charged on top and also taken from the brand’s payout. Have your CA confirm it.',
+        commissionGstOnTopWarning:
+          'Brands receive less. Payouts approved from now on also lose the GST on the commission, while Platform commission is on, Duncit is GST-registered with a GSTIN and a SAC is entered. Earlier payouts and invoices do not change.',
         slabs: 'Valid GST slabs (%)',
         slabsHint: 'Separate with commas, for example 0, 5, 18, 40. A rate outside this list is flagged.',
         slabsInfo:
@@ -1106,8 +1111,8 @@ export const FINANCE_BUNDLE: NestedCatalogue = {
         },
         PLATFORM_COMMISSION: {
           name: 'Platform commission',
-          hint: 'Stated on commission invoices to sellers, as GST inside the commission taken. Have your CA confirm it.',
-          info: 'Platform and intermediary services are generally 18% (Notification 11/2017-Central Tax (Rate)). With this on and a SAC entered, each approved seller payout gets a tax invoice for the commission. No payout changes.',
+          hint: 'Stated on commission invoices to sellers. The switch below sets whether it is inside the commission or on top. Have your CA confirm it.',
+          info: 'Platform and intermediary services are generally 18% (Notification 11/2017-Central Tax (Rate)). With this on and a SAC entered, each approved seller payout gets a tax invoice for the commission. A payout changes only when the GST is charged on top.',
         },
         DELIVERY_FEE: {
           name: 'Delivery fee',
@@ -1619,6 +1624,7 @@ export const FINANCE_BUNDLE: NestedCatalogue = {
       fundingNoteRecorded: 'Shortfall funding: {note}',
       commissionInvoice: 'Commission invoice {number}',
       commissionInvoiceFailed: 'The commission invoice could not be prepared. Please try again.',
+      commissionGstDeducted: 'GST on commission, also deducted',
       // The typed bill did not set the venue's money — the booked price was paid.
       billEvidenceOnly: 'Final bill uploaded (recorded as evidence only, not paid)',
     },

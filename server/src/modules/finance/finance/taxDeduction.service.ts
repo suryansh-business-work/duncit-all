@@ -14,6 +14,7 @@ import {
 } from './taxDeduction.model';
 import { approvedGrossPaise, financialYearOf, tcsDue, tdsDue, type TaxDue } from './taxDeduction.math';
 import { payeeGstPaise, taxPayeeOf } from './taxDeduction.payee';
+import { releasePayout } from './payoutStatement';
 
 const inScope = (kinds: readonly TaxPayoutKind[], kind: IPaymentRelease['kind']) =>
   (kinds as readonly string[]).includes(kind);
@@ -111,7 +112,8 @@ async function taxOn(
   const tcs = takes.tcs
     ? tcsDue(rules.tcs_rate_pct, { taxablePaise, gstin: payee.gstin, composition: payee.composition })
     : NOT_APPLICABLE;
-  const payoutPaise = toPaise(release.approved_amount ?? release.amount_requested);
+  // Neither tax can take what GST on top of the commission already has.
+  const payoutPaise = toPaise(releasePayout(release));
   const tdsPaise = Math.min(payoutPaise, tds.duePaise + (year?.owedPaise ?? 0));
   const tcsPaise = Math.min(payoutPaise - tdsPaise, tcs.duePaise);
   return {

@@ -13,6 +13,7 @@ import { PodModel } from '@modules/pods/pod/pod.model';
 import { EcommBrandModel } from '@modules/venues/ecommBrand/ecommBrand.model';
 import { InventoryProductModel } from '@modules/venues/inventory/inventory.model';
 import { issueCommissionInvoice } from '../../commissionInvoice.service';
+import { releasePayout } from '../../payoutStatement';
 import { FinanceSettingsModel } from '../../finance.model';
 import { financeResolvers } from '../../finance.resolver';
 import { PaymentReleaseModel } from '../../paymentRelease.model';
@@ -398,6 +399,134 @@ describe('downloading the commission invoice', () => {
     await expect(download(String(new Types.ObjectId()))).rejects.toMatchObject(NOT_FOUND);
     await expect(download('nope')).rejects.toMatchObject(NOT_FOUND);
     await expect(download(releaseId, { user: null } as unknown as GraphQLContext)).rejects.toThrow();
+  });
+});
+
+describe('GST charged on top of the commission', () => {
+  const ON_TOP = { 'gst_setup.commission_gst_on_top': true };
+  const balanceOf = async (userId: Types.ObjectId) =>
+    (await WalletModel.findOne({ user_id: userId }).lean())?.balance ?? 0;
+  const partly = (id: string, approved_amount: number) =>
+    svc.review(
+      id,
+      { status: 'APPROVED', approval_type: 'PARTIAL', approved_amount, approval_reason: 'Part now' },
+      reviewer
+    );
+  const terms = () => financeResolvers.Query.commissionGstTerms(undefined, {}, as(['ECOMM_MANAGER']));
+
+  it('adds it to the invoice and takes it from the payout at approval', async () => {
+    await setUp(ON_TOP);
+    const { seller, releaseId } = await seedStall();
+    const info = jest.spyOn(logs.server, 'info');
+
+    const paid = await approve(releaseId);
+
+    expect(await invoiceOf(releaseId)).toMatchObject({
+      taxable_amount: 118,
+      gst_amount: 21.24,
+      total_amount: 139.24,
+      gst_on_top_amount: 21.24,
+    });
+    expect(paid).toMatchObject({ approved_amount: 1062, commission_gst_deducted: 21.24 });
+    expect(await balanceOf(seller._id)).toBe(1040.76);
+    expect(releasePayout(await PaymentReleaseModel.findById(releaseId).orFail())).toBe(1040.76);
+    expect(info).toHaveBeenCalledWith(
+      'commissionInvoice',
+      'issue',
+      expect.objectContaining({ gst_on_top_amount: 21.24 })
+    );
+    const drawn = (await capturePdfText(() => download(releaseId))).map((entry) => entry.text);
+    expect(drawn).toEqual(expect.arrayContaining(['$118.00', '$139.24']));
+  });
+
+  it('leaves a payout approved with GST inside as it was after Finance switches', async () => {
+    await setUp();
+    const { seller, releaseId } = await seedStall();
+    await approve(releaseId);
+
+    await setUp(ON_TOP);
+    const again = await issueCommissionInvoice(await PaymentReleaseModel.findById(releaseId).orFail(), undefined);
+
+    expect(again.commission_invoice).toMatchObject({ total_amount: 118, gst_on_top_amount: 0 });
+    expect(releasePayout(again)).toBe(1062);
+    expect(await balanceOf(seller._id)).toBe(1062);
+  });
+
+  // A seller with no PAN: 5% TDS on the whole Rs 1180 sale, GST on the commission or not.
+  const TDS_ON = { ...ON_TOP, 'tax_deductions.tds_enabled': true };
+
+  it('works the income tax on the same sale as before, and takes the GST besides', async () => {
+    await setUp(TDS_ON);
+    const { seller, releaseId } = await seedStall();
+
+    await approve(releaseId);
+
+    const release = await PaymentReleaseModel.findById(releaseId).lean().orFail();
+    expect(release.tax).toMatchObject({ taxable_amount: 1180, tds_amount: 59 });
+    expect(await balanceOf(seller._id)).toBe(981.76);
+  });
+
+  it('takes no income tax out of money the GST already took', async () => {
+    await setUp(TDS_ON);
+    const { seller, releaseId } = await seedStall();
+
+    await partly(releaseId, 21.24);
+
+    const release = await PaymentReleaseModel.findById(releaseId).lean().orFail();
+    expect(release.tax).toMatchObject({ tds_due_amount: 1.18, tds_amount: 0 });
+    expect(releasePayout(release)).toBe(0);
+    expect(await balanceOf(seller._id)).toBe(0);
+  });
+
+  it('holds an approval too small to cover the GST, writing nothing', async () => {
+    await setUp(ON_TOP);
+    const { seller, releaseId } = await seedStall();
+
+    await expect(partly(releaseId, 21.23)).rejects.toThrow('Approve at least 21.24');
+
+    expect((await PaymentReleaseModel.findById(releaseId).lean())?.status).toBe('PENDING');
+    expect(await counter()).toBe(0);
+    expect(await balanceOf(seller._id)).toBe(0);
+  });
+
+  it.each([
+    [21.24, 0],
+    [50, 28.76],
+  ])('pays a part approval of %d less the GST, never below nothing', async (approved, credited) => {
+    await setUp(ON_TOP);
+    const { seller, releaseId } = await seedStall();
+
+    await partly(releaseId, approved);
+
+    expect(await balanceOf(seller._id)).toBe(credited);
+    expect(await invoiceOf(releaseId)).toMatchObject({ total_amount: 139.24 });
+  });
+
+  it.each([
+    ['the commission rate is switched off', { 'gst_setup.types.platform_commission': { enabled: false, rate: 18 } }],
+    ['Duncit is not registered', { gst_registered: false }],
+    ['there is no SAC', { 'gst_setup.commission_sac': '' }],
+  ])('takes nothing extra when %s', async (_case, settings) => {
+    await setUp({ ...ON_TOP, ...settings });
+    const { seller, releaseId } = await seedStall();
+
+    const paid = await approve(releaseId);
+
+    expect(paid).toMatchObject({ commission_invoice_no: null, commission_gst_deducted: 0 });
+    expect(await balanceOf(seller._id)).toBe(1062);
+    await expect(terms()).resolves.toEqual({ charged: false, on_top: false, rate_pct: 18 });
+  });
+
+  it('tells any signed-in seller how the GST is billed', async () => {
+    await setUp();
+    await expect(terms()).resolves.toEqual({ charged: true, on_top: false, rate_pct: 18 });
+
+    await setUp(ON_TOP);
+    await expect(terms()).resolves.toEqual({ charged: true, on_top: true, rate_pct: 18 });
+
+    await expect(
+      financeResolvers.Query.commissionGstTerms(undefined, {}, { user: null } as unknown as GraphQLContext)
+    ).rejects.toThrow();
   });
 });
 

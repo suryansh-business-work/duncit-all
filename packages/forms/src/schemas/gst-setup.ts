@@ -84,6 +84,8 @@ export function makeGstRatesSchema(t: Translate) {
       .trim()
       .refine((value) => value === '' || SAC_CODE.test(value), t('finance.gstSetup.validation.sac'))
       .optional(),
+    // Off keeps the GST inside the commission; on charges it to the seller on top.
+    commission_gst_on_top: z.boolean().optional(),
   });
 }
 

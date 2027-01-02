@@ -650,4 +650,11 @@ describe('PaymentReleaseDetailPage commission invoice', () => {
 
     expect(await screen.findByTestId('release-commission-invoice-rel-shop-error')).toBeInTheDocument();
   });
+
+  it('shows the GST charged on top of the commission only on the payout it was taken from', async () => {
+    await mountDetail(makeReleaseDetail([makeHostDetailRelease(), { ...seller, commission_gst_deducted: 21.24 }]));
+
+    expect(within(payout('ECOMM_PAYMENT')).getByText(/^GST on commission, also deducted: ₹21\.24$/)).toBeInTheDocument();
+    expect(within(payout('HOST_PAYMENT')).queryByText(/GST on commission/)).not.toBeInTheDocument();
+  });
 });

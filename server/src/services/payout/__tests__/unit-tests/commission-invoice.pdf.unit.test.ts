@@ -13,6 +13,7 @@ const data = (over: Partial<CommissionInvoiceData['invoice']> = {}): CommissionI
     total_amount: 118,
     taxable_amount: 100,
     gst_amount: 18,
+    gst_on_top_amount: 0,
     ...over,
   },
   pod_title: 'Dog Park Pod',

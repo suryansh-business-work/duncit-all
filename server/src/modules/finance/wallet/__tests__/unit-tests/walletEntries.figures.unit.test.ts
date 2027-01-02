@@ -94,4 +94,19 @@ describe('payoutFigures', () => {
       deductions: [{ type: 'TDS', pct: null, amount: 1 }],
     });
   });
+
+  it('names the GST charged on top of the commission, apart from anything Finance did not approve', () => {
+    const doc = release(
+      { kind: 'ECOMM_PAYMENT', amount_requested: 1062, commission_invoice: { gst_pct: 18, gst_on_top_amount: 21.24 } },
+      null
+    );
+    const gst = { type: 'COMMISSION_GST', pct: 18, amount: 21.24 };
+    expect(payoutFigures(doc, 1040.76).deductions).toEqual([gst]);
+    expect(payoutFigures(doc, 28.76).deductions).toEqual([{ type: 'NOT_APPROVED', pct: null, amount: 1012 }, gst]);
+  });
+
+  it('shows no GST line where it was inside the commission', () => {
+    const doc = release({ commission_invoice: { gst_pct: 18, gst_on_top_amount: 0 } }, v2);
+    expect(payoutFigures(doc, 900).deductions).toEqual([{ type: 'COMMISSION', pct: 10, amount: 100 }]);
+  });
 });

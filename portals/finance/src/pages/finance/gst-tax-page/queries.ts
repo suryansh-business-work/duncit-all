@@ -34,6 +34,7 @@ const GST_SETUP_FIELDS = gql`
     shop_needs_tax_ids
     shop_open
     commission_sac
+    commission_gst_on_top
     updated_at
   }
 `;

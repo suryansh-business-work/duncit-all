@@ -1,9 +1,11 @@
 import { useWatch } from 'react-hook-form';
 import { Text } from 'tamagui';
 import { COMMISSION_RANGE } from '@duncit/forms/schemas';
+import { commissionGstNote } from '@duncit/utils';
 
 import { AppSlider } from '@/components/AppSlider';
 import { WizardNote } from '@/components/brand-wizard/WizardNote';
+import { useCommissionGstTerms } from '@/hooks/useCommissionGstTerms';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { ListingFormApi } from './useListingForm';
 
@@ -12,6 +14,7 @@ export function CommissionStep({ form }: Readonly<{ form: ListingFormApi }>) {
   const { t } = useTranslation();
   const percent = useWatch({ control: form.control, name: 'commission_pct' });
   const label = t('partners.listProductsPage.commissionValue', { vars: { percent } });
+  const gst = commissionGstNote(useCommissionGstTerms());
   return (
     <>
       <Text fontSize={15} fontWeight="700" color="$color" testID="listing-commission-label">
@@ -33,6 +36,13 @@ export function CommissionStep({ form }: Readonly<{ form: ListingFormApi }>) {
         text={t('partners.listProductsPage.commissionHint')}
         testID="listing-commission-hint"
       />
+      {gst ? (
+        <WizardNote
+          tone={gst.onTop ? 'warning' : 'info'}
+          text={t(gst.key, { vars: { pct: gst.pct } })}
+          testID="listing-commission-gst"
+        />
+      ) : null}
     </>
   );
 }

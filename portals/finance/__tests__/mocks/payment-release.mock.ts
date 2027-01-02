@@ -212,6 +212,7 @@ export const makeDetailRelease = (over: Partial<DetailReleaseMock> = {}): Detail
   reviewed_at: null,
   shortfall_funding_note: '',
   commission_invoice_no: null,
+  commission_gst_deducted: 0,
   breakdown: makeDetailBreakdown(),
   ...over,
 });

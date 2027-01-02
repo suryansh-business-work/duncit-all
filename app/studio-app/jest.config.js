@@ -20,6 +20,7 @@ module.exports = {
     '^@/hooks/useTranslation$': '<rootDir>/src/overrides/useTranslation.ts',
     '^@/components/AuthBackground/useAuthHeroMedia$': '<rootDir>/src/overrides/useAuthHeroMedia.ts',
     '^@/screens/IntroScreen/useIntroSlides$': '<rootDir>/src/overrides/useIntroSlides.ts',
+    '^@/components/SplashOverlay/useSplashSource$': '<rootDir>/src/overrides/useSplashSource.ts',
     '^@/hooks/useSignupWords$': '<rootDir>/src/overrides/useSignupWords.ts',
     '^@/components/AuthTopEntry$': '<rootDir>/src/overrides/AuthTopEntry.tsx',
     '^@/services/graphql\\.client$': '<rootDir>/src/overrides/graphql.client.ts',

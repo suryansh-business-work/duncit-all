@@ -16,7 +16,17 @@ consumers:
   - 'packages/media-picker'
   - 'packages/ad-request-form'
 exports:
+  - 'hostRequestRows'
+  - 'hostRequestTone'
+  - 'hostRequestPrefill'
+  - 'windowToKeep'
+  - 'hasHiddenQuickError'
+  - 'quickStartValues'
   - 'splashMediaFor'
+  - 'SPLASH_CAPTION_KEYS'
+  - 'SPLASH_FOCUS'
+  - 'SPLASH_STEPS'
+  - 'SPLASH_TIMING'
   - 'WIDE_SPLASH_RATIO'
   - 'isNotetakerInCall'
   - 'notetakerClockOf'
@@ -6034,6 +6044,11 @@ replaces its RUNNING line) → `applyActionEvent` (a proposed change appears on 
 and later updates in place) → `applyFinal` or `applyFailure`. Older pages load with
 `prependOlder`, which skips messages already on screen.
 
+Switching conversation never mixes two of them: `openAskDuncitThread` empties the thread first,
+`acceptTurn` ignores a reply for a conversation no longer on screen, `applyFinal` adds a message it
+does not hold only when its `conversation_id` is the open one, and `loadOlderAskDuncit` drops a page
+that arrives late.
+
 Every word is a translation key: `roleLabelKey`, `suggestionText` (an operator's own label wins over
 its key), `alertText` (fills `{placeholders}` from the alert's JSON params), `unavailableKey`,
 `errorKey`, `actionStatusKey`, `toolStatusKey` — unknown codes fall back to a generic key, never to
@@ -6555,8 +6570,12 @@ result over the whole screen, cropped to fill it. An empty `url` means none is s
 import { splashMediaFor } from '@duncit/utils';
 
 splashMediaFor({ width: 673, height: 841 }, { url: phoneUrl, type: 'IMAGE' }, { url: foldUrl, type: 'IMAGE' });
-// → { url: foldUrl, isVideo: false }
+// → { url: foldUrl, isVideo: false, focusY: 50 }
 ```
+
+`focusY` anchors the crop: a wide screen with no fold splash keeps the top of the phone art
+(`SPLASH_FOCUS.wideBorrowed`), where the logo is. `SPLASH_TIMING`, `SPLASH_STEPS` and
+`SPLASH_CAPTION_KEYS` are the loader both apps draw over the art, so the two move alike.
 
 ## A studio's home, the same everywhere — `studio-home`
 
@@ -6728,3 +6747,53 @@ line into the ticket and the venue part, so each takes its own line.
 rollingColumns('₹99', '₹120').map((c) => c.from); // [null, 0, 9, 9]
 rowSwipeSettle(rowSwipeOffset(0, -60)); // -88
 ```
+
+## Pod Shop ordering (view only)
+
+`canOrderProduct(ordering, productId)` and `canOrderAll(ordering, productIds)` read the server's `podShopOrdering` answer (`open`, `closed_product_ids`); `SHOP_ORDERING_OPEN` is the default while it loads or when it cannot be read, because the server checks again at checkout. `deliveryAreaLine(address)` names an address as "city pincode".
+
+
+## Member coupons — `my-coupons`
+
+The Coupons screen's rules, shared by mWeb and the app. `placeCoupons(rows, readAt)` turns the server's "seconds left" into an end time on this device; `splitCoupons(coupons, now)` returns the running timed offers (soonest first) and the other codes, dropping the ended ones; `showsCountdown(coupon, now)` is true for an offer, or a code ending within `COUPON_COUNTDOWN_WINDOW_MS`; `watchCouponEnd(coupons, now, onEnd)` calls `onEnd` when the next listed code ends and returns its own stop function.
+
+## What a host hears about a venue request — `host-venue-requests`
+
+The rules behind the card mWeb and the native apps show a host when a venue
+counters, rejects, or never answers a request, and behind the quick re-request.
+
+```ts
+import { hostRequestPrefill, hostRequestRows, hostRequestTone, quickStartValues, windowToKeep } from '@duncit/utils';
+
+const rows = hostRequestRows(updates); // one row per pod, ready for watchVenueRequests
+hostRequestTone('EXPIRED'); // 'expired' — picks the copy and the look
+const offerPrefill = hostRequestPrefill(rows[0]); // the last terms, or undefined
+const values = quickStartValues(formValues); // the same values with no venue or time picked
+windowToKeep(picks, keepWindow, values.offer_start); // the last window, if the new venue is free then
+```
+
+A host watcher passes `waiting: (rows) => rows` to `watchVenueRequests`: the
+server only sends what is theirs to act on. `QuickResubmit` is the fast mode the
+resubmit forms take, and `hasHiddenQuickError(errors)` says when a fault sits in
+a folded field, so the whole form has to open.
+
+## Booking requests waiting on a venue — `venue-request-toast`
+
+The framework-free half of the card that stays at the foot of mWeb and the
+native apps until each booking request is answered.
+
+```ts
+import { formatCountdown, tickCountdown, venueRequestsChanged, watchVenueRequests } from '@duncit/utils';
+
+const watch = watchVenueRequests({ load, onRows, onError, isVisible });
+watch.refresh(); // and watch.stop() when done
+venueRequestsChanged(); // after an answer: every watcher reads again at once
+
+tickCountdown(Date.now() + 90_000, (left) => formatCountdown(left)); // "0:01:30", "0:01:29", …
+```
+
+`onRows` gets the requests still waiting, the most urgent first, each with
+`cancels_at` on this device's clock (from the server's
+`auto_cancel_in_seconds`). A request leaves the moment its time ends.
+`VENUE_REQUEST_URGENT_MS` (one hour) is where the countdown turns from the
+warning colour to the error colour.

@@ -69,6 +69,8 @@ const PUBLIC_CACHEABLE_FIELDS = new Set([
   'studioLoginSlides',
   // Its login image and video: the same kind of answer.
   'studioLoginBackground',
+  // And its boot splash (Admin > Branding): the same again.
+  'studioSplash',
   'publicFeatureFlags',
   'publicLocales',
   'publicTranslations',

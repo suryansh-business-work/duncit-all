@@ -22,6 +22,9 @@ vi.mock('../../../components/MediaPickerField', () => ({
   ),
 }));
 
+/** The studio splash section loads and saves on its own (StudioSplashSection.test.tsx). */
+vi.mock('../studio-splash', () => ({ default: () => <span>studio-splash-section</span> }));
+
 /** What the server returns. `primary_color` is deliberately null so the form's
  * fallback to the shipped default is exercised, and `updated_at` /
  * `home_show_all_vibe_categories` are read-only extras the input must drop. */
@@ -133,9 +136,11 @@ describe('BrandingPage — query states', () => {
       'Mobile App (Android / iOS / native web)',
       'Portals (admin / crm / tech / …)',
       'Website Logos (marketing sites)',
+      'Studio app splash screens',
       'Fonts',
     ];
     titles.forEach((title) => expect(screen.getByText(title)).toBeInTheDocument());
+    expect(screen.getByText('studio-splash-section')).toBeInTheDocument();
   });
 });
 

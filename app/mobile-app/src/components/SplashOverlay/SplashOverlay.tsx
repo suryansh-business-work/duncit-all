@@ -1,85 +1,98 @@
-import { useEffect, useState } from 'react';
-import { StyleSheet, View, useWindowDimensions } from 'react-native';
-import { AppImage } from '@/components/AppImage';
-import { VideoView, useVideoPlayer } from 'expo-video';
+import { Animated, Image, StyleSheet, useWindowDimensions } from 'react-native';
+import { useState } from 'react';
+import { StatusBar } from 'expo-status-bar';
+import { LinearGradient } from 'expo-linear-gradient';
+import { brand, light } from '@duncit/auth-tokens';
 import { splashMediaFor } from '@duncit/utils';
 
 import { AuthLogo } from '@/components/AuthLogo';
 import { useLoadingRegion } from '@/components/Skeleton/useLoadingRegion';
-import { useBranding } from '@/hooks/useBranding';
+import { useReduceMotion } from '@/hooks/useReduceMotion';
+// By this alias, not './useSplashSource': a studio app answers it with its own.
+import { useSplashSource } from '@/components/SplashOverlay/useSplashSource';
+import { SplashBoundary } from './SplashBoundary';
+import { SplashImage, SplashVideo } from './SplashMedia';
+import { SplashLoader } from './SplashLoader';
+import { useSplashGate } from './useSplashGate';
 
-const SPLASH_MS = 1600;
-const VIDEO_SPLASH_MS = 4000;
-// Logo is a share of the shorter screen edge (so it stays centred and
+// The admin logo is a share of the shorter screen edge (so it stays centred and
 // proportional on any device), capped so it never dominates a tablet.
 const LOGO_RATIO = 0.4;
 const LOGO_MAX = 180;
+/** The fog behind the loader, so its words read over any artwork. */
+const FOG = [`${brand[900]}00`, `${brand[900]}CC`] as const;
 
-/** Full-bleed muted looping splash video (Branding → 1B Mobile App). */
-function SplashVideo({ url }: Readonly<{ url: string }>) {
-  const player = useVideoPlayer(url, (p) => {
-    p.loop = true;
-    p.muted = true;
-    p.play();
-  });
-  return (
-    <VideoView
-      testID="splash-video"
-      player={player}
-      style={StyleSheet.absoluteFill}
-      contentFit="cover"
-      nativeControls={false}
-    />
-  );
+interface SplashProps {
+  /** False while the app is still reading its saved session: the splash stays up. */
+  ready?: boolean;
+  onDone?: () => void;
 }
 
-/**
- * Branded boot splash shown for a beat on every cold start then removed
- * (mWeb-parity; the native expo-splash-screen only covers the binary launch,
- * not the JS boot). The media is admin-managed: a splash image or video filling
- * the whole screen when configured (its own one on an unfolded phone or tablet),
- * otherwise the brand logo — always centred and sized responsively to the
- * viewport.
- */
-export function SplashOverlay({ onDone }: Readonly<{ onDone?: () => void }>) {
-  const [visible, setVisible] = useState(true);
+function Splash({ ready = true, onDone }: Readonly<SplashProps>) {
   const { width, height } = useWindowDimensions();
-  const { data } = useBranding();
-  const branding = data?.branding;
-  const { url: splashUrl, isVideo } = splashMediaFor(
-    { width, height },
-    { url: branding?.mobile_splash_url, type: branding?.mobile_splash_type },
-    { url: branding?.mobile_splash_fold_url, type: branding?.mobile_splash_fold_type },
-  );
-  const displayMs = isVideo ? VIDEO_SPLASH_MS : SPLASH_MS;
+  const source = useSplashSource();
+  const { url, isVideo, focusY } = splashMediaFor({ width, height }, source.phone, source.fold);
+  const reduceMotion = useReduceMotion();
+  const [shownUrl, setShownUrl] = useState('');
+  // Is what the splash is going to show on screen yet?
+  const settled =
+    source.failed || (source.answered && (url === '' || isVideo || shownUrl === url));
+  const { gone, opacity } = useSplashGate({ ready, settled, isVideo, reduceMotion, onDone });
   const logoSize = Math.min(Math.round(Math.min(width, height) * LOGO_RATIO), LOGO_MAX);
   // The boot splash covers every screen for a beat; a screen reader hears
   // "Loading…" rather than silence or the half-mounted screen underneath.
   const region = useLoadingRegion();
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setVisible(false);
-      onDone?.();
-    }, displayMs);
-    return () => clearTimeout(timer);
-  }, [onDone, displayMs]);
+  if (gone) return null;
 
-  if (!visible) return null;
-
+  const adminLogo = source.brandLogo && source.answered && url === '';
   return (
-    <View testID="splash-overlay" style={styles.fill} pointerEvents="none" {...region}>
-      {isVideo ? <SplashVideo url={splashUrl} /> : null}
-      {!isVideo && splashUrl ? (
-        <AppImage
-          testID="splash-image"
-          source={{ uri: splashUrl }}
-          style={StyleSheet.absoluteFill}
-          resizeMode="cover"
+    <Animated.View
+      testID="splash-overlay"
+      style={[styles.fill, { opacity }]}
+      pointerEvents="none"
+      {...region}
+    >
+      <StatusBar style="light" />
+      {adminLogo ? (
+        <AuthLogo size={logoSize} />
+      ) : (
+        <Image
+          testID="splash-launch-logo"
+          source={source.launch}
+          style={{ width: source.launchSize, height: source.launchSize, resizeMode: 'contain' }}
+          fadeDuration={0}
+        />
+      )}
+      {isVideo ? <SplashVideo url={url} /> : null}
+      {!isVideo && url ? (
+        <SplashImage
+          url={url}
+          focusY={focusY}
+          reduceMotion={reduceMotion}
+          onShown={() => setShownUrl(url)}
         />
       ) : null}
-      {splashUrl ? null : <AuthLogo size={logoSize} />}
-    </View>
+      {/* Not over the bare red: the first frame must match the OS splash. */}
+      {settled ? <LinearGradient testID="splash-fog" colors={FOG} style={styles.fog} /> : null}
+      <SplashLoader reduceMotion={reduceMotion} />
+    </Animated.View>
+  );
+}
+
+/**
+ * The branded boot splash of the member app and the studio apps, from the first
+ * frame the app draws until it is ready (mWeb twin: SplashScreen). It opens
+ * exactly as the OS splash left off (the same red and mark), brings the
+ * admin-managed art or video (useSplashSource) up over the whole screen
+ * (its own one on an unfolded phone or tablet) and draws a live loader at the
+ * foot. A splash that breaks never covers the app.
+ */
+export function SplashOverlay(props: Readonly<SplashProps>) {
+  return (
+    <SplashBoundary onFail={props.onDone}>
+      <Splash {...props} />
+    </SplashBoundary>
   );
 }
 
@@ -87,8 +100,10 @@ const styles = StyleSheet.create({
   fill: {
     ...StyleSheet.absoluteFill,
     zIndex: 9999,
+    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#F82C2E',
+    backgroundColor: light.brand,
   },
+  fog: { position: 'absolute', left: 0, right: 0, bottom: 0, height: '34%' },
 });

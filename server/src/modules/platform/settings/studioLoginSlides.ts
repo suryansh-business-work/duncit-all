@@ -20,10 +20,10 @@ export interface StudioLoginSlides {
   image_urls: string[];
 }
 
-const badInput = (message: string) => new GraphQLError(message, { extensions: { code: "BAD_USER_INPUT" } });
+export const badInput = (message: string) => new GraphQLError(message, { extensions: { code: "BAD_USER_INPUT" } });
 
 /** The app, if it is a studio app; anything else (the member app, the CRM) has no slider here. */
-function studioApp(app: AppBuildApp): AppBuildApp {
+export function studioApp(app: AppBuildApp): AppBuildApp {
   if (STUDIO_APP_LIST.some((definition) => definition.app === app)) return app;
   throw badInput(`${app} is not a studio app`);
 }
@@ -62,9 +62,9 @@ export const memberIntroSlidesService = {
 };
 
 /** An asset address as stored: trimmed, and https or blank. */
-function cleanUrl(url: string): string {
+export function cleanUrl(url: string, what = "A login image or video"): string {
   const clean = url.trim();
-  if (clean && !HTTPS_URL.test(clean)) throw badInput("A login image or video must be an https:// address");
+  if (clean && !HTTPS_URL.test(clean)) throw badInput(`${what} must be an https:// address`);
   return clean;
 }
 

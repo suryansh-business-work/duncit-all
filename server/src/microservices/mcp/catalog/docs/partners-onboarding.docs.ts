@@ -108,7 +108,12 @@ const TEMPLATE_CONFIG: Args = {
   'input.config.skip_holidays': "Skip the venue's holidays. Default true.",
 };
 
+/** The server checks the shape and refuses a wrong one on `tan`; no length limit here, since it trims first. */
+const BRAND_TAN = "The business's TAN: 4 letters, 5 digits, 1 letter (10 characters), optional. Left out: the stored one is kept; an empty string clears it.";
+
 export const PARTNER_ONBOARDING_DOCS: FieldDocs = {
+  'MUTATION:saveEcommBrand': { args: { 'input.tan': BRAND_TAN } },
+  'MUTATION:adminUpdateEcommBrand': { args: { 'input.tan': BRAND_TAN } },
   // ── Host application (the signed-in person's own) ──
   'MUTATION:submitHostStep1': {
     summary:

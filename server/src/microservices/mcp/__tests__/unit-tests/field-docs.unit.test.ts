@@ -4,6 +4,7 @@
  * is the server's own — so a value the console's form refuses is refused here
  * with the same rule, and one it accepts is never refused.
  */
+import { print } from 'graphql';
 import { resolvers, typeDefsByModule } from '@modules/index';
 import { OFFER_LIMITS } from '@modules/engagement/commissionOffer/commissionOffer.validator';
 import { OFFER_TABLE } from '@modules/engagement/commissionOffer/commissionOffer.tables';
@@ -205,5 +206,34 @@ describe('tableText', () => {
       'Search matches name and description. Sort by name, status, discount_pct, pods_per_member, starts_at, ends_at, created_at. ' +
         'Filter by name (string), status (enum), discount_pct (number), pods_per_member (number), starts_at (date), ends_at (date), created_at (date).'
     );
+  });
+});
+
+describe('tools touched by the GST setup, the store without coins and the door QR', () => {
+  it('never read out the door code of a ticket, as text or as a picture', () => {
+    expect(print(tool('QUERY:eventTicket').document)).toContain('eventTicket');
+    const leaking = [...tools.values()].filter((each) => /\bqr_token(_image)?\b/.test(print(each.document))).map((each) => each.name);
+    expect(leaking).toEqual([]);
+  });
+
+  it('says a pet-store order spends no Duncit Coins', () => {
+    const order = tool('MUTATION:storePlaceOrder');
+    expect(order.description).toContain('The store takes no Duncit Coins.');
+    expect(order.description).not.toContain('redeem_coins spends');
+    expect(order.inputSchema.properties.input.properties?.redeem_coins.description).toBe('Ignored: the store takes no Duncit Coins. Leave it out.');
+  });
+
+  it.each(['MUTATION:updateGstRegistration', 'MUTATION:updateFinanceSettings'])('%s points its ticket GST percent at the per-payment rates', (key) => {
+    expect(tool(key).inputSchema.properties.input.properties?.gst_pct.description).toContain('switched on in updateGstSetup');
+  });
+
+  it('says which rate food is charged while the restaurant type is on', () => {
+    expect(tool('MUTATION:updateFoodTaxDefaults').description).toContain('RESTAURANT_ORDER');
+  });
+
+  it.each(['MUTATION:saveEcommBrand', 'MUTATION:adminUpdateEcommBrand'])('%s states the TAN shape, with no length rule the server does not have', (key) => {
+    const tan = tool(key).inputSchema.properties.input.properties?.tan;
+    expect(tan?.description).toContain('4 letters, 5 digits, 1 letter');
+    expect(tan?.maxLength).toBeGreaterThan(10);
   });
 });

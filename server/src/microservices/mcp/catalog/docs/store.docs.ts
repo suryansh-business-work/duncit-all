@@ -670,13 +670,13 @@ export const STORE_ADMIN_DOCS: FieldDocs = {
   },
   'MUTATION:storePlaceOrder': {
     summary:
-      "Place a pet-store order from the signed-in person's own cart. It spends real money: redeem_coins spends that person's own Duncit Coins, COD books a cash order the courier collects, and ONLINE opens a Razorpay payment the buyer must finish in the store (until then it stays PENDING_PAYMENT; a zero total is paid at once). Tell the person the total, the coins and the payment method, and run it only on their yes.",
+      "Place a pet-store order from the signed-in person's own cart. It spends real money: COD books a cash order the courier collects, and ONLINE opens a Razorpay payment the buyer must finish in the store (until then it stays PENDING_PAYMENT; a zero total is paid at once). The store takes no Duncit Coins. Tell the person the total and the payment method, and run it only on their yes.",
     args: {
       input: 'The checkout.',
       'input.cart_token': CART_TOKEN,
       'input.payment_method': 'ONLINE (Razorpay) or COD.',
       'input.coupon_code': "A store coupon code; left out, the cart's own coupon is used. An invalid code is refused.",
-      'input.redeem_coins': "Duncit Coins to spend from the signed-in person's own wallet.",
+      'input.redeem_coins': 'Ignored: the store takes no Duncit Coins. Leave it out.',
       ...CONTACT,
       ...addressArgs('input.shipping_address', 'Where it is delivered.'),
       'input.billing_same_as_shipping': 'false bills billing_address instead of the shipping address.',
